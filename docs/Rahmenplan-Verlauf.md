@@ -9,6 +9,7 @@ Verlauf bis zum Schnitt). Die Fassungszählung läuft fortlaufend weiter.
 
 | Fassung | Datum | Anlass | Was |
 |---|---|---|---|
+| 254 | 30.12.2026 | R93 | Konzept MB freigegeben: Logos und Farben verlassen zu v1.0 das öffentliche Repo. R68 geändert: Altrepositorium wird privat statt öffentlich archiviert. |
 | 253 | 20.11.2026 | 28 | Zuarbeit erledigt: Komplett-Backup von Produktiv vollständig (P-KA-29); auf Staging nach Web 27.0.1 ebenso (P-KA-30). |
 | 252 | 20.11.2026 | 28 | Zuarbeit neu: ein Komplett-Backup von Produktiv auf Vollständigkeit ansehen — auf Staging (MySQL 8.4) war jeder Stand leer (Nr. 597, Web 27.0.1). |
 | 251 | 19.11.2026 | 28 | Zuarbeit neu: Prüfkonto der Kette auf Staging zurücksetzen — seine Hülle lag im alten Format, Stufe 2 nach dem Merge von KA-07 rot (Lauf 229). |

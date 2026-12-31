@@ -14,7 +14,8 @@ entfernt, pflegt sie im selben Arbeitspaket nach (`CLAUDE.md`, Abschnitt 9).
 
 **GNU Affero General Public License, Version 3** (`LICENSE` im
 Wurzelverzeichnis). Der Lizenzhinweis steht in der Fußzeile jeder Seite:
-„© Gen-EM · Open Source · AGPL-3.0".
+„© Gen-EM · Open Source · AGPL-3.0". **Ausgenommen sind die Zeichen der
+Produktmarke** — Abschnitt 1a.
 
 Die AGPL ist bewusst gewählt und nicht bloß eine GPL mit anderem Buchstaben:
 Sie verlangt die Herausgabe des Quelltexts auch dann, wenn die Software nicht
@@ -34,6 +35,26 @@ fremde Adresse im Markup zu suchen hat.
 Lizenz — die Symbole bleiben MIT, Leaflet bleibt BSD-2, die Schriften bleiben
 OFL. Keine dieser Lizenzen verlangt, dass der Anwendungscode ihre Bedingungen
 übernimmt; alle vier sind mit der AGPL verträglich.
+
+### 1a. Die Produktmarke ist ausgenommen
+
+Seit dem 30.12.2026 stehen die Zeichen der Produktmarke NAdoku **nicht**
+unter der AGPL (E-MB-01, Q-MB-06 des Konzepts MB). Alle Rechte daran bleiben
+vorbehalten; wer die Anwendung verändert oder unter eigenem Namen anbietet,
+ersetzt sie durch eigene. Gemeint sind:
+
+- `server/assets/images/nadoku-*`, `favicon-nadoku-*`, `apple-touch-nadoku-*`
+  und `server/favicon.ico`;
+- `android/gemeinsam/res/drawable-nodpi/marke_*.png`;
+- `launcher_icon.png`, `logo_luft.png` und `logo_boden.png` unter
+  `watch/resources*/drawables/`;
+- Abbildungen dieser Zeichen in Dokumentation, Mockups und Store-Bildern.
+
+**Was vorher veröffentlicht wurde, bleibt, wie es war:** Bis dahin nannte
+Abschnitt 8 die Produktmarke ausdrücklich unter der Projektlizenz, und an
+jenen Fassungen erteilte Rechte nimmt dieser Absatz nicht zurück. Die
+Farbwerte im Stylesheet und in den Apps sind hier nicht ausgenommen. Mit
+v1.0 verlassen Zeichen und Farben das öffentliche Repositorium (R93).
 
 ---
 
@@ -636,7 +657,8 @@ Backlog Nr. 230.
   Diagnosen und Orte sind frei erdacht; die Straßengeometrie stammt aus
   OpenStreetMap (ODbL) und ist dort im Ordner vermerkt.
 - **Die Produktmarke** (`server/assets/images/nadoku-*.svg`, seit Schritt 26)
-  ist eine eigene Datei des Projekts und steht unter der Projektlizenz; sie
+  ist eine eigene Datei des Projekts, steht aber **nicht** unter der
+  Projektlizenz (Abschnitt 1a); sie
   kommt aus dem Branding-Repo `gen-em/gen-em-branding`
   (`1 Logos/Produktmarken/NAdoku/`, Commit `e7bf4fc`). Die Favicons stammen
   aus dem Set des Repos (`…/NAdoku/Favicon/`), die PNG sind daraus erzeugt;
@@ -652,6 +674,7 @@ Backlog Nr. 230.
 
 | Fassung | Was |
 |---|---|
+| 30.12.2026 (Konzept MB) | Abschnitt 1a neu: Die Zeichen der Produktmarke sind von der AGPL ausgenommen; Abschnitt 8 nannte sie bis dahin unter der Projektlizenz. |
 | Web 24.3.0 (Schritt 27, Konzept OF, OF-02) | Abschnitt 5: **sechs neue Zeichen**, Tabler Icons **„filter", „restore", „download", „upload", „moon", „sun"** (MIT), Outline, unverändert übernommen und deutsch benannt (`filter`, `wiederherstellen`, `herunterladen`, `hochladen`, `mond`, `sonne`), freigegeben mit den Mockups der Oberflächenrunde. Quelle: npm-Paket `@tabler/icons` 3.31.0 — `arrow-left` daraus ist byte-gleich mit `zurueck.svg`, also derselbe Satz. **58 → 64 Dateien.** Kein neuer Fremdbestandteil. |
 | Web 23.11.1–23.11.2 (Schritt 26, MA-13, MA-15) | Abschnitt 7.0a: **axe-core** 4.14.0 (MPL-2.0) als Prüfwerkzeug unter `tools/barrierefreiheit/vendor/` (E-MA-33, Nr. 524), byteweise unverändert mit SHA-256. Die Favicons der Produktmarke kommen aus dem Set des Branding-Repos (Commit `e7bf4fc`). |
 | Web 20.42.0 (P5c/AP5) | Abschnitt 3: **qrcode-generator** 2.0.4 (MIT) für den QR-Code des Zweitfaktors (E-P5c-41, hebt SP-11 in diesem Punkt auf). Nur die Modulmatrix; das SVG baut die Anwendung. Abschnitt 7.0: **jsQR** 1.4.0 (Apache-2.0) als Prüfwerkzeug unter `tools/bedienprobe/vendor/` (E-P5c-87). Beide mit Herkunft und SHA-256 im Dateikopf. |

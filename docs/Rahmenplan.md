@@ -1,6 +1,6 @@
 # Rahmenplan — Programm „Gen-EM NAdoku" bis v1.0
 
-**Fassung 253 (20.11.2026)** · Steuerung: Reihenfolge, Status, programmweite
+**Fassung 254 (30.12.2026)** · Steuerung: Reihenfolge, Status, programmweite
 Entscheidungen. Verlauf: `Rahmenplan-Verlauf.md`. Fassungen 1–15:
 `Rahmenplan-Archiv.md`; Fassungen 16–124: `Rahmenplan-Archiv-2.md`.
 
@@ -221,7 +221,7 @@ gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
 | **Datensicherheitsformular der Play Console** — setzt die Datenschutzerklärung voraus (6.3) | 6 Teil C | 03.09.2026 | `Vorbereitung-Play-Console.md` |
 | **Wear-OS-Uhr für den Gerätetest**, die Wear-OS-Prüfrunde und den Installationstest aus dem Track | 6 Teil C; Prüfliste AR | 31.08.2026 | `Pruefliste.md` |
 | **Impressums- und Datenschutztext der Installation** über den Editor eintragen (R32); für das Datensicherheitsformular der Play Console schon vor dem ersten Track-Release | vor 13 | 30.08.2026 | Handbuch 11.5 |
-| **GitHub: `gen-em/nadoku` anlegen** (öffentlich, AGPL-3.0), Umgebungen `staging` und `produktion` mit Pflichtfreigabe, Zweigschutz; danach dieses Repositorium archivieren | mit dem Umzug in 14 (R68) | 03.09.2026 | Fahrplan, Schritt 14 |
+| **GitHub: `gen-em/nadoku` anlegen** (öffentlich, AGPL-3.0), Umgebungen `staging` und `produktion` mit Pflichtfreigabe, Zweigschutz; dieses Repositorium nach der Frist aus Konzept MB (Q-MB-09) privat schalten | mit dem Umzug in 14 (R68) | 03.09.2026 | Fahrplan, Schritt 14 |
 
 ### 6.3 Vor v1.0 oder vor der Öffnung
 
@@ -345,7 +345,7 @@ werden hier kompakt angehängt; **der Statussatz wird ersetzt, nicht ergänzt**
 | R65 | Store-Verteilung in zwei Stufen: Organisationskonto (D-U-N-S), interner Test-Track ab Schritt 6, Produktionsfreigabe als Welle 1; Play App Signing | gilt; Konto und Play App Signing 26.09.2026, Track mit 6 Teil C, Produktion im Betriebsübergang; Seitenladung signiert die Kette (E-PK-53) | `Konzept-Planung-v1.0.md`, E-PV-1 |
 | R66 | Update-Weg ab v1.0: keine Selbstprüfung, kein Selbst-Update, Produktion nur auf Auslösung; Register beginnt bei v1.0 neu | gilt; Ausgeführte seit Web 20.39.0 im Protokoll (Q-P5c-53); `git pull` auf dem Server verworfen (E-KH-02); Neubeginn in P8 | `Konzept-Planung-v1.0.md`, E-PV-2 |
 | R67 | Auslieferungskette: `main` → Staging, Tag → Produktion nach Pflichtfreigabe und Backup-Tor; Prüftor in Stufen; Rollback = voriger Tag | gilt; gebaut P5a, gehärtet Kette II (M1 21.09.2026), Prüfkette PK: Stufe 1 liest den Prüfbericht, Apps über `android-v`/`uhr-v` (E-PK-53) | `Konzept-Planung-v1.0.md`, E-PV-3; Konzepte Kette II und PK (Abschnitt 8) |
-| R68 | Ein Repositorium, frisch, öffentlich: `gen-em/nadoku` (AGPL-3.0) ohne Historie; Altrepositorium archiviert und verweist | gilt; Umzug in P8 mit dem Neuaufsetzen | `Konzept-Planung-v1.0.md`, E-PV-4 |
+| R68 | Ein Repositorium, frisch, öffentlich: `gen-em/nadoku` (AGPL-3.0) ohne Historie; Altrepositorium wird nach einer Frist privat | gilt; Umzug in P8 mit dem Neuaufsetzen; Altrepositorium privat statt archiviert seit 30.12.2026 (R93) | `Konzept-Planung-v1.0.md`, E-PV-4 |
 | R69 | R17-Review liest alles in zwölf Stücken mit Fable; Stück 1 Bedrohungsmodell; Funde in `Review-R17.md`, kritisch → Sofortpaket | umgesetzt; Stück 1 als Schritt 12 vor S11, Stücke 2 bis 12 als Schritt 12b danach (R86), abgeschlossen 01.11.2026; das Konzept ist gelöscht (`630756f0`) | `Konzept-Planung-v1.0.md`, E-PV-5 |
 | R70 | Web-App-Manifest allein, kein Service Worker; in P7 mit der Umbenennung; Nachweis am S24 und am iPhone | gilt; P7 | `Konzept-Planung-v1.0.md`, E-PV-6 |
 | R71 | Drei Phasen vor v1.0: P6 Review, P7 Gesicht, P8 Schnitt — nacheinander, je ein Konzept | gilt; P6 in zwei Hälften um S11 (R86): Schritte 12, 12a, 12b, dann 13 und 14 | `Konzept-Planung-v1.0.md`, E-PV-7 |
@@ -370,6 +370,7 @@ werden hier kompakt angehängt; **der Statussatz wird ersetzt, nicht ergänzt**
 | R90 | Vor v1.0 liegt, was v1.0 festschreibt oder Daten gefährdet; was nicht kommt, wird verworfen statt geparkt. Schritte PR, 21 (GR), 22 (BR5) vor 13 | gilt; entschieden 02.11.2026 (Betreiberin); Stand `verworfen` in `Backlog-Erledigt.md` ersetzt `nicht umsetzen`; Zuordnung in den Kopfzeilen | `Vorbereitung-Backlog-Einordnung.md`, E-BE-01 bis -07 |
 | R91 | Nach jedem Merge auf `main` prüft die Arbeitsumgebung auf Staging die Prüflisten-Punkte „Claude" und „beide", mit eigenem BetreiberIn-Konto | gilt; entschieden 02.11.2026 (Betreiberin) | `Pruefablauf.md` 2.4, `Pruefliste.md` (Spalte „Wer") |
 | R92 | Audit KA als Sofortpunkt 28 vor 13: alle 43 Befunde werden behoben; Bindung und Herkunft der Chiffretexte in einem Zug, vor v1.0 | gilt; entschieden 10.11.2026 (Betreiberin); KA umgesetzt bis Web 27.0.0 | Konzept KA (gelöscht, `ef2a12ad`), E-KA-04 bis -07 |
+| R93 | Logos und Farben liegen ab v1.0 nur im Branding-Repo; `gen-em/nadoku` trägt ein neutrales Set, Auslieferungen holen das eigene | gilt; entschieden 30.12.2026 (Betreiberin); Umsetzung mit 14, nach 13 | `konzepte/Konzept-MB-Markenset-auslagern.md` |
 
 ## 8. Erledigt
 
