@@ -1,0 +1,331 @@
+---
+kuerzel: GV
+titel: Gesicht v1.0 (Namen, Oberfläche, Manifest, Vertrag, Dokumentation)
+stand: Entwurf
+datum: 2026-12-31
+gelesen_gegen:
+  einsatzdoku-luftrettung: f35c39f
+  fassungen: Web 27.0.1, Uhr 6.0.2, Android 0.27.1
+gehoert_zu: Rahmenplan Schritt 13 (P7)
+voraussetzung: Schritt 28 ohne offene Codearbeit (Gerätetests dürfen parallel laufen)
+danach: Schritt 14 (P8) mit Konzept MB
+code_enthalten: nein
+pakete: [GV-01, GV-02, GV-03, GV-04, GV-05, GV-06, GV-07, GV-08, GV-09, GV-10, GV-11, GV-12, GV-13, GV-14, GV-15]
+offene_fragen: [Q-GV-07, Q-GV-08, Q-GV-09]
+---
+
+# Konzept GV: Gesicht v1.0
+
+## Statusblock
+
+| | |
+|---|---|
+| Stand | **Entwurf**, noch nicht freigegeben |
+| In Arbeit | nichts |
+| Erledigt | nichts |
+| Hakt | nichts. Offen: zwei Mockups (Q-GV-07, -08) und das Demo-Passwort (Q-GV-09) |
+| Prüfdokument | entsteht mit GV-15 |
+
+Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
+
+## 1. Aufgabe
+
+**Auftrag (BetreiberIn, 2026-12-31):** Konzept für Schritt 13, offene Fragen vorab klären, noch kein Code.
+
+**Ergebnis, das erreicht sein muss:**
+
+1. Der alte Name „Einsatzdoku" steht nur noch dort, wo Abschnitt 4 ihn ausdrücklich ausnimmt.
+2. Der JSON-Vertrag beschreibt genau das, was Server und Clients tun, und trägt die Fassung 1.0.
+3. Die Dokumentation ist nach Zielgruppen geschnitten, auf rund ein Drittel gekürzt und ohne Fassungsgeschichte.
+4. NAdoku lässt sich als „NAdoku Web" auf den Startbildschirm legen.
+5. Die Backlog-Punkte aus Abschnitt 6 sind erledigt.
+6. Schritt 14 kann den Baum übernehmen, ohne Texte oder Namen noch einmal anzufassen. Ausnahme ist das Markenset (Konzept MB).
+
+**Nicht Teil der Aufgabe:**
+
+| Thema | Wo es hingehört |
+|---|---|
+| Logos, Farben, Token-Namen, Lizenztext der Marke | Konzept MB, Schritt 14 |
+| Neues Repo, Umzug, Kette dort, Link auf die Lizenz in der Fußzeile (`ui_fuss_seite()`) | Schritt 14 (R68, F-MB-09) |
+| Altformate und Anhebungswege entfernen | Schritt 14 (Nr. 46, 187) |
+| Übernahme des eigenen Bestands | Schritt 14 (Nr. 324). Dieses Konzept legt nur fest, wann welches Backup entsteht (Abschnitt 5) |
+| Rechtstexte | Schritt 14 (Nr. 400) |
+
+## 2. Bestand (gemessen am 2026-12-31)
+
+| Bereich | Befund |
+|---|---|
+| Langform | „Gen-EM Einsatzdokumentation Notarzt" ist die Vorgabe `INSTANZ_NAME_VORGABE` in `instanz_lib.php` und steht damit an einer Stelle, nicht mehr an zwanzig. Eine eingestellte Installation überschreibt sie |
+| Dateinamen | `einsatzdoku-backup-…`, `einsatzdoku-komplett-…`, `einsatzdokumentation_export_…` |
+| Kennungen in Dateien | sieben: `einsatzdoku-backup`, `-backup-manifest`, `-notarzt`, `-adminsicherung`, `-protokollarchiv`, `-demo-fixture`, `-demo-rohbestand` |
+| Apps und Uhr | tragen die alten Kennungen nicht |
+| Demo-Passwort | steht in 43 Dateien samt Archiv und Konzepten, die meisten unter `tools/` |
+| Vertrag | Fassung 2.3, 1 147 Zeilen. Die Fassung wird nicht übertragen |
+| Handbuch | 7 278 Zeilen, davon 2 701 zu Verwaltung und Betrieb (Kapitel 11 und 12) |
+| `Technik.md` | 15 771 Zeilen, davon 9 419 im Kapitel „Zentrale Abläufe" und 1 382 im Runbook |
+| `server/version.php` | 9 030 Zeilen, fast nur Fassungsgeschichte |
+| Hilfe | `hilfe.php` und `ueber.php` rendern die Markdown-Dateien zur Laufzeit; die Kette liefert sie mit |
+| Hilfe-Verweise | 34 verschiedene Ziele `hilfe.php#…` in `server/`, 13 davon in den Kapiteln 11 und 12 |
+| Manifest | keins. Die CSP steht auf `default-src 'none'`, ein Manifest wäre gesperrt |
+
+**Befunde, die den Entwurf bestimmen:**
+
+| Nr. | Befund |
+|---|---|
+| F-GV-01 | R72 beschreibt das Handbuch als statisches HTML unter `server/hilfe/`. Gebaut ist seit Schritt 10b eine Seite, die zur Laufzeit rendert. Der Zweck (Hilfe passt zur installierten Fassung, keine fremde Quelle) ist erfüllt |
+| F-GV-02 | Das Maß „ein Drittel" wurde beschlossen, als das Handbuch 2 700 Zeilen hatte |
+| F-GV-03 | Die Einsatztabelle rollt aus zwei Gründen, die Fehler sind: `.tabelle th.sortable` setzt `nowrap` und hebt den gewollten Umbruch von „Sekundär&shy;transport" auf; und im Demo-Bestand macht ein Prüfwert im Feld Alter die Spalte 156 statt rund 53 px breit |
+| F-GV-04 | Diese beiden Fehler zu beheben reicht nicht: Bei 1 280 px fehlen in der Suche danach noch 182 px, im Zeitraum 142 px |
+| F-GV-05 | Der Stand „aktuell" eines Konto-Backups kommt in der Liste aus `konto.json`, auf der Kontoseite aus dem Zeitpunkt der vorhandenen Dateien. Beides öffnet kein Paket. Nach dem Wechsel der Kennung zeigten nicht mehr lesbare Pakete weiter „aktuell" |
+| F-GV-06 | Das Komplett-Backup wird an „Komplett-Backup der Installation" im Kopf erkannt, nicht am Produktnamen. Der Kennungswechsel macht es nicht unlesbar |
+| F-GV-07 | Ein eingeladenes Konto hat den Status `aktiv`; erkennbar ist es am fehlenden Passwort (`password_hash` ist NULL) |
+| F-GV-08 | Der Vertrag sagt zu 413 „beschrieben, nicht umgesetzt". Das gilt für Garmin; die Handy-App halbiert bereits (`SenderTest`) |
+| F-GV-09 | Die Punkte Nr. 521, 541 und 542 standen auf „nächste Backlog-Runde", die vor v1.0 nicht mehr geplant ist |
+| F-GV-10 | R11 sagt noch, v1.0 lese die 7.x-Sicherung. Nr. 324 (E-P5c-127) hat das überholt: Quelle ist die letzte Fassung vor 1.0 |
+| F-GV-11 | **Zwei Altersschwellen vergleichen die Hauptnummer der Web-Fassung:** `>= 26` beim eigenen Backup (`einstellungen.php`), `>= 27` beim Konto-Backup (`edbak_paket_zu_alt()`). Beginnt die Zählung mit 1.0 neu, weist die Anwendung **jedes selbst erzeugte Backup** als zu alt ab. Gefunden in der Gegenprüfung |
+| F-GV-12 | Nach einer Aktualisierung gilt auf einer bestehenden Anlage weiter das alte Demo-Passwort, bis das Demo-Konto zurückgesetzt wird. Den Reset löst nur ein angemeldetes Demo-Konto, ein Demo-Gerät oder die Verwaltung aus |
+| F-GV-13 | Ein Backup mit fremder Kennung bekommt heute keinen verständlichen Satz: Das eigene Backup endet mit „abgelehnt (format)", und das erst nach dem Hochladen; das Konto-Backup gilt als beschädigt |
+| F-GV-14 | Drei gedruckte Blätter tragen Adressen in die Hilfe, deren Marken die Neufassung bräche: Schlüsselblatt, Codeblatt, Notfallblatt. Sie liegen schon auf Papier vor. Das Schlüsselblatt nennt zusätzlich das Altrepo |
+| F-GV-15 | Prüfmittel lesen Inhalte aus den Dokumenten: die Rollenmatrix aus `Technik.md` 4.37 (`proben/rollen`), das Jobregister aus 4.7 (`jobregister.php`), Gliederung und Abschnittsverweise (`dokumente.py`), 26 Ausnahmen der Textprobe für `Technik.md` |
+
+## 3. Entscheidungen
+
+| Nr. | Entscheidung | Status |
+|---|---|---|
+| E-GV-01 | E-Mails und alle anderen Stellen tragen „Gen-EM NAdoku". „Einsatzdokumentation Notarzt" bleibt nur als Unterzeile der Anmeldeseiten | BetreiberIn, 2026-12-31 |
+| E-GV-02 | Dateinamen **und** innere Kennungen werden auf „nadoku" umgestellt, **ohne Übergangslösung**. Grund: Es gibt nur den eigenen Bestand der BetreiberIn, und davon entsteht ein neues Backup. Löst für diese Kennungen R5 ab | BetreiberIn, 2026-12-31 |
+| E-GV-03 | Die Dokumentation wird auf rund ein Drittel des heutigen Umfangs gekürzt, `Technik.md` eingeschlossen | BetreiberIn, 2026-12-31 |
+| E-GV-04 | Der JSON-Vertrag beginnt als Fassung 1.0. Die Zählung 2.x endet | BetreiberIn, 2026-12-31 |
+| E-GV-05 | Die Web-App nimmt die fertigen Symbole aus dem Branding-Repo, Name „NAdoku Web". Löst die eigene Browser-Marke aus R70 ab | BetreiberIn, 2026-12-31 |
+| E-GV-06 | Nr. 521, 541 und 542 kommen in diesen Schritt | BetreiberIn, 2026-12-31 |
+| E-GV-07 | `hilfe.php` bleibt, wie es gebaut ist (F-GV-01). Das Betreiberhandbuch bekommt eine eigene Seite, weil die Hilfe-Verweise der Verwaltung dorthin zeigen müssen. Sie ist wie die Hilfe **ohne Anmeldung** lesbar: Beim Wiederanlauf kann sich niemand anmelden. Sie enthält deshalb nichts über die konkrete Anlage | Vorschlag, mit der Freigabe |
+| E-GV-08 | Das Changelog beginnt mit v1.0 neu, in Stichpunkten (R15). Die Fassungsgeschichte in `version.php` und `android/version.properties` entfällt. Beides bleibt in der Historie des Altrepos | angekündigt, kein Widerspruch |
+| E-GV-09 | Screenshots entstehen vollständig aus Werkzeugen, auch die der Handy-App. Einzige Ausnahme sind Bilder vom Startbildschirm des Geräts (GV-07); dort genügt Text. So lassen sie sich in Schritt 14 im neutralen Aussehen neu erzeugen (Q-MB-04). Ändert R72, das dafür den Gerätetest vorsah | Vorschlag, mit der Freigabe |
+| E-GV-10 | Fremde Namen bleiben: Der Titel „Einsatzdokumentation Christoph 17" in `import_profiles.js` gehört zu einer Excel-Vorlage von außen, die der Export nachbildet. Schon am 23.09.2026 so entschieden (`textprobe-ausnahmen.json`) | bestätigt |
+| E-GV-11 | Die Altersprüfung eines Backups hängt künftig an der Kennung, nicht an der Fassungsnummer (F-GV-11): Was `nadoku-…` trägt, ist jung genug | Vorschlag, mit der Freigabe |
+| E-GV-12 | Das Manifest folgt der Zeichenwahl des Kontos wie das Browser-Symbol: zwei feste Dateien (Hubschrauber, NEF), der Seitenkopf wählt. Ohne Anmeldung gilt der Hubschrauber. Farben und Symbole darin gehören zum Markenset (Konzept MB) | Vorschlag, mit der Freigabe |
+| E-GV-13 | Aus R70 und E-PV-6 entfallen das angepasste Launcher-Symbol der Handy-App und die eigene Nadel der Web-App. Handy-App und Web-App unterscheiden sich am Namen | Folge aus E-GV-05 |
+
+## 4. Was „Einsatzdoku" noch tragen darf
+
+Nur diese Stellen, jede andere ist ein Fehler:
+
+1. Changelog, Archive, `Backlog-Erledigt.md`, abgeschlossene Konzepte.
+2. Die Unterzeile „Einsatzdokumentation Notarzt" auf den Anmeldeseiten und beschreibender Text wie „Dokumentation von Notarzteinsätzen".
+3. Der Name des heutigen Repos, bis Schritt 14 ihn ablöst.
+4. Der fremde Blattname (E-GV-10).
+5. Der Eintrag in der Liste schwacher Passwortwörter, wo „nadoku" dazukommt.
+6. Die Erkennung der alten Kennung, damit die Abweisung sagen kann, was zu tun ist, samt ihrer Probe.
+7. Die Probe, dass ein altes Komplett-Backup erkannt wird, und die Köpfe alter Migrationen.
+
+## 5. Backups beim Wechsel der Kennung
+
+**Stichtag T** ist der Augenblick, in dem die Fassung mit GV-02 auf der jeweiligen Anlage läuft. Staging und Produktiv haben je ihren eigenen.
+
+| Was | Vor T erzeugt | Ab T |
+|---|---|---|
+| Eigenes Backup (`.edbak`) | nicht mehr einspielbar, wird mit klarer Meldung abgewiesen | neu erzeugen |
+| Konto-Backup der Verwaltung | nicht mehr einspielbar und nicht freigebbar, zählt nicht mehr als „aktuell" | „Alle sichern" |
+| Komplett-Backup | **bleibt einspielbar** (F-GV-06) | normal weiter |
+| Protokollarchiv | bleibt lesbar, die Kennung wird nur geschrieben | normal weiter |
+| Excel- und CSV-Export | bleibt importierbar, der Import hängt nicht am Dateinamen | neuer Dateiname |
+
+**Reihenfolge auf Produktiv** (nach dem Merge, wenn Staging abgenommen ist):
+
+1. **Vor dem Tag:** ein eigenes Backup herunterladen. Es ist der Rückfall und nur mit der alten Fassung lesbar.
+2. **Tag setzen und freigeben.** Die Kette verlangt davor ein frisches Komplett-Backup.
+3. **Direkt danach:** neues eigenes Backup herunterladen, dann Verwaltung → Konto-Backups → „Alle sichern". Bis dahin meldet der Status zu Recht fehlende Backups, womöglich auch per Mail.
+4. **Direkt danach:** Demo-Konto zurücksetzen (F-GV-12). Dasselbe gilt für Staging nach dem Merge.
+5. **Prüfen:** das neue eigene Backup in ein zweites, leeres Konto **auf Produktiv** einspielen, danach dieses Konto löschen. Nicht auf Staging: Das liegt bei einem anderen Hoster, und Zeiten, Besatzung und Diensttag-Notizen stehen im Klartext.
+6. **Aufheben:** Alte Backups erst löschen, wenn v1.0 abgenommen ist.
+
+**Zurück auf die alte Fassung:** Ein nach T erzeugtes Backup liest die alte Fassung nicht. Der Rückweg ist der alte Tag mit dem Komplett-Backup aus Punkt 2.
+
+**Übernahme in Schritt 14:** Die Quelle ist **nicht** das Backup aus Punkt 3, sondern ein frisches eigenes Backup unmittelbar vor dem Umzug, aus der dann laufenden Fassung. Backups von vor T kommen in keinem Fall in die v1.0. Daraus folgen zwei **Bedingungen an Schritt 14**:
+
+1. Der Umzug beginnt erst, wenn Produktiv die Fassung aus diesem Konzept fährt und Punkt 5 bestanden ist.
+2. Die Altersprüfung hängt an der Kennung (E-GV-11). Sonst weist v1.0 das Backup und danach auch jedes eigene ab.
+
+Hat sich das Format bis dahin nicht geändert, genügt der gewöhnliche Import, und das Einmal-Skript aus Nr. 324 entfällt. Das entscheidet das Konzept zu Schritt 14.
+
+## 6. Fragen und Antworten
+
+| Nr. | Frage | Antwort |
+|---|---|---|
+| Q-GV-01 bis -06 | Name, Kennungen, Umfang, Vertrag, Symbol, Backlog | beantwortet, E-GV-01 bis -06 |
+| Q-GV-07 | Einsatztabellen (Nr. 342), Mockup `konzept-gv/mockups/GV-01-einsatztabellen.png` | **offen.** Empfehlung B: Die vier Hakenspalten werden eine Spalte „Merkmale" mit Plaketten, wie sie die Handykachel schon zeigt. Rollt ab 1 280 px nicht mehr (gemessen: 0 px in Suche und Zeitraum, bei 1 024 px noch 183 und 143). Preis: Sortieren nach „Winde" allein entfällt. Variante A behebt nur F-GV-03 und rollt bei 1 280 px weiter |
+| Q-GV-08 | Kontenliste (Nr. 594), Mockup `konzept-gv/mockups/GV-02-kontenliste.png` | **offen.** Empfehlung B: eigene Spalte „Status" (aktiv, eingeladen, wartet, unbestätigt, gesperrt), sortierbar, dazu Filter „eingeladen" und „gesperrt". Variante A setzt die Plakette unter den Namen |
+| Q-GV-09 | Neues Demo-Passwort | **offen.** Vorschlag `teekanne-wanderstock-58`. Gemessen mit „nadoku" in der Wortliste: erlaubt, Stufe „stark". Das alte fällt dann durch |
+
+**Backlog in diesem Schritt:** Nr. 23 (GV-03), 541, 542, 523 (GV-04), 594, 595 (GV-05), 342 (GV-06), 521 (GV-08), 409 (GV-09).
+
+## 7. Arbeitspakete
+
+Jedes Paket wird einzeln umgesetzt, geprüft und hier fortgeschrieben. Modell: Opus. Fächerung: keine. Erst Code, dann die Neufassung der Dokumentation, weil sie das Endverhalten beschreibt.
+
+**Doku-Pflicht während GV-01 bis GV-09:** Die heutigen Dokumente werden an der betroffenen Stelle knapp nachgezogen, wie `CLAUDE.md` 2 es verlangt, aber nicht ausgebaut.
+
+**Prüfen:** Ab GV-02 gilt der Zweig als Hauptstufe, ein voller Prüfstand dauert dann rund 2½ Stunden. Je Paket laufen deshalb nur die betroffenen Proben; der volle Prüfstand läuft in GV-15.
+
+**Neue Prüfmittel** (GV-07, GV-08) brauchen eine Backlog-Nummer als Anlass. Sie wird bei Paketbeginn angelegt, die Nummernspanne vorher reserviert.
+
+### GV-01 Namen in Texten und Dateinamen
+- **Inhalt:** Vorgabe des langen Namens nach E-GV-01. Dateinamen: `nadoku-backup-…`, `nadoku-komplett-…`, `nadoku_export_…`. Kopf des Komplett-Backups, Verbindungsprobe, Druck- und Exporttitel, Kopfkommentare, Sperrliste der Textprobe. Die Wortfolge „Komplett-Backup der Installation" bleibt stehen, an ihr hängt die Erkennung. Selbst eingestellte Namen bleiben.
+- **Fertig, wenn:** eine Testmail und jede Mailvorlage den neuen Namen trägt, ein Export mit neuem und einer mit altem Dateinamen sich importieren lässt und ein Komplett-Backup von vorher erkannt wird.
+- **Stufe Web:** Neben
+
+### GV-02 Kennungen und Demo-Passwort
+- **Inhalt, Kennungen:** die sieben aus Abschnitt 2 auf `nadoku-…`. Altersprüfung nach E-GV-11 an beiden Stellen. Der Browser prüft die Kennung **vor** dem Entsiegeln und Hochladen; alte Dateien bekommen auf jedem Weg denselben verständlichen Satz und sind von beschädigten zu unterscheiden (F-GV-13). Jeder Eintrag in `konto.json` vermerkt die Kennung seines Pakets; ohne Vermerk zählt es in Liste, Kontoseite, Status und Mail nicht als „aktuell" (F-GV-05). Kein Paket wird automatisch gelöscht.
+- **Inhalt, Demo-Passwort:** neues Passwort (Q-GV-09), „nadoku" in die Liste schwacher Wörter. Die Werkzeuge lesen es künftig an einer Stelle statt in jeder Datei. Fixture und Referenz-Backup einmal neu erzeugen, deshalb beides in einem Paket.
+- **Zieht nach:** Proben `container`, `wiederherstellung`, `schluesselwechsel`, `spur` (sucht nach dem alten Dateinamen und läuft ohne Treffer leer weiter), dazu `messstand/edbak.py`, `erzeugen/pruefkonten.php`, die Skripte unter `fixture/`; `Backup-Format.md` und die Stellen mit dem Demo-Passwort in `README.md`, Handbuch und Technik.
+- **Hängt an:** GV-01, Q-GV-09
+- **Fertig, wenn:** beide Kreisläufe (`csv`, `edbak`) ohne unerklärte Abweichung laufen; ein altes `.edbak` und ein altes Konto-Backup mit dem neuen Satz abgewiesen werden und nichts ändern; ein Backup mit neuer Kennung und der Fassung 1.0.0 im Kopf sich auf beiden Wegen einspielen lässt; auf einer aktualisierten, nicht neu eingerichteten Anlage nach dem Reset nur das neue Demo-Passwort gilt; die Suche nach altem Passwort und alten Kennungen nur Archive und Stellen aus Abschnitt 4 findet.
+- **Stufe Web:** Haupt (Sicherungsformat bricht)
+
+### GV-03 Vertrag 1.0
+- **Inhalt:** `docs/JSON-Vertrag.md` gegen `ingest.php`, `pair.php`, Garmin- und Android-Code lesen. Berichtigen: `beginn` ist kein Ereignis, sondern der Sitzungsbeginn (Nr. 23); 413 je Client richtig beschreiben (F-GV-08); alle Fehlercodes vollständig, darunter 403 und 507. Fassungsgeschichte und die Tabelle „Stand der Durchsetzung" entfallen, sobald jede Zeile zutrifft. **Abschnittsnummern bleiben**, weil Code darauf verweist.
+- **Hängt an:** nichts
+- **Fertig, wenn:** jede Regel des Vertrags einer Stelle im Code zugeordnet ist und umgekehrt jeder Antwortcode im Vertrag steht. Die Zuordnung steht im Prüfprotokoll. Findet sich eine Abweichung, bei der der Code falsch ist, wird sie gemeldet, nicht nebenbei behoben.
+- **Stufe:** keine, sofern kein Code geändert wird
+
+### GV-04 Plaketten und Klassennamen
+- **Inhalt:** Zuerst eine Liste aller Plaketten mit Soll-Ton und Soll-Symbol, auch der im Browser gebauten (Einsatztabelle, Import, Schneiden, Rechtstext-Vorschau). Dann die Töne nach Nr. 541. Warn- und Fehlersymbol setzt `ui_plakette()` selbst (Nr. 542), mit einer Ausnahme für Orange und Rot ohne Warnung, etwa Zählwerte, „neu" oder „Winde". Klassennamen nach Nr. 523.
+- **Fertig, wenn:** jede Plakette der Liste ihrem Soll entspricht, `vollstaendigkeit.py` ohne Befund ist und die Tabellen in `Design.md` neu erzeugt sind.
+- **Stufe Web:** Korrektur
+
+### GV-05 Kontenliste und Demo-Konto
+- **Inhalt:** Darstellung nach Q-GV-08, auch in der Ansicht unter 720 px und für den Support. „Eingeladen" nach F-GV-07. Das Demo-Konto wird an den vier Stellen aus Nr. 595 ausgenommen und zeigt „Demo, ohne Backup".
+- **Hängt an:** GV-04, Q-GV-08
+- **Fertig, wenn:** der Bilderlauf je ein gesperrtes, eingeladenes, wartendes und unbestätigtes Konto zeigt und eine Anlage, in der nur das Demo-Konto ohne Backup ist, null überfällige Konten, keine Mail und kein Paket meldet.
+- **Stufe Web:** Neben
+
+### GV-06 Einsatztabellen
+- **Inhalt:** Darstellung nach Q-GV-07 für Suche, Zeitraum und Tagesübersicht, weil alle drei denselben Erzeuger nutzen. Der Umbruchfehler aus F-GV-03 wird in jedem Fall behoben, lange Werte im Feld Alter brechen um. Die Spalte folgt weiter dem Feldkatalog.
+- **Hängt an:** GV-04, Q-GV-07
+- **Fertig, wenn:** im Bilderlauf „Rollt bei" für Suche und Zeitraum ab 1 280 px leer ist.
+- **Stufe Web:** Neben
+
+### GV-07 Web-App-Manifest
+- **Inhalt:** Manifest nach E-GV-12 mit Name „NAdoku Web", Start auf der Startseite, eigenes Fenster, Symbole 192 und 512 px, dazu maskierbar. `manifest-src 'self'` in der CSP, auch für Anmeldeseite und Einrichter. Verweise in beiden Erzeugern des Seitenkopfs. Kein Service Worker. Die Symbole holt `tools/erzeugen/logos.mjs`, das diese Dateien schon als ausgelassen nennt; keine Handkopie. Lizenz- und Dateiliste ziehen nach.
+- **Zu klären in der Umsetzung:** ob alle drei Größen für beide Zeichen im Branding-Repo liegen. Fehlt etwas, geht der Bedarf dorthin zurück; gezeichnet wird hier nicht.
+- **Hängt an:** GV-M1
+- **Fertig, wenn:** Chromium beide Manifeste ohne Fehler zur Installation anbietet und die CSP-Probe keinen neuen Verstoß meldet. Der Nachweis an S24 und iPhone ist Handprüfung.
+- **Stufe Web:** Neben
+
+### GV-08 Bilder aus Werkzeugen
+- **Inhalt:** Bilderlauf mit Schalter für die dunkle Darstellung (Nr. 521). Ein eigener Lauf erzeugt die Handbuchbilder mit festen Namen in 1920×1080 und 414×896 aus dem Demo-Konto. Handy-Bilder kommen aus dem Bilderlauf der App, drei Uhrbilder aus dem Simulator. Uhrzeit und Demo-Stand stehen dabei fest, Kartenkacheln kommen aus einer örtlichen Ablage. Im Prüfablauf steht, dass die Bilder vor jeder Hauptfassung neu entstehen (E-PV-8 Nr. 3).
+- **Hängt an:** GV-02 (Anmeldung), GV-05, GV-06
+- **Fertig, wenn:** zwei Läufe hintereinander bytegleiche Bilder der Weboberfläche liefern und die Gegenprobe aus Nr. 521 im dunklen Lauf auffällt.
+- **Stufe:** keine (Werkzeug)
+
+### GV-09 Kommentare und Fassungsgeschichte
+- **Inhalt:** Gruppe 1 aus Nr. 409: rund 500 erzählende Sätze in Kommentaren in die Gegenwart umschreiben oder streichen, nach Verzeichnis: `server/`, `tools/`, `.github/`, Apps und Uhr. Gruppe 2 (Kennungen in Zeichenketten) nur dort, wo die Zeichenkette niemanden außerhalb erreicht und kein Format daran hängt. `version.php` und `version.properties` behalten Zählregel und Nummer; Werkzeuge, die die Fassungsgeschichte ausnehmen, verlieren die Ausnahme. Die Regel „Grund ja, Nummer nein" kommt in `CLAUDE.md`, mit der Zeile „Anlass: Nr. …" der Prüfmittel als Ausnahme. Verweise auf Abschnitte der Technik bleiben hier unberührt, sie zieht GV-13 um.
+- **Hängt an:** GV-01 bis GV-08
+- **Fertig, wenn:** für Gruppe 1 der Code ohne Kommentare vorher und nachher gleich ist, für Gruppe 2 eine Liste jede geänderte Stelle nennt und die Wortsuche aus Nr. 409 null Treffer außerhalb begründeter Ausnahmen hat.
+- **Stufe:** Web, Android und Uhr je Korrektur. Apps und Uhr brauchen dafür keine eigene Auslieferung, sie gehen mit v1.0 hinaus
+
+### GV-10 Betreiberhandbuch
+- **Reihenfolge im Paket:** (a) Seite, Kettenkopie und Ankerprüfer für zwei Dokumente, (b) Inhalt verschieben und neu fassen, (c) Verweise umziehen. So ist kein Zwischenstand ohne Ziel.
+- **Inhalt:** Neues `docs/Betreiberhandbuch.md` aus Kapitel 11 und 12 des Handbuchs und dem Runbook aus `Technik.md` 13. Dazu „Was tun, wenn …" mit den zwölf Fällen aus E-PV-8 und die Vorlage der Betriebsakte. Keine Zugänge, Namen oder Adressen. Eigene Seite nach E-GV-07.
+- **Zieht nach:** `doku_lib.php`, `doku_seite.php`, `ui_hilfe_marke()`, `handbuch.py`, `anker.php`, `textprobe.py` samt Ausnahmen, Seitenliste des Bilderlaufs, die Kopie an drei Stellen (`ausliefern-lauf.yml`, `hochfahren.sh`, `lokal_einrichten.sh`).
+- **Alte Marken:** Die drei Adressen auf den gedruckten Blättern (F-GV-14) führen dauerhaft zum richtigen Abschnitt; der Ankerprüfer hält sie als Sollliste. Neu gedruckte Blätter bekommen Marken ohne Kapitelnummer; das Schlüsselblatt muss weiter auf eine Seite passen.
+- **Umfang:** höchstens 1 400 Zeilen (heute 4 083). Mehr als die angekündigten 900, weil das Runbook dazukommt; dafür sinkt die Grenze der Technik
+- **Hängt an:** GV-08
+- **Fertig, wenn:** Ankerprüfer und Handbuchprüfung beide Dokumente messen und null Verweise ohne Ziel melden und die drei alten Adressen ankommen.
+- **Stufe Web:** Neben
+
+### GV-11 Handbuch
+- **Inhalt:** Neu gefasst für NutzerInnen: Web, Uhr, Handy. Je Aufgabe ein Bild und höchstens fünf Schritte, Nachschlageteil im Anhang, Anrede Du, keine Fassungsgeschichte. `Geraete-Eingabe.md` geht darin auf. Neuer Abschnitt „Auf dem Startbildschirm ablegen", ohne Bild (E-GV-09).
+- **Umfang:** höchstens 1 500 Zeilen (heute 4 577 ohne Kapitel 11 und 12)
+- **Hängt an:** GV-10 (dieselbe Datei)
+- **Fertig, wenn:** jede Bedienhandlung des alten Handbuchs entweder im neuen steht oder in einer Streichliste mit Grund, und jeder Hilfe-Verweis ein Ziel hat.
+- **Stufe Web:** Korrektur (Verweise ziehen um)
+
+### GV-12 Installation und Selbsthosting
+- **Inhalt:** Neues `docs/Installation.md`: Voraussetzungen, Einrichten, Aktualisieren ohne Kette, eigene Kette, eigene App mit eigener Adresse, Uhr-Adresse. Namen des neuen Repos setzt Schritt 14 ein.
+- **Umfang:** höchstens 400 Zeilen
+- **Fertig, wenn:** eine leere Anlage in der Arbeitsumgebung nur nach diesem Text eingerichtet wurde.
+
+### GV-13 Technik
+- **Inhalt:** Architektur, Datenmodell, Abläufe, Sicherheit, Kette, Apps. In drei Teilen: (a) Kapitel „Zentrale Abläufe", (b) Verzeichnisstruktur und Datenmodell, (c) Rest. Jeder Teil behält eine lückenlose Gliederung, sonst ist Stufe 1 rot. Das Bedrohungsmodell bleibt eigenes Dokument und wird verlinkt. `Technik-Gliederung-alt-neu.md` entfällt am Ende.
+- **Zieht nach:** alle Verweise mit Abschnittsnummer in Code, Werkzeugen und `CLAUDE.md` (mindestens 78 nennen `Technik.md` direkt), drei davon in Texten, die die Anwendung ausgibt (`db.php`, `install.php`, `komplett_lib.php`). Rollenmatrix und Jobregister bleiben wörtlich; wandern sie, zieht ihr Prüfmittel im selben Commit mit (F-GV-15).
+- **Umfang:** höchstens 4 500 Zeilen (heute 15 771)
+- **Hängt an:** GV-09, GV-10, GV-12
+- **Fertig, wenn:** jeder Abschnitt des alten Textes in einer Zuordnung steht (übernommen, verschoben, gestrichen mit Grund) und `dokumente.py`, `jobregister.php` und die Rollenprobe grün sind.
+- **Stufe Web:** Korrektur
+
+### GV-14 Übrige Dokumente und Regeln
+- **Inhalt:** nach der Tabelle „Umfang je Dokument". Dazu die Regel für das neue Changelog (Stichpunkte) in `CLAUDE.md` und eine Liste, welche offenen Backlog-Punkte ins neue Repo mitgehen. Beides **ausgeführt** wird in Schritt 14: Dort beginnt die Changelog-Datei neu, dort ziehen die Punkte um.
+- **Hängt an:** GV-13
+- **Fertig, wenn:** Textprobe und Linkprobe ohne Befund sind, keine Grenze der Tabelle überschritten ist und die Suche nach dem alten Namen nur Stellen aus Abschnitt 4 findet.
+
+| Dokument | Heute | Ziel |
+|---|---|---|
+| `README.md`, `Was-ist-NAdoku.md` | – | neu gefasst, kurz |
+| `Design.md` | 3 883 | höchstens 1 500, ohne Fassungsgeschichte; erzeugte Tabellen bleiben |
+| `Backup-Format.md` | 2 258 | höchstens 900, nur das lesbare Format |
+| `Export-Format.md` | 970 | höchstens 500 |
+| `Lizenzen.md` | 691 | bleibt, Abschnitte 1a und 8 gehören Konzept MB |
+| `Pruefablauf.md`, `Sandbox-Setup.md` | 1 347, 656 | nur Fassungsgeschichte heraus; der Umbau der Prüfung gehört zu Schritt 14 |
+| `Bedrohungsmodell.md` | – | bleibt, nur Verweise |
+| `CLAUDE.md` | – | nur geltende Regeln, die Absätze „bis dahin" heraus |
+
+**Aus E-PV-8 abgewählt:** Design als Anhang der Technik (bleibt eigenes Dokument, Prüfmittel lesen es) und der Bildvergleich in Stufe 2 (die Bilder entstehen auf Abruf, GV-08).
+
+### GV-15 Abschluss
+- **Inhalt:** voller Prüfstand, Prüfdokument, Rahmenplan (R5, R11, R70 und R72 nachführen), Übergabe an Schritt 14: die zwei Bedingungen aus Abschnitt 5, die Dateien, die Konzept MB und die Inventur noch anfassen, und der Verweis des Schlüsselblatts auf das Altrepo. Teile der Plattformmatrix, die der Prüfstand nicht baut (Nr. 300), werden von Hand gefahren. Pull Request.
+- **Hängt an:** alle
+- **Fertig, wenn:** Prüfbericht grün, Handprüfliste höchstens 20 Punkte. Der Schritt selbst endet erst mit GV-M2.
+
+**Auslieferung:** ein Pull Request am Ende (K7). Der Schritt ist damit lang; muss vorher etwas auf Produktiv, geht es als eigener kleiner Pull Request von `main` ab.
+
+### Zuarbeiten der BetreiberIn
+
+| Nr. | Was | Vor |
+|---|---|---|
+| GV-M1 | Dem Projekt Zugriff auf `gen-em-branding` geben (nur lesen) | GV-07 |
+| GV-M2 | Produktiv-Tag mit der Reihenfolge aus Abschnitt 5 (Backup, Tag, neues Backup, Demo zurücksetzen, Einspielprobe) | Beginn von Schritt 14 |
+| GV-M3 | „Zum Startbildschirm" an S24 (Chrome, Samsung Internet, Firefox) und iPhone prüfen, auch ob der Name neben der Handy-App zur Unterscheidung genügt | Abschluss |
+| GV-M4 | Handbuch und Betreiberhandbuch gegenlesen | Abschluss |
+
+## 8. Risiken
+
+| Risiko | Gegenmittel |
+|---|---|
+| Beim Kürzen geht Wissen verloren, das nirgends sonst steht | Zuordnung je Abschnitt mit Grund (GV-11, GV-13); der alte Text bleibt in der Historie des Altrepos, das privat erhalten bleibt |
+| Ein altes Backup wird für gültig gehalten | Meldung beim Einspielen, Stand zählt es nicht mehr, Reihenfolge in Abschnitt 5 |
+| Hilfe-Verweise brechen beim Umbau der Überschriften still | Der Ankerprüfer läuft in jeder Prüfstufe und wird in GV-10 als Erstes erweitert; alte Marken auf Papier bleiben als Ziele erhalten |
+| Lange Laufzeit neben anderen Zweigen | Reihenfolge Code vor Doku; `main` vor jedem Prüfstand aufnehmen |
+| Doppelte Arbeit mit Konzept MB | Abgrenzung in Abschnitt 1; Bilder und Symbole lassen sich ohne Handarbeit austauschen |
+
+## 9. Nicht geprüft
+
+- Ob das Branding-Repo die Symbole für beide Zeichen enthält. `tools/erzeugen/logos.mjs` nennt 192, 512 und maskierbar; das Repo selbst war nicht lesbar.
+- Installation als Web-App an echten Geräten.
+- Ob sich die Zeilengrenzen halten lassen. Sie sind Setzungen; reißt eine, wird das hier begründet, nicht Inhalt weggelassen.
+- Der Vertrag Zeile für Zeile (Aufgabe von GV-03).
+- Die Mockups sind veränderte Seiten der örtlichen Anlage, kein umgesetzter Code. Gemessen wurde in Chromium.
+
+## 10. Gegenprüfung des Entwurfs
+
+Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. Je zwölf Funde, alle eingearbeitet. Ohne eigenen Testlauf: Die Aussagen stammen aus dem Quelltext.
+
+| Schwerpunkt | Gefunden von | Folge |
+|---|---|---|
+| v1.0 hätte jedes eigene Backup als zu alt abgewiesen | Opus | F-GV-11, E-GV-11, Abnahme in GV-02 |
+| Produktiv-Tag und Bedingung an Schritt 14 fehlten | Fable | Abschnitt 5, GV-M2 |
+| Neues Demo-Passwort gilt erst nach einem Reset | Opus | F-GV-12, Abschnitt 5 Punkt 4 |
+| Unverständliche Abweisung, falscher Stand „aktuell" | beide | F-GV-05, F-GV-13, GV-02 |
+| Gedruckte Blätter zeigen auf verschwindende Marken | beide | F-GV-14, GV-10 |
+| Handbuch vor Betreiberhandbuch war nicht abnehmbar | Fable | Reihenfolge getauscht |
+| Prüfmittel lesen aus den Dokumenten | Opus | F-GV-15, GV-10, GV-13 |
+| Echter Bestand wäre auf Staging gelandet | Fable | Probe jetzt in einem zweiten Konto auf Produktiv |
+| Manifest ohne Zeichenwahl und Farben | beide | E-GV-12 |
+| Plaketten: Orange und Rot sind nicht immer Warnungen | Opus | GV-04 |
+| Doku-Pakete ändern Code, Stufen fehlten, Dokumente ohne Grenze | beide | GV-09 bis GV-14 |
+
+## 11. Fortschreibung
+
+| Datum | Paket | Was geschah, Probleme, Lösung |
+|---|---|---|
+| 2026-12-31 | – | Bestand gemessen, sechs Fragen beantwortet, Mockups an der örtlichen Anlage erzeugt, Entwurf geschrieben, zweifach gegengeprüft und berichtigt |
