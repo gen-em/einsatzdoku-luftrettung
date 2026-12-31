@@ -207,8 +207,8 @@ Jedes Paket wird einzeln umgesetzt, geprüft und hier fortgeschrieben. Modell: O
 
 ### GV-07 Web-App-Manifest
 - **Inhalt:** Manifest nach E-GV-12 mit Name „NAdoku Web", Start auf der Startseite, eigenes Fenster, Symbole 192 und 512 px, dazu maskierbar. `manifest-src 'self'` in der CSP, auch für Anmeldeseite und Einrichter. Verweise in beiden Erzeugern des Seitenkopfs. Kein Service Worker. Die Symbole holt `tools/erzeugen/logos.mjs`, das diese Dateien schon als ausgelassen nennt; keine Handkopie. Lizenz- und Dateiliste ziehen nach.
-- **Zu klären in der Umsetzung:** ob alle drei Größen für beide Zeichen im Branding-Repo liegen. Fehlt etwas, geht der Bedarf dorthin zurück; gezeichnet wird hier nicht.
-- **Hängt an:** GV-M1
+- **Ausgangslage im Branding-Repo** (nachgesehen am 2026-12-31, Stand `238e561`): Für Hubschrauber und NEF liegen je `icon-192`, `icon-512`, `icon-maskable-512` und ein `site.webmanifest` vor. Dieses nennt den Namen „NAdoku", keine Startseite und Symbole in der Webwurzel. Name, Start und Pfade setzt deshalb die Anwendung, Farben und Symbole übernimmt sie.
+- **Hängt an:** nichts
 - **Fertig, wenn:** Chromium beide Manifeste ohne Fehler zur Installation anbietet und die CSP-Probe keinen neuen Verstoß meldet. Der Nachweis an S24 und iPhone ist Handprüfung.
 - **Stufe Web:** Neben
 
@@ -283,7 +283,7 @@ Jedes Paket wird einzeln umgesetzt, geprüft und hier fortgeschrieben. Modell: O
 
 | Nr. | Was | Vor |
 |---|---|---|
-| GV-M1 | Dem Projekt Zugriff auf `gen-em-branding` geben (nur lesen) | GV-07 |
+| GV-M1 | Zugriff auf `gen-em-branding`: **erledigt**, das Repo ist eingetragen und lesbar | – |
 | GV-M2 | Produktiv-Tag mit der Reihenfolge aus Abschnitt 5 (Backup, Tag, neues Backup, Demo zurücksetzen, Einspielprobe) | Beginn von Schritt 14 |
 | GV-M3 | „Zum Startbildschirm" an S24 (Chrome, Samsung Internet, Firefox) und iPhone prüfen, auch ob der Name neben der Handy-App zur Unterscheidung genügt | Abschluss |
 | GV-M4 | Handbuch und Betreiberhandbuch gegenlesen | Abschluss |
@@ -300,7 +300,6 @@ Jedes Paket wird einzeln umgesetzt, geprüft und hier fortgeschrieben. Modell: O
 
 ## 9. Nicht geprüft
 
-- Ob das Branding-Repo die Symbole für beide Zeichen enthält. `tools/erzeugen/logos.mjs` nennt 192, 512 und maskierbar; das Repo selbst war nicht lesbar.
 - Installation als Web-App an echten Geräten.
 - Ob sich die Zeilengrenzen halten lassen. Sie sind Setzungen; reißt eine, wird das hier begründet, nicht Inhalt weggelassen.
 - Der Vertrag Zeile für Zeile (Aufgabe von GV-03).
