@@ -1,15 +1,15 @@
 ---
 kuerzel: NL
 titel: Nachlauf statt voller Wiederholung (Prüfstand)
-stand: entwurf
+stand: freigegeben
 datum: 2027-01-01
 gelesen_gegen:
   einsatzdoku-luftrettung: 4f78c8d7 (Zweig von Schritt 13, Web 28.4.3)
-gehoert_zu: eigener Werkzeugschritt, Platz im Fahrplan siehe Q-NL-01
+gehoert_zu: eigener Werkzeugschritt vor Schritt 14 (Q-NL-01)
 voraussetzung: Schritt 13 und die Reparaturen Nr. 592/596 sind gemergt
 code_enthalten: nein
 pakete: [NL-01, NL-02, NL-03, NL-04, NL-05, NL-06, NL-07, NL-08]
-offene_fragen: [Q-NL-01, Q-NL-02]
+offene_fragen: []
 anlage: konzept-nl/zuordnung.json
 ---
 
@@ -19,7 +19,7 @@ anlage: konzept-nl/zuordnung.json
 
 | | |
 |---|---|
-| Stand | **Entwurf**, wartet auf Freigabe der BetreiberIn |
+| Stand | **Freigegeben** von der BetreiberIn am 2027-01-01, Bau vor Schritt 14. Beginn, sobald Schritt 13 und Nr. 592/596 auf `main` sind; dann auch die Fahrplanzeile im Rahmenplan |
 | In Arbeit | nichts |
 | Erledigt | nichts |
 | Hakt | nichts |
@@ -270,14 +270,16 @@ Ein Paket nach dem anderen. Modell: Opus. Fächerung: nur wo angegeben. Bis NL-0
 | E-NL-04 | „Zweimal hintereinander grün" entfällt | wie vor |
 | E-NL-05 | Backup-Proben auch auf MySQL 8.4 | wie vor |
 | E-NL-06 | Wechselnde Ergebnisse werden nicht zum Hinweis herabgestuft; die Ursache muss belegt sein | wie vor |
-| E-NL-07 | Eine Datei ohne Eintrag zählt wie Servercode | Vorschlag, mit der Freigabe |
-| E-NL-08 | `android/` und `watch/` zählen wie Servercode | Vorschlag, mit der Freigabe |
-| E-NL-09 | Alles bezieht sich auf einen Grundlauf, Nachläufe erben nicht voneinander | Vorschlag, mit der Freigabe |
-| E-NL-10 | Ein Grundlauf gilt höchstens sieben Tage und nur in derselben Umgebung | Vorschlag, mit der Freigabe |
-| E-NL-11 | Jeder Grundlauf und jeder Nachlauf wird mit seinem Bericht committet, auch ein roter | Vorschlag, mit der Freigabe |
-| E-NL-12 | Beide Läufe bauen die örtliche Testanlage neu auf; ihr bisheriger Bestand geht dabei verloren. Betroffen ist nur die Arbeitsumgebung, nie Staging oder Produktiv | Vorschlag, mit der Freigabe |
+| E-NL-07 | Eine Datei ohne Eintrag zählt wie Servercode | mit der Freigabe, 2027-01-01 |
+| E-NL-08 | `android/` und `watch/` zählen wie Servercode | mit der Freigabe, 2027-01-01 |
+| E-NL-09 | Alles bezieht sich auf einen Grundlauf, Nachläufe erben nicht voneinander | mit der Freigabe, 2027-01-01 |
+| E-NL-10 | Ein Grundlauf gilt höchstens sieben Tage und nur in derselben Umgebung | mit der Freigabe, 2027-01-01 |
+| E-NL-11 | Jeder Grundlauf und jeder Nachlauf wird mit seinem Bericht committet, auch ein roter | mit der Freigabe, 2027-01-01 |
+| E-NL-12 | Beide Läufe bauen die örtliche Testanlage neu auf; ihr bisheriger Bestand geht dabei verloren. Betroffen ist nur die Arbeitsumgebung, nie Staging oder Produktiv | mit der Freigabe, 2027-01-01 |
 
-## 10. Offene Fragen an die BetreiberIn
+## 10. Fragen an die BetreiberIn (beantwortet am 2027-01-01)
+
+Q-NL-01: **vor Schritt 14**, auf der Karte gewählt. Q-NL-02: **ja**, als Empfehlung mit der Freigabe vorgelegt, ohne Einwand; bis zum Beginn von NL-02 änderbar.
 
 | Nr. | Frage | Empfehlung |
 |---|---|---|
