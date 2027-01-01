@@ -87,8 +87,8 @@ if (!$u) { json_out(['error' => 'konto'], 404); }
 $email = (string)$u['email'];
 
 $b = api_rumpf();
-/* Das Token — oder, fuer das ERSTE Anlegen, die Anlegemarke der Sitzung
- * (Nr. 392, E-BR5-08). Ersetzen verlangt immer das Passwort. */
+/* Das Token — oder, fuer das ERSTE Anlegen, die Anlegemarke der
+ * Sitzung. Ersetzen verlangt immer das Passwort. */
 $perMarke = anlege_nachweis_json($userId, (string)($b['token'] ?? ''), 'rueckweg');
 if ($perMarke && !empty($b['ersetzen'])) {
     json_out(['error' => 'passwort', 'meldung' => 'Bitte das Passwort eingeben.'], 403);

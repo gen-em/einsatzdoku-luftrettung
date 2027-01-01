@@ -298,10 +298,10 @@ def main() -> int:
         dienstart[d["kennung"]] = d["dienst"]["art"]
     for pfad in dateien:
         b = json.loads(pfad.read_text("utf-8"))
-        # AUCH RUHE-SEGMENTE. Sie tragen seit dem Umbau den Rueckweg, und
-        # genau dort lief der Rueckflug mit 346 km/h -- unbemerkt, weil die
-        # Pruefung nur Einsaetze ansah. Eine Pruefung, die die Haelfte der
-        # Spuren auslaesst, prueft die Haelfte.
+        # AUCH RUHE-SEGMENTE. Sie tragen den Rueckweg, und genau dort lief
+        # der Rueckflug mit 346 km/h -- unbemerkt, weil die Pruefung nur
+        # Einsaetze ansah. Eine Pruefung, die die Haelfte der Spuren
+        # auslaesst, prueft die Haelfte.
         spuren_je_ref.setdefault(b["client_ref"], []).extend(b["track"]["points"])
         art_je_ref[b["client_ref"]] = dienstart[pfad.parent.name]
 

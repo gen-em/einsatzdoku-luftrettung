@@ -114,10 +114,11 @@ function import_commit(array $b, int $userId): never
 {
     $tage      = is_array($b['days'] ?? null) ? $b['days'] : [];
     $einsaetze = is_array($b['missions'] ?? null) ? $b['missions'] : [];
-    /* DIE BLÄTTER DES STANDBUCHS (KA-06b-3): nur mit der Weiche im Browser
-     * an; geschrieben in DERSELBEN Transaktion, nach den Einsätzen. Ein
+    /* DIE BLÄTTER DES STANDBUCHS: nur mit der Weiche im Browser an;
+     * geschrieben in DERSELBEN Transaktion, nach den Einsätzen. Ein
      * übersprungener Einsatz (Dublette) darf seinen Zähler nicht heben —
-     * dann 409 `uebersprungen`, und der Browser sendet ohne ihn noch einmal. */
+     * dann 409 `uebersprungen`, und der Browser sendet ohne ihn noch
+     * einmal. */
     require_once __DIR__ . '/../standbuch_lib.php';
     $blaetter = sb_blaetter_lesen($b['blaetter'] ?? null);
     if (is_string($blaetter)) { json_out(['error' => 'payload', 'feld' => $blaetter], 400); }
@@ -132,7 +133,7 @@ function import_commit(array $b, int $userId): never
      * stehen, weil sie im Aufbau der Wertelisten unten dutzendfach vorkommen
      * und eine Umbenennung nur Laerm erzeugen wuerde.
      *
-     * Der Unterschied zu frueher: Sie melden jetzt, WARUM sie etwas verwerfen. */
+     * Sie melden, WARUM sie etwas verwerfen. */
     $pruef = new Pruefliste();
 
     $txt  = fn ($v, int $max) => pruef_text($v, $max, 'Feld', $pruef);
@@ -215,19 +216,18 @@ function import_commit(array $b, int $userId): never
          * als eine, die jemand bewusst vornimmt.
          *
          * Der Modus 'insert' legt nur dann an, wenn es zu diesem Datum noch
-         * KEINEN offenen Diensttag gibt. Das frueher noetige
-         * `ON DUPLICATE KEY UPDATE` ist mit dem Tagesschluessel entfallen — es
-         * gibt keinen Schluesselkonflikt mehr, auf den es reagieren koennte,
-         * und ein blindes INSERT wuerde bei einem Doppelklick zwei Dienste
-         * anlegen.
+         * KEINEN offenen Diensttag gibt. Ein `ON DUPLICATE KEY UPDATE` waere
+         * wirkungslos — es gibt keinen Schluesselkonflikt, auf den es
+         * reagieren koennte, und ein blindes INSERT wuerde bei einem
+         * Doppelklick zwei Dienste anlegen.
          *
-         * EIN TAG IM PAPIERKORB WIRD NICHT ZURUECKGEHOLT (D1). Frueher stand
-         * hier deleted_at = NULL: Ein Import legte einen bewusst geloeschten
-         * Diensttag stillschweigend wieder an, samt seiner alten Angaben. Das
-         * Loeschen war eine bewusste Handlung; sie durch eine Nebenwirkung
-         * rueckgaengig zu machen, ist eine Ueberraschung — und eine, die
-         * niemand sieht. Solche Tage werden uebersprungen und in der Meldung
-         * genannt. */
+         * EIN TAG IM PAPIERKORB WIRD NICHT ZURUECKGEHOLT (D1). Mit
+         * deleted_at = NULL an dieser Stelle legte ein Import einen bewusst
+         * geloeschten Diensttag stillschweigend wieder an, samt seiner alten
+         * Angaben. Das Loeschen war eine bewusste Handlung; sie durch eine
+         * Nebenwirkung rueckgaengig zu machen, ist eine Ueberraschung — und
+         * eine, die niemand sieht. Solche Tage werden uebersprungen und in
+         * der Meldung genannt. */
         $tageNeu = 0; $tageGeaendert = 0;
 
         // Tage im Papierkorb einmal vorab feststellen, statt je Zeile zu fragen.
@@ -313,9 +313,9 @@ function import_commit(array $b, int $userId): never
         // Die zusaetzlichen Felder haengen hinten an. Profile,
         // die sie nicht liefern, schreiben dort NULL beziehungsweise 0 — das
         // entspricht dem Zustand vor dieser Version.
-        /* `final` ist jetzt ein Platzhalter, kein Literal.
-         * Es stand hier als `1` — ein nicht abgeschlossener Einsatz kam damit
-         * abgeschlossen zurueck, obwohl die Exportdatei die Spalte fuehrt. */
+        /* `final` ist ein Platzhalter, kein Literal. Es stand hier als `1` —
+         * ein nicht abgeschlossener Einsatz kam damit abgeschlossen zurueck,
+         * obwohl die Exportdatei die Spalte fuehrt. */
         /* SPALTEN AUS DEM REGISTER, Zweck
          * `import_neu`. ZWEI WERTE SIND FEST: `uhr_gesperrt` ist 1 (ein
          * importierter Einsatz gilt wie ein von Hand angelegter) und `origin`
@@ -401,12 +401,13 @@ function import_commit(array $b, int $userId): never
 
         /* URSACHEN GETRENNT ZAEHLEN.
          *
-         * Bisher fielen VIER voellig verschiedene Gruende in einen einzigen
-         * Zaehler: ungueltiges Datum, von der NutzerIn selbst gewaehltes
-         * Ueberspringen, nicht umrechenbare Uhrzeit und "gehoert jemand
-         * anderem". Wer 40 uebersprungene Einsaetze sieht, kann daraus nicht
-         * erkennen, ob das gut ist (alles schon da) oder schlecht (alles
-         * kaputt) — und genau diese Unterscheidung braucht er. */
+         * VIER voellig verschiedene Gruende gehoeren nicht in einen
+         * einzigen Zaehler: ungueltiges Datum, von der NutzerIn selbst
+         * gewaehltes Ueberspringen, nicht umrechenbare Uhrzeit und "gehoert
+         * jemand anderem". Wer 40 uebersprungene Einsaetze sieht, kann
+         * daraus nicht erkennen, ob das gut ist (alles schon da) oder
+         * schlecht (alles kaputt) — und genau diese Unterscheidung braucht
+         * er. */
         $grund = ['datum' => 0, 'uhrzeit' => 0, 'auswahl' => 0,
                   'fremd_oder_geloescht' => 0, 'ohne_diensttag' => 0];
 
@@ -470,10 +471,10 @@ function import_commit(array $b, int $userId): never
             if ($startedAt === null) { $grund['uhrzeit']++; $uebersprungen++; continue; }
 
             // Chiffretext nur formal pruefen — der Inhalt geht den Server
-            // nichts an. Grenzen jetzt aus validate_lib.php (40…60000), damit
-            // alle vier Schreibwege denselben Massstab haben; hier galt bisher
-            // 20 als Untergrenze, im Formular 16 — beide unterhalb dessen, was
-            // ein AES-GCM-Chiffretext ueberhaupt sein kann.
+            // nichts an. Grenzen aus validate_lib.php (40…60000), damit alle
+            // vier Schreibwege denselben Massstab haben; eine kleinere
+            // Untergrenze laege unterhalb dessen, was ein AES-GCM-Chiffretext
+            // ueberhaupt sein kann.
             $blob = pruef_pat_blob($m['pat_blob'] ?? null, 'pat_blob', $pruef);
 
             /* ENDZEIT UND ABSCHLUSS: WEGGELASSEN IST NICHT LEER.
@@ -538,12 +539,13 @@ function import_commit(array $b, int $userId): never
                 'bw_unit'        => $txt($m['bw_unit'] ?? null, 120),
                 'bw_info'        => $txt($m['bw_info'] ?? null, 190),
                 'other_ema'      => $txt($m['other_ema'] ?? null, 190),
-                /* `notes` NIMMT DIESER ENDPUNKT NICHT MEHR ENTGEGEN.
-                 * Der Text steht im `pat_blob` daneben, den der Browser
+                /* `notes` NIMMT DIESER ENDPUNKT NICHT ENTGEGEN. Der Text
+                 * steht im `pat_blob` daneben, den der Browser
                  * verschluesselt liefert. Waere die Spalte hier geblieben,
                  * koennte eine Nutzlast sie weiter im Klartext fuellen — der
                  * Import waere dann das Loch, das das Formular gerade
-                 * geschlossen hat, und zwar eines, das niemandem auffiele. */
+                 * geschlossen hat, und zwar eines, das niemandem auffiele.
+                 * */
                 /* Etappe 2. Beide ENUM-Spalten werden gegen ihre
                  * Werteliste geprueft: Ein unbekannter Wert wird zu NULL statt
                  * die Zeile mit einem Datenbankfehler scheitern zu lassen — die
@@ -568,8 +570,8 @@ function import_commit(array $b, int $userId): never
 
                 /* ZUGEHOERIGKEIT DIREKT PRUEFEN.
                  *
-                 * Frueher wurde sie aus der Zahl der geaenderten Zeilen
-                 * erschlossen — und die Datenbank liefert die Zahl der
+                 * Aus der Zahl der geaenderten Zeilen laesst sie sich nicht
+                 * erschliessen — die Datenbank liefert die Zahl der
                  * GEAENDERTEN, nicht der getroffenen Zeilen. Wer alle Werte auf
                  * das setzt, was schon dasteht, bekommt null zurueck. Daraus
                  * schloss der Code "gehoert jemand anderem" und uebersprang den
@@ -634,7 +636,7 @@ function import_commit(array $b, int $userId): never
              * aufgehoben. Nennt die Datei dagegen eine Besatzung, gilt ihre. */
             if ($mCrew) { einsatz_besatzung_ersetzen($pdo, $id, $mCrew); }
 
-            // Der Diensttag muss den Einsatz umschliessen (JSON-Vertrag 4.4).
+            // Der Diensttag muss den Einsatz umschliessen (JSON-Vertrag 2.1).
             dt_zeitraum_fortschreiben($pdo, $dayId, $startedAt, $endedAt);
 
             /* ---- Phasen ---------------------------------------------------
@@ -650,16 +652,16 @@ function import_commit(array $b, int $userId): never
             $phasen = is_array($m['phases'] ?? null) ? $m['phases'] : [];
             $gesetzt = [];
             if ($phasen) {
-                /* KEINE ENTDOPPELUNG MEHR.
+                /* KEINE ENTDOPPELUNG.
                  *
-                 * Frueher wurde die zweite Zeile mit derselben Phasennummer
+                 * Eine zweite Zeile mit derselben Phasennummer wird nicht
                  * verworfen. Das widerspricht dem JSON-Vertrag: Mehrfache
                  * Eintraege sind ausdruecklich erlaubt, weil eine erneut
                  * gesetzte Phase eine KORREKTUR ist und damit eine
-                 * Information. Der Uhr-Weg speichert sie, dieser Weg warf sie
-                 * weg — dieselben Daten ergaben je nach Weg einen anderen
-                 * Bestand, und ein Rueckimport der eigenen Exporte verlor
-                 * stillschweigend Zeilen.
+                 * Information. Der Uhr-Weg speichert sie, dieser Weg warf
+                 * sie weg — dieselben Daten ergaben je nach Weg einen
+                 * anderen Bestand, und ein Rueckimport der eigenen Exporte
+                 * verlor stillschweigend Zeilen.
                  *
                  * Statt der Entdoppelung begrenzt jetzt LIMIT_PHASEN die
                  * Menge. Sie ist bewusst hoch (500) — sie schuetzt vor einer
@@ -795,7 +797,7 @@ try {
 
     $action = (string)($b['action'] ?? '');
     if ($action === 'commit') {
-        /* DIE MENGENGRENZE (seit Web 24.13.0, KA-05, F-KA-10): ein anlegender Weg. */
+        /* DIE MENGENGRENZE: ein anlegender Weg. */
         require_once __DIR__ . '/../konten_einstellungen_lib.php';
         if (($voll = konto_anlegen_pruefen($userId)) !== null) {
             json_out(['error' => 'kontingent', 'grund' => $voll], 507);

@@ -208,11 +208,12 @@ try {
       try { await fn(); return null; } catch (e) { return e.message; }
     }
     const nameA = 'spuren/0001.edbak', nameB = 'spuren/0002.edbak';
-    /* DIE NUMMERN WERDEN ABGELEITET, NICHT ABGEZAEHLT. Hier standen 2 und 3;
-       das stimmte, solange vor den Spurteilen genau EIN Teil lag. Seit der
-       Kopf und die Eintragsteile davorstehen, waere es falsch — und zwar
-       ausgerechnet so, dass die Probe weiter gruen bliebe: Wer eine falsche
-       Nummer einsetzt, bekommt ja gerade den erwarteten Fehlschlag. */
+    /* DIE NUMMERN WERDEN ABGELEITET, NICHT ABGEZAEHLT. Feste Zahlen wie 2
+       und 3 stimmen nur, solange vor den Spurteilen genau EIN Teil liegt.
+       Seit der Kopf und die Eintragsteile davorstehen, waere es falsch —
+       und zwar ausgerechnet so, dass die Probe weiter gruen bliebe: Wer
+       eine falsche Nummer einsetzt, bekommt ja gerade den erwarteten
+       Fehlschlag. */
     const nrVon = (name) => teile.findIndex(t => t.name === name) + 1;
     const nrA = nrVon(nameA), nrB = nrVon(nameB);
     berichte.vertauscht = await scheitert(() => EdCrypto.openTeilJson(

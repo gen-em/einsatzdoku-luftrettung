@@ -116,12 +116,12 @@ ui_seite_start(['titel' => 'Zustimmung nötig']);
             'plakette' => $alt !== null
                 ? ui_plakette('neue Fassung', ['ton' => 'orange', 'schlicht' => true])
                 : ui_plakette('neu', ['ton' => 'blau'])]); ?>
-          <?php /* DER STAND DER NEUEN FASSUNG STEHT NICHT MEHR HIER, sondern
-                   im Satz am Haekchen (`rt_haken_satz()`). Er stand bis Web
-                   20.22.1 an beiden Stellen — zwei Zeilen auseinander
-                   dieselbe Zahl, einmal als Auskunft und einmal als Teil der
-                   Erklaerung. Geblieben ist, was NUR hier steht: welche
-                   Fassung bisher angenommen war. */ ?>
+          <?php /* DER STAND DER NEUEN FASSUNG STEHT NICHT HIER, sondern im
+                   Satz am Haekchen (`rt_haken_satz()`). An beiden Stellen
+                   stuende zwei Zeilen auseinander dieselbe Zahl, einmal als
+                   Auskunft und einmal als Teil der Erklaerung. Hier steht,
+                   was NUR hierher gehoert: welche Fassung zuletzt angenommen
+                   war. */ ?>
           <p class="feld-hinweis">
             <?php if ($alt !== null): ?>
               Bisher angenommen: Fassung vom

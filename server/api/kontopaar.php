@@ -14,8 +14,8 @@ require_once __DIR__ . '/../ratelimit_lib.php';
  *        oeffentlich  SPKI in Base64 (ECDH, P-256) — darf jeder kennen
  *        privat       PKCS8 unter dem INHALTSSCHLÜSSEL (`edk2:`)
  *        token        das Anmelde-Token: der Nachweis des Passworts — leer,
- *                     wenn die Sitzung eine Anlegemarke traegt (Nr. 392)
- *     -> 200 {ok:true} · 400 paar · 403 passwort · 409 vorhanden|migration
+ *                     wenn die Sitzung eine Anlegemarke traegt -> 200
+ *     {ok:true} · 400 paar · 403 passwort · 409 vorhanden|migration
  *        · 429 gesperrt
  *
  *   {aktion:'abweichung'}
@@ -117,8 +117,8 @@ $st = $pdo->prepare('SELECT id FROM users WHERE id = ?');
 $st->execute([$userId]);
 $u = $st->fetch(PDO::FETCH_ASSOC);
 if (!$u) { json_out(['error' => 'konto'], 404); }
-/* Das Token — oder, fuer das ERSTE Anlegen, die Anlegemarke der Sitzung
- * (Nr. 392, E-BR5-08). Ein vorhandenes Paar ersetzt ohnehin keiner der beiden
+/* Das Token — oder, fuer das ERSTE Anlegen, die Anlegemarke der
+ * Sitzung. Ein vorhandenes Paar ersetzt ohnehin keiner der beiden
  * (`kp_ablegen()`, unten). */
 $perMarke = anlege_nachweis_json($userId, (string)($b['token'] ?? ''), 'kontopaar');
 

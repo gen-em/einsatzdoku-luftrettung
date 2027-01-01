@@ -69,7 +69,7 @@ if (version_compare(PHP_VERSION, PLATTFORM_PHP_MIN, '<')) {
 // config.php, die es hier noch nicht gibt. Deshalb die abhaengigkeitsfreie
 // email_lib.php, dieselbe Fassung wie im Rest der Anwendung.
 require_once __DIR__ . '/email_lib.php';
-require_once __DIR__ . '/eingabe_lib.php';   // post_text() — laedt nichts (Nr. 355)
+require_once __DIR__ . '/eingabe_lib.php';   // post_text() — laedt nichts
 
 /* DER NAME DIESER INSTALLATION. `instanz_lib.php` laedt
  * selbst nichts und laeuft deshalb auch hier, vor der Ersteinrichtung — es
@@ -110,10 +110,10 @@ $schemaPath = __DIR__ . '/schema.sql';
 
 /* Sitzung des Einrichters wie die der Anwendung absichern.
  *
- * Hier stand ein blankes session_start(). Die Anwendung setzt an ihrer
- * Sitzung seit jeher httponly/secure/SameSite — der Einrichter nicht, obwohl
- * er das Datenbank-Passwort im Formular fuehrt und die Sitzung das
- * Formular-Token traegt.
+ * Ein blankes session_start() genuegt hier nicht. Die Anwendung
+ * setzt an ihrer Sitzung httponly/secure/SameSite — der
+ * Einrichter nicht, obwohl er das Datenbank-Passwort im Formular
+ * fuehrt und die Sitzung das Formular-Token traegt.
  *
  * use_strict_mode zusaetzlich: Ohne das uebernimmt PHP eine Sitzungskennung,
  * die der Browser mitbringt, auch wenn es sie nie vergeben hat. Wer eine
@@ -323,9 +323,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      * Scheiterte die Einrichtung nach dem Schema, standen die Tabellen, und
      * der naechste Versuch brach am ersten `CREATE` ab, mit einer Meldung,
      * die in jedem Fall „eine leere Datenbank verwenden" riet — auch beim
-     * ersten Fehlschlag, der mit der Datenbank nichts zu tun hatte.
-     * Jetzt steht die Frage vor dem ersten `CREATE`, mit der Zahl; und die
-     * zwei Schritte danach melden je ihren eigenen Satz. */
+     * ersten Fehlschlag, der mit der Datenbank nichts zu tun hatte. Deshalb
+     * steht die Frage vor dem ersten `CREATE`, mit der Zahl; und die zwei
+     * Schritte danach melden je ihren eigenen Satz. */
     if (!$errors && $pdo !== null) {
         try {
             $vorhanden = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
@@ -344,19 +344,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Schema einspielen
     if (!$errors && $pdo !== null) {
         try {
-            /* HIER STAND EIN HAEKCHEN "Vorhandene Tabellen vorher loeschen"
-             * (D9). Es ist ersatzlos entfallen.
-             *
-             * Es war die einzige Stelle im ganzen Projekt, an der ein
-             * unangemeldeter Aufruf jede Tabelle der Datenbank haette leeren
-             * koennen — abgesichert durch nichts als die Annahme, dass diese
-             * Seite nur einmal und nur von der BetreiberIn aufgerufen wird.
-             *
-             * Ersetzt wurde es NICHT durch eine Sicherheitsabfrage, sondern
-             * gestrichen: Im Betrieb wird es nicht gebraucht. Wer eine
+            /* KEIN HAEKCHEN „Vorhandene Tabellen loeschen": Ein unangemeldeter
+             * Aufruf koennte damit jede Tabelle der Datenbank leeren. Wer eine
              * Datenbank mit Altbestand neu einrichten will, legt eine leere
-             * Datenbank an oder leert die vorhandene mit dem Werkzeug seines
-             * Hosters — beides bewusste Handlungen an der richtigen Stelle. */
+             * an oder leert die vorhandene mit dem Werkzeug seines Hosters. */
             run_sql_file($pdo, $schemaPath);
         } catch (Throwable $ex) {
             $errors[] = 'Beim Anlegen der Tabellen ist ein Fehler aufgetreten: '
@@ -382,13 +373,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              * Der Weg zurueck fuehrte ueber die Datenbank. */
             /* JETZT MIT TRANSAKTIONSKLAMMER.
              *
-             * Hier standen zwei `INSERT` ohne Klammer, und das war die
-             * gefaehrlichste der vier Token-Stellen: Ein Abbruch zwischen
-             * beiden hinterliess ein Konto ohne Weg hinein — anmelden ging
-             * nicht (kein Passwort gesetzt), und der Einrichter lief nicht
-             * mehr, weil `install.lock` steht. Eine Installation, aus der
-             * man sich beim Einrichten selbst ausgesperrt hat; der Weg
-             * zurueck fuehrte ueber die Datenbank.
+             * Zwei `INSERT` ohne Klammer waeren hier gefaehrlich: Ein
+             * Abbruch zwischen beiden hinterliesse ein Konto ohne Weg
+             * hinein — anmelden ging nicht (kein Passwort gesetzt), und
+             * der Einrichter lief nicht mehr, weil `install.lock` steht.
+             * Eine Installation, aus der man sich beim Einrichten selbst
+             * ausgesperrt hat; der Weg zurueck fuehrte ueber die
+             * Datenbank.
              *
              * DIE EIGENE VERBINDUNG WIRD UEBERGEBEN. `konto_lib.php` faellt
              * ohne `$pdo` auf `db()` zurueck, und `db()` verlangt

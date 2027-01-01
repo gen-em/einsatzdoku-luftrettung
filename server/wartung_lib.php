@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/instanz_lib.php';   // nur fuer INSTANZ_KURZ_VORGABE — die Datei laedt nichts
 
 /**
@@ -160,20 +160,19 @@ const WARTUNG_RETRY_S = 300;
  *                        Was danach geschieht, entscheidet login.php selbst:
  *                        Admin weiter, alles andere sofort
  *                        wieder abgemeldet und auf die Wartungsseite.
- *   auth_salt.php        OHNE DIESE ZEILE IST login.php NUTZLOS. Die
- *                        Anmeldeseite kaeme waehrend der
- *                        Wartung, aber das Formular liesse sich nicht
- *                        abschicken: Der Browser holt zuerst das Salt und
- *                        die Rundenzahlen von hier, und ohne sie leitet er
- *                        kein Token ab. Der Endpunkt laedt `db.php` und
- *                        liegt nicht unter `/api/`, bekam also die
- *                        HTML-Wartungsseite — `login.php` las daraus
- *                        „Anmeldung derzeit nicht möglich" und blieb
- *                        stehen. Damit war der Rueckweg, den diese Liste
- *                        oeffnen soll, in Wahrheit zu; das Handbuch (12.3)
- *                        versprach ihn trotzdem. Das Risiko ist kein neues:
- *                        `login.php` liest dieselbe Tabelle und steht seit
- *                        jeher hier.
+ *   auth_salt.php OHNE DIESE ZEILE IST login.php NUTZLOS. Die Anmeldeseite
+ *                        kaeme waehrend der Wartung, aber das Formular
+ *                        liesse sich nicht abschicken: Der Browser holt
+ *                        zuerst das Salt und die Rundenzahlen von hier,
+ *                        und ohne sie leitet er kein Token ab. Der
+ *                        Endpunkt laedt `db.php` und liegt nicht unter
+ *                        `/api/`, bekam also die HTML-Wartungsseite —
+ *                        `login.php` las daraus „Anmeldung derzeit nicht
+ *                        möglich" und blieb stehen. Damit war der
+ *                        Rueckweg, den diese Liste oeffnen soll, in
+ *                        Wahrheit zu; das Handbuch (12.3) versprach ihn
+ *                        trotzdem. Das Risiko ist kein neues: `login.php`
+ *                        liest dieselbe Tabelle und steht hier.
  *   logout.php           wer drin ist, muss auch wieder hinaus.
  *   install.php          hat mit `install.lock` seine eigene Sperre.
  *
@@ -202,19 +201,19 @@ const WARTUNG_AUSNAHMEN = [
      * zeigen den Balken. */
     'admin_komplettsicherung.php',
     'admin_sicherungsziele.php',
-    /* SEIT SR-07: die Bestaetigung des frischen Codes.
-     * Die Schluesselgriffe und das Blatt oben liegen im Wartungsmodus offen
-     * und verlangen einen frischen Code; ohne diese Zeile fuehrte ihr Umweg
-     * auf eine 503 — derselbe Griff ins Leere wie beim Schluesselblatt. Ein
-     * Konto ohne Verwaltungsrolle kommt in der Wartung ohnehin nicht herein
+    /* Die Bestaetigung des frischen Codes. Die Schluesselgriffe und das
+     * Blatt oben liegen im Wartungsmodus offen und verlangen einen frischen
+     * Code; ohne diese Zeile fuehrte ihr Umweg auf eine 503 — derselbe
+     * Griff ins Leere wie beim Schluesselblatt. Ein Konto ohne
+     * Verwaltungsrolle kommt in der Wartung ohnehin nicht herein
      * (`login.php`). */
     'zweitfaktor.php',
-    /* SEIT SR-04: der Notzugang der einzigen
-     * BetreiberIn. Im Wartungsmodus steht sie, die den Zweitfaktor verloren
-     * hat, am haeufigsten davor — nach einem Deploy ist die Wartung an, bis
-     * `update.php` gelaufen ist, und dafuer muss sie hinein. Die Seite meldet
-     * niemanden an; sie schaltet nur den Faktor ab, und die Anmeldung danach
-     * laesst in der Wartung ohnehin nur Verwaltungsrollen herein. */
+    /* Der Notzugang der einzigen BetreiberIn. Im Wartungsmodus steht sie,
+     * die den Zweitfaktor verloren hat, am haeufigsten davor — nach einem
+     * Deploy ist die Wartung an, bis `update.php` gelaufen ist, und dafuer
+     * muss sie hinein. Die Seite meldet niemanden an; sie schaltet nur den
+     * Faktor ab, und die Anmeldung danach laesst in der Wartung ohnehin nur
+     * Verwaltungsrollen herein. */
     'zweitfaktor_notweg.php',
     'update.php',
     'wiederherstellen.php',
@@ -302,7 +301,7 @@ function wartung_einschalten(string $von): bool
 {
     if (wartung_aktiv()) { return true; }
     /* DER NAME WIRD MITGESCHRIEBEN, WEIL DIE SEITE IHN SPAETER NICHT MEHR
-     * HOLEN KANN. Seit dem Instanznamen koennte die Wartungsseite
+     * HOLEN KANN. Sonst koennte die Wartungsseite
      * „Gen-EM NAdoku" zeigen, waehrend die Installation „BW-Doku" heisst —
      * ausgerechnet auf der Seite, die Fremde zu sehen bekommen. Ihn dort
      * nachzuschlagen geht aber nicht: Diese Seite ist ohne Datenbank gebaut,
@@ -459,14 +458,13 @@ function wartung_antwort_json(): never
  * statische Datei und laeuft nicht durch PHP.
  *
  * DAS LOGO IST DER HUBSCHRAUBER, die Vorbelegung der Installation
- * (`LOGO_STANDARD_VORGABE`). `logo_stamm()` faellt aus (Datenbank). Bis
- * Schritt 26 warf die Seite hier eine Muenze zwischen Hubschrauber und NEF;
- * die Regeln der Produktmarke (Branding-Repo, `Produktmarken.md`, Regel 9)
- * erlauben je Gegenstand ein Zeichen, aber „nie einen Wechsel bei jedem
- * Seitenaufruf" — und ein Neuladen der Wartungsseite ist einer. Wer ein
- * eigenes Logo oder das NEF eingestellt hat, sieht waehrend der Wartung den
- * Hubschrauber; das ist der Preis dafuer, dass diese Seite ohne Datenbank
- * auskommt.
+ * (`LOGO_STANDARD_VORGABE`). `logo_stamm()` faellt aus (Datenbank). Kein
+ * Muenzwurf zwischen Hubschrauber und NEF: Die Regeln der Produktmarke
+ * (Branding-Repo, `Produktmarken.md`, Regel 9) erlauben je Gegenstand ein
+ * Zeichen, aber „nie einen Wechsel bei jedem Seitenaufruf" — und ein
+ * Neuladen der Wartungsseite ist einer. Wer ein eigenes Logo oder das NEF
+ * eingestellt hat, sieht waehrend der Wartung den Hubschrauber; das ist der
+ * Preis dafuer, dass diese Seite ohne Datenbank auskommt.
  *
  * KEIN SKRIPT auf dieser Seite. Sie soll auch dann stehen, wenn die
  * Skriptdateien gerade zur Haelfte hochgeladen sind.
@@ -506,8 +504,9 @@ const STOERUNG_WARNSYMBOL = '<svg class="symbol symbol-gross" viewBox="0 0 24 24
  * kann nicht wissen, welcher Teil seiner Woerter ein Verweis sein soll.
  *
  * KEIN NEUER BAUSTEIN (Design.md 9): `.rahmen`, `.rahmen-lesespalte`,
- * `.inhalt`, `.text` sind dieselben wie bisher, das Markup ist woertlich
- * das der Wartungsseite. Diese Funktion verschiebt es, sie erfindet nichts.
+ * `.inhalt`, `.text` sind die der Anwendung, das Markup ist woertlich
+ * das der Wartungsseite. Diese Funktion verschiebt es, sie erfindet
+ * nichts.
  */
 function stoerung_seite_html(string $titel, string $innen): string
 {
@@ -1029,14 +1028,13 @@ function ueberlast_seite_html(): string
  *
  * GEFUNDEN AM 16.09.2026 von `tools/proben/verbindung/`, und zwar nebenbei:
  * Zwanzig Uploads desselben Geraets auf denselben Diensttag, gleichzeitig
- * abgeschickt, ergaben **zwoelfmal HTTP 500** — Ursache
- * `SQLSTATE[40001] 1213 Deadlock found when trying to get lock; try
- * restarting transaction`, an zwei Stellen: dem `UPDATE days` in
- * `dt_zeitraum_fortschreiben()` und dem `INSERT ... ON DUPLICATE KEY` auf
- * `missions` in `ingest.php`. Die Messung zu SR-05 (29.09.2026) fand eine
- * dritte: `UPDATE devices SET last_seen`. Alle Uploads eines Diensttags fassen dieselbe
- * `days`-Zeile an; InnoDB bricht dann eine der beteiligten Transaktionen ab,
- * um den Kreis zu loesen.
+ * abgeschickt, ergaben **zwoelfmal HTTP 500** — Ursache `SQLSTATE[40001]
+ * 1213 Deadlock found when trying to get lock; try restarting transaction`,
+ * an zwei Stellen: dem `UPDATE days` in `dt_zeitraum_fortschreiben()` und
+ * dem `INSERT ... ON DUPLICATE KEY` auf `missions` in `ingest.php`. Die
+ * Messung fand eine dritte: `UPDATE devices SET last_seen`. Alle Uploads
+ * eines Diensttags fassen dieselbe `days`-Zeile an; InnoDB bricht dann eine
+ * der beteiligten Transaktionen ab, um den Kreis zu loesen.
  *
  * DAS IST DERSELBE FEHLER WIE 1040/1203, nur eine Ebene hoeher: Die Anfrage
  * ist nicht kaputt, sie ist zu frueh. Die Fehlermeldung von InnoDB sagt es
@@ -1091,11 +1089,10 @@ function gedraengel_erkannt(Throwable $ex): bool
  * Datei und Zeile, ist dort ein Engpass, und den findet man durch Zaehlen
  * gleicher Zeilen, nicht durch Nachschlagen von Kennungen.
  *
- * RUECKFALL UND NICHT `system_melden()`: Die Anfrage
- * haengt gerade an einer Sperre; ein weiterer Schreibzugriff in derselben
- * Lage ist das Letzte, was sie braucht. Die Kennung, die
- * `system_rueckfall()` seither jeder Zeile gibt, schadet nicht — nach ihr
- * fragt nur niemand.
+ * RUECKFALL UND NICHT `system_melden()`: Die Anfrage haengt gerade an
+ * einer Sperre; ein weiterer Schreibzugriff in derselben Lage ist das
+ * Letzte, was sie braucht. Die Kennung, die `system_rueckfall()` jeder
+ * Zeile gibt, schadet nicht — nach ihr fragt nur niemand.
  */
 function gedraengel_vermerken(Throwable $ex, string $bereich): void
 {
@@ -1110,9 +1107,9 @@ function gedraengel_vermerken(Throwable $ex, string $bereich): void
  * wartet auf die Antwort.
  *
  * DIE EINE STELLE FUER DIESES WARTEN (Registerzeile Z33): Ein `usleep()`
- * ausserhalb von `ratelimit_lib.php` war bis dahin ausgeschlossen, weil jede
- * verzoegerte ANTWORT dort hingehoert (`rate_gleiche_dauer()`). Dies ist
- * keine — es wartet auf die Datenbank, nicht auf die Uhr eines Angreifers.
+ * gehoert sonst nur in `ratelimit_lib.php`, weil jede verzoegerte ANTWORT
+ * dort hingehoert (`rate_gleiche_dauer()`). Dies ist keine — es wartet auf
+ * die Datenbank, nicht auf die Uhr eines Angreifers.
  */
 function gedraengel_abstand(): void
 {

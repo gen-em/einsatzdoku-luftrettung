@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * E-Mail-Adressen: eine Schreibweise, eine Pruefung.
  *
@@ -51,9 +51,9 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  *
  * strtolower und nicht mb_strtolower: Der Teil vor dem @ ist laut Norm
  * gross-/kleinschreibungsempfindlich, der Teil danach nicht. Wir schreiben
- * trotzdem alles klein — das tut das Browser-Skript seit jeher und die
- * Datenbank vergleicht ohnehin so. Eine Umwandlung nach Unicode-Regeln waere
- * hier riskanter als hilfreich: Sie ist sprachabhaengig (das tuerkische I) und
+ * trotzdem alles klein — das tut das Browser-Skript und die Datenbank
+ * vergleicht ohnehin so. Eine Umwandlung nach Unicode-Regeln waere hier
+ * riskanter als hilfreich: Sie ist sprachabhaengig (das tuerkische I) und
  * koennte zwei Adressen zusammenfallen lassen, die es nicht sollen.
  */
 function email_normalisieren(?string $roh): string

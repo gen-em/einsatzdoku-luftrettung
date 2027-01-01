@@ -1,5 +1,6 @@
-// Netzprobe — beantwortet F-S5-11: Laesst der Connect-IQ-Simulator einen
-// makeWebRequest gegen http://127.0.0.1:8080 zu, oder verlangt er TLS?
+// Netzprobe — beantwortet die Frage: Laesst der Connect-IQ-Simulator
+// einen makeWebRequest gegen http://127.0.0.1:8080 zu, oder verlangt er
+// TLS?
 //
 // Sie stellt EINE Anfrage an pair.php und zeigt den Ruecklaufcode gross an.
 // Der Beleg liegt aber nicht auf dem Display, sondern im Zugriffsprotokoll

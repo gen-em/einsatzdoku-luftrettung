@@ -1,12 +1,11 @@
 /* assets/umdatieren.js — der Versatz einer Umdatierung im Standbuch
  * ===========================================================================
  *
- * WOZU (06e, F-KA-129, V-KA-05). Wer das Datum eines Diensttags ändert
- * (`diensttag_datum.php`), verschiebt alle Klartextzeiten des Tages. Die
- * Hüllen der Fassung 2 tragen ihre Zeit absolut; der Browser nimmt sie nur
- * an, wenn Klartextzeit − Hüllenzeit dem Versatz `d` im Standbuch gleicht.
- * Bis Web 25.x schrieb diesen Versatz niemand, und jede Hülle eines
- * umdatierten Tages scheiterte an `zeit`.
+ * WOZU . Wer das Datum eines Diensttags ändert (`diensttag_datum.php`),
+ * verschiebt alle Klartextzeiten des Tages. Die Hüllen der Fassung 2
+ * tragen ihre Zeit absolut; der Browser nimmt sie nur an, wenn
+ * Klartextzeit − Hüllenzeit dem Versatz `d` im Standbuch gleicht. Ohne
+ * diesen Versatz scheiterte jede Hülle eines umdatierten Tages an `zeit`.
  *
  * BELEGT VOM BROWSER, NICHT BEHAUPTET VOM SERVER. Sonst könnte, wer den
  * Server beschreibt, Zeiten verschieben, und das Standbuch sähe es nicht:

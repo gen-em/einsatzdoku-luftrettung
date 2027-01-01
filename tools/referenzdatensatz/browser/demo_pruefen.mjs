@@ -7,22 +7,21 @@
  *   2. Als Demo-Konto anmelden, geschützte Angaben lesen
  *   3. Absichtlich verändern: Einsatz löschen, Stammdatum ändern
  *   4. ZURÜCKSETZEN (Adminbereich) und nachsehen, ob alles wieder da ist
- *   5. Konto-Identität: E-Mail und Passwort müssen abgewiesen werden
- *   S. Die Spurfälle (Nr. 500, Konzept RD): Tage und Einsätze mit Spuren
+ *   5. Konto-Identität: E-Mail und Passwort müssen abgewiesen werden S.
+ *   Die Spurfälle: Tage und Einsätze mit Spuren
  *      der Stufe 2 und 3 zeichnen eine Linie; Schneiden und Zurücknehmen am
- *      Übungssegment der Stufe 2 (P-S11-30); Zurücknehmen eines Schnitts auf
- *      Stufe 1 geht, eines auf Stufe 2 nicht (F-RD-22); der Wartungslauf gibt
- *      dem Demo-Konto nichts (Nr. 459); ein Zeitraum lässt sich löschen —
- *      vor dem Reset, der alles zurückholt
+ *      Übungssegment der Stufe 2; Zurücknehmen eines Schnitts auf Stufe 1
+ *      geht, eines auf Stufe 2 nicht; der Wartungslauf gibt dem Demo-Konto
+ *      nichts; ein Zeitraum lässt sich löschen — vor dem Reset, der alles
+ *      zurückholt
  *
  * Aufruf: node demo_pruefen.mjs [basis] [schritte]
  *   schritte: Kommaliste aus anlegen,lesen,veraendern,spurfaelle,reset,sperren
  *
  * DIE SOLLZAHLEN KOMMEN AUS DER FIXTURE (`server/demo/fixture.json.gz`,
- * oder DEMO_FIXTURE): Diensttage, Einsätze und Ruhesegmente ohne Papierkorb,
- * dazu die im Papierkorb. Bis RD-07 standen hier 83 / 15 / 95 — der Bestand
- * vor dem Demo-Ausbau —, und die Probe war gegen jede spätere Fixture rot,
- * während ihre Anleitung „0 Befunde" sagte (Konzept RD, F-RD-26).
+ * oder DEMO_FIXTURE): Diensttage, Einsätze und Ruhesegmente ohne
+ * Papierkorb, dazu die im Papierkorb. Die Zahlen gehören zur Fixture; wer
+ * sie ändert, zieht sie hier nach.
  *
  * „NICHT GEMESSEN" IST EIN REGULAERER AUSGANG, und die Schlusszeile nennt ihn
  * mit Grund: Es gibt schon ein Demo-Konto (dann fehlt der Knopf „anlegen"),
@@ -69,12 +68,12 @@ const SOLL = {
 
 /* KARTENKACHELN SIND KEIN KONSOLENFEHLER DIESER ANWENDUNG.
  *
- * Der Prüfstand hat keinen Weg ins Netz; jede Kachel scheitert. Früher
- * wurde am TEXT der Konsolenmeldung gefiltert — der trägt die Adresse aber
- * nicht immer: Nach mehreren Versuchen meldet Chromium nur noch
- * `Failed to load resource: net::ERR_TOO_MANY_RETRIES`, ohne zu sagen,
- * WELCHE Quelle. Ein Lauf stand deshalb auf „1 Konsolenfehler" und damit auf
- * Rückgabewert 1, obwohl keine Zeile der Anwendung etwas damit zu tun hatte.
+ * Der Prüfstand hat keinen Weg ins Netz; jede Kachel scheitert. Nicht am
+ * TEXT der Konsolenmeldung filtern — der trägt die Adresse nicht immer: Nach
+ * mehreren Versuchen meldet Chromium nur noch `Failed to load resource:
+ * net::ERR_TOO_MANY_RETRIES`, ohne zu sagen, WELCHE Quelle. Ein Lauf stünde
+ * deshalb auf „1 Konsolenfehler" und damit auf Rückgabewert 1, obwohl keine
+ * Zeile der Anwendung etwas damit zu tun hatte.
  *
  * Gefiltert wird jetzt mit BELEG statt auf Verdacht: Die Adressen der
  * gescheiterten Anfragen werden mitgeschrieben, und eine Meldung ohne Adresse
@@ -125,10 +124,11 @@ const ergebnis = { basis, schritte, pruefungen: 0, befunde, konsolenfehler: kons
  *   „Das Demo-Konto wird gerade sehr häufig genutzt und ist vorübergehend
  *    gesperrt — wieder ab 21:55 Uhr."
  *
- * Früher las das niemand. `anmelden()` gab `false` zurück, die Erwartung
- * meldete „Anmeldung als Demo gescheitert", und der Abschnitt lief auf einer
- * Anmeldeseite weiter, bis irgendein Locator in eine Zeitgrenze rannte. Aus
- * einer wirksamen Schutzmassnahme wurde so ein Stapel roter Zeilen.
+ * Auch das wird gelesen. `anmelden()` gab `false` zurück, die Erwartung
+ * meldete „Anmeldung als Demo gescheitert", und der Abschnitt lief auf
+ * einer Anmeldeseite weiter, bis irgendein Locator in eine Zeitgrenze
+ * rannte. Aus einer wirksamen Schutzmassnahme wurde so ein Stapel roter
+ * Zeilen.
  *
  * Dieselbe Falle hat `umstellungslauf.mjs` bekommen und dort
  * dieselbe Lösung: Der Grund wird gelesen und der Abschnitt als **nicht
@@ -176,7 +176,7 @@ async function anmeldenOderBremse(mail, pw, erwartungen, was) {
   if (bremseBis) {
     nichtGemessen += erwartungen;
     melde(`${was}: NICHT GEMESSEN — die Mengenbremse des Demo-Kontos greift `
-        + `(wieder ab ${bremseBis} Uhr, E-P1-20). ${erwartungen} Erwartungen `
+        + `(wieder ab ${bremseBis} Uhr). ${erwartungen} Erwartungen `
         + `übersprungen. Das ist kein Befund: Die Bremse tut, was sie soll.`);
     return false;
   }
@@ -194,14 +194,13 @@ async function rueckfragen(hoechstens = 3) {
 
 /** Kennzahlen des Demo-Kontos auslesen.
  *
- * SEIT WEB 24.9.0 AUS ZWEI SEITEN (Konzept OF, E-OF-71, OF-09): Bestand und
- * Papierkorb stehen als zwei Zeilen in der Karte „Konten" der Statusseite,
- * Konto und „Letzter Reset" in der Karte „Demo-Konto" unter Installation.
- * `admin_demo.php`, wo bis dahin alles stand, leitet nur noch um. Die
- * Schluessel des Ergebnisses bleiben dieselben, damit die Erwartungen unten
- * unveraendert gelten. Gelesen wird `textContent`: Die Statuskarten sind
- * zugeklappt, und `innerText` eines nicht gezeichneten Inhalts haengt am
- * Motor. */
+ * AUS ZWEI SEITEN: Bestand und Papierkorb stehen als zwei Zeilen in der
+ * Karte „Konten" der Statusseite, Konto und „Letzter Reset" in der Karte
+ * „Demo-Konto" unter Installation. `admin_demo.php`leitet nur um. Die
+ * Schluessel des Ergebnisses bleiben dieselben, damit die Erwartungen
+ * unten unveraendert gelten. Gelesen wird `textContent`: Die Statuskarten
+ * sind zugeklappt, und `innerText` eines nicht gezeichneten Inhalts
+ * haengt am Motor. */
 async function zustand() {
   const aus = {};
   await seite.goto(`${basis}/betrieb_status.php`, { waitUntil: 'domcontentloaded' });
@@ -268,8 +267,8 @@ async function zustand() {
    * Riegel nicht, also lief genau der Lauf durch, gegen den er geschrieben
    * wurde. Ein Riegel, der bei Unklarheit durchlaesst, ist keiner.
    *
-   * Jetzt gilt: Wer nicht POSITIV feststellen kann, dass hier nichts
-   * kaputtgeht, bricht ab. */
+   * Deshalb gilt: Wer nicht POSITIV feststellen kann, dass hier
+   * nichts kaputtgeht, bricht ab. */
   const abbruch = (grund) => {
     console.error(`\nABBRUCH. ${grund}\n`
       + `Dieses Skript würde im Konto ${demo} einen Einsatz löschen und die\n`
@@ -308,9 +307,9 @@ async function zustand() {
 // ---- 1. Anlegen ---------------------------------------------------------
 if (schritte.includes('anlegen')) {
   pruefe(await anmelden(admin, adminPw), 'Anmeldung als Administration gescheitert');
-  /* SEIT WEB 24.6 stehen die Knöpfe in der Karte „Demo-Konto" unter
-     Installation (Konzept OF, E-OF-46); `zustand()` liest Statusseite und
-     Installation (E-OF-71). Erst den Zustand, dann die Seite der Knöpfe. */
+  /* Die Knöpfe stehen in der Karte „Demo-Konto" unter Installation;
+     `zustand()` liest Statusseite und Installation. Erst den
+     Zustand, dann die Seite der Knöpfe. */
   /* Die Zeile „Demo-Konto · Bestand" gibt es nur mit Demo-Konto; die Zeile
      „Konto" der Installation steht immer da („noch keines angelegt"). */
   const schonDa = ((await zustand())['diensttage'] || '') !== '';
@@ -378,10 +377,9 @@ if (schritte.includes('lesen')) {
   await seite.waitForTimeout(2500);
   /* DAS SCHLOSS IST EIN SVG, KEIN EMOJI.
    *
-   * Hier stand `/diagnose\s*🔒\s*\n(.+)/i` — die Beschriftung, dann das
-   * Schloss-Emoji, dann der Wert. `dtGeschuetzt()` in `einsatz.php` setzt das
-   * Schloss heute über `edSymbol('schloss', …)` als `<svg>`, und `innerText`
-   * liefert dafür NICHTS. Der Ausdruck fand nie etwas, und die Probe meldete
+   * `dtGeschuetzt()` in `einsatz.php` setzt das Schloss heute über
+   * `edSymbol('schloss', …)` als `<svg>`, und `innerText` liefert dafür
+   * NICHTS. Der Ausdruck fand nie etwas, und die Probe meldete
    * „Schlüsselmaterial passt nicht zum Chiffretext" — an einer Stelle, an der
    * der Klartext gut lesbar dasteht. Eine Probe, die eine Gestaltungsfrage
    * für eine Krypto-Aussage hält, sendet den nächsten Leser in die falsche
@@ -440,10 +438,10 @@ if (schritte.includes('veraendern')) {
   }
 }
 
-// ---- S. Die Spurfälle (Nr. 500, Konzept RD) ------------------------------
-/* GESUCHT WIRD UEBER DEN INHALT (`api/day.php`), nicht ueber Kennungen —
- * wie im Bilderlauf. Was der Bestand nicht traegt, ist ein Befund: Die
- * Fixture soll jeden Fall haben (Nr. 500). */
+// ---- S. Die Spurfälle ------------------------------
+/* GESUCHT WIRD UEBER DEN INHALT (`api/day.php`), nicht ueber Kennungen
+ * — wie im Bilderlauf. Was der Bestand nicht traegt, ist ein Befund:
+ * Die Fixture soll jeden Fall haben. */
 if (schritte.includes('spurfaelle')) {
   if (await anmeldenOderBremse(demo, demoPw, 0, 'Abschnitt S (Spurfälle)')) {
   await seite.goto(`${basis}/index.php`, { waitUntil: 'domcontentloaded' });
@@ -480,8 +478,8 @@ if (schritte.includes('spurfaelle')) {
   const e3 = einsaetze.find((x) => misStufe(x) === 3 && x.m.rea_n > 0) || einsaetze.find((x) => misStufe(x) === 3);
   if (e3) { const k = await linien(`einsatz.php?id=${e3.m.id}`); pruefe(k > 0, `Einsatz ${e3.m.id} (Stufe 3) ohne Linie (${k})`); melde(`Einsatz ${e3.m.id} auf Stufe 3: ${k} Linien`); }
 
-  /* Schneiden und Zuruecknehmen am Uebungssegment der Stufe 2 (P-S11-30):
-     ein Segment der Stufe 2 ohne Schnitt, mindestens 60 Minuten lang. */
+  /* Schneiden und Zuruecknehmen am Uebungssegment der Stufe 2: ein
+     Segment der Stufe 2 ohne Schnitt, mindestens 60 Minuten lang. */
   const ueb = segmente.find((x) => segStufe(x) === 2 && !(x.r.schnitte || []).length
                                 && x.r.bis_ts - x.r.von_ts >= 3600);
   pruefe(!!ueb, 'Kein Übungssegment der Stufe 2 ohne Schnitt im Bestand');
@@ -516,8 +514,8 @@ if (schritte.includes('spurfaelle')) {
     } else { pruefe(false, 'Nach dem Schnitt kein „Schnitt zurücknehmen" an der Zeile'); }
   }
 
-  /* Zuruecknehmen: Schnitt auf Stufe 1 geht (F-RD-14), auf Stufe 2 nicht
-     (F-RD-22, 409 verdichtet). */
+  /* Zuruecknehmen: Schnitt auf Stufe 1 geht, auf Stufe 2 nicht (409
+     verdichtet). */
   for (const [st, soll] of [[2, /zusammengefasst/], [1, /zurückgenommen/]]) {
     const x = segmente.find((y) => segStufe(y) === st && (y.r.schnitte || []).some((c) => c.mission_id != null)
                                  && y.r.bis_ts != null && y.r.bis_ts - y.r.von_ts > 3600);
@@ -570,8 +568,8 @@ if (schritte.includes('spurfaelle')) {
     melde(`Zeitraum löschen: ${t.slice(0, 70)}`);
   }
 
-  /* Der Wartungslauf gibt dem Demo-Konto nichts (Nr. 459) — gefragt am
-     ECHTEN Endpunkt; `?roh` umgeht den Platzhalter dieses Skripts. */
+  /* Der Wartungslauf gibt dem Demo-Konto nichts — gefragt am ECHTEN
+     Endpunkt; `?roh` umgeht den Platzhalter dieses Skripts. */
   const w = await seite.evaluate(async () => {
     const r = await EdApi.postJson('api/wartungslauf.php?roh=1', { aktion: 'liste' });
     return { ok: r.ok, n: ((r.daten || {}).spuren || []).length };
@@ -593,12 +591,11 @@ if (schritte.includes('reset')) {
   await seite.waitForTimeout(700);
   /* DER KNOPF HEISST „Zurücksetzen", NICHT „Auf Standard zurücksetzen".
    *
-   * Hier stand der lange Text, und `hasText` fand nichts. Die Erwartung
-   * meldete daraufhin richtig „Knopf fehlt" — und der Zweig darunter wurde
-   * ÜBERSPRUNGEN. Der Lauf setzte also nie zurück, verglich danach die
-   * unveränderten Zahlen gegen den Sollstand und meldete drei weitere rote
-   * Zeilen. Sichtbar war das nur daran, dass der Papierkorb des Demo-Kontos
-   * mit jedem Lauf um einen Eintrag wuchs.
+   * Die Erwartung meldete daraufhin richtig „Knopf fehlt" — und der Zweig
+   * darunter wurde ÜBERSPRUNGEN. Der Lauf setzte also nie zurück, verglich
+   * danach die unveränderten Zahlen gegen den Sollstand und meldete drei
+   * weitere rote Zeilen. Sichtbar war das nur daran, dass der Papierkorb
+   * des Demo-Kontos mit jedem Lauf um einen Eintrag wuchs.
    *
    * Gegriffen wird jetzt am `form`-Attribut (`f-demo-reset`) und nicht am
    * Text: Der Knopf steht ausserhalb seines Formulars und ist darüber
@@ -659,12 +656,10 @@ if (schritte.includes('sperren')) {
   await seite.waitForTimeout(1200);
   /* DAS FORMULAR HEISST `pfform`, UND SEIN KNOPF STEHT DARIN.
    *
-   * Hier stand `seite.locator('form').filter({ has: … }).locator('button')`
-   * — „irgendein Knopf in irgendeinem Formular, das ein E-Mail-Feld
-   * enthält". Das trifft auf der Anmeldeseite genauso zu wie im Profil, und
-   * genau dort landete der Lauf, sobald die Mengenbremse die Anmeldung
-   * abgewiesen hatte. Er klickte dann dreissig Sekunden lang ins Leere und
-   * starb an einer Zeitgrenze, statt den Grund zu nennen.
+   * Das trifft auf der Anmeldeseite genauso zu wie im Profil, und genau
+   * dort landete der Lauf, sobald die Mengenbremse die Anmeldung abgewiesen
+   * hatte. Er klickte dann dreissig Sekunden lang ins Leere und starb an
+   * einer Zeitgrenze, statt den Grund zu nennen.
    *
    * Gegriffen wird jetzt am `id` des Profilformulars. Fehlt es, ist das ein
    * eigener Befund und kein Zeitablauf — eine Probe soll sagen, was sie

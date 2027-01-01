@@ -11,8 +11,8 @@ require_once __DIR__ . '/session_lib.php';
  * Inhaltsschluessel). Eine reine Weiterleitung per Kopfzeile fuehrt nie
  * JavaScript aus, deshalb wird dafuer eine kurze Seite ausgeliefert.
  *
- * Diese Datei ist nur noch der Einstieg — den zweiten Weg (Ablauf der Frist in
- * auth_guard.php) hatte man frueher leicht uebersehen, weil die Loesung
- * ausschliesslich hier stand.
+ * Diese Datei ist nur der Einstieg — stuende die Loesung
+ * ausschliesslich hier, uebersaehe man den zweiten Weg (Ablauf der
+ * Frist in auth_guard.php) leicht.
  */
 session_beenden('abgemeldet');

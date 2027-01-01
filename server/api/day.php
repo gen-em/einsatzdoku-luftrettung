@@ -80,10 +80,10 @@ try {
         }
         /* Leer heisst leer — "0" heisst "0".
          *
-         * Hier stand der Kurzschlussoperator ?:, der auf WAHRHEITSWERT
-         * prueft. Die Zeichenkette "0" ist in PHP unwahr, ebenso wie "".
-         * Ein Feld, in dem genau eine Null steht, wurde damit zu NULL —
-         * beim Speichern verschwunden, ohne Meldung.
+         * Der Kurzschlussoperator ?: waere hier falsch, er prueft auf
+         * WAHRHEITSWERT. Die Zeichenkette "0" ist in PHP unwahr, ebenso
+         * wie "". Ein Feld, in dem genau eine Null steht, wurde damit
+         * zu NULL — beim Speichern verschwunden, ohne Meldung.
          *
          * Betroffen war nicht nur ein Besatzungsname (den es geben mag oder
          * nicht): $trim gilt fuer ALLE Felder des Diensttags, auch die Notiz.
@@ -349,15 +349,15 @@ try {
 
     /* SPURPUNKTE GEBUENDELT HOLEN, NICHT JE EINSATZ EINZELN.
      *
-     * Hier stand eine vorbereitete Abfrage, die in zwei Schleifen je Einsatz
-     * und je Ruhesegment erneut ausgefuehrt wurde. Ein Diensttag mit acht
-     * Einsaetzen und den zugehoerigen Ruhezeiten kam so auf ueber ein Dutzend
-     * Abfragen fuer eine Ansicht, die beim Blaettern durch die Tage bei JEDEM
-     * Tageswechsel neu laedt.
+     * Eine vorbereitete Abfrage in zwei Schleifen liefe je Einsatz und je
+     * Ruhesegment erneut. Ein Diensttag mit acht Einsaetzen und den
+     * zugehoerigen Ruhezeiten kam so auf ueber ein Dutzend Abfragen fuer eine
+     * Ansicht, die beim Blaettern durch die Tage bei JEDEM Tageswechsel neu
+     * laedt.
      *
-     * api/export_data.php loest dieselbe Aufgabe seit jeher gebuendelt und
-     * hat den Weg im Kommentar vermerkt. Er stand nur dort — deshalb liegt
-     * die Funktion jetzt in db.php.
+     * api/export_data.php loest dieselbe Aufgabe gebuendelt und hat den
+     * Weg im Kommentar vermerkt. Er stand nur dort — deshalb liegt die
+     * Funktion jetzt in db.php.
      *
      * Die Reihenfolge innerhalb eines Besitzers kommt weiterhin aus dem SQL
      * (ORDER BY owner_id, seq); die Zuordnung im Speicher aendert sie nicht.
@@ -388,7 +388,7 @@ try {
      * ohnehin gemeinsam vorliegen und entschluesselt sie dort, wo der Server es
      * gar nicht koennte. */
     /* DIE SPALTEN AUS DEM REGISTER, Zweck `tag` — keine Handliste
-     * von zehn Spalten; die Zaehlung (Z18) schluege zu Recht an. */
+     * von zehn Spalten; die Zaehlung schluege zu Recht an. */
     $st = db()->prepare('SELECT ' . mf_spalten_sql('tag') . $spaltenSql . '
                          FROM missions WHERE user_id = ? AND day_id = ? AND deleted_at IS NULL
                          ORDER BY started_at');
@@ -452,11 +452,9 @@ try {
             'start_src'  => $m['start_src'] !== null ? (string)$m['start_src'] : null,
         ];
         /* Die Spalten aus 'day_col' stehen unter ihrem eigenen Namen in der
-         * Antwort — bisher hiessen sie dort schon 'winch', 'bergwacht' und
-         * 'secondary', der Vertrag bleibt fuer sie also unveraendert.
-         * Ein Feldname, der einen der festen Schluessel oben doppelt belegen
-         * wuerde, faellt sofort auf: Die Tagestabelle zeigte dann Unsinn.
-         * Deshalb hier keine stille Umbenennung. */
+         * Antwort. Ein Feldname, der einen der festen Schluessel oben
+         * doppelt belegen wuerde, faellt sofort auf: Die Tagestabelle
+         * zeigte dann Unsinn. Deshalb hier keine stille Umbenennung. */
         foreach ($tagesSpalten as $dc) {
             $w = $m[$dc['col']] ?? null;
             $zeile[$dc['col']] = $dc['art'] === 'check'
@@ -499,11 +497,11 @@ try {
      *
      * Das ist die Linie der ganzen Anwendung: Der Server rechnet in die
      * App-Zeitzone (`fmt_local()`), der Browser zeigt nur an. Die
-     * Einsatztabelle bekommt seit jeher `start_hhmm`; hier stand zuerst die
-     * rohe UTC-Zeichenkette, und der Browser rechnete mit `new Date(...)` in
-     * SEINE Zone um. Das geht auf jedem Rechner gut, dessen Zone zufaellig
-     * die der Anwendung ist — im Container ist sie UTC, und der Schnitt griff
-     * zwei Stunden daneben und nahm null Punkte mit.
+     * Einsatztabelle bekommt `start_hhmm`; aus der rohen UTC-Zeichenkette
+     * rechnete der Browser mit `new Date(...)` in SEINE Zone um. Das geht
+     * auf jedem Rechner gut, dessen Zone zufaellig die der Anwendung ist —
+     * im Container ist sie UTC, und der Schnitt griff zwei Stunden daneben
+     * und nahm null Punkte mit.
      *
      * `von_ts`/`bis_ts` kommen als Epochensekunden dazu. Die braucht die
      * Zeitleiste, um Laengen auszurechnen; sie ist reine Geometrie und

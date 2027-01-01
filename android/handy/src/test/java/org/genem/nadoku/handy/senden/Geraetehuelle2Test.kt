@@ -195,8 +195,8 @@ class Geraetehuelle2Test {
 
     /**
      * Drei Einsatzhüllen des Handys aus dem Block `einsaetze`, aus Phasen bis
-     * zur Hülle: die mit Zähler 2 und die beiden der Übergabe (E-KA-64), deren
-     * Zähler eine Unix-Sekunde ist.
+     * zur Hülle: die mit Zähler 2 und die beiden der Übergabe, deren Zähler
+     * eine Unix-Sekunde ist.
      */
     @Test fun einsatzhuellenAusPhasen() {
         val ref = "m-20261111-0004"
@@ -235,11 +235,11 @@ class Geraetehuelle2Test {
     }
 
     /**
-     * `Z_s` wird je Hülle beim Absender BESTELLT und nicht aufbewahrt (seit
-     * KA-06f): eine Vereinbarung je Hülle, auch bei demselben Konto. Und es
-     * ist das `Z_s` DIESES Absenders, das in die Hülle eingeht — ein
-     * Absender, der unter fremdem `spk` mit eigenem Schlüssel rechnet, baut
-     * eine Hülle, die unter keinem der beiden aufgeht.
+     * `Z_s` wird je Hülle beim Absender BESTELLT und nicht aufbewahrt: eine
+     * Vereinbarung je Hülle, auch bei demselben Konto. Und es ist das `Z_s`
+     * DIESES Absenders, das in die Hülle eingeht — ein Absender, der unter
+     * fremdem `spk` mit eigenem Schlüssel rechnet, baut eine Hülle, die
+     * unter keinem der beiden aufgeht.
      */
     @Test fun zsJeHuelleVomAbsender() {
         val geraet = SoftwareAbsender.erzeugen()
@@ -273,8 +273,8 @@ class Geraetehuelle2Test {
             v.getJSONObject("geraete").getJSONObject("uhr").getString("sid_hex") to paar("uhr").spk,
             v.getJSONObject("geraete").getJSONObject("handy").getString("sid_hex") to paar("handy").spk,
         )
-        // Seit KA-07 scheitert jede Störung, auch die Hülle der Fassung 1 (am
-        // Kennbyte); den Merker `verlangt2` hat die Referenz nicht mehr.
+        // Jede Störung scheitert, auch die Hülle der Fassung 1 (am Kennbyte);
+        // den Merker `verlangt2` hat die Referenz nicht.
         val stoerungen = liste("stoerungen")
         assertEquals(14, stoerungen.size)
         for (s in stoerungen) {

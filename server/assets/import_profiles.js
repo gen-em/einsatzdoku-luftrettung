@@ -202,9 +202,9 @@
         'diensttag': { target: 'day', parse: ['trim', 'dateIso'], required: true },
         'diensttag_id': { target: null },                // kontospezifisch, s. einsatz_id
         'datum': { target: 'einsatzdatum', parse: ['trim', 'dateIso'] },
-        /* Aeltere Kopfzeile. Zeigt auf dasselbe Ziel, damit frühere
-           Exportdateien lesbar bleiben — dieselbe Regel wie bei 'site_desc'
-           weiter unten. */
+        /* Aeltere Kopfzeile. Zeigt auf dasselbe Ziel, damit ältere
+           Exportdateien lesbar bleiben — dieselbe Regel wie bei
+           'site_desc' weiter unten. */
         'flugtag': { target: 'day', parse: ['trim', 'dateIso'] },
         'uhrzeit_ortszeit': { target: 'alarm', parse: ['timeHHMM'], required: true },
         // Herkunft und Bearbeitungsstatus beschreiben, wie ein Datensatz IN
@@ -269,8 +269,8 @@
         'pat_start_lon': { target: 'pat.start.lon', parse: ['dezimal'], sensitive: true },
 
         'transport_dest': { target: 'transport_dest', parse: ['trim', 'max:190'] },
-        // Alte Kopfzeile aus frueheren Exporten. Zeigt auf dasselbe Ziel wie
-        // 'pat_ort_beschreibung', damit frühere Dateien lesbar bleiben.
+        // Alte Kopfzeile aus aelteren Exporten. Zeigt auf dasselbe Ziel wie
+        // 'pat_ort_beschreibung', damit ältere Dateien lesbar bleiben.
         'site_desc': { target: 'pat.site_desc', parse: ['trim', 'max:190'], sensitive: true },
         'schockraum': { target: 'schockraum', parse: ['boolJN'] },
         'secondary': { target: 'secondary', parse: ['boolJN'] },
@@ -406,9 +406,10 @@
             // Rettungsmittel und Standort sind Stammdaten und werden oben auf
             // der Seite ausgewaehlt — eine Bezeichnung aus der Datei wuerde sonst
             // stillschweigend neue Stammdaten anlegen.
-            /* 'Hubschrauber' ist die aeltere Kopfzeile, 'Rettungsmittel'
-               die neutrale. Beide bleiben eingetragen, damit
-               frühere Exportdateien lesbar bleiben. */
+            /* 'Hubschrauber' ist die aeltere Kopfzeile,
+               'Rettungsmittel' die neutrale. Beide bleiben
+               eingetragen, damit ältere Exportdateien lesbar
+               bleiben. */
             'Hubschrauber': { target: null },
             'Rettungsmittel': { target: null },
             'Standort': { target: null },
@@ -447,9 +448,9 @@
             'Weitere Rettungsmittel': { target: 'resources', parse: ['dashLeer', 'trim', 'splitList', 'maxEach:120'] },
             'Höhe Einsatzort (m)': { target: 'site_ele_m', parse: ['dashLeer', 'ganzzahl'] },
             /* Kilometer sind aus dem Track gerechnet. Ohne Track waere ein
-               uebernommener Wert nicht nachvollziehbar — deshalb verworfen.
-               'Flugkilometer' ist die aeltere Kopfzeile und bleibt
-               eingetragen, damit frühere Dateien erkannt werden. */
+               uebernommener Wert nicht nachvollziehbar — deshalb
+               verworfen. 'Flugkilometer' ist die aeltere Kopfzeile und
+               bleibt eingetragen, damit ältere Dateien erkannt werden. */
             'Flugkilometer': { target: null },
             'Kilometer': { target: null },
             // Ebenfalls in den pat-Block, siehe oben.

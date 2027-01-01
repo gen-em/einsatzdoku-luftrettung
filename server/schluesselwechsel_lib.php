@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DER WECHSEL DES SERVERSCHLÜSSELS — der Job, der umhüllt
  * ===========================================================================
@@ -34,8 +34,8 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  *
  * — und als siebter Zweck der Komplett-Stand, der mit dem ROHEN Schlüssel
  * versiegelt ist. Er wird NICHT umgehüllt: Ein Stand ist eine
- * Momentaufnahme, ein frischer unter dem neuen ersetzt das Umhüllen alter, und
- * die Aufbewahrung räumt die alten wie bisher. Ein frischer Stand ist dafür
+ * Momentaufnahme, ein frischer unter dem neuen ersetzt das Umhüllen alter,
+ * und die Aufbewahrung räumt die alten. Ein frischer Stand ist dafür
  * Abschlussbedingung (`sw_bedingungen()`). Wer einen Zweck dazunimmt, trägt
  * ihn hier ein; die Schlüsselwechselprobe zählt `sk_versiegeln(` gegen diese
  * Liste.
@@ -318,12 +318,12 @@ const SW_RANG = ['verloren' => 6, 'alt' => 5, 'spaeter' => 4, 'umgehuellt' => 3,
 /**
  * Ein versiegelter Wert: neu versiegeln und NACHWEISEN, bevor er ersetzt wird.
  *
- * BESTEHT ER DEN NACHWEIS NICHT, WIRFT SIE. Bis Web
- * 21.12.0 gab sie `null` zurück, und die Aufrufer nannten das Stück
- * `verloren` — „mit keinem der beiden zu öffnen". Das war falsch: Es öffnet
- * mit dem bisherigen und bleibt unangetastet unter ihm. Jetzt landet es bei
- * den Stücken, die beim Umhüllen scheitern: genannt, mit Grund, Bedingung 1
- * bleibt zu, und das nächste Häppchen versucht es wieder.
+ * BESTEHT ER DEN NACHWEIS NICHT, WIRFT SIE. Mit `null` als Rückgabe
+ * nennten die Aufrufer das Stück `verloren` — „mit keinem der beiden zu
+ * öffnen". Das war falsch: Es öffnet mit dem bisherigen und bleibt
+ * unangetastet unter ihm. Deshalb landet es bei den Stücken, die beim
+ * Umhüllen scheitern: genannt, mit Grund, Bedingung 1 bleibt zu, und das
+ * nächste Häppchen versucht es wieder.
  */
 function sw_umsiegeln(string $klar, string $zweck): string
 {
@@ -735,9 +735,9 @@ function sw_stueck_name(string $zweck, string $schluessel): string
 /* ---- Das Häppchen -------------------------------------------------------- */
 
 /**
- * Gehört der Zustand zum Schlüsselpaar, das jetzt in `config.php` steht?
- * Ein Zustand aus einem eingespielten Dump oder von einem früheren
- * Handeintrag kann zu einem anderen gehören.
+ * Gehört der Zustand zum Schlüsselpaar, das jetzt in `config.php`
+ * steht? Ein Zustand aus einem eingespielten Dump oder von einem
+ * alten Handeintrag kann zu einem anderen gehören.
  */
 function sw_zustand_passt(array $z, array $sk): bool
 {
@@ -947,10 +947,9 @@ function sw_haeppchen(PDO $pdo, array &$z, callable $zeitLinks): array
                     system_melden('schluesselwechsel', $name . ' ließ sich nicht umhüllen', $ex);
                 }
                 /* Der Grund geht auf die Karte „Schlüssel des Servers" —
-                 * bereinigt wie der Jobfehler (Nr. 357, F-SR-87): eine
-                 * PDOException truege sonst den Datenbanknamen, ein
-                 * TypeError Pfade. Die Ausnahme selbst steht darueber im
-                 * Reiter System. */
+                 * bereinigt wie der Jobfehler: eine PDOException truege
+                 * sonst den Datenbanknamen, ein TypeError Pfade. Die
+                 * Ausnahme selbst steht darueber im Reiter System. */
                 $fehler[$fKey] = ['name' => $name,
                                   'grund' => mb_substr(system_bereinigen($ex->getMessage()), 0, 200)];
             } else {
@@ -1006,12 +1005,11 @@ function sw_haeppchen(PDO $pdo, array &$z, callable $zeitLinks): array
 
 /**
  * Am Ende eines Durchgangs gilt als „mit keinem der beiden zu öffnen" nur,
- * was DIESER Durchgang so fand. Bis dahin
- * wurde die Liste nur verlängert: Ein gelöschtes kaputtes Konto-Backup stand
- * bis zum Abschluss auf der Karte und im Protokoll. Während des Durchgangs
- * zeigt die Karte beide Listen zusammen — die alte, bis der Durchgang sie
- * bestätigt hat. Ein Zustand von vor der Nachprüfung hat noch keine
- * Durchgangsliste; er behält einmal die alte.
+ * was DIESER Durchgang so fand. Würde die Liste nur verlängert, stünde ein
+ * gelöschtes kaputtes Konto-Backup bis zum Abschluss auf der Karte und im
+ * Protokoll. Während des Durchgangs zeigt die Karte beide Listen zusammen
+ * — die alte, bis der Durchgang sie bestätigt hat. Ein Zustand von vor der
+ * Nachprüfung hat noch keine Durchgangsliste; er behält einmal die alte.
  */
 function sw_verloren_durchgang_ende(array &$z): void
 {

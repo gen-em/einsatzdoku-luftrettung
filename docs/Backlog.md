@@ -612,28 +612,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-409. **Code-Kommentare erzählen noch Geschichte, ohne Kennung.** · gehört zu: 13 · Stand: offen · seit 30.10.2026
-     *Aufgenommen 30.10.2026 mit R17-28.* Der Kommentardurchgang hat
-     Kennungen, Backlog-Nummern und eigene Fassungsangaben aus den
-     Kommentaren genommen (E-R17-86). Stehen geblieben sind drei Gruppen:
-     (1) erzählende Sätze ohne Kennung — „früher stand hier …", „bis
-     dahin …", „seither …" —, rund 500 Stellen, gezählt 30.10.2026 über
-     `server/` (290), `tools/` (198), `android/` (17), `watch/` und
-     `.github/` (je 5 und 7); viele tragen den Grund einer Regel und
-     brauchen eine Umformulierung in die Gegenwart, kein Streichen.
-     (2) Kennungen in Zeichenketten — Meldungen, Prüfdaten der
-     Android-Tests, die Spaltentitel `(E8)` im Export — und in
-     `<!-- -->` und eingebetteten `<script>` der Seiten, 384 Stellen in
-     `server/`. (3) `watch/source/HuelleVektor2.mc` wird aus
-     `tools/proben/huelle/referenz.py` erzeugt; seine Kennungen ändern sich
-     nur dort.
-     *Weg:* (1) Datei für Datei lesen, je Satz entscheiden; (2) nur, wo die
-     Zeichenkette niemanden außerhalb erreicht. Gegenprobe wie in R17-28:
-     Code ohne Kommentare vorher gegen nachher. *Abnahme:* (1) 0 Treffer
-     der Wortliste außerhalb einer begründeten Ausnahme.
-
-<!-- -->
-
 410. **Der Eichlauf des Messstands misst die Arbeit des Renderers nicht.** · gehört zu: 14 · Stand: offen · seit 31.10.2026
      *Aufgenommen 31.10.2026 mit R17-29 (F-R17-87).* Bei gleich schnellem
      Eichlauf (861 gegen 856 bis 987 ms bei 6×) lagen die Einzelansichten

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Admin-Backups: Ablage im Dateisystem, Übersicht, Rückspielung.
  *
@@ -53,12 +53,11 @@ require_once __DIR__ . '/format_lib.php';   // groesse_text(), zahl_text(), iso_
  * FASSUNG 3 — DIE TEILE SIND VERSIEGELT
  * ===========================================================================
  *
- * WARUM. Ein Adminpaket lag bis Fassung 2 als blankes JSON im ZIP: Name,
- * E-Mail, Diagnosen im Klartext, lesbar mit jedem Packprogramm. Es liegt auf
- * dem Server, es geht per Versand an fremde Gegenstellen, und es wandert in
- * Sicherungen — drei Orte, an denen niemand mehr hinsieht. Der
- * Serverschlüssel ist genau dafür da: Er versiegelt, was der Server ohne
- * Browser lesen können muss.
+ * WARUM. Unversiegelt wäre ein Adminpaket blankes JSON im ZIP, lesbar mit
+ * jedem Packprogramm. Es liegt auf dem Server, es geht per Versand an
+ * fremde Gegenstellen, und es wandert in Sicherungen — drei Orte, an denen
+ * niemand mehr hinsieht. Der Serverschlüssel ist genau dafür da: Er
+ * versiegelt, was der Server ohne Browser lesen können muss.
  *
  * WAS DAS NICHT IST. Das ist keine Ende-zu-Ende-Verschlüsselung. Der Server
  * kann das Siegel öffnen — er hält den Schlüssel. Was es verhindert, ist der
@@ -66,12 +65,12 @@ require_once __DIR__ . '/format_lib.php';   // groesse_text(), zahl_text(), iso_
  * mitgelesener Versand, ein Blick in den Ablageordner. `pat_blob` bleibt
  * unabhängig davon Ende-zu-Ende verschlüsselt; das Siegel liegt darüber.
  *
- * DER ZWECK BINDET DREI DINGE: Konto, PAKET und Teil. Ohne den
- * Paketnamen ließe sich ein Teil aus einem älteren Paket desselben Kontos
+ * DER ZWECK BINDET DREI DINGE: Konto, PAKET und Teil. Ohne den Paketnamen
+ * ließe sich ein Teil aus einem älteren Paket desselben Kontos
  * unterschieben — das Manifest führt nur Namen, keine Prüfsummen je Teil.
- * Der Preis steht in `docs/Backup-Format.md`: **Wer ein Paket
- * umbenennt, macht es unlesbar.** Der Name ist schon heute die Identität in
- * der Ablage (`edbak_verzeichnis_abgleichen()`), ab jetzt steht es geschrieben.
+ * Der Preis steht in `docs/Backup-Format.md`: **Wer ein Paket umbenennt,
+ * macht es unlesbar.** Der Name ist schon heute die Identität in der Ablage
+ * (`edbak_verzeichnis_abgleichen()`), danach steht es geschrieben.
  *
  * GZIP VOR DEM SIEGEL. Versiegelte Teile sind Zufallsrauschen;
  * das ZIP kann sie nicht mehr packen, und die Begründung weiter unten („hier
@@ -132,17 +131,15 @@ function edbak_teil_siegeln(string $klartext, string $kennung,
 /**
  * Einen rohen ZIP-Eintrag lesen — nur Fassung 3.
  *
- * UNVERSIEGELT IST UNLESBAR (seit Web 24.13.0, KA-05, F-KA-40, E-KA-31).
- * Bis dahin kam ein Eintrag ohne `edsk1:` als Fassung 2 unverändert zurück —
- * und ein unversiegeltes Manifest machte ein ganzes Paket unversiegelt
- * lesbar: Wer in die Ablage schreiben konnte, legte ein Paket ohne jede
- * Bindung an Server, Konto und Namen hin. Fassung 3 gibt es seit Web 20.2.0.
- * Ein Eintrag MIT Präfix,
- * der sich nicht öffnen lässt, gibt `null` — und das heisst genau eines:
- * Dieser Teil gehört nicht zu diesem Server, diesem Konto, diesem Paket oder
- * diesem Namen. Welches davon, unterscheidet die Funktion bewusst nicht
- * (dieselbe Linie wie `sk_oeffnen()`); was die BetreiberIn braucht, ist der
- * Satz an der Oberfläche.
+ * UNVERSIEGELT IST UNLESBAR. Ein Eintrag ohne `edsk1:` wird abgewiesen: Ein
+ * unversiegeltes Manifest machte sonst ein ganzes Paket unversiegelt
+ * lesbar, und wer in die Ablage schreiben kann, legte ein Paket ohne jede
+ * Bindung an Server, Konto und Namen hin. Ein Eintrag MIT Präfix, der sich
+ * nicht öffnen lässt, gibt `null` — und das heisst genau eines: Dieser Teil
+ * gehört nicht zu diesem Server, diesem Konto, diesem Paket oder diesem
+ * Namen. Welches davon, unterscheidet die Funktion bewusst nicht (dieselbe
+ * Linie wie `sk_oeffnen()`); was die BetreiberIn braucht, ist der Satz an
+ * der Oberfläche.
  *
  * `$siegelPflicht`: IST DAS MANIFEST VERSIEGELT, MUSS ES
  * JEDER TEIL SEIN. Entschiede das Präfix je Teil, ginge in einem
@@ -196,7 +193,7 @@ const EDBAK_INTERVALL_VORGABE = 30;
  * kommt die 250 von `client_max_body_size` — die Fenster gehen dort als POST
  * zurück. Hier geht nichts über die Leitung; hier zählt allein der Speicher.
  * Gemessen am 5000er-Bestand: ein Fenster von 250 Einträgen ist 0,44 MB, und
- * die Serverspitze bleibt damit weit unter dem Budget von 64 MB (Z3).
+ * die Serverspitze bleibt damit weit unter dem Budget von 64 MB.
  *
  * Sie ist trotzdem dieselbe Zahl, und das ist Absicht: Zwei Fenstergrößen für
  * dasselbe Format wären zwei Zahlen, die auseinanderlaufen können, ohne dass
@@ -213,12 +210,12 @@ const EDBAK_ADMIN_SPUR_BLOCK = 25;
 /**
  * Präfix des Bauordners, in dem die Teile eines Backups entstehen.
  *
- * Er ist ERKENNBAR, und das ist der Punkt: Bricht ein Lauf mitten im Bau ab,
- * bleibt ein solcher Ordner liegen. Vorher war das eine `.tmp`-Datei, die
- * durch jedes Sieb der Bibliothek fiel — unsichtbar in der Liste, nicht
- * löschbar, und `edbak_ordner_loeschen()` scheiterte dauerhaft an ihr, weil
- * sie nicht auf der Weißliste stand. Ein Konto liess sich danach nicht mehr
- * vollständig löschen, und die Meldung sagte nicht, woran es lag.
+ * Er ist ERKENNBAR, und das ist der Punkt: Bricht ein Lauf mitten im Bau
+ * ab, bleibt ein solcher Ordner liegen. Eine `.tmp`-Datei fiele durch jedes
+ * Sieb der Bibliothek — unsichtbar in der Liste, nicht löschbar, und
+ * `edbak_ordner_loeschen()` scheiterte dauerhaft an ihr, weil sie nicht auf
+ * der Weißliste steht. Ein Konto liess sich danach nicht mehr vollständig
+ * löschen, und die Meldung sagte nicht, woran es lag.
  */
 const EDBAK_BAU_PRAEFIX = '.bau-';
 
@@ -303,11 +300,11 @@ function edbak_ablage_bereit(): array
 {
     /* OHNE ext/zip GIBT ES KEINE BACKUP.
      *
-     * Seit dem Umbau auf das mehrteilige Rohpaket ist ein Adminpaket ein ZIP.
-     * Fehlt die Erweiterung, soll das HIER auffallen — an der Stelle, die
-     * ohnehin sagt, ob gesichert werden kann —, und nicht mitten im ersten
-     * Lauf als „liess sich nicht schreiben". `install.php` prüft sie seit
-     * demselben Paket schon vor der Einrichtung. */
+     * Ein Adminpaket ist ein ZIP. Fehlt die Erweiterung, soll das HIER
+     * auffallen — an der Stelle, die ohnehin sagt, ob gesichert werden
+     * kann —, und nicht mitten im ersten Lauf als „liess sich nicht
+     * schreiben". `install.php` prüft sie seit demselben Paket schon vor
+     * der Einrichtung. */
     if (!zip_verfuegbar()) {
         return [false, 'Der PHP-Erweiterung „zip" fehlt (ext/zip, Klasse '
                      . 'ZipArchive). Backups sind ZIP-Dateien; ohne sie '
@@ -427,13 +424,12 @@ function edbak_begleit_lesen(string $kennung): array
     if (!is_file($pfad)) { return $vorgabe; }
     $roh = @file_get_contents($pfad);
     if ($roh === false) { return $vorgabe; }
-    /* NUR VERSIEGELT (seit Web 24.13.0, KA-05, F-KA-40). Bis dahin wurde
-     * eine Datei ohne `edsk1:` als alte Fassung unverändert gelesen — und
-     * seit KA-03 entscheidet die Adresse darin über eine Freigabe: Wer in die
-     * Ablage schreiben konnte, setzte sie. Unversiegelt oder nicht zu öffnen
-     * heisst jetzt `lesbar => false`, und die Übersicht sagt es mit einer
-     * orangen Plakette. Jede Begleitdatei ist seit Web 20.2.0 versiegelt; das
-     * nächste Schreiben versiegelt sie ohnehin. */
+    /* NUR VERSIEGELT. Eine Datei ohne `edsk1:` wird nicht gelesen, denn die
+     * Adresse darin entscheidet über eine Freigabe: Wer in die Ablage
+     * schreiben kann, setzte sie sonst. Unversiegelt oder nicht zu öffnen
+     * heisst `lesbar => false`, und die Übersicht sagt es mit einer orangen
+     * Plakette. Jede Begleitdatei ist versiegelt; das nächste Schreiben
+     * versiegelt sie ohnehin. */
     if (!sk_versiegelt($roh)) { return $vorgabe; }
     $roh = sk_oeffnen($roh, edbak_begleit_zweck($kennung));
     if ($roh === null) { return $vorgabe; }
@@ -480,8 +476,8 @@ function edbak_begleit_schreiben(string $kennung, array $daten): bool
  * Trägt der Eintrag in `konto.json` die heutige Kennung?
  *
  * Der Stand „aktuell" öffnet kein Paket, weder in der Liste noch auf der
- * Kontoseite. Nach einem Wechsel der Kennung meldeten beide deshalb einen
- * Bestand als gesichert, den niemand mehr einspielen kann (F-GV-05). Der
+ * Kontoseite. Nach einem Wechsel der Kennung meldeten beide deshalb
+ * einen Bestand als gesichert, den niemand mehr einspielen kann. Der
  * Erzeuger vermerkt die Kennung; ein Eintrag ohne Vermerk ist älter.
  */
 function edbak_eintrag_verwendbar(mixed $eintrag): bool
@@ -556,12 +552,11 @@ function edbak_sicherung_erzeugen(int $userId): array
     /* OHNE SERVERSCHLÜSSEL ENTSTEHT KEIN PAKET.
      *
      * Derselbe Riegel wie beim Komplett-Backup (`komp_auftrag_starten()`),
-     * und aus demselben Grund: Ein Adminpaket trägt seit Fassung 3 nur noch
-     * versiegelte Teile. Ohne Schlüssel bliebe die Wahl zwischen einem
-     * unversiegelten Paket — also dem, was diese Stufe abschafft — und einem
-     * Abbruch mitten im Bau, nachdem der Bestand schon gelesen ist. Der
-     * Riegel steht deshalb VOR allem anderen und sagt, wo der Schlüssel
-     * herkommt. */
+     * und aus demselben Grund: Ein Adminpaket trägt nur versiegelte Teile.
+     * Ohne Schlüssel bliebe die Wahl zwischen einem unversiegelten Paket —
+     * also dem, was diese Stufe abschafft — und einem Abbruch mitten im
+     * Bau, nachdem der Bestand schon gelesen ist. Der Riegel steht deshalb
+     * VOR allem anderen und sagt, wo der Schlüssel herkommt. */
     if (!serverschluessel_da()) {
         return [false, 'Es gibt noch keinen Serverschlüssel. Ohne ihn lässt '
                      . 'sich ein Backup dieses Kontos nicht versiegeln, und '
@@ -594,25 +589,25 @@ function edbak_sicherung_erzeugen(int $userId): array
 
     /* DER ORDNER ENTSTEHT ERST, WENN ES ETWAS HINEINZULEGEN GIBT.
      *
-     * Frueher stand das mkdir hier oben, vor edbak_build(). Scheiterte
-     * danach irgendetwas — kein Datenpaket, die Datei nicht schreibbar, eine
-     * Speichergrenze mitten im Aufbau —, blieb ein LEERER Ordner ohne
-     * Begleitdatei zurueck. Der ist kein Schoenheitsfehler: Die
-     * NutzerInnen-Liste liest den Stand aus der Begleitdatei und meldete fuer
-     * dieses Konto „Stand unbekannt", waehrend die Kontoseite (die Dateien
-     * zaehlt) „nie gesichert" sagte. Zwei Seiten, zwei Antworten, beide aus
-     * demselben Fehlschlag.
+     * Ein mkdir hier oben, vor edbak_build(), liesse bei einem Abbruch einen
+     * leeren Ordner zurueck. Scheiterte danach irgendetwas — kein
+     * Datenpaket, die Datei nicht schreibbar, eine Speichergrenze mitten im
+     * Aufbau —, blieb ein LEERER Ordner ohne Begleitdatei zurueck. Der ist
+     * kein Schoenheitsfehler: Die NutzerInnen-Liste liest den Stand aus der
+     * Begleitdatei und meldete fuer dieses Konto „Stand unbekannt", waehrend
+     * die Kontoseite (die Dateien zaehlt) „nie gesichert" sagte. Zwei
+     * Seiten, zwei Antworten, beide aus demselben Fehlschlag.
      *
      * edbak_build() braucht den Ordner nicht — es liefert eine Zeichenkette. */
     /* ---- DER BAU LÄUFT IN FENSTERN, NICHT AM STÜCK -----------
      *
-     * Hier stand `json_decode(edbak_build($userId), true)`: der ganze Bestand
-     * als Zeichenkette, derselbe Bestand noch einmal als Feld, und beim
-     * Schreiben ein drittes Mal als Zeichenkette. Gemessen am 5000er-Konto:
-     * 19,81 s, 94,28 MB Paket, **1077,6 MB** Spitze — und mit
-     * `memory_limit=64M` (Z3) brach der Lauf in `spur_lib.php` ab. Auf genau
-     * der Sorte Webspace, für die diese Anwendung gebaut ist, war das
-     * Admin-Backup eines großen Kontos schlicht unmöglich.
+     * `json_decode(edbak_build($userId), true)` hielte den Bestand dreimal:
+     * als Zeichenkette, als Feld und beim Schreiben noch einmal als
+     * Zeichenkette. Gemessen am 5000er-Konto: 19,81 s, 94,28 MB Paket,
+     * **1077,6 MB** Spitze — und mit `memory_limit=64M` brach der Lauf
+     * in `spur_lib.php` ab. Auf genau der Sorte Webspace, für die diese
+     * Anwendung gebaut ist, war das Admin-Backup eines großen Kontos
+     * schlicht unmöglich.
      *
      * Derselbe Weg wie beim Nutzerformat: Kopf,
      * Eintragsfenster, Spurteile — nur unversiegelt, denn ein Adminpaket
@@ -880,10 +875,10 @@ function edbak_sicherung_erzeugen(int $userId): array
     /* ---- Und alles in ein Archiv --------------------------------------- */
     $name = $paketName;          // steht schon oben fest
     $tmp  = $ordner . '/' . $name . '.tmp';
-    /* UNGEPACKT SEIT FASSUNG 3: Die Teile sind gzip UND
-     * versiegelt, und ein Siegel ist Zufallsrauschen — ein Packlauf darüber
-     * kostet Zeit und bringt nichts. `zip_bauen()` speichert deshalb ohne
-     * Kompression, und das steht dort. */
+    /* UNGEPACKT: Die Teile sind gzip UND versiegelt, und ein Siegel ist
+     * Zufallsrauschen — ein Packlauf darüber kostet Zeit und bringt
+     * nichts. `zip_bauen()` speichert deshalb ohne Kompression, und das
+     * steht dort. */
     $teilePfade = [];
     foreach ($teile as $t) { $teilePfade[$t['name']] = $t['datei']; }
     $gebaut = zip_bauen($tmp, $teilePfade);
@@ -926,7 +921,7 @@ function edbak_sicherung_erzeugen(int $userId): array
         'datei'   => $name,
         'erzeugt' => $erzeugt,
         'umfang'  => $umfang,
-        /* Ohne diesen Vermerk zählt ein Paket nicht als „aktuell" (F-GV-05). */
+        /* Ohne diesen Vermerk zählt ein Paket nicht als „aktuell". */
         'kennung' => EDBAK_PAKET_KENNUNG,
     ];
     if (!edbak_begleit_schreiben($kennung, $begleit)) {
@@ -1115,8 +1110,8 @@ function edbak_paket_format_bekannt(mixed $format): bool
  * Der KOPF eines Pakets — ohne den Bestand zu laden.
  *
  * Auch der Kopf eines Pakets mit ALTER Kennung kommt zurück: Es ist nicht
- * beschädigt, nur nicht mehr verwendbar, und das soll jede Seite sagen können
- * (F-GV-13). Wer den Kopf für etwas anderes als die Anzeige braucht, fragt
+ * beschädigt, nur nicht mehr verwendbar, und das soll jede Seite sagen
+ * können. Wer den Kopf für etwas anderes als die Anzeige braucht, fragt
  * danach `edbak_paket_zu_alt()`.
  *
  * Fassung 2 (ZIP): das Manifest, ein paar Kilobyte.
@@ -1277,22 +1272,23 @@ function edbak_freigeben(string $kennung, string $datei, int $zielUserId): bool
  *
  * PREIS: Wer sich mit einer neuen Adresse neu registriert hat, bekommt das
  * Paket erst, wenn die Verwaltung die Adresse angeglichen hat — und ein
- * Adresswechsel durch die Verwaltung gilt erst nach der Frist; seit KA-03
- * auch hier, nicht nur beim Setz-Link (`adresse_unbestaetigt()`).
- * Eine Begleitdatei, die sich nicht lesen lässt, nennt keine Adresse; dann
- * geht nur das Herkunftskonto selbst.
+ * Adresswechsel durch die Verwaltung gilt erst nach der Frist; auch hier,
+ * nicht nur beim Setz-Link (`adresse_unbestaetigt()`). Eine Begleitdatei,
+ * die sich nicht lesen lässt, nennt keine Adresse; dann geht nur das
+ * Herkunftskonto selbst.
  */
 function edbak_freigabe_erlaubt(string $kennung, array $ziel): bool
 {
     if (!edbak_kennung_gueltig($kennung)) { return false; }
     /* DER ERSTE WEG IST DIE KENNUNG — sie ist unveraenderlich. */
     if ((string)($ziel['account_key'] ?? '') === $kennung) { return true; }
-    /* DER ZWEITE WEG, DIE ADRESSE, ERST NACH DER FRIST (KA-03, F-KA-08). Bis
-     * Web 24.11.0 genuegte die Adresse sofort: `admin_user.php` schreibt
-     * `users.email` beim Adresswechsel durch die Verwaltung sofort, und die
-     * Frist von sieben Tagen galt fuer den Setz-Link, nicht fuer die
-     * Freigabe. Ein Zielkonto mit offener Adressbestaetigung — oder eines,
-     * dessen frueherer Inhaber gerade umadressiert wurde — bekommt nichts. */
+    /* DER ZWEITE WEG, DIE ADRESSE, ERST NACH DER FRIST. Die Adresse
+     * allein genuegt nicht: `admin_user.php` schreibt `users.email`
+     * beim Adresswechsel durch die Verwaltung sofort, und die Frist
+     * von sieben Tagen gilt fuer den Setz-Link wie fuer die Freigabe.
+     * Ein Zielkonto mit offener Adressbestaetigung — oder eines,
+     * dessen alter Inhaber gerade umadressiert wurde — bekommt nichts.
+     * */
     require_once __DIR__ . '/konto_lib.php';
     if (isset($ziel['id']) && adresse_unbestaetigt((int)$ziel['id']) !== null) { return false; }
     $herkunft = trim((string)(edbak_begleit_lesen($kennung)['email'] ?? ''));
@@ -1459,10 +1455,10 @@ function edbak_ordner_loeschen(string $kennung): bool
     /* ERST PRUEFEN, DANN LOESCHEN.
      *
      * Die Pruefung stand IN der Schleife: Beim fuenften Eintrag abzubrechen
-     * hiess, die ersten vier bereits geloescht zu haben — und dann `false` zu
-     * melden. Der Aufrufer sah „nicht geloescht" und hatte trotzdem einen
-     * halb ausgeraeumten Ordner vor sich. Jetzt entscheidet ein erster
-     * Durchgang, ob ueberhaupt etwas geloescht wird. */
+     * hiess, die ersten vier bereits geloescht zu haben — und dann `false`
+     * zu melden. Der Aufrufer sah „nicht geloescht" und hatte trotzdem
+     * einen halb ausgeraeumten Ordner vor sich. Deshalb entscheidet ein
+     * erster Durchgang, ob ueberhaupt etwas geloescht wird. */
     $eigene = [];
     foreach (scandir($ordner) ?: [] as $n) {
         if ($n === '.' || $n === '..') { continue; }
@@ -1724,8 +1720,8 @@ function edbak_staende(): array
          * und EIN kaputtes konto.json legte die ganze NutzerInnen-Liste lahm.
          * Was kein String ist, gilt als „nicht bekannt". */
         $letzte = $b['letzte_sicherung'] ?? null;
-        /* Der Stand zählt nur Pakete mit der heutigen Kennung (F-GV-05);
-         * liegt daneben ein jüngeres ohne sie, bestimmt es den Stand nicht. */
+        /* Der Stand zählt nur Pakete mit der heutigen Kennung; liegt daneben
+         * ein jüngeres ohne sie, bestimmt es den Stand nicht. */
         $gut = array_filter((array)($b['sicherungen'] ?? []), 'edbak_eintrag_verwendbar');
         if ($gut) { $letzte = end($gut)['erzeugt'] ?? null; }
         $karte[$n] = [
@@ -2398,13 +2394,13 @@ function edbak_erinnerung(): array
  * NUR PAKETE MIT DER HEUTIGEN KENNUNG — für das Einspielen durch die
  * Verwaltung, das Freigeben UND den Freigabeweg. Liefert die Meldung oder null.
  *
- * Gefragt wird die Kennung, nicht die Fassung, die das Paket geschrieben hat
- * (E-GV-11): Bis Web 27 stand hier „Hauptnummer ab 27", und mit der neuen
- * Zählung ab 1.0 hätte das jedes eigene Paket abgewiesen. Der Grund gilt
- * weiter — ein altes Paket kann Gerätehüllen der Fassung 1 und Blöcke im
- * Format `edk1:` tragen, die niemand mehr öffnet; Wert für Wert verworfen käme
- * ein halbes Konto heraus. Abgewiesen wird deshalb das Paket, ganz, bevor
- * etwas geschrieben ist.
+ * Gefragt wird die Kennung, nicht die Fassung, die das Paket geschrieben
+ * hat: Ein Vergleich mit der Hauptnummer der Anwendung („ab 27") wiese nach
+ * einer neuen Zählung ab 1.0 jedes eigene Paket ab. Der Grund gilt weiter —
+ * ein altes Paket kann Gerätehüllen der Fassung 1 und Blöcke im Format
+ * `edk1:` tragen, die niemand mehr öffnet; Wert für Wert verworfen käme ein
+ * halbes Konto heraus. Abgewiesen wird deshalb das Paket, ganz, bevor etwas
+ * geschrieben ist.
  */
 function edbak_paket_zu_alt(array $manifest): ?string
 {
@@ -2450,8 +2446,8 @@ function edbak_paket_einspielen(string $kennung, string $datei, int $zielUserId)
     if ($zip === null) {
         return [false, 'Das Backup liess sich nicht öffnen.', null];
     }
-    /* JEDER TEIL GEHT DURCH DAS SIEGEL; ein unversiegelter ist seit
-     * Web 24.13.0 unlesbar (`edbak_teil_oeffnen()`, KA-05). */
+    /* JEDER TEIL GEHT DURCH DAS SIEGEL; ein unversiegelter ist
+     * unlesbar (`edbak_teil_oeffnen()`). */
     $lies = static function (string $name) use ($zip, $kennung, $datei): ?array {
         $roh = $zip->getFromName($name);
         if ($roh === false) { return null; }
@@ -2565,9 +2561,10 @@ function edbak_paket_einspielen(string $kennung, string $datei, int $zielUserId)
             $dazu($summe, $s2);
             unset($f);
         }
-        /* DIE OFFENEN SPERRVERMERKE NACH DEM LETZTEN TEIL: Ihre Quelle — meist
-         * ein Ruhesegment — stand in einem
-         * spaeteren Teil als der Einsatz. Jetzt ist alles da. */
+        /* DIE OFFENEN SPERRVERMERKE NACH DEM LETZTEN TEIL: Ihre
+         * Quelle — meist ein Ruhesegment — stand in einem
+         * spaeteren Teil als der Einsatz. Deshalb ist alles da.
+         * */
         foreach (array_chunk($offen, EDBAK_SCHNITTE_NACHREICHEN_MAX) as $stueck) {
             $dazu($summe, edbak_schnitte_nachreichen($zielUserId, $stueck));
         }
@@ -2638,8 +2635,7 @@ function edbak_paket_zurueckspielen(string $kennung, string $datei, int $zielUse
 /**
  * EIN Teil eines mehrteiligen Pakets, GEÖFFNET (entsiegelt).
  *
- * Bis Fassung 2 kam der Eintrag roh aus dem ZIP — er war blankes JSON. Seit
- * Fassung 3 ist er gzip-gepackt und versiegelt, und der Browser der NutzerIn
+ * Der Eintrag ist gzip-gepackt und versiegelt, und der Browser der NutzerIn
  * kennt den Serverschlüssel nicht. Diese Funktion öffnet deshalb und gibt
  * Klartext-JSON zurück, wie eh und je; für den Aufrufer ändert sich nichts.
  *
@@ -2676,11 +2672,10 @@ function edbak_paket_teil_lesen(string $kennung, string $datei, string $teil): ?
  *
  * WARUM EINE WARTESCHLANGE UND KEINE HEURISTIK.
  *
- * Frueher gab es keinen Merkzettel: „Alle sichern" sortierte die
- * Konten nach dem Alter ihres letzten Backups, arbeitete ab, bis die Zeit
- * knapp wurde, und verliess sich darauf, dass ein zweiter Klick dort
- * weitermacht, wo der erste aufgehoert hat — wer eben gesichert wurde, steht
- * ja hinten.
+ * Das Alter des letzten Backups allein taugt nicht als Merkzettel: Ein
+ * zweiter Klick soll dort weitermachen, wo der erste aufgehoert hat, und
+ * wer eben gesichert wurde, steht dann zwar hinten — ein Konto, das nicht
+ * durchlaeuft, aber immer vorn.
  *
  * Das traegt nur, wenn sich die Konten um mindestens einen ganzen Tag
  * unterscheiden: `edbak_stand_aus_karte()` rechnet in TAGEN. Wer heute alle

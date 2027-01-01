@@ -9,7 +9,7 @@ Phasenknöpfe.
 Grundlage ist `docs/konzepte/Konzept-S4-Handy-Uhr-Client.md`; der Vertrag, gegen den
 gebaut wird, steht in `docs/JSON-Vertrag.md` und ist die führende Quelle.
 
-> **Stand: Android 0.27.1 (Schritt 28, KA-27, 19.11.2026; nur noch Fassung 2, die Fassung 1 ist aus dem Quelltext gestrichen; ohne `huelle: 2` oder Geräteschlüssel „neu koppeln“).** Das Handy
+> **Stand: Android 0.27.2 (nur Gerätehülle der Fassung 2; ohne `huelle: 2` oder Geräteschlüssel „neu koppeln“).** Das Handy
 > koppelt sich mit Vergleichswert, zeichnet auf, dokumentiert Phasen und
 > Einsätze und sendet alles nach dem JSON-Vertrag — Spur und Phasenorte
 > verschlossen (S11-09), mit Herkunftsnachweis in Fassung 2 (KA-06c); der

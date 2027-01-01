@@ -25,23 +25,23 @@ declare(strict_types=1);
  * noch kein Paar (es entsteht beim naechsten Entsperren im Browser), oder
  * sein Siegel geht nicht auf (`kp_oeffentlich_lesen()` meldet das). Ein
  * Geraet ohne Schluessel sendet nicht und sagt „Neu koppeln“.
- *   offenlegen   mit Kopfzeilen. {"aktion":"offenlegen","n_g":"<Base64>"}
- *                -> 200 {"ok":true} · 409 {"error":"n_g"|"zustand"}
- *                Seit Web 24.18.0 (KA-06d): die Zufallszahl des Geraets,
- *                nachdem es Kontoschluessel und N_b bekommen hat. Wiederholbar.
+ *   offenlegen mit Kopfzeilen. {"aktion":"offenlegen","n_g":"<Base64>"}
+ *                -> 200 {"ok":true} · 409 {"error":"n_g"|"zustand"} Die
+ *                Zufallszahl des Geraets, nachdem es Kontoschluessel und
+ *                N_b bekommen hat. Wiederholbar.
  *   trennen      mit Kopfzeilen. {"aktion":"trennen"} -> 200 {"ok":true}
  *                Die Uhr gibt ihre Kopplung zurueck, das Geraet wird geloescht
  *                (Begruendung am Zweig).
  *
- * DER VERGLEICHSWERT (seit Web 24.18.0, KA-06d, JSON-Vertrag 1a.7). Ein
- * Geraet mit Geraeteschluessel schickt bei `start` den Block `schluessel`
- * (SPK und Zusage); `status` traegt im Zustand `beansprucht` dazu den
- * Kontoschluessel und N_b des Browsers; `offenlegen` bringt N_g; Geraet und
- * Webseite zeigen denselben sechsstelligen Wert. Abgeschlossen wird erst,
- * wenn das Ja am Geraet UND „Wert stimmt“ im Web vorliegen — bis dahin
- * antwortet `bestaetigen` mit 202 {"wartet":"browser"}. Im Web abgelehnt:
- * `status` -> {"zustand":"abgelehnt","grund":"wert"|"zusage"}. Die Rechnung
- * selbst macht der Server nicht (kopplung_lib.php).
+ * DER VERGLEICHSWERT (JSON-Vertrag 1a.7). Ein Geraet mit Geraeteschluessel
+ * schickt bei `start` den Block `schluessel` (SPK und Zusage); `status`
+ * traegt im Zustand `beansprucht` dazu den Kontoschluessel und N_b des
+ * Browsers; `offenlegen` bringt N_g; Geraet und Webseite zeigen denselben
+ * sechsstelligen Wert. Abgeschlossen wird erst, wenn das Ja am Geraet UND
+ * „Wert stimmt“ im Web vorliegen — bis dahin antwortet `bestaetigen` mit
+ * 202 {"wartet":"browser"}. Im Web abgelehnt: `status` ->
+ * {"zustand":"abgelehnt","grund":"wert"|"zusage"}. Die Rechnung selbst
+ * macht der Server nicht (kopplung_lib.php).
  *
  * DAS GERAET ZEIGT DEN CODE, nicht umgekehrt — sechs Zeichen ueber einen
  * TextPicker am Handgelenk zu tippen ist keine Bedienung. Das Geraet zeigt
@@ -117,11 +117,9 @@ require_once __DIR__ . '/kontopaar_lib.php';   // kp_fuer_geraet()
 require_once __DIR__ . '/format_lib.php';   // datum_zeit_text() fuer die Mailfelder
 require_once __DIR__ . '/einstieg_lib.php'; // erststart_erledigt()
 
-/* DIE KOPFZEILEN SETZT `db.php` — `json_out()`,
- * `json_roh_out()` oder, wo die Antwort nicht das Ende ist, `json_kopf()`.
- * Hier stand eine einzelne `header()`-Zeile ganz oben; `nosniff`,
- * `Referrer-Policy` und `Cache-Control: no-store` fehlten. DIESE ANTWORT
- * NENNT DIE MASKIERTE ADRESSE DES KONTOS (`ph***@beispiel.de`) — eine, die
+/* DIE KOPFZEILEN SETZT `db.php` — `json_out()`, `json_roh_out()` oder, wo
+ * die Antwort nicht das Ende ist, `json_kopf()`. DIESE ANTWORT NENNT DIE
+ * MASKIERTE ADRESSE DES KONTOS (`ph***@beispiel.de`) — eine, die
  * Zwischenspeicher behalten darf, ist die falsche. */
 
 // Zeitpunkt fuer die konstante Antwortdauer. Jeder Fehlerzweig, der etwas
@@ -202,13 +200,13 @@ if ($aktion === 'start') {
     $devId = 'dev-' . bin2hex(random_bytes(16));
     $key   = bin2hex(random_bytes(24));
 
-    /* ---- Der Geraeteschluessel (KA-06d) --------------------------------
-     * Kommt er in falscher Form, ist das ein Fehler der App, kein Raten —
-     * 400 ohne Zaehlen. SEIT WEB 26.0.0 IST ER PFLICHT (06e, KA-19, E-KA-60):
-     * Ein Geraet ohne Schluessel koennte nur Fassung 1 senden, und die nimmt
-     * der Eingang nicht mehr an — es bekaeme ein Konto, in das es nichts
-     * liefern kann. `grund: fehlt` sagt der App, dass sie zu alt ist.
-     * Bis Web 25.x koppelte ein solches Geraet wie bisher, ohne Herkunft. */
+    /* ---- Der Geraeteschluessel -------------------------------- Kommt er
+     * in falscher Form, ist das ein Fehler der App, kein Raten — 400 ohne
+     * Zaehlen. ER IST PFLICHT: Ein Geraet ohne Schluessel koennte nur
+     * Fassung 1 senden, und die nimmt der Eingang nicht an — es bekaeme ein
+     * Konto, in das es nichts liefern kann. `grund: fehlt` sagt der App,
+     * dass sie zu alt ist. Ein solches Geraet koppelt nicht.
+     * */
     $schluessel = pair_schluessel_lesen(is_array($b) ? ($b['schluessel'] ?? null) : null);
     if ($schluessel === false) {
         antworten(400, ['error' => 'schluessel']);
@@ -316,12 +314,11 @@ if ($sitzung !== null) {
     if (($sitzung['abgelehnt'] ?? null) !== null) {
         antworten(409, ['error' => 'abgelehnt', 'grund' => (string)$sitzung['abgelehnt']]);
     }
-    /* Das Ja zaehlt erst nach dem Offenlegen, und es schliesst nur ab, wenn
-     * das Web den Wert schon bestaetigt hat. Sonst wird es vermerkt; das Web
-     * schliesst ab, wenn „Wert stimmt“ kommt. EINE SITZUNG OHNE
-     * GERAETESCHLUESSEL schliesst seit Web 26.0.0 nicht mehr ab (06e,
-     * E-KA-102): Sie kann nur von vor dem Update stammen, und bis dahin
-     * genuegte dort das Ja allein. */
+    /* Das Ja zaehlt erst nach dem Offenlegen, und es schliesst nur ab,
+     * wenn das Web den Wert schon bestaetigt hat. Sonst wird es
+     * vermerkt; das Web schliesst ab, wenn „Wert stimmt“ kommt. EINE
+     * SITZUNG OHNE GERAETESCHLUESSEL schliesst nicht ab: Das Ja allein
+     * genuegt dort nicht. */
     if (($sitzung['spk'] ?? null) === null || ($sitzung['n_g'] ?? null) === null) {
         antworten(409, ['error' => 'zustand']);
     }
@@ -386,16 +383,16 @@ if (!geraet_schluessel_gueltig($apiKey, (string)$dev['api_key_hash'])) {
     abweisen(401, 'auth');
 }
 
-/* ---- GERAET UND KONTO WIE IN ingest.php (seit Web 24.12.1, KA-04, F-KA-27)
+/* ---- GERAET UND KONTO WIE IN ingest.php
  *
- * Bis dahin bekam eine im Web deaktivierte Uhr hier weiter den
- * Kontoschluessel und konnte sich selbst trennen — und danach an ein anderes
- * Konto koppeln, mit dem, was sie im laufenden Dienst noch aufzeichnete.
- * Jetzt gelten dieselben zwei Pruefungen wie beim Senden, in derselben
- * Reihenfolge: erst ausgewiesen (oben), dann Auskunft ueber das eigene
- * Geraet und Konto. Kein Fehlversuch im Topf — ein gesperrtes Konto ist
- * kein Angriff (Kopf von ingest.php). Geloescht wird ein solches Geraet im
- * Web (E-KA-30). */
+ * Sonst bekaeme eine im Web deaktivierte Uhr hier weiter den
+ * Kontoschluessel und koennte sich selbst trennen — und danach an ein
+ * anderes Konto koppeln, mit dem, was sie im laufenden Dienst noch
+ * aufzeichnet. Deshalb gelten dieselben zwei Pruefungen wie beim Senden,
+ * in derselben Reihenfolge: erst ausgewiesen (oben), dann Auskunft ueber
+ * das eigene Geraet und Konto. Kein Fehlversuch im Topf — ein gesperrtes
+ * Konto ist kein Angriff (Kopf von ingest.php). Geloescht wird ein
+ * solches Geraet im Web. */
 if (!(int)$dev['active']) {
     abweisen(403, 'device_disabled', false);
 }

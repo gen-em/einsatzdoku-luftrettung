@@ -5,13 +5,12 @@
  * `tools/proben/huelle/referenz_inhalt.py` und nur dort; die Hüllenprobe
  * (`tools/proben/huelle/probe.mjs`) hält diese Datei byte-gleich dagegen.
  *
- * WAS DAS PROBLEM WAR (Audit KA, F-KA-04, Nr. 563). Ein Chiffretext der
- * Fassung 1 (`edk1:`, bis Web 26.x in crypto.js) war an nichts gebunden: AES-GCM ohne
- * Zusatzdaten. Wer die Datenbank beschreiben kann, hängt den Patientenblock
- * eines Einsatzes an einen anderen, legt `kp_privat` an die Stelle von
- * `rw_privat` oder spielt den Block von gestern zurück — und alles geht
- * auf, ohne Fehler. Dazu verriet die Länge, wie viel in einem Block steht
- * (F-KA-30).
+ * WAS DAS PROBLEM WAR. Ein Chiffretext der Fassung 1 (`edk1:`) war an
+ * nichts gebunden: AES-GCM ohne Zusatzdaten. Wer die Datenbank beschreiben
+ * kann, hängt den Patientenblock eines Einsatzes an einen anderen, legt
+ * `kp_privat` an die Stelle von `rw_privat` oder spielt den Block von
+ * gestern zurück — und alles geht auf, ohne Fehler. Dazu verriet die Länge,
+ * wie viel in einem Block steht.
  *
  * WAS FASSUNG 2 TUT.
  *
@@ -42,8 +41,8 @@
  * `edka2:`-Hülle für "rc" baut diese Datei nicht und öffnet sie nicht
  * (`kennung`) — sie wäre der Verlust genau dieses Rückwegs (CLAUDE.md 4).
  *
- * FASSUNG 1 IST NICHT MEHR LESBAR (seit Web 27.0.0, KA-07): `lesen()` und
- * `huelleOeffnen()` weisen alles ohne `edk2:`/`edka2:` mit `kennung` ab.
+ * FASSUNG 1 IST NICHT LESBAR: `lesen()` und `huelleOeffnen()` weisen
+ * alles ohne `edk2:`/`edka2:` mit `kennung` ab.
  *
  * FEHLER tragen `.grund`, in dieser Reihenfolge geprüft:
  *   zweck      der Zweck steht nicht in der Liste
@@ -59,13 +58,8 @@
 'use strict';
 const EdInhalt = (() => {
 
-  /* DIE WEICHE IST ZURÜCKGEBAUT (Web 26.0.0, 06e, KA-20). Von Web 24.13 bis
-   * 24.19 stand hier `SCHREIBT_FASSUNG_2 = false`, mit Web 25.0.0 wurde sie
-   * umgelegt (KA-14). Seitdem schreibt jeder Weg Fassung 2; seit Web 27.0.0
-   * (KA-07) liest auch niemand mehr das alte Format (`edk1:`, `edka1:`, Text
-   * ohne Kennung) — auf keiner Anlage liegt noch eines (E-KA-104). Die Begründung,
-   * warum es eine Konstante im Skript war und kein Wert vom Server, steht in
-   * der Git-Geschichte dieser Datei. */
+  /* Jeder Weg schreibt Fassung 2, und niemand liest ein anderes Format
+   * (`edk1:`, `edka1:`, Text ohne Kennung) — auf keiner Anlage liegt eines. */
 
   const T = EdCrypto.teile;
   const te = new TextEncoder();
@@ -74,7 +68,7 @@ const EdInhalt = (() => {
   const ZWECKE = ['pat', 'kp', 'rw', 'wrap', 'stand', 'geraete'];
   const KLASSEN = [128, 256, 512, 1024, 2048, 4096];
   /* Ein Patientenblock hat mindestens 512 Byte innen: Ein fast leerer sieht
-   * aus wie ein gewöhnlicher (F-KA-30). */
+   * aus wie ein gewöhnlicher. */
   const MINDESTKLASSE = { pat: 512 };
   const NONCE = 12, TAG = 16, KOPF = 8;
 
@@ -182,11 +176,11 @@ const EdInhalt = (() => {
   const istGebunden = text => typeof text === 'string' && text.startsWith(KENNUNG);
 
   /**
-   * LESEN — der Weg für `kp`, `rw` und jeden Text unter dem Inhaltsschlüssel,
-   * der keinen Zähler führt. Ein Patientenblock geht über `EdStandbuch`
-   * (`patLesen()`), weil erst das Standbuch sagt, ob er zurückgelegt wurde.
-   * Ein Text ohne `edk2:` ist `kennung` — das alte Format liest seit Web
-   * 27.0.0 niemand mehr.
+   * LESEN — der Weg für `kp`, `rw` und jeden Text unter dem
+   * Inhaltsschlüssel, der keinen Zähler führt. Ein Patientenblock geht
+   * über `EdStandbuch` (`patLesen()`), weil erst das Standbuch sagt,
+   * ob er zurückgelegt wurde. Ein Text ohne `edk2:` ist `kennung` —
+   * das alte Format liest niemand.
    * @returns {Promise<{text: string, z: number, gebunden: boolean}>}
    */
   async function lesen(schluessel, text, zweck, bezug) {
@@ -261,7 +255,7 @@ const EdInhalt = (() => {
     } else if (text.startsWith(KENNUNG)) {
       ck = (await oeffnenBytes(schluesselHex, text, 'wrap', art)).nutzlast;
     } else {
-      throw fehler('kennung');               // erste Fassung: seit Web 27.0.0 nicht mehr
+      throw fehler('kennung');               // erste Fassung: wird nicht gelesen
     }
     const hex = alsText(ck);
     if (!CK_FORM.test(hex)) { throw fehler('innen'); }

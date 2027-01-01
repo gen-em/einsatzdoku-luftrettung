@@ -70,10 +70,9 @@ enum class Sendeausgang {
     PAKET_ABGEWIESEN,
 
     /**
-     * Der Server verlangt den Herkunftsnachweis, aber das Gerätepaar fehlt
-     * (KA-15, E-KA-80) oder die Kopplung trägt kein `huelle: 2` (seit
-     * 0.27.0, KA-21): Nichts gesendet, nichts verloren; es hilft
-     * Neukoppeln.
+     * Der Server verlangt den Herkunftsnachweis, aber das Gerätepaar
+     * fehlt oder die Kopplung trägt kein `huelle: 2`: Nichts
+     * gesendet, nichts verloren; es hilft Neukoppeln.
      */
     HERKUNFT_FEHLT,
 
@@ -160,11 +159,11 @@ fun DienstAnsicht(
     aufFremdeVerwerfen: () -> Unit = {},
     fristBis: String? = null,
     /**
-     * Gekoppelt mit Vergleichswert und `huelle: 2` (KA-06c, M-KA-02 D) —
-     * oder verlangt, aber ohne Gerätepaar (KA-15, M-KA-03 F).
+     * Gekoppelt mit Vergleichswert und `huelle: 2` — oder verlangt,
+     * aber ohne Gerätepaar.
      */
     herkunft: org.genem.nadoku.handy.tresor.Herkunftsstand = org.genem.nadoku.handy.tresor.Herkunftsstand.OHNE,
-    /** „Neu koppeln“ (M-KA-03 F): derselbe Weg wie Trennen in den Einstellungen. */
+    /** „Neu koppeln“: derselbe Weg wie Trennen in den Einstellungen. */
     aufNeuKoppeln: () -> Unit = {},
     aufModus: (Modus) -> Unit,
     aufBeginnen: () -> Unit,
@@ -279,20 +278,21 @@ private fun Zustandsblock(
         ),
         punktfarbe = Rolle.infoLinie, schriftfarbe = Rolle.infoText,
     )
-    /* HERKUNFT GESICHERT (seit KA-06c, M-KA-02 D): Nur nach einer Kopplung
-     * mit Vergleichswert, bei der der Server `huelle: 2` gesagt hat — dann
-     * trägt jede Hülle den Geräteschlüssel als Absender, und der Browser
-     * erkennt, dass sie von diesem Handy kommt. Gedämpft und ohne Punkt: Es
-     * ist eine Auskunft, kein Zustand, um den man sich kümmern müsste. */
+    /* HERKUNFT GESICHERT: Nur nach einer Kopplung mit Vergleichswert,
+     * bei der der Server `huelle: 2` gesagt hat — dann trägt jede Hülle
+     * den Geräteschlüssel als Absender, und der Browser erkennt, dass
+     * sie von diesem Handy kommt. Gedämpft und ohne Punkt: Es ist eine
+     * Auskunft, kein Zustand, um den man sich kümmern müsste.
+     * */
     when (herkunft) {
         org.genem.nadoku.handy.tresor.Herkunftsstand.GESICHERT ->
             Text(text = stringResource(R.string.sync_herkunft), color = Rolle.gedaempft, fontSize = 13.sp)
-        /* HERKUNFT FEHLT (KA-15, E-KA-80, M-KA-03 F): Der Server verlangt den
-         * Nachweis, das Gerätepaar ist nicht da — oder, seit 0.27.0 (KA-21),
-         * die Kopplung stammt von vor `huelle: 2` —, es geht nichts hinaus.
-         * Fehlerton, weil sonst niemand merkt, dass der Rückstand wächst;
-         * vorhandene Bausteine (Zustandszeile, Hinweiskasten, KnopfPrimaer).
-         * Im Dienst kein Knopf: Getrennt wird erst nach dem Dienst (KA-04). */
+        /* HERKUNFT FEHLT: Der Server verlangt den Nachweis, das Gerätepaar
+         * ist nicht da — oder, seit 0.27.0, die Kopplung stammt von vor
+         * `huelle: 2` —, es geht nichts hinaus. Fehlerton, weil sonst niemand
+         * merkt, dass der Rückstand wächst; vorhandene Bausteine
+         * (Zustandszeile, Hinweiskasten, KnopfPrimaer). Im Dienst kein Knopf:
+         * Getrennt wird erst nach dem Dienst. */
         org.genem.nadoku.handy.tresor.Herkunftsstand.FEHLT -> {
             Zustandszeile(
                 text = stringResource(R.string.sync_herkunft_fehlt),
@@ -421,10 +421,10 @@ private fun Zustandsblock(
         )
     }
 
-    /* DIE FRIST NACH EINER ABMELDUNG (Nr. 471), wie „Daten bis …" auf der
+    /* DIE FRIST NACH EINER ABMELDUNG, wie „Daten bis …" auf der
      * Garmin-Uhr. Sie steht, solange sie läuft und etwas auf dem Telefon
-     * liegt — anders als die Ergebniszeile darüber ist sie ein Zustand und
-     * übersteht einen Neustart der App. */
+     * liegt — anders als die Ergebniszeile darüber ist sie ein Zustand
+     * und übersteht einen Neustart der App. */
     if (fristBis != null) {
         Text(
             text = stringResource(R.string.sync_frist, fristBis),
@@ -568,12 +568,10 @@ private fun ortungstext(stand: Dienststand): String {
  *
  * Alle vier Zustaende, in denen nichts aufgezeichnet wird, sind rot und
  * unterscheiden sich am Wortlaut. Orange fuer `UNGENAU` geht nicht:
- * nachgerechnet traegt kein vorhandenes Orange Text auf Schnee
- * (`marke_orange` 2,23 : 1, `marke_orange_tief` damals 4,32 : 1 — beide unter
- * AA; seit orange 700 sind es 6,44 : 1, die Entscheidung blieb).
- * `rotTief` erreicht 9,8 : 1. Die farbliche Abstufung „warnt" gegen „fehlt
- * ganz" geht dabei verloren; aufgezeichnet wird in beiden Faellen nichts, und
- * das ist die Aussage, auf die es ankommt.
+ * nachgerechnet traegt `marke_orange` keinen Text auf Schnee (2,23 : 1, unter
+ * AA). `rotTief` erreicht 9,8 : 1. Die farbliche Abstufung „warnt" gegen
+ * „fehlt ganz" geht dabei verloren; aufgezeichnet wird in beiden Faellen
+ * nichts, und das ist die Aussage, auf die es ankommt.
  */
 @Composable
 private fun ortungsfarbe(stand: Ortungsstand?) = when (stand) {

@@ -38,12 +38,11 @@ declare(strict_types=1);
  *
  * UND WIRKUNGEN, denn `durch` sagt nur, dass eine Rolle die Handlung
  * erreicht, nicht, was sie dort tut:
- *   - Die Verwaltung loescht ein Konto mit Spur ueber `konto_loeschen()`:
- *     Das Konto ist fort, die Spur auch, der
+ *   - Die Verwaltung loescht ein Konto mit Spur ueber
+ *     `konto_loeschen()`: Das Konto ist fort, die Spur auch, der
  *     Protokolleintrag nennt den Weg `verwaltung`, `mengen:<id>` in
- *     `app_state` ist abgeraeumt — das vergass die Abschrift auf der
- *     Kontoseite einmal — und die Sperrliste seines Geraets auch
- *     (die raeumte damals nur das Entfernen des Demo-Kontos).
+ *     `app_state` ist abgeraeumt und die Sperrliste seines Geraets
+ *     auch.
  *   - Ein Rollenwechsel auf der Kontoseite schreibt genau einen Eintrag
  *     `rolle_geaendert`, ein Speichern ohne Wechsel keinen.
  *   - Nach einer Handlung leiten die Seiten unter Verwaltung und Betrieb um:
@@ -75,12 +74,11 @@ declare(strict_types=1);
  * nach einem Abbruch: Konten (Geräte und Setz-Token fallen mit), Sitzungs-
  * dateien, ihre Protokolleinträge, die Mails der Probe in der Warteschlange.
  *
- * API-ENDPUNKTE SEIT KONZEPT RW: Ihre Token-Ablehnung ist JSON
- * (`{"error":"csrf"}`, `csrf_check()` in `auth_guard.php`), nicht die Seite
- * mit dem Satz — `messen()` erkennt beide. Der erste ist
- * `api/rueckweg_anlegen.php`, den alle vier Rollen erreichen; dazu die
- * Wirkung: Jede Rolle legt mit gültigem Formular- UND Anmelde-Token ein
- * Paar ab.
+ * API-ENDPUNKTE: Ihre Token-Ablehnung ist JSON (`{"error":"csrf"}`,
+ * `csrf_check()` in `auth_guard.php`), nicht die Seite mit dem Satz —
+ * `messen()` erkennt beide. Der erste ist `api/rueckweg_anlegen.php`,
+ * den alle vier Rollen erreichen; dazu die Wirkung: Jede Rolle legt mit
+ * gültigem Formular- UND Anmelde-Token ein Paar ab.
  *
  * DREI WEITERE WIRKUNGEN, mit gültigem Token: Das Demo-Konto
  * weist Status, Grenzen und Zweitfaktor ab (die Probe zeigt
@@ -136,7 +134,7 @@ foreach (explode("\n", trim($t[1])) as $z) {
 $rollen = array_values(array_intersect(array_slice($spalten ?? [], 2), array_keys(ROLLEN)));
 if ($zeilen === [] || $rollen === []) { fwrite(STDERR, "Die Matrix ist leer.\n"); exit(2); }
 if (!in_array('frischer Code', $spalten, true)) {
-    fwrite(STDERR, "Die Matrix hat keine Spalte „frischer Code\" (SR-07).\n");
+    fwrite(STDERR, "Die Matrix hat keine Spalte „frischer Code\".\n");
     exit(2);
 }
 
@@ -288,7 +286,7 @@ require_once $srv . '/demo_lib.php';
 $demoZiel = zielkonto('demo', 'user');
 $demoMarkeVorher = app_state_lesen(DEMO_K_USER);
 app_state_setzen(DEMO_K_USER, (string)$demoZiel);
-/* Eine Sitzung des Demo-Kontos fuer den Teil KA-03 — hier, vor der ersten Ausgabe. */
+/* Eine Sitzung des Demo-Kontos fuer den Teil der Umleitungen — hier, vor der ersten Ausgabe. */
 $demoSitzung = sitzung_anlegen($demoZiel,
     (int)$pdo->query('SELECT session_epoch FROM users WHERE id = ' . $demoZiel)->fetchColumn());
 $neuId    = zielkonto('neu', 'user', 'unbestaetigt');
@@ -403,7 +401,7 @@ foreach ($zeilen as $z) {
  * Teil, sonst waere die Frage bei ihr ein Durchlass (kein Zweitfaktor, nichts
  * zu bestaetigen), und das Ausschalten des eigenen Zweitfaktors liesse sich
  * nicht messen. Danach steht er wieder, wie er war. */
-echo "\nFrischer Code: der Umweg ohne ihn (SR-07, E-SR-20)\n";
+echo "\nFrischer Code: der Umweg ohne ihn\n";
 $frischZeilen = array_values(array_filter($zeilen, static fn(array $z): bool => $z['frischer Code'] === 'ja'));
 /* ERST DER DURCHLASS: Ein Konto ohne Zweitfaktor hat nichts zu bestaetigen.
  * Die NutzerIn der Probe hat keinen — ihr Ausschalten geht ohne frische
@@ -466,7 +464,7 @@ pruef(count($frischZeilen) >= count(ZF_FRISCH_HANDLUNGEN),
 
 /* ---- Die Wirkung: ein Rollenwechsel, genau ein Eintrag ---------------------- */
 
-echo "\nRollenwechsel auf der Kontoseite (E-P5c-38)\n";
+echo "\nRollenwechsel auf der Kontoseite\n";
 $eintraege = static function () use ($pdo, $zielId): int {
     $st = $pdo->prepare("SELECT COUNT(*) FROM protokoll_ereignisse
                           WHERE art = 'rolle_geaendert' AND betroffen_user_id = ?");
@@ -497,7 +495,7 @@ if ($b === null) {
 
 /* ---- Die Wirkungen des Supports ------------------------------------------- */
 
-echo "\nDer Support mit gültigem Token (E-P5c-14, -40)\n";
+echo "\nDer Support mit gültigem Token\n";
 $s = $konten['support'] ?? null;
 $a = $konten['admin'] ?? null;
 if ($s === null || $a === null) {
@@ -556,10 +554,10 @@ if ($s === null || $a === null) {
     pruef($gegen === [], 'Gegenprobe: beim Admin stehen die Marken da',
           $gegen === [] ? '' : 'fehlt: ' . implode(', ', $gegen));
     $r = hole('admin_protokoll.php', $s['sid']);
-    /* NUR DIE REIHE DES PROTOKOLLS. Seit Web 23.12.0 steht darueber die
-     * Bereichszeile (Konzept OF, NV-01) mit denselben Reitern — beim
-     * Support zwei: Einstellungen und Verwaltung. Seitenweit gezaehlt
-     * waeren es vier, und die Probe mass die Zeile statt der Seite. */
+    /* NUR DIE REIHE DES PROTOKOLLS. Darueber steht die
+     * Bereichszeile mit denselben Reitern — beim Support zwei:
+     * Einstellungen und Verwaltung. Seitenweit gezaehlt waeren es
+     * vier, und die Probe maesse die Zeile statt der Seite. */
     $reihe = preg_match('~<nav class="reiter" aria-label="Bereiche des Protokolls">(.*?)</nav>~s',
                         $r['rumpf'], $tr) ? $tr[1] : '';
     $reiter = substr_count($reihe, 'class="reiter-punkt');
@@ -624,7 +622,7 @@ if ($s === null || $a === null) {
  * mehr davon da, dafuer ein Eintrag `konto_geloescht` mit `weg` =
  * `verwaltung`. */
 echo "
-Löschen über konto_loeschen() (Nr. 299)
+Löschen über konto_loeschen()
 ";
 if ($a === null) {
     pruef(false, 'Die Matrix hat keine Spalte „admin"');
@@ -699,7 +697,7 @@ if ($a === null) {
  * ein neues Jobs-Token (es macht den Zeitplan-Eintrag ungültig); Backups,
  * Einspielen, Freigeben und Löschen (sie schreiben oder löschen Bestand);
  * Ziel speichern, prüfen, versenden (sie brauchen ein erreichbares Ziel). */
-echo "\nUmleiten nach POST (R4-11, Nr. 250)\n";
+echo "\nUmleiten nach POST\n";
 $prg = static function (string $was, string $pfad, array $felder, string $ziel, string $meldung)
     use ($b): void {
     $r = hole($pfad, $b['sid'], ['csrf' => $b['csrf']] + $felder);
@@ -764,8 +762,8 @@ if ($b === null) {
     if (!sz_tabelle_da()) {
         pruef(false, 'Backup-Ziele · Versandschalter', 'Tabelle backup_targets fehlt — nicht gemessen');
     } else {
-        /* Seit Web 24.7 kommt der POST auf die Seite zurueck, die die Karte
-           zeigt (`zurueck`, Vorgabe die Servereinstellungen; OF-06). */
+        /* Der POST kommt auf die Seite zurueck, die die Karte zeigt
+           (`zurueck`, Vorgabe die Servereinstellungen). */
         $prg('Backup-Ziele · Versandschalter unverändert', 'admin_sicherungsziele.php',
              ['action' => 'versand_schalter', 'versand_auto' => sz_auto_an() ? '1' : '',
               'zurueck' => 'betrieb_server.php'],
@@ -807,8 +805,8 @@ if ($b === null) {
      * wörtlich (eine Pause, die ein anderer Lauf gesetzt hat, bleibt). */
     $pauseVorher = app_state_lesen(JOB_PAUSE_SCHLUESSEL);
     try {
-        /* Seit Web 24.7 „pausieren" (E-OF-10), Umleitung ohne Anker: Die
-           Pausenkarte steht zuoberst. */
+        /* „pausieren", Umleitung ohne Anker: Die Pausenkarte
+           steht zuoberst. */
         $prg('Jobs · pausieren', 'betrieb_jobs.php', ['action' => 'jobs_pause_an', 'dauer' => '900'],
              'betrieb_jobs.php', 'pausiert bis');
         $prg('Jobs · Pause aufheben', 'betrieb_jobs.php', ['action' => 'jobs_pause_aus'],
@@ -818,12 +816,10 @@ if ($b === null) {
         else                       { app_state_setzen(JOB_PAUSE_SCHLUESSEL, $pauseVorher); }
     }
 
-    /* Servereinstellungen: bis Web
-     * 21.7.0 die eine Betriebsseite ohne Umleitung. Zwei Karten, beide mit
-     * dem Stand, der schon gilt — „Es gab nichts zu ändern", in der Karte.
-     * Die Karte „Anmeldung" wird vorher einmal gespeichert: Beim ersten Mal
-     * legt sie ihre zwei Werte in `app_state` an, und die Meldung waere eine
-     * andere. */
+    /* Servereinstellungen.. Zwei Karten, beide mit dem Stand, der schon
+     * gilt — „Es gab nichts zu ändern", in der Karte. Die Karte „Anmeldung"
+     * wird vorher einmal gespeichert: Beim ersten Mal legt sie ihre zwei
+     * Werte in `app_state` an, und die Meldung waere eine andere. */
     require_once $srv . '/totp_lib.php';
     require_once $srv . '/kopfzeilen_lib.php';
     $anmFelder = ['action' => 'anmeldung',
@@ -907,7 +903,7 @@ if ($b === null) {
  *     schaltete die Aufbewahrung ab.
  * Ein Wegwerfziel auf 127.0.0.1, Port 1 (niemand hört dort, „Nachsehen"
  * scheitert sofort); der Schluss löscht es. */
-echo "\nBackup-Ziele: Speichern und Nachsehen (F-R4-35, -36)\n";
+echo "\nBackup-Ziele: Speichern und Nachsehen\n";
 if ($b === null || !sz_tabelle_da()) {
     pruef(false, 'Backup-Ziele', 'keine BetreiberIn oder keine Tabelle backup_targets — nicht gemessen');
 } else {
@@ -934,20 +930,20 @@ if ($b === null || !sz_tabelle_da()) {
                                 : ['rumpf' => ''];
         pruef($r['code'] === 302 && $abdruck === null
               && str_contains(html_entity_decode($f['rumpf']), 'Der Hostschlüssel wurde vergessen'),
-              'Hostwechsel vergisst den Abdruck und sagt es (F-R4-36)',
+              'Hostwechsel vergisst den Abdruck und sagt es',
               'HTTP ' . $r['code'] . ', Abdruck ' . var_export($abdruck, true));
 
         $r = hole('admin_sicherungsziele.php?bearbeiten=' . $zid, $b['sid'],
                   ['csrf' => $b['csrf'], 'action' => 'ziel_bestand', 'id' => (string)$zid]);
-        /* SEIT WEB 24.7 LEITET AUCH DAS NACHSEHEN UM (OF-06): Der Schalter
-           steht danach im Dialog des Ziels auf der Seite der Karte. */
+        /* AUCH DAS NACHSEHEN LEITET UM: Der Schalter steht danach im
+           Dialog des Ziels auf der Seite der Karte. */
         $nf = $r['code'] === 302 ? hole(preg_replace('/#.*$/', '', (string)$r['ziel']), $b['sid'])
                                  : ['rumpf' => ''];
         $dlg = preg_match('~<dialog[^>]*id="dlg-sz-' . $zid . '".*?</dialog>~s', $nf['rumpf'], $mD)
              ? $mD[0] : '';
         $an = (bool)preg_match('/name="aufraeumen"[^>]*checked/', $dlg);
         pruef($r['code'] === 302 && $an,
-              'Nachsehen scheitert: „Auf dem Ziel aufräumen" bleibt an (F-R4-35)',
+              'Nachsehen scheitert: „Auf dem Ziel aufräumen" bleibt an',
               'HTTP ' . $r['code'] . ', Schalter ' . ($an ? 'an' : 'AUS'));
     }
 }
@@ -988,11 +984,11 @@ if (!db_hat_spalte($pdo, 'users', 'rw_seit')) {
  * „erreicht". Was der Riegel des Demo-Kontos tut, sieht sie so nicht — er
  * steht HINTER dem Token. Hier mit gueltigem Token, als Admin:
  *   - Demo-Konto: Status, Grenzen und Zweitfaktor werden
- *     abgewiesen, und die Zeile bleibt, wie sie war. Frueher sperrte
- *     ein POST von Hand das oeffentliche Konto.
+ *     abgewiesen, und die Zeile bleibt, wie sie war. Ein POST
+ *     von Hand darf das oeffentliche Konto nicht sperren.
  *   - Zweite BetreiberIn: Status und Adresse bleiben, auch mit
  *     gueltigem Token und frischem Code — der Riegel steht vor beidem. */
-echo "\nRiegel mit gültigem Token (R17-20)\n";
+echo "\nRiegel mit gültigem Token\n";
 if (isset($konten['admin'])) {
     $a = $konten['admin'];
     $vorher = $pdo->query('SELECT status, grenze_einsaetze FROM users WHERE id = ' . $demoZiel)
@@ -1032,7 +1028,7 @@ if (isset($konten['admin'])) {
  * abgewiesen, und „Passwort vergessen" stellt keinen Token aus. Die Mail an
  * die alte Adresse steht in der Warteschlange. Danach setzt die Probe die
  * Adresse und die Marke zurueck. */
-echo "\nAdresswechsel durch die Verwaltung (E-R17-45)\n";
+echo "\nAdresswechsel durch die Verwaltung\n";
 if (isset($konten['admin'])) {
     require_once $srv . '/konto_lib.php';
     $a = $konten['admin'];
@@ -1079,11 +1075,11 @@ if (isset($konten['admin'])) {
     app_state_loeschen('adresse_offen:' . $zielId, 'adresse_alt:' . $zielId);
 }
 
-echo "\nStatistik-CSV: eine Formel als Modellname (R17-22, F-R17-45)\n";
-/* Den Modellnamen meldet das Geraet beim Koppeln selbst. Frueher stand
- * er unbearbeitet in der CSV der BetreiberIn — `=1+1` wurde in Excel oder
- * LibreOffice zur Formel. Seither entschaerft `csv_zelle()` (format_lib.php)
- * mit einem Apostroph. Das Geraet legt die Probe von Hand an und raeumt es weg. */
+echo "\nStatistik-CSV: eine Formel als Modellname\n";
+/* Den Modellnamen meldet das Geraet beim Koppeln selbst. `csv_zelle()`
+ * (format_lib.php) entschaerft ihn mit einem Apostroph; unbearbeitet wuerde
+ * `=1+1` in Excel oder LibreOffice zur Formel. Das Geraet legt die Probe von
+ * Hand an und raeumt es weg. */
 $csvKonto = $konten['betreiberin'] ?? null;
 if ($csvKonto !== null) {
     $devCsv = 'dev-rollenprobe-csv';
@@ -1103,7 +1099,7 @@ if ($csvKonto !== null) {
     }
 }
 
-echo "\nZeitraum mit Monat 13 (R17-22, F-R17-44)\n";
+echo "\nZeitraum mit Monat 13\n";
 /* `zeitraum.php?m=13` bestand einmal die Formpruefung: eine Warnung
  * im Reiter System und ein Titel ohne Monat. Es gilt nur 01 bis 12. */
 $zrKonto = $konten['user'] ?? null;
@@ -1119,12 +1115,12 @@ if ($zrKonto !== null) {
           'HTTP ' . $r['code'] . ', Warnungen ' . $vor . ' → ' . $nach . ', Titel „' . $titel . '"');
 }
 
-/* ---- Schranken der Verwaltung (KA-03) --------------------------------------
+/* ---- Schranken der Verwaltung --------------------------------------
  *
  * Mit GUELTIGEM Token: Was die Matrix nur als Tor misst, misst dieser Teil an
  * der Wirkung. Jede Zeile ist ohne die Behebung rot (Gegenprobe im
  * Pruefprotokoll des Konzepts). Was die Probe veraendert, stellt sie zurueck. */
-echo "\nSchranken der Verwaltung (KA-03)\n";
+echo "\nSchranken der Verwaltung\n";
 require_once $srv . '/instanz_lib.php';
 require_once $srv . '/geocoder_lib.php';
 $mailNeu = static function (string $schluessel, int $ab) use ($pdo): int {
@@ -1134,7 +1130,7 @@ $mailNeu = static function (string $schluessel, int $ab) use ($pdo): int {
 };
 $mailStand = static fn (): int => (int)$pdo->query('SELECT COALESCE(MAX(id), 0) FROM mail_warteschlange')->fetchColumn();
 
-// 1. Ein Konto mit Rechten: Mail an die BetreiberInnen (F-KA-03)
+// 1. Ein Konto mit Rechten: Mail an die BetreiberInnen
 if (isset($konten['admin'])) {
     $a = $konten['admin'];
     $neuMail = 'rollenprobe-mitrechten@probe.pruefung';
@@ -1145,14 +1141,14 @@ if (isset($konten['admin'])) {
                   'email' => $neuMail, 'name' => 'Rollenprobe mit Rechten', 'role' => 'admin']);
         $da = (int)$pdo->query('SELECT COUNT(*) FROM users WHERE email = ' . $pdo->quote($neuMail))->fetchColumn();
         pruef($da === 1 && $mailNeu('konto_mit_rechten', $ab) >= 1,
-              'Konto mit Rechten angelegt: Mail „konto_mit_rechten" an die BetreiberInnen (F-KA-03)',
+              'Konto mit Rechten angelegt: Mail „konto_mit_rechten" an die BetreiberInnen',
               'HTTP ' . $r['code'] . ', Konto ' . $da . ', Mails ' . $mailNeu('konto_mit_rechten', $ab));
     } finally {
         $pdo->prepare('DELETE FROM users WHERE email = ?')->execute([$neuMail]);
     }
 }
 
-// 2. Adressen der Installation: Protokoll und Mail an die alte (F-KA-20)
+// 2. Adressen der Installation: Protokoll und Mail an die alte
 if (isset($konten['betreiberin'])) {
     $b = $konten['betreiberin'];
     $kVor = app_state_lesen('instanz_kontakt');
@@ -1169,7 +1165,7 @@ if (isset($konten['betreiberin'])) {
                                      AND id > $ab AND empfaenger = 'rollenprobe-kontakt-alt@probe.pruefung'")->fetchColumn();
         pruef($r['code'] === 302 && app_state_lesen('instanz_kontakt') === 'rollenprobe-kontakt-neu@probe.pruefung'
               && $pNach === $pVor + 1 && $anAlt === 1,
-              'Kontaktadresse geändert: ein Protokolleintrag, eine Mail an die alte Adresse (F-KA-20)',
+              'Kontaktadresse geändert: ein Protokolleintrag, eine Mail an die alte Adresse',
               'HTTP ' . $r['code'] . ', Protokoll ' . $pVor . ' → ' . $pNach . ', Mails an die alte ' . $anAlt);
     } finally {
         $pdo->exec("DELETE FROM protokoll_ereignisse WHERE art = 'installation_adressen' AND text LIKE '%rollenprobe-kontakt%'");
@@ -1179,13 +1175,13 @@ if (isset($konten['betreiberin'])) {
     }
 }
 
-// 3. Konto-Backups: kein Einspielen nach oben, Sollwert vom Server (F-KA-21)
+// 3. Konto-Backups: kein Einspielen nach oben, Sollwert vom Server
 if (isset($konten['admin'])) {
     $a = $konten['admin'];
     $r = hole('admin_sicherungen.php', $a['sid'], ['csrf' => $a['csrf'], 'action' => 'einspielen',
               'ziel_user' => (string)$betreiberinZiel, 'handgriff' => '0000000000000000', 'datei' => 'x.zip']);
     pruef($r['code'] === 200 && str_contains(html_entity_decode($r['rumpf']), 'spielt nur eine BetreiberIn ein'),
-          'Admin spielt in das Konto einer BetreiberIn ein: abgewiesen (F-KA-21)', 'HTTP ' . $r['code']);
+          'Admin spielt in das Konto einer BetreiberIn ein: abgewiesen', 'HTTP ' . $r['code']);
     $kenn = (string)$pdo->query('SELECT account_key FROM users WHERE id = ' . $zielId)->fetchColumn();
     if (!edbak_kennung_gueltig($kenn)) {
         $kenn = bin2hex(random_bytes(8));
@@ -1195,20 +1191,20 @@ if (isset($konten['admin'])) {
               'handgriff' => edbak_handgriff($kenn), 'datei' => 'x.zip',
               'soll_email' => 'selbst@probe.pruefung', 'confirm_email' => 'selbst@probe.pruefung']);
     pruef(str_contains(html_entity_decode($r['rumpf']), 'Ohne die ausdrückliche Bestätigung wurde nichts gelöscht'),
-          'Löschen mit selbst geschicktem Sollwert: der Server bildet ihn, nichts bestätigt (F-KA-21)',
+          'Löschen mit selbst geschicktem Sollwert: der Server bildet ihn, nichts bestätigt',
           'HTTP ' . $r['code']);
 }
 
-// 4. Demo-Konto: der Wiederherstellungsschlüssel bleibt (F-KA-41)
+// 4. Demo-Konto: der Wiederherstellungsschlüssel bleibt
 $wrapVor = $pdo->query('SELECT pat_wrap_rc FROM users WHERE id = ' . $demoZiel)->fetchColumn();
 $r = hole('api/schluessel_erneuern.php', $demoSitzung['sid'], ['pat_wrap_rc' => 'edk2:x'], $demoSitzung['csrf']);
 $fehler = (string)(json_decode($r['rumpf'], true)['error'] ?? '');
 pruef($r['code'] === 403 && $fehler === 'demo'
       && $pdo->query('SELECT pat_wrap_rc FROM users WHERE id = ' . $demoZiel)->fetchColumn() === $wrapVor,
-      'Demo-Konto: Schlüssel erneuern abgewiesen (403 demo), Hülle unverändert (F-KA-41)',
+      'Demo-Konto: Schlüssel erneuern abgewiesen (403 demo), Hülle unverändert',
       'HTTP ' . $r['code'] . ', error ' . ($fehler !== '' ? $fehler : '—'));
 
-// 5. Dienstadresse der Adresssuche: kein Fremdtext in der CSP (F-KA-28)
+// 5. Dienstadresse der Adresssuche: kein Fremdtext in der CSP
 $gAn = app_state_lesen(GEOCODER_K_AN);
 $gUrl = app_state_lesen(GEOCODER_K_DIENST);
 $boese = 'https://x.example; script-src-elem * data:';
@@ -1223,17 +1219,17 @@ try {
     /* Örtlich steht die CSP im Berichtsmodus — derselbe Text, anderer Name. */
     $csp = preg_match('/^Content-Security-Policy(?:-Report-Only)?:\s*(.+)$/mi', $roh, $cm) ? trim($cm[1]) : '';
     pruef($csp !== '' && !str_contains($csp, 'x.example') && !str_contains($csp, 'script-src-elem *'),
-          'Dienstadresse mit Semikolon: die CSP übernimmt nichts davon (F-KA-28)',
+          'Dienstadresse mit Semikolon: die CSP übernimmt nichts davon',
           $csp === '' ? 'keine CSP' : 'connect-src ' . (preg_match('/connect-src([^;]*)/', $csp, $cc) ? trim($cc[1]) : '—'));
     pruef(geocoder_adresse_pruefen($boese) === null && geocoder_adresse_pruefen('https://photon.komoot.io') !== null,
-          'Die Prüfung der Eingabe weist dieselbe Adresse ab, die Vorgabe nicht (F-KA-28)');
+          'Die Prüfung der Eingabe weist dieselbe Adresse ab, die Vorgabe nicht');
 } finally {
     foreach ([GEOCODER_K_AN => $gAn, GEOCODER_K_DIENST => $gUrl] as $k => $v) {
         if ($v === null) { app_state_loeschen($k); } else { app_state_setzen($k, $v); }
     }
 }
 
-// 6. Adresswechsel: der Link ändert nichts, erst der Knopf (F-KA-35)
+// 6. Adresswechsel: der Link ändert nichts, erst der Knopf
 $tok = bin2hex(random_bytes(32));
 $pdo->prepare('UPDATE users SET email_neu = ?, email_neu_token_hash = ?,
                                 email_neu_bis = DATE_ADD(NOW(), INTERVAL 600 SECOND) WHERE id = ?')
@@ -1242,14 +1238,14 @@ $adr = static fn (): string => (string)$pdo->query('SELECT email FROM users WHER
 $vor = $adr();
 $r = hole('adresse_bestaetigen.php?token=' . $tok, null);
 pruef($r['code'] === 200 && $adr() === $vor && str_contains($r['rumpf'], 'method="post"'),
-      'Link per GET: Seite mit Knopf, Adresse unverändert (F-KA-35)', 'HTTP ' . $r['code'] . ', ' . $adr());
+      'Link per GET: Seite mit Knopf, Adresse unverändert', 'HTTP ' . $r['code'] . ', ' . $adr());
 $r = hole('adresse_bestaetigen.php', null, ['token' => $tok]);
 pruef($r['code'] === 200 && $adr() === 'rollenprobe-bestaetigt@probe.pruefung',
       'Knopf per POST: Adresse geändert', 'HTTP ' . $r['code'] . ', ' . $adr());
 $pdo->prepare('UPDATE users SET email = ?, email_neu = NULL, email_neu_token_hash = NULL, email_neu_bis = NULL
                 WHERE id = ?')->execute([$vor, $neuId]);
 
-/* ---- Die Mengengrenze an den Web-Wegen (KA-05) -----------------------------
+/* ---- Die Mengengrenze an den Web-Wegen -----------------------------
  *
  * Das Konto `user` der Probe bekommt die Grenze 1 Einsatz und einen Einsatz:
  * Es ist voll. Jeder der sechs anlegenden Wege antwortet dann 507
@@ -1258,7 +1254,7 @@ $pdo->prepare('UPDATE users SET email = ?, email_neu = NULL, email_neu_token_has
  * Erfolg). Ohne die Behebung kämen alle sechs ohne 507 durch. Bearbeiten
  * bleibt frei: dasselbe Formular für den vorhandenen Einsatz kommt nicht an
  * der Grenze an. Danach steht alles, wie es war. */
-echo "\nMengengrenze an den Web-Wegen (KA-05, F-KA-10)\n";
+echo "\nMengengrenze an den Web-Wegen\n";
 if (isset($konten['user'])) {
     require_once $srv . '/konten_einstellungen_lib.php';
     $u = $konten['user'];
@@ -1308,16 +1304,16 @@ if (isset($konten['user'])) {
         pruef($andere === count($wege) && !str_contains(html_entity_decode($f2['rumpf']), 'Das Konto ist voll'),
               'GEGENLAGE: dieselben Anfragen ohne Grenze kommen nicht an der Grenze an',
               "$andere von " . count($wege) . ' ohne 507');
-        /* REGEX-ANKER (F-KA-34): `$` ohne `D` passte auch vor einem
-         * angehängten Zeilenumbruch — ein Jahr „2026\n" galt als gültig. */
+        /* REGEX-ANKER: `$` ohne `D` passte auch vor einem angehängten
+         * Zeilenumbruch — ein Jahr „2026\n" galt als gültig. */
         $j1 = hole('api/range.php?y=2026', $u['sid']);
         $j2 = hole('api/range.php?y=' . rawurlencode("2026\n"), $u['sid']);
         pruef($j1['code'] === 200 && $j2['code'] === 400,
-              'api/range.php: „2026" gilt, „2026" mit Zeilenumbruch nicht (\\z statt $, F-KA-34)',
+              'api/range.php: „2026" gilt, „2026" mit Zeilenumbruch nicht (\\z statt $)',
               'HTTP ' . $j1['code'] . ' / ' . $j2['code']);
         pruef(konto_grenzen($demoZiel)['einsaetze'] === KONTEN_DEMO_GRENZE_EINSAETZE
               && konto_grenzen($demoZiel)['mb'] === KONTEN_DEMO_GRENZE_MB,
-              'Demo-Konto: feste Grenze 500 Einsätze / 50 MB (E-KA-32)',
+              'Demo-Konto: feste Grenze 500 Einsätze / 50 MB',
               konto_grenzen($demoZiel)['einsaetze'] . ' / ' . konto_grenzen($demoZiel)['mb']);
     } finally {
         $grenze(null);
@@ -1327,8 +1323,8 @@ if (isset($konten['user'])) {
     }
 }
 
-/* ---- Der CSP-Bericht trägt höchstens 20 Einträge (KA-05, E-KA-34) ---------- */
-echo "\nCSP-Bericht gedeckelt (KA-05, F-KA-40)\n";
+/* ---- Der CSP-Bericht trägt höchstens 20 Einträge ---------- */
+echo "\nCSP-Bericht gedeckelt\n";
 $pdo->exec("DELETE FROM rate_limits WHERE topf = 'csp'");
 $liste = [];
 for ($i = 0; $i < 30; $i++) {

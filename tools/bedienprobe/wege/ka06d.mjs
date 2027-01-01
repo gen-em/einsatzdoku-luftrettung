@@ -1,28 +1,26 @@
-/* Wege aus Konzept KA, Paket KA-06d — die Kopplung mit Vergleichswert.
+/* Wege: die Kopplung mit Vergleichswert.
  * ===========================================================================
  *
  * Ein nachgebautes Gerät (P-256-Paar, Zusage, Zufallszahl — wie die
- * Referenz `tools/proben/huelle/referenz.py`, Kopf „DER VERGLEICHSWERT DER
- * KOPPLUNG") koppelt über `pair.php`; die Person tippt den Code im Reiter
- * Geräte, verbindet, vergleicht und klickt (Mockup M-KA-01).
+ * Referenz `tools/proben/huelle/referenz.py`, Kopf „DER VERGLEICHSWERT
+ * DER KOPPLUNG") koppelt über `pair.php`; die Person tippt den Code im
+ * Reiter Geräte, verbindet, vergleicht und klickt.
  *
  *   - `ka06d-kopplung-wert`: Das Gerät legt N_g offen, die Seite zeigt
- *     dieselbe Zahl, die das Gerät selbst rechnet; „Wert stimmt“ und das Ja
- *     des Geräts legen das Gerät an, mit `spk`. Weiche wie ausgeliefert —
- *     seit Web 25.0.0 an (KA-14): Das Gerät steht danach im Gerätebuch, und
- *     `status` sagt `huelle: 2`. Bis Web 24.x stand hier „ohne huelle“.
- *   - `ka06d-kopplung-buch`: dasselbe, mit der Weiche im Browser der Probe
- *     umgelegt (wie `ka06b3.mjs`; seit Web 25.0.0 ohne Wirkung, die Weiche
- *     steht schon) und mit dem Entkoppeln: Danach trägt der Abgleich der
- *     Geräteseite `bis` ein.
+ *     dieselbe Zahl, die das Gerät selbst rechnet; „Wert stimmt“ und das
+ *     Ja des Geräts legen das Gerät an, mit `spk`. Weiche wie
+ *     ausgeliefert: Das Gerät steht danach im Gerätebuch, und `status`
+ *     sagt `huelle: 2`.
+ *   - `ka06d-kopplung-buch`: dasselbe mit dem Entkoppeln: Danach trägt der
+ *     Abgleich der Geräteseite `bis` ein.
  *
- * DAS STANDBUCH VORHER UND NACHHER LEEREN, AUF BEIDEN SEITEN (KA-14,
- * F-KA-125). `ka06b2-standbuch` legt im Prüfkonto Texte in der Form eines
- * Blatts ab, die nicht aufgehen — auch als Gerätebuch. Ein solches Buch
- * übernimmt der Browser zu Recht nicht, und das erste Eintragen eines Geräts
- * scheiterte daran („Das Gerät ließ sich nicht eintragen“): im vollen Lauf
- * rot, allein gefahren grün. Geleert wird die Abschrift auf dem Server UND
- * die Ablage im Browser (`nadoku-stand`); nur die eine Seite zu leeren
+ * DAS STANDBUCH VORHER UND NACHHER LEEREN, AUF BEIDEN SEITEN.
+ * `ka06b2-standbuch` legt im Prüfkonto Texte in der Form eines Blatts ab,
+ * die nicht aufgehen — auch als Gerätebuch. Ein solches Buch übernimmt der
+ * Browser zu Recht nicht, und das erste Eintragen eines Geräts scheiterte
+ * daran („Das Gerät ließ sich nicht eintragen“): im vollen Lauf rot,
+ * allein gefahren grün. Geleert wird die Abschrift auf dem Server UND die
+ * Ablage im Browser (`nadoku-stand`); nur die eine Seite zu leeren
  * hinterließe einen Anker ohne Blatt, und der nächste Weg mit Gerätebuch
  * liefe in `blatt-version`.
  *   - `ka06d-kopplung-anders`: „Wert ist anders“ — `status` des Geräts sagt
@@ -73,9 +71,8 @@ async function pair(k, rumpf, g) {
   return { status: a.status(), d };
 }
 
-/* Die Weiche ist seit Web 26.0.0 zurückgebaut (06e, KA-20); bis dahin legte
- * diese Funktion sie im Browser der Probe um. Sie bleibt als leerer Schritt,
- * damit der Weg unverändert lesbar bleibt. */
+/* Diese Funktion bleibt als leerer Schritt, damit der Weg
+ * unverändert lesbar bleibt. */
 async function weicheAn() { /* nichts mehr umzulegen */ }
 
 /** Start am Gerät, Code im Web, verbinden, bis zum Offenlegen. */

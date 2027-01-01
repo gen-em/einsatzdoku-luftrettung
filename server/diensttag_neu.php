@@ -92,8 +92,8 @@ ui_seite_start(['titel' => 'Diensttag anlegen']);
   ]); ?>
   <?php ui_meldung(null, $fehler, 'info', '  '); ?>
 
-  <?php /* EIN SATZ (Design.md 6, OF-07; bis Web 24 vier). Wo der Tag danach
-           erscheint und was man dort nachtraegt, steht im Handbuch 4.5. */ ?>
+  <?php /* EIN SATZ (Design.md 6). Wo der Tag danach erscheint und was man
+           dort nachtraegt, steht im Handbuch 4.5. */ ?>
   <p class="seiten-erklaerung">Für Dienste, an denen die Uhr nicht mitlief;
      <strong>mehrere an einem Kalendertag</strong> unterscheidet der
      Dienstbeginn, ohne Angabe gilt 00:00.</p>
@@ -178,7 +178,7 @@ ui_seite_start(['titel' => 'Diensttag anlegen']);
 
 <?php ui_geruest_ende(); ?>
 <script<?= kopf_nonce_attr() ?>>
-/* Standort und Rettungsmittel gehören zusammen (E15): Die Auswahl eines
+/* Standort und Rettungsmittel gehören zusammen: Die Auswahl eines
    Rettungsmittels zieht seinen Standort nach, statt eine Kombination
    zuzulassen, die es nicht geben kann. Ohne Standort am Rettungsmittel
    (Bestandsdaten vor der Nachbearbeitung) bleibt der gewählte stehen. */

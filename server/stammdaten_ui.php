@@ -366,12 +366,12 @@ function sd_dialog_eintrag(array $o): void
         <?= ui_meldung_markup('fehler', $fehler) ?>
       <?php endif; ?>
       <?php if ($rollen):
-              /* DIE ROLLE IST EIN FELD GEWORDEN. Vorher stand je
-                 Rolle ein eigenes Formular unter ihrer Zwischenueberschrift,
-                 und die Rolle war eine verborgene Kennung darin. Angeboten
-                 werden nur die Rollen, die es an DIESEM Standort gibt — sie
-                 kommen von den Rettungsmitteln, und ein Pilot an einem
-                 reinen NEF-Standort waere eine Vorlage, die nie erscheint. */
+              /* DIE ROLLE IST EIN FELD GEWORDEN. Kein eigenes Formular je
+                 Rolle, in dem die Rolle eine verborgene Kennung waere.
+                 Angeboten werden nur die Rollen, die es an DIESEM Standort
+                 gibt — sie kommen von den Rettungsmitteln, und ein Pilot an
+                 einem reinen NEF-Standort waere eine Vorlage, die nie
+                 erscheint. */
               ui_feld(['label' => 'Rolle', 'name' => 'role', 'art' => 'select',
                        'id' => 'dlg' . $kurz . '-rolle', 'optionen' => $rollen,
                        'wert' => (string)($w['role'] ?? ''),

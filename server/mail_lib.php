@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /* Der eine Leser fuer config.php. */
 require_once __DIR__ . '/konfig_lib.php';
 
@@ -12,11 +12,10 @@ require_once __DIR__ . '/konfig_lib.php';
  * WARUM ES DIESE DATEI GIBT — zwei Gruende, und der zweite ist der groessere
  * ---------------------------------------------------------------------------
  *
- * 1. NICHTS DARF VERLORENGEHEN, WEIL EIN SMTP-SERVER SCHWEIGT. Bis Web
- *    20.7.0 rief jeder Aufrufer `smtp_send()` unmittelbar. Scheiterte der
- *    Versand, war die Nachricht WEG — der Reset-Link, die Einladung, die
- *    Warnung vor der vollen Platte. `smtp_versand_vermerken(false)` hielt nur
- *    fest, DASS etwas schiefging.
+ * 1. NICHTS DARF VERLORENGEHEN, WEIL EIN SMTP-SERVER SCHWEIGT. Scheiterte
+ *    der Versand, war die Nachricht WEG — der Reset-Link, die Einladung,
+ *    die Warnung vor der vollen Platte. `smtp_versand_vermerken(false)`
+ *    hielt nur fest, DASS etwas schiefging.
  *
  * 2. DIE TEXTE STANDEN AN ACHT STELLEN. 82 Zeilen Mailtext, verteilt ueber
  *    `admin_users.php`, `admin_user.php`, `email_lib.php`, `pair.php`,
@@ -65,12 +64,11 @@ require_once __DIR__ . '/konfig_lib.php';
  * `MAIL_ABGELEHNT`. Die Markenstellen zaehlen `WARTET` als erledigt;
  * `ABGELEHNT` heisst „gar nicht erst eingereiht" (unbekannter Schluessel,
  * fehlender Pflichtwert, kein SMTP eingerichtet). `UNZUSTELLBAR` heisst
- * „eingereiht, beim ersten Versuch endgueltig gescheitert" — der Mailserver
- * hat den Empfaenger abgelehnt, oder der naechste Versuch laege nach der
- * Frist der Nachricht (Backlog Nr. 481; bis Web 23.7.5 hiess auch das
- * `WARTET`, und die Seite sagte „wird erneut versucht"). In beiden letzten
- * Faellen muss ein Aufrufer einen Ersatzweg anbieten; ob eine Mail
- * unterwegs ist, beantwortet `mail_unterwegs()`.
+ * „eingereiht, beim ersten Versuch endgueltig gescheitert" — der
+ * Mailserver hat den Empfaenger abgelehnt, oder der naechste Versuch
+ * laege nach der Frist der Nachricht. In beiden letzten Faellen muss ein
+ * Aufrufer einen Ersatzweg anbieten; ob eine Mail unterwegs ist,
+ * beantwortet `mail_unterwegs()`.
  *
  * ---------------------------------------------------------------------------
  * WAS BEIM ENDZUSTAND GELEERT WIRD — und warum nicht alles
@@ -84,9 +82,9 @@ require_once __DIR__ . '/konfig_lib.php';
  *   zu_spaet       FAELLT       FAELLT    FAELLT
  *
  * `text` faellt IMMER: Einladung und Reset tragen einen GUELTIGEN Token im
- * Rumpf. Bisher lebte der nur in der Mail; in der Datenbank stand allein sein
- * Hash. Er darf nicht 30 Tage hier liegen und in jeder Komplettsicherung
- * mitfahren.
+ * Rumpf. Sonst lebt der nur in der Mail; in der Datenbank steht allein
+ * sein Hash. Er darf nicht 30 Tage hier liegen und in jeder
+ * Komplettsicherung mitfahren.
  *
  * BEI `unzustellbar` BLEIBT DIE ADRESSE, und das ist eine ausdrueckliche
  * Ausnahme von der Zusage in `smtp.php`: „Die Einladung an X kam nie an" ist
@@ -128,10 +126,7 @@ const MAIL_UNZUSTELLBAR = 'unzustellbar';
 /**
  * Ist die Nachricht hinaus oder auf dem Weg dorthin?
  *
- * EINE STELLE FUER DIE FRAGE. Bis Web 23.7.5 fragten vier Aufrufer
- * `!== MAIL_ABGELEHNT` — mit dem vierten Ergebnis `UNZUSTELLBAR` haetten sie
- * eine endgueltig abgelehnte Warnmail als gemeldet gezaehlt und nie wieder
- * versucht.
+ * EINE STELLE FUER DIE FRAGE.
  */
 function mail_unterwegs(string $zustellung): bool
 {
@@ -428,16 +423,16 @@ function mail_katalog(): array
             'text' => fn(array $d): string => mail_rahmen('Hallo,', $d['kern']),
         ],
 
-        /* DIE ADRESSEN DER INSTALLATION GEAENDERT (KA-03, F-KA-20) — an die
-         * bisherige Adresse, damit ein Umlenken der Betriebspost auffaellt. */
+        /* DIE ADRESSEN DER INSTALLATION GEAENDERT — an die bisherige Adresse,
+         * damit ein Umlenken der Betriebspost auffaellt. */
         'installation_adresse' => [
             'art' => 'betrieb', 'frist' => 86400, 'pflicht' => ['kern'],
             'betreff' => fn(array $d): string => 'Adresse der Installation geändert — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,', $d['kern']),
         ],
 
-        /* EIN NEUES KONTO MIT RECHTEN (KA-03, F-KA-03) — an jede BetreiberIn,
-         * ohne Adressen. */
+        /* EIN NEUES KONTO MIT RECHTEN — an jede BetreiberIn, ohne Adressen.
+         * */
         'konto_mit_rechten' => [
             'art' => 'betrieb', 'frist' => 86400, 'pflicht' => ['kern', 'link'],
             'betreff' => fn(array $d): string => 'Neues Konto mit Rechten — ' . $n,
@@ -664,10 +659,10 @@ function mail_katalog(): array
                 . "den Schlüssel und melde dich bei der Verwaltung."),
         ],
 
-        /* EIN KONTO-BACKUP IST FREIGEGEBEN. An Herkunfts-
-         * und Zieladresse — in aller Regel dieselbe, dann eine Mail. Bis Web
-         * 23.1.0 geschah eine Freigabe still; das Zielkonto bekam beim
-         * Einloesen den entsiegelten Bestand des Herkunftskontos. */
+        /* EIN KONTO-BACKUP IST FREIGEGEBEN. An Herkunfts- und
+         * Zieladresse — in aller Regel dieselbe, dann eine Mail. Eine
+         * stille Freigabe gaebe dem Zielkonto beim Einloesen den
+         * entsiegelten Bestand des Herkunftskontos. */
         'kontobackup_freigegeben' => [
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link', 'ziel'],
             'betreff' => fn(array $d): string => 'Konto-Backup zum Einspielen freigegeben — ' . $n,
@@ -797,8 +792,8 @@ function mail_katalog(): array
  * auseinander, etwa in Sortierung (`ORDER BY email` statt `ORDER BY id`)
  * oder einer zusaetzlichen Bedingung.
  *
- * STEHT EINE BETREIBERADRESSE IN DEN EINSTELLUNGEN, GEHT DIE POST NUR DORTHIN.
- * Sonst an alle Konten mit Verwaltungsrecht, wie bisher. Die Richtung ist
+ * STEHT EINE BETREIBERADRESSE IN DEN EINSTELLUNGEN, GEHT DIE POST NUR
+ * DORTHIN. Sonst an alle Konten mit Verwaltungsrecht. Die Richtung ist
  * bewusst die vorsichtige: Eine leere Einstellung darf keine Warnung
  * verschlucken, und deshalb ist „leer" der Rueckfall auf die alte Liste und
  * nicht auf „niemand".
@@ -872,7 +867,7 @@ const MAIL_RESERVIERTE_DOMAINS = ['invalid', 'test', 'example', 'localhost'];
 
 /**
  * Liegt die Adresse unter einer reservierten Domain? Dann die Endung
- * (`.invalid` …), sonst `null`. Backlog Nr. 450.
+ * (`.invalid` …), sonst `null`.
  */
 function mail_domain_reserviert(string $adresse): ?string
 {
@@ -883,9 +878,8 @@ function mail_domain_reserviert(string $adresse): ?string
 
 /**
  * Der Nachsatz fuer eine Seite, die „nicht verschickt" meldet — leer, wenn
- * die Adresse nicht unter einer reservierten Domain liegt (Nr. 450,
- * E-BR5-12). Ohne ihn saehe eine Einladung an `…@example.invalid` aus wie ein
- * kaputter Mailserver.
+ * die Adresse nicht unter einer reservierten Domain liegt. Ohne ihn saehe
+ * eine Einladung an `…@example.invalid` aus wie ein kaputter Mailserver.
  */
 function mail_reserviert_satz(string $adresse): string
 {
@@ -952,18 +946,18 @@ function mail_einreihen(string $schluessel, string $empfaenger, array $daten = [
         return MAIL_ABGELEHNT;
     }
 
-    /* RESERVIERTE DOMAINS GAR NICHT ERST (Backlog Nr. 450, E-BR5-12) — hinter
-     * der SMTP-Frage, damit eine Anlage ohne Mailserver keinen Eintrag fuer
-     * eine Mail schreibt, die ohnehin nie ginge. Unter
-     * `.invalid`, `.test`, `.example` und `.localhost` (RFC 2606, 6761)
-     * nimmt nirgends ein Mailserver Post an; `filter_var()` haelt sie
-     * trotzdem fuer gueltig. Stufe 2 legt je Lauf Konten unter
-     * `…@example.invalid` an, und jede Einladung lief auf Staging die
-     * ganze Leiter durch und fuellte den Reiter System mit Mailfehlern.
-     * Statt einer Stoerung ein Eintrag im Reiter E-Mail — OHNE die
-     * Adresse, wie jede Zeile dort (`protokoll_quellen()`). Die Rueckgabe
-     * bleibt `MAIL_ABGELEHNT`: Fuer jeden Aufrufer heisst das schon
-     * „nicht verschickt", und die Einladungsseite zeigt dann den Link. */
+    /* RESERVIERTE DOMAINS GAR NICHT ERST — hinter der SMTP-Frage, damit
+     * eine Anlage ohne Mailserver keinen Eintrag fuer eine Mail schreibt,
+     * die ohnehin nie ginge. Unter `.invalid`, `.test`, `.example` und
+     * `.localhost` (RFC 2606, 6761) nimmt nirgends ein Mailserver Post an;
+     * `filter_var()` haelt sie trotzdem fuer gueltig. Stufe 2 legt je Lauf
+     * Konten unter `…@example.invalid` an, und jede Einladung lief auf
+     * Staging die ganze Leiter durch und fuellte den Reiter System mit
+     * Mailfehlern. Statt einer Stoerung ein Eintrag im Reiter E-Mail — OHNE
+     * die Adresse, wie jede Zeile dort (`protokoll_quellen()`). Die
+     * Rueckgabe bleibt `MAIL_ABGELEHNT`: Fuer jeden Aufrufer heisst das
+     * schon „nicht verschickt", und die Einladungsseite zeigt dann den
+     * Link. */
     $reserviert = mail_domain_reserviert($empfaenger);
     if ($reserviert !== null) {
         require_once __DIR__ . '/protokoll_lib.php';
@@ -1010,11 +1004,11 @@ function mail_einreihen(string $schluessel, string $empfaenger, array $daten = [
 
     if (!$sofort) { return MAIL_WARTET; }
     if (mail_zeile_versuchen($id)) { return MAIL_ZUGESTELLT; }
-    /* WAS DER ERSTE VERSUCH HINTERLASSEN HAT, nicht „wartet" auf Verdacht
-     * (Backlog Nr. 481). `mail_zeile_versuchen()` schliesst die Zeile bei
-     * einer endgueltigen Absage (`unzustellbar`) und wenn der naechste
-     * Versuch nach der Frist laege (`zu_spaet`); nur `offen` wird wirklich
-     * erneut versucht. */
+    /* WAS DER ERSTE VERSUCH HINTERLASSEN HAT, nicht „wartet" auf
+     * Verdacht. `mail_zeile_versuchen()` schliesst die Zeile bei einer
+     * endgueltigen Absage (`unzustellbar`) und wenn der naechste Versuch
+     * nach der Frist laege (`zu_spaet`); nur `offen` wird wirklich erneut
+     * versucht. */
     try {
         $st = $pdo->prepare('SELECT zustand FROM mail_warteschlange WHERE id = ?');
         $st->execute([$id]);
@@ -1026,7 +1020,7 @@ function mail_einreihen(string $schluessel, string $empfaenger, array $daten = [
 }
 
 /**
- * Hat der Mailserver den Empfaenger endgueltig abgelehnt? (Nr. 454)
+ * Hat der Mailserver den Empfaenger endgueltig abgelehnt?
  *
  * @param array|null $f `smtp_letzter_fehler()`
  */
@@ -1081,17 +1075,18 @@ function mail_zeile_versuchen(int $id, ?float $budget = null): bool
         ? 'Der Mailserver hat die Nachricht nicht angenommen.'
         : $f['grund'] . ' (Kennung ' . $f['kennung'] . ')';
 
-    /* KEINE STUFE MEHR? Dann endgueltig unzustellbar — und DIE ADRESSE
-     * BLEIBT STEHEN: „Die Einladung an X kam nie an" ist ohne X
-     * wertlos. Der Rumpf faellt trotzdem, wegen des Tokens.
+    /* KEINE WEITERE STUFE? Dann endgueltig unzustellbar — und
+     * DIE ADRESSE BLEIBT STEHEN: „Die Einladung an X kam nie
+     * an" ist ohne X wertlos. Der Rumpf faellt trotzdem, wegen
+     * des Tokens.
      *
-     * ODER EINE ENDGUELTIGE ABSAGE (Backlog Nr. 454, E-BR5-11): Ein 5xx ist
-     * nach RFC 5321 endgueltig, und jeder weitere Versuch waere bis zu 24 h
-     * lang eine neue Stoerung im Reiter System. Endgueltig heisst hier: der
-     * Mailserver hat den EMPFAENGER abgelehnt (`RCPT TO`) oder die
-     * Nachricht nach dem Ende der Daten. 552 (Postfach voll) loest sich meist
-     * von selbst und bleibt auf der Leiter; eine Absage bei Anmeldung oder
-     * Absender ist ein Fehler der Einstellungen und ebenfalls (F-BR5-10). */
+     * ODER EINE ENDGUELTIGE ABSAGE: Ein 5xx ist nach RFC 5321 endgueltig,
+     * und jeder weitere Versuch waere bis zu 24 h lang eine neue Stoerung im
+     * Reiter System. Endgueltig heisst hier: der Mailserver hat den
+     * EMPFAENGER abgelehnt (`RCPT TO`) oder die Nachricht nach dem Ende der
+     * Daten. 552 (Postfach voll) loest sich meist von selbst und bleibt auf
+     * der Leiter; eine Absage bei Anmeldung oder Absender ist ein Fehler der
+     * Einstellungen und ebenfalls. */
     if ($versuche >= count(MAIL_LEITER) || mail_absage_endgueltig($f)) {
         $pdo->prepare('UPDATE mail_warteschlange
                           SET zustand = \'unzustellbar\', versuche = ?, beendet = UTC_TIMESTAMP(),

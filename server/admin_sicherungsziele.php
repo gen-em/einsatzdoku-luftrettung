@@ -10,20 +10,20 @@ require_once __DIR__ . '/format_lib.php';              // groesse_text()
 /**
  * BACKUP-ZIELE — der Schreibweg, keine Seite mehr.
  *
- * WARUM HIER NICHTS MEHR ANGEZEIGT WIRD. Seit Web 24.7 (Konzept OF, E-OF-24,
- * E-OF-45) stehen die Ziele als Klappkarte an zwei Orten: in den
- * Servereinstellungen und im Komplett-Backup. Die Karte entsteht einmal in
- * `sicherungsziele_teile.php`; ihre Formulare posten hierher. Diese Datei
- * nimmt den POST an, tut die Handlung und leitet IMMER um — auf die Seite,
- * von der das Formular kam (`zurueck`, nur aus `SZ_ZURUECK_SEITEN`), mit
- * dem Anker der Karte. Die Meldung reist per `flash_setzen()` mit dem
- * `ort` der Karte; die einbindende Seite reicht sie der Karte durch.
+ * WARUM HIER NICHTS MEHR ANGEZEIGT WIRD. Die Ziele stehen als Klappkarte
+ * an zwei Orten: in den Servereinstellungen und im Komplett-Backup. Die
+ * Karte entsteht einmal in `sicherungsziele_teile.php`; ihre Formulare
+ * posten hierher. Diese Datei nimmt den POST an, tut die Handlung und
+ * leitet IMMER um — auf die Seite, von der das Formular kam (`zurueck`,
+ * nur aus `SZ_ZURUECK_SEITEN`), mit dem Anker der Karte. Die Meldung
+ * reist per `flash_setzen()` mit dem `ort` der Karte; die einbindende
+ * Seite reicht sie der Karte durch.
  *
- * AUCH JEDER FEHLER LEITET UM. Bis Web 24.6 blieb eine Abweisung auf dieser
- * Seite stehen, die Eingabe im Formular. Die Seite gibt es nicht mehr; ein
+ * AUCH JEDER FEHLER LEITET UM. Eine eigene Seite gibt es nicht; ein
  * Fehler, der hier stehen bliebe, stünde auf einer weissen Fläche. Ein
- * gescheitertes Speichern schickt deshalb seine Eingabe (ohne Passwort und
- * Schlüssel) in der Meldung mit, und der Dialog geht drüben wieder auf.
+ * gescheitertes Speichern schickt deshalb seine Eingabe (ohne Passwort
+ * und Schlüssel) in der Meldung mit, und der Dialog geht drüben wieder
+ * auf.
  *
  * EIN GET führt auf die Servereinstellungen — alte Lesezeichen, die
  * Statuszeilen und `?neu=1`/`?bearbeiten=…` aus der Zeit der Seite landen
@@ -219,10 +219,10 @@ if ($aktion === 'ziel_bestand' && $id > 0) {
      * Zielen und dreissig Konten sind das neunzig Anfragen über eine
      * Leitung, die auch mal langsam ist. Wer es wissen will, fragt.
      *
-     * SIE LÖSCHT NICHTS, UND SIE WIRD NICHT GESPEICHERT. Bis Web 24.6 stand
-     * sie in der Antwort auf den POST; jetzt reist sie einmal mit der
-     * Umleitung über die Sitzung und ist danach weg — eine gespeicherte
-     * Momentaufnahme wäre beim nächsten Aufruf eine Behauptung. */
+     * SIE LÖSCHT NICHTS, UND SIE WIRD NICHT GESPEICHERT. Sie reist
+     * einmal mit der Umleitung über die Sitzung und ist danach weg —
+     * eine gespeicherte Momentaufnahme wäre beim nächsten Aufruf eine
+     * Behauptung. */
     $z = sz_lesen($id);
     if ($z === null) {
         $zurueck('error', 'Dieses Ziel gibt es nicht (mehr).');

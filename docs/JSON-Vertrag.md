@@ -88,7 +88,7 @@ Ohne Kopfzeilen. Kommen welche mit, liest der Server sie nicht.
 ```json
 { "aktion": "start",
   "geraet": { "art": "uhr", "teil": "006-B4261-00", "br": 390, "ho": 390,
-              "touch": true, "fw": [11, 40], "ciq": "5.2.0", "app": "6.0.2" },
+              "touch": true, "fw": [11, 40], "ciq": "5.2.0", "app": "6.0.3" },
   "schluessel": { "spk": "<65 Byte, Base64>", "zusage": "<32 Byte, Base64>" } }
 ```
 

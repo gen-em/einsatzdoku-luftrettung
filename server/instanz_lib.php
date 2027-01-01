@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /* Der eine Leser fuer config.php. Laedt seinerseits nichts —
  * diese Datei darf `db.php` nicht erreichen. */
 require_once __DIR__ . '/konfig_lib.php';
@@ -25,11 +25,10 @@ require_once __DIR__ . '/konfig_lib.php';
  *
  * ZWEI WERTE, WEIL ES ZWEI GEBRAUCHSLAGEN GIBT:
  *
- *   `instanz_kurz()`  Wo wenig Platz ist und der Name oft steht: Browsertab,
- *                     Kopfleiste (neben dem Zeichen der Produktmarke),
- *                     Anmeldeseite. Vorgabe „Gen-EM NAdoku". (In Web
- *                     23.9.2 bis 23.10.1 stand in der Kopfleiste fest
- *                     „NAdoku"; zurueckgenommen, E-MA-28.)
+ *   `instanz_kurz()` Wo wenig Platz ist und der Name oft steht:
+ *                     Browsertab, Kopfleiste (neben dem Zeichen der
+ *                     Produktmarke), Anmeldeseite. Vorgabe „Gen-EM
+ *                     NAdoku".
  *   `instanz_name()`  Wo der Name einmal steht und tragen muss: Mailbetreff,
  *                     Grussformel. Vorgabe ebenfalls „Gen-EM NAdoku".
  *
@@ -76,11 +75,10 @@ require_once __DIR__ . '/konfig_lib.php';
  *    in `docs/Export-Format.md` 3.5 (fuer den, der das Format liest). Wer
  *    diese Ausnahme in Frage stellt, faengt dort an.
  *
- *    Nachgemessen am 16.09.2026, weil die fruehere Begruendung an dieser
- *    Stelle eine offene Behauptung war: Der Referenz-Export enthaelt **204**
- *    GPX-Dateien, alle mit `creator`, und `normalisieren.py` blendete das
- *    Attribut NICHT aus — es wurde 204-mal byteweise verglichen. Seither ist
- *    die FASSUNG dort maskiert und der NAME weiterhin verglichen.
+ *    Der Referenz-Export enthaelt **204** GPX-Dateien, alle mit `creator`,
+ *    und `normalisieren.py` blendete das Attribut NICHT aus — es wurde
+ *    204-mal byteweise verglichen. Die FASSUNG ist dort maskiert, der NAME
+ *    wird verglichen.
  */
 
 /* DIESE DATEI LAEDT NICHTS. Das ist Absicht und derselbe Kniff wie in
@@ -174,11 +172,11 @@ function instanz_namen_setzen(string $name, string $kurz): array
 /**
  * Zwei Werte zusammen schreiben — beide oder keiner.
  *
- * WOGEGEN (Backlog Nr. 345). Name und Kurzname, Kontakt- und
- * Betreiberadresse standen als zwei `app_state_setzen()` nacheinander da.
- * Scheiterte der zweite, war der erste geschrieben, und die Seite meldete
- * „ließ sich nicht speichern" — fuer einen Stand, der halb gespeichert war.
- * In einer Transaktion meint die Meldung jetzt, was sie sagt.
+ * WOGEGEN. Name und Kurzname, Kontakt- und Betreiberadresse standen als
+ * zwei `app_state_setzen()` nacheinander da. Scheiterte der zweite, war
+ * der erste geschrieben, und die Seite meldete „ließ sich nicht
+ * speichern" — fuer einen Stand, der halb gespeichert war. In einer
+ * Transaktion meint die Meldung, was sie sagt.
  *
  * `app_state_setzen_mehrere()` schluckt seine Fehler (Kopf in `db.php`) und
  * meldet sie im Reiter System; deshalb wirft der Rumpf selbst, damit der
@@ -274,11 +272,10 @@ function instanz_kontakt(): string
 /**
  * Die Betreiberadresse fuer Betriebsmeldungen — oder leer.
  *
- * WOFUER. Warnungen ueber volle Kontingente und ueberfaellige Sicherungen
- * gingen bisher an ALLE Konten mit Verwaltungsrecht — eine Liste, die aus
- * der Datenbank kommt und mit jedem neuen Admin waechst. Wer den Betrieb
- * fuehrt, ist aber nicht notwendig dieselbe Person wie die, die Konten
- * verwaltet.
+ * WOFUER. Gingen Warnungen ueber volle Kontingente und ueberfaellige
+ * Sicherungen an ALLE Konten mit Verwaltungsrecht, wuechse die Liste mit
+ * jedem neuen Admin. Wer den Betrieb fuehrt, ist aber nicht notwendig
+ * dieselbe Person wie die, die Konten verwaltet.
  *
  * STEHT HIER ETWAS, GEHT DIE BETRIEBSPOST DORTHIN — und nur dorthin. Bleibt
  * es leer, gilt die bisherige Liste. Das ist die vorsichtige Richtung: Eine

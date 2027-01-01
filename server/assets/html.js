@@ -98,10 +98,10 @@ const EdHtml = (() => {
   };
 
   function meldung(ton, text, o) {
-    /* NUR EIGENE EIGENSCHAFTEN (seit Web 24.13.0, KA-05, F-KA-11). `knopf`
-     * und `roh` setzen Markup unmaskiert ein; stünden sie geerbt am
-     * Prototyp aller Objekte — der Weg, den eine Lücke beim Lesen einer
-     * fremden Datei öffnet —, liefe jede Meldung der Seite durch sie. */
+    /* NUR EIGENE EIGENSCHAFTEN. `knopf` und `roh` setzen Markup
+     * unmaskiert ein; stünden sie geerbt am Prototyp aller Objekte — der
+     * Weg, den eine Lücke beim Lesen einer fremden Datei öffnet —, liefe
+     * jede Meldung der Seite durch sie. */
     const eigen = function (k) {
       return o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
     };
@@ -110,16 +110,16 @@ const EdHtml = (() => {
       throw new Error('Unbekannter Meldungston \u201e' + ton + '\u201c. Erlaubt: '
         + Object.keys(MELDUNG_SYMBOLE).join(', ') + '.');
     }
-    /* `o.roh` IST EIN LOCH IN DER MASKIERUNG, und es hat zwei
-     * Verbraucher: die Erfolgsmeldung des Imports, deren Satz einen
-     * Zeilenumbruch, eine Kleinzeile und einen Link auf den ersten Tag
-     * enthaelt, und seit Web 23.7.1 der Hinweis auf unlesbare Datensaetze
-     * (`patient.js`, Nr. 346), dessen Satz ein Symbol traegt. Der baut sein Markup selbst und maskiert die eingesetzten
-     * Werte einzeln, BEVOR es hierherkommt. Wer einen zweiten Verbraucher
-     * anlegt, maskiert dort ebenso -- sonst steht ein Datenwert als
-     * Markup in der Seite. Ohne diesen Weg waere die Stelle nicht
-     * umstellbar gewesen und haette als achter Nachbau stehen bleiben
-     * muessen; ein benanntes Loch ist besser als ein ungezaehlter Nachbau. */
+    /* `o.roh` IST EIN LOCH IN DER MASKIERUNG, und es hat zwei Verbraucher:
+     * die Erfolgsmeldung des Imports, deren Satz einen Zeilenumbruch, eine
+     * Kleinzeile und einen Link auf den ersten Tag enthaelt, und der Hinweis
+     * auf unlesbare Datensaetze (`patient.js`), dessen Satz ein Symbol
+     * traegt. Der baut sein Markup selbst und maskiert die eingesetzten Werte
+     * einzeln, BEVOR es hierherkommt. Wer einen zweiten Verbraucher anlegt,
+     * maskiert dort ebenso -- sonst steht ein Datenwert als Markup in der
+     * Seite. Ohne diesen Weg waere die Stelle nicht umstellbar gewesen und
+     * haette als achter Nachbau stehen bleiben muessen; ein benanntes Loch
+     * ist besser als ein ungezaehlter Nachbau. */
     const inhalt = opt.roh ? String(text == null ? '' : text) : escape(text);
     const auftakt = opt.auftakt
       ? '<strong>' + escape(opt.auftakt) + '</strong> ' : '';

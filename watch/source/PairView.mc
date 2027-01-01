@@ -91,10 +91,9 @@ class PairView extends WatchUi.View {
          * Hinweis. Das ist auch der Grund, warum die Sync-Seite an derselben
          * Verankerung ueberlebt: Ihre unterste Zeile ist immer "Version …". */
         var lines = [];
-        /* DER VERGLEICHSWERT (seit Uhr 5.0.0, KG-03b, Mockup M-KG-01): Ist
-         * N_g offengelegt, steht statt des Codes der Wert; START fragt nach.
-         * Nach dem Ja wartet die Uhr, bis das Web "Wert stimmt" gedrueckt
-         * hat -- hellgrau wie "Kopple…". */
+        /* DER VERGLEICHSWERT: Ist N_g offengelegt, steht statt des Codes
+         * der Wert; START fragt nach. Nach dem Ja wartet die Uhr, bis das
+         * Web "Wert stimmt" gedrueckt hat -- hellgrau wie "Kopple…". */
         var wert = Pair.wertAnzeige();
         if (wert != null && Pair.wartetWeb) {
             lines.add(["Warte auf Web…", Graphics.COLOR_LT_GRAY]);
@@ -196,19 +195,19 @@ class PairView extends WatchUi.View {
  * drei Zielgeraeten dasselbe (Input.mc), und das Handbuch sagt es. Eine
  * vierte Hinweiszeile haette den Codeblock weiter nach oben gedraengt.
  *
- * START ist nur belegt, solange der Vergleichswert steht (seit Uhr 5.0.0):
- * Er oeffnet die Rueckfrage. Die uebrigen Tasten sind bewusst unbelegt;
- * BehaviorDelegate schluckt sie. Auf einem Touchgeraet loest ein Tippen auf
- * den Wert die Rueckfrage ebenso aus wie Action -- Tippen auf den Code
- * bewirkt nichts. */
+ * START ist nur belegt, solange der Vergleichswert steht: Er oeffnet die
+ * Rueckfrage. Die uebrigen Tasten sind bewusst unbelegt; BehaviorDelegate
+ * schluckt sie. Auf einem Touchgeraet loest ein Tippen auf den Wert die
+ * Rueckfrage ebenso aus wie Action -- Tippen auf den Code bewirkt nichts.
+ * */
 class PairDelegate extends TastenDelegate {
     function initialize() { TastenDelegate.initialize(); }
 
     /* START (Venu: Action) auf dem Vergleichswert: die Rueckfrage
-     * (M-KG-01, C). Solange nur der Code steht, ohne Wirkung. */
+     * (C). Solange nur der Code steht, ohne Wirkung. */
     function onSelect() as Lang.Boolean {
         if (Input.beruehrungVerwerfen()) { return true; }
-        if (auswahlVerwerfen()) { return true; }          // vermerkt die Auswahl (Nr. 598)
+        if (auswahlVerwerfen()) { return true; }          // vermerkt die Auswahl
         Pair.wertFragen();
         return true;
     }

@@ -29,9 +29,9 @@ declare(strict_types=1);
  *      Richtlinie und soll auch nicht hinein.
  *   4. `javascript:`-ADRESSEN in `href`/`src`. Dasselbe in Gruen.
  *   5. FREMDE HERKUNFT in `src`/`href` — ein `https://…`-Verweis auf ein
- *      Skript, ein Stylesheet oder eine Schrift. Die Zusage „keine fremde
- *      Quelle zur Laufzeit" (CLAUDE.md 4) und `default-src 'none'` sagen
- *      dasselbe; hier faellt es frueher auf.
+ *      Skript, ein Stylesheet oder eine Schrift. Die Zusage „keine
+ *      fremde Quelle zur Laufzeit" (CLAUDE.md 4) und `default-src
+ *      'none'` sagen dasselbe; hier faellt es vor dem Ausliefern auf.
  *
  * WIE GEMESSEN WIRD: mit `token_get_all()`, nicht mit `grep`. Dieses Projekt
  * erklaert seine Entscheidungen in langen Kommentaren, und die reden ueber
@@ -393,6 +393,6 @@ echo "\nGRENZEN dieser Pruefung — was sie NICHT sieht:\n"
    . "  · die Liste der Ereignis-Attribute ist nicht abschliessend ("
    . count(CSP_EREIGNISSE) . " Stueck)\n"
    . "Die style=\"…\"-Zahl ist kein Befund: style-src-attr 'unsafe-inline'\n"
-   . "laesst sie zu (E-P5a-32). Sie steht da, damit ein Wachsen auffaellt.\n";
+   . "laesst sie zu. Sie steht da, damit ein Wachsen auffaellt.\n";
 
 exit($befunde ? 1 : 0);

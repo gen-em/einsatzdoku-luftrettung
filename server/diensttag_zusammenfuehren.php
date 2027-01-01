@@ -135,9 +135,9 @@ ui_seite_start(['titel' => 'Diensttag aufnehmen']);
 <?php if ($vorschau === null): ?>
 
   <?php /* ---- Schritt 1: Welcher Tag wird aufgenommen? ------------------- */ ?>
-  <?php /* EIN SATZ (Design.md 6, OF-07; bis Web 24 drei). Der Hinweis auf
-           das Datum bleibt: Ohne ihn fehlt der gesuchte Tag in der Liste,
-           und niemand weiss, warum. */ ?>
+  <?php /* EIN SATZ (Design.md 6). Der Hinweis auf das Datum bleibt: Ohne
+           ihn fehlt der gesuchte Tag in der Liste, und niemand weiss,
+           warum. */ ?>
   <p class="seiten-erklaerung">Hier wird wieder ein Dienst, was ein
      <strong>versehentlich mehrfacher Start</strong> der App geteilt hat; zur
      Wahl stehen die Diensttage der letzten <?= (int)DT_NACHBARSCHAFT_TAGE ?>

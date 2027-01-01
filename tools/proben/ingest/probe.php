@@ -145,9 +145,8 @@ $insG->execute([$uid, $nachbarKennung, geraet_schluessel_hash($nachbarKey),
                 'Ingestprobe Nachbar', 1, 'uhr', 'Forerunner 955']);
 $insG->execute([$uid, $ausKennung, geraet_schluessel_hash($ausKey),
                 'Ingestprobe Abgeschaltet', 0, 'uhr', 'Forerunner 955']);
-/* Seit Web 26.0.0 nimmt der Eingang nur Fassung 2 von einem Gerät mit
- * bestätigtem Geräteschlüssel (Stichtag, 06e) — alle Probegeräte tragen den
- * des Probegeräts. */
+/* Der Eingang nimmt nur Fassung 2 von einem Gerät mit bestätigtem
+ * Geräteschlüssel — alle Probegeräte tragen den des Probegeräts. */
 gh_probe_herkunft($pdo, $uid);
 
 /* DIE TOEPFE WERDEN VOR DEM LAUF GELEERT, NICHT NUR DANACH.
@@ -171,12 +170,10 @@ function senden(array $koerper, ?string $dev = null, ?string $key = null, bool $
     if (!$klartext) { $koerper = gh_probe_koerper($koerper, $ghPaar['sec1']); }
     $dev = $dev ?? $geraetKennung;
     $key = $key ?? $geraetKey;
-    /* DIE KOPFZEILEN KOMMEN SEIT WEB 20.11.0 MIT.
+    /* DIE KOPFZEILEN KOMMEN MIT.
      *
-     * Bis dahin lieferte diese Funktion nur Code und Rumpf — und damit liess
-     * sich die halbe Zusage der Mengenbremse nicht nachweisen: `Retry-After`
-     * ist eine KOPFZEILE. Eine Probe, die genau das nicht sehen kann, was
-     * das Paket zugesagt hat, ist keine Probe. */
+     * Code und Rumpf allein genuegen nicht: `Retry-After` ist eine
+     * KOPFZEILE. */
     $kopf = [];
     $ch = curl_init("$basis/ingest.php");
     curl_setopt_array($ch, [
@@ -309,16 +306,16 @@ pruefe(($c['daten']['stored_points'] ?? -1) === 0 && ($c['daten']['next_seq'] ??
        . ', next_seq ' . ($c['daten']['next_seq'] ?? '?'));
 pruefe(zeilen($pdo, $mid) === 200, 'Es stehen genau 200 Punkte in zwei Stuecken da', (string)zeilen($pdo, $mid));
 
-/* ---- Teil 1a — Wiederholung mit anderer Groesse (KA-04, F-KA-07) ---------
- * Die Antwort auf 0:120 geht verloren, der naechste Versuch bringt 0:300.
- * Bis Web 24.12.0 quittierte der Server 300 und legte nichts ab — die
- * Punkte 120 bis 299 lagen nirgends. Jetzt nennt next_seq, was liegt. */
+/* ---- Teil 1a — Wiederholung mit anderer Groesse --------- Die
+ * Antwort auf 0:120 geht verloren, der naechste Versuch bringt 0:300.
+ * Quittierte der Server 300 und legte nichts ab, laegen die Punkte 120
+ * bis 299 nirgends. Deshalb nennt next_seq, was liegt. */
 echo "\n  Teil 1a — Wiederholung mit anderer Groesse quittiert nur, was liegt\n";
 $g1 = senden(paket('probe-1a', 0, 120));
 $gid = (int)($g1['daten']['id'] ?? 0);
 $g2 = senden(paket('probe-1a', 0, 300));
 pruefe(($g2['daten']['stored_points'] ?? -1) === 0 && ($g2['daten']['next_seq'] ?? -1) === 120,
-       'Dasselbe seq_from mit 300 statt 120 Punkten: nichts abgelegt, next_seq 120 (F-KA-07)',
+       'Dasselbe seq_from mit 300 statt 120 Punkten: nichts abgelegt, next_seq 120',
        'stored ' . ($g2['daten']['stored_points'] ?? '?') . ', next_seq ' . ($g2['daten']['next_seq'] ?? '?'));
 $g3 = senden(paket('probe-1a', 120, 180, true));
 pruefe(($g3['daten']['stored_points'] ?? -1) === 180 && ($g3['daten']['next_seq'] ?? -1) === 300
@@ -328,7 +325,7 @@ pruefe(($g3['daten']['stored_points'] ?? -1) === 180 && ($g3['daten']['next_seq'
 
 /* ---- Teil 2 — Die Ankunftszeit ------------------------------------------ */
 
-echo "\n  Teil 2 — Die Ankunftszeit wird gefuehrt (Grundlage von E-S2-06)\n";
+echo "\n  Teil 2 — Die Ankunftszeit wird gefuehrt\n";
 $q = $pdo->prepare('SELECT letzter_punkt_am FROM missions WHERE id = ?');
 $q->execute([$mid]);
 $lpa = $q->fetchColumn();
@@ -346,7 +343,7 @@ pruefe((string)$q->fetchColumn() === '2020-01-01 00:00:00',
 
 /* ---- Teil 3 — Nachzuegler an Stufe 2 duerfen NICHT verworfen werden ------ */
 
-echo "\n  Teil 3 — Stufe 2: Nachzuegler werden angenommen (E-S2-08)\n";
+echo "\n  Teil 3 — Stufe 2: Nachzuegler werden angenommen\n";
 stueck_zusammenfuegen($pdo, $mid, 'probe-1', 200, 200, 2);
 $st2 = spur_stand($pdo, 'mission', $mid);
 pruefe($st2['stufe'] === 2 && $st2['n_original'] === 200, 'Spur ist zusammengefuegt (ein Stueck, Stufe 2)',
@@ -371,7 +368,7 @@ pruefe(zeilen($pdo, $mid) === $vorher && ($e['daten']['stored_points'] ?? -1) ==
 
 /* ---- Teil 4 — Stufe 3: verwerfen und quittieren -------------------------- */
 
-echo "\n  Teil 4 — Stufe 3: verwerfen, aber quittieren (E-S2-08)\n";
+echo "\n  Teil 4 — Stufe 3: verwerfen, aber quittieren\n";
 // Nachzuegler einarbeiten und ausduennen: ein Stueck, Stufe 3, 210 -> 50 Punkte.
 $n = 210;
 stueck_zusammenfuegen($pdo, $mid, 'probe-1', $n, 50, 3);
@@ -404,11 +401,9 @@ pruefe(($g['daten']['dropped_points'] ?? -1) === 6
 
 /* ---- Teil 5 — Klartext und kaputte Huellen werden abgewiesen --- *
  *
- * FRUEHER STAND HIER die Untergrenze von next_seq bei einem Punkt, den die
- * Wertepruefung verwarf. Der Server sieht keine Punkte
- * mehr; die Wertepruefung machen Geraet und Browser. Geprueft wird
- * jetzt, was an ihre Stelle tritt: Klartext-Ortsdaten nimmt der Eingang nicht
- * an, und eine Huelle muss die Form der Fassung 1 haben. */
+ * Der Server sieht keine Punkte; die Wertepruefung machen Geraet und
+ * Browser. Geprueft wird, was an ihre Stelle tritt: Klartext-Ortsdaten nimmt
+ * der Eingang nicht an, und eine Huelle muss die Form der Fassung 2 haben. */
 
 echo "\n  Teil 5 — Klartext-Ortsdaten und kaputte Huellen: 400 (S11-04a)\n";
 $k1 = senden(['kind' => 'mission', 'client_ref' => 'probe-2', 'day' => $tagVon($tsB),
@@ -438,8 +433,8 @@ $kaputt['track']['huelle'] = base64_encode("\x03" . substr(base64_decode($gut['t
 $k4 = senden($kaputt, null, null, true);
 pruefe($k4['code'] === 400 && ($k4['daten']['error'] ?? '') === 'payload',
        'Huelle mit fremder Fassung: 400 payload', 'HTTP ' . $k4['code'] . ', ' . (string)($k4['daten']['grund'] ?? ''));
-/* DER STICHTAG (06e, KA-19): Eine Hülle der Fassung 1 — wie ein Gerät von
- * vor Web 25.0.0 sie schickt — nimmt der Eingang nicht mehr an. */
+/* DER STICHTAG: Eine Hülle der Fassung 1 — wie ein Gerät von vor Web
+ * 25.0.0 sie schickt — nimmt der Eingang nicht an. */
 $alt1 = $gut;
 $t1 = (int)$gut['track']['ts_von'];
 $alt1['track']['huelle'] = base64_encode(gh_verschliessen(gh_spur_innen([[47.5, 10.2, 800, $t1], [47.5, 10.2, 800, $t1 + 1],
@@ -657,7 +652,7 @@ pruefe(($h['geraet_modell'] ?? '') === 'Nachtraeglich anders aufgeloest',
  * (Ausnahmsweise per SQL: Ein Uhr-Paket kann `started_at` bei einem
  * bestehenden Datensatz gar nicht mehr veraendern -- das ist der Punkt.) */
 
-echo "\n  Teil 9 — Das Ersetzfenster: 72 h ab dem Anlegen (Nr. 134)\n";
+echo "\n  Teil 9 — Das Ersetzfenster: 72 h ab dem Anlegen\n";
 
 $fRef = 'probe-fenster';
 $fPaket = static function (array $phasen, int $seqFrom, int $punkte) use ($tsC, $tsCe, $tagVon, $fRef): array {
@@ -761,12 +756,12 @@ pruefe(($f4['daten']['stored_points'] ?? -1) === 1 && (int)($f4['daten']['id'] ?
  * `started_at` in der Zukunft schloss das Fenster nie (5); und das
  * Ruhesegment nannte nur die Punkte, nie das Ende (6).
  *
- * Dazu einer aus der ZWEITEN Gegenpruefung, auf die Nachbesserung selbst (7):
- * Der Anker war das Spaetere aus `started_at` und `created_at`, Zukunft
- * ausgenommen -- aber "Zukunft" wurde je Paket gegen jetzt gerechnet. Ein
- * `started_at`, das beim Anlegen vorn lag, wurde zum Anker, sobald die Zeit
- * es eingeholt hatte, und das laengst geschlossene Fenster ging noch einmal
- * auf. Der Anker ist jetzt `created_at` allein. */
+ * Dazu einer aus der ZWEITEN Gegenpruefung, auf die Nachbesserung selbst
+ * (7): Der Anker war das Spaetere aus `started_at` und `created_at`,
+ * Zukunft ausgenommen -- aber "Zukunft" wurde je Paket gegen jetzt
+ * gerechnet. Ein `started_at`, das beim Anlegen vorn lag, wurde zum Anker,
+ * sobald die Zeit es eingeholt hatte, und das laengst geschlossene Fenster
+ * ging noch einmal auf. Der Anker ist `created_at` allein. */
 
 // (1) Der Zeitraum des Diensttags bleibt, wenn das Fenster zu ist.
 $liesTag = static function (PDO $pdo, int $missionId): string {
@@ -781,9 +776,9 @@ $fZeit['started_at'] = '2001-01-01T00:00:00Z';
 $fZeit['ended_at']   = '2097-12-31T23:00:00Z';
 $f5 = senden($fZeit);
 $tagNachher = $liesTag($pdo, $fId);
-/* Seit der Wiederaufnahme sitzt der Schutz frueher: Zeiten, die nicht zum
- * `day` des Pakets passen, kommen gar nicht erst an (pruef_zeit_zum_tag).
- * Der Zeitraum des Tages bleibt damit erst recht -- geprueft wird beides. */
+/* Der Schutz sitzt davor: Zeiten, die nicht zum `day` des Pakets passen,
+ * kommen gar nicht erst an (pruef_zeit_zum_tag). Der Zeitraum des Tages
+ * bleibt damit erst recht -- geprueft wird beides. */
 pruefe(($f5['daten']['ok'] ?? false) === true && $tagVorher === $tagNachher
        && isset($f5['daten']['rejected']),
        'Zeiten, die nicht zum Tag passen: Paket angenommen, als `rejected` genannt, Zeitraum des Diensttags bleibt (Gegenpruefung 1)',
@@ -852,7 +847,7 @@ $v1 = senden(['kind' => 'mission', 'client_ref' => $vRef, 'day' => substr($vStar
               'started_at' => $vStart, 'ended_at' => null, 'final' => false,
               'track' => ['seq_from' => 0, 'points' => [[47.5, 11.5, 700.0, 1750000000]]]]);
 $vId = (int)($v1['daten']['id'] ?? 0);
-// Das Anlegen lag 100 h zurueck -- damals war `started_at` 99 h Zukunft.
+// Das Anlegen liegt 100 h zurueck, `started_at` liegt damit 99 h nach ihm.
 $pdo->prepare('UPDATE missions SET created_at = ? WHERE id = ?')
     ->execute([gmdate('Y-m-d H:i:s', time() - 100 * 3600), $vId]);
 $v2 = senden(['kind' => 'mission', 'client_ref' => $vRef, 'day' => substr($vStart, 0, 10),
@@ -871,11 +866,11 @@ pruefe($vId > 0 && ($v2['daten']['kept_points'] ?? -1) === 1,
  *     Tages nicht fort, an dem seit dem Fenster niemand mehr etwas angelegt
  *     hat (8b). Der Tag von $fId liegt ausserhalb (created_at vor 73 h).
  *
- *     SEIT WEB 21.3.0 AUCH DER TAG SELBST: Der Anker ist
- *     `days.created_at`, nicht mehr das juengste `created_at` seiner
- *     Datensaetze. Der Tag entstand in diesem Lauf und traegt „jetzt" —
- *     ohne diese Zeile galt er als offen, und 8b war rot, weil die Probe den
- *     alten Anker zurueckdatierte, nicht weil der Schutz fehlte. */
+ *     AUCH DER TAG SELBST: Der Anker ist `days.created_at`, nicht das
+ *     juengste `created_at` seiner Datensaetze. Der Tag entstand in
+ *     diesem Lauf und traegt „jetzt" — ohne diese Zeile galt er als
+ *     offen, und 8b war rot, weil die Probe den alten Anker
+ *     zurueckdatierte, nicht weil der Schutz fehlte. */
 $tq = $pdo->prepare('SELECT day_id FROM missions WHERE id = ?'); $tq->execute([$fId]);
 $fTagAlt = (int)$tq->fetchColumn();
 $pdo->prepare('UPDATE days SET started_at = ?, ended_at = ? WHERE id = ?')
@@ -1085,15 +1080,15 @@ pruefe(($vt['daten']['ok'] ?? false) === true && isset($vt['daten']['rejected'])
        'HTTP ' . $vt['code'] . ', rejected ' . json_encode($vt['daten']['rejected'] ?? null)
        . ', Tag ' . json_encode($vtTag));
 
-/* (14) Ein alter Tag OHNE Datensaetze. Bis hierher
- *      fragte ingest_tag_offen() die uebrigen Datensaetze des Tages; ein Tag
- *      ohne sie hatte keinen Anker und galt als offen — ein neues Paket
- *      schrieb seinen Zeitraum um, egal wie alt er war. Jetzt fragt sie
+/* (14) Ein alter Tag OHNE Datensaetze. Bis hierher fragte
+ *      ingest_tag_offen() die uebrigen Datensaetze des Tages; ein Tag ohne
+ *      sie hatte keinen Anker und galt als offen — ein neues Paket schrieb
+ *      seinen Zeitraum um, egal wie alt er war. Deshalb fragt sie
  *      `days.created_at`. Der Tag entsteht hier per SQL mit einem Anker von
  *      vor vier Tagen — der Wert, den ein so alter Tag nach der Migration
  *      traegt. Ohne die Spalte ist der Fall nicht gemessen und rot. */
 if (!db_hat_spalte($pdo, 'days', 'created_at')) {
-    pruefe(false, 'Alter Tag ohne Datensaetze (Nr. 158)', 'Spalte days.created_at fehlt — update.php gelaufen?');
+    pruefe(false, 'Alter Tag ohne Datensaetze', 'Spalte days.created_at fehlt — update.php gelaufen?');
 } else {
     $aTag = gmdate('Y-m-d', time() - 20 * 86400);
     $pdo->prepare("INSERT INTO days (user_id, day, started_at, ended_at, created_at)
@@ -1112,7 +1107,7 @@ if (!db_hat_spalte($pdo, 'days', 'created_at')) {
     pruefe(($at['daten']['ok'] ?? false) === true && (int)($atZeile['id'] ?? 0) === $aTagId
            && ($atZeile['started_at'] ?? '') === $aTag . ' 08:00:00'
            && ($atZeile['ended_at'] ?? '') === $aTag . ' 09:00:00',
-           'Alter Tag ohne Datensaetze: der Einsatz kommt an, der Zeitraum bleibt (Nr. 158)',
+           'Alter Tag ohne Datensaetze: der Einsatz kommt an, der Zeitraum bleibt',
            'HTTP ' . $at['code'] . ', Tag ' . json_encode($atZeile));
     /* UND DIE GEGENSEITE: Derselbe Tag mit einem Anker von JETZT ist offen —
      * sonst belegte der Fall oben nur, dass nie etwas fortgeschrieben wird. */
@@ -1200,7 +1195,7 @@ pruefe($a31['code'] === 429 && ($a31['daten']['error'] ?? '') === 'zu_viele_vers
        'Versuch 31: 429 mit `zu_viele_versuche`',
        'HTTP ' . $a31['code'] . ', Rumpf ' . json_encode($a31['daten']));
 pruefe(($a31['daten']['topf'] ?? null) === null && count($a31['daten']) === 1,
-       'Die Antwort nennt NICHT, welcher Topf gegriffen hat (E-P5a-47)',
+       'Die Antwort nennt NICHT, welcher Topf gegriffen hat',
        json_encode($a31['daten']));
 
 /* (3) `Retry-After` — die Kopfzeile, die das Paket zugesagt hat.
@@ -1209,7 +1204,7 @@ pruefe(($a31['daten']['topf'] ?? null) === null && count($a31['daten']) === 1,
  * die Zahl des Konzepts, und sie waere MILDER als die Sperre davor). */
 $ra = (int)($a31['kopf']['retry-after'] ?? 0);
 pruefe($ra > 840 && $ra <= 900,
-       'Kopfzeile `Retry-After` liegt auf der ersten Sprosse (900 s, E-P5a-43)',
+       'Kopfzeile `Retry-After` liegt auf der ersten Sprosse',
        'Retry-After ' . ($a31['kopf']['retry-after'] ?? '(fehlt)'));
 $z31 = $zaehlerLesen('ingest', $bMerkmal);
 pruefe((int)($z31['stufe'] ?? 0) === 1 && (int)($z31['rest'] ?? 0) > 840,
@@ -1271,11 +1266,10 @@ pruefe($mies['code'] === 400 && $zaehlerLesen('ingest', 'id:' . $nachbarKennung)
 
 $gross = senden(['kind' => 'mission', 'client_ref' => 'probe-bremse-gross',
                  'day' => gmdate('Y-m-d'), 'started_at' => gmdate('Y-m-d\TH:i:s\Z'),
-                 /* `konfig()` statt `$CFG`. Hier
-                  * stand die globale `$CFG`, und die gibt es nicht mehr:
-                  * `(int)null` ist 0, der „zu grosse" Rumpf war damit 1000
-                  * Byte gross, und die Erwartung „413 zaehlt nicht" bekam
-                  * eine 200. Ein Prueffall, der still das Gegenteil misst. */
+                 /* `konfig()` statt `$CFG`. Nicht ueber eine globale
+                  * `$CFG`: `(int)null` ist 0, der „zu grosse" Rumpf waere
+                  * damit 1000 Byte gross, und der Prueffall maesse still
+                  * das Gegenteil. */
                  'fuell' => str_repeat('x', (int)konfig('app.max_body_bytes') + 1000),
                  'track' => ['seq_from' => 0, 'points' => []]], $nachbarKennung, $nachbarKey);
 pruefe($gross['code'] === 413 && $zaehlerLesen('ingest', 'id:' . $nachbarKennung) === [],
@@ -1338,7 +1332,7 @@ $zu = senden(['kind' => 'mission', 'client_ref' => 'probe-bremse-zu',
               'track' => ['seq_from' => 0, 'points' => []]], $nachbarKennung, $nachbarKey);
 pruefe($zu['code'] === 429,
        'Solange der Adresstopf gesperrt ist, kommt auch ein gueltiges Geraet nicht durch',
-       'HTTP ' . $zu['code'] . ' — hinnehmbarer Kollateralschaden, in E-P5a-47 benannt');
+       'HTTP ' . $zu['code'] . ' — hinnehmbarer Kollateralschaden');
 
 $pdo->exec("DELETE FROM rate_limits WHERE topf IN ('ingest','ingest_ip')");
 $pdo->exec("DELETE FROM sicherheit_ereignisse WHERE topf IN ('ingest','ingest_ip')");
@@ -1383,14 +1377,14 @@ if ($ze !== null) {
 
 /* ---- Teil 12 — Der Deadlock und die Wiederholung -------------------------
  *
- * Anlass: Nr. 210. Seit Web 21.11.1 laeuft der Rumpf von `ingest.php` bei
- * 1205 und 1213 bis zu dreimal. Die Verbindungsprobe zeigt, dass es seither
- * kein Gedraengel mehr gibt — und misst die Schleife damit gar nicht: Sie
- * wird nicht mehr gebraucht. HIER WIRD SIE ERZWUNGEN. Ein Ausloeser auf
- * `missions` meldet 1213, solange ein Zaehler in einer MEMORY-Tabelle unter
- * einer Grenze liegt; die Tabelle ist nicht transaktional, ihr Stand
- * ueberlebt also den Rollback, den der Deadlock ausloest. Damit laesst sich
- * sagen: im ersten Anlauf ein Deadlock, im zweiten nicht.
+ * Anlass: Nr. 210. Der Rumpf von `ingest.php` laeuft bei 1205 und 1213 bis
+ * zu dreimal. Die Verbindungsprobe zeigt, dass es kein Gedraengel gibt —
+ * und misst die Schleife damit gar nicht: Sie wird nicht gebraucht. HIER
+ * WIRD SIE ERZWUNGEN. Ein Ausloeser auf `missions` meldet 1213, solange ein
+ * Zaehler in einer MEMORY-Tabelle unter einer Grenze liegt; die Tabelle ist
+ * nicht transaktional, ihr Stand ueberlebt also den Rollback, den der
+ * Deadlock ausloest. Damit laesst sich sagen: im ersten Anlauf ein
+ * Deadlock, im zweiten nicht.
  *
  * DER AUSLOESER SITZT AM `UPDATE … letzter_punkt_am`, HINTER DER
  * PUNKTSCHLEIFE — nicht am Einfuegen des Einsatzes. Die erste Fassung sass
@@ -1407,7 +1401,7 @@ if ($ze !== null) {
  * melden. Die Pruefliste traegt die Befunde von vor der Transaktion und
  * bekommt im Rumpf neue dazu; ohne das Zuruecksetzen am Anlaufbeginn staende
  * derselbe Punkt zweimal in `rejected`. */
-echo "\nTeil 12 — Der Deadlock: wiederholt, und ohne Doppelungen (Nr. 210)\n";
+echo "\nTeil 12 — Der Deadlock: wiederholt, und ohne Doppelungen\n";
 $pdo->exec('DROP TRIGGER IF EXISTS ingestprobe_deadlock');
 $pdo->exec('DROP TABLE IF EXISTS ingestprobe_anlauf');
 $pdo->exec('CREATE TABLE ingestprobe_anlauf (n INT NOT NULL, bis INT NOT NULL) ENGINE=MEMORY');

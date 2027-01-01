@@ -32,24 +32,23 @@ enum class Abweisung {
     UNBEKANNT,
 
     /**
-     * Im Browser „Wert ist anders" (`abgelehnt`, Grund `wert`, Vertrag 1a.7).
-     * Seit KA-06c. Kein Paar abgelegt — neu beginnen, und bei derselben
+     * Im Browser „Wert ist anders" (`abgelehnt`, Grund `wert`, Vertrag
+     * 1a.7). Kein Paar abgelegt — neu beginnen, und bei derselben
      * Abweichung gar nicht koppeln: Dann steht jemand dazwischen.
      */
     IM_WEB_ABGELEHNT,
 
     /**
      * Der Browser fand, dass die offengelegte Zufallszahl nicht zur Zusage
-     * passt (`abgelehnt`, Grund `zusage`). Seit KA-06c.
+     * passt (`abgelehnt`, Grund `zusage`).
      */
     SCHLUESSEL_PASST_NICHT,
 
     /**
-     * Beansprucht, aber ohne Kontoschlüssel (F-KA-108, F-KG-20). Ohne ihn
-     * gibt es keinen Vergleichswert; seit Web 24.18.1 lässt der Server das
-     * Beanspruchen dann gar nicht zu. Kommt es doch an (älterer Server,
-     * Siegel des Kontos defekt), endet die Kopplung hier statt in einer
-     * Sackgasse.
+     * Beansprucht, aber ohne Kontoschlüssel. Ohne ihn gibt es keinen
+     * Vergleichswert; der Server lässt das Beanspruchen dann gar nicht
+     * zu. Kommt es doch an (älterer Server, Siegel des Kontos defekt),
+     * endet die Kopplung hier statt in einer Sackgasse.
      */
     KONTO_OHNE_SCHLUESSEL,
 }
@@ -93,8 +92,8 @@ sealed interface Sitzungsstand {
     data class Gekoppelt(val kontoschluessel: String? = null, val huelle2: Boolean = false) : Sitzungsstand
 
     /**
-     * Beansprucht, mit Geräteschlüssel (seit KA-06c, Vertrag 1a.7): Das Gerät
-     * hat seine Zufallszahl offengelegt und zeigt den Vergleichswert.
+     * Beansprucht, mit Geräteschlüssel (Vertrag 1a.7): Das Gerät hat seine
+     * Zufallszahl offengelegt und zeigt den Vergleichswert.
      *
      * @param wartetBrowser das Ja ist vermerkt, der Browser hat „Wert stimmt"
      *   noch nicht gesagt (`wartet: browser`).
@@ -118,8 +117,8 @@ sealed interface Bestaetigungsergebnis {
     data object Abgebrochen : Bestaetigungsergebnis
 
     /**
-     * Das Ja ist vermerkt, aber der Browser hat den Wert noch nicht bestätigt
-     * (`202 wartet: browser`, seit KA-06c). Kein Fehler: Die App fragt mit
+     * Das Ja ist vermerkt, aber der Browser hat den Wert noch nicht
+     * bestätigt (`202 wartet: browser`). Kein Fehler: Die App fragt mit
      * `status` weiter, bis „Wert stimmt" kommt oder die Frist abläuft.
      */
     data object WartetBrowser : Bestaetigungsergebnis
@@ -149,10 +148,10 @@ sealed interface Trennergebnis {
     data object NichtGekoppelt : Trennergebnis
 
     /**
-     * **Nichts ist geschehen — ein Dienst läuft** (seit Android 0.23.0,
-     * KA-04, F-KA-06). Bis dahin sperrte das nur die Oberfläche; ein Trennen
-     * mitten in der Aufzeichnung risse den laufenden Dienst von seinem Konto
-     * ab, und was danach aufgezeichnet würde, ginge an das nächste.
+     * **Nichts ist geschehen — ein Dienst läuft**. Sperrte das nur die
+     * Oberfläche, risse ein Trennen mitten in der Aufzeichnung den
+     * laufenden Dienst von seinem Konto ab, und was danach aufgezeichnet
+     * würde, ginge an das nächste.
      */
     data object DienstLaeuft : Trennergebnis
 }
@@ -223,19 +222,19 @@ class Kopplungsdienst(
     private val hoechstePaketId: () -> Long = { 0L },
     /** Wie viele Pakete bis zu einer Nummer im Rückstand liegen. */
     private val rueckstandBis: (Long) -> Int = { 0 },
-    /** Läuft ein Dienst? Dann wird nicht getrennt (KA-04, F-KA-06). */
+    /** Läuft ein Dienst? Dann wird nicht getrennt. */
     private val dienstLaeuft: () -> Boolean = { false },
     /**
      * Wie viele Pakete liegen überhaupt, offene eingeschlossen — der Bestand,
-     * den eine neue Kopplung vorfindet (KA-04).
+     * den eine neue Kopplung vorfindet.
      */
     private val bestand: () -> Int = rueckstand,
     /**
-     * Der Geräteschlüssel des Handys (seit KA-06c, Vertrag 1a.7). Mit ihm
-     * koppelt die App mit Vergleichswert und sendet danach in Fassung 2.
-     * `null` heißt seit 0.27.0 (KA-21): Dieses Handy kann nicht koppeln —
-     * [starten] bricht ab, statt ohne `schluessel` zu fragen. Abfragen,
-     * Bestätigen und Trennen einer bestehenden Kopplung gehen weiter.
+     * Der Geräteschlüssel des Handys (Vertrag 1a.7). Mit ihm koppelt die
+     * App mit Vergleichswert und sendet danach in Fassung 2. `null` heißt
+     * seit 0.27.0: Dieses Handy kann nicht koppeln — [starten] bricht ab,
+     * statt ohne `schluessel` zu fragen. Abfragen, Bestätigen und Trennen
+     * einer bestehenden Kopplung gehen weiter.
      */
     private val geraeteschluessel: Geraeteschluessel? = null,
 ) {
@@ -255,19 +254,17 @@ class Kopplungsdienst(
     fun starten(geraet: Geraeteangabe): Sitzungsergebnis {
         /* DER SCHLÜSSEL GEHT MIT DEM START (Vertrag 1a.7): Das Gerät legt
          * sich auf seinen öffentlichen Schlüssel und seine Zufallszahl fest,
-         * BEVOR es die des Browsers kennt — nur so kann ein Server dazwischen
-         * keinen passenden Wert ausrechnen. Ein neuer Versuch je Start; ein
-         * gültiges Paar einer früheren Kopplung bleibt daneben liegen, bis
-         * dieser Versuch übernommen ist.
+         * BEVOR es die des Browsers kennt — nur so kann ein Server
+         * dazwischen keinen passenden Wert ausrechnen. Ein neuer Versuch je
+         * Start; ein gültiges Paar einer anderen Kopplung bleibt daneben
+         * liegen, bis dieser Versuch übernommen ist.
          *
-         * OHNE SCHLÜSSEL KEIN START (seit Android 0.27.0, KA-21). Seit Web
-         * 26.0.0 antwortet der Server auf `start` ohne Block `schluessel`
-         * mit `400 schluessel`, Grund `fehlt` (E-KA-60), und eine Kopplung
-         * ohne Geräteschlüssel könnte ohnehin nichts senden ([Herkunft]).
-         * Kann das Handy kein Paar erzeugen — keine Ablage, oder der
-         * Keystore verweigert es —, endet der Versuch hier, ohne Anfrage.
-         * Bis 0.26.0 ging `start` dann ohne Block hinaus, und die Kopplung
-         * lief wie bis Android 0.23. Angezeigt wird es als „Kopplung
+         * OHNE SCHLÜSSEL KEIN START. Der Server antwortet auf `start`
+         * ohne Block `schluessel` mit `400 schluessel`, Grund `fehlt`,
+         * und eine Kopplung ohne Geräteschlüssel könnte ohnehin nichts
+         * senden ([Herkunft]). Kann das Handy kein Paar erzeugen — keine
+         * Ablage, oder der Keystore verweigert es —, endet der Versuch
+         * hier, ohne Anfrage. Angezeigt wird es als „Kopplung
          * fehlgeschlagen" ([Abweisung.UNBEKANNT]) — eine eigene Meldung
          * wäre eine neue Darstellung. */
         val beginn = try {
@@ -393,7 +390,8 @@ class Kopplungsdienst(
             // Beim Nein wird IMMER lokal aufgeräumt, vor der Auswertung —
             // damit kein Zweig daran vorbeikommt (dieselbe Regel wie beim
             // Trennen). Der Versuch des Geräteschlüssels geht mit; ein
-            // gültiges Paar einer früheren Kopplung gibt es hier nicht mehr.
+            // gültiges Paar einer anderen Kopplung gibt es hier nicht
+            // mehr.
             tresor.loeschen()
             geraeteschluessel?.verwerfen()
             return Bestaetigungsergebnis.Abgebrochen
@@ -441,7 +439,7 @@ class Kopplungsdienst(
 
     /**
      * Was eine neue Kopplung vorfindet und keiner Bindung gehört, gehört ihr
-     * nicht (seit Android 0.23.0, KA-04, F-KA-06).
+     * nicht.
      *
      * WOHER SOLCHER BESTAND KOMMT. Aus einem unlesbaren Tresor (die App
      * zeigte danach den Kopplungsbildschirm, und die nächste Kopplung nahm
@@ -494,11 +492,11 @@ class Kopplungsdienst(
         if (antwort !is Netzantwort.Server || antwort.code != 200) return null
         val o = alsJson(antwort.koerper) ?: return null
         if (o.optString("zustand") != "gekoppelt") return null
-        /* WAS DER SERVER SAGT, NICHT WAS DAS HANDY KANN (seit KA-15,
-         * E-KA-80). Bis dahin stand hier „… und ein Paar ist da", und ein
-         * Handy ohne Paar merkte sich Fassung 1 — der stille Rückfall, den
-         * es nicht mehr gibt. Jetzt merkt es sich `huelle: 2` auch ohne
-         * Paar, und der Sender hält an ([org.genem.nadoku.handy.tresor.Herkunft]). */
+        /* WAS DER SERVER SAGT, NICHT WAS DAS HANDY KANN. „… und ein Paar
+         * ist da" wäre hier falsch: Ein Handy ohne Paar merkte sich dann
+         * Fassung 1, ein stiller Rückfall. Deshalb merkt es sich
+         * `huelle: 2` auch ohne Paar, und der Sender hält an
+         * ([org.genem.nadoku.handy.tresor.Herkunft]). */
         tresor.huelleSetzen(o.optInt("huelle", 1) == 2)
         val ks = kontoschluesselAus(o) ?: return null
         tresor.kontoschluesselSetzen(ks)
@@ -530,15 +528,15 @@ class Kopplungsdienst(
          * dieser Kopplung: Koppelt das Gerät wieder an dasselbe Konto, geht
          * er hinaus, an ein anderes nicht.
          *
-         * DASSELBE, WENN DIE HERKUNFT FEHLT (seit KA-15, E-KA-80): Der
-         * Sender hält dann alles zurück, der Rückstand wächst, und der
-         * einzige Weg heraus ist „neu koppeln" — also Trennen. Mit der
-         * Sperre wäre genau dieser Weg zu.
+         * DASSELBE, WENN DIE HERKUNFT FEHLT: Der Sender hält dann
+         * alles zurück, der Rückstand wächst, und der einzige Weg
+         * heraus ist „neu koppeln" — also Trennen. Mit der Sperre wäre
+         * genau dieser Weg zu.
          *
-         * Besteht schon eine Bindung, darf nur getrennt werden, wenn der ganze
-         * Rückstand unter ihr liegt — eine zweite Grenze mit einem zweiten
-         * Schlüssel hielte die Bauform nicht. Getrennt wird nur außerhalb
-         * eines Dienstes (seit Android 0.23.0 hier geprüft, nicht nur in der
+         * Besteht schon eine Bindung, darf nur getrennt werden, wenn der
+         * ganze Rückstand unter ihr liegt — eine zweite Grenze mit einem
+         * zweiten Schlüssel hielte die Bauform nicht. Getrennt wird nur
+         * außerhalb eines Dienstes (hier geprüft, nicht nur in der
          * Oberfläche), also ist alles, was liegt, abgeschlossen. */
         val offen = rueckstand()
         if (offen > 0) {
@@ -601,9 +599,9 @@ class Kopplungsdienst(
     private fun vergleichen(o: JSONObject, konto: String, rest: Int, zugang: Zugangsdaten): Sitzungsstand {
         val gs = geraeteschluessel ?: return Sitzungsstand.Beansprucht(konto, rest)
         if (o.isNull("kontoschluessel")) {
-            /* F-KA-108: Ohne Kontoschlüssel kein Wert. Seit Web 24.18.1 lässt
-             * der Server es nicht mehr so weit kommen; ein älterer oder ein
-             * Konto mit kaputtem Siegel könnte es noch. */
+            /* Ohne Kontoschlüssel kein Wert. Der Server lässt es nicht so
+             * weit kommen; ein Konto mit kaputtem Siegel könnte es noch.
+             * */
             gs.verwerfen()
             return Sitzungsstand.Abgewiesen(Abweisung.KONTO_OHNE_SCHLUESSEL)
         }
@@ -670,12 +668,13 @@ class Kopplungsdienst(
             "device_limit" -> Abweisung.ZU_VIELE_GERAETE
             "zu_viele_versuche", "zu_viele_sitzungen" -> Abweisung.ZU_VIELE_VERSUCHE
             "nicht_beansprucht" -> Abweisung.UNBEKANNT
-            /* `400 schluessel` (seit Web 26.0.0, Grund `fehlt` oder ein
-             * Block, den der Server nicht lesen kann): Seit 0.27.0 geht
-             * `start` nie ohne Block hinaus; kommt es trotzdem, ist es ein
-             * Fehler, den diese Fassung nicht beheben kann — „Kopplung
-             * fehlgeschlagen", wie jede andere unerwartete Antwort. Benannt,
-             * damit niemand ihn für einen vergessenen Fall hält. */
+            /* `400 schluessel` (Grund `fehlt` oder ein Block, den der
+             * Server nicht lesen kann): Seit 0.27.0 geht `start` nie ohne
+             * Block hinaus; kommt es trotzdem, ist es ein Fehler, den
+             * diese Fassung nicht beheben kann — „Kopplung
+             * fehlgeschlagen", wie jede andere unerwartete Antwort.
+             * Benannt, damit niemand ihn für einen vergessenen Fall hält.
+             * */
             "schluessel" -> Abweisung.UNBEKANNT
             "server" -> Abweisung.SERVERFEHLER
             else -> when {

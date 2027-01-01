@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-09 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung) |
+| In Arbeit | GV-10 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -100,6 +100,7 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-25 | Die Tageskachel zeigte einen Fehleinsatz nie, obwohl das Handbuch es beschrieb: `api/day.php` lieferte das Feld nicht, weil es kein `day_col` trug. Behoben in GV-06 |
 | F-GV-26 | Der Demo-Bestand enthält Einsätze mit Testzeichenketten („<img src=x …"), und die Datenbank setzt Geräteanlage und laufende Nummern mit der echten Uhr. Beides gehört nicht ins Handbuch. Der Bildlauf nimmt deshalb einen festen Diensttag ohne diese Einträge, setzt die Gerätedaten auf feste Werte und zählt die Nummern im Bild neu |
 | F-GV-27 | Die Karte der Tagesübersicht passt ihren Ausschnitt mal vor, mal nach dem Wachsen ihres Behälters ein. Sichtbar ist das nicht, die Bilder wichen aber um bis zu 3 400 Bildpunkte an den Linienkanten ab. Der Bildlauf setzt die Karte vor dem Abzug einmal neu; an der Anwendung ist nichts geändert |
+| F-GV-28 | Die Wortliste aus Nr. 409 kannte nur eine Schreibweise. Rund 270 weitere Sätze („SEIT WEB …", „nicht mehr", „seit jeher") und rund 130 kurze Kennungen wie „(E8)" oder „(S9/AP6)" fielen erst mit einer zweiten, weiteren Suche auf. Behoben in GV-09 |
 
 ## 3. Entscheidungen
 
@@ -460,6 +461,24 @@ Nicht geprüft: Ablegen auf echten Geräten und der Dateityp auf dem Apache der 
 
 Nicht gemessen: ob die 1 254 nicht entscheidbaren Texte dunkel lesbar sind. Firefox und WebKit laufen in GV-15.
 
+### GV-09 (2027-01-01)
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Code ohne Kommentare vorher und nachher gleich (Gruppe 1) | eigener Vergleich aller Quelldateien ohne Kommentare gegen GV-08, nach jedem Schritt | 447 Dateien, 0 ungleich, gemessen vor Gruppe 2 |
+| Gruppe 2: Liste jeder Stelle | `konzept-gv/GV-09-meldungen.md`, aus demselben Vergleich erzeugt | 454 Zeilen; `register.php` der Zählung ist ausgenommen, dort sind alle Begründungen neu geschrieben |
+| Wortsuche aus Nr. 409 | dieselbe Wortliste, dazu eine weitere (F-GV-28) | null Treffer außerhalb der Ausnahmen darunter |
+| Syntax | `php -l`, `node --check`, `bash -n`, `py_compile`, YAML | 0 Fehler |
+| Quelltextprüfungen und ihre Selbstproben | `tools/quelltext/`, Zählung, Kettenaufrufe, Steuerung, Kontrast | 0 Befunde, 16 von 16 Selbstproben |
+| Android | `gradlew test` | 954 Testfälle, 0 Fehlschläge |
+| Uhr | `pruefstand.sh alle`; Vektoren der Gerätehülle | 3 Zielgeräte übersetzt; 46 Fälle, 52 Gegenlagen, 0 Abweichungen |
+| PHP-Proben an der örtlichen Anlage | 19 von 19 Proben grün, darunter ingest 100, kopplung 107, raten 102, rollen 645, wiederherstellung 151, passkey 128, zweitfaktor 142, versand 143 | jeweils 0 nicht erfüllt |
+| Wege im Browser, Chromium | `bedienprobe/probe.mjs --nur ap2,ap4,ap5,ap6,zeitraum,nachtdienst,betrieb_server,einstellungen_profil,geraete-buch` | 32 von 32 erfüllt; Firefox und WebKit folgen mit GV-15 |
+
+**Ausnahmen von „Grund ja, Nummer nein":** (1) „Anlass: Nr. …" der Prüfmittel. (2) `paket:` und `punkt:` in den Wegen der Bedienprobe, weil `--nur` danach auswählt. (3) Prüfdaten, die eine Kennung enthalten müssen, etwa in den Selbstproben von `bestand.py`. (4) „Die erste Fassung tat X und übersah Y": Der Satz ist der Grund für die heutige Form und nennt keine Nummer. (5) Zeitwörter im Ablauf („bis dahin", „nicht mehr", „früher als"). (6) Meldungen für NutzerInnen, die eine alte Datei ablehnen („seit Web 22.5.0"); sie entfallen mit den Altformaten in Schritt 14.
+
+Nicht geprüft: die Uhr am Gerät, weil sich nur Kommentare und Nummer ändern.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -499,3 +518,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-06 | **Erledigt, Web 28.2.0.** Eine Spalte „Merkmale" in Suche, Zeitraum und Tagesübersicht; Tabelle und Kachel lesen dieselbe Liste. Ein Haken im Feldkatalog wird von selbst ein Merkmal. **Entscheidungen:** Der Fehleinsatz steht jetzt auch in der Tagesübersicht; er fehlte dort nur, weil eine eigene Spalte fast immer leer war. Winde und Bergwacht folgen in der Tabelle weiter der Fähigkeit (E-ZE-31). Sortiert wird nach der Reihenfolge Winde, Bergwacht, Sekundär, Fehleinsatz; ein alter Suchlink mit einer der vier Spalten fällt auf das Datum zurück. Zwischen 720 und 1 279 px rollen Suche und Zeitraum weiter, wie in Q-GV-07 genannt. **Probleme:** F-GV-25 |
 | 2027-01-01 | GV-07 | **Erledigt, Web 28.3.0.** `logos.mjs` holt die Symbole und schreibt beide Manifeste; Farben aus dem Branding-Repo (`238e561`), Name, Start und Pfade aus der Anwendung. **Entscheidungen:** Beide Manifeste haben dieselbe Startadresse, damit ein Zeichenwechsel keine zweite App ergibt. Ohne Anmeldung gilt der Standard der Installation, ab Werk der Hubschrauber, wie beim Browser-Symbol. `.htaccess` nennt den Dateityp, weil viele Hoster die Endung nicht kennen. **Probleme:** Die Probe zuerst gegen die meldende CSP gefahren belegte nichts, das Manifest lädt dort auch ohne Freigabe; sie misst jetzt unter scharfer CSP |
 | 2027-01-01 | GV-08 | **Erledigt, nur Werkzeuge.** Der Bilderlauf fährt mit `--dunkel` und misst dort den Kontrast jeder Seite; im vollen Prüfstand läuft er über drei Breiten mit (Nr. 521). Drei Erzeuger schreiben die Handbuchbilder unter festen Namen. **Entscheidungen:** Die Uhr steht auf dem Tag nach dem letzten Demo-Dienst, der Demo-Hinweis ist ausgeblendet, 256 Farben halten ein Bild bei rund 100 KB. Die Kachelablage liegt örtlich und nicht im Repositorium. **Probleme:** Gleiche Bytes verlangten mehr als Uhr und Bestand (F-GV-26, F-GV-27); eine deutsche Beschriftung am Dateifeld zeigt nur der vollständige Chromium. Im Handbuch sind die neuen Bilder erst nach GV-11 eingebunden |
+| 2027-01-01 | GV-09 | **Erledigt, Web 28.3.1, Android 0.27.2, Uhr 6.0.3.** Kommentare, Meldungen, Fassungsgeschichten; die Regel steht in `CLAUDE.md` 2. Auch F-GV-20 ist behoben. **Entscheidungen:** Die Zählung (`tools/zaehlung`) verliert die Spalte „Paket", ihre Begründungen stehen in der Gegenwart. `dokumente.py` liest `version.php` jetzt mit. **Probleme:** (1) Statt der geschätzten 500 waren es rund 1 500 Sätze (F-GV-28). (2) Beim Streichen verschwanden in zwei Python-Dateien schließende Anführungszeichen; der Codevergleich fand beide. (3) Kennungen in `HuelleVektor2.mc` sind über `referenz.py` geändert, die Vektoren blieben gleich |

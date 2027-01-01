@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Was fuer ein Geraet hat sich gekoppelt.
  *
@@ -129,9 +129,9 @@ const HERKUNFT_TEXTE = [
  * `man-` auch nicht. Die Reihenfolge der Pruefung ist deshalb frei; die
  * Liste unten ist die dokumentierte (Vertrag Abschnitt 8).
  *
- * `bak-` (Einspielen ohne eigene Kennung) faellt in „sonst" und wird `watch`.
- * Das war schon bisher so, und es faellt kaum ins Gewicht: Eine Sicherung
- * traegt in diesem Fall meist ihren eigenen `origin` mit.
+ * `bak-` (Einspielen ohne eigene Kennung) faellt in „sonst" und wird
+ * `watch`. Es faellt kaum ins Gewicht: Eine Sicherung traegt in diesem
+ * Fall meist ihren eigenen `origin` mit.
  *
  * WER SIE AUFRUFT: `ingest.php` (beide Inserts) und `edbak_origin_edited()`,
  * wenn die Datei keinen gueltigen Wert traegt. Formular, Import, GPX-Import
@@ -323,8 +323,8 @@ function geraet_art_text(?string $art): ?string
  * waehlbar und bleibt es — das hier ist nur die Vorgabe.
  *
  * OHNE ANGABE BLEIBT ES "Uhr", mit Absicht: Ein Geraet, das keinen Block
- * schickt, ist eine Uhr-Fassung vor 1.9.0 — etwas anderes konnte damals nicht
- * koppeln. "Geraet" waere hier nicht vorsichtiger, sondern nur unschaerfer.
+ * schickt, ist eine Uhr-Fassung vor 1.9.0. "Geraet" waere hier nicht
+ * vorsichtiger, sondern nur unschaerfer.
  */
 function geraet_vorgabename(?string $art): string
 {
@@ -357,15 +357,14 @@ function geraet_bezeichnung(?string $art, ?string $modell, ?string $teil): strin
 
 /**
  * Die Rueckfrage vor dem Entkoppeln — mit dem letzten Kontakt, wenn er
- * laenger als einen Tag zurueckliegt (Backlog Nr. 440, E-BR5-14).
+ * laenger als einen Tag zurueckliegt.
  *
  * WARUM: Wer ein Geraet entkoppelt, nimmt ihm den Schluessel. Was noch auf
- * Uhr oder Handy wartet, kommt erst nach einer neuen Kopplung an dieses Konto
- * an (seit Uhr 4.3.0 und Android 0.20.0 dann aber wirklich, E-BE-08). Fuer
- * ein verlorenes Geraet ist Deaktivieren der richtige Griff: wirkt sofort,
- * Daten bleiben, und es sendet nach dem Reaktivieren weiter (Runbook „Geraet
- * verloren", `Technik.md` 13). Eine Pause von einem Tag ist die Grenze, ab
- * der „wartet noch etwas?" eine echte Frage ist.
+ * Uhr oder Handy wartet, kommt erst nach einer neuen Kopplung an dieses
+ * Konto an. Fuer ein verlorenes Geraet ist Deaktivieren der richtige Griff:
+ * wirkt sofort, Daten bleiben, und es sendet nach dem Reaktivieren weiter
+ * (Runbook „Geraet verloren", `Technik.md` 13). Eine Pause von einem Tag
+ * ist die Grenze, ab der „wartet noch etwas?" eine echte Frage ist.
  *
  * @param array  $d     die Geraetezeile mit `last_seen` und `seit_h` (Stunden
  *                      seit dem letzten Kontakt, von der Datenbank gerechnet —

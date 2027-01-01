@@ -35,11 +35,8 @@
  * ZEIGER ODER FINGER. Ohne `--finger` laeuft der Browser als Zeigergeraet
  * (`hasTouch:false`) — das ist der Regelfall an einem Bildschirm ab 1024 px
  * und damit das, was die Bilder zeigen sollen. Mit `--finger` laeuft
- * derselbe Lauf als Fingergeraet; dort gelten ueberall 44 px. Ein frueherer Entwurf
- * beschrieb es andersherum (Finger als Regel, Zeiger als Zugabe); gedreht
- * wurde es, weil ein Bildschirm ab 1024 px in aller Regel eine Maus hat und
- * die Bilder den Regelfall zeigen sollen. Beide Laeufe messen, nur der
- * Sollwert unterscheidet sich.
+ * derselbe Lauf als Fingergeraet; dort gelten ueberall 44 px. Beide Laeufe
+ * messen, nur der Sollwert unterscheidet sich.
  *
  * HELL ODER DUNKEL. `--dunkel` stellt `prefers-color-scheme: dark` am Kontext
  * ein und schreibt nach `ausgabe-dunkel/`. Ein Text in der falschen Rolle
@@ -139,15 +136,15 @@ const AXE = DUNKEL ? readFileSync(join(HIER, '..', 'barrierefreiheit', 'vendor',
  * `wartungAn()`. Ohne Token bleibt es beim lokalen Weg. */
 const JOBS_TOKEN = wert('--jobs-token', '');
 
-/* DAS UMGEBUNGSETIKETT. Mit `--etikett Staging` misst
- * der Lauf auf JEDER Seite, ob der Titel mit „[Staging] " beginnt und ob die
- * Kopfleiste — wo es eine gibt — `kopf-umgebung` traegt. Ohne den Schalter
- * misst er die Gegenrichtung: kein Vorsatz, keine farbige Leiste (seit Schritt 26 orange 800, bis dahin rot). Anlass: Die
- * Abnahme verlangt „Praefix auf allen Seiten, Kopfleiste rot auf
- * allen Seiten mit Kopfleiste" — ein Bild zeigt die Farbe, aber keines den
- * Seitentitel, und 58 Seiten von Hand aufzurufen ist keine Messung.
- * Die Lage selbst stellt der Aufrufer her (`app.umgebung` in `config.php`);
- * dieser Lauf schreibt nichts. */
+/* DAS UMGEBUNGSETIKETT. Mit `--etikett Staging` misst der Lauf auf JEDER
+ * Seite, ob der Titel mit „[Staging] " beginnt und ob die Kopfleiste — wo es
+ * eine gibt — `kopf-umgebung` traegt. Ohne den Schalter misst er die
+ * Gegenrichtung: kein Vorsatz, keine farbige Leiste (orange 800). Anlass:
+ * Die Abnahme verlangt „Praefix auf allen Seiten, Kopfleiste rot auf allen
+ * Seiten mit Kopfleiste" — ein Bild zeigt die Farbe, aber keines den
+ * Seitentitel, und 58 Seiten von Hand aufzurufen ist keine Messung. Die Lage
+ * selbst stellt der Aufrufer her (`app.umgebung` in `config.php`); dieser
+ * Lauf schreibt nichts. */
 const ETIKETT = wert('--etikett', '');
 
 /* UNBEKANNTE SCHALTER SIND EIN FEHLER, KEIN SCHWEIGEN (16.09.2026).
@@ -201,14 +198,13 @@ const ALLE_BREITEN = [
 
 /* ---- Die Breitensätze (--breiten, --stufe) --------------------------------
  *
- * drei   360, 1024, 1920                    `klein` (E-PK-14)
+ * drei   360, 1024, 1920                    `klein`
  * fuenf  390, 768, 1024, 1200, 1600         der schmale Lauf ab `neben`:
  *                                           eine Handybreite unter der ersten
  *                                           Schwelle, je eine knapp über den
- *                                           Schwellen aus Design.md 7 (E-PU-11)
- * zehn   alle                               der volle Lauf, und ab `neben` bei
- *                                           berührtem Stylesheet oder ui.php
- *                                           (E-PU-03)
+ *                                           Schwellen aus Design.md 7
+ * zehn alle der volle Lauf, und ab `neben` bei berührtem Stylesheet oder
+ *                                           ui.php
  *
  * WELCHER SATZ, ENTSCHEIDET DER PRÜFSTAND (`auswahl.py --bilderlauf`) und
  * übergibt ihn mit `--breiten`; Seiten wählt er mit `--nur`. Ohne
@@ -244,7 +240,7 @@ if (BREITEN.length !== BREITEN_SAETZE[SATZ].length) {
 
 const { seiten } = JSON.parse(readFileSync(join(HIER, 'seiten.json'), 'utf-8'));
 /* Seiten, deren Verstoss gegen eine Seitenregel bekannt und einem Paket
-   zugeordnet ist (Nr. 530) — `ausnahmen.json`, Schluessel `seitenregeln`. */
+   zugeordnet ist — `ausnahmen.json`, Schluessel `seitenregeln`. */
 const AUSNAHMEN_SEITENREGELN =
   (JSON.parse(readFileSync(join(HIER, 'ausnahmen.json'), 'utf-8')).seitenregeln) || {};
 
@@ -276,7 +272,7 @@ const WARTUNGSEITEN = liste.filter(s => s.wartung).map(s => s.name);
  * trotzdem ROT — `ausgefallen` geht in den Rueckgabewert. Gesagt wird es
  * ausserdem hier, VOR den zwoelf Minuten Laufzeit. */
 const OHNE_WARTUNGSWEG = (WARTUNGSEITEN.length && !OERTLICH && !JOBS_TOKEN)
-  ? `kein Weg zum Wartungsmodus auf ${BASIS} — --jobs-token fehlt (Nr. 220)`
+  ? `kein Weg zum Wartungsmodus auf ${BASIS} — --jobs-token fehlt`
   : null;
 if (OHNE_WARTUNGSWEG) {
   console.error(`WARNUNG: ${WARTUNGSEITEN.join(', ')} brauchen den `
@@ -307,12 +303,12 @@ if (OHNE_WARTUNGSWEG) {
  *
  * ---- WARUM KLASSE 3 AN DIE FUNDSTELLE GEBUNDEN IST -------------------------
  *
- * Frueher stand Klasse 3 in DEMSELBEN Muster wie Klasse 1, und geprueft
- * wurde es gegen den Meldungstext. Damit fiel jeder Abruf auf dem EIGENEN
- * Server unter das Kartenrauschen, sobald er mit einem der Codes scheiterte:
- * ERR_CONNECTION_RESET, ERR_CONNECTION_CLOSED und ERR_ABORTED. Der Bericht
- * konnte "0 Konsolenfehler" melden fuer eine Seite, auf der das Stylesheet
- * nicht angekommen ist.
+ * Klasse 3 steht in einem eigenen Muster und gilt nur, wenn die Fundstelle
+ * NICHT die eigene Basis ist. Damit fiel jeder Abruf auf dem EIGENEN
+ * Server unter das Kartenrauschen, sobald er mit einem der Codes
+ * scheiterte: ERR_CONNECTION_RESET, ERR_CONNECTION_CLOSED und ERR_ABORTED.
+ * Der Bericht konnte "0 Konsolenfehler" melden fuer eine Seite, auf der
+ * das Stylesheet nicht angekommen ist.
  *
  * GEMESSEN, in zwei Schritten. Der Fund: von fuenf gebauten Faellen mit
  * lokaler Fundstelle verschluckte das alte Muster DREI (die drei Codes) und
@@ -326,7 +322,6 @@ if (OHNE_WARTUNGSWEG) {
  * Und am laufenden Browser, mit angehaltenem PHP-Server: zwei Konsolenfehler
  * auf der eigenen Basis, davon verwarf der alte Filter EINEN, der neue KEINEN.
  *
- * Seither gilt Klasse 3 nur, wenn die Fundstelle NICHT die eigene Basis ist.
  * Die Hostliste (Klasse 1) ist unveraendert; ein Kachelabruf traegt seinen
  * Gastgeber in der Fundstelle und faellt weiter heraus.
  *
@@ -342,14 +337,13 @@ if (OHNE_WARTUNGSWEG) {
  *     Wirkung und verdeckte nur, worauf es ankommt.
  *
  * Was diese Klasse WEITERHIN verschweigt: einen Verbindungsfehler auf einer
- * fremden Adresse, die gar nicht abgerufen werden duerfte. Hier stand zuerst,
- * das messe tools/quelltext/ (vollstaendigkeit) — das war FALSCH, als es hier stand:
- * Dessen Gruppe 5 kannte zwei Zusagen, und kein Werkzeug zaehlte "keine fremde
- * Quelle zur Laufzeit" nach. Seit dem 14.09.2026 tut es das (Pruefung
- * `fremde Quelle`) — aber AM QUELLTEXT, nicht zur Laufzeit: Es
- * meldet jede absolute Adresse in eigenem Code gegen eine Ausnahmeliste mit
- * Grund. Was zur Laufzeit dazukommt, sieht weiterhin niemand; eine
- * Content-Security-Policy schickt die Anwendung nicht.
+ * fremden Adresse, die gar nicht abgerufen werden duerfte. Dessen Gruppe 5
+ * kannte zwei Zusagen, und kein Werkzeug zaehlte "keine fremde Quelle zur
+ * Laufzeit" nach. tools/quelltext/ (vollstaendigkeit, Pruefung `fremde
+ * Quelle`) misst AM QUELLTEXT, nicht zur Laufzeit: Es meldet jede absolute
+ * Adresse in eigenem Code gegen eine Ausnahmeliste mit Grund. Was zur Laufzeit
+ * dazukommt, sieht weiterhin niemand; eine Content-Security-Policy schickt die
+ * Anwendung nicht.
  *
  * SELBSTPROBE: `node tools/screenshots/aufnehmen.mjs --selbstprobe` haelt
  * diese Funktion gegen fuenfzehn gebaute Faelle und nennt die Zahl. Sie laeuft
@@ -424,13 +418,13 @@ const SELBSTPROBE = [
   { nr:  2, soll: 'rauschen', grund: 'Ortssuche, Verbindung zurueckgesetzt',
     text: 'Failed to load resource: net::ERR_CONNECTION_RESET',
     ort:  'https://photon.komoot.io/api/?q=Tal' },
-  { nr:  3, soll: 'fehler',   grund: 'eigener Server, Symbol zurueckgesetzt (Nr. 176)',
+  { nr:  3, soll: 'fehler',   grund: 'eigener Server, Symbol zurueckgesetzt',
     text: 'Failed to load resource: net::ERR_CONNECTION_RESET',
     ort:  'EIGEN/assets/images/symbole/haus.svg?v=19.3.1' },
-  { nr:  4, soll: 'fehler',   grund: 'eigener Server, Stylesheet abgeschnitten (Nr. 176)',
+  { nr:  4, soll: 'fehler',   grund: 'eigener Server, Stylesheet abgeschnitten',
     text: 'Failed to load resource: net::ERR_CONNECTION_CLOSED',
     ort:  'EIGEN/assets/style.css' },
-  { nr:  5, soll: 'fehler',   grund: 'eigener Server, Abruf abgeraeumt (Nr. 176)',
+  { nr:  5, soll: 'fehler',   grund: 'eigener Server, Abruf abgeraeumt',
     text: 'Failed to load resource: net::ERR_ABORTED',
     ort:  'EIGEN/api/day.php?d=32' },
   { nr:  6, soll: 'fehler',   grund: 'eigener Server, Verbindung abgelehnt',
@@ -467,7 +461,7 @@ const SELBSTPROBE = [
   { nr: 15, soll: 'fehler',   grund: 'undurchsichtige Herkunft (data:) — URL.origin sagt "null"',
     text: 'Failed to load resource: net::ERR_CONNECTION_CLOSED',
     ort:  'data:text/html,<p>x' },
-  { nr: 16, soll: 'rauschen', grund: 'Firefox: Schriftabruf vom nächsten Laden abgebrochen (NS_BINDING_ABORTED, F-DM-08)',
+  { nr: 16, soll: 'rauschen', grund: 'Firefox: Schriftabruf vom nächsten Laden abgebrochen (NS_BINDING_ABORTED)',
     text: 'downloadable font: download failed (font-family: "Open Sans" style:normal weight:400 stretch:100 src index:0): status=2152398850 source: EIGEN/assets/fonts/x.woff2',
     ort:  'EIGEN/x.php' },
   { nr: 17, soll: 'fehler',   grund: 'Firefox: Schrift fehlt wirklich (anderer Status) — bleibt ein Fehler',
@@ -525,10 +519,10 @@ if (flag('--selbstprobe')) {
     console.log(`${ok ? ' ok ' : 'FEHL'}  ${String(f.nr).padStart(2)}  `
       + `soll ${f.soll.padEnd(8)} ist ${ist.padEnd(8)}  ${f.grund}`);
   }
-  /* 25 bis 32: DIE DREI SEITENREGELN (Nr. 530) an einer nachgebauten Seite
-   * im Browser — die Abnahme von Nr. 530: Knopf zwischen Abschnitten,
-   * Lesespalte auf einer Einstellungsseite und ein zweiter Satz sind je ein
-   * Befund; ihre Gegenstuecke sind keiner. */
+  /* 25 bis 32: DIE DREI SEITENREGELN an einer nachgebauten Seite im
+   * Browser : Knopf zwischen Abschnitten, Lesespalte auf einer
+   * Einstellungsseite und ein zweiter Satz sind je ein Befund; ihre
+   * Gegenstuecke sind keiner. */
   const SEITE = (inhalt, breit = 'none') => `<!doctype html><meta charset="utf-8">
     <style>body{margin:0}.inhalt{padding:16px 24px}.karte{display:block;max-width:${breit}}
     .knopf{display:inline-block;height:36px}</style>
@@ -578,9 +572,9 @@ if (flag('--selbstprobe')) {
 /* ---- Die drei Seitenregeln ------------------------------------------------
  *
  * DREI SEITENREGELN (Konzept OF, OF-01, E-OF-49; Anlass: Nr. 530).
- * Sie gelten fuer jede Seite und standen bis Web 24.1 nur als
- * Handregel in Design.md 6 — ein Knopf zwischen zwei Abschnitten oder
- * ein zweiter Satz in einer Karte fiel nur beim Ansehen auf.
+ * Sie gelten fuer jede Seite und stehen in Design.md 6 — ein Knopf
+ * zwischen zwei Abschnitten oder ein zweiter Satz in einer Karte
+ * fiel nur beim Ansehen auf.
  *
  * (1) KNOPF ZWISCHEN ABSCHNITTEN: ein sichtbarer `.knopf` im Inhalt,
  * der in keiner Karte, keiner Titelzeile, keiner Speicherleiste,
@@ -590,13 +584,13 @@ if (flag('--selbstprobe')) {
  * rechteste Karte an die Inhaltskante (Innenkante von `.inhalt`,
  * 1 px Spiel). Gemessen ab 1024 px — darunter gibt es keine
  * Rahmenkarte.
- * (3) EIN SATZ JE KARTE: Saetze in `.feld-hinweis` je Karte, ohne
- * Meldungen, Zeilen (Befundzeilen der Statusseite), Dialoge und
- * Kopierwerte; dazu `.seiten-erklaerung` je Seite. Gezaehlt nach
- * Design.md 6 (E-P5c-128): Ein Satz endet mit `.`, `!` oder `?`
- * vor Grossbuchstaben oder am Ende; ein Rest ohne Satzzeichen
- * zaehlt ab vier Woertern. Nur was sichtbar ist — ein bedingter
- * Satz zaehlt, wenn er dasteht.
+ * (3) EIN SATZ JE KARTE: Saetze in `.feld-hinweis` je Karte,
+ * ohne Meldungen, Zeilen (Befundzeilen der Statusseite), Dialoge
+ * und Kopierwerte; dazu `.seiten-erklaerung` je Seite. Gezaehlt
+ * nach Design.md 6: Ein Satz endet mit `.`, `!` oder `?` vor
+ * Grossbuchstaben oder am Ende; ein Rest ohne Satzzeichen zaehlt
+ * ab vier Woertern. Nur was sichtbar ist — ein bedingter Satz
+ * zaehlt, wenn er dasteht.
  *
  * EINE EIGENE FUNKTION, im Browser ausgewertet (`seite.evaluate`), damit die
  * Selbstprobe sie an einer nachgebauten Seite fahren kann — eine Messung, die
@@ -697,10 +691,10 @@ const browser = await starten(PW, MOTOR, { finger: FINGER });
 /* Die eigentliche Anmeldung — als eigener Schritt, weil sie MITTEN IM LAUF
  * wiederholt werden muss (siehe `sitzungHalten`).
  *
- * Rueckgabe `{ ok, grund }` und nicht mehr nur ein Wahrheitswert:
- * Scheitert der Zweitfaktor, steht der Grund nicht auf der Seite, die danach
- * zu lesen ist — im Einrichtungstor steht gar keiner. `grund` ist leer, wenn
- * die Seite selbst ihn traegt; `anmelden()` liest ihn dann wie bisher dort. */
+ * Rueckgabe `{ ok, grund }` und nicht mehr nur ein Wahrheitswert: Scheitert
+ * der Zweitfaktor, steht der Grund nicht auf der Seite, die danach zu lesen
+ * ist — im Einrichtungstor steht gar keiner. `grund` ist leer, wenn die
+ * Seite selbst ihn traegt; `anmelden()` liest ihn dann dort. */
 async function anmeldenAuf(seite, rolle) {
   if (rolle === 'aus') { return { ok: true }; }
   const konto = KONTEN[rolle];
@@ -747,10 +741,7 @@ async function anmeldenAuf(seite, rolle) {
    * Anwendung, kein Hindernis des Prüfstands. Ein Bilderlauf, der es
    * aushebelte, misste eine Anwendung, die es so nicht gibt. */
   if (seite.url().includes('einwilligung.php')) {
-    /* HAEKCHEN, NICHT SCHALTER. Bis dahin stand hier
-     * `.schalter-box`; das Tor fuehrte Schiebeschalter, und die sind durch
-     * gewoehnliche Kontrollkaestchen ersetzt worden — eine
-     * Willenserklaerung kennt nur eine Richtung.
+    /* HAEKCHEN, NICHT SCHALTER.
      *
      * DER AUSWAHLPFAD IST ABSICHTLICH ALLGEMEIN (`input[type=checkbox]`
      * innerhalb des Formulars) und nicht an einer Klasse aufgehaengt: Diese
@@ -912,13 +903,13 @@ async function platzhalter() {
     einsatz = new URL(s.url()).searchParams.get('id');
   }
 
-  /* NULL STATT EINES RUECKFALLS. Frueher lieferte ein nicht
-     aufloesbarer Platzhalter entweder 'index.php' (Tag-Seiten) oder gar
-     keinen Eintrag (Einsatz-Seiten). Beides endete in einem Bild der
-     falschen Seite unter dem richtigen Namen: einmal die Startseite als
-     „Diensttag Datum aendern", einmal die Startseite als „Einsatzformular".
-     Ein fehlender Wert ist jetzt ausdruecklich `null` und fuehrt dazu, dass
-     die Seite NICHT fotografiert wird. */
+  /* NULL STATT EINES RUECKFALLS. Ein nicht aufloesbarer Platzhalter darf
+     weder 'index.php' (Tag-Seiten) noch gar keinen Eintrag
+     (Einsatz-Seiten) liefern. Beides endete in einem Bild der falschen
+     Seite unter dem richtigen Namen: einmal die Startseite als „Diensttag
+     Datum aendern", einmal die Startseite als „Einsatzformular". Ein
+     fehlender Wert ist ausdruecklich `null` und fuehrt dazu, dass die
+     Seite NICHT fotografiert wird. */
   const p = {
     '__EINSATZ__':     einsatz ? `einsatz.php?id=${einsatz}`            : null,
     '__FORMULAR__':    einsatz ? `einsatz_form.php?id=${einsatz}`       : null,
@@ -948,11 +939,6 @@ async function platzhalter() {
                        .getAttribute('href').catch(() => null);
   p['__STANDORT__'] = sHref || null;
 
-  /* `__ADMIN_STANDORT__` GIBT ES NICHT MEHR. Der Platzhalter zeigte auf
-     die Standortseite der systemweiten Stammdatenpflege; sie ist mit dem
-     Modell gestrichen. Er war ohnehin nie aufloesbar — der
-     Referenzbestand hat keinen zentralen Standort, und die acht Aufnahmen
-     fielen jedes Mal aus. */
   const a = rollen.betreiberin.seite;
   await gehZu(rollen.betreiberin, `${BASIS}/admin_users.php`, 'admin_users.php');
   const href = await a.locator('a[href*="admin_user.php?id="]').first()
@@ -968,19 +954,19 @@ async function platzhalter() {
                       .getAttribute('href').catch(() => null);
   p['__KONTO_NUTZERIN__'] = hrefN || null;
 
-  /* ---- DREI SEITEN, DIE ES ERST SEIT DEM DEMO-AUSBAU GIBT ----------------
+  /* ---- DREI SEITEN FUER DIE GEGENTEILE ----------------
    *
    * Die Platzhalter darueber nehmen den ERSTEN Diensttag der Uebersicht und
    * seinen ersten Einsatz. Das ist fuer die meisten Seiten richtig — sie
    * sollen irgendeinen befuellten Tag zeigen — und fuer drei Faelle falsch:
    * Der erste Tag hat einen Standort, eine Spur und keine Winde, und genau
-   * die drei Gegenteile sind seit dem Demo-Ausbau im Bestand.
+   * die drei Gegenteile fuehrt der Demo-Bestand auch.
    *
    *   __TAG_OHNE_STANDORT__  Tagesuebersicht eines Diensttags OHNE Standort
    *                          (D20) — kein Standortfeld, keine Rollen
    *   __EINSATZ_WINDE__      Einsatzansicht eines BODEN-Bergwachteinsatzes
-   *                          mit Winde (D19) — die Windenkacheln, die es vor
-   *                          einmal am Boden nicht geben konnte
+   *                          mit Winde (D19) — die Windenkacheln, die es
+   *                          auch am Boden gibt
    *   __TAG_LUFTLINIE__      Tageskarte eines Diensttags, dessen Einsaetze
    *                          Koordinaten, aber KEINE Spur haben (D21) — die
    *                          gestrichelten Luftlinien aus `start_src`,
@@ -1019,9 +1005,8 @@ async function platzhalter() {
     const i = await tagInhalt(t.id);
     const m = (i && i.missions) || [];
     if (!m.length) { continue; }
-    /* Die Punkte heissen `spur_stuecke` (verschlossen) und nicht mehr
-       `track`; bis zum 18.10.2026 fand die Suche deshalb keinen
-       Tag mit Spur, und zehn Aufnahmen blieben ohne Bild. */
+    /* Die Punkte heissen `spur_stuecke` (verschlossen), nicht
+       `track`. */
     const mitSpur = m.filter((x) => (x.spur_stuecke || x.track || []).length > 0).length;
     if (!p['__TAG_OHNE_STANDORT__'] && mitSpur > 0) {
       p['__TAG_OHNE_STANDORT__'] = `index.php?d=${t.id}`;
@@ -1054,9 +1039,9 @@ async function platzhalter() {
     const erstes = segs[0];
     if (erstes && erstes.bis_ts != null && erstes.bis_ts - erstes.von_ts >= 70 * 60
         && !(erstes.schnitte || []).length) {
-      /* MIT `#ruheliste` (seit Web 24.8.0, E-OF-05): Die Karte steht nicht
-         mehr von selbst da, die Adresse oeffnet sie wie der Menueeintrag
-         „Einsatz aus GPS-Daten ausschneiden". */
+      /* MIT `#ruheliste`: Die Karte steht nicht von selbst da, die
+         Adresse oeffnet sie wie der Menueeintrag „Einsatz aus GPS-Daten
+         ausschneiden". */
       p['__TAG_SCHNITT__'] = `index.php?d=${t.id}#ruheliste`;
       break;
     }
@@ -1126,9 +1111,9 @@ async function kopplungSitzung(seite, schluessel, fehlerSammler) {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ aktion: 'start', geraet: { art: 'uhr', teil: '006-B4261-00' },
                                schluessel: await (async () => {
-                                 /* Seit Web 26.0.0 verlangt `start` den Geräteschlüssel (SPK und
-                                    Zusage, KA-17); ohne ihn 400 `schluessel`. Ein frisches Paar —
-                                    das Gerät sagt in diesem Lauf nie Ja. */
+                                 /* `start` verlangt den Geräteschlüssel (SPK und Zusage); ohne
+                                    ihn 400 `schluessel`. Ein frisches Paar — das Gerät sagt in
+                                    diesem Lauf nie Ja. */
                                  const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
                                  const b64 = (u) => btoa(String.fromCharCode(...u));
                                  return { spk: b64(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))),
@@ -1159,10 +1144,10 @@ async function vorher(seite, schritte, fehlerSammler) {
       continue;
     }
     if (schritt === 'kopplung-dialog') {
-      /* DER KOPPEL-DIALOG OFFEN, vor jeder Eingabe (Konzept OF, OF-09: seit
-         Web 24.5 koppelt man im Dialog, E-OF-25). Der Schritt schreibt nichts.
-         Die Seite steht in `seiten.json` VOR `33a`: Danach haelt die Sitzung
-         eine angefangene Kopplung, und dann gibt die Seite keinen Dialog aus. */
+      /* DER KOPPEL-DIALOG OFFEN, vor jeder Eingabe. Der Schritt schreibt
+         nichts. Die Seite steht in `seiten.json` VOR `33a`: Danach haelt
+         die Sitzung eine angefangene Kopplung, und dann gibt die Seite
+         keinen Dialog aus. */
       const auf = seite.locator('[data-dialog="koppeln"]').first();
       if (!(await auf.count())) {
         fehlerSammler.push('Kein Knopf zum Koppeln auf der Seite — Gerätelimit erreicht?');
@@ -1185,7 +1170,7 @@ async function vorher(seite, schritte, fehlerSammler) {
                          + 'Kopplungskarte in einem anderen Zustand (Gerätelimit erreicht)?');
         continue;
       }
-      /* Seit Web 24.5 steht das Feld im Koppel-Dialog (E-OF-25) — öffnen. */
+      /* Das Feld steht im Koppel-Dialog — öffnen. */
       if (!(await seite.locator('dialog#koppeln[open]').count())
           && await seite.locator('[data-dialog="koppeln"]').count()) {
         await seite.locator('[data-dialog="koppeln"]').click();
@@ -1224,12 +1209,11 @@ async function vorher(seite, schritte, fehlerSammler) {
       continue;
     }
     if (schritt === 'notfallblatt') {
-      /* DAS NOTFALLBLATT MIT SCHLUESSEL.
-         Seit Web 24.11.0 (KA-02) nimmt `notfallblatt.php` nichts mehr an:
-         Das Blatt holt Schluessel und Adresse per `postMessage` von dem
-         Fenster, das es geoeffnet hat. Der Bilderlauf geht denselben Weg
-         (`blattUeberFenster()`) und uebernimmt das gefuellte Blatt in die
-         Seite, die er aufnimmt.
+      /* DAS NOTFALLBLATT MIT SCHLUESSEL. `notfallblatt.php` nimmt nichts
+         an: Das Blatt holt Schluessel und Adresse per `postMessage` von
+         dem Fenster, das es geoeffnet hat. Der Bilderlauf geht denselben
+         Weg (`blattUeberFenster()`) und uebernimmt das gefuellte Blatt
+         in die Seite, die er aufnimmt.
 
          DER CODE IST ERFUNDEN und entspricht nur dem Format (20 Zeichen aus
          dem Alphabet ohne 0/1/I/L/O/U, fuenf Vierergruppen). Er oeffnet
@@ -1268,11 +1252,10 @@ async function vorher(seite, schritte, fehlerSammler) {
       continue;
     }
     if (schritt === 'codeblatt') {
-      /* DAS CODEBLATT. Wie beim Notfallblatt: Seit Web 24.11.0 holt das
-         Blatt die Codes per `postMessage` vom Ursprungsfenster (KA-02). Die
-         Codes sind die festen des Pruefkontos (`tools/zweitfaktor/
-         pruefkonto.php`); das Blatt prueft nur ihr Format, und die Adresse
-         kommt aus der Sitzung. */
+      /* DAS CODEBLATT. Wie beim Notfallblatt: Das Blatt holt die Codes
+         per `postMessage` vom Ursprungsfenster. Die Codes sind die festen
+         des Pruefkontos (`tools/zweitfaktor/ pruefkonto.php`); das Blatt
+         prueft nur ihr Format, und die Adresse kommt aus der Sitzung. */
       await blattUeberFenster(seite, 'codeblatt.php', {
         codes: ['PRFA2345', 'PRFB2345', 'PRFC2345', 'PRFD2345', 'PRFE2345',
                 'PRFF2345', 'PRFG2345', 'PRFH2345', 'PRFJ2345', 'PRFK2345'] });
@@ -1291,9 +1274,9 @@ async function vorher(seite, schritte, fehlerSammler) {
          DER SCHRITT SCHREIBT NICHTS: „Einsatz erzeugen" drueckt niemand. Die
          Seite zeichnet die Segmentliste nach dem Laden; gewartet wird auf den
          Knopf, nicht auf eine Zeit. */
-      /* ZWEI FORMEN SEIT WEB 23.8.0 (Design 9.3, Konzept RD, F-RD-24): ab
-         720 px der Knopf in der Zeile, darunter das „⋯" mit Blatt, in dem
-         „Schneiden" steht. Gewartet wird auf die ZEILE, dann je nach Breite. */
+      /* ZWEI FORMEN (Design 9.3): ab 720 px der Knopf in der Zeile,
+         darunter das „⋯" mit Blatt, in dem „Schneiden" steht. Gewartet
+         wird auf die ZEILE, dann je nach Breite. */
       const zeile = seite.locator('[data-ruhezeile]')
         .filter({ has: seite.locator('[data-schnitt-auf]') }).first();
       try { await zeile.waitFor({ state: 'visible', timeout: 10000 }); } catch {
@@ -1330,12 +1313,12 @@ async function vorher(seite, schritte, fehlerSammler) {
       continue;
     }
     if (schritt === 'nachladezeile') {
-      /* DIE NACHLADEZEILE MUSS IN JEDER BREITE SICHTBAR SEIN.
-         Frueher hing sie im Scrollbehaelter der Tabelle, und der ist
-         unter 720 px ausgeblendet: Auf dem Handy gab es 200 Kacheln und
-         keinen Knopf. „Da" (im DOM, nicht `hidden`) genuegte also nicht —
-         gewartet wird auf SICHTBAR, und dann wird sie in den Ausschnitt
-         gerollt, den das Bild zeigt (`"ganzseitig": false`). */
+      /* DIE NACHLADEZEILE MUSS IN JEDER BREITE SICHTBAR SEIN. Hinge sie
+         im Scrollbehaelter der Tabelle, waere sie unter 720 px
+         ausgeblendet. „Da" (im DOM, nicht `hidden`) genuegt also nicht
+         — gewartet wird auf SICHTBAR, und dann wird sie in den
+         Ausschnitt gerollt, den das Bild zeigt (`"ganzseitig": false`).
+         */
       const zeile = seite.locator('.mehrzeile:not([hidden])').first();
       try { await zeile.waitFor({ state: 'visible', timeout: 15000 }); } catch {
         fehlerSammler.push('Nachladezeile nicht sichtbar — unter 720 px im '
@@ -1458,12 +1441,11 @@ async function gehZu(rolle, adresse, zielPfad) {
     verloren = true;
     const neu = await anmeldenAuf(seite, rolle.rolle);
     if (!neu.ok) {
-      /* ABBRUCH, NICHT NUR EIN VERMERK. Bis dahin kehrte dieser
-         Zweig ohne `abbruch` zurueck; die Seite stand dann auf der Anmeldung,
-         lieferte 200, und der Lauf fotografierte sie unter dem Namen der
-         gemeinten Seite — mit dem Fehler nur als Konsolenzeile daneben. Mit
-         dem Code-Schritt kann eine Neuanmeldung des Admin-Kontos auch am
-         Code scheitern; das darf erst recht kein Bild ergeben. */
+      /* ABBRUCH, NICHT NUR EIN VERMERK. Ohne `abbruch` zurueckzukehren
+         hiesse: Die Seite steht auf der Anmeldung, liefert 200, und der
+         Lauf fotografiert sie unter dem Namen der gemeinten Seite. Mit dem
+         Code-Schritt kann eine Neuanmeldung des Admin-Kontos auch am Code
+         scheitern; das darf erst recht kein Bild ergeben. */
       rolle.fehler.push('Sitzung verloren und Neuanmeldung gescheitert'
                       + (neu.grund ? ` — ${neu.grund}` : '') + ' — kein Bild aufgenommen');
       return { status, verloren, abbruch: true };
@@ -1481,17 +1463,16 @@ const bericht = { basis: BASIS, skala: SKALA, seiten: [], knopf: [], etikett: []
 /* Aufnahmen, bei denen die Sitzung mitten im Lauf neu aufgebaut werden
  * musste (Demo-Reset), und solche, die deshalb GAR NICHT entstanden. */
 const verlorene = [];
-/* AUSGEFALLENE AUFNAHMEN, JE MIT GRUND. Vorher stand hier eine
-   Liste aus Zeichenketten, und der Bericht schrieb darueber pauschal „die
-   Seite leitete auch nach einer Neuanmeldung auf die Anmeldung um". Es gibt
-   aber ZWEI Gruende, und der zweite ist ein ganz anderer Befund: Ein
-   Platzhalter, der sich nicht aufloesen laesst, heisst „diese Seite gibt es
-   im Bestand nicht" — nicht „die Sitzung ging verloren". Bei einem Lauf
-   meldete der Bericht acht verlorene Sitzungen, wo in Wahrheit acht Bilder
-   einer Seite fehlten, die es ohne systemweiten Standort gar nicht gab (die
-   Seite ist gefallen).
-   Ein Pruefmittel, das den falschen Grund nennt, schickt die naechste Suche
-   in die falsche Richtung. */
+/* AUSGEFALLENE AUFNAHMEN, JE MIT GRUND. Der Bericht nennt den Grund je
+   Seite, nicht pauschal „die Seite leitete auch nach einer Neuanmeldung auf
+   die Anmeldung um". Es gibt aber ZWEI Gruende, und der zweite ist ein ganz
+   anderer Befund: Ein Platzhalter, der sich nicht aufloesen laesst, heisst
+   „diese Seite gibt es im Bestand nicht" — nicht „die Sitzung ging
+   verloren". Bei einem Lauf meldete der Bericht acht verlorene Sitzungen,
+   wo in Wahrheit acht Bilder einer Seite fehlten, die es ohne systemweiten
+   Standort gar nicht gab (die Seite ist gefallen). Ein Pruefmittel, das den
+   falschen Grund nennt, schickt die naechste Suche in die falsche Richtung.
+   */
 const ausgefallen = [];
 
 /* ---- Der Wartungsmodus als Zustand der Installation ----------------------
@@ -1522,8 +1503,8 @@ const ausgefallen = [];
  *   `tools/kette/tor.py` — dem einen Client dieser Schnittstelle. Derselbe
  *   Weg, den `kreislauf.py` fuer die Job-Pause geht.
  *
- *   OHNE TOKEN ueber die Datei, wie bisher. Wer auf seinem Rechner misst,
- *   merkt von der Aenderung nichts.
+ *   OHNE TOKEN ueber die Datei. Wer auf seinem Rechner misst, merkt von
+ *   der Aenderung nichts.
  *
  * Ein Eintrag mit "wartung": true schaltet vor seinen Breiten ein und
  * danach wieder aus. Zusaetzlich haengt das Ausschalten am Prozessende:
@@ -1543,13 +1524,13 @@ const WARTUNGSDATEI_ALT = join(WURZEL, 'server', 'wartung.lock');
 const TOR = join(WURZEL, 'tools', 'kette', 'tor.py');
 let wartungVonUns = false;
 
-/* EIN DRUCKBLATT UEBER DEN WEG DER ANWENDUNG FUELLEN (seit KA-02).
- * Ein Helferfenster derselben Sitzung oeffnet das Blatt und beantwortet
- * seine Meldung „bereit" mit den Werten — genau wie der Druckknopf in
+/* EIN DRUCKBLATT UEBER DEN WEG DER ANWENDUNG FUELLEN. Ein Helferfenster
+ * derselben Sitzung oeffnet das Blatt und beantwortet seine Meldung
+ * „bereit" mit den Werten — genau wie der Druckknopf in
  * `assets/blatt-uebergabe.js`. Aufgenommen wird aber `seite`, und die hat
  * kein Ursprungsfenster: Deshalb wird das gefuellte `<main>` danach in
- * `seite` uebernommen, die schon auf derselben Adresse steht. Das Bild zeigt
- * so, was die Uebergabe tatsaechlich erzeugt hat. */
+ * `seite` uebernommen, die schon auf derselben Adresse steht. Das Bild
+ * zeigt so, was die Uebergabe tatsaechlich erzeugt hat. */
 async function blattUeberFenster(seite, ziel, werte) {
   const kontext = seite.context();
   const helfer = await kontext.newPage();
@@ -1578,7 +1559,7 @@ async function blattUeberFenster(seite, ziel, werte) {
  * `wartungAus()` haengt an `process.on('exit')`, und dort laeuft nichts
  * Asynchrones mehr. */
 function tor(befehl) {
-  // Das Token über die Umgebung, nicht über die Befehlszeile (KA-01, F-KA-37).
+  // Das Token über die Umgebung, nicht über die Befehlszeile.
   const e = spawnSync('python3', [TOR, befehl, '--basis', BASIS],
                       { encoding: 'utf8', env: { ...process.env, JOBS_TOKEN } });
   if (e.status !== 0) {
@@ -1912,8 +1893,8 @@ for (const eintrag of liste) {
            * sichert eine MINDESTflaeche; groesser ist kein Verstoss, nur
            * ungleich. Damit die Zahl im Bericht trotzdem etwas heisst, wird
            * dieser eine Fall benannt statt stillschweigend geduldet. */
-          /* Seit Web 24.4 auch der Filterknopf im Listenkopf (E-OF-18) —
-           * nur er, nicht der verborgene Suchknopf daneben. */
+          /* Auch der Filterknopf im Listenkopf — nur er, nicht der
+           * verborgene Suchknopf daneben. */
           suchzwilling: !!el.closest('.suchzeile') || el.matches('.listensuche .filterknopf'),
         })),
     })).catch(() => ({ scrollWidth: 0, innerWidth: b, knoepfe: [], taeter: null,
@@ -1951,12 +1932,17 @@ for (const eintrag of liste) {
        * Knopfhoehen, Karten ausserhalb) laufen ueber das ganze Dokument und
        * bleiben unveraendert.
        *
-       * UND DAS SCHEITERN SPRICHT JETZT. Hier stand `.catch(() => {})`: Der
-       * Abzug misslang still, die Datei entstand nicht, und der
-       * Kontaktbogen stuerzte eine Funktion spaeter mit `ENOENT` ab — auf
-       * einen Dateinamen, der nie erklaerte, warum er fehlt. Eine
-       * verschluckte Ausnahme kostet immer genau so viel Zeit wie die
-       * Strecke zwischen ihr und dem Ort, an dem es auffaellt. */
+       * UND DAS SCHEITERN SPRICHT. Mit einem leeren `.catch` misslaenge
+       * der Abzug still, die Datei entstand nicht, und der Kontaktbogen
+       * stuerzte eine Funktion spaeter mit `ENOENT` ab — auf einen
+       * Dateinamen, der nie erklaerte, warum er fehlt. => Kein stilles
+       * `.catch`: Der Abzug misslaenge still, die Datei entstuende nicht,
+       * und der Kontaktbogen stuerzte eine Funktion spaeter mit `ENOENT`
+       * ab. => {})`: Der Abzug misslang still, die Datei entstand nicht,
+       * und der Kontaktbogen stuerzte eine Funktion spaeter mit `ENOENT`
+       * ab — auf einen Dateinamen, der nie erklaerte, warum er fehlt.
+       * Eine verschluckte Ausnahme kostet immer genau so viel Zeit wie
+       * die Strecke zwischen ihr und dem Ort, an dem es auffaellt. */
       const ganz = eintrag.ganzseitig !== false;
       try {
         await seite.screenshot({ path: datei, fullPage: ganz });
@@ -2161,12 +2147,12 @@ const gesamtKarten   = bericht.seiten.reduce((n, z) =>
 const gesamtAusbruch = bericht.seiten.reduce((n, z) =>
   n + ((z.breiten.find(x => x.ausbruch && x.ausbruch.length) || {}).ausbruch || []).length, 0);
 console.log(`Karten im Seitengerüst: ${gesamtKarten} geprüft · `
-  + `${gesamtAusbruch} außerhalb von main.inhalt (Nr. 225)`);
-/* DIE DREI SEITENREGELN (Nr. 530). Der Knopf und die Saetze haengen am
-   Markup und stehen in jeder Breite gleich — je Seite einmal genannt, aus
-   der breitesten Aufnahme. Die Kante gilt je Breite ab 1024 px. Eine
-   Seite mit Befund, die in `ausnahmen.json` unter `seitenregeln` steht,
-   haelt nicht auf; eine Ausnahme ohne Befund ist selbst einer. */
+  + `${gesamtAusbruch} außerhalb von main.inhalt`);
+/* DIE DREI SEITENREGELN. Der Knopf und die Saetze haengen am Markup und
+   stehen in jeder Breite gleich — je Seite einmal genannt, aus der
+   breitesten Aufnahme. Die Kante gilt je Breite ab 1024 px. Eine Seite
+   mit Befund, die in `ausnahmen.json` unter `seitenregeln` steht, haelt
+   nicht auf; eine Ausnahme ohne Befund ist selbst einer. */
 const regelAus = (AUSNAHMEN_SEITENREGELN || {});
 const regelBefund = [];
 let regelKarten = 0, regelKanten = 0;
@@ -2199,7 +2185,7 @@ for (const [seite, regeln] of Object.entries(regelAus)) {
   }
 }
 bericht.seitenregeln = regelBefund;
-console.log(`Seitenregeln (Nr. 530): ${regelKarten} Karten auf Sätze, ${regelKanten} Aufnahmen auf die rechte Kante geprüft · `
+console.log(`Seitenregeln: ${regelKarten} Karten auf Sätze, ${regelKanten} Aufnahmen auf die rechte Kante geprüft · `
   + `${regelBefund.length} Befunde, ${regelAusGetroffen.size} ausgenommen`);
 for (const b of regelBefund.slice(0, 30)) { console.log('  ' + b); }
 if (verlorene.length)   { console.log(`Sitzung neu aufgebaut: ${verlorene.length}× (Demo-Reset, normal)`); }

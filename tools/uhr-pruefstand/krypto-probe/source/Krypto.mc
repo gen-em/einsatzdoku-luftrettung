@@ -1,8 +1,7 @@
 // Die Geraetehuelle auf der Garmin-Uhr — die Bausteine, die die Probe misst.
 // Format: Kopf von tools/proben/huelle/referenz.py (Fassung 2). Kein
 // Bestandteil der App: eine zweite, unabhaengige Rechnung neben Huelle.mc
-// und Huelle2.mc, gegen dieselben Vektoren. Bis KA-28 rechnete sie Fassung 1
-// (Kennbyte 0x01, ein Geheimnis); die ist auf der Uhr fort.
+// und Huelle2.mc, gegen dieselben Vektoren.
 //
 // GARMINS BYTEORDNUNG (SDK 9.2.0, Toybox.Cryptography): Schluessel sind
 // „byte-vertauscht", je Koordinate little-endian, und ohne das Praefix 0x04.

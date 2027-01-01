@@ -194,9 +194,9 @@ private fun Knopfflaeche(
 }
 
 /**
- * Die EINE Hauptaktion einer Ansicht: Orange mit Asphalt-Schrift, nie Weiss
- * (2,3:1). Am Handy nur „Dienst beginnen" -- wofuer man die App oeffnet.
- * Wie im Web (Knopfart `haupt`, E-MA-27, -29).
+ * Die EINE Hauptaktion einer Ansicht: Orange mit Asphalt-Schrift, nie
+ * Weiss (2,3:1). Am Handy nur „Dienst beginnen" -- wofuer man die App
+ * oeffnet. Wie im Web (Knopfart `haupt`, -29).
  */
 @Composable
 fun KnopfHaupt(beschriftung: String, modifier: Modifier = Modifier, aufTippen: () -> Unit) =
@@ -204,8 +204,8 @@ fun KnopfHaupt(beschriftung: String, modifier: Modifier = Modifier, aufTippen: (
 
 /**
  * Eine handelnde Handlung: Dunkelblau mit Schnee (dunkel: blau 300 mit
- * Dunkelblau). Bis Android 0.21.1 war sie Orange -- seit dem Web handelt
- * auch die App in Dunkelblau, und Orange bleibt der Hauptaktion.
+ * Dunkelblau). Die App handelt wie das Web in Dunkelblau, Orange
+ * bleibt der Hauptaktion.
  */
 @Composable
 fun KnopfPrimaer(beschriftung: String, modifier: Modifier = Modifier, aufTippen: () -> Unit) =
@@ -230,9 +230,8 @@ fun KnopfBeenden(beschriftung: String, modifier: Modifier = Modifier, aufTippen:
  * Die Wahl aus zwei Moeglichkeiten, nebeneinander.
  *
  * DIE GEWAEHLTE HAELFTE TRAEGT DIE AUSWAHL (`auswahl_flaeche` mit
- * `auswahl_text`) — dieselbe Rolle wie im Web. Bis Android 0.21.1 war das
- * ein freigegebener Unterschied (das Web waehlte damals Hell-Orange); seit
- * Schritt 26 waehlen beide Blau.
+ * `auswahl_text`) — dieselbe Rolle wie im Web. Web und App wählen beide
+ * Blau.
  */
 @Composable
 fun Zweierwahl(

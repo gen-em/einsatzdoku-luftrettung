@@ -83,10 +83,10 @@ const EdPwQuality = (() => {
        "wache", "koeln", "sonne" und "blume" fehlen; ob sie aufgenommen
        werden, ist eine offene Entscheidung, keine dieser Datei.
 
-       "nadoku" steht seit Web 28.0.0 hier. Der Vergleich ist ein
-       Teilstring-Vergleich; das fruehere Demo-Passwort enthielt den Namen und
-       haette sich damit nicht mehr setzen lassen. Das heutige
-       (`DEMO_PASSWORT` in `demo_lib.php`) besteht die Pruefung als "stark".
+       "nadoku" steht hier. Der Vergleich ist ein Teilstring-Vergleich; ein
+       Demo-Passwort, das den Namen enthaelt, liesse sich damit nicht
+       setzen. Das heutige (`DEMO_PASSWORT` in `demo_lib.php`) besteht die
+       Pruefung als "stark".
 
        "rettungswagen", "rettungsdienst", "notarztwagen",
        "notfallsanitaeter" und "einsatzdoku" enthalten kuerzere Eintraege
@@ -605,9 +605,9 @@ const EdPwQuality = (() => {
    * der Stufe daneben.
    *
    * Eine Textzeile in einer von fünf Farben bräuchte Gelb — einen Ton, den
-   * es in der Marke nicht gibt. Der Balken sagt dasselbe ohne fremde Farbe:
-   * Wie viele Segmente gefüllt sind, ist die Auskunft; die Farbe (rot /
-   * orange / grün, bis Schritt 26 dunkelblau) verstärkt sie nur.
+   * es in der Marke nicht gibt. Der Balken sagt dasselbe ohne fremde
+   * Farbe: Wie viele Segmente gefüllt sind, ist die Auskunft; die Farbe
+   * (rot / orange / grün) verstärkt sie nur.
    *
    * VIER SEGMENTE bei fünf Stufen (0..4): Stufe 0 füllt eines und färbt es
    * rot. Null gefüllte Segmente wären ein leerer Kasten — von „noch nichts

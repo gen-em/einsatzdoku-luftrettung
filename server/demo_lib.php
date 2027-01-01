@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/backup_lib.php';
 /* Fuer den Huellen-Riegel in `demo_fixture_laden()`. Die Datei liegt
@@ -79,17 +79,16 @@ const DEMO_K_GEAENDERT = 'demo_geaendert';
  * zurueck. */
 const DEMO_NAME = 'Demo NutzerIn';
 
-/* DAS PASSWORT DES DEMO-KONTOS. Es steht im Handbuch
- * (Abschnitt Demo-Konto) und ist kein Geheimnis. Der Server braucht es an
- * genau einer Stelle: beim Zuruecksetzen, um mit dem Inhaltsschluessel
- * des Demo-Kontos Transportziel und Ortshoehe in den `pat_blob` zu legen und
- * ein Schluesselpaar anzulegen, falls noch keines da ist. Fuer jedes andere
- * Konto kennt er weder Passwort noch Inhaltsschluessel, und keine Funktion
- * hier nimmt ein anderes Konto entgegen (`demo_id()`). Passt es nicht zur
- * Huelle der Fixture, bricht der Reset ab, statt still Klartext zu
- * hinterlassen. SEIT FIXTURE-FORMAT 4 (KA-13) ist es dieselbe eine Stelle
- * mit anderer Arbeit: Der Bestand kommt verschlossen, und der Reset legt
- * ihn unter einen frischen Inhaltsschluessel (`demo_frischer_schluessel()`). */
+/* DAS PASSWORT DES DEMO-KONTOS. Es steht im Handbuch (Abschnitt Demo-Konto)
+ * und ist kein Geheimnis. Der Server braucht es an genau einer Stelle: beim
+ * Zuruecksetzen, um mit dem Inhaltsschluessel des Demo-Kontos Transportziel
+ * und Ortshoehe in den `pat_blob` zu legen und ein Schluesselpaar
+ * anzulegen, falls noch keines da ist. Fuer jedes andere Konto kennt er
+ * weder Passwort noch Inhaltsschluessel, und keine Funktion hier nimmt ein
+ * anderes Konto entgegen (`demo_id()`). Passt es nicht zur Huelle der
+ * Fixture, bricht der Reset ab, statt still Klartext zu hinterlassen. Der
+ * Bestand kommt verschlossen, und der Reset legt ihn unter einen frischen
+ * Inhaltsschluessel (`demo_frischer_schluessel()`). */
 const DEMO_PASSWORT = 'teekanne-wanderstock-58';
 
 function demo_fixture_pfad(): string { return __DIR__ . '/demo/fixture.json.gz'; }
@@ -126,15 +125,14 @@ function demo_fixture_laden(): array
     if (!is_array($fx) || ($fx['format'] ?? '') !== 'nadoku-demo-fixture') {
         throw new RuntimeException('server/demo/fixture.json hat nicht das erwartete Format.');
     }
-    /* NUR FORMAT 4 (seit Web 27.0.0, KA-07). Format 4 (Konzept KA, KA-13,
-     * F-KA-104) traegt den Bestand VERSCHLOSSEN, wie er in einem Konto liegt:
-     * Geraetehuellen der Fassung 2 von zwei Demo-Geraeten mit festem
-     * Schluessel, `edk2:`-Bloecke, Standbuch, Geraetebuch und Kontopaar —
-     * der Reset reicht ihn durch (`demo_bestand_durchreichen()`). Format 1
-     * bis 3 trugen den Bestand im Klartext, und der Server verschloss ihn
-     * selbst in Fassung 1; das fiel mit KA-07. Eine andere Nummer stammt aus
-     * einem Erzeuger, den diese Fassung nicht kennt: abgewiesen, statt halb
-     * gelesen. */
+    /* NUR FORMAT 4. Format 4 traegt den Bestand VERSCHLOSSEN, wie er in
+     * einem Konto liegt: Geraetehuellen der Fassung 2 von zwei
+     * Demo-Geraeten mit festem Schluessel, `edk2:`-Bloecke, Standbuch,
+     * Geraetebuch und Kontopaar — der Reset reicht ihn durch
+     * (`demo_bestand_durchreichen()`). Format 1 bis 3 trugen den Bestand im
+     * Klartext, und der Server verschloss ihn selbst in Fassung 1. Das gibt
+     * es nicht. Eine andere Nummer stammt aus einem Erzeuger, den diese
+     * Fassung nicht kennt: abgewiesen, statt halb gelesen. */
     $fxVersion = (int)($fx['version'] ?? 1);
     if ($fxVersion !== 4) {
         throw new RuntimeException('Die Fixture hat Format ' . $fxVersion
@@ -357,7 +355,7 @@ function demo_aenderung_vermerken(): void
 }
 
 /**
- * POSTs des Demo-Kontos, die die Marke NICHT setzen (Backlog Nr. 459).
+ * POSTs des Demo-Kontos, die die Marke NICHT setzen.
  *
  * Schluessel ist der Pfad des Skripts unter `server/`, Wert der Grund, warum
  * es fuer das Demo-Konto nichts aendert. Jeder Eintrag ist gemessen, keiner
@@ -374,13 +372,13 @@ const DEMO_POST_OHNE_MARKE = [
 ];
 
 /**
- * Die lesenden Aktionen von `api/standbuch.php` (KA-13). Der Endpunkt nimmt
- * drei Aktionen in einem `POST`: `stand` und `holen` lesen, `ablegen`
- * schreibt. Mit umgelegter Weiche gleicht jede Seite ihr Standbuch ab —
- * gemessen am 15.11.2026 beim blossen Ansehen des Demo-Bestands: 3 × `stand`
- * und 17 × `holen`, und die Marke stand. Ein Eintrag in
- * `DEMO_POST_OHNE_MARKE` waere zu grob (er naehme `ablegen` mit); entschieden
- * wird deshalb an der Aktion im Rumpf.
+ * Die lesenden Aktionen von `api/standbuch.php`. Der Endpunkt nimmt drei
+ * Aktionen in einem `POST`: `stand` und `holen` lesen, `ablegen` schreibt.
+ * Mit umgelegter Weiche gleicht jede Seite ihr Standbuch ab — gemessen am
+ * 15.11.2026 beim blossen Ansehen des Demo-Bestands: 3 × `stand` und 17 ×
+ * `holen`, und die Marke stand. Ein Eintrag in `DEMO_POST_OHNE_MARKE` waere
+ * zu grob (er naehme `ablegen` mit); entschieden wird deshalb an der Aktion
+ * im Rumpf.
  */
 const DEMO_STANDBUCH_LIEST = ['stand', 'holen'];
 
@@ -428,7 +426,7 @@ function demo_aenderung_vergessen(int $beginn): void
  * Tages ihre halbe Stunde zu kuerzen.
  *
  * @param int $letzter   letzter Reset (0 = nie)
- * @param int $geaendert erste Aenderung seither (0 = keine)
+ * @param int $geaendert erste Aenderung seit dem Reset (0 = keine)
  */
 function demo_reset_faellig_ab(int $letzter, int $geaendert): int
 {
@@ -527,7 +525,7 @@ function demo_anlegen(): array
         return [$id, demo_bestand_einspielen($pdo, $id, $fx)];
     });
     demo_reset_marke_setzen();
-    /* Eine Marke aus einem frueheren Demo-Konto gilt nicht fuer dieses. */
+    /* Eine Marke aus einem alten Demo-Konto gilt nicht fuer dieses. */
     demo_aenderung_vergessen(time());
     return ['user_id' => $id] + $stats;
 }
@@ -697,11 +695,11 @@ function demo_bestand_loeschen(PDO $pdo, int $id): void
                    JOIN devices d ON d.id = dr.device_id
                    WHERE d.user_id = ?')->execute([$id]);
 
-    /* DIE BLAETTER DES STANDBUCHS (KA-06b-2). Sie haengen am Konto, und das
-     * Konto bleibt beim Reset stehen — ohne diese Zeile stuende nach dem
-     * Reset ein Zaehlerstand fuer Datensaetze, die es nicht mehr gibt, und
-     * die neu eingespielte Vorlage galte im Browser als zurueckgelegt.
-     * Vor `update.php` gibt es die Tabelle nicht. */
+    /* DIE BLAETTER DES STANDBUCHS. Sie haengen am Konto, und das Konto
+     * bleibt beim Reset stehen — ohne diese Zeile stuende nach dem Reset
+     * ein Zaehlerstand fuer Datensaetze, die es nicht mehr gibt, und die
+     * neu eingespielte Vorlage galte im Browser als zurueckgelegt. Vor
+     * `update.php` gibt es die Tabelle nicht. */
     if (db_hat_tabelle($pdo, 'stand_blaetter')) {
         $pdo->prepare('DELETE FROM stand_blaetter WHERE user_id = ?')->execute([$id]);
     }
@@ -715,13 +713,13 @@ function demo_bestand_loeschen(PDO $pdo, int $id): void
 }
 
 /* DIE GRENZE DER ABLEITUNG 2 — dieselbe Zahl wie `ABLEITUNG2_AB` in
- * assets/crypto.js (KA-06b-3, F-KA-29). Unter ihr Fassung 1: 64 Byte aus
- * PBKDF2, die erste Hälfte. Ab ihr Fassung 2: ein PBKDF2-Block als Wurzel,
- * die Hälfte per HKDF-SHA256 (Salz leer, Info „nadoku-ableitung-2|haelfte").
- * Byte-gleich zu `ableitung2()` in tools/proben/huelle/referenz_inhalt.py;
- * die Hüllenprobe des Servers hält es gegen `vektoren-inhalt.json`. Heute
- * rechnet hier noch kein Konto mit 1 200 000 Runden — das Ziel hebt sich erst
- * mit der Weiche. */
+ * assets/crypto.js. Unter ihr Fassung 1: 64 Byte aus PBKDF2, die erste
+ * Hälfte. Ab ihr Fassung 2: ein PBKDF2-Block als Wurzel, die Hälfte per
+ * HKDF-SHA256 (Salz leer, Info „nadoku-ableitung-2|haelfte"). Byte-gleich zu
+ * `ableitung2()` in tools/proben/huelle/referenz_inhalt.py; die Hüllenprobe
+ * des Servers hält es gegen `vektoren-inhalt.json`. Heute rechnet hier noch
+ * kein Konto mit 1 200 000 Runden — das Ziel hebt sich erst mit der Weiche.
+ * */
 const KDF_ABLEITUNG2_AB = 1200000;
 
 /** Die PBKDF2-Hälfte, aus der der Datenschlüssel entsteht (32 Byte). */
@@ -766,11 +764,9 @@ function demo_edk2_nutzlast(string $innen): string
 /**
  * Geraete und Bestand einspielen. Erwartet eine offene Transaktion.
  *
- * VERSCHLOSSEN: Kontopaar, Bloecke, Huellen und Standbuch kommen verschlossen
- * aus der Fixture (Format 4); der Server oeffnet davon nichts und
- * verschliesst nichts (`demo_bestand_durchreichen()`). Bis Web 26.x legte er
- * bei Format 1 bis 3 das Paar selbst an und verschloss den Klartext der
- * Fixture in Fassung 1.
+ * VERSCHLOSSEN: Kontopaar, Bloecke, Huellen und Standbuch kommen
+ * verschlossen aus der Fixture (Format 4); der Server oeffnet davon nichts
+ * und verschliesst nichts (`demo_bestand_durchreichen()`).
  */
 function demo_bestand_einspielen(PDO $pdo, int $id, array $fx): array
 {
@@ -849,7 +845,7 @@ function demo_bestand_einspielen(PDO $pdo, int $id, array $fx): array
     return $stats;
 }
 
-/* ---- DER INHALTSSCHLÜSSEL WECHSELT MIT JEDEM RESET (Format 4, KA-13) -----
+/* ---- DER INHALTSSCHLÜSSEL WECHSELT MIT JEDEM RESET (Format 4) -----
  *
  * WARUM. Das Standbuch hält im Browser fest, welchen Zählerstand er je
  * Datensatz schon gesehen hat (IndexedDB, übersteht das Abmelden), und
@@ -968,8 +964,8 @@ function demo_frischer_schluessel(array $fx): array
  * SPKI, der private als `edk2:` unter dem Inhaltsschluessel der Fixture.
  *
  * ERSETZT, WAS DA IST. Die Geraetehuellen der Fixture sind fuer DIESES Paar
- * verschlossen; ein Paar, das die Anlage frueher selbst angelegt hat (Format
- * 3, `demo_paar_sicherstellen()`), oeffnete keine davon. `kp_ablegen()` legt
+ * verschlossen; ein Paar, das die Anlage selbst angelegt hat (Format 3,
+ * `demo_paar_sicherstellen()`), oeffnete keine davon. `kp_ablegen()` legt
  * nur ab, wo keines steht — deshalb wird vorher geraeumt, in derselben
  * Transaktion.
  */
@@ -1024,7 +1020,7 @@ function demo_bestand_durchreichen(PDO $pdo, int $id, array $fx): array
     }
 
     /* Die Vermerke bekommen einen Zeitpunkt vor diesem Reset — wie im Weg bis
-     * Format 3 (E-RD-18, F-RD-14, -22). */
+     * Format 3. */
     $vorher = gmdate('Y-m-d H:i:s', time() - 1);
     $stats = edbak_restore($id, $fx['daten']);
     $karte = (array)($stats['spur_karte'] ?? []);

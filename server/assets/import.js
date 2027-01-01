@@ -599,10 +599,10 @@
                 status: 'ok', issues: [],
                 mission: {
                     day: null, einsatzdatum: null, alarm: null, ended: null,
-                    /* VORGABE 1, wie in der Datenbank und wie bisher im
-                       INSERT. Eine LEERE Zelle in einer Datei, die die Spalte
-                       fuehrt, ist damit dasselbe wie „kein Wert genannt" —
-                       und nicht „nicht abgeschlossen". */
+                    /* VORGABE 1, wie in der Datenbank. Eine LEERE Zelle in
+                       einer Datei, die die Spalte fuehrt, ist damit
+                       dasselbe wie „kein Wert genannt" — und nicht „nicht
+                       abgeschlossen". */
                     final: 1,
                     transport_dest: null, winch: 0, resources: [],
                     site_ele_m: null,

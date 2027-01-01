@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Spurspeicherung — die EINZIGE Stelle, die GPS-Aufzeichnungen liest,
  * schreibt, zaehlt und loescht (CLAUDE.md 4).
@@ -17,7 +17,7 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * Einen Altbestand im Klartext gibt es nicht: Die Migration
  * `2026_10_19_klartext_weg` hat `track_points` und `track_blobs` geworfen.
  *
- * WAS BLEIBT, OBWOHL ES KEINE PUNKTE MEHR SIEHT: die Ausduennung nach
+ * WAS BLEIBT, OBWOHL ES KEINE PUNKTE SIEHT: die Ausduennung nach
  * Douglas-Peucker. Sie laeuft im Browser (`assets/wartungslauf.js`); diese
  * PHP-Fassung ist die REFERENZ, gegen die die Wartungslaufprobe die
  * Browserfassung Punkt fuer Punkt vergleicht, und die Spurprobe misst sie.
@@ -633,18 +633,18 @@ function spur_zeit_verschieben(PDO $pdo, string $ownerType, array $ids, int $del
  * Einsatz an und vermerkt — das gehoert in EINE Transaktion, und die kann nur
  * er aufmachen; hier waere sie verschachtelt, und PDO kennt das nicht.
  *
- * DER ZEITPUNKT IST UEBERGEBBAR, und das ist
- * eine Zusage und keine Bequemlichkeit: Ein Vermerk ist ein EREIGNIS der
- * Vergangenheit — er sagt, wann geschnitten wurde. Kommt er aus einer
- * Sicherung zurueck, gehoert dort der urspruengliche Zeitpunkt hin und nicht
- * der des Einspielens. Das ist der Unterschied zu `deleted_at`, das die Frist
- * DIESER Installation traegt und deshalb neu entsteht.
+ * DER ZEITPUNKT IST UEBERGEBBAR, und das ist eine Zusage und keine
+ * Bequemlichkeit: Ein Vermerk ist ein EREIGNIS der Vergangenheit — er sagt,
+ * wann geschnitten wurde. Kommt er aus einer Sicherung zurueck, gehoert dort
+ * der eigentliche Zeitpunkt hin und nicht der des Einspielens. Das ist der
+ * Unterschied zu `deleted_at`, das die Frist DIESER Installation traegt und
+ * deshalb neu entsteht.
  *
  * Der Vorgabewert `null` haelt alle bestehenden Aufrufer unveraendert: Wer
- * jetzt schneidet, bekommt `UTC_TIMESTAMP()` wie bisher. Der Wert wird NICHT
- * geprueft — das ist Sache der Pruefschicht beim Aufrufer, weil nur der weiss,
- * ob er aus einer Datei kommt (dann `pruef_utc_oder_sql()`) oder aus dem
- * eigenen Programm (dann nicht).
+ * jetzt schneidet, bekommt `UTC_TIMESTAMP()`. Der Wert wird NICHT geprueft —
+ * das ist Sache der Pruefschicht beim Aufrufer, weil nur der weiss, ob er
+ * aus einer Datei kommt (dann `pruef_utc_oder_sql()`) oder aus dem eigenen
+ * Programm (dann nicht).
  *
  * `$missionId` NULL: ein GELOESCHTER Zeitraum — die
  * Sperre gegen eine erneute Lieferung ohne Einsatz dahinter.
@@ -1050,7 +1050,7 @@ function spur2_stueck_schreiben(PDO $pdo, string $ownerType, int $ownerId, int $
 {
     $nOriginal ??= $punkte;
     /* `punkte` = 0 nur fuer das leere Schlussstueck eines Geraets
-     * (Stufe 1, `pruef_spurstueck()`, KA-06d). */
+     * (Stufe 1, `pruef_spurstueck()`). */
     if ($punkte < 0 || ($punkte === 0 && $stufe !== SPUR2_STUFE_GERAET)
         || $tsBis < $tsVon || $seqFrom < 0 || $nOriginal < $punkte
         || !in_array($stufe, [SPUR2_STUFE_GERAET, SPUR2_STUFE_GEPACKT, SPUR2_STUFE_DUENN], true)) {
@@ -1248,20 +1248,19 @@ function spur2_faellig_kandidaten(PDO $pdo, int $userId, int $jetzt, array $ausl
                                 OR (geschnitten IS NOT NULL AND geschnitten > geaendert)
                              ORDER BY bezug, o.id" . ($max !== null ? ' LIMIT ' . (int)$max : ''));
         /* DIE UNTERABFRAGE NENNT `o.id` UND DEN TYP ALS PARAMETER, nicht
-         * `s.owner_id` und `s.owner_type` (Nr. 458). Gruppiert wird nach
-         * `o.id`; eine Spalte von `s` darin ist fuer MySQL mit
-         * ONLY_FULL_GROUP_BY weder gruppiert noch aggregiert, und es lehnt die
-         * ganze Abfrage ab (1055) — MariaDB laesst sie durch. Gemessen in der
-         * Schemaprobe, Fall 8. Der Typ steht deshalb zweimal in der Liste. */
-        /* NICHTS ZU PACKEN, WENN JEDES STUECK UNTER EINEM SCHNITT LIEGT
-         * (Konzept RD, F-RD-08). Der Browser fand nach dem Ausblenden keinen
-         * Punkt, antwortete `liegt` und tauschte nichts — die Spur blieb auf
-         * Stufe 1, stand beim naechsten Lauf wieder in der Liste und belegte
-         * einen der 20 Plaetze, fuer immer. Gemessen am Referenzkonto: das
-         * Segment des Schnitts ueber das ganze Segment (D20) auf Platz 102
-         * von 200. Die Bedingung prueft je Stueck EINEN Vermerk, der es ganz
-         * deckt; deckt erst die Vereinigung zweier, bleibt die Spur
-         * gelistet — dann eben wie bisher. */
+         * `s.owner_id` und `s.owner_type`. Gruppiert wird nach `o.id`; eine
+         * Spalte von `s` darin ist fuer MySQL mit ONLY_FULL_GROUP_BY weder
+         * gruppiert noch aggregiert, und es lehnt die ganze Abfrage ab (1055)
+         * — MariaDB laesst sie durch. Gemessen in der Schemaprobe, Fall 8.
+         * Der Typ steht deshalb zweimal in der Liste. */
+        /* NICHTS ZU PACKEN, WENN JEDES STUECK UNTER EINEM SCHNITT LIEGT. Der
+         * Browser fand nach dem Ausblenden keinen Punkt, antwortete `liegt`
+         * und tauschte nichts — die Spur blieb auf Stufe 1, stand beim
+         * naechsten Lauf wieder in der Liste und belegte einen der 20
+         * Plaetze, fuer immer. Gemessen am Referenzkonto: das Segment des
+         * Schnitts ueber das ganze Segment (D20) auf Platz 102 von 200. Die
+         * Bedingung prueft je Stueck EINEN Vermerk, der es ganz deckt; deckt
+         * erst die Vereinigung zweier, bleibt die Spur gelistet. */
         $q->execute([$typ, $typ, $userId, $typ, $typ, $grenze]);
         foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) {
             $faellig = $r['bezug'] !== null && $r['bezug'] <= $grenze;
@@ -1451,13 +1450,14 @@ function spur2_lesen_viele(PDO $pdo, string $ownerType, array $ids): array
 }
 
 /**
- * Alle Vermerke (Schnitte und Loeschvermerke) eines Kontos auf einen Zeitpunkt
- * stempeln — NUR FUER DEN DEMO-RESET (`demo_bestand_durchreichen()`, Konzept RD,
- * E-RD-18, F-RD-14). Die Fixture traegt `erstellt_am` aus dem Referenzkonto;
- * der laege vor dem Vermerk der Migration `2026_10_15_loeschvermerk` jeder
- * spaeter installierten Anlage, und `api/schneiden.php` hielte jeden
- * Demo-Schnitt fuer einen alten (`409 altschnitt`). Jedes andere Konto behaelt
- * den Wert, mit dem der Vermerk reist (E-R64-12).
+ * Alle Vermerke (Schnitte und Loeschvermerke) eines Kontos auf einen
+ * Zeitpunkt stempeln — NUR FUER DEN DEMO-RESET
+ * (`demo_bestand_durchreichen()`). Die Fixture traegt `erstellt_am` aus dem
+ * Referenzkonto; der laege vor dem Vermerk der Migration
+ * `2026_10_15_loeschvermerk` jeder spaeter installierten Anlage, und
+ * `api/schneiden.php` hielte jeden Demo-Schnitt fuer einen alten (`409
+ * altschnitt`). Jedes andere Konto behaelt den Wert, mit dem der Vermerk
+ * reist.
  *
  * @return int Zahl der gestempelten Vermerke
  */
@@ -1470,9 +1470,9 @@ function schnitte_stempeln(PDO $pdo, int $userId, string $wann): int
 
 /**
  * Ist die Spur seit `$seit` (UTC, SQL-Form) gepackt worden — liegt ein Stueck
- * der Stufe 2 oder 3, das zu dieser Zeit oder spaeter geschrieben wurde?
- * Fuer das Rueckgaengig eines Schnitts (`api/schneiden.php`, F-RD-22): Danach
- * sind die geschnittenen Punkte aus dem Segment fort.
+ * der Stufe 2 oder 3, das zu dieser Zeit oder spaeter geschrieben wurde? Fuer
+ * das Rueckgaengig eines Schnitts (`api/schneiden.php`): Danach sind die
+ * geschnittenen Punkte aus dem Segment fort.
  */
 function spur2_seit_gepackt(PDO $pdo, string $ownerType, int $ownerId, string $seit): bool
 {

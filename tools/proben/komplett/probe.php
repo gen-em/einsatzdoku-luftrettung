@@ -487,10 +487,10 @@ if ($pruefPdo !== null) {
 
     /* SCHEMA OHNE ZWEI ZUFAELLE. `AUTO_INCREMENT=n` sagt, welche Nummer als
      * naechste kaeme — nach dem Protokolleintrag des Backups (unten) steht
-     * sie im Original eins hoeher. Und MySQL 8 schreibt in der eingespielten
-     * Datenbank `CHARACTER SET utf8mb4 COLLATE utf8mb4_…`, wo das Original
-     * nur `COLLATE utf8mb4_…` traegt; die Kollation nennt den Zeichensatz
-     * schon. Beides ist Schreibweise, kein Unterschied (Nr. 597). */
+     * sie im Original eins hoeher. Und MySQL 8 schreibt in der
+     * eingespielten Datenbank `CHARACTER SET utf8mb4 COLLATE utf8mb4_…`, wo
+     * das Original nur `COLLATE utf8mb4_…` traegt; die Kollation nennt den
+     * Zeichensatz schon. Beides ist Schreibweise, kein Unterschied. */
     $schema = static fn(PDO $p, string $q): string => preg_replace(
         ['/ AUTO_INCREMENT=\d+/', '/ CHARACTER SET (\w+) COLLATE (\1_)/'], ['', ' COLLATE $2'],
         (string)($p->query("SHOW CREATE TABLE $q")->fetch(PDO::FETCH_NUM)[1] ?? ''));
@@ -511,12 +511,11 @@ if ($pruefPdo !== null) {
         if ($t === 'protokoll_ereignisse') {
             /* DIE ZWEITE ERWARTETE ABWEICHUNG: Das Backup protokolliert
              * „Komplett-Backup … erzeugt", NACHDEM der Dump steht — der
-             * Eintrag kann nicht in sich selbst stehen. Durchgewinkt wird er
-             * nicht: Was das Original mehr hat, muss genau dieser Eintrag
-             * sein, und alles bis zur letzten gesicherten Nummer muss Zeile
-             * fuer Zeile gleich sein (Nr. 597; bis dahin lief Teil 7 seit
-             * dem Protokoll rot, unbemerkt, weil der Pruefstand ihn ohne
-             * --pruefdb faehrt). */
+             * Eintrag kann nicht in sich selbst stehen. Durchgewinkt wird
+             * er nicht: Was das Original mehr hat, muss genau dieser
+             * Eintrag sein, und alles bis zur letzten gesicherten Nummer
+             * muss Zeile fuer Zeile gleich sein (der Pruefstand faehrt
+             * Teil 7 ohne --pruefdb nicht). */
             $bisB = (int)$pruefPdo->query("SELECT COALESCE(MAX(id), 0) FROM $q")->fetchColumn();
             $mehr = $pdo->query("SELECT art FROM $q WHERE id > $bisB")->fetchAll(PDO::FETCH_COLUMN);
             $nurErzeugt = $mehr !== [] && array_unique($mehr) === ['komplett_erzeugt'];
@@ -561,10 +560,9 @@ if ($pruefPdo !== null) {
           . ($abweichung === [] ? 'keine' : implode(', ', $abweichung))
           . ($abweichung === ['jobs'] ? ' (erwartet: das Backup schreibt ihren eigenen Stand mit)' : ''));
 
-    /* Eine unabhängige Gegenprobe an den Spurdaten: Sie sind der Grund für
-     * die Hexschreibweise der Binärspalten: die Hüllen der
-     * Spurstücke; früher die SPUR1-Blobs in `track_blobs` und die
-     * Fließkommazahlen in `track_points`. */
+    /* Eine unabhängige Gegenprobe an den Spurdaten: Sie sind der
+     * Grund für die Hexschreibweise der Binärspalten: die Hüllen
+     * der Spurstücke. */
     $hA = (string)$pdo->query("SELECT COALESCE(MD5(GROUP_CONCAT(SHA2(huelle,256) ORDER BY owner_type,owner_id,seq_from)),'-')
                                  FROM track_stuecke")->fetchColumn();
     $hB = (string)$pruefPdo->query("SELECT COALESCE(MD5(GROUP_CONCAT(SHA2(huelle,256) ORDER BY owner_type,owner_id,seq_from)),'-')
@@ -593,16 +591,14 @@ kopf('Teil 8 — Wiederanlauf nach einem abgebrochenen Häppchen');
  * beschädigen könnte: `komp_schub()` setzt den Zustand auf `fertig` und
  * entfernt `bau`.
  *
- * Bis hierher stand das ungeprüft da. Die Folge war kein roter Haken, sondern
- * ein ABSTURZ: `gzopen()` auf einen Pfad, den es nicht gibt, dann
+ * Bis hierher stand das ungeprüft da. Die Folge war kein roter Haken,
+ * sondern ein ABSTURZ: `gzopen()` auf einen Pfad, den es nicht gibt, dann
  * `gzread(false)` — ein TypeError, Rückgabewert 255, und die Teile 9 und 10
- * liefen nie. Die Zahl „76 von 76", die in der Anleitung steht, stammt aus
- * einer Zeit mit größerem Bestand; seither meldete diese Probe gar nichts
- * mehr.
+ * liefen nie. Die Zahl haengt an der Groesse des Bestands.
  *
- * Jetzt wird nachgesehen und gesagt, was ist — eine Auskunft statt eines
- * Absturzes. Wer den Teil messen will, nimmt den Messstand
- * (`tools/messstand/`, 5000er-Bestand). */
+ * Deshalb wird nachgesehen und gesagt, was ist — eine Auskunft
+ * statt eines Absturzes. Wer den Teil messen will, nimmt den
+ * Messstand (`tools/messstand/`, 5000er-Bestand). */
 $z2 = ['stand' => 'dump', 'bau' => KOMP_BAU_PRAEFIX . bin2hex(random_bytes(4)),
        'name' => komp_dateiname(), 'begonnen' => gmdate('Y-m-d\TH:i:s\Z'), 'roh_bytes' => 0];
 $start = microtime(true);
@@ -659,9 +655,9 @@ $anfang = (string)gzread($gzh, 4096);
 gzclose($gzh);
 pruef('Ist der Baustand verschwunden, beginnt der Lauf von vorn',
       /* BEIDE SCHREIBWEISEN, ueber dieselbe Funktion wie
-         wiederherstellen.php (`komp_dump_eigen()`).
-         Früher stand hier die Zeichenkette zweimal wortgleich — derselbe
-         Fehler wie dort. */
+         wiederherstellen.php (`komp_dump_eigen()`). Die
+         Zeichenkette steht hier nicht zweimal wortgleich — das
+         waere derselbe Fehler wie dort. */
       function_exists('komp_dump_eigen') && komp_dump_eigen($anfang),
       'der Kopf steht wieder am Anfang');
 pruef('...und das wird im Zustand vermerkt', isset($verlorenR['neu_begonnen']),
@@ -672,12 +668,12 @@ komp_bau_weg((string)$z2['bau']);
 /* =========================================================================
  * Teil 8a — Welcher Dump ist ein eigener?
  *
- * `wiederherstellen.php` verlangt die Endmarke nur von einem EIGENEN Dump.
- * Früher stand die alte Schreibweise der Kopfzeile dort zweimal
- * statt einmal, und ein abgebrochener alter Dump galt als fremd — er
- * ging ohne Endmarke durch. Drei Faelle, und der zweite ist der Befund.
+ * `wiederherstellen.php` verlangt die Endmarke nur von einem EIGENEN
+ * Dump. Steht die alte Schreibweise der Kopfzeile dort zweimal statt
+ * einmal, gilt ein abgebrochener alter Dump als fremd — er geht ohne
+ * Endmarke durch. Drei Faelle, und der zweite ist der Befund.
  * ====================================================================== */
-kopf('Teil 8a — Welcher Dump ist ein eigener? (F-R17-33)');
+kopf('Teil 8a — Welcher Dump ist ein eigener?');
 $kopfNeu = "-- Gen-EM NAdoku — Komplett-Backup der Installation\n-- Erzeugt am: …\n";
 $kopfEd  = "-- Einsatzdokumentation Notarzt — Komplett-Backup der Installation\n-- Erzeugt am: …\n";
 $kopfAlt = "-- Einsatzdokumentation Notarzt — Komplettsicherung der Installation\n-- Erzeugt am: …\n";
@@ -751,11 +747,10 @@ if ($zielWurzel === '' || !is_dir($zielWurzel)) {
     } else {
         /* Ein Wegwerf-Ziel auf die örtliche Gegenstelle. Es wird am Ende
          * wieder entfernt — eine Probe, die Einträge hinterlässt, ist keine. */
-        /* FTPS UND NICHT MEHR FTP.
+        /* FTPS UND NICHT FTP.
          *
-         * Hier stand `'protokoll' => 'ftp'` mit Port 2121 — und diese Probe
-         * war damit das EINZIGE Werkzeug des Projekts, das ein `ftp`-Ziel
-         * wirklich anlegt. Der erste Zuschnitt nannte sie nicht; sobald
+         * Ein `ftp`-Ziel (`'protokoll' => 'ftp'`, Port 2121) legt diese
+         * Probe nicht an. Der erste Zuschnitt nannte sie nicht; sobald
          * `sz_pruefen_eingabe()` das Protokoll abweist, scheitert schon das
          * Anlegen, und die sieben Erwartungen darunter laufen nicht mehr.
          * Aus 76/0 wäre 69/1 geworden — eine Probe, die nicht rot wird,
@@ -834,7 +829,7 @@ if ($zielWurzel === '' || !is_dir($zielWurzel)) {
  * die Anwendung schriebe stillschweigend Huellen auf einen Anteil, mit dem
  * der Altbestand nicht mehr aufgeht.
  * ====================================================================== */
-kopf('Teil 11 — Kein Geheimnis im Archiv, aber die Kennung (S10/AP5)');
+kopf('Teil 11 — Kein Geheimnis im Archiv, aber die Kennung');
 
 /* Die Zeile `global $kopieCfg, $echtCfg;` stand hier und war auf oberster Ebene
  * ohnehin wirkungslos. Entfallen zusammen mit der globalen
@@ -932,11 +927,10 @@ if ($dump === '') {
     try {
         /* DIE LAGE WIRD IN DER DATEI DER KOPIE HERGESTELLT.
          *
-         * Hier stand `unset($kopieCfg['kdf_anteil'])`. Die globale `$kopieCfg` ist mit
-         * entfallen; die Anwendung liest ueber `konfig()` aus
-         * der Datei, und ein `unset` auf dem lokalen Feld erreicht niemanden
-         * mehr — es scheitert nicht, es tut nur nichts. Der Stand blieb
-         * „bereit" statt „abweichend" (gemessen 21.09.2026).
+         * Die Anwendung liest ueber `konfig()` aus der Datei, und ein
+         * `unset` auf dem lokalen Feld erreicht niemanden mehr — es
+         * scheitert nicht, es tut nur nichts. Der Stand blieb „bereit"
+         * statt „abweichend" (gemessen 21.09.2026).
          *
          * DER PFAD IST DER DER KOPIE, nicht der der Anlage: Diese Probe
          * laeuft gegen `$srv`, und die echte `config.php` wird dabei nicht

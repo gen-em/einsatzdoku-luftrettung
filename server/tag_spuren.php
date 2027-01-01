@@ -173,10 +173,9 @@ ui_geruest_start(['hilfe' => 'hilfe.php#4-1a-gps-daten-des-diensttages', 'aktiv'
         . 'zwischen den Einsätzen. Die Dateien sind damit so zu behandeln wie '
         . 'die geschützten Angaben selbst, obwohl sie ohne Schlüssel lesbar '
         . 'sind.') ?>
-    <?php /* EIN SATZ (Design.md 6, OF-07; bis Web 24 drei). Dass „GPX"
-             einzeln herunterlaedt, sagt jetzt das Zeichen am Knopf; dass in
-             der Sammeldatei jede Aufzeichnung ein eigener Track bleibt, steht
-             im Handbuch 4.1a. */ ?>
+    <?php /* EIN SATZ (Design.md 6). Dass „GPX" einzeln herunterlaedt, sagt
+             das Zeichen am Knopf; dass in der Sammeldatei jede Aufzeichnung
+             ein eigener Track bleibt, steht im Handbuch 4.1a. */ ?>
     <p class="feld-hinweis">Auf eine Zeile zeigen hebt ihre Linie auf der Karte
        hervor, ein Klick zoomt auf sie<?php if ($auswahlAn): ?>; angekreuzte
        Zeilen lädt „Auswahl als GPX" als <em>eine</em> Datei<?php endif; ?>.</p>
@@ -190,18 +189,20 @@ ui_geruest_start(['hilfe' => 'hilfe.php#4-1a-gps-daten-des-diensttages', 'aktiv'
         $zeit = fmt_local((string)$s['von'], 'H:i')
               . ($s['bis'] ? '–' . fmt_local((string)$s['bis'], 'H:i') : '–offen') . ' Uhr';
 
-        /* KEINE PLAKETTE „AUSGEDUENNT" MEHR (E-OF-12, OF-07). Eine
-         * ausgeduennte Aufzeichnung zeigt ihre heutige Punktzahl wie jede
-         * andere; dass sie ausgeduennt ist, steht in der GPX-Datei
-         * (`assets/gpx.js`, Stufe und urspruengliche Zahl) und im
+        /* KEINE PLAKETTE „AUSGEDUENNT" MEHR. Eine ausgeduennte
+         * Aufzeichnung zeigt ihre heutige Punktzahl wie jede andere;
+         * dass sie ausgeduennt ist, steht in der GPX-Datei
+         * (`assets/gpx.js`, Stufe und Zahl vor dem Ausduennen) und im
          * Handbuch 4.1a. Die Plakette war orange und sah aus wie ein
-         * Befund, um den sich jemand kuemmern muesste — es gibt keinen. */
+         * Befund, um den sich jemand kuemmern muesste — es gibt keinen.
+         * */
         $plaketten = $s['n'] === 0
             ? ui_plakette('keine GPS-Daten', ['ton' => 'neutral'])
             : ui_plakette($s['n'] . ' Punkte', ['ton' => 'neutral']);
         /* DER BROWSER BAUT DIE DATEI (`assets/gpx.js`). Ein Knopf statt
-         * eines Verweises, weil es kein Ziel gibt. Zeichen `herunterladen`
-         * wie „GPS-Daten als GPX" im Menue der Tagesansicht (E-OF-11). */
+         * eines Verweises, weil es kein Ziel gibt. Zeichen
+         * `herunterladen` wie „GPS-Daten als GPX" im Menue der
+         * Tagesansicht. */
         if ($s['n'] > 0) {
             $plaketten .= ' <button type="button" class="knopf knopf-leise" '
                 . 'data-gpx-spur="' . $i . '">' . ui_symbol('herunterladen')
@@ -276,13 +277,13 @@ ui_geruest_start(['hilfe' => 'hilfe.php#4-1a-gps-daten-des-diensttages', 'aktiv'
 <script src="<?= asset('assets/gpx.js') ?>"></script>
 <script<?= kopf_nonce_attr() ?>>
 const SPUREN = <?= json_js($spuren, JSON_UNESCAPED_UNICODE) ?>;
-/* Fuer die GPX-Datei (S11-05d): Toleranzen der Ausduennung, Datum des
+/* Fuer die GPX-Datei: Toleranzen der Ausduennung, Datum des
    Diensttags und die Zeitzone der Anlage. */
 const GPX_TOL = <?= json_js([SPUR_TOL_WAAGERECHT_M, SPUR_TOL_SENKRECHT_M]) ?>;
 const TAG_DATUM = <?= json_js((string)$tag['day']) ?>;
 const ZEITZONE = <?= json_js((string)konfig('app.timezone', 'Europe/Berlin')) ?>;
 
-/* Die Karte entsteht ueber EdKarte.anlegen() (Schritt 15 AP8); Ausschnitt
+/* Die Karte entsteht ueber EdKarte.anlegen(); Ausschnitt
    wie in der Einsatzansicht. */
 const map = EdKarte.anlegen('map', { mitte: [47.7, 10.3], zoom: 9 });
 
@@ -292,10 +293,10 @@ let nrFarbe = 0;
 
 SPUREN.forEach(() => linien.push(null));
 
-/* DIE LINIEN ENTSTEHEN NACH DEM OEFFNEN (S11-04c). Bis Web 22.0.2 lagen die
-   Punkte schon in SPUREN; jetzt oeffnet `EdOrtsdaten.spur()` die Stuecke mit
-   dem privaten Schluessel des Kontos, gesperrte Zeitraeume fallen weg. Die
-   Liste darunter steht derweil schon und reagiert, sobald eine Linie da ist. */
+/* DIE LINIEN ENTSTEHEN NACH DEM OEFFNEN. `EdOrtsdaten.spur()` oeffnet die
+   Stuecke mit dem privaten Schluessel des Kontos, gesperrte Zeitraeume
+   fallen weg. Die Liste darunter steht derweil schon und reagiert, sobald
+   eine Linie da ist. */
 async function linienZeichnen() {
   const lade = EdHtml.ladeplatz(document.getElementById('spuren-lade'));
   if (!SPUREN.some(s => s.spur_stuecke && s.spur_stuecke.length)) { lade.weg(); return; }
@@ -415,9 +416,9 @@ zeilen.forEach(z => {
 });
 
 /* DIE MEHRFACHAUSWAHL kommt ohne sessionStorage aus, anders als die der
-   NutzerInnen-Liste (E-P3-41): Dort gilt eine Auswahl ueber mehrere Seiten
-   hinweg, hier steht der ganze Tag auf einer. Das Skript zaehlt und zeichnet;
-   das Absenden macht der Browser mit dem gewoehnlichen GET-Formular. */
+   NutzerInnen-Liste: Dort gilt eine Auswahl ueber mehrere Seiten hinweg,
+   hier steht der ganze Tag auf einer. Das Skript zaehlt und zeichnet; das
+   Absenden macht der Browser mit dem gewoehnlichen GET-Formular. */
 document.querySelectorAll('[data-spurwahl]').forEach(box => {
   box.addEventListener('change', malen);
 });
@@ -428,11 +429,11 @@ malen();
    der Knopf neu. */
 let geoeffnet = linienZeichnen();
 
-/* ---- GPX im Browser (S11-05d) ------------------------------------------
+/* ---- GPX im Browser ------------------------------------------
  *
- * Eine Spur je Knopf, mehrere ueber die Auswahlleiste — dieselbe Datei wie
- * bis Web 22.2.0 aus `gpx.php` (`assets/gpx.js`). Die Punkte kommen aus dem
- * Oeffnen oben; ist das noch nicht geschehen (gesperrt), wird hier geoeffnet. */
+ * Eine Spur je Knopf, mehrere ueber die Auswahlleiste (`assets/gpx.js`).
+ * Die Punkte kommen aus dem Oeffnen oben; ist das noch nicht geschehen
+ * (gesperrt), wird hier geoeffnet. */
 const vonTs = (s) => s.von ? Math.floor(Date.parse(s.von.replace(' ', 'T') + 'Z') / 1000) : null;
 async function gpxSpuren(liste) {
   await geoeffnet;

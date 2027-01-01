@@ -12,12 +12,12 @@ declare(strict_types=1);
  * `max_user_connections` ausgeschoepft hat. Auf einem geteilten Webspace ist
  * die zweite Grenze die naheliegende — sie liegt regelmaessig bei 10 bis 30.
  *
- * Frueher kam in diesem Fall eine **500** heraus, mit dem ungefilterten
- * Text der PDO-Ausnahme. Darin stehen Hostname und Benutzername der
- * Datenbank. Und fuer die Uhr ist eine 500 etwas anderes als eine 503: Der
- * JSON-Vertrag (Abschnitt 5) sagt zu 5xx „spaeter unveraendert erneut" — das
- * gilt fuer beide —, aber die 503 traegt zusaetzlich `Retry-After` und sagt
- * damit, dass es kein Defekt ist.
+ * Eine **500** mit dem ungefilterten Text der PDO-Ausnahme darf es hier
+ * nicht geben. Darin stehen Hostname und Benutzername der Datenbank. Und
+ * fuer die Uhr ist eine 500 etwas anderes als eine 503: Der JSON-Vertrag
+ * (Abschnitt 5) sagt zu 5xx „spaeter unveraendert erneut" — das gilt fuer
+ * beide —, aber die 503 traegt zusaetzlich `Retry-After` und sagt damit,
+ * dass es kein Defekt ist.
  *
  * DIESE PROBE STELLT DIE LAGE HER, statt sie abzuwarten. Sie setzt
  * `max_user_connections` des Anwendungskontos auf einen kleinen Wert, haelt
@@ -199,7 +199,7 @@ $pdo->prepare('INSERT INTO devices (user_id, device_id, api_key_hash, label, act
                VALUES (?,?,?,?,1,?,?)')
     ->execute([$uid, $dev, geraet_schluessel_hash($key), 'Verbindungsprobe',
                'uhr', 'Forerunner 955']);
-gh_probe_herkunft($pdo, $uid, $dev);   // Fassung 2 vom Probegerät (Stichtag, 06e)
+gh_probe_herkunft($pdo, $uid, $dev);   // Fassung 2 vom Probegerät (Stichtag)
 /* Die Mengenbremse darf Teil 2 nicht dazwischenfunken: Sie laesst je
  * Kennung 30 Anfragen in 15 Minuten zu, und Teil 2 stellt mehr. */
 $pdo->exec("DELETE FROM rate_limits WHERE topf IN ('ingest','ingest_ip')");
@@ -375,7 +375,7 @@ pruefe($seite['code'] === 503, 'Eine Seite antwortet 503', 'HTTP ' . $seite['cod
 pruefe(($seite['kopf']['retry-after'] ?? '') === '5',
        '... mit Retry-After: 5', 'Retry-After ' . ($seite['kopf']['retry-after'] ?? '-'));
 pruefe(str_contains($seite['rumpf'], 'Der Server ist gerade ausgelastet'),
-       '... und dem Satz aus E-P5a-18');
+       '... und dem vereinbarten Satz');
 pruefe(str_contains($seite['kopf']['content-type'] ?? '', 'text/html'),
        '... als HTML', $seite['kopf']['content-type'] ?? '-');
 pruefe(($seite['kopf']['cache-control'] ?? '') === 'no-store',
@@ -384,10 +384,10 @@ pruefe(($seite['kopf']['cache-control'] ?? '') === 'no-store',
  * 500: Der Ausnahmetext nennt Host und Benutzer. */
 $verraten = ['SQLSTATE', '1203', '1040', 'PDO', $cfg['db']['user'],
              'max_user_connections', 'Stack trace'];
-/* OHNE DIE VERWEISE. Seit Schritt 26 heissen die Dateien der Produktmarke
- * `nadoku-*.svg`, und auf einer Anlage, deren Datenbankbenutzer `nadoku`
- * heisst (die oertliche), stand der Benutzer damit scheinbar im Logo-Pfad.
- * Gesucht wird im Text der Seite, nicht in `src`/`href`. */
+/* OHNE DIE VERWEISE. Die Dateien der Produktmarke heissen `nadoku-*.svg`;
+ * auf einer Anlage, deren Datenbankbenutzer `nadoku` heisst (die
+ * oertliche), steht der Benutzer damit scheinbar im Logo-Pfad. Gesucht
+ * wird im Text der Seite, nicht in `src`/`href`. */
 $rumpfText = (string)preg_replace('/\b(?:src|href)="[^"]*"/', '', $seite['rumpf']);
 $gefunden = array_values(array_filter($verraten,
     static fn(string $w): bool => str_contains($rumpfText, $w)));
@@ -543,12 +543,11 @@ if ($ohneEnge) {
            'Die Enge schlaegt tatsaechlich auf die Verbindungen durch',
            "$ausGrenze Abweisungen am Zaehler");
 }
-/* KEIN GEDRAENGEL UM DIESELBE ZEILE. Bis Web
- * 21.11.0 kamen hier in drei Runden zu 20 bei allen freien Plaetzen 39 x 503
- * heraus, an `days`, `missions` und `devices`. Seither stehen die zwei
- * gemeinsamen Zeilen hinter dem Commit, und der Rumpf laeuft bei 1205/1213
- * bis zu dreimal. Was dann noch 503 bekommt, kommt von der Grenze. */
-pruefe($ok503 - $ausGrenze === 0, 'Kein 503 aus Gedraengel um dieselbe Zeile (Nr. 210)',
+/* KEIN GEDRAENGEL UM DIESELBE ZEILE. Ohne Gegenmittel kommen hier in drei
+ * Runden zu 20 bei allen freien Plaetzen 39 x 503 heraus, an `days`,
+ * `missions` und `devices`. Was dann noch 503 bekommt, kommt von der
+ * Grenze. */
+pruefe($ok503 - $ausGrenze === 0, 'Kein 503 aus Gedraengel um dieselbe Zeile',
        ($ok503 - $ausGrenze) . " von $ok503");
 /* UND NICHTS IM FEHLERPROTOKOLL: Ein Gedraengel steht dort erst nach dem
  * letzten Anlauf (`gedraengel_vermerken()`); ein Eintrag hiesse, dass auch

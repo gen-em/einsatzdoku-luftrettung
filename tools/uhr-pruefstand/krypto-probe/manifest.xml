@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
-<!-- Krypto-Probe — Werkzeug, KEIN Bestandteil der App (S11-02, Konzept S11).
-     Misst, ob und wie schnell die Uhr die Geraetehuelle bauen kann. Anleitung:
-     LIESMICH.md. Eigene UUID, damit die echte NAdoku unberuehrt bleibt.
-     DIE GERAETELISTE IST DIE VON watch/manifest.xml (99 am 11.10.2026): Stufe I
-     uebersetzt die Probe fuer genau die Geraete der App. Weicht sie ab, meldet
-     `pruefstand.sh reihe` das fehlende Geraet als FEHLGESCHLAGEN. -->
+<!-- Krypto-Probe — Werkzeug, KEIN Bestandteil der App. Misst, ob und wie
+     schnell die Uhr die Geraetehuelle bauen kann. Anleitung: LIESMICH.md.
+     Eigene UUID, damit die echte NAdoku unberuehrt bleibt. DIE GERAETELISTE
+     IST DIE VON watch/manifest.xml (99 am 11.10.2026): Stufe I uebersetzt die
+     Probe fuer genau die Geraete der App. Weicht sie ab, meldet `pruefstand.sh
+     reihe` das fehlende Geraet als FEHLGESCHLAGEN. -->
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
     <iq:application id="5b1c9e7a3d2f40e8a6b4c1d0e9f8a7b6" type="watch-app"
                     name="@Strings.AppName" entry="KryptoApp"

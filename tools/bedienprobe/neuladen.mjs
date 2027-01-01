@@ -40,11 +40,11 @@ async function knopfZu(k, feld) {
 }
 
 /**
- * Klappt die zugeklappte Karte auf, in der `sel` steht — ueber ihr
- * `<summary>`, wie eine Nutzerin es tut. Seit Web 24.7 sind die Karten von
- * Servereinstellungen, Komplett-Backup, Status und Hintergrundjobs
- * zugeklappt (Konzept OF, OF-06); vorher stand jedes Feld offen da.
- * Steht `sel` in keiner zugeklappten Karte, geschieht nichts.
+ * Klappt die zugeklappte Karte auf, in der `sel` steht — ueber
+ * ihr `<summary>`, wie eine Nutzerin es tut. Die Karten von
+ * Servereinstellungen, Komplett-Backup, Status und
+ * Hintergrundjobs sind zugeklappt. Steht `sel` in keiner
+ * zugeklappten Karte, geschieht nichts.
  */
 export async function aufklappen(k, sel) {
   const id = await k.seite.evaluate((s) => {

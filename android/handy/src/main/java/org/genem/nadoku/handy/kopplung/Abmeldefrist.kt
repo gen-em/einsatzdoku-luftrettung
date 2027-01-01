@@ -7,18 +7,18 @@ import org.genem.nadoku.handy.puffer.Raeumung
 /**
  * Die Frist eines abgemeldeten Handys — 30 Tage, dann ist der Klartext fort.
  *
- * DER FALL (Backlog Nr. 471, Bedrohungsmodell Lage H). Ein Handy, das im Web
- * gelöscht oder gesperrt wurde, kann nicht mehr senden. Bis Android 0.20.0
- * hielt es seine abgeschlossenen Pakete — Spur und Phasen im Klartext —
- * danach ohne Ende; ein verlorenes Gerät trug sie unbegrenzt. Die
- * Garmin-Uhr räumt seit Uhr 4.1.0 30 Tage nach der ersten 401/403
- * (`Uploader.abmeldeFristPruefen`, E-R17-22); das Handy tut jetzt dasselbe.
+ * DER FALL (Bedrohungsmodell Lage H). Ein Handy, das im Web gelöscht oder
+ * gesperrt wurde, kann nicht mehr senden. Ohne Frist hielte es seine
+ * abgeschlossenen Pakete — Spur und Phasen im Klartext — danach ohne
+ * Ende; ein verlorenes Gerät trüge sie unbegrenzt. Die Garmin-Uhr räumt
+ * 30 Tage nach der ersten 401/403 (`Uploader.abmeldeFristPruefen`); das
+ * Handy tut dasselbe.
  *
  * ZWEI FRISTEN, EINE REGEL. Die der Abmeldung räumt **alle abgeschlossenen
  * Pakete**; die der Bindung räumt den **gebundenen Rückstand** aus einer
- * früheren Kopplung, auch wenn das Handy inzwischen an ein anderes Konto
- * gekoppelt ist. Ein laufender Dienst bleibt in beiden Fällen: Sein offenes
- * Paket ist nicht abgeschlossen ([Puffer.rueckstandVerwerfen]).
+ * alten Kopplung, auch wenn das Handy inzwischen an ein anderes Konto
+ * gekoppelt ist. Ein laufender Dienst bleibt in beiden Fällen: Sein
+ * offenes Paket ist nicht abgeschlossen ([Puffer.rueckstandVerwerfen]).
  *
  * WER RUFT. Jeder Sendelauf am Anfang ([org.genem.nadoku.handy.senden.Sender])
  * und der Start der App — ein abgemeldetes Handy sendet womöglich nie wieder,

@@ -2,11 +2,10 @@
 
 WOZU. Der Umstellungslauf (`umstellungslauf.mjs`) misst, ob der Browser eine
 `edk2:`-Huelle ohne Anteil beim Anmelden von selbst auf `edka2:` umstellt.
-(Bis Web 26 hiessen die beiden `edk1:` und `edka1:`; seit KA-07 gibt es nur
-noch die gebundene Fassung.) Das laesst sich
-GENAU EINMAL messen — danach ist das Konto umgestellt, und der zweite Lauf
-misst nur noch, dass nichts mehr passiert. Ein Pruefmittel, das beim zweiten
-Aufruf etwas anderes misst als beim ersten, ist keines.
+(Es gibt nur die gebundene Fassung.) Das laesst sich GENAU EINMAL messen —
+danach ist das Konto umgestellt, und der zweite Lauf misst nur noch, dass
+nichts mehr passiert. Ein Pruefmittel, das beim zweiten Aufruf etwas anderes
+misst als beim ersten, ist keines.
 
 Diese Datei stellt die Voraussetzung wieder her: Sie oeffnet die vorhandene
 Huelle mit dem Schluessel, den ihr Praefix verlangt, und baut sie mit dem

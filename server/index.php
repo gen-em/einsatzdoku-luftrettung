@@ -142,10 +142,10 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
              keine neuen Geraete und keine Diensttage; die Karte steht dann
              allein da, und das ist die Absicht. */ ?>
     <?php if ($erststartZeigen): require __DIR__ . '/erststart_karte.php'; endif; ?>
-    <?php /* „GERÄTE NEU VERBINDEN“ (Backlog Nr. 568, E-KA-92, M-KA-04 B): Hat
-             dieser Browser ein unlesbares Gerätebuch durch ein leeres ersetzt,
-             steht hier der kurze Hinweis, bis die Geräteseite keinen
-             Rückstand mehr sieht. Gefüllt vom Skript am Seitenende. */ ?>
+    <?php /* „GERÄTE NEU VERBINDEN“: Hat dieser Browser ein unlesbares
+             Gerätebuch durch ein leeres ersetzt, steht hier der kurze
+             Hinweis, bis die Geräteseite keinen Rückstand mehr sieht.
+             Gefüllt vom Skript am Seitenende. */ ?>
     <div id="geraete-neu-verbinden" hidden></div>
     <?php if ($neueGeraete): ?>
       <?php /* Warnmeldung: Symbol, Text, Ausweg als Knopf IM
@@ -288,11 +288,8 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
           <?= ui_aktionen(['titel' => 'Diensttag', 'id' => 'dayblatt', 'eintraege' => [
             ['text' => 'Einsatz nachtragen', 'symbol' => 'plus', 'anlegen' => true,
              'href' => 'einsatz_form.php', 'attr' => 'id="addmission-menu"'],
-            /* DER WEG ZUM SCHNITT (E-OF-05, Konzept OF, OF-07). Bis Web 24
-             * stand die Segmentliste als eigene Karte „Ruhesegmente" immer
-             * unter der Einsatzliste — an jedem Tag, auch an dem, an dem
-             * nichts zu schneiden war. Jetzt ist sie ein Weg aus dem Menue:
-             * Der Eintrag blendet DIESELBE Karte ein (`#ruheliste`, gebaut von
+            /* DER WEG ZUM SCHNITT. Die Karte ist ein Weg aus dem Menue: Der
+             * Eintrag blendet DIESELBE Karte ein (`#ruheliste`, gebaut von
              * `assets/schneiden.js`) und rollt zu ihr; ist es genau ein
              * Segment mit Punkten, klappt er dessen Schneide-Bereich gleich
              * auf. Neben „Einsatz nachtragen", weil beide einen Einsatz
@@ -306,31 +303,30 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
              'href' => 'diensttag_datum.php?d=' . (int)$selDay, 'attr' => 'id="daydatelink"'],
             ['text' => 'Anderen Diensttag aufnehmen', 'symbol' => 'ordner-plus',
              'href' => 'diensttag_zusammenfuehren.php?d=' . (int)$selDay, 'attr' => 'id="daymergelink"'],
-            /* SPUREN DES TAGES. Der Weg zu den GPX-Dateien fuehrt
-             * ueber eine eigene Seite und nicht ueber je einen Knopf an der
-             * Linie: Ruhesegmente haben in der Tagesansicht keine Zeile und
-             * kein Popup, ein Knopf haette dort nirgendwo hingekonnt. Das
-             * Zeichen ist seit OF-07 `herunterladen` (E-OF-11); bis dahin
-             * stand hier `karte`, weil es keines gab. */
+            /* SPUREN DES TAGES. Der Weg zu den GPX-Dateien fuehrt ueber
+             * eine eigene Seite und nicht ueber je einen Knopf an der
+             * Linie: Ruhesegmente haben in der Tagesansicht keine Zeile
+             * und kein Popup, ein Knopf haette dort nirgendwo hingekonnt.
+             * Das Zeichen ist `herunterladen`. */
             ['text' => 'GPS-Daten als GPX', 'symbol' => 'herunterladen',
              'href' => 'tag_spuren.php?d=' . (int)$selDay, 'attr' => 'id="dayspurenlink"'],
-            /* GPX HEREIN. Es steht neben „GPS-Daten als GPX" —
-             * hinaus und herein sind dieselbe Sache in zwei Richtungen, und
-             * wer den einen Weg sucht, sucht dort auch den anderen. Kein
-             * Verweis, sondern ein Knopf: Der Import ist ein Dialog auf
-             * dieser Seite (zwei Angaben, eine Handlung, Design.md 9.11) und
-             * kein Seitenwechsel. Zeichen `hochladen`, das Gegenstueck zum
-             * Abruf (E-OF-11, seit OF-07; bis dahin `karte` wie dort). */
+            /* GPX HEREIN. Es steht neben „GPS-Daten als GPX" — hinaus und
+             * herein sind dieselbe Sache in zwei Richtungen, und wer den
+             * einen Weg sucht, sucht dort auch den anderen. Kein Verweis,
+             * sondern ein Knopf: Der Import ist ein Dialog auf dieser Seite
+             * (zwei Angaben, eine Handlung, Design.md 9.11) und kein
+             * Seitenwechsel. Zeichen `hochladen`, das Gegenstueck zum Abruf
+             * . */
             ['text' => 'GPX importieren', 'symbol' => 'hochladen',
              'href' => '#', 'attr' => 'id="daygpximport"'],
             ['text' => 'Tag löschen', 'symbol' => 'korb', 'gefahr' => true,
              'href' => 'diensttag_loeschen.php?d=' . (int)$selDay, 'attr' => 'id="daydellink"'],
           ]]) ?>
-          <?php /* DIE HAUPTAKTION DER SEITE (E-MA-27, Mockup MA-02): rechts
-                   neben „Aktionen", Orange. Der Eintrag im Menue und „+
-                   Nachtragen" an der Einsatzkarte bleiben — das Menue ist der
-                   vollstaendige Katalog, der Link steht dort, wo man die Liste
-                   liest. Die Adresse setzt loadDay() wie bei den anderen. */ ?>
+          <?php /* DIE HAUPTAKTION DER SEITE: rechts neben „Aktionen", Orange.
+                   Der Eintrag im Menue und „+ Nachtragen" an der Einsatzkarte
+                   bleiben — das Menue ist der vollstaendige Katalog, der Link
+                   steht dort, wo man die Liste liest. Die Adresse setzt
+                   loadDay() wie bei den anderen. */ ?>
           <?= ui_knopf(['text' => 'Einsatz nachtragen', 'art' => 'haupt', 'symbol' => 'plus',
                         'href' => 'einsatz_form.php', 'attr' => ' id="addmission-haupt"']) ?>
         </div>
@@ -359,8 +355,8 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
       <div class="karte-inhalt">
         <?php /* EIN <dl>, KEIN <div>: Die Felder sind dt/dd-Paare, und ohne
                  umgebende Liste sind sie fuer einen Screenreader keine
-                 Paare (axe `dlitem`, F-MA-22). Auch der Leerzustand ist ein
-                 Paar, damit die Liste gueltig bleibt. */ ?>
+                 Paare (axe `dlitem`). Auch der Leerzustand ist ein Paar,
+                 damit die Liste gueltig bleibt. */ ?>
         <dl class="tag-lese" id="taglese"></dl>
         <form id="dayform" class="tag-form" hidden data-dirty-track data-submit-on-ctrl-enter>
         <label id="basefeld">Standort
@@ -429,9 +425,8 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
             <input type="text" name="adhoc_base_name" id="adhoc-base" maxlength="120"
                    autocomplete="off" placeholder="Auswahl oder freier Text">
             <input type="hidden" name="adhoc_base_id" id="adhoc-base-id" value=""></label>
-          <?php /* EIN SATZ (Design.md 6, OF-07): Er traegt jetzt auch, was
-                   bis Web 24 der Hinweis unter den Besatzungsfeldern sagte —
-                   die Rollen folgen der Betriebsart. Beide zusammen waren am
+          <?php /* EIN SATZ (Design.md 6): Er sagt auch, dass die Rollen
+                   der Betriebsart folgen. Beide zusammen waren am
                    Ad-hoc-Tag drei Saetze in einer Karte. */ ?>
           <p class="feld-hinweis">Gilt nur an diesem Diensttag, ohne
             Stammdatensatz; die Besatzungsrollen folgen der gewählten
@@ -502,8 +497,8 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
                  ist bewusst KEINE zweite Kopfaktion: Die eine Handlung der
                  Karte bleibt „+ Nachtragen". */ ?>
         <?php /* Der Name am Knopf selbst: Den <title> im Symbol nimmt
-                 WebKit nicht als Namen des Knopfs (axe `button-name`, nur
-                 dort gemeldet, F-MA-22). */ ?>
+                 WebKit nicht als Namen des Knopfs (axe `button-name`,
+                 nur dort gemeldet). */ ?>
         <button type="button" class="karte-sortieren nur-unter-720" aria-label="Sortieren"
                 data-blatt="sortblatt" aria-expanded="false" aria-controls="sortblatt">
           <?= ui_symbol('sortieren') ?>
@@ -530,12 +525,8 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
                  demselben Zeilenbestand in renderMissionTable(). */ ?>
         <div class="tabelle-scroll nur-ab-720">
           <?php /* Kopf UND Zeilen entstehen im Browser, aus
-                   assets/missiontable.js. Hier stand ein
-                   handgeschriebener <thead> mit sieben festen Spalten und
-                   einer Schleife ueber den Feldkatalog — eine zweite
-                   Spaltenliste neben der des Moduls, das Suche und
-                   Zeitraumuebersicht schon bediente. Beide Tabellen tun es
-                   jetzt gleich: leerer Kopf, leerer Rumpf, das Modul
+                   assets/missiontable.js. Beide Tabellen tun es
+                   gleich: leerer Kopf, leerer Rumpf, das Modul
                    fuellt. */ ?>
           <table class="tabelle" id="missions">
             <thead></thead>
@@ -556,14 +547,14 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
              nirgends sonst.
              Die Zeilen baut `assets/schneiden.js` (`zeichnen()`).
 
-             KEINE STAENDIGE KACHEL MEHR (E-OF-05, OF-07). Die Karte steht
-             nur noch auf Abruf da: Der Eintrag „Einsatz aus GPS-Daten
-             ausschneiden" im Aktionsmenue blendet sie ein (`schneidenAuf()`
-             unten), ebenso die Adresse `index.php?d=…#ruheliste` und eine
-             Rueckmeldung des Schnitts oder des GPX-Imports, die in ihr
-             steht. `schneiden.js` setzt `hidden` nach jedem Laden aus der
-             Zahl der Segmente; `loadDay()` nimmt das danach zurueck, solange
-             niemand den Weg gewaehlt hat. */ ?>
+             KEINE STAENDIGE KACHEL. Die Karte steht nur auf Abruf da: Der
+             Eintrag „Einsatz aus GPS-Daten ausschneiden" im Aktionsmenue
+             blendet sie ein (`schneidenAuf()` unten), ebenso die Adresse
+             `index.php?d=…#ruheliste` und eine Rueckmeldung des Schnitts
+             oder des GPX-Imports, die in ihr steht. `schneiden.js` setzt
+             `hidden` nach jedem Laden aus der Zahl der Segmente;
+             `loadDay()` nimmt das danach zurueck, solange niemand den Weg
+             gewaehlt hat. */ ?>
     <section class="karte" id="ruheliste" hidden>
       <div class="karte-kopf">
         <h2 class="karte-titel">Ruhesegmente</h2>
@@ -647,10 +638,10 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
 <script src="<?= asset('assets/ortsdaten.js') ?>"></script>
 <script src="<?= asset('assets/wartungslauf.js') ?>"></script>
 <?php /* Nach dem Umdatieren eines Diensttags den Versatz ins Standbuch
-         (06e, F-KA-129) — nur mit dem Merker dieses Tabs. */ ?>
+         — nur mit dem Merker dieses Tabs. */ ?>
 <script src="<?= asset('assets/umdatieren.js') ?>"></script>
 <script<?= kopf_nonce_attr() ?>>
-/* Nr. 568: der Merker aus `EdStandbuch.buchReparieren()` — nur dieser Browser
+/* Der Merker aus `EdStandbuch.buchReparieren()` — nur dieser Browser
  * weiß, dass er ein leeres Gerätebuch angelegt hat. Still: ohne Schlüssel
  * keine Meldung. */
 (async () => {
@@ -684,7 +675,7 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
          nachvollziehbare. */ ?>
 <script src="<?= asset('assets/schluessel.js') ?>"></script>
 <script src="<?= asset('assets/rueckfrage.js') ?>"></script>
-<?php /* Das Notfallblatt der Rückfrage: Übergabe von Fenster zu Fenster (KA-02). */ ?>
+<?php /* Das Notfallblatt der Rückfrage: Übergabe von Fenster zu Fenster. */ ?>
 <script src="<?= asset('assets/blatt-uebergabe.js') ?>"></script>
 <?php endif; ?>
 <?php /* Die eine Vorschlagsliste. Sie steht an den
@@ -717,42 +708,40 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
 <script<?= kopf_nonce_attr() ?>>
 const SEL_DAY_ID = <?= json_js($selDay) ?>;
 const DEF_VEHICLE = <?= (int)($SD_DEFAULTS['vehicle_id'] ?? 0) ?>;
-/* Für „Anderes Rettungsmittel" (S9/AP6, E-S9-10): die Typregeln aus
-   `VEHICLE_TYPEN` — dieselbe Quelle wie im Stammdatendialog, keine zweite
-   abgetippte Aufzählung — und die Standorte für die Vorschlagsliste. */
+/* Für „Anderes Rettungsmittel": die Typregeln aus `VEHICLE_TYPEN` —
+   dieselbe Quelle wie im Stammdatendialog, keine zweite abgetippte
+   Aufzählung — und die Standorte für die Vorschlagsliste. */
 const TYP_REGELN = <?= json_js(VEHICLE_TYPEN) ?>;
 const BASIS_LISTE = <?= json_js(array_map(
     static fn(array $b): array => ['id' => (int)$b['id'], 'name' => (string)$b['name']],
     $SD_BASES)) ?>;
 const DEF_BASE = <?= (int)($SD_DEFAULTS['base_id'] ?? 0) ?>;
-/* Die Spurfarben kommen aus den Token (--spur-1..8, EdGeo.spurFarbe) — hier
-   stand eine COLORS-Liste mit fuenf markenfremden Werten (F-P3-H). */
+/* */
 let currentDayId = null;
 let currentDay = null;      // Datum des Diensttags, fuer die Altersberechnung
-/* Standortkoordinate DIESES Diensttags, eingefroren (E8). Quelle des
+/* Standortkoordinate DIESES Diensttags, eingefroren. Quelle des
    Abfahrtorts „Standort"; null, solange kein Standort zugeordnet oder keine
-   Koordinate hinterlegt ist — dann entsteht für diese Regel keine Linie (A13i). */
+   Koordinate hinterlegt ist — dann entsteht für diese Regel keine Linie. */
 let currentBase = null;
 
-/* Die Karte entsteht ueber EdKarte.anlegen() (Schritt 15 AP8).
+/* Die Karte entsteht ueber EdKarte.anlegen().
  *
- * `groesse: true` haengt den dritten Kartenknopf an. Den gibt es NUR hier
- * (Backlog Nr. 45): Diese Seite ist die einzige mit einer Liste unter der
- * Karte, die vom Hoeherwerden etwas hat. Einsatzansicht, Spurenseite und
+ * `groesse: true` haengt den dritten Kartenknopf an. Den gibt es NUR
+ * hier: Diese Seite ist die einzige mit einer Liste unter der Karte, die
+ * vom Hoeherwerden etwas hat. Einsatzansicht, Spurenseite und
  * Zeitraumuebersicht bekommen ihn ausdruecklich nicht — deshalb ist die
  * Vorgabe des Schalters false.
  *
- * REIHENFOLGE GEAENDERT: Bis Schritt 15 kam setView() hier ZULETZT, nach den
- * drei Anbauten. Jetzt kommt es zuerst, wie auf den drei anderen Karten.
- * Der Grund steht in map_layers.js; kurz: eine Karte ohne festen Ausschnitt
+ * REIHENFOLGE GEAENDERT: setView() steht hier nicht ZULETZT, nach den
+ * drei Anbauten. Es kommt zuerst, wie auf den drei anderen Karten. Der
+ * Grund steht in map_layers.js; kurz: eine Karte ohne festen Ausschnitt
  * gilt Leaflet als nicht bereit und rechnet Pin-Positionen nicht aus. */
 const map = EdKarte.anlegen('map',
   { mitte: [48.5, 10.5], zoom: 7, groesse: true }); // Fallback, bis Daten da sind
 
 let layerGroup = L.layerGroup().addTo(map);
 const trackLines = [];
-/* Die Marker kommen aus dem gemeinsamen Satz (assets/geo.js, E-P3-40) — hier
-   stand ein Inline-SVG-Pin, wortgleich noch einmal in einsatz.php. */
+/* */
 
 let mapHasBounds = false;
 function trackWeight(){
@@ -768,15 +757,15 @@ map.on('zoomend', () => {
 let dayMissions = [];
 let dayRest = [];
 
-/* ---- DER SCHNEIDE-BEREICH AUF ABRUF (E-OF-05, OF-07) ------------------
+/* ---- DER SCHNEIDE-BEREICH AUF ABRUF ------------------
  *
- * Die Karte „Ruhesegmente" steht nicht mehr an jedem Tag da. Offen ist sie
+ * Die Karte „Ruhesegmente" steht nicht an jedem Tag da. Offen ist sie
  * fuer den Tag in `schneidenTag`; wechselt der Tag, ist sie wieder zu.
- * `schneiden.js` bleibt unveraendert und setzt `hidden` nach jedem Laden
+ * `schneiden.js` setzt `hidden` nach jedem Laden
  * aus der Zahl der Segmente — `schneidenNachLaden()` laeuft danach und hat
  * das letzte Wort. WARUM NICHT IN schneiden.js: Die Datei baut Liste und
- * Bereich, und beides ist gleich geblieben; neu ist nur, WANN die Karte
- * sichtbar ist, und das entscheidet die Seite, die das Menue traegt. */
+ * Bereich; WANN die Karte
+ * sichtbar ist, entscheidet die Seite, die das Menue traegt. */
 let schneidenTag = null;
 let schneidenBeimLaden = location.hash === '#ruheliste';
 
@@ -807,16 +796,10 @@ function schneidenAuf(aufklappen = true){
 }
 /* ---- DIE TAGESTABELLE ENTSTEHT AUS DEM GEMEINSAMEN ERZEUGER ----------
  *
- * Schritt 15 AP9b (Backlog Nr. 57, E-ZE-01/-08). Hier standen bis dahin
- * eine eigene Zeilenerzeugung, eine eigene Sortierfunktion, ein eigener
- * Sortierpfeil und ein eigenes Sortierblatt -- alles ein zweites Mal
- * neben `assets/missiontable.js`, das Suche und Zeitraumuebersicht schon
- * seit Web 5.2.0 bedient. Der Kommentar an der Dauerspalte sagte es
- * ausdruecklich: „Dass es zwei Aufbauten fuer dieselbe Tabelle gibt, ist
- * der eigentliche Fund" (F-S3-A). Jetzt gibt es einen.
+ * Ein Aufbau fuer dieselbe Tabelle auf drei Seiten, nicht einer je Seite.
  *
- * DREI DINGE SEHEN DADURCH ANDERS AUS, und alle drei sind entschieden
- * (E-ZE-34, Nr. 57):
+ * DREI DINGE SEHEN DADURCH ANDERS AUS, und alle drei sind
+ * entschieden:
  *
  *   - Der Kopf heisst „Sekundär&shy;transport" mit weichem Trennzeichen
  *     statt „Sekundär<br>Transport" mit hartem Umbruch. „Sekundaertransport"
@@ -827,9 +810,9 @@ function schneidenAuf(aufklappen = true){
  *     Sekundaertransport statt umgekehrt.
  *
  * WAS DAS MODUL DAFUER GELERNT HAT, steht dort und nicht hier: die Spalte
- * „Nr." (E-ZE-33), die chronologische Sortierung nach `start_sort`
- * (E-ZE-32), den Gleichstand nach der Einsatznummer und ein Sortierblatt,
- * das nach dem Umstellen auch neu zeichnet.
+ * „Nr.", die chronologische Sortierung nach `start_sort`, den Gleichstand
+ * nach der Einsatznummer und ein Sortierblatt, das nach dem Umstellen
+ * auch neu zeichnet.
  *
  * `ohne` nennt die Spalte, die diese Seite nicht fuehrt: Das Datum steht im
  * Seitentitel; eine Spalte, die in jeder Zeile denselben Tag wiederholt, ist
@@ -853,12 +836,12 @@ function tabelleAnlegen(){
     sortKey: 'start',
     sortAsc: true,
     ohne:    ['day'],
-    /* Das mobile Sortierblatt baut seit Schritt 15 AP9b das Modul — unter
-       720 px zeigt diese Seite Kacheln, und die haben keine Spaltenkoepfe.
-       Ein `sortlabel` hat sie nicht: Die Kartenzeile traegt bereits Zahl und
-       km-Summe, eine zweite Beschriftung daneben waere eine Wiederholung. */
+    /* Das mobile Sortierblatt baut das Modul — unter 720 px zeigt diese
+       Seite Kacheln, und die haben keine Spaltenkoepfe. Ein `sortlabel` hat
+       sie nicht: Die Kartenzeile traegt bereits Zahl und km-Summe, eine
+       zweite Beschriftung daneben waere eine Wiederholung. */
     sortblatt: document.getElementById('sortliste'),
-    /* Zahl und km-Summe im Kartenkopf: „4 · 140 km" (Mockup 02). Gerechnet
+    /* Zahl und km-Summe im Kartenkopf: „4 · 140 km". Gerechnet
        ueber die VOLLSTAENDIGE Liste, nicht ueber die gezeichneten Zeilen --
        diese Seite kennt zwar keine Seitengrenze, aber die Suche schon, und
        der dritte Wert ist genau dafuer da. */
@@ -871,7 +854,7 @@ function tabelleAnlegen(){
   });
 }
 
-/* WELCHE FAEHIGKEITEN DIESER DIENSTTAG AUSWERTEN LAESST (E-ZE-31).
+/* WELCHE FAEHIGKEITEN DIESER DIENSTTAG AUSWERTEN LAESST.
  *
  * Winde und Bergwacht stehen unter „Merkmale" nur, wenn der Tag
  * LUFTGEBUNDEN ist UND die Faehigkeit traegt. Bodengebunden steht keines der
@@ -901,31 +884,23 @@ function renderMissionTable(){
 }
 
 
-/* GEMEINSAME BAUSTEINE STATT EIGENER FASSUNGEN (A6, E-A6-07).
+/* GEMEINSAME BAUSTEINE STATT EIGENER FASSUNGEN.
  *
- * Hier standen eigene Umsetzungen von extractOrt(), fmtDur() und fmtKm() —
- * und die erste war bereits auseinandergelaufen: Ihr fehlte die Pruefung auf
- * Buchstaben, die assets/missiontable.js seit E11 hat. Ein Altdatensatz mit
- * Koordinatentext im Ortsfeld zeigte deshalb AUF DER STARTSEITE das
- * Bruchstueck „10.31600", in Suche und Zeitraum-Uebersicht dagegen die ganze
- * Koordinate „47.72800, 10.31600".
+ * extractOrt(), fmtDur() und fmtKm() kommen aus assets/missiontable.js,
+ * nicht aus eigenen Umsetzungen, die auseinanderlaufen. Ohne die Pruefung
+ * auf Buchstaben dort zeigte ein Altdatensatz mit Koordinatentext im
+ * Ortsfeld AUF DER STARTSEITE das Bruchstueck „10.31600", in Suche und
+ * Zeitraum-Uebersicht dagegen die ganze Koordinate „47.72800, 10.31600".
  *
- * zeitraum.php holt dieselben Bausteine seit jeher so. Seit Schritt 15 AP9b
- * holt diese Seite auch die SPALTEN-Mechanik dort — hier stand bis dahin,
- * sie uebernehme sie „bewusst NICHT", weil sie die Katalogspalten aus
- * DAY_COLS fuehre, die die anderen beiden Tabellen nicht haetten. Das Modul
- * kennt den Katalog jetzt selbst, und damit ist der Grund entfallen.
+ * zeitraum.php holt dieselben Bausteine so. Diese Seite holt
+ * auch die SPALTEN-Mechanik dort. Das Modul kennt den Katalog selbst.
  *
- * UEBRIG BLEIBT EINE EINZIGE BINDUNG. `fmtDur` und `zelleGeschuetzt` standen
- * hier mit, solange diese Seite ihre Zellen selbst baute; sie tut es nicht
- * mehr. `fmtKm` war schon vor AP8d unbenutzt und ist dort entfallen — die
- * Bindung hier waere danach still `undefined` geworden. Genau die Sorte
- * Rest, die bleibt, wenn man eine Loeschung nur in ihrer eigenen Datei zu
- * Ende denkt; gefunden beim Gegenlesen. */
+ * HIER GENUEGT EINE EINZIGE BINDUNG: Die Zellen baut das Modul. Eine
+ * weitere, die es dort nicht gibt, waere still `undefined`. */
 const { extractOrt } = EdMissionTable;
 
-// Maskierung: Baustein B7 (assets/html.js). Hier stand eine eigene Fassung
-// ueber ein Hilfselement — sie maskierte drei Zeichen statt fuenf (M6-03).
+// Maskierung: Baustein B7 (assets/html.js). Eine eigene Fassung ueber ein
+// Hilfselement maskierte nur drei Zeichen statt fuenf.
 const esc = EdHtml.escape;
 
 function showLoadError(msg){
@@ -957,8 +932,7 @@ async function loadDay(dayId){
     let hinweis = document.getElementById('daytrash');
     if (d.day_deleted_at) {
       if (!hinweis) {
-        /* Ein leerer Behaelter, gefuellt vom Meldungs-Baustein (Nr. 346) —
-         * bis Web 23.7.0 ein `<p class="meldung …">` ohne Symbol. */
+        /* Ein leerer Behaelter, gefuellt vom Meldungs-Baustein. */
         hinweis = document.createElement('div');
         hinweis.id = 'daytrash';
         const main = document.querySelector('main.inhalt');
@@ -974,11 +948,11 @@ async function loadDay(dayId){
   }
   currentDayId = d.day_id;
   currentDay = d.day;
-  /* Titel nach E-P3-31: „Samstag, 22.08.2026", mobil „Sa, 22.08.2026" — beide
-     Fassungen stehen im Markup, das Stylesheet waehlt. Die Art steckt nicht
-     mehr im Titel: Sie traegt das Rettungsmittel in der Unterzeile, und in
-     der Leiste steht ihr Zeichen. Die Uhrzeit des Dienstbeginns steht in der
-     Unterzeile — seit E9 koennen zwei Dienste auf einem Kalendertag liegen,
+  /* Titel: „Samstag, 22.08.2026", mobil „Sa, 22.08.2026" — beide Fassungen
+     stehen im Markup, das Stylesheet waehlt. Die Art steckt nicht im
+     Titel: Sie traegt das Rettungsmittel in der Unterzeile, und in der
+     Leiste steht ihr Zeichen. Die Uhrzeit des Dienstbeginns steht in der
+     Unterzeile — es koennen zwei Dienste auf einem Kalendertag liegen,
      und ohne sie saehen beide Seiten gleich aus. */
   {
     const [y, mo, dd] = d.day.split('-').map(Number);
@@ -1016,9 +990,9 @@ async function loadDay(dayId){
   /* Vorbelegung: ohne gespeicherten Wert greifen Standard-Rettungsmittel und
      -Standort. Sie sind ein VORSCHLAG im Formular und werden erst beim
      Speichern wirksam — eingefroren wird nur, was tatsächlich gespeichert
-     wurde (E8). */
+     wurde. */
   /* EIN RETTUNGSMITTEL NUR FUER DIESEN TAG hat keine Kennung, aber einen
-     Namen (E-S9-10). Ohne diesen Zweig stünde beim nächsten Öffnen ein leeres
+     Namen. Ohne diesen Zweig stünde beim nächsten Öffnen ein leeres
      Auswahlfeld über einer Momentaufnahme, die sehr wohl ein Rettungsmittel
      nennt — und ein Speichern hätte sie gelöscht. */
   const istAdhoc = !!(d.meta && !d.meta.vehicle_id && d.meta.vehicle_name);
@@ -1042,13 +1016,13 @@ async function loadDay(dayId){
   ((d.meta && d.meta.crew) || []).forEach(c => {
     if (c.name) { GESPEICHERTE_CREW[c.role] = c.name; }
   });
-  /* EIN ADHOC-TAG ZEIGT DIE ROLLEN SEINER BETRIEBSART (Nr. 169, E-P5c-47,
-     seit Web 21.0.0) — genau diese, auch wenn in `day_crew` noch Namen aus
-     einer frueheren Zuordnung stehen. Die Zeilen bleiben in der Tabelle und
-     in der Merkliste: Ein Name, den jemand eingetragen hat, wird nicht
-     geloescht, weil das Rettungsmittel gewechselt hat. Die Menge liefert die
-     Vorschau, dieselbe Frage wie beim Waehlen; vorher werden die Felder des
-     vorigen Tags geleert, sonst nahme sie deren Namen mit. */
+  /* EIN ADHOC-TAG ZEIGT DIE ROLLEN SEINER BETRIEBSART — genau diese, auch
+     wenn in `day_crew` noch Namen aus einer alten Zuordnung stehen. Die
+     Zeilen bleiben in der Tabelle und in der Merkliste: Ein Name, den
+     jemand eingetragen hat, wird nicht geloescht, weil das Rettungsmittel
+     gewechselt hat. Die Menge liefert die Vorschau, dieselbe Frage wie beim
+     Waehlen; vorher werden die Felder des vorigen Tags geleert, sonst nahme
+     sie deren Namen mit. */
   if (istAdhoc) {
     renderCrewFields({ vehicle_id: null, adhoc: true, crew: [], presets: {} });
     rollenVorschau();
@@ -1063,14 +1037,13 @@ async function loadDay(dayId){
   trackLines.length = 0;
   const bounds = [];
 
-  /* Ruhe-Track: schwarz, dezent.
-     Seit Web 12.6.0 liefert die API je Segment ein OBJEKT (Kennung, Zeiten,
-     Punktzahl, Schnitte) statt der blossen Punktliste — die Karte
-     „Ruhesegmente" braucht mehr als Linien. Fuer die Karte selbst aendert
-     das nur `seg` zu `seg.track`. */
+  /* Ruhe-Track: schwarz, dezent. Die API liefert je Segment ein OBJEKT
+     (Kennung, Zeiten, Punktzahl, Schnitte) statt der blossen Punktliste —
+     die Karte „Ruhesegmente" braucht mehr als Linien. Fuer die Karte
+     selbst aendert das nur `seg` zu `seg.track`. */
   dayRest = d.rest_segments;
-  /* Seit S11-04c kommt die Spur verschlossen; `spurenOeffnen()` füllt
-     `track` nach dem Öffnen. Bis dahin zeichnet diese Schleife nichts. */
+  /* Die Spur kommt verschlossen; `spurenOeffnen()` füllt `track` nach dem
+     Öffnen. */
   dayRest.forEach(seg => { seg.track = []; });
   d.missions.forEach(m => { m.track = []; });
   dayRest.forEach(seg => {
@@ -1099,7 +1072,7 @@ async function loadDay(dayId){
   });
   currentBase = (d.meta && d.meta.base_lat != null && d.meta.base_lon != null)
     ? { lat: d.meta.base_lat, lon: d.meta.base_lon } : null;
-  /* Standort-Haus (E-P3-40): immer sichtbar, sobald der Diensttag eine
+  /* Standort-Haus: immer sichtbar, sobald der Diensttag eine
      eingefrorene Standortkoordinate traegt — mit Namensschild. */
   if (currentBase) {
     layerGroup.addLayer(EdGeo.markerStandort([currentBase.lat, currentBase.lon],
@@ -1112,22 +1085,21 @@ async function loadDay(dayId){
       layerGroup.addLayer(line);
       trackLines.push(line);
       /* Richtungspfeile ab einer Zoomstufe, bei der sie nicht gedraengt
-         stehen (E-P3-40) — die Verteilung rechnet assets/geo.js. */
+         stehen — die Verteilung rechnet assets/geo.js. */
       EdGeo.pfeile(map, layerGroup, m.track);
       m.track.forEach(p => bounds.push(p));
     }
-    /* KEINE ZIELKLINIKEN AUF DER TAGESUEBERSICHT (S3/AP7, E-S3-10). Bis
-       Web 12.3.1 stand hier je Einsatz ein Klinik-Schild. Auf einer Karte,
-       die den GANZEN Tag zeigt, sind das bei acht Einsaetzen acht Schilder
-       zwischen acht Spuren — und die Frage, die diese Karte beantwortet, ist
-       „wo war das Rettungsmittel unterwegs", nicht „welche Kliniken gibt es".
-       Die Zielklinik steht weiterhin in der Einsatzansicht, wo sie zu EINEM
+    /* KEINE ZIELKLINIKEN AUF DER TAGESUEBERSICHT. Auf einer Karte, die den
+       GANZEN Tag zeigt, sind das bei acht Einsaetzen acht Schilder zwischen
+       acht Spuren — und die Frage, die diese Karte beantwortet, ist „wo war
+       das Rettungsmittel unterwegs", nicht „welche Kliniken gibt es". Die
+       Zielklinik steht weiterhin in der Einsatzansicht, wo sie zu EINEM
        Einsatz gehoert. Die Koordinate bleibt im Bestand unberuehrt. */
   });
   renderMissionTable();
   if (PAT_WRAP) { entschluesselePat(); }
   /* Die GPS-Daten des Tages öffnen — im Hintergrund wie die geschützten
-     Angaben; die Karte steht mit dem Standort schon da (S11-04c). */
+     Angaben; die Karte steht mit dem Standort schon da. */
   spurenOeffnen(d, bounds.slice());
 
   document.getElementById('empty').hidden = d.missions.length > 0;
@@ -1137,24 +1109,24 @@ async function loadDay(dayId){
   if (bounds.length) {
     mapHasBounds = true;
     const px = map.getSize();
-    /* PADDING IST (x, y) — hier stand [px.y…, px.x…], also die Achsen
-       vertauscht (Bestandsfehler, F-P3-Z). Bei der alten 380-px-Karte fiel
-       das nicht auf; bei 300 px frass das vertauschte y-Padding 287 der
-       300 Pixel, und der Zoom blieb auf der Fallback-Stufe haengen. */
+    /* PADDING IST (x, y), nicht [px.y…, px.x…]. Bei der alten
+       380-px-Karte fiel das nicht auf; bei 300 px frass das vertauschte
+       y-Padding 287 der 300 Pixel, und der Zoom blieb auf der
+       Fallback-Stufe haengen. */
     map.fitBounds(L.latLngBounds(bounds),
       { padding: L.point(px.x * 0.125, px.y * 0.125), maxZoom: 15 });
   }
 }
 
-/* ---- GPS-Daten des Tages öffnen (S11-04c, E-S11-35) ----------------------
+/* ---- GPS-Daten des Tages öffnen ----------------------
  *
- * Seit Web 22 liefert `api/day.php` je Einsatz und Ruhesegment verschlossene
- * Stücke statt Punkten. `EdOrtsdaten.spur()` öffnet sie mit dem privaten
- * Schlüssel des Kontos; gesperrte Zeiträume eines Segments (`schnitte`)
- * fallen dabei weg (E-S11-37). Erst danach entstehen die Linien — mit
- * denselben Farben und Pfeilen wie bisher, und der Ausschnitt rückt nach.
- * Wechselt der Tag, während geöffnet wird, verwirft `tagLauf` das Ergebnis. */
-/* ---- Der Wartungslauf, still (S11-07, Mockup M-S11-02, E-S11-68) ---------
+ * `api/day.php` liefert je Einsatz und Ruhesegment verschlossene Stücke
+ * statt Punkten. `EdOrtsdaten.spur()` öffnet sie mit dem privaten Schlüssel
+ * des Kontos; gesperrte Zeiträume eines Segments (`schnitte`) fallen dabei
+ * weg. Erst danach entstehen die Linien — mit Farben und Pfeilen, und der
+ * Ausschnitt rückt nach. Wechselt der Tag, während geöffnet wird, verwirft
+ * `tagLauf` das Ergebnis. */
+/* ---- Der Wartungslauf, still ---------
  *
  * Ein Durchgang je Aufruf der Startseite, höchstens 20 Aufzeichnungen,
  * unsichtbar — und erst, wenn die Seite steht: Er soll die Ansicht des Tages
@@ -1237,10 +1209,10 @@ async function spurenOeffnen(d, bounds){
  * EdUnlock den Entsperrdialog an; bei Abbruch bleibt es beim Sperrhinweis.
  * Bewusst ohne await aufgerufen — der Kartenausschnitt unten soll nicht auf
  * die Entschluesselung warten. Ein erneuter Aufruf ueber den Entsperrknopf
- * ist gefahrlos: ohne Schluessel wurde vorher kein Pin gezeichnet. */
+ * ist gefahrlos: ohne Schluessel ist noch kein Pin gezeichnet. */
 async function entschluesselePat(){
   /* Schluessel, Banner, Entschluesseln und Zaehlen kommen aus
-     EdPat.listeLaden() (Schritt 15 AP8f). Was DANACH geschieht, bleibt
+     EdPat.listeLaden(). Was DANACH geschieht, bleibt
      hier: Diese Seite zeichnet Marker, Luftlinien und einen Ausschnitt,
      und sie fuehrt als einzige Buch darueber, ob sich etwas geaendert hat
      (`changed`) — nur dann wird die Tabelle neu gezeichnet. */
@@ -1251,13 +1223,12 @@ async function entschluesselePat(){
   if (!ck) { return; }
   let changed = false;
   const pinBounds = [];
-  /* ENTSCHLUESSELN UND ZAEHLEN GESCHIEHT AN EINER STELLE (M6-06, Baustein B8).
+  /* ENTSCHLUESSELN UND ZAEHLEN GESCHIEHT AN EINER STELLE (Baustein B8).
    *
-   * Hier stand die Schleife ausgeschrieben — eine von fuenf fast gleichen im
-   * Projekt. Sie unterschieden sich in Kleinigkeiten (welcher Zaehler wann
-   * hochgeht, ob _pat gesetzt wird), und genau solche Kleinigkeiten sind es,
-   * die beim naechsten Mal auseinanderlaufen. Was ANZUZEIGEN ist, bleibt
-   * Sache der Seite; was ein Fehlschlag BEDEUTET, entscheidet EdPat. */
+   * Sie unterschieden sich in Kleinigkeiten (welcher Zaehler wann hochgeht,
+   * ob _pat gesetzt wird), und genau solche Kleinigkeiten sind es, die beim
+   * naechsten Mal auseinanderlaufen. Was ANZUZEIGEN ist, bleibt Sache der
+   * Seite; was ein Fehlschlag BEDEUTET, entscheidet EdPat. */
   for (let i = 0; i < dayMissions.length; i++) {
     const m = dayMissions[i];
     if (m._patState === 'unlesbar') { changed = true; continue; }
@@ -1272,34 +1243,33 @@ async function entschluesselePat(){
       m._ort = extractOrt(o.loc.addr);
       changed = true;
       if (o.loc.lat != null) {
-        /* Einsatzort: dunkelblauer Kreis mit Pin (E-P3-40, seit Schritt 26
-           dunkelblau statt orange) — einheitlich fuer
-           alle Einsaetze; welcher zu welchem gehoert, sagen Spurfarbe und
-           Popup. */
+        /* Einsatzort: dunkelblauer Kreis mit Pin — einheitlich fuer
+           alle Einsaetze; welcher zu welchem gehoert, sagen
+           Spurfarbe und Popup. */
         layerGroup.addLayer(EdGeo.markerEinsatzort([o.loc.lat, o.loc.lon],
           `Einsatz ${m._no}<br>` + esc(o.loc.addr)));
         pinBounds.push([o.loc.lat, o.loc.lon]);
       }
     }
 
-    /* ---- Luftlinie je Einsatz ohne Track (E34/E35) ---------------------
+    /* ---- Luftlinie je Einsatz ohne Track ---------------------
      *
      * Hier — anders als in der Einsatzansicht — sind die beiden
      * Vorgänger-Quellen ohne Zusatzabfrage zu haben: Die Einsätze des Tages
      * liegen gemeinsam vor, aufsteigend nach Alarmierungszeit, und sind an
      * dieser Stelle bereits entschlüsselt (Konzept 4.6.1). Der VORHERIGE
      * Einsatz ist schlicht der davor in der Liste; Papierkorbeinträge sind gar
-     * nicht erst dabei (A13q).
+     * nicht erst dabei.
      *
      * Die Linie trägt die Farbe IHRES Einsatzes, nicht die einheitliche
      * Luftlinienfarbe: Bei acht Einsätzen an einem Tag wäre sonst nicht mehr
      * zu erkennen, welche zu welchem gehört. Gestrichelt bleibt sie überall —
      * das ist die Unterscheidung zum aufgezeichneten Track. */
     const vor = i > 0 ? dayMissions[i - 1] : null;
-    /* DAS TRANSPORTZIEL AUS DEM BLOB (S11-05b): bis dahin `dest_lat`/`dest_lon`
-       im Klartext aus `api/day.php`. Jetzt liegt es als {addr, lat, lon} im
-       `pat_blob`, der hier ohnehin entschluesselt vorliegt — fuer diesen
-       Einsatz (`o`) wie fuer den Vorgaenger. */
+    /* DAS TRANSPORTZIEL AUS DEM BLOB, nicht aus `api/day.php`.
+       Deshalb liegt es als {addr, lat, lon} im `pat_blob`, der hier
+       ohnehin entschluesselt vorliegt — fuer diesen Einsatz (`o`)
+       wie fuer den Vorgaenger. */
     const zielAus = (p) => (p && p.transport_dest && p.transport_dest.lat != null && p.transport_dest.lon != null)
       ? { lat: Number(p.transport_dest.lat), lon: Number(p.transport_dest.lon) } : null;
     const abfahrt = EdLuftlinie.abfahrt(m.start_src, {
@@ -1334,27 +1304,26 @@ async function entschluesselePat(){
   if (pinBounds.length && !mapHasBounds) { map.fitBounds(pinBounds, { padding: [30, 30], maxZoom: 15 }); }
 }
 
-/* BESATZUNGSFELDER AUS DEM EINGEFRORENEN ROLLENSATZ (E8, A3, A7a/A7b).
+/* BESATZUNGSFELDER AUS DEM EINGEFRORENEN ROLLENSATZ.
  *
- * Bis Web 5.10.0 standen hier fünf Auswahlfelder im Markup, und ein Skript
- * blendete sie nach den Rollen der gewählten Maschine ein und aus. Beides ist
- * jetzt falsch: Die Rollen hängen am DIENSTTAG (`day_crew`), nicht am
- * Rettungsmittel, und es sind je nach Art andere. Die Felder entstehen deshalb
- * aus der Antwort von api/day.php.
+ * Keine fünf festen Auswahlfelder, die ein Skript nach den Rollen der
+ * gewählten Maschine ein- und ausblendet: Die Rollen
+ * hängen am DIENSTTAG (`day_crew`), nicht am Rettungsmittel, und es sind je
+ * nach Art andere. Die Felder entstehen deshalb aus der Antwort von
+ * api/day.php.
  *
  * Textfelder mit Vorschlagsliste statt Auswahlfelder — dieselbe Entscheidung
- * wie beim Einsatzformular (Web 5.5.0, E8): Wer aushilft, steht oft nicht in
- * den Stammdaten. Die Vorbelegungen des Standorts bleiben als Vorschlag.
+ * wie beim Einsatzformular: Wer aushilft, steht oft nicht in den
+ * Stammdaten. Die Vorbelegungen des Standorts bleiben als Vorschlag.
  *
- * DIE LISTE IST SEIT S9/AP1 DER BAUSTEIN (assets/vorschlagsliste.js,
- * E-S9-07). Bis Web 15.5.2 stand hier eine native <datalist> je Rolle — der
- * Browser zeichnete sie ueber dem Feld, und auf dem Handy zeigte sie oft
- * nichts (Backlog 68). Damit war das einzige Vorschlagsangebot des
- * Zuordnungsformulars genau dort blind, wo es gebraucht wird. Jetzt ist es
- * dieselbe Liste wie im Einsatzformular: unter dem Feld, mit Gruppenzeile,
- * Tastatur und Uebernahme auf `mousedown`.
+ * DIE LISTE IST DER BAUSTEIN (assets/vorschlagsliste.js). Eine
+ * native <datalist> je Rolle taugt hier nicht — auf dem Handy zeigt der
+ * Browser sie oft nicht. Damit war das einzige Vorschlagsangebot des
+ * Zuordnungsformulars genau dort blind, wo es gebraucht wird. Deshalb ist
+ * es dieselbe Liste wie im Einsatzformular: unter dem Feld, mit
+ * Gruppenzeile, Tastatur und Uebernahme auf `mousedown`.
  *
- * Ein neutraler Diensttag hat keine Rollen (E26). Dann steht dort ein Satz, der
+ * Ein neutraler Diensttag hat keine Rollen. Dann steht dort ein Satz, der
  * sagt, WARUM nichts zu sehen ist, und verlinkt die Zuordnung — eine leere
  * Fläche wäre nicht von einem Fehler zu unterscheiden.
  */
@@ -1366,18 +1335,15 @@ function renderCrewFields(meta){
   const presets = (meta && meta.presets) ? meta.presets : {};
 
   if (!crew.length) {
-    /* AM AD-HOC-TAG SCHWEIGT DIESER HINWEIS (OF-07, ein Satz je Karte): Der
-       Satz unter den Ad-hoc-Feldern sagt schon, dass die Rollen der
-       Betriebsart folgen; hier stand derselbe Gedanke ein zweites Mal. */
+    /* AM AD-HOC-TAG SCHWEIGT DIESER HINWEIS (ein Satz je Karte): */
     if (meta && meta.adhoc) { hint.hidden = true; return; }
     hint.hidden = false;
-    /* DER SATZ HAT EINMAL ZU VIEL VERSPROCHEN (Web 18.1.1). Er verwies auf
-       die abweichende Besatzung am einzelnen Einsatz — dort greift aber
-       DASSELBE Tor: Das Einsatzformular fragt den Rollensatz des Diensttags
-       (`role_gate`), und der war an einem Tagesrettungsmittel bis Web 20.47.0
-       leer; seit 21.0.0 trägt der Tag die Rollen seiner Art, leer ist er nur
-       ohne gewählte Art. Wer dem
-       Satz folgte, fand die Felder nicht. Jetzt sagt er, was gilt. */
+    /* DER SATZ HAT EINMAL ZU VIEL VERSPROCHEN. Er verwies auf die
+       abweichende Besatzung am einzelnen Einsatz — dort greift aber
+       DASSELBE Tor: Das Einsatzformular fragt den Rollensatz des
+       Diensttags (`role_gate`); der Tag trägt die Rollen seiner Art,
+       leer ist er nur ohne gewählte Art. Wer dem Satz folgte, fand die
+       Felder nicht. Deshalb sagt er, was gilt. */
     hint.textContent = (meta && meta.vehicle_id)
       ? 'Für dieses Rettungsmittel sind keine Besatzungsrollen angehakt — '
         + 'nachzutragen unter Einstellungen → Rettungsmittel.'
@@ -1427,7 +1393,7 @@ function renderCrewFields(meta){
         .slice(0, 6);
       /* MIT GRUPPENZEILE, auch als einzige Gruppe: Sie sagt, woher die Namen
          kommen — und damit, dass ein Name daneben erlaubt ist. Ohne sie saehe
-         die Liste wie eine Auswahl aus, und genau das ist sie nicht (E8). */
+         die Liste wie eine Auswahl aus, und genau das ist sie nicht. */
       steuer.zeige([{ titel: 'Vorlagen des Standorts', eintraege: treffer.map(n => ({
         haupt: n, symbol: 'profil', art: 'vorlage', wert: n
       })) }], inp.value.trim());
@@ -1435,7 +1401,7 @@ function renderCrewFields(meta){
   });
 }
 
-/* Standort und Rettungsmittel gehören zusammen (E15): Ein Rettungsmittel eines
+/* Standort und Rettungsmittel gehören zusammen: Ein Rettungsmittel eines
  * anderen Standorts wäre eine Zuordnung, die es nicht geben kann. Die Auswahl
  * zieht den Standort deshalb nach, statt eine falsche Kombination zuzulassen —
  * ohne Standort am Rettungsmittel (Bestandsdaten vor der Nachbearbeitung)
@@ -1446,36 +1412,34 @@ function vehicleBaseSync(){
   const opt = veh.options[veh.selectedIndex];
   const bid = (opt && opt.dataset.base) ? parseInt(opt.dataset.base, 10) : 0;
   if (bid > 0) { base.value = String(bid); return; }
-  /* EIN RETTUNGSMITTEL OHNE STANDORT LEERT DAS STANDORTFELD (Web 16.0.0,
-     E-S9-09). Bis dahin hatte jedes Rettungsmittel einen, und `bid > 0` traf
-     immer zu; die Zeile darunter gab es deshalb nicht. Jetzt gibt es
+  /* EIN RETTUNGSMITTEL OHNE STANDORT LEERT DAS STANDORTFELD. Nicht jedes
+     Rettungsmittel hat einen, deshalb die Zeile darunter. Deshalb gibt es
      Bergwacht, Veranstaltung und Sonstiges ohne Standort — und ohne dieses
      Leeren bliebe stehen, was vorher im Feld stand: bei einem frischen Tag
-     die VORBELEGUNG (DEF_BASE). Der Diensttag friere dann einen Standort ein,
-     den sein Rettungsmittel gar nicht hat, und niemand hätte ihn gewählt.
-     Wer trotzdem einen will, wählt ihn — sichtbar. Das eigene Standortfeld
-     des Tages kommt mit AP6 (E-S9-10). */
+     die VORBELEGUNG (DEF_BASE). Der Diensttag friere dann einen Standort
+     ein, den sein Rettungsmittel gar nicht hat, und niemand hätte ihn
+     gewählt. Wer trotzdem einen will, wählt ihn — sichtbar. Das eigene
+     Standortfeld des Tages kommt mit AP6.
+     */
   if (veh.value !== '') { base.value = ''; }
 }
 
-/* ---- DIE ROLLEN ERSCHEINEN SOFORT (S9/AP6, E-S9-11) ---------------------
+/* ---- DIE ROLLEN ERSCHEINEN SOFORT ---------------------
  *
- * Bis Web 18.0.0 entstanden die Besatzungsfelder ausschliesslich aus der
- * Tagesantwort, also aus dem eingefrorenen `day_crew`. Wer hier ein anderes
- * Rettungsmittel waehlte, sah weiter die Rollen des alten — und bekam die
- * neuen erst nach dem Speichern zu Gesicht. Das kostete ZWEI Speichervorgaenge
- * fuer eine Handlung, und dazwischen zeigte das Formular etwas anderes an, als
- * darueber ausgewaehlt war.
+ * Wer hier ein anderes Rettungsmittel waehlt, sieht gleich dessen Rollen.
+ * Kaemen sie erst nach dem Speichern, kostete das ZWEI Speichervorgaenge fuer
+ * eine Handlung, und dazwischen zeigte das Formular etwas anderes an, als
+ * darueber ausgewaehlt ist.
  *
  * `api/day.php?vorschau=` beantwortet dieselbe Frage fuer eine noch nicht
  * gespeicherte Wahl und schreibt nichts. Eingefroren wird weiterhin erst beim
- * Speichern (`dt_zuordnen()`, E8).
+ * Speichern (`dt_zuordnen()`).
  *
  * GETIPPTE NAMEN BLEIBEN, wo die Rolle bleibt. Wer „Pilot 1" ausgefuellt hat
  * und dann das Rettungsmittel wechselt, verliert den Namen nicht, solange das
  * neue dieselbe Rolle fuehrt. Fuer Rollen, die es dort nicht gibt, verschwindet
  * das Feld — und der Name mit ihm; genau das tut auch `dt_zuordnen()` beim
- * Speichern, seit jeher. Ohne dieses Uebernehmen waere jede versehentliche
+ * Speichern. Ohne dieses Uebernehmen waere jede versehentliche
  * Auswahl ein Datenverlust.
  *
  * EINE ANTWORT, DIE ZU SPAET KOMMT, WIRD VERWORFEN. Zwei schnelle Wechsel
@@ -1487,7 +1451,7 @@ function vehicleBaseSync(){
  * WOZU EINE ZWEITE QUELLE. Die Vorschau kennt nur, was gerade im Formular
  * steht, und das Formular zeichnet nur die Rollen des GEWAEHLTEN
  * Rettungsmittels. `day_crew` haelt aber auch Namen von Rollen, die dieses
- * Rettungsmittel nicht fuehrt — `dt_zuordnen()` loescht seit jeher nur LEERE
+ * Rettungsmittel nicht fuehrt — `dt_zuordnen()` loescht nur LEERE
  * Zeilen. Ohne diese Merkliste rendert die Vorschau ein LEERES Feld fuer eine
  * Rolle, die gespeichert einen Namen hat, und das Speichern schreibt die Leere
  * zurueck: stiller Verlust.
@@ -1520,11 +1484,11 @@ async function rollenVorschau(){
 
   let p;
   if (veh.value === 'adhoc') {
-    /* Ein Rettungsmittel nur für den Tag führt die Rollen seiner Betriebsart
-       (Nr. 169, E-P5c-47). Ohne gewählte Art gibt es keinen Satz — dann kein
-       Feld, sondern der Satz, was fehlt. Die Vorlagen hängen am Standort, und
-       der ist hier das Feld des Tagesfahrzeugs: nur ein Treffer aus der Liste
-       trägt eine Kennung, Freitext bekommt keine Vorschläge. */
+    /* Ein Rettungsmittel nur für den Tag führt die Rollen seiner Betriebsart.
+       Ohne gewählte Art gibt es keinen Satz — dann kein Feld, sondern der
+       Satz, was fehlt. Die Vorlagen hängen am Standort, und der ist hier das
+       Feld des Tagesfahrzeugs: nur ein Treffer aus der Liste trägt eine
+       Kennung, Freitext bekommt keine Vorschläge. */
     const art = document.querySelector('#adhocfelder .vehkind-radio:checked');
     if (!art) {
       vorschauLauf++;
@@ -1558,7 +1522,7 @@ async function rollenVorschau(){
   }
 }
 
-/* ---- „ANDERES RETTUNGSMITTEL" (S9/AP6, E-S9-10) -------------------------
+/* ---- „ANDERES RETTUNGSMITTEL" -------------------------
  *
  * Die drei Felder klappen auf, wenn der letzte Eintrag der Auswahl gewählt
  * ist, und die Betriebsart folgt dem Typ — nach denselben Regeln wie im
@@ -1580,9 +1544,7 @@ function adhocAnpassen(){
      Sonst stünden zwei Felder „Standort" untereinander: das Auswahlfeld des
      Diensttags und das des Tagesfahrzeugs. Nur das zweite wirkt — der Weg
      `adhoc` schickt `base_id` gar nicht mit —, und ein Feld, das man bedienen
-     kann, ohne dass etwas geschieht, ist genau das leere Versprechen, das
-     Web 18.0.0 an anderer Stelle weggenommen hat. Gefunden am Bild des
-     Bilderlaufs (S9/AP6), nicht von einer Zahl. */
+     kann, ohne dass etwas geschieht, ist ein leeres Versprechen. */
   document.getElementById('basefeld').hidden = an;
   if (!an) { return; }
 
@@ -1615,7 +1577,7 @@ function adhocStandortListe(){
       feld.dispatchEvent(new Event('input', { bubbles: true }));
       kennung.value = e.kennung || '';
       feld.focus();
-      /* Die Vorlagen der Besatzung hängen am Standort (E15, Nr. 169). */
+      /* Die Vorlagen der Besatzung hängen am Standort. */
       rollenVorschau();
     }
   });
@@ -1636,18 +1598,19 @@ function adhocStandortListe(){
       .map(b => ({ haupt: b.name, symbol: 'standort', art: 'vorlage',
                    wert: b.name, kennung: String(b.id) }));
     if (!treffer.length) { steuer.verstecke(); return; }
-    /* MIT GRUPPENZEILE: Sie sagt, woher die Namen kommen — und damit, dass ein
-       Ort daneben erlaubt ist. Ohne sie sähe die Liste wie eine geschlossene
-       Auswahl aus, und genau das ist dieses Feld nicht (M-S9-03). */
+    /* MIT GRUPPENZEILE: Sie sagt, woher die Namen kommen — und damit, dass
+       ein Ort daneben erlaubt ist. Ohne sie sähe die Liste wie eine
+       geschlossene Auswahl aus, und genau das ist dieses Feld nicht. */
     steuer.zeige([{ titel: 'Standorte', eintraege: treffer }], feld.value.trim());
   });
 }
 
-/* Lesezustand der Diensttag-Daten (E-P3-31): Standort, Rettungsmittel,
-   Besatzung, Notizen — die EINGEFRORENEN Bezeichnungen aus dem Diensttag
-   (E8), nie die heutigen Stammdaten. Mobil entfallen Standort und
-   Rettungsmittel: Sie stehen dort schon in der Unterzeile des Titels
-   (Mockup 02). Leere Felder erscheinen nicht (E-P3-33 sinngemaess). */
+/* Lesezustand der Diensttag-Daten: Standort, Rettungsmittel,
+   Besatzung, Notizen — die EINGEFRORENEN Bezeichnungen aus dem
+   Diensttag, nie die heutigen Stammdaten. Mobil entfallen
+   Standort und Rettungsmittel: Sie stehen dort schon in der
+   Unterzeile des Titels. Leere Felder erscheinen
+   nicht . */
 function zeigeTagLese(meta){
   const lese = document.getElementById('taglese');
   const zeilen = [];
@@ -1672,8 +1635,8 @@ function zeigeTagLese(meta){
       + '<dd class="tag-lese-leer">Noch keine Angaben — über „Bearbeiten" nachtragen.</dd></div>';
 }
 
-/* „Bearbeiten" klappt dasselbe Formular in der Karte auf (E-P3-31); der
-   zweite Klick — oder Speichern — klappt zurueck in den Lesezustand. */
+/* „Bearbeiten" klappt dasselbe Formular in der Karte auf; der zweite
+   Klick — oder Speichern — klappt zurueck in den Lesezustand. */
 function tagdatenBearbeiten(auf){
   const form = document.getElementById('dayform');
   const lese = document.getElementById('taglese');
@@ -1704,8 +1667,8 @@ async function init(){
     adhocAnpassen();
     rollenVorschau();
   });
-  /* Der Typ kann die Betriebsart festlegen — und die Art bestimmt die Rollen
-     (Nr. 169). Deshalb erst anpassen, dann fragen. */
+  /* Der Typ kann die Betriebsart festlegen — und die Art bestimmt die
+     Rollen. Deshalb erst anpassen, dann fragen. */
   document.getElementById('adhoc-typ').addEventListener('change', () => {
     adhocAnpassen();
     rollenVorschau();
@@ -1714,7 +1677,7 @@ async function init(){
     r.addEventListener('change', rollenVorschau);
   });
   adhocStandortListe();
-  /* Auch am Standort: Die VORLAGEN haengen an ihm (E15), nicht am
+  /* Auch am Standort: Die VORLAGEN haengen an ihm, nicht am
      Rettungsmittel. Wer den Standort von Hand wechselt, bekommt die Namen des
      neuen angeboten. */
   document.getElementById('basesel').addEventListener('change', rollenVorschau);
@@ -1738,8 +1701,8 @@ async function init(){
     EdSchnitt.gpxStarten(currentDayId, EdFormat.tag(currentDay));
   });
   /* Ein Sprung auf `#ruheliste` innerhalb der Seite laedt nicht neu — er
-     oeffnet die Karte wie beim Laden (dieselbe Lehre wie die Wahlkarten,
-     E-OF-70 (5)). */
+     oeffnet die Karte wie beim Laden (dieselbe Lehre wie die
+     Wahlkarten). */
   window.addEventListener('hashchange', () => {
     if (location.hash === '#ruheliste') { schneidenAuf(); }
   });
@@ -1773,11 +1736,11 @@ async function init(){
     ev.preventDefault();
     if (!currentDayId) return;
     const f = ev.target;
-    /* „ANDERES RETTUNGSMITTEL" GEHT ALS EIGENES FELD, NICHT ALS KENNUNG
-       (S9/AP6, E-S9-10). `vehicle_id` bleibt dann leer — es gibt keinen
-       Stammdatensatz, auf den sie zeigen könnte —, und `adhoc` trägt, was der
-       Tag einfrieren soll. Die Prüfung läuft auf dem Server über
-       `pruef_tagesrettungsmittel()`; hier steht keine zweite Fassung davon. */
+    /* „ANDERES RETTUNGSMITTEL" GEHT ALS EIGENES FELD, NICHT ALS KENNUNG.
+       `vehicle_id` bleibt dann leer — es gibt keinen Stammdatensatz, auf den
+       sie zeigen könnte —, und `adhoc` trägt, was der Tag einfrieren soll.
+       Die Prüfung läuft auf dem Server über `pruef_tagesrettungsmittel()`;
+       hier steht keine zweite Fassung davon. */
     const adhocAn = f.elements['vehicle_id'].value === 'adhoc';
     const body = { day_id: currentDayId,
       vehicle_id: adhocAn ? null : (f.elements['vehicle_id'].value || null),
@@ -1810,14 +1773,12 @@ async function init(){
     } else {
       /* Den GRUND zeigen, nicht nur "Fehler".
        * Der wichtigste Fall ist ein Diensttag im Papierkorb: Die Angaben
-       * wurden dann NICHT gespeichert, und das muss dastehen — vorher
-       * meldete diese Stelle Erfolg für einen Vorgang, der nichts tat.
-       * Den Satz baut jetzt EdApi (Schritt 15 AP8b). Hier landet seit dem
-       * Umbau AUCH der Netzabbruch: Er kommt als ok:false mit status:0
+       * wurden dann NICHT gespeichert, und das muss dastehen.
+       * Den Satz baut EdApi. Hier landet AUCH der Netzabbruch: Er kommt als ok:false mit status:0
        * zurueck, statt als unbehandelte Ablehnung zu enden und
        * #savestate auf "Speichern..." stehen zu lassen. */
       let grund = a.meldung;
-      /* Die Prüfschicht meldet je FELD (S9/AP6). Ihre Sätze sind die
+      /* Die Prüfschicht meldet je FELD. Ihre Sätze sind die
          gleichen, die das Stammdatenformular zeigt — sie zu einem einzigen
          Satz zusammenzufassen hiesse, die Arbeit der Prüfschicht
          wegzuwerfen. Diese Antwort (422, error 'adhoc') traegt KEIN Feld

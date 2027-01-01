@@ -178,10 +178,10 @@ try {
   const devId = 'dev-ortsdaten', devKey = randomBytes(24).toString('hex');
   php(`db()->prepare("INSERT INTO devices (user_id, device_id, api_key_hash, label, active, geraet_art, geraet_modell)
        VALUES (?,?,?,?,1,'uhr','fēnix 6 Pro')")->execute([${id}, '${devId}', geraet_schluessel_hash('${devKey}'), 'Ortsdatenprobe']);`);
-  /* SEIT WEB 26.0.0 NUR FASSUNG 2 (Stichtag, 06e): festes Probegerät aus
-     `huelle/geraet.php`, am Server bestätigt, im Gerätebuch eingetragen —
-     ohne Nebenwirkung über `EdKeyGuard` (`ensureContentKey()` stieße
-     Kontopaar und Rückweg ein zweites Mal an). */
+  /* NUR FASSUNG 2: festes Probegerät aus `huelle/geraet.php`, am Server
+     bestätigt, im Gerätebuch eingetragen — ohne Nebenwirkung über
+     `EdKeyGuard` (`ensureContentKey()` stieße Kontopaar und Rückweg ein
+     zweites Mal an). */
   const spkB64 = execFileSync('php', ['-r', 'require "server/db.php"; require_once "tools/proben/huelle/geraet.php"; '
     + `gh_probe_herkunft(db(), ${id}, '${devId}'); echo base64_encode(gh_probe_geraet()["sec1"]);`],
     { cwd: WURZEL, encoding: 'utf8' }).trim();
@@ -215,9 +215,8 @@ try {
   await s.goto(`${BASIS}/suche.php`, { waitUntil: 'networkidle' });
   const r = await s.evaluate(async ([mid, dayId]) => {
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
-    /* SEIT WEB 26.0.0 FASSUNG 2 (Stichtag, 06e): geöffnet mit dem Leser der
-       Ansicht, der das Gerät aus dem Gerätebuch kennt; innen der Kopf, dann
-       die Nutzlast wie bisher. */
+    /* FASSUNG 2: geöffnet mit dem Leser der Ansicht, der das Gerät aus dem
+       Gerätebuch kennt; innen der Kopf, dann die Nutzlast. */
     const k = { priv: await EdKontopaar.privat(ck), pub: EdKontopaar.oeffentlich(), ck: ck };
     const ls = await EdHuelle2.leser(k, await (await EdStandbuch.seitenbuch(ck)).geraete(), true);
     const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
@@ -348,9 +347,9 @@ try {
     const m = await (await fetch('api/mission.php?id=' + mid)).json();
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
     await EdOrtsdaten.fuerAnsicht(m, ck);
-    /* Ohne Sekunden: Das Formular rechnet in ganzen Minuten (wie seit jeher),
-     * die Probe sendet drei Phasen in derselben Minute. Verglichen werden
-     * Nummer, Ort und Reanimation. */
+    /* Ohne Sekunden: Das Formular rechnet in ganzen Minuten die Probe
+     * sendet drei Phasen in derselben Minute. Verglichen werden Nummer,
+     * Ort und Reanimation. */
     return { phasen: m.phases.map(p => [p.phase, p.lat, p.lon]), rea: m.resus };
   }, mid);
   await s.goto(`${BASIS}/einsatz_form.php?id=${mid}`, { waitUntil: 'networkidle' });
@@ -371,9 +370,9 @@ try {
     const m = await (await fetch('api/mission.php?id=' + mid)).json();
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
     await EdOrtsdaten.fuerAnsicht(m, ck);
-    /* Ohne Sekunden: Das Formular rechnet in ganzen Minuten (wie seit jeher),
-     * die Probe sendet drei Phasen in derselben Minute. Verglichen werden
-     * Nummer, Ort und Reanimation. */
+    /* Ohne Sekunden: Das Formular rechnet in ganzen Minuten die Probe
+     * sendet drei Phasen in derselben Minute. Verglichen werden Nummer,
+     * Ort und Reanimation. */
     return { phasen: m.phases.map(p => [p.phase, p.lat, p.lon]), rea: m.resus };
   }, mid);
   pruefe(JSON.stringify(nachherOrt) === JSON.stringify(vorherOrt),
@@ -430,10 +429,10 @@ try {
          && rea11 && rea11[0] && rea11[0][0].time === '10:05',
          '11 Nachtrag: Reanimation in der Hülle, keine Klartextzeile', JSON.stringify({ n11, rea: rea11 }).slice(0, 80));
 
-  /* 12 — Transportziel und Ortshöhe im Blob. Phase 5 auf die
-   * Minute von Phase 4 (früher läge sie nach der Mitternachtsregel am
-   * Folgetag); erwartet ist die Höhe des zeitlich nächsten gesendeten Punkts,
-   * gerechnet wie `compute_site_elevation()`. */
+  /* 12 — Transportziel und Ortshöhe im Blob. Phase 5 auf die Minute
+   * von Phase 4 (davor läge sie nach der Mitternachtsregel am
+   * Folgetag); erwartet ist die Höhe des zeitlich nächsten gesendeten
+   * Punkts, gerechnet wie `compute_site_elevation()`. */
   const ts5 = Math.floor((jetzt + 90) / 60) * 60;
   const hhmm5 = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit',
     minute: '2-digit', hour12: false }).format(new Date(ts5 * 1000));
@@ -442,8 +441,8 @@ try {
   await s.goto(`${BASIS}/einsatz_form.php?id=${mid}`, { waitUntil: 'networkidle' });
   await s.waitForFunction(() => typeof PAT_CK !== 'undefined' && PAT_CK, null, { timeout: 30000 }).catch(() => null);
   await s.evaluate((hhmm) => {
-    /* Segmentwahl seit Web 24.8.0 (E-OF-33): das Radiofeld klicken, nur
-       wenn es noch nicht gewaehlt ist. */
+    /* Segmentwahl: das Radiofeld klicken, nur wenn es noch nicht
+       gewaehlt ist. */
     { const r = document.querySelector('input[name="f_transport_mode"][value="air"]');
       if (!r.checked) { r.click(); } }  // ein zweiter Klick waehlte ab
     ORTSFELD_PAT.transport_dest.steuer.setzen({ addr: 'Klinikum Probe', lat: 47.8, lon: 10.2 });
@@ -470,7 +469,7 @@ try {
   const blob12 = await s.evaluate(async (mid) => {
     const m = await (await fetch('api/mission.php?id=' + mid)).json();
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
-    /* Über das Standbuch: seit Web 25.0.0 ist der Block `edk2:` (KA-14). */
+    /* Über das Standbuch: der Block ist `edk2:`. */
     return JSON.parse(await EdStandbuch.patOeffnen(ck, m.pat_blob, m.client_ref));
   }, mid);
   pruefe(Object.values(spalten12).every(v => v === null), '12 Transportziel, Koordinate, Höhe: keine Klartextspalten',
@@ -487,8 +486,8 @@ try {
   await s.waitForFunction(() => typeof PAT_CK !== 'undefined' && PAT_CK
     && document.getElementById('f_transport_dest_addr').value !== '', null, { timeout: 30000 }).catch(() => null);
   await s.evaluate(() => {
-    /* Segmentwahl seit Web 24.8.0 (E-OF-33): das Radiofeld klicken, nur
-       wenn es noch nicht gewaehlt ist. */
+    /* Segmentwahl: das Radiofeld klicken, nur wenn es noch nicht
+       gewaehlt ist. */
     { const r = document.querySelector('input[name="f_transport_mode"][value="ambulant"]');
       if (!r.checked) { r.click(); } }  // ein zweiter Klick waehlte ab
   });
@@ -498,7 +497,7 @@ try {
   const amb12 = await s.evaluate(async (mid) => {
     const m = await (await fetch('api/mission.php?id=' + mid)).json();
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
-    /* Über das Standbuch: seit Web 25.0.0 ist der Block `edk2:` (KA-14). */
+    /* Über das Standbuch: der Block ist `edk2:`. */
     return JSON.parse(await EdStandbuch.patOeffnen(ck, m.pat_blob, m.client_ref));
   }, mid);
   pruefe(!amb12.transport_dest && amb12.ortshoehe === hoeheSoll, '12 „ambulant": kein Ziel im Blob, Höhe bleibt',
@@ -517,10 +516,9 @@ try {
     WHERE owner_type = 'rest' AND owner_id = ${rid2} ORDER BY seq_from")->fetchAll(PDO::FETCH_NUM));`);
   const segVorher = stand13();
   const tagAuf = async () => {
-    /* `#ruheliste` oeffnet die Karte „Ruhesegmente" (seit Web 24.8.0 nur
-       noch auf Abruf, E-OF-05). Bei genau einem Segment klappt die Seite
-       den Bereich selbst auf — dann nicht noch einmal klicken, das schloesse
-       ihn wieder. */
+    /* `#ruheliste` oeffnet die Karte „Ruhesegmente" (nur auf Abruf). Bei
+       genau einem Segment klappt die Seite den Bereich selbst auf — dann
+       nicht noch einmal klicken, das schloesse ihn wieder. */
     await s.goto(`${BASIS}/index.php?d=${dayId}#ruheliste`, { waitUntil: 'networkidle' });
     if (!(await s.locator(`#s-beg-${rid2}`).isVisible())) {
       await s.click(`.zeile-knoepfe [data-schnitt-auf="${rid2}"]`);
@@ -545,7 +543,7 @@ try {
   const e13 = await s.evaluate(() => (typeof M !== 'undefined' && M.spur_punkte) ? M.spur_punkte.length : -1);
   pruefe(e13 === soll13, '13 geschnittener Einsatz zeigt seine Spur', `${e13} Punkte`);
   /* `#ruheliste`: „Schnitt zurücknehmen" steht in der Karte „Ruhesegmente",
-     und die ist seit Web 24.8.0 nur auf Abruf offen. */
+     und die ist nur auf Abruf offen. */
   await s.goto(`${BASIS}/index.php?d=${dayId}#ruheliste`, { waitUntil: 'networkidle' });
   await s.waitForFunction((r) => (typeof dayRest !== 'undefined') && dayRest.some(x => x.id === r && x.track.length),
                           rid2, { timeout: 30000 }).catch(() => null);
@@ -607,8 +605,8 @@ try {
   await s.goto(`${BASIS}/einsatz_form.php?id=${mid}`, { waitUntil: 'networkidle' });
   await s.waitForFunction(() => typeof PAT_CK !== 'undefined' && PAT_CK, null, { timeout: 30000 }).catch(() => null);
   await s.evaluate(() => {
-    /* Segmentwahl seit Web 24.8.0 (E-OF-33): das Radiofeld klicken, nur
-       wenn es noch nicht gewaehlt ist. */
+    /* Segmentwahl: das Radiofeld klicken, nur wenn es noch nicht
+       gewaehlt ist. */
     { const r = document.querySelector('input[name="f_transport_mode"][value="air"]');
       if (!r.checked) { r.click(); } }  // ein zweiter Klick waehlte ab
     ORTSFELD_PAT.transport_dest.steuer.setzen({ addr: 'Klinikum Probe', lat: 47.8, lon: 10.2 });
@@ -627,7 +625,7 @@ try {
     }
   };
   const exportieren = async (pers) => {
-    /* Seit Web 24.5 erst die Wahlkarte „Liste ausgeben" (E-OF-26). */
+    /* Erst die Wahlkarte „Liste ausgeben". */
     await s.goto(`${BASIS}/import.php#exportform`, { waitUntil: 'networkidle' });
     await setze('input[name="exp_zr"][value="all"]', true);
     await s.selectOption('#exp_fmt', 'b');
@@ -713,7 +711,7 @@ try {
       missions: [{ day: tag, started_local: '10:00', transport_dest: 'Klinikum X', dup: 'insert',
                    client_ref: 'imp-' + 'a'.repeat(24) }] });
     const ref = 'imp-' + 'b'.repeat(24);
-    /* Fassung 2 seit Web 25.0.0 (KA-14): Inhaltsschlüssel und Beginn mitgeben. */
+    /* Fassung 2: Inhaltsschlüssel und Beginn mitgeben. */
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
     const h = await EdOrtsdaten.einsatzVerschliessen({ fassung: 1, phasen: [{ phase: 2, t: 0, lat: null, lon: null }],
                                                       rea: [] }, ref, { ck: ck, start: 12345 });
@@ -728,12 +726,12 @@ try {
          && zahl15 === '0', '15 Klartext → 400 klartext, falsche Zeiten → 409 ortsdaten, nichts angelegt',
          JSON.stringify(k15) + ` · ${zahl15}`);
 
-  /* 15b  Import: ein Diensttag im Papierkorb neben einem aktiven und „overwrite" ohne Kennung. Frueher
-     sperrte EIN geloeschter Tag desselben Datums das ganze Datum — alle
-     Einsaetze unter `ohne_diensttag`, obwohl `check` den aktiven Tag eben
-     gemeldet hatte; und „overwrite" ohne `overwrite_id` legte einen Einsatz
-     mit ungepruefter Kennung an. Der geloeschte Tag wird von Hand angelegt
-     und am Ende wieder entfernt, ebenso der importierte Einsatz. */
+  /* 15b Import: ein Diensttag im Papierkorb neben einem aktiven und
+     „overwrite" ohne Kennung. EIN geloeschter Tag desselben Datums darf
+     nicht das ganze Datum sperren, und „overwrite" ohne `overwrite_id` darf
+     keinen Einsatz mit ungepruefter Kennung anlegen. Der geloeschte Tag
+     wird von Hand angelegt und am Ende wieder entfernt, ebenso der
+     importierte Einsatz. */
   php(`db()->prepare("INSERT INTO days (user_id, day, started_at, deleted_at) VALUES (?, ?, NOW(), NOW())")
        ->execute([${id}, '${tag}']);`);
   const refP = 'imp-' + 'c'.repeat(24);
@@ -780,8 +778,8 @@ try {
       .map(p => p.ts);
   }, mid);
   php(`require_once "server/spur_lib.php"; spur_zeit_verschieben(db(), 'mission', [${mid}], 3600);`);
-  /* Seit Web 26.0.0 (F-KA-129) belegt der Browser den Versatz im Standbuch —
-     hier von Hand, wie `assets/umdatieren.js` es nach dem Umdatieren tut. */
+  /* Der Browser belegt den Versatz im Standbuch — hier von Hand, wie
+     `assets/umdatieren.js` es nach dem Umdatieren tut. */
   const versatz = (dd) => s.evaluate(async ([mid, dd]) => {
     const m = await (await fetch('api/mission.php?id=' + mid)).json();
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
@@ -835,15 +833,15 @@ try {
   const huelleNach = php(`echo md5((string)db()->query("SELECT ort_huelle FROM missions WHERE id = ${mid}")->fetchColumn());`);
   pruefe(/einsatz_form\.php/.test(s.url()) && huelleVor === huelleNach && await s.locator('#ortfehler').count() === 1,
          '14 Formular mit verdorbener Hülle: Speichern gesperrt, Hülle unverändert', s.url().replace(BASIS, ''));
-  /* 16 — verworfene Werte beim Einspielen. Frueher
-   * sammelte der Server jede Beanstandung in `stats.rejected`,
-   * die Seite las das Feld nirgends, und die Meldung blieb blau — auch wenn
-   * eine abgewiesene Hülle Orte und Reanimation des Einsatzes mitnahm. Die
-   * Probe sichert über die Oberfläche, löscht `mid` endgültig und spielt
-   * die Datei zurück; dabei verlängert sie die Hülle dieses Einsatzes in der
-   * Anfrage um ein Byte. Das ist die Abnahme: orange Meldung mit
-   * dem Feld. Läuft NACH 14 — dort ist die Hülle schon gekippt, aber in der
-   * Länge heil, und die Prüfschicht prüft nur Form und Größe. */
+  /* 16 — verworfene Werte beim Einspielen. Jede Beanstandung aus
+   * `stats.rejected` muss die Seite zeigen, sonst bliebe die Meldung blau —
+   * auch wenn eine abgewiesene Hülle Orte und Reanimation des Einsatzes
+   * mitnimmt. Die Probe sichert über die Oberfläche, löscht `mid` endgültig
+   * und spielt die Datei zurück; dabei verlängert sie die Hülle dieses
+   * Einsatzes in der Anfrage um ein Byte. Das ist die Abnahme: orange
+   * Meldung mit dem Feld. Läuft NACH 14 — dort ist die Hülle schon gekippt,
+   * aber in der Länge heil, und die Prüfschicht prüft nur Form und Größe.
+   * */
   const BPW = 'ortsdatenprobe-backup-2026';
   await s.goto(`${BASIS}/einstellungen.php?t=backup`, { waitUntil: 'networkidle' });
   await s.fill('#bpw1', BPW);
@@ -884,7 +882,7 @@ try {
          '16 Einspielen mit verlängerter Hülle: Einsatz da, Hülle abgewiesen',
          `gelöscht ${weg16 === 0}, verlängert ${verlaengert}, Einsatz ${wieder16}, Hülle ${huelle16}`);
   pruefe(/meldung-warn/.test(ton16) && /Verworfen hat die Prüfung 1 Wert/.test(text16) && /ort_huelle/.test(text16),
-         '16 Meldung orange, nennt das Feld (Nr. 387)', text16.slice(text16.indexOf('ACHTUNG'), text16.indexOf('ACHTUNG') + 70));
+         '16 Meldung orange, nennt das Feld', text16.slice(text16.indexOf('ACHTUNG'), text16.indexOf('ACHTUNG') + 70));
   pruefe(fehler.length === 0, '   keine Skriptfehler in der Seite', fehler.join(' | ').slice(0, 80));
   await kontext.close();
 } catch (e) {

@@ -13,8 +13,8 @@ läuft, der sie ruft — einmal war das der Beweislauf gegen Produktiv,
 der nach 31 Sekunden an einem „ in `zustand.py` starb. Übersetzen kostet
 eine Sekunde und fängt alle.
 
-FRÜHER EIN SCHRITT IN STUFE 1, den der Prüfstand nie fuhr. Heute
-die zehnte Quelltextprüfung, im Läufer und im Tor mit derselben Datei.
+Sie ist die zehnte Quelltextprüfung, im Läufer und im Tor mit
+derselben Datei.
 
 WARNUNGEN SIND FEHLER. Eine ungültige Escape-Folge
 (`"\d"` statt `r"\d"`) übersetzt heute mit einer Warnung — unter Python 3.11
@@ -106,7 +106,7 @@ def selbstprobe():
         ('GEGENPROBE: eine Datei, die übersetzt', {'tools/a/gut.py': 'x = 1\n'}, 0),
         ('ein deutsches Schlusszeichen beendet die Zeichenkette',
          {'tools/a/gut.py': 'x = 1\n', 'tools/b/kaputt.py': 'f("Abfrage: „da" oder nicht")\n'}, 1),
-        ('eine ungültige Escape-Folge übersetzt nur mit Warnung (Nr. 318)',
+        ('eine ungültige Escape-Folge übersetzt nur mit Warnung',
          {'tools/a/gut.py': 'x = 1\n', 'tools/c/warnt.py': 'import re\nMUSTER = re.compile("\\d+")\n'}, 1),
         ('kein Python unter tools/ — gemessen wurde nichts', {'tools/a/LIESMICH.md': '# x\n'}, 2),
     ]

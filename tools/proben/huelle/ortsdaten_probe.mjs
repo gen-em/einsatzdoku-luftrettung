@@ -1,14 +1,14 @@
 /**
- * Die Ortsdaten der Einsatzansicht über den Rückweg (KA-10, E-KA-70, -88).
+ * Die Ortsdaten der Einsatzansicht über den Rückweg.
  *
  * Anlass: Nr. 563 — die Hüllenprobe (`probe.mjs`) lädt `ortsdaten.js` nicht;
  * Fortschreiben, Hinweis, Bestätigung und Befunde über `EdOrtsdaten` maß
  * niemand. Diese Probe fährt sie mit umgelegter Weiche (nur in dieser Seite)
  * gegen die Fälle `rueckweg` aus `vektoren-2.json`, Standbuch im Speicher.
- * Seit KA-14 dazu das gesammelte Fortschreiben beim Lesen und das
- * Fortschreiben vieler Einträge (F-KA-122, -124); seit KA-26 die Gegenlage
- * einer Einsatzhülle der Fassung 1 (`ohne-herkunft`).
- * Aufruf: node ortsdaten_probe.mjs [--motor chromium|firefox|webkit]
+ * Dazu das gesammelte Fortschreiben beim Lesen und das Fortschreiben vieler
+ * Einträge (F-KA-122, -124); die Gegenlage einer Einsatzhülle der Fassung 1
+ * (`ohne-herkunft`). Aufruf: node ortsdaten_probe.mjs [--motor
+ * chromium|firefox|webkit]
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -54,8 +54,8 @@ const erg = await s.evaluate(async ([v2, vi]) => {
   const fall = (n) => v2.rueckweg.einsaetze.find((f) => f.name === n);
   const M = (f) => ({ ort_huelle: f.huelle_b64, client_ref: f.client_ref, started_ts: f.started_ts });
   const standVon = async (b, ref) => { const e = await b.eintrag(ref); const a = {}; for (const f of ['o', 'k', 'a', 'f', 'u']) { if (e[f] != null) { a[f] = e[f]; } } return a; };
-  /* Das Fortschreiben beim Lesen läuft gesammelt (KA-14, F-KA-124):
-     `festschreiben()` schreibt, was wartet, und wartet darauf. */
+  /* Das Fortschreiben beim Lesen läuft gesammelt: `festschreiben()`
+     schreibt, was wartet, und wartet darauf. */
   const ruhe = async () => {
     if (buchJetzt && buchJetzt.festschreiben) { await buchJetzt.festschreiben(); }
     await new Promise((r) => setTimeout(r, 150));
@@ -144,8 +144,8 @@ const erg = await s.evaluate(async ([v2, vi]) => {
   tr.ablegen = ablegen;
   melde(gleich(await standVon(a, fh.client_ref), fh.stand), 'Übernehmen ohne Netz: Stand im Browser unverändert');
 
-  /* 7. Gesammelt fortschreiben (KA-14, F-KA-124): Ein Export liest Tausende
-     Hüllen; je Blatt EIN Schreiben, kein Konflikt, keiner geht verloren. */
+  /* 7. Gesammelt fortschreiben: Ein Export liest Tausende Hüllen; je Blatt
+     EIN Schreiben, kein Konflikt, keiner geht verloren. */
   tr = EdStandbuch.speicherTransport();
   a = await neu(tr);
   let abgelegt = 0, konflikte = 0;
@@ -164,7 +164,7 @@ const erg = await s.evaluate(async ([v2, vi]) => {
         + `${alle ? 'alle' : 'NICHT alle'} in der Abschrift`);
   tr.ablegen = ab7;
 
-  /* 8. Viele auf einmal, einer wirft: die übrigen stehen, er hat seinen Fehler (Einspielen, F-KA-122). */
+  /* 8. Viele auf einmal, einer wirft: die übrigen stehen, er hat seinen Fehler (Einspielen). */
   const r8 = await a.fortschreibenViele([
     { ref: 'viele-0', aendern: (e) => { e.x = [[1, 2]]; } },
     { ref: 'viele-1', aendern: () => { throw Object.assign(new Error('mit Absicht'), { grund: 'probe' }); } },
@@ -174,7 +174,7 @@ const erg = await s.evaluate(async ([v2, vi]) => {
         && gleich((await z8.eintrag('viele-0')).x, [[1, 2]]) && gleich(await z8.eintrag('viele-1'), {})
         && gleich((await z8.eintrag('viele-2')).x, [[3, 4]]),
         'fortschreibenViele: zwei geschrieben, der werfende mit seinem Fehler und ohne Eintrag');
-  /* 9. Fassung 1 (KA-07): Die Einsatzansicht öffnet keine Hülle ohne
+  /* 9. Fassung 1: Die Einsatzansicht öffnet keine Hülle ohne
      Herkunft mehr, und am Stand ändert sich nichts. */
   const f1 = v2.einsaetze.find((f) => f.name === 'fassung-1');
   tr = EdStandbuch.speicherTransport();

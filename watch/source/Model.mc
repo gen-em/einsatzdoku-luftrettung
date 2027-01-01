@@ -10,7 +10,7 @@ module Model {
     var day as Lang.String or Null = null;        // Betriebstag "YYYY-MM-DD"
     var phase as Lang.Number = 1;
 
-    // Dienstkennung (JSON-Vertrag 1.3). Sie entsteht bei
+    // Dienstkennung (JSON-Vertrag 2.1). Sie entsteht bei
     // "Einsatztag starten" und bleibt fuer ALLE Uploads dieses Dienstes
     // unveraendert — gleiches Muster wie client_ref, gleiche Idempotenz.
     //
@@ -117,14 +117,14 @@ module Model {
      * dort ein Array) und Uploader.mc (der Sendekoerper). Es waren die vier
      * letzten Meldungen der strengen Pruefung. */
     function save() as Void {
-        /* DER ZAEHLER DES LAUFENDEN EINSATZES (KG-09, E-KA-69): Hat sich
-         * sein Inhalt geaendert -- Phase, Koordinate, Reanimation --, bekommt
-         * er hier ein neues `z`, die Sekunde der Aenderung, und das z liegt
-         * im SELBEN Schreibvorgang wie die Aenderung. Erst beim Senden zu
-         * zaehlen hiesse: Ein lange nicht gesendeter Stand bekaeme einen
-         * jungen Zaehler und gewaenne gegen eine spaetere Aenderung am
-         * anderen Geraet. Scheitert das Zaehlen (Speicher), geht die
-         * Aufzeichnung vor: Das Senden zaehlt dann nach (Huelle2.einsatz). */
+        /* DER ZAEHLER DES LAUFENDEN EINSATZES: Hat sich sein Inhalt geaendert
+         * -- Phase, Koordinate, Reanimation --, bekommt er hier ein neues
+         * `z`, die Sekunde der Aenderung, und das z liegt im SELBEN
+         * Schreibvorgang wie die Aenderung. Erst beim Senden zu zaehlen
+         * hiesse: Ein lange nicht gesendeter Stand bekaeme einen jungen
+         * Zaehler und gewaenne gegen eine spaetere Aenderung am anderen
+         * Geraet. Scheitert das Zaehlen (Speicher), geht die Aufzeichnung
+         * vor: Das Senden zaehlt dann nach (Huelle2.einsatz). */
         var m = mission;
         if (m != null) {
             try { Huelle2.inhaltZaehlen(m, false, null); } catch (e) { }
@@ -213,8 +213,8 @@ module Model {
         setPhase(phase + 1);
     }
 
-    // Direktes Setzen (auch Schnellmenue): erneutes Setzen frueherer Phasen
-    // erzeugt schlicht einen weiteren Zeitstempel (keine Korrektur).
+    // Direktes Setzen (auch Schnellmenue): erneutes Setzen zurueckliegender
+    // Phasen erzeugt schlicht einen weiteren Zeitstempel (keine Korrektur).
     function setPhase(p as Lang.Number) as Void {
         if (p < 2 || p > 9) { return; }
         if (mission == null) { _startMission(); }    // Phase 2..9 ohne Einsatz -> Einsatz beginnt
@@ -272,8 +272,8 @@ module Model {
         m["asc"]  = Track.ascentM.toNumber();
         m["final"] = true;
         /* Der Abschluss aendert den Inhalt (`schluss`): neues z. Hier und
-         * nicht in save(), weil m ab der naechsten Zeile in pendingMissions
-         * steht, nicht mehr in `mission` (KG-09). */
+         * nicht in save(), weil m ab der naechsten Zeile in
+         * pendingMissions steht, nicht mehr in `mission`. */
         try { Huelle2.inhaltZaehlen(m, true, null); } catch (e) { }
         dayMissions += 1;                  // zaehlt erst mit bestaetigtem Ende
         Track.endMissionTrack();
@@ -334,7 +334,7 @@ module Model {
         // [typ, isoUTC, lokaleAnzeige]
         (cur["events"] as Lang.Array).add([type, Util.isoNow(), Util.localHHMM()]);
         // Keine Vibration hier: Cpr.buchen() waehlt das Muster, je nachdem,
-        // ob der Countdown neu startet (seit Uhr 4.5.0, E-KG-12).
+        // ob der Countdown neu startet.
         save();
     }
 

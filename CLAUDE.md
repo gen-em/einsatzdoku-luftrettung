@@ -34,9 +34,8 @@ Diese fünf Punkte sind kein Nachklapp, sondern Teil der Änderung:
 1. **`server/version.php` hochstufen.** Zählweise `Haupt.Neben.Korrektur`:
    Haupt = grundlegender Umbau (Datenmodell, Verschlüsselung, Migration — oder
    spürbar veränderte Wege durch die Anwendung), Neben = neue Funktionen und
-   Felder, Korrektur = Fehlerbehebung und Feinschliff. Der Kopfkommentar der
-   Datei erklärt zu jeder Hauptnummer, wofür sie steht — diese Erzählung
-   fortschreiben. Die Garmin-Uhr zählt getrennt in `watch/source/Const.mc`,
+   Felder, Korrektur = Fehlerbehebung und Feinschliff. Was eine
+   Fassung brachte, steht im Changelog und **nicht** in der Datei. Die Garmin-Uhr zählt getrennt in `watch/source/Const.mc`,
    die Android-Apps in `android/version.properties`. **Drei Zählungen, drei
    Auslieferungen** — eine Änderung, die nur `tools/` oder `docs/` anfasst,
    stuft keine davon hoch.
@@ -85,6 +84,14 @@ Diese fünf Punkte sind kein Nachklapp, sondern Teil der Änderung:
 
 Welches Dokument zu welcher Änderung gehört, steht in Abschnitt 9
 (Pflegepflichten).
+
+**Kommentare im Code: Grund ja, Nummer nein** (GV-09). Ein Kommentar sagt in
+der Gegenwart, warum eine Stelle so ist und was ohne sie bräche. Er erzählt
+nicht, was früher dort stand, und nennt keine Fassung, kein Paket, keinen
+Befund und keine Backlog-Nummer; das steht in der Git-Historie. Dasselbe gilt
+für Meldungen der Werkzeuge. **Ausnahme:** die Zeile „Anlass: Nr. …" eines
+Prüfmittels (Abschnitt 6, Grundsatz 5) und die Kennung, nach der die
+Bedienprobe ihre Wege auswählt (`paket:`, `punkt:`).
 
 ## 3. Deployment — Vorsicht
 
@@ -657,8 +664,7 @@ Vorsicht, sondern eine Eigenschaft der Anlage:
 - **Prüfarbeit.** Es gibt eine lokale Installation und einen Demo-Bestand.
   Zwei Agenten, die gleichzeitig Proben fahren, messen einander — und der
   Bilderlauf schreibt in einen Ausgabeordner, nicht in zwei.
-- **Erzählender Text.** `docs/CHANGELOG.md`, der Kopf von `server/version.php`
-  und das Konzept haben einen Ton (Abschnitt 2). Drei Agenten schreiben drei.
+- **Erzählender Text.** `docs/CHANGELOG.md` und das Konzept haben einen Ton (Abschnitt 2). Drei Agenten schreiben drei.
 
 Gut gefächert sind dagegen die **Messung** (lesend, ohne Nebenwirkung) und der
 **Umbau getrennter Dateien**. Fassen zwei Teilaufgaben dieselbe Datei an,

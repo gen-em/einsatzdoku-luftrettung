@@ -40,8 +40,8 @@ const ADMIN = 'admin@example.invalid', ADMIN_PW = 'pruefstandzugang2026';
  * Abschnitt 8b will nach dem Reset etwas zu LESEN haben. */
 const UMLAUF = 'umlauf-csv@example.invalid', UMLAUF_PW = 'umlaufpruefung2026';
 /* Der Wiederherstellungsschlüssel des Admin-Kontos. Er entsteht beim
- * Einrichten der Testinstallation (`lokal_einrichten.sh`) und
- * liegt seither in dieser Datei. OHNE IHN entfällt Abschnitt 8b — als
+ * Einrichten der Testinstallation (`lokal_einrichten.sh`) und liegt
+ * danach in dieser Datei. OHNE IHN entfällt Abschnitt 8b — als
  * *nicht gemessen, mit Grund*, nicht als roter Haken. */
 const RC_DATEI = process.env.ADMIN_RC || '/tmp/admin-rc.json';
 const NEU_PW = 'Neuanfangprobe!2026';
@@ -156,11 +156,11 @@ const text = () => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ')
 /** Nach dem Absenden des Passworts: warten, den Code-Schritt des
  * Zweitfaktors gehen und bei einem Fehlschlag ABBRECHEN.
  *
- * Hier stand `waitForURL(… !login.php)`. Seit dem Zweitfaktor steht die
- * Seite nach dem Passwort des Admin-Kontos WIEDER unter `login.php` und
- * fragt nach dem Code — das Warten liefe 120 Sekunden ins Leere. Und das
- * Einrichtungstor (`zweitfaktor.php`) hätte es durchgelassen, obwohl von
- * dort keine Seite erreichbar ist, die dieser Lauf messen will.
+ * `waitForURL(… !login.php)` genügt nicht. Seit dem Zweitfaktor steht
+ * die Seite nach dem Passwort des Admin-Kontos WIEDER unter `login.php`
+ * und fragt nach dem Code — das Warten liefe 120 Sekunden ins Leere. Und
+ * das Einrichtungstor (`zweitfaktor.php`) hätte es durchgelassen, obwohl
+ * von dort keine Seite erreichbar ist, die dieser Lauf messen will.
  * `nachDemPasswort()` (motor.mjs) kennt beide.
  *
  * ES WIRFT, WIE VORHER DIE ZEITGRENZE. Ein Fehlschlag soll den Lauf beenden
@@ -296,9 +296,9 @@ try {
          new RegExp('Kennung ' + kennung).test(blatt), true);
   /* DIE EINE STELLE, AN DER DER WERT STEHEN MUSS — in Vierergruppen.
    *
-   * JE GRUPPE EIN ELEMENT (`.blatt-druck-gruppe`, mit Nummer
-   * darüber). Früher stand der Wert als ein Absatz mit Leerzeichen
-   * (`.blatt-wert`), und der Seitentext enthielt ihn am Stück. Jetzt steht
+   * JE GRUPPE EIN ELEMENT (`.blatt-druck-gruppe`, mit Nummer darüber).
+   * Der Wert steht nicht als ein Absatz mit Leerzeichen (`.blatt-wert`);
+   * der Seitentext enthält ihn deshalb nicht am Stück. Deshalb steht
    * zwischen den Gruppen ein Zeilenwechsel des Seitentexts; gelesen wird
    * deshalb die Kachel des Anteils, Gruppe für Gruppe. */
   const gruppiert = (anteilEcht.match(/..../g) || []).join(' ');
@@ -323,9 +323,8 @@ try {
   await oeffne('/betrieb_schluesselblatt.php');
   const druck = await p.evaluate(() => {
     /* JE WERT EINE KACHEL MIT SECHZEHN GRUPPEN (`.blatt-druck`).
-     * Früher wurde hier ein Absatz `.blatt-wert` Gruppe für Gruppe über
-     * Textbereiche vermessen. Jetzt ist jede Gruppe ein eigenes Element;
-     * zerschnitten ist eine Gruppe, deren TEXT auf zwei Zeilen liegt. */
+     * Deshalb ist jede Gruppe ein eigenes Element; zerschnitten ist
+     * eine Gruppe, deren TEXT auf zwei Zeilen liegt. */
     const kacheln = [...document.querySelectorAll('.blatt-kachel')];
     if (!kacheln.length) { return { da: false }; }
     let zerschnitten = 0, gruppenMin = Infinity;
@@ -505,14 +504,14 @@ try {
    * ihm der Wiederherstellungsschlüssel bekannt ist. */
   const rcDa = existsSync(RC_DATEI);
   let ckVorher = null, probe = null;
-  const PROBETEXT = 'Probeblock des Betriebslaufs — S10/AP3';
+  const PROBETEXT = 'Probeblock des Betriebslaufs';
   if (rcDa) {
     spawnSync('python3', [WURZEL + '/tools/proben/anteil/huelle_stellen.py',
                           ADMIN, ADMIN_PW, 'edka2'], { encoding: 'utf8' });
     const tabV = await tabAnmelden(ADMIN, ADMIN_PW);
     /* EIN ECHTER CHIFFRETEXT, gebaut mit demselben `EdInhalt.schreiben()`, das
-     * jeden `pat_blob` baut (bis KA-07 `EdCrypto.encrypt()`). Nach dem Reset wird er wieder geöffnet — das
-     * ist die Zusage „kein Datenverlust", als Zahl statt als Satz. */
+     * jeden `pat_blob` baut. Nach dem Reset wird er wieder geöffnet — das ist
+     * die Zusage „kein Datenverlust", als Zahl statt als Satz. */
     const v = await tabV.evaluate(async (txt) => {
       const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
       if (!ck) { return null; }
@@ -570,9 +569,8 @@ try {
    *      Chiffretext geht wieder auf. Ein Reset, der die Daten verliert,
    *      gelingt auch. */
   if (!rcDa || ckVorher === null) {
-    /* NICHT GEMESSEN IST NICHT ERFUELLT. Frueher stand hier nur ein
-     * `console.log`, und die
-     * Schlusszeile meldete dann „40 von 40 erfüllt, 0 offen" — eine Zahl, die
+    /* NICHT GEMESSEN IST NICHT ERFUELLT. Nur ein `console.log` ließe die
+     * Schlusszeile „40 von 40 erfüllt, 0 offen" melden — eine Zahl, die
      * grün aussieht und zehn Erwartungen verschweigt. Der Zähler trägt sie
      * jetzt bis in die Schlusszeile, wie es `umstellungslauf.mjs` tut. */
     nichtGemessen += 10;

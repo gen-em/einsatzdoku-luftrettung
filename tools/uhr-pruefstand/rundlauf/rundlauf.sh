@@ -17,55 +17,48 @@
 #      START bestaetigen
 #   4. warten, bis beide Pakete angekommen sind, dann pruefen.php
 #
-# KOPPELN IMMER MIT VERGLEICHSWERT (seit Uhr 6.0.0, KA-22): Seit Web 26.0.0
-# weist pair.php ein `start` ohne Geraeteschluessel ab, und der Eingang nimmt
-# keine Fassung 1 mehr an. Jede Art koppelt deshalb wie die Webseite
-# (koppeln2: N_b setzen, Wert gegen die Referenz, "Wert stimmt") und sendet
-# Fassung 2. Bis Uhr 5.1.0 koppelten die Arten --nachholen, --reaktivieren,
-# --neukoppeln und --fremdkonto die Uhr ohne Geraeteschluessel und massen
-# Fassung 1 (E-KG-36).
+# KOPPELN IMMER MIT VERGLEICHSWERT: pair.php weist ein `start` ohne
+# Geraeteschluessel ab, und der Eingang nimmt keine Fassung 1 an. Jede Art
+# koppelt deshalb wie die Webseite (koppeln2: N_b setzen, Wert gegen die
+# Referenz, "Wert stimmt") und sendet Fassung 2.
 #
-# ZWEITE ART: --nachholen. Das Demo-Konto steht beim
-# Koppeln OHNE oeffentlichen Schluessel da (die Spalte wird fuer diesen
-# Augenblick geleert und danach — auch bei Abbruch — zurueckgeschrieben). Die
-# Uhr bekommt N_b ohne Kontoschluessel, sagt „Konto ohne Schlüssel", sagt
-# Nein und koppelt nicht; nichts kommt an. Dann steht der Schluessel wieder,
-# START halten koppelt neu, und erst danach gehen die Pakete. Bis Uhr 5.1.0
-# koppelte sie ohne Schluessel und holte ihn nach.
+# ZWEITE ART: --nachholen. Das Demo-Konto steht beim Koppeln OHNE
+# oeffentlichen Schluessel da (die Spalte wird fuer diesen Augenblick
+# geleert und danach — auch bei Abbruch — zurueckgeschrieben). Die Uhr
+# bekommt N_b ohne Kontoschluessel, sagt „Konto ohne Schlüssel", sagt Nein
+# und koppelt nicht; nichts kommt an. Dann steht der Schluessel wieder,
+# START halten koppelt neu, und erst danach gehen die Pakete.
 #
-# DRITTE ART: --schrumpfen. Zwei geparkte Pakete
-# vor dem Einsatz; waehrend seiner letzten Anfrage verwirft die Prueffassung
-# alle geparkten (Haken in der Kopie von Uploader.mc, Rundlauf.mc). Danach
-# muss die Konsole "liste=0 spuren=0" melden und keinen Absturz. Bis 4.0.0
-# entfernte die Antwort den Eintrag ueber einen veralteten Listenplatz und
-# brach ab.
+# DRITTE ART: --schrumpfen. Zwei geparkte Pakete vor dem Einsatz; waehrend
+# seiner letzten Anfrage verwirft die Prueffassung alle geparkten (Haken
+# in der Kopie von Uploader.mc, Rundlauf.mc). Danach muss die Konsole
+# "liste=0 spuren=0" melden und keinen Absturz. Ueber einen veralteten
+# Listenplatz zu entfernen braeche ab.
 #
 # VIERTE ART: --reaktivieren (Anlass: Nr. 431). Gekoppelt; die Prueffassung
 # haelt das Senden 30 s an (Rundlauf.halten()), und in der Zeit wird das
 # Geraet in der Datenbank deaktiviert. Der Upload bekommt 403
 # `device_disabled`, die Sync-Seite sagt "Gerät im Web deaktiviert" und es
-# kommt nichts an. Das Geraet wird wieder aktiviert — und
-# es kommt WEITER nichts an, weil die Marke im Speicher liegt. Erst das
-# erneute Oeffnen der Sync-Seite fragt einmal nach, und dann gehen die
-# Pakete. Bis Uhr 4.1.1 halfen nur ein Neustart der App
-# oder ein neues Koppeln (und das sperrte der Rueckstand). Bis Uhr 5.1.0
-# koppelte diese Art ohne Schluessel, und START halten holte ihn gegen das
-# deaktivierte Geraet (403); eine Uhr ohne Schluessel nach der Kopplung gibt
-# es mit dem Vergleichswert nicht mehr.
+# kommt nichts an. Das Geraet wird wieder aktiviert — und es kommt WEITER
+# nichts an, weil die Marke im Speicher liegt. Erst das erneute Oeffnen der
+# Sync-Seite fragt einmal nach, und dann gehen die Pakete. Sonst huelfen
+# nur ein Neustart der App oder ein neues Koppeln (und das sperrte der
+# Rueckstand). Bis Uhr 5.1.0 koppelte diese Art ohne Schluessel, und START
+# halten holte ihn gegen das deaktivierte Geraet (403); eine Uhr ohne
+# Schluessel nach der Kopplung gibt es mit dem Vergleichswert nicht mehr.
 #
 # FUENFTE UND SECHSTE ART: --neukoppeln und --fremdkonto (Anlass: Nr. 431,
 # Teil 2). Gekoppelt, das Senden 30 s angehalten, in der Zeit das Geraet
 # GELOESCHT (wie im Web); der Upload bekommt 401, zwei Pakete offen. Noch
-# einmal START halten: Die Uhr fragt, ob
-# sie trotz Rueckstand trennen darf, und bindet den Rueckstand an den
-# bisherigen Kontoschluessel. Seit Uhr 4.6.0 bleibt sie danach getrennt
-# (kein Code binnen 8 s, KG-08); ein zweites START halten koppelt neu, wieder
-# mit Vergleichswert. --neukoppeln: an dasselbe
-# Konto -> dieselben Pakete kommen an (pruefen.php, Fassung 2 mit dem
-# Geraeteschluessel der ZWEITEN Kopplung). --fremdkonto: das
-# Demo-Konto traegt fuer diese Kopplung einen ANDEREN (gueltig versiegelten)
-# Schluessel -> nichts kommt an, die Sync-Seite nennt die Pakete des alten
-# Kontos, kurz START verwirft sie nach Rueckfrage.
+# einmal START halten: Die Uhr fragt, ob sie trotz Rueckstand trennen darf,
+# und bindet den Rueckstand an den bisherigen Kontoschluessel. Sie bleibt
+# danach getrennt (kein Code binnen 8 s); ein zweites START halten koppelt
+# neu, wieder mit Vergleichswert. --neukoppeln: an dasselbe Konto ->
+# dieselben Pakete kommen an (pruefen.php, Fassung 2 mit dem
+# Geraeteschluessel der ZWEITEN Kopplung). --fremdkonto: das Demo-Konto
+# traegt fuer diese Kopplung einen ANDEREN (gueltig versiegelten) Schluessel
+# -> nichts kommt an, die Sync-Seite nennt die Pakete des alten Kontos, kurz
+# START verwirft sie nach Rueckfrage.
 #
 # AUFRUF   bash tools/uhr-pruefstand/rundlauf/rundlauf.sh [--nachholen|--schrumpfen|--reaktivieren|--neukoppeln|--fremdkonto] [geraet]
 #          (Vorgabe fenix6pro; braucht `pruefstand.sh aufbau` und die oertliche
@@ -88,10 +81,10 @@ NEUKOPPELN=0
 FREMD=0
 [ "${1:-}" = "--neukoppeln" ] && { NEUKOPPELN=1; shift; }
 [ "${1:-}" = "--fremdkonto" ] && { NEUKOPPELN=1; FREMD=1; shift; }
-JA_TASTE="${RUNDLAUF_JA_TASTE:-Return}"   # welche Taste in WatchUi.Confirmation "Ja" waehlt
-# FASSUNG 2 (seit Uhr 5.0.0, KG-03b, Nr. 577; fuer alle Arten seit Uhr 6.0.0,
-# KA-22): Die Uhr koppelt mit Vergleichswert; das Skript spielt die Webseite
-# nach (N_b setzen, "Wert stimmt" ueber dieselben Funktionen wie
+JA_TASTE="${RUNDLAUF_JA_TASTE:-Return}"   # welche Taste in
+# WatchUi.Confirmation "Ja" waehlt FASSUNG 2 (fuer alle Arten): Die Uhr
+# koppelt mit Vergleichswert; das Skript spielt die Webseite nach (N_b
+# setzen, "Wert stimmt" ueber dieselben Funktionen wie
 # api/kopplung_wert.php), haelt den Wert der Uhr gegen die Referenz und
 # laesst pruefen.php Fassung 2 oeffnen.
 export RUNDLAUF_LAUF=0
@@ -168,8 +161,8 @@ if [ "$SCHRUMPFEN" = 1 ]; then
         || fehler "Haken in Uploader.mc nicht eingesetzt (zwei erwartet)"
     grep -q 'const SCHRUMPFEN = true;' "$APP/source/Rundlauf.mc" || fehler "Schalter in Rundlauf.mc nicht gesetzt"
 fi
-# RUNDLAUF_ANTWORTEN=1 (KG-06): jede Antwort an Upload und Schluesselholen
-# mit Code und Rumpf in die Konsole ("RL-ANTWORT …") — misst, ob Connect IQ
+# RUNDLAUF_ANTWORTEN=1: jede Antwort an Upload und Schluesselholen mit
+# Code und Rumpf in die Konsole ("RL-ANTWORT …") — misst, ob Connect IQ
 # den Rumpf einer 401/403 an die App durchreicht.
 if [ "${RUNDLAUF_ANTWORTEN:-0}" = 1 ]; then
     sed -i 's|^        var ctx = _inflight;$|&\n        Toybox.System.println("RL-ANTWORT upload " + code.toString() + " " + (data == null ? "null" : data.toString()));|' "$APP/source/Uploader.mc"
@@ -283,8 +276,8 @@ if [ "$NACHHOLEN" = 1 ]; then
     sql "UPDATE users SET kp_oeffentlich = NULL WHERE id = $DEMO"
     melde "Schluessel des Demo-Kontos voruebergehend geleert"
     # Wie der Browser (N_b), aber an pair_sitzung_beanspruchen() vorbei:
-    # Die Seite fragt das Kontopaar vorher (F-KA-108). Gemessen wird, was
-    # die Uhr tut, wenn es trotzdem so kommt.
+    # Die Seite fragt das Kontopaar vorher. Gemessen wird, was die Uhr
+    # tut, wenn es trotzdem so kommt.
     sql "UPDATE pair_sessions SET user_id = $DEMO, n_b = '$(openssl rand -base64 16)' WHERE id = $SITZUNG"
     WEG=
     for _ in $(seq 1 20); do
@@ -341,8 +334,7 @@ if [ "$NEUKOPPELN" = 1 ]; then
     sleep 3
     bash "$P" abbild "$ABBILD/5a-rueckfrage.png" >/dev/null
     bash "$P" taste "$JA_TASTE"
-    # Seit Uhr 4.6.0 (KG-08, E-KG-31) trennt "Ja" nur: kein neuer Code, bis
-    # START noch einmal gehalten wird. 8 s lang darf keine Sitzung entstehen.
+    #
     sleep 8
     FRUEH=$(sql "SELECT id FROM pair_sessions WHERE id > $VORHER2 ORDER BY id DESC LIMIT 1")
     bash "$P" abbild "$ABBILD/5a2-getrennt.png" >/dev/null
@@ -425,7 +417,7 @@ if [ "$NACHHOLEN" = 1 ]; then
 fi
 php "$WURZEL/tools/uhr-pruefstand/rundlauf/pruefen.php" "$EINSATZ" "$RUHE" 2 "$SPK"
 if [ "$SCHRUMPFEN" = 1 ]; then
-    melde "Schrumpfen (F-R17-52): was meldet die Uhr?"
+    melde "Schrumpfen: was meldet die Uhr?"
     KONSOLE=$(bash "$P" konsole)
     printf '%s\n' "$KONSOLE" | grep 'RL-SCHRUMPF' || true
     s_fehl=0

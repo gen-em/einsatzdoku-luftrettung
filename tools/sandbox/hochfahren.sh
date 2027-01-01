@@ -67,13 +67,13 @@ fi
 zeile "$(mariadb -N -e 'SELECT VERSION();' 2>/dev/null)"
 
 # ---- 2. Anwendung ---------------------------------------------------------
-# EIN ARBEITSBAUM OHNE config.php ÜBERNIMMT DIE DES LAUFENDEN BAUMS (Nr. 490).
-# Sonst richtete er neu ein, und `lokal_einrichten.sh` löscht die EINE
-# Datenbank, die alle Bäume teilen, und schreibt eine neue config.php mit
-# neuem Server-Anteil. Der Hauptbaum hätte danach eine Konfiguration, die zu
-# keinem Konto mehr passt — an seinem Anmelde-Hash hängt der Pfeffer aus dem
-# Anteil. Übernommen werden nur die zwei Dateien, die eine Installation
-# ausmachen; beide stehen in .gitignore.
+# EIN ARBEITSBAUM OHNE config.php ÜBERNIMMT DIE DES LAUFENDEN BAUMS. Sonst
+# richtete er neu ein, und `lokal_einrichten.sh` löscht die EINE Datenbank,
+# die alle Bäume teilen, und schreibt eine neue config.php mit neuem
+# Server-Anteil. Der Hauptbaum hätte danach eine Konfiguration, die zu keinem
+# Konto mehr passt — an seinem Anmelde-Hash hängt der Pfeffer aus dem Anteil.
+# Übernommen werden nur die zwei Dateien, die eine Installation ausmachen;
+# beide stehen in .gitignore.
 if [ "$NEU" = 0 ] && [ ! -f "$WURZEL/server/config.php" ]; then
     quelle=$(laufende_wurzel)
     if [ -n "$quelle" ] && [ "$quelle" != "$(readlink -f "$WURZEL/server")" ] \
@@ -92,7 +92,7 @@ else
     eigen=$(readlink -f "$WURZEL/server")
     fremd=$(laufende_wurzel)
     if [ -n "$fremd" ] && [ "$fremd" != "$eigen" ]; then
-        zeile "Der Server bediente $fremd — neu gestartet für $eigen (Nr. 490)."
+        zeile "Der Server bediente $fremd — neu gestartet für $eigen."
         pkill -f "php -S $ADRESSE" 2>/dev/null || true
         docker rm -f nadoku-php83-lauf >/dev/null 2>&1 || true
         sleep 1

@@ -145,11 +145,9 @@ def aufloesen(dienst: dict, einsatz: dict, vorheriger: dict | None,
 # ZEITFENSTER DER TEILSTUECKE — die zweite Frage, die beide Leser teilen
 # ======================================================================
 #
-# WARUM SIE SEIT DEM DEMO-AUSBAU HIER STEHT UND NICHT ZWEIMAL. Bis dahin
-# rechnete der Generator seine Fenster in `erzeugen._fenster()` und das
-# Pruefskript dieselbe Ableitung noch einmal in `pruefen.bewegungsfenster()`.
-# Der Kommentar dort begruendete das mit: „Sie steht zweimal, weil Quelldaten
-# und Generator sonst voneinander abhingen; die Regel selbst ist kurz."
+# WARUM SIE HIER STEHT UND NICHT ZWEIMAL. Der Kommentar dort begruendete das
+# mit: „Sie steht zweimal, weil Quelldaten und Generator sonst voneinander
+# abhingen; die Regel selbst ist kurz."
 #
 # Kurz war sie. Mit dem Wegpunkt `zustieg` ist sie es nicht mehr:
 # Vier Teilstuecke und drei Phasenfenster verlangen eine Zuteilung, und die

@@ -94,10 +94,10 @@ const EdZeitfeld = (() => {
       if (amEnde) { feld.setSelectionRange(neu.length, neu.length); }
     }
     markiere(feld);
-    /* Sobald die Eingabe vollstaendig ist, gilt sie — ohne dass erst das Feld
-     * verlassen werden muss. Die Suche haengt an 'change'; ohne diese Zeile
-     * fiele sie gegenueber dem frueheren nativen Feld zurueck, das bei
-     * vollstaendiger Zeit von selbst meldet. */
+    /* Sobald die Eingabe vollstaendig ist, gilt sie — ohne dass erst das
+     * Feld verlassen werden muss. Die Suche haengt an 'change'; ohne diese
+     * Zeile meldete das Feld eine vollstaendige Zeit nicht von selbst, wie
+     * es ein natives Feld tut. */
     if (feld.value !== '' && MUSTER.test(feld.value)) {
       feld.dispatchEvent(new Event('change', { bubbles: true }));
     }

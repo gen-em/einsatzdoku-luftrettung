@@ -68,8 +68,8 @@
         return p[2] + '.' + p[1] + '.' + p[0];
     }
 
-    /* EIN FORMATIERER JE ART UND ZEITZONE, NICHT EINER JE WERT (Nr. 569).
-     * `new Intl.DateTimeFormat` ist teuer, `format()` ist es nicht: Ein
+    /* EIN FORMATIERER JE ART UND ZEITZONE, NICHT EINER JE WERT. `new
+     * Intl.DateTimeFormat` ist teuer, `format()` ist es nicht: Ein
      * Jahresexport baute ihn je Zeitfeld jeder Zeile neu — am Messstand
      * rund 35 s Eigenzeit fuer drei CSV-Dateien und die Dateinamen der
      * Spuren. Das Fach haelt die wenigen, die es gibt; die Einstellungen
@@ -1204,9 +1204,9 @@
      *  api/export_data.php) und baut die GPX-Dateien. Liefert außerdem, welche
      *  mission_id/rest_id welche Datei bekommen hat (für track_datei in den CSVs).
      *
-     *  MIT `archiv` (Nr. 569) GEHT JEDE GPX-DATEI SOFORT INS ARCHIV und wird
-     *  nicht aufgehoben: `files` nennt dann nur noch die Namen. Ein Jahr sind
-     *  am Messstand 8100 Dateien mit zusammen rund 320 MB Text — alle zugleich
+     *  MIT `archiv` GEHT JEDE GPX-DATEI SOFORT INS ARCHIV und wird nicht
+     *  aufgehoben: `files` nennt dann nur noch die Namen. Ein Jahr sind am
+     *  Messstand 8100 Dateien mit zusammen rund 320 MB Text — alle zugleich
      *  im Speicher, bis das Packen begann. Gepackt belegen sie ein Zehntel.
      *
      *  DIE STÜCKE EINES BLOCKS WERDEN ZUSAMMEN GEÖFFNET, nicht eine Spur nach
@@ -1334,9 +1334,9 @@
      *  `add(name, inhalt)` nimmt Text oder Uint8Array, `schliessen(name)`
      *  schließt ab und löst den Download aus.
      *
-     *  TEXT GEHT ALS UTF-8-BYTES HINEIN, NICHT ÜBER `zip.TextReader`
-     *  (Nr. 569). Der baut je Datei einen Blob und liest ihn scheibenweise
-     *  zurück; bei 8100 GPX-Dateien war das am Messstand die Hälfte der
+     *  TEXT GEHT ALS UTF-8-BYTES HINEIN, NICHT ÜBER `zip.TextReader`.
+     *  Der baut je Datei einen Blob und liest ihn scheibenweise zurück;
+     *  bei 8100 GPX-Dateien war das am Messstand die Hälfte der
      *  Packzeit. Die Bytes sind dieselben. */
     function zipOeffnen(password) {
         var writer = new zip.Uint8ArrayWriter();
@@ -1548,8 +1548,8 @@
         var fmt = gewaehltesFormat();
 
         var alles = document.querySelector('input[name="exp_zr"]:checked').value === 'all';
-        /* Die Felder zeigen TT.MM.JJJJ (Konzept OF, E-OF-54); verglichen
-           und gefiltert wird mit ISO. */
+        /* Die Felder zeigen TT.MM.JJJJ; verglichen und gefiltert wird
+           mit ISO. */
         var von = alles ? null : EdFormat.datumLesen($('exp_von').value);
         var bis = alles ? null : EdFormat.datumLesen($('exp_bis').value);
         if (!alles && (!von || !bis)) {

@@ -1,6 +1,6 @@
 // ERZEUGT von tools/proben/huelle/referenz.py erzeugen — nicht von Hand ändern.
-// Anlass: entfällt — Erzeuger (E-BR-05)
-// Der Selbsttest der Gerätehülle (KG-03a, seit Uhr 6.0.1 der einzige):
+// Anlass: entfällt — Erzeuger
+// Der Selbsttest der Gerätehülle:
 // Fall „kurz“ aus tools/proben/huelle/vektoren-2.json.
 import Toybox.Lang;
 

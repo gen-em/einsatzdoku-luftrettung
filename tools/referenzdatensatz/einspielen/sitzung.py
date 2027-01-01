@@ -40,15 +40,13 @@ from totp import naechster_code  # noqa: E402
 def fehlertext(html: str) -> str | None:
     """Die Fehlermeldung einer Seite lesen — an EINER Stelle.
 
-    WARUM HIER UND NICHT VIERMAL VERTEILT. Frueher stand die Suche nach
-    `alert-danger` an vier Stellen dieser Datei. Diese Klasse ist mit dem
-    Redesign
-    verschwunden; Meldungen kommen seither aus `ui_meldung_markup()` als
-    `<div class="meldung meldung-fehler" role="alert"><svg…><p>…</p></div>`.
-    Drei der vier Stellen haben danach schlicht NICHTS mehr gefunden — und
-    weil ein nicht gefundener Fehler wie „kein Fehler" aussieht, liefen
-    abgelehnte Formulare als Erfolg durch. Genau das ist die stille Variante
-    eines Fehlers, und sie ist die gefaehrlichere.
+    WARUM HIER UND NICHT VIERMAL VERTEILT. Meldungen kommen aus
+    `ui_meldung_markup()` als `<div class="meldung meldung-fehler"
+    role="alert"><svg…><p>…</p></div>`. Drei der vier Stellen haben danach
+    schlicht NICHTS mehr gefunden — und weil ein nicht gefundener Fehler wie
+    „kein Fehler" aussieht, liefen abgelehnte Formulare als Erfolg durch.
+    Genau das ist die stille Variante eines Fehlers, und sie ist die
+    gefaehrlichere.
 
     Beide Fassungen werden gelesen: die heutige und die alte, damit der Lauf
     auch gegen einen aelteren Stand noch etwas findet.
@@ -201,10 +199,11 @@ class Sitzung:
         """Anmelden -- Passwort und, wo das Konto einen hat, der Zweitfaktor.
 
         `totp` ist das Geheimnis des Zweitfaktors in Base32. `None` (oder
-        leer, auch nur Leerraum) heisst: `NADOKU_TOTP` aus der Umgebung, sonst das der Sandbox --
-        die Wahl trifft `naechster_code()`, nicht dieses Modul. Gebraucht wird
-        es nur, wenn die Anlage nach dem Passwort den Code-Schritt zeigt;
-        ein Konto ohne Zweitfaktor meldet sich an wie bisher.
+        leer, auch nur Leerraum) heisst: `NADOKU_TOTP` aus der Umgebung, sonst
+        das der Sandbox -- die Wahl trifft `naechster_code()`, nicht dieses
+        Modul. Gebraucht wird es nur, wenn die Anlage nach dem Passwort den
+        Code-Schritt zeigt; ein Konto ohne Zweitfaktor meldet sich ohne ihn
+        an.
 
         JEDE ANMELDUNG MIT CODE VERBRAUCHT EINEN ZEITSCHRITT: Der
         Server nimmt keinen Code zweimal. Zwei Anmeldungen desselben Kontos
@@ -287,8 +286,9 @@ class Sitzung:
                 + " \u2014 " + seitenkennung(antwort))
         self.email = email
 
-        # Jetzt sagt die angemeldete Seite, welche Rundenzahl dieses Konto
-        # fuehrt — damit steht auch fest, welcher dataKey der richtige ist.
+        # Deshalb sagt die angemeldete Seite, welche Rundenzahl dieses
+        # Konto fuehrt — damit steht auch fest, welcher dataKey der
+        # richtige ist.
         html = self.get("index.php").text
         self.csrf = self.konstante(html, "CSRF")
         self.kdf_iter = int(self.konstante(html, "KDF_ITER") or runden_liste[0])
@@ -317,15 +317,13 @@ class Sitzung:
         wrap = self.konstante(html, "PAT_WRAP")
         self.wrap = wrap
         self.data_key = krypto.datenschluessel(self.haelfte, wrap, self.anteile)
-        # EINE UNLESBARE HUELLE HAELT DIE ANMELDUNG NICHT AUF. Seit Web 27.0.0
-        # (KA-07) oeffnet niemand mehr eine Huelle im alten Format, und ein
-        # Konto, das sich unter Web 25/26 nie im Browser angemeldet hat, traegt
-        # noch eine — so das Pruefkonto der Kette auf Staging nach dem Merge
-        # (Lauf 229: der Kreislauf scheiterte schon beim Anmelden der
-        # Verwaltung, die nur Konten anlegt und loescht). Die Sitzung steht
-        # dann ohne Inhaltsschluessel, `huelle_fehler` nennt den Grund, und
-        # jeder Weg, der den Schluessel braucht, scheitert dort mit eigener
-        # Meldung. Die Konsole sagt es, statt still weiterzulaufen.
+        # EINE UNLESBARE HUELLE HAELT DIE ANMELDUNG NICHT AUF. Niemand oeffnet
+        # eine Huelle im alten Format, und ein Konto, das sich lange nicht im
+        # Browser angemeldet hat, kann noch eine tragen — dann scheitert schon
+        # das Anmelden. Die Sitzung steht dann ohne Inhaltsschluessel,
+        # `huelle_fehler` nennt den Grund, und jeder Weg, der den Schluessel
+        # braucht, scheitert dort mit eigener Meldung. Die Konsole sagt es,
+        # statt still weiterzulaufen.
         self.huelle_fehler = None
         if wrap:
             try:

@@ -27,7 +27,7 @@ import java.math.BigInteger
 import java.util.Base64
 
 /**
- * Die Kopplung mit Vergleichswert am Handy (seit KA-06c, JSON-Vertrag 1a.7).
+ * Die Kopplung mit Vergleichswert am Handy (JSON-Vertrag 1a.7).
  *
  * Wie [KopplungTest] gegen echtes HTTP über die Rückschleife. Der Server
  * antwortet je Anliegen (`antwortAus`), weil eine Abfrage im Zustand
@@ -112,11 +112,11 @@ class KopplungVergleichTest {
     }
 
     /**
-     * Ohne Geräteschlüssel kein Start (seit Android 0.27.0, KA-21): Seit
-     * Web 26.0.0 weist der Server `start` ohne Block `schluessel` ab, und
-     * eine Kopplung ohne Paar könnte nichts senden. Es geht keine Anfrage
-     * hinaus, und im Tresor schwebt nichts. Ersetzt `ohneGeraeteschluesselKeinBlock`
-     * (bis 0.26.0: Start ohne Block).
+     * Ohne Geräteschlüssel kein Start: Der Server weist `start` ohne
+     * Block `schluessel` ab, und eine Kopplung ohne Paar könnte nichts
+     * senden. Es geht keine Anfrage hinaus, und im Tresor schwebt
+     * nichts. Ersetzt `ohneGeraeteschluesselKeinBlock` (bis 0.26.0:
+     * Start ohne Block).
      */
     @Test fun ohneGeraeteschluesselKeinStart() {
         server.antwortkoerper = """{"code":"AB3K7Q","device_id":"dev-3f9a","api_key":"8c1e","frist_s":600}"""
@@ -139,7 +139,7 @@ class KopplungVergleichTest {
         assertNull(tresor.lesen())
     }
 
-    /** `400 schluessel`, Grund `fehlt` (Web 26.0.0): ein Fehler, keine Sitzung. */
+    /** `400 schluessel`, Grund `fehlt`: ein Fehler, keine Sitzung. */
     @Test fun schluesselFehltIstEinFehler() {
         server.status = 400
         server.antwortkoerper = """{"error":"schluessel","grund":"fehlt"}"""
@@ -197,7 +197,7 @@ class KopplungVergleichTest {
         assertEquals("nur das erste offenlegen", 1, anliegen("offenlegen").size)
     }
 
-    /** F-KA-108: `n_b` ohne Kontoschlüssel endet sauber, ohne offenzulegen. */
+    /** `n_b` ohne Kontoschlüssel endet sauber, ohne offenzulegen. */
     @Test fun ohneKontoschluesselKeinOffenlegen() {
         starten()
         beansprucht(ks = "null")
@@ -260,9 +260,9 @@ class KopplungVergleichTest {
     }
 
     /**
-     * Ohne `huelle` (Weiche des Browsers aus, ein Server vor 25.0.0):
-     * gekoppelt, aber kein Paar — und seit 0.27.0 (KA-21) heißt das
-     * „Herkunft fehlt", nicht mehr Fassung 1.
+     * Ohne `huelle` (Weiche des Browsers aus, ein Server vor
+     * 25.0.0): gekoppelt, aber kein Paar — und das heißt
+     * „Herkunft fehlt".
      */
     @Test fun jaOhneHuelleHerkunftFehlt() {
         starten()
@@ -305,7 +305,7 @@ class KopplungVergleichTest {
         assertNull(gs.liefern())
     }
 
-    // ---- Herkunft fehlt (seit KA-15, E-KA-80) --------------------------------
+    // ---- Herkunft fehlt --------------------------------
 
     private fun bindung(): Rueckstandsbindung {
         val kontext = ApplicationProvider.getApplicationContext<Context>()
@@ -320,9 +320,8 @@ class KopplungVergleichTest {
 
     /**
      * `status` sagt `huelle: 2`, das Handy hat kein Paar: Der Tresor merkt
-     * sich trotzdem Fassung 2 — was der Server verlangt, nicht was das Handy
-     * kann. Bis KA-15 merkte er sich hier Fassung 1, und das Handy sendete
-     * ohne Herkunftsnachweis weiter.
+     * sich trotzdem Fassung 2 — was der Server verlangt, nicht was das
+     * Handy kann.
      */
     @Test fun statusMitHuelle2OhnePaarMerktFassung2() {
         tresor.speichern(Zugangsdaten("dev-1", "k1"))
@@ -335,9 +334,8 @@ class KopplungVergleichTest {
     }
 
     /**
-     * Ohne `huelle` in der Antwort merkt sich der Tresor kein Fassung 2 —
-     * und die Herkunft fehlt (seit 0.27.0, KA-21; bis dahin: Fassung 1,
-     * [Herkunftsstand.OHNE]).
+     * Ohne `huelle` in der Antwort merkt sich der Tresor kein
+     * Fassung 2 — und die Herkunft fehlt.
      */
     @Test fun statusOhneHuelleHerkunftFehlt() {
         tresor.speichern(Zugangsdaten("dev-1", "k1"))
@@ -367,9 +365,9 @@ class KopplungVergleichTest {
     }
 
     /**
-     * Ist das Paar da, bleibt die Sperre, wie sie war. Ohne `huelle: 2`
-     * fehlt die Herkunft seit 0.27.0 (KA-21) und das Trennen geht trotz
-     * Rückstand, gebunden (bis dahin: Sperre wie mit Paar).
+     * Ist das Paar da, bleibt die Sperre, wie sie war. Ohne
+     * `huelle: 2` fehlt die Herkunft, und das Trennen geht
+     * trotz Rückstand, gebunden.
      */
     @Test fun rueckstandSperrtWeiterWoDieHerkunftNichtFehlt() {
         val spk = Base64.getDecoder().decode(starten().getJSONObject("schluessel").getString("spk"))

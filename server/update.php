@@ -55,8 +55,7 @@ if (php_sapi_name() === 'cli') {
 
 /* ---- Web: Weiterleitung auf Betrieb -> Updates ---------------------------
  *
- * Ab hier ist der Web-Teil eine Weiterleitung. Was hier stand, steht in den
- * Betriebsseiten.
+ * Ab hier ist der Web-Teil eine Weiterleitung.
  *
  * 302 UND NICHT 301: Eine dauerhafte Weiterleitung merkt sich der Browser, und
  * wer sie einmal falsch ausgeliefert hat, bekommt sie nicht mehr aus den

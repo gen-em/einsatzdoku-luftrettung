@@ -11641,3 +11641,27 @@ zutreffen.
      Erledigt 01.01.2027 mit GV-08 (Werkzeug, ohne Fassung): `aufnehmen.mjs
      --dunkel` misst den Kontrast jeder Seite in der dunklen Darstellung und
      läuft im vollen Prüfstand über drei Breiten mit.
+
+409. **Code-Kommentare erzählen noch Geschichte, ohne Kennung.** · gehört zu: 13 · Stand: erledigt · seit 30.10.2026
+     *Aufgenommen 30.10.2026 mit R17-28.* Der Kommentardurchgang hat
+     Kennungen, Backlog-Nummern und eigene Fassungsangaben aus den
+     Kommentaren genommen (E-R17-86). Stehen geblieben sind drei Gruppen:
+     (1) erzählende Sätze ohne Kennung — „früher stand hier …", „bis
+     dahin …", „seither …" —, rund 500 Stellen, gezählt 30.10.2026 über
+     `server/` (290), `tools/` (198), `android/` (17), `watch/` und
+     `.github/` (je 5 und 7); viele tragen den Grund einer Regel und
+     brauchen eine Umformulierung in die Gegenwart, kein Streichen.
+     (2) Kennungen in Zeichenketten — Meldungen, Prüfdaten der
+     Android-Tests, die Spaltentitel `(E8)` im Export — und in
+     `<!-- -->` und eingebetteten `<script>` der Seiten, 384 Stellen in
+     `server/`. (3) `watch/source/HuelleVektor2.mc` wird aus
+     `tools/proben/huelle/referenz.py` erzeugt; seine Kennungen ändern sich
+     nur dort.
+     *Weg:* (1) Datei für Datei lesen, je Satz entscheiden; (2) nur, wo die
+     Zeichenkette niemanden außerhalb erreicht. Gegenprobe wie in R17-28:
+     Code ohne Kommentare vorher gegen nachher. *Abnahme:* (1) 0 Treffer
+     der Wortliste außerhalb einer begründeten Ausnahme.
+     Erledigt 01.01.2027 mit GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3):
+     Rund 1 500 Sätze stehen in der Gegenwart oder sind gestrichen,
+     Kennungen in 454 Zeilen Meldungen entfernt. Ausnahmen mit Grund im
+     Konzept GV, Prüfprotokoll.

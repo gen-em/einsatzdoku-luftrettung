@@ -1,10 +1,10 @@
 /* Motorwahl — ein Prüfmittel, drei Engines.
  * ===========================================================================
  *
- * WARUM ES DIESE DATEI GIBT. Seit dem 14.09.2026 liegen drei Playwright-
- * Engines auf dem Prüfstand: Chromium, Firefox (Gecko) und WebKit. Drei
- * Werkzeuge fahren einen Browser — Bilderlauf, Klickprobe, Stilvergleich —,
- * und alle drei brauchen dieselben zwei Griffe: die Wahl des Motors und die
+ * WARUM ES DIESE DATEI GIBT. Drei Playwright-Engines liegen auf dem
+ * Prüfstand: Chromium, Firefox (Gecko) und WebKit. Drei Werkzeuge fahren
+ * einen Browser — Bilderlauf, Klickprobe, Stilvergleich —, und alle drei
+ * brauchen dieselben zwei Griffe: die Wahl des Motors und die
  * Firefox-Voreinstellung unten. Stünden sie dreimal da, stünde die
  * Voreinstellung früher oder später an zwei Stellen richtig und an einer
  * falsch. Sie steht deshalb hier, einmal.
@@ -226,18 +226,16 @@ async function webkitScreenshotOhneBericht(browser) {
     return rohFund.apply(this, args);
   };
   process.on('exit', () => {
-    if (cspStumm) { console.error(`WebKit-Screenshot: ${cspStumm} CSP-Berichte örtlich beantwortet (motor.mjs, Nr. 393)`); }
+    if (cspStumm) { console.error(`WebKit-Screenshot: ${cspStumm} CSP-Berichte örtlich beantwortet (motor.mjs)`); }
   });
 }
 
-/* Der abgebrochene Abruf beim Seitenwechsel — EINMAL für alle Werkzeuge
- * Wer in WebKit `seite.on('pageerror', …)` anmeldet, bekommt
- * ihn nicht gemeldet; was Rauschen ist, entscheidet `abgangBeobachten()`
- * oben. Bis dahin stand der Filter nur in Bilderlauf und Bedienprobe, und am
- * 21.10.2026 meldete die Wartungslaufprobe genau diese Zeile als Fehler
- * (einer von fünf Läufen). 25 Werkzeuge zählen Seitenfehler; der Filter
- * gehört an die Stelle, über die sie alle starten. Nur WebKit — die anderen
- * beiden sagen dazu nichts. Die Zahl steht am Ende im Protokoll. */
+/* Der abgebrochene Abruf beim Seitenwechsel — EINMAL für alle Werkzeuge Wer
+ * in WebKit `seite.on('pageerror', …)` anmeldet, bekommt ihn nicht
+ * gemeldet; was Rauschen ist, entscheidet `abgangBeobachten()` oben. Der
+ * Filter gehört an die Stelle, über die alle Browserwerkzeuge starten,
+ * nicht nur in Bilderlauf und Bedienprobe. Nur WebKit — die anderen beiden
+ * sagen dazu nichts. Die Zahl steht am Ende im Protokoll. */
 let abgangStumm = 0;
 async function webkitAbgangLeise(browser) {
   const kontext = await browser.newContext();
@@ -261,7 +259,7 @@ async function webkitAbgangLeise(browser) {
     });
   };
   process.on('exit', () => {
-    if (abgangStumm) { console.error(`WebKit-Seitenwechsel: ${abgangStumm} abgebrochene Abrufe nicht als Seitenfehler gezählt (motor.mjs, Nr. 393)`); }
+    if (abgangStumm) { console.error(`WebKit-Seitenwechsel: ${abgangStumm} abgebrochene Abrufe nicht als Seitenfehler gezählt (motor.mjs)`); }
   });
 }
 
@@ -411,13 +409,13 @@ export function istOertlich(basis) { return OERTLICH.test(String(basis)); }
  * einzuspielen hiesse, das Demo-Konto zu veraendern, das Bilderlauf und
  * Bedienprobe unveraendert brauchen.
  *
- * Deshalb wie in einer frueheren Sondierung: Die Antwort wird auf dem
- * Weg in den Browser vervielfacht, und der Browser geht damit den echten
- * Weg — entschluesseln, sortieren, zeichnen. Jede Kopie bekommt eine eigene
- * Kennung (Versatz 10^6 je Kopie), alles andere bleibt, auch der
- * verschluesselte Block: Er ist je Einsatz verschluesselt und geht deshalb
- * auch als Kopie auf. Eine Kopie ist kein Einsatz auf dem Server — ein
- * Klick auf ihre Zeile fuehrt ins Leere, und dafuer ist sie nicht da.
+ * Deshalb: Die Antwort wird auf dem Weg in den Browser vervielfacht, und
+ * der Browser geht damit den echten Weg — entschluesseln, sortieren,
+ * zeichnen. Jede Kopie bekommt eine eigene Kennung (Versatz 10^6 je
+ * Kopie), alles andere bleibt, auch der verschluesselte Block: Er ist je
+ * Einsatz verschluesselt und geht deshalb auch als Kopie auf. Eine Kopie
+ * ist kein Einsatz auf dem Server — ein Klick auf ihre Zeile fuehrt ins
+ * Leere, und dafuer ist sie nicht da.
  *
  * DIE ANWENDUNG BEKOMMT DAFUER NICHTS. Kein Parameter, keine Prueftuer:
  * Das Pruefmittel aendert, was ankommt, nicht, was der Server tut.
@@ -518,10 +516,10 @@ export async function blattDialogSchliessen(seite, { frist = 8000 } = {}) {
  *     etwas, das nie eintritt, und meldet dann „nicht angemeldet", während
  *     der Seitentitel „Tagesübersicht" lautet.
  *
- *  Früher hieß es hier: Das verlässliche Merkmal ist das Verschwinden
- *  des Passwortfeldes (gemessene Dauer danach: 1,1 s). ALLEIN IST ES DAS
- *  NICHT MEHR, und daraus folgt ein dritter falscher Griff — nicht
- *  gemessen, sondern aus `login.php` und `auth_guard.php` gelesen:
+ *  Das verlässliche Merkmal ist das Verschwinden des Passwortfeldes
+ *  (gemessene Dauer danach: 1,1 s). ALLEIN IST ES DAS NICHT, und
+ *  daraus folgt ein dritter falscher Griff — nicht gemessen, sondern
+ *  aus `login.php` und `auth_guard.php` gelesen:
  *
  *  3. NICHT NUR AUF DAS PASSWORTFELD SEHEN. Auch der Code-Schritt
  *     des Zweitfaktors hat keines, und das Einrichtungstor ebenso wenig. Wer
@@ -603,10 +601,10 @@ async function seitenMeldung(seite) {
  *  Zeigt die Seite keinen Code-Schritt, bleibt es bei der Torprüfung; ein
  *  Konto ohne Zweitfaktor kostet es also nichts.
  *
- *  `ok` HEISST „DER ZWEITE FAKTOR STEHT NICHT IM WEG", NICHT „ANGEMELDET".
- *  Ein falsches Passwort lässt `ok` stehen; das erkennt das Werkzeug wie
- *  bisher. `code` sagt, ob ein Code verlangt wurde, `meldung` im
- *  Fehlerfall, woran es lag. Die Funktion wirft nicht.
+ *  `ok` HEISST „DER ZWEITE FAKTOR STEHT NICHT IM WEG", NICHT
+ *  „ANGEMELDET". Ein falsches Passwort lässt `ok` stehen; das erkennt
+ *  das Werkzeug an der Seite. `code` sagt, ob ein Code verlangt wurde,
+ *  `meldung` im Fehlerfall, woran es lag. Die Funktion wirft nicht.
  *
  *  EIN ZWEITER VERSUCH, KEIN DRITTER. Der Server nimmt keinen Zeitschritt
  *  zweimal. Der Rechner führt dafür einen Zähler über alle

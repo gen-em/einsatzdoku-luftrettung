@@ -1,6 +1,6 @@
 // ERZEUGT von tools/proben/huelle/referenz.py erzeugen — nicht von Hand ändern.
-// Anlass: entfällt — Erzeuger (E-BR-05)
-// Fassung 2 der Gerätehülle (KG-03a): Fälle aus tools/proben/huelle/vektoren-2.json.
+// Anlass: entfällt — Erzeuger
+// Fassung 2 der Gerätehülle: Fälle aus tools/proben/huelle/vektoren-2.json.
 import Toybox.Lang;
 
 module Vektoren2 {

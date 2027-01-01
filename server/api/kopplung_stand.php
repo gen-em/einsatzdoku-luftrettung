@@ -23,12 +23,12 @@ require_once __DIR__ . '/../kopplung_lib.php';
  *   verworfen   Sitzung weg, kein Gerät: Am Gerät wurde Nein gesagt.
  *   abgelaufen  Die Frist ist vorbei; die Zeile liegt noch bis zum Aufräumjob.
  *   keine       Dieses Konto wartet gerade auf nichts.
- *   abgelehnt   Im Web wurde der Vergleichswert abgelehnt (KA-06d).
+ *   abgelehnt   Im Web wurde der Vergleichswert abgelehnt.
  *
- * MIT GERAETESCHLUESSEL (seit Web 24.18.0, KA-06d) traegt `wartet` dazu
- * `n_g` (sobald das Geraet offengelegt hat) und `wert_ok`. SPK und Zusage
- * stehen hier NICHT: Der Browser rechnet gegen die Werte, die er vor dem
- * Senden von N_b gesehen hat, nicht gegen eine neue Abschrift.
+ * MIT GERAETESCHLUESSEL traegt `wartet` dazu `n_g` (sobald das Geraet
+ * offengelegt hat) und `wert_ok`. SPK und Zusage stehen hier NICHT: Der
+ * Browser rechnet gegen die Werte, die er vor dem Senden von N_b gesehen
+ * hat, nicht gegen eine neue Abschrift.
  *
  * WARUM GET UND OHNE CSRF-PRÜFUNG: Der Endpunkt liest und ändert nichts —
  * dasselbe Muster wie api/day.php im GET-Zweig. Was er verrät, weiß der

@@ -1,13 +1,11 @@
-/* GPX-Probe — baut und liest der Browser dieselben Dateien wie bisher der
- * Server, und kommt eine importierte Datei verschlossen an?
+/* GPX-Probe — baut und liest der Browser richtige Dateien, und kommt eine
+ * importierte Datei verschlossen an?
  *
  * Anlass: Nr. 130 — die DOCTYPE-Sperre des GPX-Imports liess UTF-16 durch (Teil 5); Nr. 259 — ein Demo-Reset machte den Referenzvergleich blind; Nr. 43 — seit S11 baut und liest der Browser GPX, der Server sieht keine Koordinate mehr
  *
- * WARUM NEU. Frueher war dies `probe.php`: `gpx.php` baute die Datei,
- * `gpx_lesen()` las sie, beides auf dem Server, und die Probe rief beides
- * unmittelbar. Beides gibt es nicht mehr — `assets/gpx.js` baut
- * und liest im Browser, weil nur der Browser die Spur oeffnen kann. Was die
- * alte Probe belegte, belegt diese an der neuen Stelle:
+ * WARUM NEU. `assets/gpx.js` baut und liest im Browser, weil nur der
+ * Browser die Spur oeffnen kann. Was die alte Probe belegte, belegt diese
+ * an der neuen Stelle:
  *
  *   Teil 0  Das amtliche Schema: SHA-256 des vendorierten GPX-1.1-XSD, dann
  *           `DOMDocument::schemaValidate()` (PHP, `schema.php`) fuer jede
@@ -174,10 +172,10 @@ try {
   const devId = 'dev-gpxprobe', devKey = randomBytes(24).toString('hex');
   php(`db()->prepare("INSERT INTO devices (user_id, device_id, api_key_hash, label, active, geraet_art, geraet_modell)
        VALUES (?,?,?,?,1,'uhr','fēnix 6 Pro')")->execute([${id}, '${devId}', geraet_schluessel_hash('${devKey}'), 'GPX-Probe']);`);
-  /* SEIT WEB 26.0.0 NUR FASSUNG 2 (Stichtag, 06e): festes Probegerät aus
-     `huelle/geraet.php`, am Server bestätigt, im Gerätebuch eingetragen —
-     ohne Nebenwirkung über `EdKeyGuard` (`ensureContentKey()` stieße
-     Kontopaar und Rückweg ein zweites Mal an). */
+  /* NUR FASSUNG 2: festes Probegerät aus `huelle/geraet.php`, am Server
+     bestätigt, im Gerätebuch eingetragen — ohne Nebenwirkung über
+     `EdKeyGuard` (`ensureContentKey()` stieße Kontopaar und Rückweg ein
+     zweites Mal an). */
   const spkB64 = execFileSync('php', ['-r', 'require "server/db.php"; require_once "tools/proben/huelle/geraet.php"; '
     + `gh_probe_herkunft(db(), ${id}, '${devId}'); echo base64_encode(gh_probe_geraet()["sec1"]);`],
     { cwd: WURZEL, encoding: 'utf8' }).trim();
@@ -204,14 +202,14 @@ try {
 
   /* ---- Teil 1 — dieselbe Datei wie gpx_lib.php ---------------------------- */
   console.log('\n  Teil 1 — dieselbe Datei wie bis Web 22.2.0 (soll/)');
-  /* 3a  DIE GEPACKTE SPUR (R17-22, F-R17-39, Anlass: Nr. 43). Bis Web 23.3.0
-     rechnete die Einsatzseite fuer Stufe 2 und 3 mit `n_gespeichert`, das es
-     nicht mehr gibt: Zahl 0, kein Menueeintrag, eine Warnung je
-     Aufruf. Die Probe kannte nur Stufe 1. Hier wird die STUFE der Stuecke
-     umgeschrieben — der Inhalt bleibt, und die Seite entscheidet nur nach
-     Stufe und Punktzahl. Bewusst ein `UPDATE` statt eines echten Tauschs
-     (`spur2_wartung_tauschen()` misst die Wartungslaufprobe): Gemessen wird
-     der Zweig der Seite, nicht das Packen. Danach zurueck auf 1. */
+  /* 3a DIE GEPACKTE SPUR (R17-22, F-R17-39, Anlass: Nr. 43). Fehlt der
+     Seite fuer Stufe 2 und 3 die Zahl, gibt es keinen Menueeintrag und
+     eine Warnung je Aufruf; Stufe 1 allein zeigt das nicht. Hier wird
+     die STUFE der Stuecke umgeschrieben — der Inhalt bleibt, und die
+     Seite entscheidet nur nach Stufe und Punktzahl. Bewusst ein `UPDATE`
+     statt eines echten Tauschs (`spur2_wartung_tauschen()` misst die
+     Wartungslaufprobe): Gemessen wird der Zweig der Seite, nicht das
+     Packen. Danach zurueck auf 1. */
   /* Der Schluesselname steht im Protokoll maskiert („…"), deshalb Text und Datei. */
   const meldZahl = () => Number(php(`echo (int)db()->query("SELECT COUNT(*) FROM protokoll_ereignisse WHERE reiter = 'system' AND text LIKE '%Undefined array key%' AND daten LIKE '%einsatz.php%'")->fetchColumn();`));
   const meldVor = meldZahl();

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * STATISTIK — die Fenster und die eine Zaehlung der Einsaetze.
  *
@@ -68,8 +68,8 @@ function statistik_zeitraum(array $q): array
 {
     $vorgabe = ['art' => 'fenster', 't' => STAT_WAHL_VORGABE, 'tage' => STAT_WAHL_VORGABE];
     /* TT.MM.JJJJ aus der Zeitraumwahl, JJJJ-MM-TT aus einem Verweis — beides
-     * gilt (Konzept OF, E-OF-54, `datum_de_lesen()`). Was keines ist, bleibt
-     * stehen und faellt unten als ungueltig auf. */
+     * gilt (`datum_de_lesen()`). Was keines ist, bleibt stehen und faellt
+     * unten als ungueltig auf. */
     $von = trim(is_string($q['von'] ?? null) ? $q['von'] : '');
     $bis = trim(is_string($q['bis'] ?? null) ? $q['bis'] : '');
     $von = datum_de_lesen($von) ?? $von;

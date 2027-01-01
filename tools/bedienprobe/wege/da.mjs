@@ -1,8 +1,8 @@
 /* Wege des Pakets Demo-Ausbau.
  * ===========================================================================
  *
- *   DA-01  Der Stammdatendialog zeigt die Fähigkeits-Häkchen nach der Regel
- *          des TYPS und nicht nach der Betriebsart allein.
+ *   Der Stammdatendialog zeigt die Fähigkeits-Häkchen nach der Regel des
+ *          TYPS und nicht nach der Betriebsart allein.
  *
  * WARUM DIESER WEG UND KEIN BILD. Die Häkchen stehen im Markup jeder Seite —
  * `hidden` setzt sie das Skript des Dialogs, und zwar erst, wenn jemand Typ
@@ -187,7 +187,7 @@ export const wege = [
         + 'Cycles mit Patient 1, Luftverladung gesetzt, Bereitschaft „Bergwacht Felsgrat"',
     async fahren(k) {
      /* DIE PROBE AUF DIE REGELÄNDERUNG, und zwar am fertigen
-        Bestand. Früher verwarf die Prüfschicht die Fähigkeiten
+        Bestand.
          eines bodengebundenen Bergwacht-Rettungsmittels still; der Diensttag
          trug dann keine, und `cap_gate` ließ die ganze Gruppe weg. Was hier
          gemessen wird, ist nicht die Regel, sondern ihre FOLGE: dass im
@@ -295,7 +295,7 @@ export const wege = [
         + 'Besatzungskarte ohne Anlegen-Weg (Typ Bergwacht hat keine Rollen-Vorlagen)',
     async fahren(k) {
      /* DER STANDORT, DEN ES OHNE DIE REGELÄNDERUNG NICHT GEBEN KÖNNTE. Die Karte
-        „Bergwacht-Bereitschaften" erschien früher nur, wenn am
+        „Bergwacht-Bereitschaften" erscheint nicht nur, wenn am
          Standort ein LUFTgebundenes Rettungsmittel stand. Eine
          Bergwachtstation mit einem bodengebundenen Notarzt hätte danach das
          Feld „Bereitschaft" im Einsatz gehabt — und keinen Ort, an dem sich

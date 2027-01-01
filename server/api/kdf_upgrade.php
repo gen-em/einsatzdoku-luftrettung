@@ -79,14 +79,13 @@ require_once __DIR__ . '/../serverkrypto_lib.php'; // anteil_ausgeliefert(), hue
  * ---- WARUM DIE CSRF-PRUEFUNG VOR DEM DEMO-AUSSTIEG STEHT -----------------
  *
  * Die Pruefung gilt fuer JEDEN Aufrufer, auch fuer den, der gleich wieder
- * geht. Bis zum 13.09.2026 stand der Demo-Ausstieg davor: Ein Aufruf ohne
- * Token kam fuer das Demo-Konto mit 200 zurueck, waehrend jedes andere Konto
- * 403 sah. Folgenlos war das nur, weil hinter dem Ausstieg nichts steht —
- * wer dort einmal etwas hinschreibt, hat eine ungeschuetzte Stelle geerbt,
- * ohne es zu merken. Am Regelfall aendert der Tausch nichts: `unlock.js` ist
- * der einzige Aufrufer und schickt `X-CSRF` immer mit, und `auth_guard.php`
- * legt das Sitzungstoken bei jeder angemeldeten Anfrage an, bevor diese Datei
- * laeuft.
+ * geht. Ein Aufruf ohne Token kam fuer das Demo-Konto mit 200 zurueck,
+ * waehrend jedes andere Konto 403 sah. Folgenlos war das nur, weil hinter
+ * dem Ausstieg nichts steht — wer dort einmal etwas hinschreibt, hat eine
+ * ungeschuetzte Stelle geerbt, ohne es zu merken. Am Regelfall aendert der
+ * Tausch nichts: `unlock.js` ist der einzige Aufrufer und schickt `X-CSRF`
+ * immer mit, und `auth_guard.php` legt das Sitzungstoken bei jeder
+ * angemeldeten Anfrage an, bevor diese Datei laeuft.
  *
  * ---- WAS BEI EINEM FEHLSCHLAG PASSIERT -----------------------------------
  *

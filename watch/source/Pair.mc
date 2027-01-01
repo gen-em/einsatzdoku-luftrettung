@@ -14,15 +14,14 @@
 // einem Uhrendisplay ist der unangenehmste Weg der ganzen Anwendung. Also
 // zeigt die Uhr, und das Web nimmt entgegen.
 //
-// DER CODE WEIST NICHTS AUS. Er ist fuer den Menschen, der ihn
-// abliest und eintippt. Wer ihn ueber die Schulter sieht, kann ihn aber in
-// SEINEM Konto eintragen -- dann fragt die Uhr "Mit … koppeln?" mit dessen
+// DER CODE WEIST NICHTS AUS. Er ist fuer den Menschen, der ihn abliest und
+// eintippt. Wer ihn ueber die Schulter sieht, kann ihn aber in SEINEM
+// Konto eintragen -- dann fragt die Uhr "Mit … koppeln?" mit dessen
 // Adresse, und nur das Lesen dieser Adresse haelt ihn auf. Das ist das
-// zweite Tor unten, nicht eine Eigenschaft des Codes (F-KA-43; bis Uhr
-// 4.3.3 stand hier, ein Schulterblick loese an der Uhr nichts aus).
-// Was die Uhr ausweist, sind Kennung und Schluessel aus
-// `start` — und die sind bis zum Ja SCHWEBEND: Der Server kennt sie,
-// ingest.php weist sie aber mit 401 ab, weil es das Geraet noch nicht gibt.
+// zweite Tor unten, nicht eine Eigenschaft des Codes. Was die Uhr
+// ausweist, sind Kennung und Schluessel aus `start` — und die sind bis zum
+// Ja SCHWEBEND: Der Server kennt sie, ingest.php weist sie aber mit 401
+// ab, weil es das Geraet noch nicht gibt.
 //
 // UND SIE LIEGEN BIS DAHIN NUR IM ARBEITSSPEICHER. Erst
 // `200 {"ok":true}` auf `bestaetigen ja` schreibt Storage "cred". Wer die App
@@ -111,8 +110,8 @@ class SchluesselCb {
     }
 }
 
-/* Traeger fuer `offenlegen` (KG-03b). Er traegt die Kennung der Sitzung
- * wie PairStatusCb: Eine Antwort, die nach einem Neuanfang eintrifft,
+/* Traeger fuer `offenlegen`. Er traegt die Kennung der Sitzung wie
+ * PairStatusCb: Eine Antwort, die nach einem Neuanfang eintrifft,
  * gehoert zu einer Sitzung, die es nicht mehr gibt. */
 class PairOffenCb {
     var _fuer as Lang.String;
@@ -245,7 +244,7 @@ module Pair {
     var _abfragen as Lang.Boolean = false;
     var _viewOffen as Lang.Boolean = false;
 
-    /* DIE KOPPLUNG MIT VERGLEICHSWERT (seit Uhr 5.0.0, KG-03b, Vertrag 1a.7).
+    /* DIE KOPPLUNG MIT VERGLEICHSWERT (Vertrag 1a.7).
      *
      * `start` traegt den oeffentlichen Teil eines NEUEN Geraetepaars und
      * die Zusage auf N_g (Huelle2.kopplungBeginnen). Hat das Web den Code
@@ -255,15 +254,10 @@ module Pair {
      * Schluessel sehen -- das ersetzt das Vertrauen in den Server, der beide
      * Schluessel nur weiterreicht.
      *
-     * NUR NOCH DIESER WEG (seit Uhr 6.0.0, KA-22). Seit Web 26.0.0 weist
-     * `pair.php` ein `start` ohne Block `schluessel` mit
-     * `400 {"error":"schluessel","grund":"fehlt"}` ab, und der Eingang nimmt
-     * keine Huelle der Fassung 1 mehr an. Bis Uhr 5.1.0 stand hier: Ohne
-     * Paar (Geraet gibt den privaten Teil nicht her) oder ohne
-     * Antwortfelder (Server ohne die Migration) gilt der alte Weg --
-     * Rueckfrage mit der Adresse, Fassung 1. Jetzt bricht die Uhr in beiden
-     * Faellen ab (sitzungStarten(), onStatus()): Eine Kopplung, ueber die
-     * nichts gesendet werden kann, ist schlechter als keine. */
+     * NUR DIESER WEG. Ohne Paar (Geraet gibt den privaten Teil nicht her)
+     * oder ohne Antwortfelder (Server ohne die Migration) bricht die Uhr
+     * in beiden Faellen ab (sitzungStarten(), onStatus()): Eine Kopplung,
+     * ueber die nichts gesendet werden kann, ist schlechter als keine. */
     var _mitSchluessel as Lang.Boolean = false;
     var _ngOffen as Lang.Boolean = false;      // offenlegen hat 200 bekommen
     var _ngLaeuft as Lang.Boolean = false;     // offenlegen ist unterwegs
@@ -299,10 +293,10 @@ module Pair {
      *
      * Die Reihenfolge ist deshalb ausdruecklich: abfragen -> trennen -> neu
      * koppeln. Scheitert das Koppeln danach, steht die Uhr SICHTBAR ohne
-     * Kopplung da (die Sync-Seite sagt „Nicht eingerichtet") statt unsichtbar
-     * mit der falschen. Seit Uhr 4.6.0 sind Trennen und Koppeln zwei Griffe
-     * (E-KG-31): Eine gekoppelte Uhr fragt "Kopplung trennen?" und bleibt
-     * danach getrennt; erst das naechste Halten holt einen Code.
+     * Kopplung da (die Sync-Seite sagt „Nicht eingerichtet") statt
+     * unsichtbar mit der falschen. Trennen und Koppeln sind zwei Griffe:
+     * Eine gekoppelte Uhr fragt "Kopplung trennen?" und bleibt danach
+     * getrennt; erst das naechste Halten holt einen Code.
      *
      * EIN RUECKSTAND VERHINDERT DAS TRENNEN. Abgeschlossene, noch nicht
      * gesendete Pakete gehoeren dem BISHERIGEN Konto; nach einer Neukopplung
@@ -322,28 +316,27 @@ module Pair {
          * hingehoert. Abgemeldet (401) geht es nicht — dann hilft nur
          * Neukoppeln. Das geht auch im Dienst: Es koppelt nichts neu.
          *
-         * GESPERRT (403) DARF ES (seit Uhr 4.5.0). Seit Web 24.12.1 gibt
-         * pair.php einer im Web deaktivierten Uhr keinen Schluessel mehr
-         * (F-KA-27). Eine Uhr, die ihn noch nicht hatte, blieb nach dem
-         * Wiedereinschalten ohne ihn — und START halten bot ihr nur das
-         * Trennen an, weil die Sperre hier "angehalten" las. Jetzt fragt
-         * sie nach; ist das Geraet weiter gesperrt, kommt wieder 403. */
+         * GESPERRT (403) DARF ES. pair.php gibt einer im Web
+         * deaktivierten Uhr keinen Schluessel. Eine Uhr, die ihn noch
+         * nicht hatte, blieb nach dem Wiedereinschalten ohne ihn —
+         * und START halten bot ihr nur das Trennen an, weil die
+         * Sperre hier "angehalten" las. Deshalb fragt sie nach; ist
+         * das Geraet weiter gesperrt, kommt wieder 403. */
         if (Uploader.hasCredentials() && !Uploader.abgemeldet && !Huelle.hatSchluessel()) {
             schluesselHolen();
             return;
         }
 
         /* IM DIENST WIRD NIE NEU GEKOPPELT -- gleich, ob die Uhr gekoppelt
-         * ist, ob ein Rueckstand besteht, ob sie abgemeldet ist (F-KA-05).
-         * Der laufende Einsatz und das laufende Ruhestueck liegen im
-         * Klartext auf der Uhr und werden erst beim Senden verschlossen, mit
-         * dem Schluessel der DANN bestehenden Kopplung. Eine Uhr, die im
+         * ist, ob ein Rueckstand besteht, ob sie abgemeldet ist. Der
+         * laufende Einsatz und das laufende Ruhestueck liegen im Klartext
+         * auf der Uhr und werden erst beim Senden verschlossen, mit dem
+         * Schluessel der DANN bestehenden Kopplung. Eine Uhr, die im
          * Dienst den Traeger wechselt und neu gekoppelt wird, schickte
          * Phasenorte, Reanimation und Spur des laufenden Dienstes an das
-         * neue Konto, lesbar. Bis Uhr 4.3.3 stand die Sperre nur im Zweig
-         * "Rueckstand und abgemeldet"; ohne abgeschlossenes Paket fiel der
-         * Weg durch, obwohl das Handbuch "waehrend eines Dienstes geht das
-         * nicht" sagte. */
+         * neue Konto, lesbar. Die Sperre gilt auch ohne abgeschlossenes
+         * Paket, nicht nur im Zweig "Rueckstand und abgemeldet": Waehrend
+         * eines Dienstes geht das nicht. */
         if (Model.serviceActive) {
             status = "Erst Dienst beenden";
             statusHint = null;
@@ -362,9 +355,9 @@ module Pair {
          * nicht. */
         var offen = Model.backlogCount();
         var gebundenTrennen = false;
-        /* Dasselbe gilt seit KG-10, wenn der Uhr das Geraetepaar fehlt:
-         * Sie sendet dann nicht (E-KA-80), und ohne Trennen kaeme sie nie
-         * zum Neukoppeln, das der Hinweis verlangt (F-KG-25). */
+        /* Dasselbe gilt, wenn der Uhr das Geraetepaar fehlt: Sie
+         * sendet dann nicht, und ohne Trennen kaeme sie nie zum
+         * Neukoppeln, das der Hinweis verlangt. */
         if (offen > 0 && (Uploader.angehalten() || Uploader.herkunftFehlt() == :paar)
             && !Uploader.gebunden()) {
             gebundenTrennen = true;
@@ -442,22 +435,20 @@ module Pair {
         if (cred == null || !fuer.equals(cred["d"] as Lang.String)) { return; }
         var dict = (data instanceof Lang.Dictionary) ? data : null;
         if (code == 200 && dict != null && "gekoppelt".equals(dict["zustand"])) {
-            /* 200 HEISST: GERAET UND KONTO SIND IN ORDNUNG -- pair.php
-             * prueft seit Web 24.12.1 dasselbe wie das Senden (F-KA-27).
-             * Eine Sperre aus einer frueheren 403 ist damit ueberholt. */
+            /* 200 HEISST: GERAET UND KONTO SIND IN ORDNUNG --
+             * pair.php prueft dasselbe wie das Senden. Eine Sperre
+             * aus einer 403 ist damit ueberholt. */
             Uploader.gesperrt = null;
             Uploader.abgemeldet = false;
             Uploader.abmeldungVergessen();
-            /* `huelle: 2` lernt eine Uhr hier wieder, deren Merker verloren
-             * ging (Vertrag 1a.7). Fehlt das Feld, sendet sie nicht und sagt
-             * "Neu koppeln" (seit Uhr 6.0.0, KA-22; bis Uhr 5.1.0 sendete sie
-             * dann Fassung 1, die der Server seit Web 26.0.0 abweist).
-             * SEIT KG-10 AUCH OHNE EIGENES PAAR: Bis Uhr 5.0.0 loeschte
-             * diese Stelle den Merker, wenn das Paar fehlte, und die Uhr
-             * sendete still Fassung 1 -- ohne Herkunftsnachweis, obwohl der
-             * Server das Geraet mit Schluessel kennt (F-KG-26). Jetzt steht
-             * der Merker, die Uhr sendet nicht und sagt "Neu koppeln"
-             * (Uploader.herkunftFehlt(), E-KA-80). */
+            /* `huelle: 2` lernt eine Uhr hier wieder, deren Merker
+             * verloren ging (Vertrag 1a.7). Fehlt das Feld, sendet sie
+             * nicht und sagt "Neu koppeln". AUCH OHNE EIGENES PAAR: Fehlt
+             * das Paar, bleibt der Merker stehen, sonst sendete die Uhr
+             * still ohne Herkunftsnachweis, obwohl der Server das Geraet
+             * mit Schluessel kennt. Deshalb steht der Merker, die Uhr
+             * sendet nicht und sagt "Neu koppeln"
+             * (Uploader.herkunftFehlt()). */
             if (dict["huelle"] instanceof Lang.Number && (dict["huelle"] as Lang.Number) == 2) {
                 Storage.setValue(ABLAGE_HUELLE2, true);
             } else {
@@ -479,7 +470,7 @@ module Pair {
         } else if ((code == 401 || code == 403) && Uploader.vertragsAbweisung(code, data)) {
             /* Das Geraet gibt es nicht mehr oder es ist gesperrt — derselbe
              * Zustand wie beim Upload, derselbe Weg. Ohne Fehlerfeld ist es
-             * eine Stoerung wie jede andere (seit Uhr 4.5.1, KG-06). */
+             * eine Stoerung wie jede andere. */
             Uploader.abweisungMerken(code, data);
             status = null;
             statusHint = null;
@@ -539,9 +530,9 @@ module Pair {
         /* EIN RUECKSTAND HIER heisst: Pair.start hat das Trennen trotzdem
          * zugelassen, weil die Uhr abgemeldet oder gesperrt ist. Er wird an
          * den Schluessel gebunden, bevor der Schluessel unten geht --
-         * ebenso ein laufendes Paket mit Ungesendetem (F-KA-05): Pair.start
-         * trennt im Dienst nicht, aber dieser Weg soll auch dann halten,
-         * wenn ihn kuenftig etwas anderes ruft. */
+         * ebenso ein laufendes Paket mit Ungesendetem: Pair.start trennt im
+         * Dienst nicht, aber dieser Weg soll auch dann halten, wenn ihn
+         * kuenftig etwas anderes ruft. */
         if ((Model.backlogCount() > 0 || Uploader.laufendOffen()) && !Uploader.gebunden()) {
             Uploader.binden();
         }
@@ -549,9 +540,9 @@ module Pair {
         Uploader.gesperrt = null;
         Uploader.abmeldungVergessen();     // die Frist gehoert zur alten Kopplung
         Storage.deleteValue("cred");
-        // Der Kontoschluessel gehoert zur Kopplung und geht mit -- ebenso das
-        // Geraetepaar und der Merker fuer Fassung 2 (KG-03b). Der Zaehler
-        // der Einsatzhuellen bleibt (Huelle2.paarLoeschen).
+        // Der Kontoschluessel gehoert zur Kopplung und geht mit -- ebenso
+        // das Geraetepaar und der Merker fuer Fassung 2. Der Zaehler der
+        // Einsatzhuellen bleibt (Huelle2.paarLoeschen).
         Huelle.schluesselLoeschen();
         Huelle2.paarLoeschen();
         Storage.deleteValue(ABLAGE_HUELLE2);
@@ -569,13 +560,12 @@ module Pair {
      * belegt er einen Geraeteplatz; das steht in der zweiten Zeile, weil es
      * im Web mit einem Klick zu beheben ist.
      *
-     * DANACH IST DIE UHR GETRENNT -- und zeigt keinen neuen Code (seit
-     * Uhr 4.6.0, E-KG-31). Bis dahin hiess die Rueckfrage "Kopplung trennen
-     * und neu koppeln?", und nach "Ja" begann sofort eine neue Sitzung: Wer
-     * die Uhr nur abgeben oder vom Konto loesen wollte, musste den Code mit
-     * BACK wegdruecken und wusste nicht, ob sie nun getrennt war. Neu
-     * gekoppelt wird mit einem zweiten Halten der Auswahltaste; die
-     * Sync-Seite sagt es ("Gerät koppeln"). */
+     * DANACH IST DIE UHR GETRENNT -- und zeigt keinen neuen Code.
+     * Begaenne nach "Ja" sofort eine neue Sitzung, muesste den Code mit
+     * BACK wegdruecken, wer die Uhr nur vom Konto loesen will, und
+     * wuesste nicht, ob sie nun getrennt ist. Neu gekoppelt wird mit
+     * einem zweiten Halten der Auswahltaste; die Sync-Seite sagt es
+     * ("Gerät koppeln"). */
     function onTrennen(code as Lang.Number) as Void {
         lokalTrennen();
         /* 401 HEISST: DAS GERAET GIBT ES NICHT MEHR -- es belegt keinen
@@ -665,13 +655,9 @@ module Pair {
         /* Ein NEUES Geraetepaar je Kopplung (Huelle2.kopplungBeginnen); es
          * bleibt im Arbeitsspeicher, bis die Kopplung angenommen ist.
          *
-         * OHNE PAAR KEIN START (seit Uhr 6.0.0, KA-22). Bis Uhr 5.1.0 ging
-         * `start` dann ohne `schluessel` hinaus, und die Uhr koppelte fuer
-         * Fassung 1. Seit Web 26.0.0 antwortet der Server darauf 400, und
-         * Fassung 1 nimmt er nicht mehr an. Gibt das Geraet kein Paar her,
-         * hilft auch ein zweiter Versuch nicht -- deshalb dieselben Zeilen
-         * wie beim gescheiterten Selbsttest auf der Sync-Seite, ohne
-         * Anfrage. */
+         * OHNE PAAR KEIN START. Gibt das Geraet kein Paar her, hilft auch
+         * ein zweiter Versuch nicht -- deshalb dieselben Zeilen wie beim
+         * gescheiterten Selbsttest auf der Sync-Seite, ohne Anfrage. */
         var k = null;
         try { k = Huelle2.kopplungBeginnen(); } catch (e) { k = null; }
         if (k == null) {
@@ -766,11 +752,11 @@ module Pair {
             z1 = "Zu viele Versuche";
             z2 = "Später noch einmal";
         } else if (fehler != null && fehler.equals("schluessel")) {
-            /* 400 `schluessel` (seit Web 26.0.0, KA-22): Der Server hat den
-             * Geraeteschluessel nicht angenommen -- `grund: fehlt`, wenn er
-             * gar nicht ankam, sonst in falscher Form. Beides ist ein Fehler
-             * dieser Uhr, kein Zustand, den Wiederholen behebt; deshalb
-             * dieselben Zeilen wie ohne Paar (sitzungStarten()). */
+            /* 400 `schluessel`: Der Server hat den Geraeteschluessel nicht
+             * angenommen -- `grund: fehlt`, wenn er gar nicht ankam, sonst
+             * in falscher Form. Beides ist ein Fehler dieser Uhr, kein
+             * Zustand, den Wiederholen behebt; deshalb dieselben Zeilen wie
+             * ohne Paar (sitzungStarten()). */
             z1 = "Verschlüsseln geht nicht";
             z2 = "Bitte melden";
         } else if (fehler != null && fehler.equals("zu_viele_sitzungen")) {
@@ -802,7 +788,7 @@ module Pair {
         // dieser Ausgang keine eigene zweite Zeile mitbringt.
         if (z2 == null) { z2 = _warnung; }
         /* Ueber _sitzungBeenden, nicht ueber _sitzungVergessen: Steht bereits
-         * eine Kopplungsansicht (weil ein frueherer Anlauf sie geschoben hat),
+         * eine Kopplungsansicht (weil ein anderer Anlauf sie geschoben hat),
          * bliebe sie sonst mit einem toten Code stehen — die Meldung darunter
          * saehe niemand. */
         _sitzungBeenden(z1, z2, :error);
@@ -903,23 +889,23 @@ module Pair {
                     _sitzungBeenden("Konto ohne Schlüssel", "Erst im Web anmelden", :error);
                     return;
                 }
-                /* Kein N_b: Der Server kennt den Vergleichswert nicht (ohne
-                 * Migration ueberliest er den Block, Vertrag 1a.7). Bis
-                 * Uhr 5.1.0 ging es dann den alten Weg -- Rueckfrage "Mit …
-                 * koppeln?" und Fassung 1. Seit Uhr 6.0.0 (KA-22) gibt es
-                 * ihn nicht mehr: Die Kopplung braucht den Vergleichswert,
-                 * sonst saehe der Server ein Geraet, das nichts senden kann.
-                 * Nein sagen und abbrechen, wie beim Konto ohne Schluessel. */
+                /* Kein N_b: Der Server kennt den Vergleichswert nicht
+                 * (ohne Migration ueberliest er den Block, Vertrag
+                 * 1a.7). Eine Kopplung ohne Vergleichswert gibt es
+                 * nicht: Die Kopplung braucht den Vergleichswert, sonst
+                 * saehe der Server ein Geraet, das nichts senden kann.
+                 * Nein sagen und abbrechen, wie beim Konto ohne
+                 * Schluessel. */
                 bestaetigen("nein");
                 _sitzungBeenden("Kopplung abgebrochen", "Bitte melden", :error);
                 return;
             }
             if (zustand.equals("gekoppelt")) {
-                /* Die Antwort auf ein frueheres `bestaetigen ja` ist auf dem
-                 * Rueckweg verlorengegangen — das Geraet gibt es bereits.
-                 * Ohne diesen Zweig haenge die Kopplung an einem
-                 * einzigen Funkpaket: Der Server haette ein Geraet, von dem
-                 * die Uhr nichts weiss. */
+                /* Die Antwort auf ein `bestaetigen ja` ist auf dem Rueckweg
+                 * verlorengegangen — das Geraet gibt es bereits. Ohne
+                 * diesen Zweig haenge die Kopplung an einem einzigen
+                 * Funkpaket: Der Server haette ein Geraet, von dem die Uhr
+                 * nichts weiss. */
                 _fertig(dict);
                 return;
             }
@@ -1193,10 +1179,10 @@ module Pair {
          * ist; sonst hat das Web es nie bestaetigt. Fassung 2 sendet die Uhr
          * nur, wenn der Server `huelle: 2` sagt (Vertrag 1a.7). */
         if (_mitSchluessel && _ngOffen) { Huelle2.kopplungUebernehmen(); }
-        /* Der Merker folgt dem SERVER, nicht dem Gelingen der Ablage (seit
-         * KG-10): Sagt er `huelle: 2` und liegt kein Paar ab, sendet die Uhr
-         * nicht und sagt "Neu koppeln" (E-KA-80) -- statt still Fassung 1.
-         * Sagt er es nicht, ebenso (seit Uhr 6.0.0, KA-22). */
+        /* Der Merker folgt dem SERVER, nicht dem Gelingen der Ablage: Sagt
+         * er `huelle: 2` und liegt kein Paar ab, sendet die Uhr nicht und
+         * sagt "Neu koppeln" -- statt still Fassung 1. Sagt er es nicht,
+         * ebenso. */
         var h2 = (dict != null && dict["huelle"] instanceof Lang.Number
                   && (dict["huelle"] as Lang.Number) == 2);
         if (h2) { Storage.setValue(ABLAGE_HUELLE2, true); }
@@ -1213,7 +1199,7 @@ module Pair {
             return;
         }
         // ohne Haken-Glyph (Geraeteschrift kennt es nicht). Die zweite Zeile
-        // nur, wenn das Web den Wert bestaetigt hat (M-KG-01, E).
+        // nur, wenn das Web den Wert bestaetigt hat (E).
         _sitzungBeenden("Gekoppelt", h2 ? "Herkunft gesichert" : null, :ok);
     }
 
@@ -1269,7 +1255,7 @@ module Pair {
      * in der Mitte halbiert sie. Das Web nimmt den Code mit und ohne
      * Leerzeichen entgegen. Eine andere Laenge als sechs wird unveraendert
      * gezeigt — dann stimmt etwas anderes nicht, und Raten hilft nicht. */
-    /* --- Der Vergleichswert (KG-03b) ------------------------------------- */
+    /* --- Der Vergleichswert ------------------------------------- */
 
     /* `status` beansprucht, mit Kontoschluessel und N_b. Die Uhr legt sich
      * auf das ERSTE Paar fest (Huelle2.kopplungAbschliessen); ein anderes in
@@ -1371,7 +1357,7 @@ module Pair {
 
     function kontoAnzeige() as Lang.String or Null { return _konto; }
 
-    /* START auf dem Wert (M-KG-01, B -> C): die vorhandene Rueckfrage. Die
+    /* START auf dem Wert (B -> C): die vorhandene Rueckfrage. Die
      * Abfrage haelt an, solange sie steht -- dieselbe Regel wie bei
      * "Mit … koppeln?", und dialogWeggeklickt() erkennt daran den
      * weggedrueckten Dialog. */

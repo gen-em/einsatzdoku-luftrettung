@@ -16,7 +16,7 @@ import javax.crypto.spec.SecretKeySpec
  * ihren Zähler, steht INNEN, und nur das Öffnen zeigt es. Der Schlüssel ist
  * das Konto der Referenzvektoren (`tools/proben/huelle/vektoren-2.json`),
  * die Rechnung die von `oeffnen2()` in `referenz.py`. Eine Stelle für
- * `Geraetehuelle2Test` und `SendekoerperTest` (seit KA-06c).
+ * `Geraetehuelle2Test` und `SendekoerperTest`.
  */
 object Huellenoeffner {
 

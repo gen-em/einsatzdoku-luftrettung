@@ -5,7 +5,7 @@
 #                                          [--basis origin/main]
 #                                          [--gegen staging]
 #                                          [--datei PFAD]   (mehrfach)
-#                                          [--voll]         (voller Lauf, E-PU-01)
+#                                          [--voll]         (voller Lauf)
 #                                          [--ohne-hochfahren] [--trocken]
 #
 # Er ermittelt die Stufe und SAGT sie, fährt die örtliche Anlage hoch, läuft
@@ -49,9 +49,9 @@ else
     zeile "$STUFE  ($(printf '%s' "$erm" | cut -f2))"
 fi
 
-# ---- 1a. Umfang ermitteln und SAGEN (E-PU-01) ----------------------------
-# schmal oder voll — voll in haupt, an einer Zehnergrenze der Nebennummer und
-# mit --voll. Was davon abhängt (Engines, Breiten, Seiten), steht in den
+# ---- 1a. Umfang ermitteln und SAGEN ---------------------------- schmal
+# oder voll — voll in haupt, an einer Zehnergrenze der Nebennummer und mit
+# --voll. Was davon abhängt (Engines, Breiten, Seiten), steht in den
 # Abschnitten darunter; der Bericht trägt `umfang=…`, das Tor liest es gegen.
 melde "Umfang"
 erm=$(python3 "$HIER/auswahl.py" --umfang-ermitteln --stufe "$STUFE" --basis "$BASIS" $VOLL) || exit 2
@@ -62,13 +62,13 @@ zeile "$UMFANG  ($(printf '%s' "$erm" | cut -f2))"
 melde "Berührung"
 python3 "$HIER/auswahl.py" --stufe "$STUFE" --umfang "$UMFANG" --basis "$BASIS" "${DATEIEN[@]}" >&2 || exit 2
 mapfile -t PROBEN < <(python3 "$HIER/auswahl.py" --stufe "$STUFE" --umfang "$UMFANG" --basis "$BASIS" "${DATEIEN[@]}" --nur-proben)
-# Breiten und Seiten des Bilderlaufs (E-PU-03, -04): ein Satz für --breiten,
-# die Seiten für --nur oder „alle". Steht im Bericht, das Tor rechnet nach.
+# Breiten und Seiten des Bilderlaufs: ein Satz für --breiten, die Seiten für
+# --nur oder „alle". Steht im Bericht, das Tor rechnet nach.
 erm=$(python3 "$HIER/auswahl.py" --bilderlauf --stufe "$STUFE" --umfang "$UMFANG" --basis "$BASIS" "${DATEIEN[@]}") || exit 2
 BREITEN=$(printf '%s' "$erm" | cut -f1); SEITEN=$(printf '%s' "$erm" | cut -f2)
-# DER ERERBTE BERICHT (E-PU-13): In `neben`, im schmalen Lauf, übernimmt der
-# Prüfstand das Ergebnis einer Probe vom Bericht in HEAD, wenn sie dort grün
-# war und der Unterschied seither keines ihrer Muster trifft. Welche, sagt
+# DER ERERBTE BERICHT: In `neben`, im schmalen Lauf, übernimmt der
+# Prüfstand das Ergebnis einer Probe vom Bericht in HEAD, wenn sie dort
+# grün war und der Unterschied keines ihrer Muster trifft. Welche, sagt
 # auswahl.py --ererbt; das Tor rechnet nach (bericht.py, Lage 8).
 declare -A ERBE
 while IFS=$'\t' read -r n b; do [ -n "$n" ] && ERBE[$n]=$b; done \
@@ -79,13 +79,14 @@ if [ "$TROCKEN" = 1 ]; then
     exit 0
 fi
 
-# ---- 3. Anlage ------------------------------------------------------------
-# DEN SERVER ZURÜCKGEBEN, DEN MAN VORGEFUNDEN HAT (Nr. 490). Läuft dieser
-# Prüfstand aus einem anderen Baum als der Server — typisch: aus einem
-# `git worktree` —, startet `hochfahren.sh` den Server auf diesen Baum um.
-# Am Ende, auch nach einem Abbruch, bekommt der vorige Baum ihn zurück,
-# solange es ihn noch gibt. Sonst zeigt die Anlage nach dem Löschen des
-# Arbeitsbaums ins Leere, und jede Probe im Hauptbaum scheitert mit 404.
+# ---- 3. Anlage
+# ------------------------------------------------------------ DEN SERVER
+# ZURÜCKGEBEN, DEN MAN VORGEFUNDEN HAT. Läuft dieser Prüfstand aus einem
+# anderen Baum als der Server — typisch: aus einem `git worktree` —,
+# startet `hochfahren.sh` den Server auf diesen Baum um. Am Ende, auch
+# nach einem Abbruch, bekommt der vorige Baum ihn zurück, solange es ihn
+# noch gibt. Sonst zeigt die Anlage nach dem Löschen des Arbeitsbaums ins
+# Leere, und jede Probe im Hauptbaum scheitert mit 404.
 WURZEL_VORHER=; DEMO_ALT=
 wurzel_zurueck() {
     [ -n "$WURZEL_VORHER" ] || return 0
@@ -96,7 +97,7 @@ wurzel_zurueck() {
     pkill -f "php -S 127.0.0.1:8080" 2>/dev/null || true
     sleep 1
     WURZEL="$WURZEL_VORHER" sh "$start" >/dev/null 2>&1 \
-        && zeile "Server wieder auf $WURZEL_VORHER (Nr. 490)" \
+        && zeile "Server wieder auf $WURZEL_VORHER" \
         || zeile "Server NICHT auf $WURZEL_VORHER zurückgestellt — dort hochfahren.sh fahren"
     WURZEL_VORHER=
 }
@@ -111,16 +112,16 @@ if [ "$HOCHFAHREN" = 1 ] && [ "$GEGEN" = oertlich ]; then
     WURZEL_VORHER=$(bash "$WURZEL/tools/sandbox/hochfahren.sh" --welche-wurzel)
     bash "$WURZEL/tools/sandbox/hochfahren.sh" >&2 || { zeile "Anlage kam nicht hoch."; exit 1; }
 fi
-[ "$GEGEN" = staging ] && melde "Gegen die Prüfanlage — NUR LESEND (E-PK-29)"
+[ "$GEGEN" = staging ] && melde "Gegen die Prüfanlage — NUR LESEND"
 
 # ---- 3a. Demo-Marke -------------------------------------------------------
-# Der Demo-Reset (30 Minuten nach der ersten Änderung, `demo_lib.php`) spielt den Demo-Bestand neu
-# ein, und seine Einsätze bekommen neue Kennungen. Welche Probe er traf,
-# entschied ohne Marke die Reihenfolge der Muster — eine Voraussetzung, die
-# nirgends stand. Jetzt schiebt der Prüfstand die Marke des letzten
-# Resets vor jeder Probe mit `"demo": true` auf „jetzt": dreißig Minuten ohne
-# Reset je Probe. Am Ende stellt er sie zurück, auch nach einem Abbruch.
-# NUR ÖRTLICH: Gegen Staging schreibt er nichts.
+# Der Demo-Reset (30 Minuten nach der ersten Änderung, `demo_lib.php`) spielt
+# den Demo-Bestand neu ein, und seine Einsätze bekommen neue Kennungen.
+# Welche Probe er traf, entschied ohne Marke die Reihenfolge der Muster —
+# eine Voraussetzung, die nirgends stand. Deshalb schiebt der Prüfstand die
+# Marke des letzten Resets vor jeder Probe mit `"demo": true` auf „jetzt":
+# dreißig Minuten ohne Reset je Probe. Am Ende stellt er sie zurück, auch
+# nach einem Abbruch. NUR ÖRTLICH: Gegen Staging schreibt er nichts.
 demo_marke() {   # demo_marke lesen | demo_marke setzen <unix-sekunden>
     (cd "$WURZEL/server" && php -r 'require "db.php"; require_once "demo_lib.php";
         if (($argv[1] ?? "") === "setzen") { demo_reset_marke_setzen((int)$argv[2]); }
@@ -133,12 +134,12 @@ fi
 # ---- 4. Proben ------------------------------------------------------------
 melde "Proben (${#PROBEN[@]})"
 declare -A ZAHL; fehl=0; nicht=0; hinw=0; erbt=0; DREIFACH=0; WIEDERHOLT=0; HINWEISE=()
-# DIE ERGEBNISART „hinweis" (E-PU-05): gemessen, gemeldet, hält nicht auf.
-# Zwei Wege führen dahin: Eine Probe mit "hinweis": true in pruefablauf.json
-# endet mit rc != 0 — dann ist das ein Hinweis statt rot —, oder eine Probe
-# endet grün und schreibt Zeilen, die mit „HINWEIS: " beginnen. Beides steht
-# als `name=hinweis` im Bericht, und das Tor liest es als nicht rot
-# (bericht.py, Lage 5). Nichts wird übersprungen (Grundsatz 7).
+# DIE ERGEBNISART „hinweis": gemessen, gemeldet, hält nicht auf. Zwei Wege
+# führen dahin: Eine Probe mit "hinweis": true in pruefablauf.json endet mit
+# rc != 0 — dann ist das ein Hinweis statt rot —, oder eine Probe endet grün
+# und schreibt Zeilen, die mit „HINWEIS: " beginnen. Beides steht als
+# `name=hinweis` im Bericht, und das Tor liest es als nicht rot (bericht.py,
+# Lage 5). Nichts wird übersprungen (Grundsatz 7).
 hinweise_aus() { grep -E '^HINWEIS: ' "$1" 2>/dev/null | sed -E 's/^HINWEIS: //' || true; }
 # ergebnis NAME RC SEKUNDEN LOG — schreibt die Zeile des Laufs. rc 0 der
 # Funktion heißt „grün oder rot, wie gemessen", rc 1 heißt „Hinweis".
@@ -159,11 +160,11 @@ ergebnis() {
     fi
     zeile "ROT   $n  $s s  (siehe $log)"; return 0
 }
-# DIE ENGINES JE BERÜHRUNG (E-PU-02, R89): Chromium allein, alle drei beim
-# vollen Lauf und ab `neben`, wenn Stylesheet oder ui.php berührt sind. Die
-# Regel steht in auswahl.py (motoren_aus), bericht.py rechnet mit derselben
-# nach (Lage 6). Bis PU-03 hieß es: `klein` Chromium, `neben` und `haupt`
-# drei (R87) — der Bilderlauf allein brauchte dann rund 70 Minuten.
+# DIE ENGINES JE BERÜHRUNG: Chromium allein, alle drei beim vollen Lauf und
+# ab `neben`, wenn Stylesheet oder ui.php berührt sind. Die Regel steht in
+# auswahl.py (motoren_aus), bericht.py rechnet mit derselben nach (Lage 6).
+# `neben` immer in drei Engines zu fahren kostete allein beim Bilderlauf
+# rund 70 Minuten.
 erm=$(python3 "$HIER/auswahl.py" --motoren --stufe "$STUFE" --umfang "$UMFANG" --basis "$BASIS" "${DATEIEN[@]}") || exit 2
 read -r -a MOTOREN <<< "$(printf '%s' "$erm" | cut -f1)"
 zeile "Engines der Browserproben: ${MOTOREN[*]}  ($(printf '%s' "$erm" | cut -f2))"
@@ -179,7 +180,7 @@ print(p['aufruf'] if p else '', p['braucht'] if p else '', 'demo' if p and p.get
     demo=$(printf '%s' "$aufruf" | cut -f3); drei=$(printf '%s' "$aufruf" | cut -f4)
     nurhinweis=$(printf '%s' "$aufruf" | cut -f5)
     befehl=${befehl//\{stufe\}/$STUFE}
-    # Der Bilderlauf: Breitensatz und Seiten (E-PU-03, -04).
+    # Der Bilderlauf: Breitensatz und Seiten.
     befehl=${befehl//\{breiten\}/$BREITEN}
     if [ "$SEITEN" = alle ] || [ "$SEITEN" = - ]; then befehl=${befehl//\{seiten\}/}
     else befehl=${befehl//\{seiten\}/--nur $SEITEN}; fi
@@ -189,7 +190,7 @@ print(p['aufruf'] if p else '', p['braucht'] if p else '', 'demo' if p and p.get
     # Geerbt ist nicht übersprungen: Der Bericht nennt den Baum, von dem das
     # Ergebnis stammt, und das Tor liest dessen Bericht nach (Grundsatz 7).
     if [ -n "${ERBE[$name]:-}" ]; then
-        zeile "erbt  $name  — grün im Bericht von HEAD, Baum ${ERBE[$name]} (E-PU-13)"
+        zeile "erbt  $name  — grün im Bericht von HEAD, Baum ${ERBE[$name]}"
         ZAHL[$name]="ererbt:${ERBE[$name]}"; erbt=$((erbt+1))
         [ -n "$drei" ] && DREIFACH=$((DREIFACH+1))
         continue
@@ -249,15 +250,14 @@ print(p['aufruf'] if p else '', p['braucht'] if p else '', 'demo' if p and p.get
             && zeile "      $name${1:+ [$1]}: Demo-Marke auf $(date -u -d "@$jetzt" +%H:%M:%S) UTC — kein Reset in den nächsten 30 min" \
             || zeile "      $name${1:+ [$1]}: Demo-Marke NICHT gesetzt — ein Demo-Reset kann diese Probe treffen"
     }
-    # Die Zeit je Probe steht in der Zeile: Die Nebenstufe brauchte
-    # 1 266 s, und niemand konnte sagen, wofür.
-    # DREI ENGINES, in `klein` eine. Eine Probe mit
-    # "motoren": true läuft einmal je Engine aus MOTOREN, mit MOTOR=… in der Umgebung — `tools/motor.mjs` liest
-    # es, und jeder Zwischenschritt (php, python, bash) reicht es weiter. Grün
-    # ist sie nur, wenn alle drei grün sind; rot nennt sie, welche nicht.
-    # Fehlt eine Engine, startet sie nicht, und die Probe ist rot — nicht
-    # übersprungen (Grundsatz 7). Bis zum 19.10.2026 lief jede Probe einmal,
-    # in Chromium, auch die, die --motor kannten.
+    # Die Zeit je Probe steht in der Zeile: Die Nebenstufe brauchte 1 266 s,
+    # und niemand konnte sagen, wofür. DREI ENGINES, in `klein` eine. Eine
+    # Probe mit "motoren": true läuft einmal je Engine aus MOTOREN, mit
+    # MOTOR=… in der Umgebung — `tools/motor.mjs` liest es, und jeder
+    # Zwischenschritt (php, python, bash) reicht es weiter. Grün ist sie nur,
+    # wenn alle drei grün sind; rot nennt sie, welche nicht. Fehlt eine
+    # Engine, startet sie nicht, und die Probe ist rot — nicht übersprungen
+    # (Grundsatz 7).
     if [ -n "$drei" ]; then
         rot=(); hin=0
         for mo in "${MOTOREN[@]}"; do
@@ -324,8 +324,8 @@ fi
 # gegen (bericht.py, Lage 6): Ein Bericht mit Browserproben ohne diese Zeile
 # ist rot.
 [ "$DREIFACH" -gt 0 ] && args+=(--zahl "motoren=$(IFS=+; echo "${MOTOREN[*]}")")
-# Ohne Bericht ist der Lauf rot, wie grün die Proben auch waren: Bis dahin endete er hier mit rc 0 und „0 rot", auch wenn
-# bericht.py abgestürzt war — ein Lauf ohne Beleg, der sich als Beleg meldete.
+# Ohne Bericht ist der Lauf rot, wie grün die Proben auch waren: Stürzt bericht.py ab, endet der
+# Lauf nicht mit rc 0 und „0 rot" — das wäre ein Lauf ohne Beleg, der sich als Beleg meldet.
 rcb=0; python3 "$HIER/bericht.py" "${args[@]}" || rcb=$?
 if [ "$rcb" -ne 0 ]; then
     melde "KEIN BERICHT — bericht.py endete mit rc $rcb. Der Lauf ist rot."
@@ -334,7 +334,7 @@ fi
 
 melde "$fehl rot, $nicht nicht gemessen, $hinw Hinweis, $erbt ererbt, $(( ${#PROBEN[@]} - fehl - nicht - hinw - erbt )) grün · $SECONDS s"
 [ "$hinw" -gt 0 ] && zeile "Hinweise (halten nicht auf, stehen im Bericht): ${HINWEISE[*]} — im Prüfprotokoll des Konzepts nennen."
-[ "$WIEDERHOLT" -gt 0 ] && zeile "$WIEDERHOLT Wiederholungen in WebKit (Seitenwechsel oder Neuanmeldung) — im Prüfdokument nennen (E-DM-10)"
+[ "$WIEDERHOLT" -gt 0 ] && zeile "$WIEDERHOLT Wiederholungen in WebKit (Seitenwechsel oder Neuanmeldung) — im Prüfdokument nennen"
 [ "$nicht" -gt 0 ] && zeile "Was nicht gemessen werden konnte, gehört in das Prüfdokument — an den Anfang."
 # Nicht gemessen ist nicht grün: Der Bericht trägt es, und
 # das Tor liest es als rot — dann soll es der Lauf auch sein.

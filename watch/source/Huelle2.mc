@@ -1,21 +1,21 @@
-// NAdoku — die Geraetehuelle, Fassung 2: der Krypto-Kern (KG-03a).
+// NAdoku — die Geraetehuelle, Fassung 2: der Krypto-Kern.
 //
-// WAS DAS IST. Fassung 2 belegt dem Browser des Kontos, WELCHES Geraet eine
-// Huelle verschlossen hat, wann die Daten entstanden sind und ob etwas
-// fehlt. Dazu bekommt die Uhr ein eigenes, dauerhaftes Schluesselpaar; der
-// Schluessel jeder Huelle entsteht aus zwei Geheimnissen -- einem
-// fluechtigen je Huelle und dem statischen dieses Paars gegen den
-// Kontoschluessel. Signieren kann Connect IQ nicht (F-KG-11), eine zweite
-// Schluesselvereinbarung schon.
+// WAS DAS IST. Fassung 2 belegt dem Browser des Kontos, WELCHES Geraet
+// eine Huelle verschlossen hat, wann die Daten entstanden sind und ob
+// etwas fehlt. Dazu bekommt die Uhr ein eigenes, dauerhaftes
+// Schluesselpaar; der Schluessel jeder Huelle entsteht aus zwei
+// Geheimnissen -- einem fluechtigen je Huelle und dem statischen dieses
+// Paars gegen den Kontoschluessel. Signieren kann Connect IQ nicht, eine
+// zweite Schluesselvereinbarung schon.
 //
 // DAS FORMAT steht im Kopf von tools/proben/huelle/referenz.py, und nur
 // dort (Fassung 2): Kennbyte 0x02 · Kennung des Absenders (8 Byte) ·
 // fluechtiger oeffentlicher Schluessel · IV · AES-256-CBC · HMAC-SHA256.
 // Weicht diese Datei davon ab, ist diese Datei falsch.
 //
-// IM SENDEWEG SEIT UHR 5.0.0 (KG-03b): Pair koppelt mit Geraetepaar und
+// IM SENDEWEG: Pair koppelt mit Geraetepaar und
 // Vergleichswert, Uploader verschliesst in Fassung 2, Model zaehlt den
-// Inhalt der Einsaetze (KG-09). Gemessen ist der Kern in der Krypto-Probe
+// Inhalt der Einsaetze. Gemessen ist der Kern in der Krypto-Probe
 // (tools/uhr-pruefstand/krypto-probe/), die genau diese Datei uebersetzt,
 // byte-gleich gegen die Vektoren der Referenz.
 //
@@ -53,9 +53,9 @@ module Huelle2 {
      *   gzs    Kennung des Kontoschluessels (8 Byte) und Z_s (32 Byte) --
      *          gilt nur, solange die Kennung zum abgelegten Kontoschluessel
      *          passt
-     *   gz     der Geraetezaehler der Einsatzhuellen: das zuletzt vergebene
-     *          z -- die Unix-Sekunde der letzten Aenderung an einem Einsatz
-     *          oder mehr (inhaltZaehlen(), E-KA-69)
+     *   gz der Geraetezaehler der Einsatzhuellen: das zuletzt vergebene z
+     *          -- die Unix-Sekunde der letzten Aenderung an einem Einsatz
+     *          oder mehr (inhaltZaehlen())
      *   kpruef2  Vermerk des Selbsttests, wie "kpruef" */
     const ABLAGE_PAAR = "gpaar";
     const ABLAGE_ZS = "gzs";
@@ -97,20 +97,18 @@ module Huelle2 {
     // ---- Der Selbsttest ---------------------------------------------------
 
     /* Kann diese Uhr Fassung 2 rechnen? Setzt die Byteordnung voraus
-     * (Huelle.bereit(), am selben Fall gemessen) und rechnet dann den Fall
-     * der Referenz ganz nach (HuelleVektor2.mc): Stimmen Kennung und
+     * (Huelle.bereit(), am selben Fall gemessen) und rechnet dann den
+     * Fall der Referenz ganz nach (HuelleVektor2.mc): Stimmen Kennung und
      * Pruefwort, tragen SHA-256, beide Schluesselvereinbarungen, die
-     * Ableitung, AES, HMAC und die Bindung. Gemessen wird beim ersten Aufruf
-     * je App-Fassung und Firmware; wie in Huelle.mc bleibt nur ein gutes
-     * Ergebnis im Storage. Bis Uhr 6.0.0 mass Huelle.bereit() die
-     * Byteordnung an einem Fall der Fassung 1 (HuelleVektor.mc, KA-28).
+     * Ableitung, AES, HMAC und die Bindung. Gemessen wird beim ersten
+     * Aufruf je App-Fassung und Firmware; wie in Huelle.mc bleibt nur ein
+     * gutes Ergebnis im Storage.
      *
      * Huelle.bereit() ruft das NICHT: Der erste Start soll nichts kosten.
      * Uploader.syncAll() fragt hier, bevor es Fassung 2 sendet -- in einem
-     * eigenen Schritt, nicht im selben wie die erste Huelle. Seit Uhr 6.0.0
-     * (KA-22) sendet die Uhr nur noch Fassung 2; ein Fehlschlag hier haelt
-     * das Senden ganz auf (Uploader.herkunftFehlt(), :selbsttest). Bis
-     * Uhr 5.0.0 fiel sie auf Fassung 1 zurueck. */
+     * eigenen Schritt, nicht im selben wie die erste Huelle. Die Uhr
+     * sendet nur Fassung 2; ein Fehlschlag hier haelt das Senden ganz auf
+     * (Uploader.herkunftFehlt(), :selbsttest). */
     function bereit() as Lang.Boolean {
         if (!Huelle.bereit()) { return false; }
         var g = _geprueft;
@@ -193,11 +191,11 @@ module Huelle2 {
 
     /* Z_s: das Geheimnis zwischen Geraetepaar und Kontoschluessel,
      * big-endian wie in der Referenz. Es ist je Paar und Konto fest und
-     * wird deshalb EINMAL gerechnet und abgelegt (V-KA-02) -- im Speicher
-     * fuer diesen Lauf, im Storage ueber den Neustart. Eine Huelle kostet
-     * danach eine Schluesselvereinbarung, nicht zwei; und
-     * die erste Huelle nach dem Start nicht drei Rechnungen in einem Zug
-     * (Waechter der Laufzeit).
+     * wird deshalb EINMAL gerechnet und abgelegt -- im Speicher fuer
+     * diesen Lauf, im Storage ueber den Neustart. Eine Huelle kostet
+     * danach eine Schluesselvereinbarung, nicht zwei; und die erste
+     * Huelle nach dem Start nicht drei Rechnungen in einem Zug (Waechter
+     * der Laufzeit).
      *
      * Abgelegt wird es mit der Kennung des Kontoschluessels: Kommt bei
      * einer neuen Kopplung ein anderer, passt sie nicht mehr, und es wird
@@ -307,7 +305,7 @@ module Huelle2 {
                  "huelle" => verschliessen(innen, art, ref, seq.toString() + ":0") };
     }
 
-    /* DER ZAEHLER `z` DER EINSATZHUELLE (E-KA-69, -74; KG-09, E-KG-38).
+    /* DER ZAEHLER `z` DER EINSATZHUELLE.
      *
      * WOFUER. Der Browser des Kontos merkt sich je Einsatz den Zaehler der
      * zuletzt abgenommenen Huelle und weist eine mit kleinerem ab
@@ -329,21 +327,22 @@ module Huelle2 {
      *     gleiches z     => innen byte-gleich
      *     anderer Inhalt => groesseres z, ueber alle Einsaetze dieser Uhr
      *
-     * DER BRUCH ZU E-KA-64 (Uhr 5.0.0). Bis KG-09 war z die Sekunde des
-     * VERSCHLIESSENS, je Anfrage neu: Jeder Sendeversuch hob den Zaehler,
-     * und eine Uhr, die nach einer Uebergabe ihren alten, unveraenderten
-     * Stand nachsandte, gewann gegen den Abschluss des anderen Geraets.
-     * Jetzt traegt der alte Stand den alten Zaehler und faellt durch.
+     * NICHT BEIM SENDEN. Waere z die Sekunde des VERSCHLIESSENS,
+     * je Anfrage neu: Jeder Sendeversuch hob den Zaehler, und eine
+     * Uhr, die nach einer Uebergabe ihren alten, unveraenderten
+     * Stand nachsandte, gewann gegen den Abschluss des anderen
+     * Geraets. Deshalb traegt der alte Stand den alten Zaehler und
+     * faellt durch.
      *
-     * WORAN DIE AENDERUNG ERKANNT WIRD: am Hash, nicht an einem Merker
-     * (E-KG-38). inhaltZaehlen() bildet die Innenform ohne z -- dieselben
-     * Bytes wie einsatzInnen() ohne das Feld `"z":<zahl>,` --, vergleicht
-     * ihren SHA-256 mit "zh" und vergibt nur bei Abweichung. Wer es ruft,
-     * muss also nicht wissen, OB sich etwas geaendert hat; und einsatz()
-     * prueft vor jedem Verschliessen selbst noch einmal: Nie geht ein Inhalt
-     * unter einem z hinaus, das zu einem anderen gehoerte, auch wenn ein
-     * Aufrufer das Zaehlen vergisst. Was nicht innen steht (endedAt,
-     * Strecke, Anstieg, Anzeigezeiten), aendert z nicht.
+     * WORAN DIE AENDERUNG ERKANNT WIRD: am Hash, nicht an einem Merker.
+     * inhaltZaehlen() bildet die Innenform ohne z -- dieselben Bytes wie
+     * einsatzInnen() ohne das Feld `"z":<zahl>,` --, vergleicht ihren
+     * SHA-256 mit "zh" und vergibt nur bei Abweichung. Wer es ruft, muss
+     * also nicht wissen, OB sich etwas geaendert hat; und einsatz()
+     * prueft vor jedem Verschliessen selbst noch einmal: Nie geht ein
+     * Inhalt unter einem z hinaus, das zu einem anderen gehoerte, auch
+     * wenn ein Aufrufer das Zaehlen vergisst. Was nicht innen steht
+     * (endedAt, Strecke, Anstieg, Anzeigezeiten), aendert z nicht.
      *
      * WANN z ENTSTEHT, entscheidet der Aufrufer: Gezaehlt beim AENDERN, ist
      * z die Sekunde der Aenderung (so meint es die Referenz). Gezaehlt erst
@@ -381,8 +380,8 @@ module Huelle2 {
      * 2. NACHGEHENDE UHR. Geht die Zeit nach oder fehlt sie, liegt das z
      *    einer ECHTEN Aenderung unter dem Stand des anderen Geraets, und
      *    diese Uhr faellt durch, obwohl niemand etwas zurueckgelegt hat.
-     * 3. GLEICHSTAND (F-KA-112). z >= o nimmt gleiches z an -- es muss.
-     *    Ueber Geraete hinweg sagt Gleichstand nichts.
+     * 3. GLEICHSTAND. z >= o nimmt gleiches z an -- es muss. Ueber
+     *    Geraete hinweg sagt Gleichstand nichts.
      * 4. UHRZEIT, NICHT REIHENFOLGE. z belegt "spaeter geaendert", nicht
      *    "vollstaendiger".
      *

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/db.php';
 
 /**
@@ -24,10 +24,10 @@ require_once __DIR__ . '/db.php';
  * abgelaufene Sitzung, aber einen liegengebliebenen Schluessel.
  *
  * Diese Funktion ist die eine Fassung fuer beide Wege — damit sie nicht
- * wieder auseinanderlaufen. Sie nennt zugleich den GRUND, denn der
- * Ablaufpfad haengte bisher einen Parameter an, den die Anmeldeseite gar
- * nicht auswertet: Wer nach der Frist weiterarbeiten will, landete ohne
- * jede Erklaerung auf der Anmeldeseite.
+ * wieder auseinanderlaufen. Sie nennt zugleich den GRUND, denn einen
+ * Parameter in der Adresse wertet die Anmeldeseite nicht aus: Wer nach
+ * der Frist weiterarbeiten will, landete sonst ohne jede Erklaerung auf
+ * der Anmeldeseite.
  */
 
 /** Erlaubte Gruende. Andere Werte werden auf 'ende' abgebildet — der Grund
@@ -132,11 +132,11 @@ function session_beenden(string $grund = 'abgemeldet'): never
 <script src="<?= asset('assets/crypto.js') ?>"></script>
 <script src="<?= asset('assets/inhalt2.js') ?>"></script>
 <script<?= kopf_nonce_attr() ?>>
-// Die Schluessel raeumen — seit R17-25 den Inhaltsschluessel in IndexedDB.
-// Das Loeschen dort ist ein Vorgang, den der Seitenwechsel gleich danach
-// abbrechen KANN. Gewartet wird trotzdem nicht: Ein erster Entwurf wartete,
-// und die verspaetete Weiterleitung brach im Pruefstand jeden Aufruf ab, der
-// gleich nach dem Abmelden kam (Firefox: NS_BINDING_ABORTED, Rueckweg- und
+// Die Schluessel raeumen — den Inhaltsschluessel in IndexedDB. Das Loeschen
+// dort ist ein Vorgang, den der Seitenwechsel gleich danach abbrechen KANN.
+// Gewartet wird trotzdem nicht: Ein erster Entwurf wartete, und die
+// verspaetete Weiterleitung brach im Pruefstand jeden Aufruf ab, der gleich
+// nach dem Abmelden kam (Firefox: NS_BINDING_ABORTED, Rueckweg- und
 // Bedienprobe). Das Ziel ist die Anmeldeseite, und die loescht die Ablage
 // beim Laden noch einmal (login.php) — dort bleibt die Seite stehen, und der
 // Vorgang wird fertig. Faengt das Skript nicht, bleibt die Seite ueber den
@@ -276,9 +276,9 @@ function logo_aufloesen(?string $wahl): string
  *
  * Der Leerstring dagegen BLEIBT stehen und wird erst in logo_stamm()
  * aufgeloest. Ihn hier festzuschreiben waere falsch: Wer ihn in der Wartung
- * umstellt, saehe die Wirkung
- * erst, wenn sich jede NutzerIn neu angemeldet hat. Jetzt wirkt sie sofort,
- * und zwar bei genau denen, die keine eigene Wahl getroffen haben.
+ * umstellt, saehe die Wirkung erst, wenn sich jede NutzerIn neu angemeldet
+ * hat. Deshalb wirkt sie sofort, und zwar bei genau denen, die keine eigene
+ * Wahl getroffen haben.
  */
 function logo_sitzung_setzen(?string $wahl): void
 {
@@ -335,19 +335,17 @@ function logo_stamm(): string
     $auf = ($w === 'hubschrauber' || $w === 'fahrzeug') ? $w : logo_standard_aufgeloest();
     /* Der EINSTELLUNGSWERT heisst weiter 'fahrzeug' — er steht so in
      * users.logo_wahl und in app_state.logo_standard. Der DATEISTAMM ist
-     * seit Schritt 26 die Produktmarke aus dem Branding-Repo
-     * ('nadoku-nef', bis dahin 'gen-em_logo_nef'). Beides
+     * die Produktmarke aus dem Branding-Repo ('nadoku-nef'). Beides
      * auseinanderzuhalten spart eine Migration gespeicherter Werte. Die
      * Fassung (farbig, farbig-negativ, weiss) haengt der Aufrufer an. */
     return $auf === 'fahrzeug' ? 'nadoku-nef' : 'nadoku-hubschrauber';
 }
 
-/* ---------------------------------------------------------------------------
- * DARSTELLUNG JE KONTO: Umschalter, System, hell oder dunkel (Schritt 26, MA-07; Schritt 27, OF-08)
+/* --------------------------------------------------------------------------- DARSTELLUNG JE KONTO:
+ * Umschalter, System, hell oder dunkel
  *
  * Vier Werte stehen in `users.darstellung` — welche, steht unten an
- * `DARSTELLUNGEN` (seit Web 24.9.0; bis dahin drei: '' System, 'hell',
- * 'dunkel').
+ * `DARSTELLUNGEN`.
  *
  * WIE BEI DER LOGO-WAHL: gelesen bei der Anmeldung, abgelegt in der Sitzung,
  * nach dem Speichern im Profil sofort neu gesetzt. Jede Seite liest nur die
@@ -362,20 +360,19 @@ function logo_stamm(): string
  * das ab und liefert '' (System) — die Anmeldung haengt nicht daran.
  * ------------------------------------------------------------------------ */
 
-/* VIER WERTE SEIT WEB 24.9.0 (Konzept OF, OF-08, E-OF-09, -43, -79):
+/* VIER WERTE:
  *
- *   ''        Umschalter — Mond/Sonne in der Kopfleiste, ohne Klick wie das
- *             Geraet. Vorgabe; bis Web 24.8.0 hiess '' „wie das Geraet" ohne
- *             Knopf, und Bestandskonten ohne Wahl bekommen damit den Knopf
- *             (E-OF-55).
+ *   '' Umschalter — Mond/Sonne in der Kopfleiste, ohne Klick wie das
+ *             Geraet. Vorgabe; Bestandskonten ohne Wahl bekommen damit den
+ *             Knopf.
  *   'system'  Folgt System — wie das Geraet, mit Knopf. Neu, keine
  *             Migration: Die Spalte ist VARCHAR(10).
  *   'hell'    immer hell, ohne Knopf
  *   'dunkel'  immer dunkel, ohne Knopf
  *
  * DER KLICK LIEGT IN DER SITZUNG (`$_SESSION['darstellung_klick']`,
- * 'hell' oder 'dunkel'), nicht im Konto — bei beiden Werten mit Knopf gilt
- * er bis zur Abmeldung (E-OF-79: so entschieden, obwohl ''/'system' sich
+ * 'hell' oder 'dunkel'), nicht im Konto — bei beiden Werten mit Knopf
+ * gilt er bis zur Abmeldung (so entschieden, obwohl ''/'system' sich
  * damit in der Sitzung gleich verhalten). */
 
 /** Die waehlbaren Werte — auch die Pruefliste beim Speichern. */

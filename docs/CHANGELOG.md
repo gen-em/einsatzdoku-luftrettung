@@ -14,6 +14,20 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.3.1 · Android 0.27.2 · Uhr 6.0.3] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-09.
+
+### Geändert
+
+- **Alle — die Kommentare im Code sagen den Grund und erzählen keine
+  Geschichte mehr.** Rund 1 500 Sätze beschrieben, was früher an einer Stelle
+  stand; wer den Code zum ersten Mal liest, braucht stattdessen, warum sie
+  heute so ist. Auch die Fassungsgeschichte in `version.php`,
+  `version.properties` und `Const.mc` entfällt, sie steht hier. Am Verhalten
+  ändert sich nichts. Einige Meldungen und die Liste der Migrationen nennen
+  keine Paketnummern mehr.
+
 ## [Web 28.3.0] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-07.

@@ -76,10 +76,9 @@ import zerlegen                                    # noqa: E402
 # und Pruefdokumente, Geraete-Eingabe.md und Uhr-Layout_Regeln.md
 # (plattformspezifisch, Klasse G), Backlog.md und tools/ (Klasse H).
 #
-# `watch/` IST DABEI, als Bereich `e`. Die
-# sichtbaren Texte der Garmin-App sind die aeltesten des Projekts und damit
-# die wahrscheinlichste Fundstelle; bis dahin waren sie als einziger Client
-# ungeprueft.
+# `watch/` IST DABEI, als Bereich `e`. Die sichtbaren Texte der Garmin-App
+# sind die aeltesten des Projekts und damit die wahrscheinlichste
+# Fundstelle.
 #
 # UND ZWAR XML UND MONKEY C. Gemeint war zuerst nur
 # `watch/resources/**/*.xml` — das sind vier Zeichenketten (AppName und die
@@ -174,11 +173,11 @@ BEREICHE: dict[str, dict] = {
             # sah, weil der Bereich sie nicht las. Die Null darueber war keine
             # Aussage ueber diese Datei, sondern ueber ihr Fehlen in der Liste.
             "docs/Was-ist-NAdoku.md",
-            # DIE RECHTSTEXTE GEHOEREN HIERHER, seit 17.09.2026.
-            # Sie sind Entwuerfe in `docs/`, aber ihr Ziel ist die Tabelle
-            # `rechtstexte`, und von dort rendern `nutzungsbedingungen.php`,
-            # `avv.php` und `datenschutz.php` sie als Seiten der Anwendung.
-            # Damit sind sie sichtbarer Text und fallen unter die Wortliste — sie standen
+            # DIE RECHTSTEXTE GEHOEREN HIERHER. Sie sind Entwuerfe in
+            # `docs/`, aber ihr Ziel ist die Tabelle `rechtstexte`, und von
+            # dort rendern `nutzungsbedingungen.php`, `avv.php` und
+            # `datenschutz.php` sie als Seiten der Anwendung. Damit sind sie
+            # sichtbarer Text und fallen unter die Wortliste — sie standen
             # nur nicht in der Liste, weil sie nach ihr entstanden sind.
             #
             # DER LAUF MELDETE DESHALB EINE NULL, DIE NICHTS BEDEUTETE: Am
@@ -942,7 +941,7 @@ def selbstprobe_satz() -> tuple[int, int]:
          satz(["Die GPS-Daten liegen verschlossen (Technik 4.40). Im Klartext liegen die Zeiten."]), []),
         ("ein Verzeichnisbaum im Zaun ist kein Absatz",
          satz(["```", "├── spur.php      GPS-Daten als Datei", "└── demo.php      liegt im Klartext", "```"]), []),
-        ("Klasse `zusage`: der alte Wortlaut aus F-R17-58 ist rot (beide Muster)",
+        ("Klasse `zusage`: der alte Wortlaut ist rot (beide Muster)",
          zusage_ids(alt), ["zusage-klartext", "zusage-rekonstruierbar"]),
         ("Klasse `zusage`: der Wortlaut, der ihn ersetzt, ist sauber", zusage_ids(neu), []),
         ("Klasse `zusage`: eine Verneinung ist sauber",
@@ -967,9 +966,8 @@ def main() -> int:
                    help="nur diesen Bereich prüfen (mehrfach möglich)")
     p.add_argument("--alle", action="store_true",
                    help="auch die durch Ausnahmen erklärten Treffer auflisten")
-    # `--selbstprobe` ist der Name, den der Läufer ruft (pruefen.sh, SELBST);
-    # früher hieß der Schalter nur `--probe`, und die Selbstprobe lief
-    # nirgends (gefunden von der Gegenprobe des Bestandsriegels).
+    # `--selbstprobe` ist der Name, den der Läufer ruft (pruefen.sh,
+    # SELBST).
     p.add_argument("--selbstprobe", "--probe", dest="probe", action="store_true",
                    help="Selbstprobe des Zerlegers fahren und beenden")
     p.add_argument("--sperrliste", default=str(HIER / "textprobe-sperrliste.json"))
@@ -1014,7 +1012,7 @@ def main() -> int:
                 k = f"{rel}\t{mid}"
                 stellen[k] = stellen.get(k, 0) + 1
         ALTBESTAND.write_text(json.dumps({
-            "beschreibung": "Was am Tag der Einfuehrung schon dastand (E-PK-08). "
+            "beschreibung": "Was am Tag der Einfuehrung schon dastand. "
                             "Je (Datei, Muster) eine Zahl; rot ist nur, was DARUEBER "
                             "liegt — und was darunter liegt, ohne ausgetragen zu sein. "
                             "Erzeugt mit `--altbestand-schreiben`, nie von Hand.",

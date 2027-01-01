@@ -17,10 +17,10 @@ Fuenf Pruefungen:
   4  Knopfregel -- jede Hoehenangabe an einer .knopf-Regel kommt aus --knopf.
      Dazu die TOENE: jeder Wert, den ui_plakette, ui_knopf, ui_kennzahl oder
      ui_meldung_markup bekommt, hat eine Regel im Stylesheet.
-  5  Zusagen -- Regeln, die bisher nur im Kopf standen: kein natives
-     confirm()/alert()/prompt() ausser den begruendeten Rueckfaellen,
-     und jede Seite mit eigener Huelle hat ihr Geruest.
-     Ausnahmen mit Grund in zusagen.md.
+  5 Zusagen -- Regeln, die sonst nur im Kopf stehen: kein natives
+     confirm()/alert()/prompt() ausser den begruendeten
+     Rueckfaellen, und jede Seite mit eigener Huelle hat ihr
+     Geruest. Ausnahmen mit Grund in zusagen.md.
   6  Selektoren -- jede Klasse, die JavaScript in
      querySelector(All)/closest/matches/getElementsByClassName sucht, setzt
      irgendwo jemand: im Markup, an einer Klassen-Stelle als Zeichenkette,
@@ -216,17 +216,17 @@ def ohne_php_js_kommentare(text, ist_php):
     eigenen Code gibt es davon keines (nachgesehen am 13.09.2026) -- aber die
     Unterscheidung kostet nichts und nimmt der naechsten Fassung eine Falle.
 
-    IN PHP-DATEIEN NUR DIE CODE-BEREICHE. Frueher ging
-    der Abtaster auch durch das HTML einer Seite -- und dort gibt es keine
-    Zeichenketten, wohl aber Anfuehrungszeichen im Fliesstext. Ein einzelnes
-    ungepaartes `"` schickte ihn in den Zeichenketten-Modus, aus dem er erst
-    beim naechsten herauskam; in `einsatz_form.php` verschluckte das die
-    Kommentare eines ganzen Skriptblocks. Das Ergebnis waren falsche
-    NEGATIVE: Was im verschluckten Bereich stand, fanden die Zusagen nicht,
-    und die Gruppe meldete trotzdem 0. Seither liest er eine PHP-Datei so,
-    wie PHP und der Browser sie lesen: HTML bleibt unberuehrt, abgetastet
-    werden `<?php … ?>`, `<?= … ?>`, `<script> … </script>` und
-    `<style> … </style>` -- jeder mit den Regeln seiner Sprache.
+    IN PHP-DATEIEN NUR DIE CODE-BEREICHE. Durch das HTML einer Seite geht
+    der Abtaster nicht -- dort gibt es keine Zeichenketten, wohl aber
+    Anfuehrungszeichen im Fliesstext. Ein einzelnes ungepaartes `"` schickte
+    ihn in den Zeichenketten-Modus, aus dem er erst beim naechsten
+    herauskam; in `einsatz_form.php` verschluckte das die Kommentare eines
+    ganzen Skriptblocks. Das Ergebnis waren falsche NEGATIVE: Was im
+    verschluckten Bereich stand, fanden die Zusagen nicht, und die Gruppe
+    meldete trotzdem 0. Er liest eine PHP-Datei so, wie PHP und der Browser
+    sie lesen: HTML bleibt unberuehrt, abgetastet werden `<?php … ?>`, `<?=
+    … ?>`, `<script> … </script>` und `<style> … </style>` -- jeder mit den
+    Regeln seiner Sprache.
 
     DREI GRENZEN, DIE SPRACHEN SETZEN, NICHT ICH: Ein `//`- oder
     `#`-Kommentar in PHP endet am Zeilenende ODER am `?>`. Ein Skriptblock
@@ -521,8 +521,8 @@ def pruefung_klassen(bericht):
                  len([k for k in verwaist if k in or_bleibt]))
     bericht.befund('1 Klassen', 'ohne-regel.md: Eintrag ohne Vermerk', or_ohne_vermerk)
     bericht.befund('1 Klassen', 'ohne-regel.md: Eintrag ungenutzt', or_ungenutzt)
-    # DER BLINDE FLECK: Eine Klasse, die GESTRICHEN ist und trotzdem noch
-    # im Markup steht, fiel bisher durch jedes Netz — `verwaist` schliesst sie
+    # DER BLINDE FLECK: Eine Klasse, die GESTRICHEN ist und trotzdem noch im
+    # Markup steht, fiele sonst durch jedes Netz — `verwaist` schliesst sie
     # ausdruecklich aus (`k not in streich`), und `ohne` sieht nur die
     # Sollmenge. Die Streichliste behauptet dann, etwas sei ersetzt, und das
     # Markup sagt das Gegenteil; die Zahl „im Markup ohne Regel" liest sich
@@ -533,13 +533,13 @@ def pruefung_klassen(bericht):
                    ['%s  (%s)' % (k, ', '.join(sorted(sicher[k])[:3])) for k in noch_da])
     bericht.zahl('1 Klassen', 'davon ausdruecklich [bleibt] (Skriptanker, Behaelter)',
                  len([k for k in sicher if k in bleibt]))
-    # ZUSAMMENGESETZTE KLASSEN DER MELDUNG. Beide
-    # Bausteine bauen die Tonklasse zur Laufzeit (`'meldung-' . $ton`), also
-    # steht `meldung-ok` nirgends als Literal. Frueher standen die Regeln
-    # deshalb im Hinweis „im Markup nicht gefunden" -- und verschwaende eine
-    # davon aus dem Stylesheet, meldete es niemand. Die Toene sind eine
-    # GESCHLOSSENE Liste in beiden Bausteinen; die Pruefung liest sie dort,
-    # statt sie abzuschreiben, und haelt sie gegeneinander.
+    # ZUSAMMENGESETZTE KLASSEN DER MELDUNG. Beide Bausteine bauen die
+    # Tonklasse zur Laufzeit (`'meldung-' . $ton`), also steht `meldung-ok`
+    # nirgends als Literal. Nur im Hinweis „im Markup nicht gefunden"
+    # stuenden die Regeln falsch -- verschwaende eine davon aus dem
+    # Stylesheet, meldete es niemand. Die Toene sind eine GESCHLOSSENE Liste
+    # in beiden Bausteinen; die Pruefung liest sie dort, statt sie
+    # abzuschreiben, und haelt sie gegeneinander.
     php_toene, js_toene = meldungstoene()
     if not php_toene or not js_toene:
         bericht.fehler('1 Klassen', 'Tonliste der Meldung nicht gefunden '
@@ -701,13 +701,10 @@ def pruefung_werte(bericht):
 # in EMOJI, und die beiden Listen ueberschneiden sich nicht. Ein Zeichen in
 # beiden Listen wuerde zweimal gemeldet, und die Summe stimmte nie.
 #
-# DIE TYPOGRAFIE IST RAUS. Bis zum 22.09.2026 standen
-# hier auch `…` `→` `←` `«` `»` `‹` `›` `⋯` — Satzzeichen, die in Prosa
-# vorkommen und kein Symbol sind. Sie machten die Zahl aus: GEMESSEN am
-# 22.09.2026 fielen mit ihrem Wegfall 330 Treffer auf 14. Eine Zahl, die zu
-# 96 Prozent aus Gedankenstrichen und Auslassungspunkten besteht, ist keine
-# Messung, sondern Rauschen — und Rauschen liest niemand mehr nach dem
-# dritten Mal.
+# DIE TYPOGRAFIE IST RAUS. Sie machten die Zahl aus: GEMESSEN am 22.09.2026
+# fielen mit ihrem Wegfall 330 Treffer auf 14. Eine Zahl, die zu 96 Prozent
+# aus Gedankenstrichen und Auslassungspunkten besteht, ist keine Messung,
+# sondern Rauschen — und Rauschen liest niemand mehr nach dem dritten Mal.
 #
 # WER EIN ZEICHEN HIER EINTRAEGT, prueft vorher, ob es in Fliesstext
 # vorkommen kann. Kommt es vor, gehoert es nicht hierher: Kommentare blendet
@@ -751,21 +748,20 @@ def pruefung_symbole(bericht):
         # ESCAPE-FOLGEN AUFLOESEN UND KOMMENTARE AUSBLENDEN -- das zweite
         # erst spaeter, und der Weg dahin gehoert dazu.
         #
-        # Frueher stand hier die Entscheidung dagegen: Der
-        # Abtaster verlor in PHP-Dateien mit HTML die Spur -- ein
-        # ungepaartes `"` im Fliesstext schickte ihn in den
-        # Zeichenketten-Modus --, und eine kleinere Zahl, die durch Wegsehen
-        # entsteht, ist schlechter als eine grosse, die alles zeigt. Heute
-        # tastet er nur die Code-Bereiche ab. GEMESSEN beim Umstellen
-        # (24.09.2026): Unicode-Symbole 14 -> 5, Emoji 8 -> 0; alle 17
-        # weggefallenen standen in Kommentaren (einzeln gelesen), die 5
-        # bleibenden sind das Malzeichen im sichtbaren Text („3× …"), das
-        # als Typografie gelesen wird.
+        # Ueber die ganze Datei verloere der Abtaster in PHP-Dateien mit
+        # HTML die Spur -- ein ungepaartes `"` im Fliesstext schickte ihn
+        # in den Zeichenketten-Modus --, und eine kleinere Zahl, die durch
+        # Wegsehen entsteht, ist schlechter als eine grosse, die alles
+        # zeigt. Deshalb tastet er nur die Code-Bereiche ab. GEMESSEN beim
+        # Umstellen (24.09.2026): Unicode-Symbole 14 -> 5, Emoji 8 -> 0;
+        # alle 17 weggefallenen standen in Kommentaren (einzeln gelesen),
+        # die 5 bleibenden sind das Malzeichen im sichtbaren Text („3×
+        # …"), das als Typografie gelesen wird.
         #
         # NUR FUER DIE ZEICHEN. Die Verweise auf Symboldateien und die
         # Inline-SVG liest die Pruefung weiter aus dem ganzen Quelltext:
-        # Ein Verweis im Kommentar zaehlt dort seit jeher mit, und das zu
-        # aendern waere eine andere Entscheidung als die, die dort gilt.
+        # Ein Verweis im Kommentar zaehlt dort mit, und das zu aendern
+        # waere eine andere Entscheidung als die, die dort gilt.
         markup = escapes_aufloesen(ohne_php_js_kommentare(t, pfad.endswith('.php')))
         istr_ui = pfad.endswith('ui.php')
         istr_js = pfad.endswith(os.sep + 'symbol.js')
@@ -797,20 +793,16 @@ def pruefung_symbole(bericht):
     bericht.zahl('3 Symbole', 'davon im Code verwendet', len(vorhanden & verwendet))
     bericht.befund('3 Symbole', 'Inline-SVG mit Pfaden in PHP/JS', inline)
     # KEINE AUSNAHMELISTE FUER DIESE PRUEFUNG, und auch das ist entschieden.
-    # Ein frueherer Entwurf sah eine vor (`ausnahmen.md`);
-    # diese Datei liest aber ausschliesslich die Token-Pruefung, ein Eintrag
-    # dort stuende wirkungslos da (nachgesehen 13.09.2026). Die
-    # Zusagenliste aus Gruppe 5 waere der richtige Ort — nur bliebe dann eine
-    # Liste mit rund hundert Eintraegen fuer „…" und „→", und die liest
-    # niemand. Solange die Zahl aus Typografie besteht, ist sie eine ZAHL und
-    # kein Befund je Zeile; klein geworden ist sie durch das Ausblenden der Kommentare, eine
-    # engere Zeichenliste haette sie nicht kleiner gemacht.
-    # HINWEIS UND NICHT BEFUND. Beide Zahlen stehen
-    # weiter da — eine Messung, die man behalten kann, wirft man nicht weg —,
-    # aber sie halten keinen Lauf auf. Der Grund war die Kommentarfrage oben:
-    # Von den damals 14 Symbolzeichen und 8 Emoji standen 17 in KOMMENTAREN
-    # (`version.php` im Kopftext, `pwquality.js` in der Erklaerung zur
-    # Graphemzerlegung). Heute fallen sie heraus; es bleiben 5 Mal-
+    # `ausnahmen.md` liest ausschliesslich die Token-Pruefung; ein Eintrag
+    # dort stuende wirkungslos da. Die Zusagenliste aus Gruppe 5 waere der
+    # richtige Ort — nur bliebe dann eine Liste mit rund hundert Eintraegen
+    # fuer „…" und „→", und die liest niemand. Solange die Zahl aus
+    # Typografie besteht, ist sie eine ZAHL und kein Befund je Zeile; klein
+    # geworden ist sie durch das Ausblenden der Kommentare, eine engere
+    # Zeichenliste haette sie nicht kleiner gemacht. HINWEIS UND NICHT
+    # BEFUND. Beide Zahlen stehen weiter da — eine Messung, die man behalten
+    # kann, wirft man nicht weg —, aber sie halten keinen Lauf auf. Der Grund
+    # war die Kommentarfrage oben: Heute fallen sie heraus; es bleiben 5 Mal-
     # zeichen im sichtbaren Text. Hinweis bleibt es trotzdem: Ein Befund, der
     # sich an Typografie entzuendet, laesst sich nicht abstellen, ohne die
     # Sache zu verschlechtern.
@@ -920,9 +912,8 @@ def ton_uebergaben():
     """Die Toene, die die Bausteine aus TON_BAUSTEINE bekommen.
 
     Rueckgabe {'werte': {praefix: {wert}}, 'stellen': [(datei, zeile, name,
-    schluessel, wert)], 'offen': [Fundstelle]}. FRUEHER NUR LITERALE: Ein
-    `'ton' => $x ? 'rot' : 'ok'` wurde uebersprungen, und von 39 solchen
-    Uebergaben pruefte keine etwas. Jetzt: ein Literal ist ein Wert; eine
+    schluessel, wert)], 'offen': [Fundstelle]}. NICHT NUR LITERALE: Sonst bliebe ein
+    `'ton' => $x ? 'rot' : 'ok'` ungeprueft. Ein Literal ist ein Wert; eine
     Bedingung (`?:`, `??`) liefert die Literale ihrer Zweige; was dann noch
     ohne Literal ist (`'ton' => $ton`), steht in `offen` und wird GEZAEHLT,
     nicht verschwiegen. Dazu die Vorgabe im Baustein selbst
@@ -1125,7 +1116,7 @@ def geruest_treffer():
 
 
 def pruefung_zusagen(bericht):
-    """Zusagen, die bisher nur im Kopf standen.
+    """Zusagen, die sonst nur im Kopf stehen.
 
     WOFUER. Die Anwendung gibt Versprechen, die kein Mittel nachzaehlt: "kein
     natives confirm()", "jede Seite hat ihr Geruest". Ein Versprechen ohne

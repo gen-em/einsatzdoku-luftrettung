@@ -1,8 +1,8 @@
 // Rundlauf-Fuellung — NUR fuer die Prueffassungen von rundlauf.sh (und
-// syncseite.sh, das damit zwei offene Pakete anlegt), KEIN
-// Bestandteil der App (S11-08). rundlauf.sh kopiert watch/ nach
-// $CIQ_BASIS/rundlauf-app, legt diese Datei dazu und ruft fuellen() aus
-// NAdokuApp.onStart auf. Die App selbst kennt sie nicht.
+// syncseite.sh, das damit zwei offene Pakete anlegt), KEIN Bestandteil
+// der App. rundlauf.sh kopiert watch/ nach $CIQ_BASIS/rundlauf-app,
+// legt diese Datei dazu und ruft fuellen() aus NAdokuApp.onStart auf.
+// Die App selbst kennt sie nicht.
 //
 // Anlass: Nr. 43 — die Uhr verschliesst seit 4.0.0; ob ihre Huellen
 // aufgehen, zeigt nur ein Paket, das wirklich gesendet wurde.
@@ -11,9 +11,9 @@
 // Speicherstuecke zu 200, also zwei Anfragen: 500 + 100), einer Phase ohne
 // Ortung, einer Reanimation mit zwei Ereignissen, und ein abgeschlossenes
 // Ruhesegment mit 3 Punkten. Die Werte waehlen die Raender: negative Breite
-// und Laenge, eine Hoehe ueber 3276 m (F-S11-64), eine negative, Punkte
-// ohne Hoehe. pruefen.php rechnet dieselben Werte und haelt die geoeffneten
-// Huellen dagegen.
+// und Laenge, eine Hoehe ueber 3276 m, eine negative, Punkte ohne Hoehe.
+// pruefen.php rechnet dieselben Werte und haelt die geoeffneten Huellen
+// dagegen.
 //
 // ART --schrumpfen (F-R17-52, Anlass: Nr. 43): Vor den Einsatz kommen zwei
 // GEPARKTE Pakete mit je einem Spurstueck. rundlauf.sh haengt zwei Haken in
@@ -21,18 +21,17 @@
 // `bericht()` nach jeder angenommenen Antwort. Waehrend der LETZTEN Anfrage
 // des Einsatzes verwirft der erste Haken alle geparkten -- die Liste
 // schrumpft von drei auf einen Eintrag, genau der Weg ueber die Sync-Seite.
-// Bis Uhr 4.0.0 entfernte die Antwort dann `pendingMissions[2]` und brach ab;
-// seit 4.1.0 entfernt sie ueber die Referenz. `bericht()` schreibt in die
-// Konsole des Simulators, was in der Liste und im Speicher uebrig ist.
+// Die Antwort entfernt ueber die Referenz; ueber `pendingMissions[2]`
+// braeche sie ab. `bericht()` schreibt in die Konsole des Simulators, was
+// in der Liste und im Speicher uebrig ist.
 //
-// ART --neukoppeln / --fremdkonto (seit KG-05), --reaktivieren (seit KA-22):
-// `halten()` haelt das Senden 30 s an, sobald die Uhr ihren Kontoschluessel
-// hat. In dieser Zeit loescht oder deaktiviert rundlauf.sh das Geraet;
-// danach sendet die Uhr, bekommt 401 bzw. 403 und hat einen Rueckstand mit
-// bekanntem Schluessel. Bis Web 24.12.0 holte sich dafuer eine DEAKTIVIERTE
-// Uhr den Schluessel; seit Web 24.12.1 gibt pair.php ihr keinen mehr
-// (F-KA-27). Bis Uhr 5.1.0 koppelte --reaktivieren ohne Schluessel und holte
-// ihn danach; mit dem Vergleichswert hat die Uhr ihn ab der Kopplung (KA-22).
+// ART --neukoppeln / --fremdkonto, --reaktivieren: `halten()` haelt das
+// Senden 30 s an, sobald die Uhr ihren Kontoschluessel hat. In dieser
+// Zeit loescht oder deaktiviert rundlauf.sh das Geraet; danach sendet die
+// Uhr, bekommt 401 bzw. 403 und hat einen Rueckstand mit bekanntem
+// Schluessel. Eine DEAKTIVIERTE Uhr bekommt von pair.php keinen
+// Schluessel. Mit dem Vergleichswert hat die Uhr den Schluessel ab der
+// Kopplung, auch bei --reaktivieren.
 using Toybox.Lang;
 using Toybox.System;
 using Toybox.Application.Storage;

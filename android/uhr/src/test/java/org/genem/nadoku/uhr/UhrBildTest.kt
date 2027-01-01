@@ -25,8 +25,8 @@ private const val UhrBausteine_SOLL_DP = 48.0
 
 /**
  * Die Flächenfarben der Knöpfe, an denen die Messung ein Bedienelement im
- * Bild erkennt: blau 300 handelt (seit Android 0.22.0; bis dahin Orange),
- * Rot beendet. Die Uhr ist immer dunkel; es sind Leitwerte.
+ * Bild erkennt: blau 300 handelt, Rot beendet. Die Uhr ist immer dunkel;
+ * es sind Leitwerte.
  */
 private val KNOPFFARBEN = setOf(0xFF87B9F2.toInt(), 0xFFD63338.toInt())
 
@@ -213,11 +213,10 @@ class UhrBildTest {
         male("uhr-luft-192dp", 384) { UhrOberflaeche(app = null, logoWahl = LogoWahl.LUFT) }
     }
 
-    /* `sperreAn = false` stand hier einmal als eigener Fall. Er ist ersatzlos
-     * gestrichen: Sein Bild war BYTEGLEICH mit dem der Bodenmarke, weil die
-     * Sperre nur im laufenden Dienst greift — auf der Startseite gibt es
-     * nichts zu sperren. Ein Prüffall, der zweimal dasselbe malt, ist kein
-     * zweiter Beleg, sondern eine zweite Datei. */
+    /* Er ist ersatzlos gestrichen: Sein Bild war BYTEGLEICH mit dem der
+     * Bodenmarke, weil die Sperre nur im laufenden Dienst greift — auf der
+     * Startseite gibt es nichts zu sperren. Ein Prüffall, der zweimal
+     * dasselbe malt, ist kein zweiter Beleg, sondern eine zweite Datei. */
 
     /**
      * **Die laufende Ansicht mit dem längsten Text.**
@@ -336,7 +335,7 @@ class UhrBildTest {
 
     private fun pruefeBedienhoehe(uhr: String, gemessen: Double) {
         check(gemessen >= UhrBausteine_SOLL_DP - 1.0) {
-            "Bedienhöhe auf $uhr: %.1f dp statt %.0f dp (E-S4-41). Die Spalte staucht den Knopf."
+            "Bedienhöhe auf $uhr: %.1f dp statt %.0f dp. Die Spalte staucht den Knopf."
                 .format(gemessen, UhrBausteine_SOLL_DP)
         }
     }

@@ -29,9 +29,9 @@ import kreislauf  # noqa: E402
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Pruefkonto anlegen oder loeschen")
-    # `einladen` (seit KA-02): anlegen, aber das Passwort NICHT setzen — der
-    # Link zu `pw_handling.php` geht in `--link-datei`. Die Notfallblattprobe
-    # setzt das Passwort selbst, damit sie die Erstvergabe mitschneidet.
+    # `einladen`: anlegen, aber das Passwort NICHT setzen — der Link zu
+    # `pw_handling.php` geht in `--link-datei`. Die Notfallblattprobe setzt
+    # das Passwort selbst, damit sie die Erstvergabe mitschneidet.
     p.add_argument("befehl", choices=["anlegen", "loeschen", "einladen"])
     p.add_argument("konto")
     p.add_argument("--passwort", default=kreislauf.UMLAUF_PASSWORT)
@@ -43,8 +43,8 @@ def main() -> int:
     # `NADOKU_TOTP`, sonst das der Sandbox.
     p.add_argument("--admin-totp", default="",
                    help="Geheimnis des Zweitfaktors des Admin-Kontos (Base32)")
-    # Wie in `kreislauf.py` (KA-01, F-KA-37): Die Kette und die Rückwegprobe
-    # nennen die Umgebungsvariable, nicht den Wert.
+    # Wie in `kreislauf.py`: Die Kette und die Rückwegprobe nennen die
+    # Umgebungsvariable, nicht den Wert.
     p.add_argument("--admin-passwort-aus", default="", metavar="VAR",
                    help="Passwort des Admin-Kontos aus dieser Umgebungsvariablen")
     p.add_argument("--admin-totp-aus", default="", metavar="VAR",

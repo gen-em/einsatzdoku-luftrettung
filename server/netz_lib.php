@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /* Der eine Leser fuer config.php. Laedt seinerseits nichts —
  * diese Datei darf `db.php` nicht erreichen. */
 require_once __DIR__ . '/konfig_lib.php';
@@ -9,10 +9,10 @@ require_once __DIR__ . '/konfig_lib.php';
 /**
  * VERTRAUENSWUERDIGE PROXYS — wer darf sagen, woher eine Anfrage kommt?
  *
- * DIE FRAGE DAHINTER. `ratelimit_lib.php` liest seit jeher nur `REMOTE_ADDR`
- * und begruendet das so: „Kopfzeilen von Zwischenstationen (X-Forwarded-For
- * und Verwandte) werden BEWUSST NICHT ausgewertet: Sie stammen vom Aufrufer
- * und liessen sich zum Zuruecksetzen des Zaehlers frei erfinden." Das ist
+ * DIE FRAGE DAHINTER. `ratelimit_lib.php` liest nur `REMOTE_ADDR` und
+ * begruendet das so: „Kopfzeilen von Zwischenstationen (X-Forwarded-For und
+ * Verwandte) werden BEWUSST NICHT ausgewertet: Sie stammen vom Aufrufer und
+ * liessen sich zum Zuruecksetzen des Zaehlers frei erfinden." Das ist
  * richtig — und es ist die falsche Antwort fuer eine Installation hinter
  * einem Reverse Proxy oder einem DDoS-Schutz. Dort ist `REMOTE_ADDR` die
  * Adresse des Proxys, und der Ratenschutz zaehlt **alle Nutzerinnen als
@@ -117,8 +117,8 @@ function netz_proxy_vertrauenswuerdig(): bool
 /**
  * Die Adresse, mit der gerechnet wird.
  *
- * Ohne vertrauenswuerdigen Proxy ist das `REMOTE_ADDR` — wie bisher, und das
- * ist der Regelfall. Mit einem: die **letzte** Angabe aus `X-Forwarded-For`.
+ * Ohne vertrauenswuerdigen Proxy ist das `REMOTE_ADDR`, und das ist der
+ * Regelfall. Mit einem: die **letzte** Angabe aus `X-Forwarded-For`.
  *
  * DIE LAENGE WIRD GEKAPPT (45 Zeichen), weil der Wert als Merkmal in
  * `rate_limits.merkmal` (VARCHAR(190)) landet und die Kopfzeile vom Aufrufer

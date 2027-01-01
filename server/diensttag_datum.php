@@ -31,13 +31,14 @@ if ($tag['deleted_at'] !== null) {
 
 $umfang = tz_tag_umfang($userId, $dayId);
 
-/* DER VERSATZ IM STANDBUCH (06e, F-KA-129, V-KA-05). Das Umdatieren
- * verschiebt die Klartextzeiten; die Hüllen der Fassung 2 tragen ihre Zeit
- * absolut und gehen danach nur auf, wenn das Standbuch den Versatz BELEGT.
- * Belegen kann ihn nur der Browser: Er merkt sich beim Absenden Tag, altes
- * und neues Datum und die Kennungen aller Datensätze dieses Tages (auch im
- * Papierkorb), und die Startseite trägt den Versatz ein, den er SELBST
- * rechnet (`assets/umdatieren.js`). Der Server nennt hier nur die Kennungen. */
+/* DER VERSATZ IM STANDBUCH . Das Umdatieren verschiebt die
+ * Klartextzeiten; die Hüllen der Fassung 2 tragen ihre Zeit absolut
+ * und gehen danach nur auf, wenn das Standbuch den Versatz BELEGT.
+ * Belegen kann ihn nur der Browser: Er merkt sich beim Absenden Tag,
+ * altes und neues Datum und die Kennungen aller Datensätze dieses
+ * Tages (auch im Papierkorb), und die Startseite trägt den Versatz
+ * ein, den er SELBST rechnet (`assets/umdatieren.js`). Der Server
+ * nennt hier nur die Kennungen. */
 $refs = [];
 foreach (['missions', 'rest_segments'] as $tabelle) {
     $q = db()->prepare("SELECT client_ref FROM `$tabelle` WHERE user_id = ? AND day_id = ?
@@ -75,7 +76,7 @@ ui_seite_start(['titel' => 'Datum des Diensttags ändern']);
   ]); ?>
   <?php ui_meldung(null, $fehler, 'info', '  '); ?>
 
-  <?php /* EIN SATZ (Design.md 6, OF-07; bis Web 24 drei). */ ?>
+  <?php /* EIN SATZ (Design.md 6). */ ?>
   <p class="seiten-erklaerung">Für eine <strong>falsch gestellte Uhr</strong>:
      Alle Zeitstempel <strong>wandern um dieselbe Zahl von Tagen mit</strong>,
      die abgelesenen Uhrzeiten bleiben stehen.</p>

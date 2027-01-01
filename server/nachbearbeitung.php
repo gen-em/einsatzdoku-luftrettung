@@ -154,9 +154,9 @@ ui_seite_start(['titel' => 'Zuordnung nachtragen']);
 
     <?php /* ---------------------------------------------------------- 1 --
              DIENSTTAGE. Die Tabelle davor hatte fuenf Spalten, darunter zwei
-             Auswahlfelder und einen Knopf in EINER Zelle — bei 360 px lief sie
-             waagerecht aus dem Bild, und die Auswahl war praktisch nicht zu
-             treffen. Jetzt je Diensttag ein Formularblock aus dem
+             Auswahlfelder und einen Knopf in EINER Zelle — bei 360 px lief
+             sie waagerecht aus dem Bild, und die Auswahl war praktisch nicht
+             zu treffen. Deshalb je Diensttag ein Formularblock aus dem
              Listenbaustein: Ueberschrift, Kennzeile, zwei Felder (ab 720 px
              nebeneinander), ein Knopf. */ ?>
     <?php /* KURZER KARTENTITEL. „Diensttage ohne Standort oder Rettungsmittel"
@@ -368,7 +368,7 @@ ui_seite_start(['titel' => 'Zuordnung nachtragen']);
 <?php /* confirm.js kommt aus ui_geruest_ende() (ui.php) — eine zweite Einbindung
          haette den Rueckfragedialog doppelt geoeffnet. */ ?>
 <script<?= kopf_nonce_attr() ?>>
-/* Standort und Rettungsmittel gehören zusammen (E15): Die Auswahl eines
+/* Standort und Rettungsmittel gehören zusammen: Die Auswahl eines
    Rettungsmittels zieht seinen Standort nach. Ohne Standort am Rettungsmittel
    (selbst noch nicht nachbearbeitet) bleibt der gewählte stehen. */
 document.querySelectorAll('select.nb-veh').forEach(function (veh) {

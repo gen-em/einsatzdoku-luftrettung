@@ -23,11 +23,9 @@ import javax.crypto.KeyAgreement
  * Android-System: die acht Fälle der Referenz, aus den Testdaten
  * (`tools/proben/huelle/vektoren-2.json`, über `androidTest.assets`).
  *
- * SEIT ANDROID 0.27.1 FASSUNG 2 (KA-27). Bis dahin prüfte diese Datei die
- * sechs Vektoren der Fassung 1 (`vektoren.json`); die Fassung ist aus der
- * App gestrichen, und mit ihr ihre Vektoren. Der Absender rechnet hier mit
- * dem festen Schlüssel der Vektoren, nicht im Keystore — geprüft wird die
- * Hülle, nicht die Schlüsselablage (die prüft `GeraeteschluesselGeraetTest`).
+ * FASSUNG 2. Der Absender rechnet hier mit dem festen Schlüssel
+ * der Vektoren, nicht im Keystore — geprüft wird die Hülle, nicht
+ * die Schlüsselablage (die prüft `GeraeteschluesselGeraetTest`).
  *
  * Aufruf: `android/LIESMICH.md`, „Der Emulator", `adb shell am instrument`.
  */

@@ -11,7 +11,7 @@ import java.security.spec.ECGenParameterSpec
 import javax.crypto.KeyAgreement
 
 /**
- * Die Schlüsselablage des Geräts: der **Android Keystore** (E-KA-71).
+ * Die Schlüsselablage des Geräts: der **Android Keystore**.
  *
  * WAS HIER ENTSTEHT. Ein Paar auf P-256, erzeugt IM Keystore, mit genau
  * einem Zweck: Schlüsselvereinbarung (`PURPOSE_AGREE_KEY`, ECDH). Kein
@@ -23,8 +23,8 @@ import javax.crypto.KeyAgreement
  *  - `setUserAuthenticationRequired` und `setUnlockedDeviceRequired`: Das
  *    Senden läuft im Hintergrund und darf nicht an der Bildschirmsperre
  *    hängen (wie [KeystoreTresorschluessel], und aus demselben Grund).
- *  - `setIsStrongBoxBacked`: nicht verlangt (E-KA-71). Viele Geräte haben
- *    keine StrongBox, und ein Handy ohne sie soll koppeln können.
+ *  - `setIsStrongBoxBacked`: nicht verlangt. Viele Geräte haben keine
+ *    StrongBox, und ein Handy ohne sie soll koppeln können.
  *
  * WAS DER PRÜFSTAND NICHT ERREICHT: diese ganze Datei. Robolectric bringt
  * keinen `AndroidKeyStore` mit; die Regeln darüber sind mit einer Ablage
@@ -59,10 +59,9 @@ class KeystoreSchluesselablage(
         if (privat == null || oeffentlich == null) null else KeystoreAbsender(privat, Geraetehuelle.sec1(oeffentlich))
     } catch (e: Exception) {
         /* NICHT BENUTZBAR IST WIE NICHT VORHANDEN: Das Handy sendet in
-         * diesem Lauf nichts, wo der Server Fassung 2 verlangt (seit KA-15,
-         * E-KA-80; bis dahin Fassung 1), und der nächste fragt wieder.
-         * Gelöscht wird hier nichts — ein Ausfall des Keystore-Dienstes
-         * geht vorüber, ein gelöschter Eintrag nicht. */
+         * diesem Lauf nichts, und der nächste fragt wieder. Gelöscht
+         * wird hier nichts — ein Ausfall des Keystore-Dienstes geht
+         * vorüber, ein gelöschter Eintrag nicht. */
         null
     }
 

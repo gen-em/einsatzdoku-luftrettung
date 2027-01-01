@@ -1650,7 +1650,7 @@
     ]
   },
   "rueckweg": {
-    "hinweis": "E-KA-70: Der Stand kennt seinen Absender (a). Kleineres oder gleiches z von einem ANDEREN Gerät ist ein Hinweis (uhrzeit-pruefen), der erst mit bestaetigt gilt; die Bestätigung steht als Vermerk (u) im Stand.",
+    "hinweis": "Der Stand kennt seinen Absender (a). Kleineres oder gleiches z von einem ANDEREN Gerät ist ein Hinweis (uhrzeit-pruefen), der erst mit bestaetigt gilt; die Bestätigung steht als Vermerk (u) im Stand.",
     "zusammenfuehren": [
       {
         "name": "gleich",

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * SICHERHEITSKOPFZEILEN AN EINER STELLE.
  *
@@ -302,9 +302,9 @@ function kopf_csp(bool $mitNonce = true): string
     try {
         if (geocoder_installation_an()) {
             $u = parse_url(geocoder_dienst());
-            /* NUR EIN SAUBERER RECHNERNAME (KA-03, F-KA-28) — sonst
-             * schriebe ein Wert mit Semikolon eine eigene Direktive. Ein
-             * unbrauchbarer Wert faellt still auf 'self' zurueck. */
+            /* NUR EIN SAUBERER RECHNERNAME — sonst schriebe ein Wert
+             * mit Semikolon eine eigene Direktive. Ein unbrauchbarer
+             * Wert faellt still auf 'self' zurueck. */
             if (!empty($u['host']) && geocoder_host_gueltig((string)$u['host'])
                 && (!isset($u['scheme']) || $u['scheme'] === 'https')) {
                 $verbinde[] = ($u['scheme'] ?? 'https') . '://' . $u['host']
@@ -335,14 +335,14 @@ function kopf_csp(bool $mitNonce = true): string
      * when delivered in a report-only policy." Ein Fehler je Seitenaufruf.
      *
      * WAS DAS GEKOSTET HAT, IST NICHT DER SCHUTZ, SONDERN DAS PRUEFMITTEL.
-     * Der Clickjacking-Schutz steht unabhaengig davon in
-     * `X-Frame-Options: DENY` (unten, in beiden Faellen). Die Zeile hier war
-     * in Report-Only wirkungslos — sie hat nichts geschuetzt und nichts
-     * gemeldet. Was sie tat, war: den Bilderlauf mit WebKit auf JEDER Seite
-     * einen Konsolenfehler melden zu lassen. Ein Pruefmittel, das ueberall
-     * rauscht, findet nichts mehr; der echte Fehler stuende daneben und
-     * fiele nicht auf. Gemessen am 16.09.2026: 16 Konsolenfehler bei 16
-     * Bildern, Chromium und Firefox 0.
+     * Der Clickjacking-Schutz steht unabhaengig davon in `X-Frame-Options:
+     * DENY` (unten, in beiden Faellen). In Report-Only ist diese Zeile
+     * wirkungslos — sie schuetzt nichts und meldet nichts. Was sie tat,
+     * war: den Bilderlauf mit WebKit auf JEDER Seite einen Konsolenfehler
+     * melden zu lassen. Ein Pruefmittel, das ueberall rauscht, findet
+     * nichts mehr; der echte Fehler stuende daneben und fiele nicht auf.
+     * Gemessen am 16.09.2026: 16 Konsolenfehler bei 16 Bildern, Chromium
+     * und Firefox 0.
      *
      * SCHARF GESCHALTET GEHOERT SIE DAZU, und dann wirkt sie auch. Deshalb
      * steht sie unten im `if` und nicht hier.
@@ -476,10 +476,10 @@ function kopf_hsts(): void
  * ---------------------------------------------------------------------------
  *
  * WAS OHNE IHN PASSIERT, UND WARUM ES SO AERGERLICH IST. Die Sitzungscookies
- * tragen seit jeher `secure` (`auth_guard.php`, `session_lib.php`). Ueber HTTP
- * sendet der Browser sie deshalb NICHT — die Anmeldung scheitert, und zwar
- * STUMM: Das Formular kommt zurueck, als waere das Passwort falsch. Wer das
- * nicht weiss, sucht den Fehler bei sich.
+ * tragen `secure` (`auth_guard.php`, `session_lib.php`). Ueber HTTP sendet
+ * der Browser sie deshalb NICHT — die Anmeldung scheitert, und zwar STUMM:
+ * Das Formular kommt zurueck, als waere das Passwort falsch. Wer das nicht
+ * weiss, sucht den Fehler bei sich.
  *
  * DIE SEITE SAGT ES STATTDESSEN. Kein Umleiten: Eine Weiterleitung auf `https`
  * sieht aus, als waere alles in Ordnung, und verdeckt die Ursache — auf einem

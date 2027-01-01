@@ -156,10 +156,11 @@ const EdMissionTable = (() => {
 
   /* ---- Merkmale eines Einsatzes ------------------------------------------
    *
-   * EINE LISTE FUER TABELLE UND KACHEL. Die Tabelle hatte bis Web 28.1.0 vier
-   * Hakenspalten; sie nahmen ueber 300 px ein, waren fast immer leer und
-   * schoben die Kilometer aus dem Bild (Nr. 342). Jetzt stehen dieselben
-   * Plaketten wie auf der Kachel in EINER Spalte „Merkmale".
+   * EINE LISTE FUER TABELLE UND KACHEL. Vier Hakenspalten statt der
+   * einen „Merkmale" naehmen ueber 300 px ein, waeren fast immer
+   * leer und schoeben die Kilometer aus dem Bild. Deshalb stehen
+   * dieselben Plaketten wie auf der Kachel in EINER Spalte
+   * „Merkmale".
    *
    * `schlicht`: Ein Merkmal sagt, was fuer ein Einsatz es war, und warnt
    * nicht — deshalb Orange und Rot ohne Warnzeichen.
@@ -328,12 +329,12 @@ const EdMissionTable = (() => {
        Suche und Tageskarte dieselbe Farbe. Nicht sortierbar im Sinn einer
        Ordnung, aber der Kopf bleibt anklickbar wie alle (er sortiert dann
        nach Farbe, was niemandem schadet). */
-    /* Der Kopf traegt ein Wort nur fuer den Screenreader: Eine leere
-       Kopfzelle kuendigt eine Spalte ohne Namen an (axe
-       `empty-table-header`, F-MA-22). `nurText()` liest es fuer das
+    /* Der Kopf traegt ein Wort nur fuer den Screenreader: Eine
+       leere Kopfzelle kuendigt eine Spalte ohne Namen an (axe
+       `empty-table-header`). `nurText()` liest es fuer das
        Sortierblatt mit. */
     { key: 'col',   kopf: '<span class="nur-vorlesen">Farbe</span>', thClass: 'streifen-spalte',
-      blatt: false,   // nicht im Sortierblatt — dort stand sie nie
+      blatt: false,   // nicht im Sortierblatt
       nurWenn: liste => liste.some(m => m._col),
       wert: m => m._col || '',
       zelle: m => '<td class="streifen-spalte"><span class="streifen"'

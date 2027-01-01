@@ -193,9 +193,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$ziel) {
             $error = 'Zielkonto nicht gefunden.';
         } elseif (rolle_ist_betreiberin($ziel['role'] ?? null) && !ist_betreiberin()) {
-            /* NACH OBEN KEIN GRIFF — derselbe Riegel wie in `admin_user.php`
-             * (seit Web 24.12.0, KA-03, F-KA-21). Bis dahin spielte ein Admin
-             * ein Paket in jedes Konto ein, auch in das einer BetreiberIn. */
+            /* NACH OBEN KEIN GRIFF — derselbe Riegel wie in
+             * `admin_user.php`. Sonst spielte ein Admin ein Paket in jedes
+             * Konto ein, auch in das einer BetreiberIn. */
             $error = 'In ein Konto mit der Rolle „BetreiberIn" spielt nur eine BetreiberIn ein — '
                    . 'es wurde nichts eingespielt.';
         } elseif (!$paket) {
@@ -269,9 +269,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      * ihre Stelle tritt eine ausdrückliche Bestätigung (Kriterium 64).
      */
     if ($action === 'paket_loeschen' || $action === 'ordner_loeschen') {
-        /* DEN SOLLWERT BILDET DER SERVER (seit Web 24.12.0, KA-03, F-KA-21).
-         * Bis dahin kamen Sollwert (`soll_email`) und „unlesbar" aus dem
-         * Formular — wer beide selbst schickte, bestaetigte gegen seinen
+        /* DEN SOLLWERT BILDET DER SERVER. Kämen Sollwert
+         * (`soll_email`) und „unlesbar" aus dem Formular,
+         * bestaetigte, wer beide selbst schickt, gegen seinen
          * eigenen Wert. */
         $sollAdresse = trim((string)(edbak_begleit_lesen($kennung)['email'] ?? ''));
         $eingabe = post_text('confirm_email');
@@ -369,8 +369,8 @@ ui_seite_start(['titel' => 'Konto-Backups']);
   </form>
 
   <?php /* DER UNTERTITEL IST DIE ABGRENZUNG. Er sagt in einem Satz,
-           welches der drei Backups gemeint ist — das war bisher nirgends zu
-           lesen, und der Name allein sagt es nicht. */ ?>
+           welches der drei Backups gemeint ist, denn der Name
+           allein sagt es nicht. */ ?>
   <?php ui_titelzeile([
       'titel' => 'Konto-Backups',
       'unter' => 'Pakete, die die Verwaltung je Konto anlegt — nicht die, die '
@@ -507,14 +507,15 @@ ui_seite_start(['titel' => 'Konto-Backups']);
          * meistens nichts enthält, soll nicht die halbe Seite einnehmen. Die
          * Vorschau im Kopf sagt, ob es sich lohnt.
          *
-         * EINE ZEILE JE ORDNER, nicht je Paket. Vorher stand hier je Paket
-         * eine Zeile mit eigenem ⋯-Menü — bei einem Ordner mit zehn Paketen
-         * zehn Zeilen für eine Sache, die man einmal im Jahr anfasst. Jetzt
-         * trägt der Ordner die beiden Wege (Einspielen, Freigeben) als leise
-         * Knöpfe, und WELCHES Paket es sein soll, wird im Dialog gewählt —
-         * dort, wo ohnehin das Zielkonto steht (Regel 3: Ausnahmen eine
-         * Ebene tiefer). Löschen und „Ganzen Ordner löschen" liegen im
-         * ⋯-Menü, weil beides endgültig ist. */ ?>
+         * EINE ZEILE JE ORDNER, nicht je Paket. Eine Zeile je Paket mit
+         * eigenem ⋯-Menü wären bei einem Ordner mit zehn Paketen zehn
+         * Zeilen für eine Sache, die man einmal im Jahr anfasst.
+         * Deshalb trägt der Ordner die beiden Wege (Einspielen,
+         * Freigeben) als leise Knöpfe, und WELCHES Paket es sein soll,
+         * wird im Dialog gewählt — dort, wo ohnehin das Zielkonto steht
+         * (Regel 3: Ausnahmen eine Ebene tiefer). Löschen und „Ganzen
+         * Ordner löschen" liegen im ⋯-Menü, weil beides endgültig ist.
+         * */ ?>
     <?php ui_karte_start(['titel' => 'Backups ohne Konto', 'id' => 'k-ohne',
                           'stand' => $verwaist
                               ? count($verwaist) . (count($verwaist) === 1 ? ' Ordner · ' : ' Ordner · ')

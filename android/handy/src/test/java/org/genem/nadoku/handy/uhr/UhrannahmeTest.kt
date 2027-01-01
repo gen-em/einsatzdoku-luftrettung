@@ -61,10 +61,10 @@ class UhrannahmeTest {
             ausduenner = Ausduenner(),
             jetzt = { uhrzeit },
         )
-        /* EINE FESTE EMPFANGSZEIT (seit KA-04): Ohne sie galt die echte Uhr,
-         * und mit der 12-Stunden-Grenze ohne laufenden Dienst (E-KA-28) wäre
-         * jedes Ereignis dieser Datei „zu alt". 17:00 liegt hinter allen, die
-         * hier vorkommen, und höchstens 12 Stunden nach dem ersten. */
+        /* EINE FESTE EMPFANGSZEIT: Ohne sie galt die echte Uhr, und mit der
+         * 12-Stunden-Grenze ohne laufenden Dienst wäre jedes Ereignis dieser
+         * Datei „zu alt". 17:00 liegt hinter allen, die hier vorkommen, und
+         * höchstens 12 Stunden nach dem ersten. */
         annahme = Uhrannahme(puffer, klammer, modus = { Modus.MIT_PHASENKNOEPFEN }, jetzt = { EMPFANG })
     }
 
@@ -104,7 +104,7 @@ class UhrannahmeTest {
         val dienst = klammer.laufenderDienst()
         assertNotNull(dienst)
         assertEquals("2026-07-16T05:00:00Z", dienst!!.begonnenAt)
-        assertTrue("Der Dienst trägt die ad-Kennung des HANDYS (E-R45-13)",
+        assertTrue("Der Dienst trägt die ad-Kennung des HANDYS",
             dienst.dienstRef.startsWith("ad-"))
     }
 
@@ -150,7 +150,7 @@ class UhrannahmeTest {
         annahme.uebernimm(meldung(Ereignisart.PHASE, "2026-07-16T05:10:00Z", phase = 2, einsatzRef = WM))
 
         assertEquals("Immer noch ein Einsatz", 1, einsaetze().size)
-        assertEquals("Aber zwei Phaseneinträge — die zweite Nummer war neu (E-R45-12)",
+        assertEquals("Aber zwei Phaseneinträge — die zweite Nummer war neu",
             2, puffer.phasen(einsaetze().single().id).size)
     }
 
@@ -345,11 +345,11 @@ class UhrannahmeTest {
         assertTrue("kein Einsatz aus einer Zeit vor dem Dienst", einsaetze().isEmpty())
     }
 
-    // ---- Kopplung und Alter (KA-04) -----------------------------------------
+    // ---- Kopplung und Alter -----------------------------------------
 
     /**
-     * **Ohne Kopplung kein Dienst von der Uhr** (F-KA-06, E-KA-27):
-     * quittiert, nicht gewirkt, und die Standmeldung sagt warum.
+     * **Ohne Kopplung kein Dienst von der Uhr**: quittiert, nicht
+     * gewirkt, und die Standmeldung sagt warum.
      */
     @Test fun ohneKopplungBeginntDieUhrKeinenDienst() {
         val a = Uhrannahme(puffer, klammer, gekoppelt = { false }, jetzt = { EMPFANG })
@@ -361,8 +361,8 @@ class UhrannahmeTest {
     }
 
     /**
-     * **Ohne laufenden Dienst höchstens 12 Stunden alt** (F-KA-32, E-KA-28):
-     * ein „Dienst beginnen" von gestern startet nichts mehr.
+     * **Ohne laufenden Dienst höchstens 12 Stunden alt**: ein „Dienst
+     * beginnen" von gestern startet nichts mehr.
      */
     @Test fun einAlterDienststartOhneDienstWirktNicht() {
         val empfangen = Instant.parse("2026-07-16T18:00:01Z")

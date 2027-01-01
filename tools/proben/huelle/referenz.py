@@ -18,18 +18,16 @@ der Schwesterdatei `referenz_inhalt.py`: Sie haben andere Umsetzer (Browser
 und PHP, nie Uhr oder Handy) und ein anderes Verfahren (AES-GCM).
 
 =========================================================================
-FASSUNG 1 (S11) — wird seit Web 27.0.0 nicht mehr gelesen (KA-07)
+FASSUNG 1 — wird nicht gelesen
 =========================================================================
 
 Kein Leser öffnet sie mehr: `Leser.huelle()` weist das Kennbyte 0x01 als
 `ohne-herkunft` ab, wie der Browser (`huelle2.js`); auf keiner Anlage
-liegt noch eine (E-KA-104, -106). Bis Web 26.x öffnete der Anhebelauf sie
-und verschloss sie als Konto neu (`spur_uebernehmen()`,
-`einsatz_uebernehmen()`); was er gehoben hat, trägt weiter den Merker
-UEBERNOMMEN. Die Form steht hier, weil Fassung 2 auf ihr aufbaut und weil
-`verschliessen()` sie noch BAUT — nur als Gegenlage für die Proben, die
-„Fassung 1 → abgewiesen" messen. Ihre Vektoren (`vektoren.json`,
-`HuelleVektor.mc`, `Vektoren.mc` der Krypto-Probe) sind entfallen.
+liegt noch eine. Was ein Anhebelauf aus Fassung 1 gehoben hat, trägt den
+Merker UEBERNOMMEN. Die Form steht hier, weil Fassung 2 auf ihr aufbaut
+und weil `verschliessen()` sie noch BAUT — nur als Gegenlage für die
+Proben, die „Fassung 1 → abgewiesen" messen. Vektoren der
+Fassung 1 gibt es nicht.
 
     Kennbyte   1 Byte    0x01 — die Fassung
     EPK       65 Byte    flüchtiger öffentlicher Schlüssel, P-256, SEC1
@@ -54,14 +52,14 @@ hängt. Eine Hülle, die jemand mit Schreibzugriff auf die Datenbank an einen
 anderen Einsatz hängt, geht dort nicht auf. Die Zeiten gehören
 nicht dazu.
 
-WAS FASSUNG 1 NICHT BELEGT (Audit KA, F-KA-12): Wer den öffentlichen
-Kontoschlüssel kennt — der Server, jedes gekoppelte Gerät —, baut gültige
-Hüllen. Die Zeiten stehen relativ zu einem Klartextanker (`ts_von`,
-`started_at`) und lassen sich verschieben. Ein fehlendes Stück und eine
-ältere Einsatzhülle fallen nicht auf.
+WAS FASSUNG 1 NICHT BELEGT: Wer den öffentlichen Kontoschlüssel kennt —
+der Server, jedes gekoppelte Gerät —, baut gültige Hüllen. Die Zeiten
+stehen relativ zu einem Klartextanker (`ts_von`, `started_at`) und
+lassen sich verschieben. Ein fehlendes Stück und eine ältere
+Einsatzhülle fallen nicht auf.
 
 =========================================================================
-FASSUNG 2 (KA-06) — Herkunft, Zeit, Zähler, Vollständigkeit
+FASSUNG 2 — Herkunft, Zeit, Zähler, Vollständigkeit
 =========================================================================
 
     Kennbyte   1 Byte    0x02
@@ -82,15 +80,14 @@ FASSUNG 2 (KA-06) — Herkunft, Zeit, Zähler, Vollständigkeit
     Bindung  wie Fassung 1 (Art, client_ref, Platz)
 
 DIE HERKUNFT OHNE SIGNATUR. Die Garmin-Uhr kann nicht signieren (Connect IQ
-9.2.0 hat nur ECDH, F-KG-11), ein dauerhaftes P-256-Paar hält sie (F-KG-12).
-Der Schlüssel der Hülle entsteht deshalb aus ZWEI Geheimnissen: dem
-flüchtigen (wie bisher — eine gefundene Uhr öffnet keine alte Hülle) und dem
-statischen des Absenders. Das TAG stimmt nur, wenn der Absender den privaten
-Teil zu SPK hatte. Das Muster ist das „One-Pass Unified Model" C(1e, 2s) aus
-NIST SP 800-56A; es braucht nur, was alle drei Geräte heute schon rechnen.
-Z_s ist je Paar (Absender, Konto) fest — ein Gerät darf es einmal rechnen
-und neben seinem Schlüssel ablegen; dann kostet eine Hülle so viel wie in
-Fassung 1.
+9.2.0 hat nur ECDH), ein dauerhaftes P-256-Paar hält sie. Der Schlüssel der
+Hülle entsteht deshalb aus ZWEI Geheimnissen: dem flüchtigen (eine
+gefundene Uhr öffnet keine alte Hülle) und dem statischen des Absenders.
+Das TAG stimmt nur, wenn der Absender den privaten Teil zu SPK hatte. Das
+Muster ist das „One-Pass Unified Model" C(1e, 2s) aus NIST SP 800-56A; es
+braucht nur, was alle drei Geräte heute schon rechnen. Z_s ist je Paar
+(Absender, Konto) fest — ein Gerät darf es einmal rechnen und neben seinem
+Schlüssel ablegen; dann kostet eine Hülle so viel wie in Fassung 1.
 
 WER ABSENDER IST.
     Gerät    SPK = sein Geräteschlüssel, erzeugt bei der Kopplung. Der
@@ -149,36 +146,33 @@ Einsatz EINEN Stand `o`: den Zähler der zuletzt abgenommenen Hülle, gleich
 von welchem Absender sie kam. `einsatz_lesen()` weist `z < o` als
 `zurueckgelegt` ab und nimmt `z ≥ o` an — verlangt ist also „nicht kleiner",
 nicht „um eins größer", und ein zweites Gerät am selben Einsatz (Übergabe im
-laufenden Dienst) muss über dem Stand des ersten liegen. Bis KA-06c stand
-hier „steigt mit jedem Verschließen dieses Einsatzes durch diesen Absender";
-das beschrieb, wie ein Gerät zählt, nicht, was geprüft wird (Rückmeldung KG,
-F-KG-22). Diese Leseregel hat sich mit KA-06f NICHT geändert. Mit KA-09
-(E-KA-70) gilt sie so nur noch, wo das Standbuch den Absender des Stands
-NICHT kennt oder er derselbe ist; zwischen zwei GERÄTEN tritt an die Stelle
-von „abweisen" und von „still annehmen bei Gleichstand" der Hinweis
-`uhrzeit-pruefen` — siehe „DER RÜCKWEG" unten.
+laufenden Dienst) muss über dem Stand des ersten liegen. „Steigt mit jedem
+Verschließen dieses Einsatzes durch diesen Absender" beschriebe, wie ein
+Gerät zählt, nicht, was geprüft wird. Diese Leseregel gilt so nur, wo das
+Standbuch den Absender des Stands NICHT kennt oder er derselbe ist; zwischen
+zwei GERÄTEN tritt an die Stelle von „abweisen" und von „still annehmen bei
+Gleichstand" der Hinweis `uhrzeit-pruefen` — siehe „DER RÜCKWEG" unten.
 
-WIE EIN ABSENDER ZÄHLT (E-KA-69, seit KA-06f): z gehört zum INHALT, nicht
-zum Verschließen. Ein Absender vergibt z, wenn sich der Inhalt eines
-Einsatzes ändert — alles, was innen steht außer z selbst: Phasen,
-Reanimation, `schluss`, `start` —, und legt es MIT DEM PAKET ab. Jede Hülle,
-die er danach aus diesem Paket verschließt, trägt dasselbe z, wie oft und
-wann er auch sendet. Der Wert: die Unix-Sekunde der Änderung, lokal streng
-steigend gehalten — `max(jetzt, letztes z + 1)` (`zaehler_naechster()`), EIN
-Zähler für alle Einsätze des Geräts, der das Trennen der Kopplung
-überdauert. Daraus zwei Sätze, an denen eine Umsetzung zu messen ist
-(`Absenderzaehler`, Vektor `zaehler`):
+WIE EIN ABSENDER ZÄHLT: z gehört zum INHALT, nicht zum Verschließen. Ein
+Absender vergibt z, wenn sich der Inhalt eines Einsatzes ändert — alles, was
+innen steht außer z selbst: Phasen, Reanimation, `schluss`, `start` —, und
+legt es MIT DEM PAKET ab. Jede Hülle, die er danach aus diesem Paket
+verschließt, trägt dasselbe z, wie oft und wann er auch sendet. Der Wert:
+die Unix-Sekunde der Änderung, lokal streng steigend gehalten — `max(jetzt,
+letztes z + 1)` (`zaehler_naechster()`), EIN Zähler für alle Einsätze des
+Geräts, der das Trennen der Kopplung überdauert. Daraus zwei Sätze, an denen
+eine Umsetzung zu messen ist (`Absenderzaehler`, Vektor `zaehler`):
     gleiches z   ⇒ innen byte-gleich (an EINEM Absender; nur EPK, IV, CT,
                    TAG unterscheiden zwei Hüllen desselben Stands)
     anderer Inhalt ⇒ größeres z (an EINEM Absender, über alle Einsätze)
-Bis KA-06f (E-KA-64) war z die Unix-Sekunde des VERSCHLIESSENS: Jeder
-Sendeversuch hob den Zähler, und ein Gerät, das nach einer Übergabe seinen
-alten, unveränderten Stand nachsandte, gewann gegen den Abschluss des
-anderen. Jetzt trägt es den alten Zähler und fällt als `zurueckgelegt`
-durch (Vektor „inhalt-alter-stand-nachgesendet"; dieselben Bytes gehen
-gegen den Stand von vor der Übergabe auf, „inhalt-gleich-neu-verschlossen").
-Die Hüllen der Fälle „wechsel-…" bleiben byte-gleich und gültig — das
-Format kennt den Unterschied nicht, es verlangt nur eine ganze Zahl ≥ 1.
+Wäre z die Unix-Sekunde des VERSCHLIESSENS, höbe jeder Sendeversuch den
+Zähler, und ein Gerät, das nach einer Übergabe seinen alten,
+unveränderten Stand nachsendet, gewönne gegen den Abschluss des anderen.
+So trägt es den alten Zähler und fällt als `zurueckgelegt` durch (Vektor
+„inhalt-alter-stand-nachgesendet"; dieselben Bytes gehen gegen den Stand
+von vor der Übergabe auf, „inhalt-gleich-neu-verschlossen"). Die Hüllen
+der Fälle „wechsel-…" bleiben byte-gleich und gültig — das Format kennt
+den Unterschied nicht, es verlangt nur eine ganze Zahl ≥ 1.
 
 WAS DAS NICHT TRÄGT — vier Grenzen, keine davon bricht die Zusage, alle
 vier kosten Verfügbarkeit oder Schärfe:
@@ -187,24 +181,24 @@ vier kosten Verfügbarkeit oder Schärfe:
                    Stand `o` des Einsatzes folgt ihm. Ein anderes Gerät
                    fällt dort als `zurueckgelegt` durch, bis seine Zeit den
                    Stand überholt. Den Stand senkt nur die bewusste
-                   Bestätigung (E-KA-70, „DER RÜCKWEG" unten) — und nur, wo
+                   Bestätigung („DER RÜCKWEG" unten) — und nur, wo
                    das Standbuch den Absender des Stands kennt (Feld `a`).
     nachgehende Uhr      Ein Gerät, dessen Uhr nachgeht oder fehlt, vergibt
                    bei einer ECHTEN Änderung ein z unter dem Stand des
                    anderen und fällt durch, obwohl niemand etwas
                    zurückgelegt hat („wechsel-uhr-geht-nach"). Von einem
                    Zurücklegen ist das am Zähler nicht zu unterscheiden.
-    gleiches z (F-KA-112)  `z ≥ o` nimmt Gleichstand an. Das MUSS so sein:
-                   Derselbe Stand, neu verschlossen, trägt jetzt dasselbe z.
-                   Über Geräte hinweg sagt Gleichstand aber nichts — zwei
+    gleiches z `z ≥ o` nimmt Gleichstand an. Das MUSS so sein: Derselbe
+                   Stand, neu verschlossen, trägt dasselbe z. Über
+                   Geräte hinweg sagt Gleichstand aber nichts — zwei
                    Geräte, die in derselben Sekunde ändern, sind
                    gegeneinander austauschbar, und der Zähler merkt es
-                   nicht. Ist der eine Stand abgeschlossen und der andere
-                   nicht, fällt es als Befund auf (unten). Seit KA-09 ist
-                   Gleichstand von einem ANDEREN Gerät als dem des Stands
-                   ein Hinweis (`uhrzeit-pruefen`, Art `gleich`) — still
-                   angenommen wird er nur noch vom selben Absender und an
-                   einem Blatt ohne `a`.
+                   nicht. Ist der eine Stand abgeschlossen und der
+                   andere nicht, fällt es als Befund auf (unten).
+                   Gleichstand von einem ANDEREN Gerät als dem des
+                   Stands ist ein Hinweis (`uhrzeit-pruefen`, Art
+                   `gleich`) — still angenommen wird er nur vom selben
+                   Absender und an einem Blatt ohne `a`.
     Uhrzeit, nicht Reihenfolge   z ordnet nach der Uhr des Geräts, das
                    geändert hat. Wer nach der Übergabe WIRKLICH etwas ändert,
                    bekommt ein neues z und gewinnt — auch gegen einen
@@ -212,14 +206,13 @@ vier kosten Verfügbarkeit oder Schärfe:
                    ist neuer Inhalt), aber es heißt: z belegt „später
                    geändert", nicht „vollständiger".
 
-DER BEFUND `offen-nach-schluss` (kleiner Teil von E-KA-69). Eine Hülle, die
-ANGENOMMEN wird (`z ≥ o`), aber `schluss: false` trägt, obwohl zu diesem
-Einsatz schon eine mit `schluss: true` abgenommen war, ist KEIN Fehler und
-wird nicht abgewiesen — der Browser zeigt den Inhalt und meldet den Befund.
-Das fängt den Rest, den der Zähler nicht fängt: das Gerät, das nach der
-Übergabe wirklich noch etwas geändert hat, und den Gleichstand aus
-F-KA-112. Damit das feststellbar ist, merkt sich das Standbuch je Einsatz
-EIN Bit mehr (`referenz_inhalt.py`, Eintrag):
+DER BEFUND `offen-nach-schluss` . Eine Hülle, die ANGENOMMEN wird (`z ≥
+o`), aber `schluss: false` trägt, obwohl zu diesem Einsatz schon eine mit
+`schluss: true` abgenommen war, ist KEIN Fehler und wird nicht abgewiesen —
+der Browser zeigt den Inhalt und meldet den Befund. Das fängt den Rest, den
+der Zähler nicht fängt: das Gerät, das nach der Übergabe wirklich noch
+etwas geändert hat, und den Gleichstand. Damit das feststellbar ist, merkt
+sich das Standbuch je Einsatz EIN Bit mehr (`referenz_inhalt.py`, Eintrag):
     f   1 = zu diesem Einsatz ist schon eine Einsatzhülle der Fassung 2 mit
         `schluss: true` abgenommen worden. Gesetzt beim Abnehmen einer
         solchen Hülle, danach NIE gelöscht; beim Zusammenführen zweier
@@ -231,11 +224,11 @@ JEDEM Lesen, solange die offene Hülle die gespeicherte ist, und fällt weg,
 sobald wieder eine abgeschlossene abgenommen ist. Eine Hülle der Fassung 1
 kommt nicht so weit (`ohne-herkunft`).
 
-DER RÜCKWEG `uhrzeit-pruefen` (E-KA-70, F-KA-112; seit KA-09). Ein Gerät,
-dessen Uhr einmal vorauslief, hebt den Stand `o` eines Einsatzes über alles,
-was ein anderes Gerät je zählen kann. Bis KA-09 fiel das andere hart durch,
-und nichts führte zurück. Jetzt merkt sich das Standbuch, WER den Stand
-gesetzt hat, und unterscheidet danach (`einsatz_hinweis()`):
+DER RÜCKWEG `uhrzeit-pruefen`. Ein Gerät, dessen Uhr einmal vorauslief,
+hebt den Stand `o` eines Einsatzes über alles, was ein anderes Gerät je
+zählen kann. Fiele das andere hart durch, führte nichts zurück. Deshalb
+merkt sich das Standbuch, WER den Stand gesetzt hat, und unterscheidet
+danach (`einsatz_hinweis()`):
 
     Absender der Hülle      Stand im Buch            z < o          z = o        z > o
     das Gerät aus `a`       `a` (dasselbe Gerät)     zurueckgelegt  angenommen   angenommen
@@ -252,9 +245,9 @@ die Reihenfolge ist offen. Er trägt, was die Person zum Entscheiden braucht:
 
     { "art": "kleiner" | "gleich" | "verworfen",
       "z": …, "absender": "<sid>",          diese Hülle: Zähler (eine Unix-
-                                            Sekunde, E-KA-69) und Gerät
-      "o": …, "stand_absender": "<sid>",    der Stand: Zähler und Gerät
-      "vermerk": [z_v, "<sid>", t] | null } der Vermerk für DIESEN Absender
+                                            Sekunde) und Gerät "o": …,
+      "stand_absender": "<sid>", der Stand: Zähler und Gerät "vermerk":
+      [z_v, "<sid>", t] | null } der Vermerk für DIESEN Absender
 
 Wessen Uhr zu prüfen ist, sagt der Zähler: die des Geräts mit dem HÖHEREN
 (bei `kleiner` das Gerät des Stands, bei `verworfen` das der Hülle); bei
@@ -274,13 +267,13 @@ DER VERMERK. `stand_nach_abnahme(…, jetzt=<Unix-Sekunde der Bestätigung>)`
 schreibt den Stand der übernommenen Hülle — `o` SINKT dabei (oder bleibt,
 bei `gleich`), `a` wechselt — und legt den verworfenen Stand ab:
 
-    a   16 Hex-Zeichen: die SID des GERÄTS, dessen Hülle `o` gesetzt hat.
-        Fehlt, wenn sie vom Konto kam (dann steht `k`) oder das Blatt von
-        vor KA-09 stammt. `k` und `a` schließen einander aus; stehen doch
-        beide, gilt `k` (die strengere Regel). `k` bleibt ein eigenes Feld
-        und wird nicht durch die SID des Kontos ersetzt: Die Regel „nach
-        dem Konto kein Gerät" darf nicht daran hängen, dass der Leser das
-        Kontopaar kennt, zu dem eine alte SID gehörte, und das
+    a 16 Hex-Zeichen: die SID des GERÄTS, dessen Hülle `o` gesetzt hat.
+        Fehlt, wenn sie vom Konto kam (dann steht `k`) oder das Blatt ein
+        aelteres ist. `k` und `a` schließen einander aus; stehen doch
+        beide, gilt `k` (die strengere Regel). `k` bleibt ein eigenes
+        Feld und wird nicht durch die SID des Kontos ersetzt: Die Regel
+        „nach dem Konto kein Gerät" darf nicht daran hängen, dass der
+        Leser das Kontopaar kennt, zu dem eine alte SID gehörte, und das
         Zusammenführen zweier Blätter kommt ohne Schlüssel aus.
     u   Vermerke [[z_v, "<sid>", t], …], nach SID sortiert, je Absender
         höchstens einer: „Der Stand z_v des Geräts <sid> ist zur Zeit t
@@ -309,14 +302,14 @@ Der Befund `stand-uebernommen` (`einsatz_befunde()`) steht an einer
 ANGENOMMENEN Gerätehülle, solange ein Vermerk mit z_v ≥ z wirkt: Der
 gezeigte Stand liegt bewusst unter (oder gleichauf mit) einem verworfenen.
 
-EIN BLATT OHNE `a` (von vor KA-09, oder von einem Browser älterer Fassung
-weitergeschrieben) wird gelesen wie bisher: `z < o` hart `zurueckgelegt`,
-`z ≥ o` angenommen — und beim Abnehmen trägt `stand_nach_abnahme()` den
-Absender nach. Einen Hinweis gibt es dort NICHT: Wer den Stand gesetzt hat,
-ist unbekannt, und „unbekannt" gilt als „derselbe" — die strenge Seite.
-Solange ein solcher Einsatz an einem zu hohen Stand hängt, hat er keinen
-Rückweg; bei Gleichstand bekommt der erste Absender, der gelesen wird, den
-Stand zugeschrieben, der andere danach den Hinweis.
+EIN BLATT OHNE `a` (älterer Stand, oder von einem Browser älterer Fassung
+weitergeschrieben): `z < o` hart `zurueckgelegt`, `z ≥ o` angenommen — und
+beim Abnehmen trägt `stand_nach_abnahme()` den Absender nach. Einen
+Hinweis gibt es dort NICHT: Wer den Stand gesetzt hat, ist unbekannt, und
+„unbekannt" gilt als „derselbe" — die strenge Seite. Solange ein solcher
+Einsatz an einem zu hohen Stand hängt, hat er keinen Rückweg; bei
+Gleichstand bekommt der erste Absender, der gelesen wird, den Stand
+zugeschrieben, der andere danach den Hinweis.
 
 ZWEI BLÄTTER ZUSAMMENFÜHREN (`stand_zusammenfuehren()`, im Browser beim
 409-Konflikt). „Je Feld der höhere Zähler" reicht nicht mehr — es höbe
@@ -324,10 +317,10 @@ einen bewusst gesenkten Stand still wieder an. Die Regel, in dieser Folge:
     1. Führt genau EINE Seite den Stand der anderen als verworfen (ein
        Vermerk für deren `a` mit z_v ≥ deren `o`), gewinnt sie mit `o`
        und `a`.
-    2. Sonst gewinnt die Seite mit `k` — auch gegen einen höheren `o`
-       (E-KA-94): `k` HAFTET wie `f`. Ein Gerätestand, den nur der andere
-       Browser kannte, kam nach dem Konto und bleibt hart abgewiesen; mit
-       dem höheren `o` am Kontostand wäre auch die eigene Hülle des Kontos
+    2. Sonst gewinnt die Seite mit `k` — auch gegen einen höheren `o`:
+       `k` HAFTET wie `f`. Ein Gerätestand, den nur der andere Browser
+       kannte, kam nach dem Konto und bleibt hart abgewiesen; mit dem
+       höheren `o` am Kontostand wäre auch die eigene Hülle des Kontos
        zurückgelegt. Haben beide oder keine `k`, gewinnt der höhere `o`;
        bei Gleichstand die Seite mit `a`, dann die kleinere SID.
     3. `f`: einer hat es. `u`: beide vereinigt, je Absender der höhere z_v
@@ -349,15 +342,16 @@ Daraus die Regeln beim Lesen (`spur_lesen()`):
     zurueckgelegt  das Standbuch kennt einen weiteren Stand als den gelieferten
     absender-gesperrt   das Gerät war zu dieser Zeit schon ausgetragen
     innen          ein Gerät gibt sich als Konto aus (Herkunftsliste, Merker,
-                   Stufe ≥ 2) oder der Kopf ist unbrauchbar
-    ohne-herkunft  eine Hülle der Fassung 1 (seit Web 27.0.0 überall; bis
+                   Stufe ≥ 2) oder der Kopf ist unbrauchbar ohne-herkunft
+    eine Hülle der Fassung 1 (überall; nicht erst ab
                    dahin nur, wo Fassung 2 verlangt war)
 Versatz, Löschvermerke und Stand kommen aus dem STANDBUCH
 (`referenz_inhalt.py`), nie aus dem Klartext der Datenbank.
 
-DER VERGLEICHSWERT DER KOPPLUNG — der zweite Kanal für beide öffentlichen
-Schlüssel (F-KA-17, Bedrohungsmodell 6.3). Sechs Ziffern, die Gerät und
-Webseite zeigen. Kurz darf er nur sein, weil ihn niemand vorab kennt:
+DER VERGLEICHSWERT DER KOPPLUNG — der zweite Kanal für beide
+öffentlichen Schlüssel (Bedrohungsmodell 6.3). Sechs Ziffern, die Gerät
+und Webseite zeigen. Kurz darf er nur sein, weil ihn niemand vorab
+kennt:
 
     1. Gerät, `start`:    schickt SPK und die
                           Zusage = SHA-256("nadoku-kopplung-zusage-1" ‖ N_g ‖ SPK)
@@ -400,11 +394,9 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 HIER = pathlib.Path(__file__).resolve().parent
 WURZEL = HIER.parents[2]
-# Die Fälle der Probe-App der Uhr (KG-03a) und der eine Fall des
-# Selbsttests der App (`Huelle.bereit()`, `Huelle2.bereit()`): Mit ihm
-# misst die Uhr beim ersten Senden ihre Byteordnung und die ganze Kette.
-# Bis Uhr 6.0.0 rechnete der Selbsttest dafür einen Fall der Fassung 1
-# nach (`HuelleVektor.mc`, KA-28).
+# Die Fälle der Probe-App der Uhr und der eine Fall des Selbsttests
+# der App (`Huelle.bereit()`, `Huelle2.bereit()`): Mit ihm misst die
+# Uhr beim ersten Senden ihre Byteordnung und die ganze Kette.
 UHR_VEKTOREN2 = WURZEL / "tools" / "uhr-pruefstand" / "krypto-probe" / "source" / "Vektoren2.mc"
 APP_VEKTOR2 = WURZEL / "watch" / "source" / "HuelleVektor2.mc"
 
@@ -422,8 +414,8 @@ class HuelleFehler(ValueError):
 
 class HuelleHinweis(HuelleFehler):
     """Eine Einsatzhülle, die echt ist, aber erst nach bewusster Bestätigung
-    gilt (E-KA-70): Grund `uhrzeit-pruefen`. `hinweis` trägt beide Zähler
-    und beide Absender (Kopf, „DER RÜCKWEG"), `inhalt` das geöffnete Innere."""
+    gilt: Grund `uhrzeit-pruefen`. `hinweis` trägt beide Zähler und beide
+    Absender (Kopf, „DER RÜCKWEG"), `inhalt` das geöffnete Innere."""
 
     def __init__(self, hinweis: dict, inhalt: dict):
         super().__init__("uhrzeit-pruefen")
@@ -483,10 +475,10 @@ HOEHE_GRENZE = 32767
 
 
 def hoehe_innen(h: float | None) -> int:
-    """Höhe → int16 in GANZEN METERN, gerundet von der Null weg wie
-    PHPs `round()`, geklemmt auf ±32 767 m — ein Ausreißer läuft nicht über.
-    Bis zum 16.10.2026 stand hier ein Faktor 10 (Dezimeter): Er
-    reichte nur bis 3276,7 m und lief darüber still in eine negative Höhe.
+    """Höhe → int16 in GANZEN METERN, gerundet von der Null weg wie PHPs
+    `round()`, geklemmt auf ±32 767 m — ein Ausreißer läuft nicht über.
+    Ein Faktor 10 (Dezimeter) reichte nur bis 3276,7 m und liefe darüber
+    still in eine negative Höhe.
     """
     if h is None:
         return HOEHE_UNBEKANNT
@@ -534,7 +526,7 @@ def innen_gepackt(punkte: list[tuple[float, float, float | None, int]], ts_von: 
 def gepackt_lesen(innen: bytes, n: int, ts_von: int) -> list[tuple[float, float, float | None, int]]:
     """Die Gegenrichtung zu `innen_gepackt()`: n Punkte (Breite, Länge, Höhe, Zeit)."""
     # Ein kaputtes gepacktes Stück scheitert mit benanntem Grund (`innen`),
-    # wie im Browser — bis KA-06b-1 kam hier `zlib.error` ungefangen durch.
+    # wie im Browser, `zlib.error` kommt nicht ungefangen durch.
     try:
         roh = zlib.decompress(innen)
     except zlib.error as f:
@@ -717,10 +709,9 @@ def einsatz_innen2(z: int, start: int, schluss: bool, phasen: list, rea: list,
 # ------------------------------------------------------ Lesen mit Regeln
 
 class Leser:
-    """Was der Browser des Kontos zum Öffnen hat: den privaten Kontoschlüssel
-    und das Gerätebuch — `{sid hex: {"spk": bytes, "bis": int | None}}`.
-    Bis Web 26.x nahm er `verlangt2` und öffnete ohne es auch Fassung 1;
-    seit KA-07 ist Fassung 1 überall `ohne-herkunft`."""
+    """Was der Browser des Kontos zum Öffnen hat: den privaten
+    Kontoschlüssel und das Gerätebuch — `{sid hex: {"spk": bytes, "bis":
+    int | None}}`. Fassung 1 ist überall `ohne-herkunft`."""
 
     def __init__(self, konto_priv: ec.EllipticCurvePrivateKey, geraete: dict):
         self.priv = konto_priv
@@ -769,9 +760,8 @@ def spur_lesen(leser: Leser, art: str, ref: str, stuecke: list[dict], *, versatz
 
     Gibt die Punkte (Nummer, Breite, Länge, Höhe, Zeit + Versatz) und einen
     Befund zurück: `herkunft` (wer verschlossen hat), `schluss`, `gedeckt`.
-    Wirft `HuelleFehler` mit benanntem Grund. Bis Web 26.x lockerte ein Stück
-    der Fassung 1 die Regeln `luecke` und `ohne-schluss` (Befund `fassung1`);
-    seit KA-07 kommt keines mehr so weit."""
+    Wirft `HuelleFehler` mit benanntem Grund. Ein Stück der Fassung 1 kommt
+    nicht so weit."""
     offen = []
     for st in stuecke:
         stufe = st.get("stufe", 1)
@@ -818,7 +808,7 @@ def spur_lesen(leser: Leser, art: str, ref: str, stuecke: list[dict], *, versatz
     if abgeschlossen and not schluss and not _ueberdeckt(sperren, t_ende, None):
         raise HuelleFehler("ohne-schluss")
 
-    # Entdoppeln wie bisher: gepackte Stücke zuerst, dann Gerätestücke über der Marke.
+    # Entdoppeln: gepackte Stücke zuerst, dann Gerätestücke über der Marke.
     nach: dict[int, tuple] = {}
     marke = 0
     for o in offen:
@@ -831,8 +821,8 @@ def spur_lesen(leser: Leser, art: str, ref: str, stuecke: list[dict], *, versatz
             for i, p in enumerate(o["pkt"]):
                 if o["von"] + i >= marke:
                     nach.setdefault(o["von"] + i, p)
-    # Kein Ausblenden (06e, F-KA-130): Vermerke erklären Lücken; ausblenden
-    # tut der Aufrufer mit den Sperren des Klartexts.
+    # Kein Ausblenden: Vermerke erklären Lücken; ausblenden tut der
+    # Aufrufer mit den Sperren des Klartexts.
     punkte = [(n, la, lo, h, t + versatz) for n, (la, lo, h, t) in sorted(nach.items())]
     herkunft = sorted({o["absender"] for o in offen})
     return punkte, {"herkunft": herkunft, "schluss": schluss, "gedeckt": ende}
@@ -926,12 +916,12 @@ def einsatz_hinweis(d: dict, absender: str, stand: dict | None) -> dict | None:
 
 def einsatz_befunde(d: dict, absender: str, stand: dict | None) -> list[str]:
     """Was an einer ANGENOMMENEN Einsatzhülle auffällt, ohne dass sie
-    abgewiesen wird (E-KA-69, -70). `d`, `absender`: was `einsatz_lesen()`
-    geliefert hat; `stand`: derselbe Eintrag des Standbuchs, VOR dem
-    Abnehmen dieser Hülle. `f` im Stand: 1 = zu diesem Einsatz war schon
-    eine Hülle mit `schluss: true` abgenommen (haftet, siehe Kopf).
-    `stand-uebernommen`: Nach dem Abnehmen wirkt ein Vermerk mit z_v ≥ z —
-    der gezeigte Stand liegt bewusst unter einem verworfenen oder gleichauf."""
+    abgewiesen wird. `d`, `absender`: was `einsatz_lesen()` geliefert hat;
+    `stand`: derselbe Eintrag des Standbuchs, VOR dem Abnehmen dieser
+    Hülle. `f` im Stand: 1 = zu diesem Einsatz war schon eine Hülle mit
+    `schluss: true` abgenommen (haftet, siehe Kopf). `stand-uebernommen`:
+    Nach dem Abnehmen wirkt ein Vermerk mit z_v ≥ z — der gezeigte Stand
+    liegt bewusst unter einem verworfenen oder gleichauf."""
     befunde = []
     if stand and stand.get("f") and d.get("schluss") is not True:
         befunde.append(OFFEN_NACH_SCHLUSS)
@@ -991,7 +981,7 @@ def stand_zusammenfuehren(x: dict | None, y: dict | None) -> dict:
 
     def geht_vor(s: dict, t: dict) -> bool:
         if bool(s.get("k")) != bool(t.get("k")):
-            return bool(s.get("k"))                   # `k` haftet (E-KA-94)
+            return bool(s.get("k"))                   # `k` haftet
         so, to = s.get("o") or 0, t.get("o") or 0
         if so != to:
             return so > to
@@ -1027,8 +1017,8 @@ def stand_zusammenfuehren(x: dict | None, y: dict | None) -> dict:
 # ---------------------------------------------- Wie ein Absender zählt
 
 def zaehler_naechster(jetzt: int, letztes: int) -> int:
-    """Der Zähler für einen GEÄNDERTEN Inhalt (E-KA-69): die Unix-Sekunde,
-    lokal streng steigend. `letztes`: der zuletzt vergebene Zähler dieses
+    """Der Zähler für einen GEÄNDERTEN Inhalt: die Unix-Sekunde, lokal
+    streng steigend. `letztes`: der zuletzt vergebene Zähler dieses
     Geräts, über alle Einsätze; 0 am frischen Gerät."""
     return max(jetzt, letztes + 1)
 
@@ -1168,7 +1158,7 @@ def _leser(v: dict, buch: str = "standard") -> Leser:
 
 def _ohne_a(stand: dict) -> dict:
     """Ein Eintrag ohne das Feld `a` — für die Fälle unter `einsaetze`, deren
-    `stand_danach` von vor KA-09 stammt (siehe dort)."""
+    `stand_danach` kein `a` nennt (siehe dort)."""
     return {s: w for s, w in stand.items() if s != "a"}
 
 
@@ -1258,8 +1248,8 @@ def vektoren2_bauen() -> dict:
     stoer("fremdes-geraet", "absender", _zu("stoer-fremd", "fremd", konto, b["art"], b["client_ref"], b["platz"], klar))
     stoer("ohne-geraeteschluessel", "pruefwert",
           _gefaelscht("stoer-gefaelscht", kpub, b["art"], b["client_ref"], b["platz"], klar))
-    # Fassung 1 öffnet seit Web 27.0.0 kein Leser mehr (KA-07) — auch eine
-    # echte, mit dem Kontoschlüssel verschlossene nicht.
+    # Fassung 1 öffnet kein Leser mehr — auch eine echte, mit dem
+    # Kontoschlüssel verschlossene nicht.
     stoer("fassung-1", "ohne-herkunft",
           _zu1("stoer-fassung1", kpub, b["art"], b["client_ref"], b["platz"], innen_binaer(_punkte(120, 3))))
 
@@ -1360,14 +1350,14 @@ def vektoren2_bauen() -> dict:
     einsatz("geraet-ausgetragen", eu, "absender-gesperrt", started_ts=T0 + 60, buch="uhr-ausgetragen")
 
     # --- Zwei Absender an EINEM Einsatz: die Übergabe im laufenden Dienst
-    # (E-KA-64, Q-KA-13; bis KA-06c fehlte dieser Fall, F-KG-22). Der Zähler
-    # ist die Unix-Sekunde des Verschließens. Das Handy beginnt (z = T0+1320,
-    # ohne Reanimation — es dokumentiert keine), die Uhr übernimmt und
-    # schließt ab (T0+1500), das Handy sendet danach noch einmal (T0+1600).
-    # Die Gegenlage ist KEIN Angriff, sondern eine Uhr, die fünf Minuten
-    # nachgeht: Sie verschließt bei wahrer Zeit T0+1500 mit z = T0+1200 und
-    # fällt unter den Stand des Handys. Die Namen der festen Schlüssel sind
-    # neu; an den Fällen darüber ändert sich kein Byte.
+    # . Der Zähler ist die Unix-Sekunde des Verschließens. Das Handy
+    # beginnt (z = T0+1320, ohne Reanimation — es dokumentiert keine), die
+    # Uhr übernimmt und schließt ab (T0+1500), das Handy sendet danach noch
+    # einmal (T0+1600). Die Gegenlage ist KEIN Angriff, sondern eine Uhr,
+    # die fünf Minuten nachgeht: Sie verschließt bei wahrer Zeit T0+1500
+    # mit z = T0+1200 und fällt unter den Stand des Handys. Die Namen der
+    # festen Schlüssel sind neu; an den Fällen darüber ändert sich kein
+    # Byte.
     z_handy, z_uhr, z_nachgang, z_spaeter = T0 + 1320, T0 + 1500, T0 + 1200, T0 + 1600
     w_h = b64(_zu("e-wechsel-handy", "handy", konto, "einsatz", REF_E, "",
                   einsatz_innen2(z_handy, T0, False, PHASEN2, [])))
@@ -1383,22 +1373,23 @@ def vektoren2_bauen() -> dict:
     einsatz("wechsel-zurueck-zum-ersten", w_s, {"z": z_spaeter, "absender": handy}, stand={"o": z_uhr})
     einsatz("wechsel-uhr-geht-nach", w_n, "zurueckgelegt", stand={"o": z_handy})
 
-    # --- Der Zähler am Inhalt (E-KA-69, KA-06f). Dieselbe Übergabe, aber
-    # z ist jetzt die Sekunde der letzten ÄNDERUNG und liegt beim Paket. Das
-    # Handy hat seinen Stand bei T0+1320 zuletzt geändert, die Uhr hat bei
-    # T0+1500 abgeschlossen; der Stand danach: o = z_uhr, f = 1.
+    # --- Der Zähler am Inhalt. Dieselbe Übergabe, aber z ist jetzt die
+    # Sekunde der letzten ÄNDERUNG und liegt beim Paket. Das Handy hat
+    # seinen Stand bei T0+1320 zuletzt geändert, die Uhr hat bei T0+1500
+    # abgeschlossen; der Stand danach: o = z_uhr, f = 1.
     #   (a) Das Handy sendet seinen ALTEN Stand nach: innen byte-gleich mit
     #       „wechsel-erstes-geraet", neu verschlossen (anderes EPK, IV) —
-    #       zurueckgelegt. Unter E-KA-64 hätte es mit der Sendezeit gezählt
-    #       (wie „wechsel-zurueck-zum-ersten") und gewonnen.
+    #       zurueckgelegt. Mit der Sendezeit hätte es gezählt (wie
+    #       „wechsel-zurueck-zum-ersten") und gewonnen.
     #   (c) Dieselben Bytes gegen den Stand VOR der Übergabe (o = z_handy):
     #       angenommen, der Stand bleibt. `gleich_wie` nennt den Fall, dessen
     #       Inneres byte-gleich sein muss.
     #   (b) Das Handy ÄNDERT nach der Übergabe (Phase 7, schließt ab): neues
     #       z über dem Stand — angenommen, kein Befund.
     #   (d) Es ändert, schließt aber nicht ab: angenommen, Befund
-    #       `offen-nach-schluss`. Ebenso bei GLEICHEM z (F-KA-112).
-    #       Gegenprobe: dieselbe Hülle, wo noch kein Abschluss abgenommen war.
+    #       `offen-nach-schluss`. Ebenso bei GLEICHEM z.
+    #       Gegenprobe: dieselbe Hülle, wo noch kein Abschluss
+    #       abgenommen war.
     # `befund` und `stand_danach` stehen NEBEN `erwartet`, nur an den neuen
     # Fällen; die Namen der festen Schlüssel sind neu — an den Fällen
     # darüber ändert sich kein Byte.
@@ -1421,9 +1412,9 @@ def vektoren2_bauen() -> dict:
             f["gleich_wie"] = gleich_wie
         if not isinstance(erwartet, str):
             f["befund"] = list(befund)
-            # Diese Fälle stammen von vor KA-09 und bleiben byte-gleich: Ihr
-            # `stand_danach` nennt `o`, `k`, `f` — das Feld `a`, das
-            # `stand_nach_abnahme()` seither nachträgt, steht in `rueckweg`.
+            # Diese Fälle bleiben byte-gleich: Ihr `stand_danach`
+            # nennt `o`, `k`, `f` — das Feld `a`, das
+            # `stand_nach_abnahme()` nachträgt, steht in `rueckweg`.
             f["stand_danach"] = _ohne_a(stand_nach_abnahme({"z": erwartet["z"], "schluss": schluss},
                                                            erwartet["absender"], stand))
 
@@ -1461,9 +1452,9 @@ def vektoren2_bauen() -> dict:
         ],
     }
 
-    # --- Wie ein Absender zählt (E-KA-69): EIN Gerät, drei Einsätze. Je
-    # Schritt `z` (was die Hülle dieses Einsatzes trägt; null beim Trennen)
-    # und `letztes` (der Gerätezähler danach). Ein Objekt, keine Liste — so
+    # --- Wie ein Absender zählt: EIN Gerät, drei Einsätze. Je Schritt `z`
+    # (was die Hülle dieses Einsatzes trägt; null beim Trennen) und
+    # `letztes` (der Gerätezähler danach). Ein Objekt, keine Liste — so
     # kippt beim Anfügen keine Zeile der Datei.
     schritte = [
         {"tat": "aendern", "einsatz": "a", "jetzt": T0 + 1197, "warum": "erste Phase"},
@@ -1486,13 +1477,13 @@ def vektoren2_bauen() -> dict:
         "schritte": [dict(s, **e) for s, e in zip(schritte, zaehlerfolge(schritte))],
     }
 
-    # --- Der Rückweg (E-KA-70, F-KA-112; KA-09). Ein eigener Schlüssel, kein
-    # Zuwachs unter `einsaetze`: Wer jene Liste liest (Browser bis KA-10),
-    # kennt weder den Grund `uhrzeit-pruefen` noch `bestaetigt`. Die Hüllen
-    # sind die der Übergabe oben (Handy ändert bei T0+1320, die Uhr schließt
-    # bei T0+1500 ab, eine nachgehende Uhr zählt T0+1200) — dieselben Bytes,
-    # jetzt gegen einen Stand, der seinen Absender kennt (`a`). Neu
-    # verschlossen ist nur „e-rueckweg-uhr-aelter" (die Uhr, z = T0+1100).
+    # --- Der Rückweg. Ein eigener Schlüssel, kein Zuwachs unter
+    # `einsaetze`: Wer jene Liste liest (ältere Browser), kennt weder den
+    # Grund `uhrzeit-pruefen` noch `bestaetigt`. Die Hüllen sind die der
+    # Übergabe oben (Handy ändert bei T0+1320, die Uhr schließt bei T0+1500
+    # ab, eine nachgehende Uhr zählt T0+1200) — dieselben Bytes, jetzt gegen
+    # einen Stand, der seinen Absender kennt (`a`). Neu verschlossen ist nur
+    # „e-rueckweg-uhr-aelter" (die Uhr, z = T0+1100).
     #   `hinweis`       was `HuelleHinweis` trägt (neben `grund`)
     #   `bestaetigt`    der zurückgegebene Hinweis; `jetzt` die Zeit dazu
     #   `befund`, `stand_danach`   an jedem angenommenen Fall
@@ -1561,8 +1552,8 @@ def vektoren2_bauen() -> dict:
           hinweis=h_kleiner, bestaetigt=hin("kleiner", z_aelter, U, z_handy, H), jetzt=t_best)
     rueck("bestaetigung-gegen-einen-anderen-stand", w_n, UHRZEIT_PRUEFEN, {"o": z_spaeter, "a": H, "f": 1},
           hinweis=hin("kleiner", z_nachgang, U, z_spaeter, H), bestaetigt=h_kleiner, jetzt=t_best)
-    # (5) gleiches z von einem anderen Gerät (F-KA-112) — bisher still
-    #     angenommen („inhalt-gleiches-z-offen-nach-schluss", Blatt ohne `a`).
+    # (5) gleiches z von einem anderen Gerät
+    #     („inhalt-gleiches-z-offen-nach-schluss", Blatt ohne `a`).
     h_gleich = hin("gleich", z_uhr, H, z_uhr, U)
     rueck("gleiches-z-anderer-absender", i_gleich, UHRZEIT_PRUEFEN, {"o": z_uhr, "a": U, "f": 1},
           hinweis=h_gleich)
@@ -1576,8 +1567,8 @@ def vektoren2_bauen() -> dict:
     rueck("zweiter-vermerk-nach-sid-sortiert", i_gleich, {"z": z_uhr, "absender": H},
           {"o": z_uhr, "a": U, "f": 1, "u": [dritter]}, bestaetigt=dict(h_gleich), jetzt=t_best,
           befund=[OFFEN_NACH_SCHLUSS, STAND_UEBERNOMMEN])
-    # (7) das Blatt ohne `a` (von vor KA-09): wie bisher, kein Hinweis; beim
-    #     Abnehmen wird der Absender nachgetragen.
+    # (7) das Blatt ohne `a` (älterer Stand): kein Hinweis; beim Abnehmen
+    #     wird der Absender nachgetragen.
     rueck("altblatt-kleiner", w_n, "zurueckgelegt", {"o": z_handy})
     rueck("altblatt-kleiner-bestaetigung-wirkungslos", w_n, "zurueckgelegt", {"o": z_handy},
           bestaetigt=h_kleiner, jetzt=t_best)
@@ -1621,7 +1612,7 @@ def vektoren2_bauen() -> dict:
            {"o": z_uhr, "a": U, "u": [[T0 + 5000, fremd_sid, T0 + 7000]]},
            {"o": z_uhr, "a": U, "u": [[T0 + 6000, fremd_sid, T0 + 8000], [T0 + 4000, H, T0 + 7500]]})
     aus["rueckweg"] = {
-        "hinweis": "E-KA-70: Der Stand kennt seinen Absender (a). Kleineres oder gleiches z von einem "
+        "hinweis": "Der Stand kennt seinen Absender (a). Kleineres oder gleiches z von einem "
                    "ANDEREN Gerät ist ein Hinweis (uhrzeit-pruefen), der erst mit bestaetigt gilt; "
                    "die Bestätigung steht als Vermerk (u) im Stand.",
         "zusammenfuehren": zf,
@@ -1678,7 +1669,7 @@ def pruefen2(v: dict) -> list[str]:
             if str(e) != f.get("grund"):
                 fehler.append(f"2/Folge {f['name']}: Grund {e}, erwartet {f.get('grund', 'geht auf')}")
     if "uebernahme" in v:
-        fehler.append("2/Übernahme: die Fälle der Übernahme (Fassung 1) gibt es seit KA-07 nicht mehr")
+        fehler.append("2/Übernahme: die Fälle der Übernahme (Fassung 1) gibt es nicht")
     for f in v["einsaetze"]:
         try:
             d, wer = einsatz_lesen(_leser(v, f["buch"]), f["client_ref"], base64.b64decode(f["huelle_b64"]),
@@ -1689,13 +1680,14 @@ def pruefen2(v: dict) -> list[str]:
             elif ist != f["erwartet"]:
                 fehler.append(f"2/Einsatz {f['name']}: {ist}, erwartet {f['erwartet']}")
             else:
-                # Befund und Stand danach: an Fällen ohne die Schlüssel (bis
-                # KA-06c) gilt „kein Befund", der Stand wird nicht verglichen.
+                # Befund und Stand danach: an Fällen ohne die Schlüssel gilt
+                # „kein Befund", der Stand wird nicht verglichen.
                 befunde = einsatz_befunde(d, wer, f["stand"])
                 if befunde != f.get("befund", []):
                     fehler.append(f"2/Einsatz {f['name']}: Befund {befunde}, erwartet {f.get('befund', [])}")
-                # Ohne `a`: Diese Fälle sind von vor KA-09 (siehe `_ohne_a()`);
-                # mit `a` und `u` misst die Schleife über `rueckweg` unten.
+                # Ohne `a`: Diese Fälle nennen keinen Absender (siehe
+                # `_ohne_a()`); mit `a` und `u` misst die Schleife über
+                # `rueckweg` unten.
                 danach = _ohne_a(stand_nach_abnahme(d, wer, f["stand"]))
                 if "stand_danach" in f and danach != f["stand_danach"]:
                     fehler.append(f"2/Einsatz {f['name']}: Stand danach {danach}, "
@@ -1815,8 +1807,8 @@ def zahlen2(v: dict) -> str:
     gut = (len(v["faelle"]) + len(v["gepackt"]) + sum("grund" not in f for f in v["folgen"])
            + sum("grund" not in f for f in v["einsaetze"]) + 1 + (1 if v.get("zaehler") else 0)
            + sum("grund" not in f for f in rueck) + (1 if rw.get("zusammenfuehren") else 0))
-    # + 1 die Kopplung, + 1 die Zählerfolge (E-KA-69), + 1 das Zusammenführen
-    # (KA-09) — je als EIN Fall. Ein Hinweis ist weder geöffnet noch
+    # + 1 die Kopplung, + 1 die Zählerfolge, + 1 das Zusammenführen
+    # — je als EIN Fall. Ein Hinweis ist weder geöffnet noch
     # abgewiesen und steht für sich.
     return (f"Fassung 2: {gut} Fälle geöffnet, {rot} Gegenlagen abgewiesen"
             + (f", {hinweise} Hinweise" if rw else ""))
@@ -1831,13 +1823,13 @@ UHR_FAELLE2 = ("kurz", "spur-3")
 
 
 def uhr_vektoren2(v2: dict) -> str:
-    """Fassung 2 als Monkey-C-Quelltext für die Probe-App (KG-03a): die Fälle
-    „kurz" und „spur-3" — beide von der Uhr verschlossen — mit der ganzen
-    Hülle und ihren Zwischenwerten (EPK, Z_e, k_enc, k_mac, CT, TAG — die
-    Bausteine, die die Probe einzeln misst; bis KA-28 maß sie sie an Fassung
+    """Fassung 2 als Monkey-C-Quelltext für die Probe-App: die Fälle „kurz"
+    und „spur-3" — beide von der Uhr verschlossen — mit der ganzen Hülle
+    und ihren Zwischenwerten (EPK, Z_e, k_enc, k_mac, CT, TAG — die
+    Bausteine, die die Probe einzeln misst; nicht an Fassung
     1), dazu Kennung und Z_s der Uhr, die Kopplung und die Zählerfolge
-    (`zaehler`, KG-09). Alles aus `vektoren-2.json`, nichts neu gerechnet.
-    Die Uhr bekommt die Werte so, wie der Server sie liefert (SEC1,
+    (`zaehler`). Alles aus `vektoren-2.json`, nichts neu gerechnet. Die
+    Uhr bekommt die Werte so, wie der Server sie liefert (SEC1,
     big-endian); das Umsetzen in Garmins Byteordnung ist Teil dessen, was
     die Probe prüft."""
     faelle = [f for f in v2["faelle"] if f["name"] in UHR_FAELLE2]
@@ -1850,8 +1842,8 @@ def uhr_vektoren2(v2: dict) -> str:
         raise ValueError("Vektoren2.mc: die Kopplung nennt andere Schlüssel als Konto und Uhr")
     spur = faelle[1]
     zeilen = ["// ERZEUGT von tools/proben/huelle/referenz.py erzeugen — nicht von Hand ändern.",
-              "// Anlass: entfällt — Erzeuger (E-BR-05)",
-              "// Fassung 2 der Gerätehülle (KG-03a): Fälle aus tools/proben/huelle/vektoren-2.json.",
+              "// Anlass: entfällt — Erzeuger",
+              "// Fassung 2 der Gerätehülle: Fälle aus tools/proben/huelle/vektoren-2.json.",
               "import Toybox.Lang;", "", "module Vektoren2 {",
               f"    const KONTO = {mc_bytes(v2['konto']['oeffentlich_hex'])};",
               f"    const GERAET_D = {mc_bytes(uhr['privat_hex'])};",
@@ -1882,8 +1874,8 @@ def uhr_vektoren2(v2: dict) -> str:
                    f"            :tag => {mc_bytes(f['tag_hex'])},",
                    f"            :huelle => {mc_bytes(base64.b64decode(f['huelle_b64']).hex())}",
                    "        },"]
-    # Wie ein Absender zählt (KG-09): die Schritte des Vektors `zaehler`, je
-    # Zeile Tat, Einsatz, jetzt, z der Hülle, Gerätezähler danach.
+    # Wie ein Absender zählt: die Schritte des Vektors `zaehler`, je Zeile
+    # Tat, Einsatz, jetzt, z der Hülle, Gerätezähler danach.
     zf = v2["zaehler"]
     if any(s["tat"] not in ("aendern", "verschliessen", "trennen") for s in zf["schritte"]):
         raise ValueError("Vektoren2.mc: die Zählerfolge kennt eine Tat, die die Probe nicht spielt")
@@ -1898,19 +1890,19 @@ def uhr_vektoren2(v2: dict) -> str:
 def app_vektor2(v2: dict) -> str:
     """Der Fall „kurz" der Fassung 2 für den Selbsttest der App. Die App
     rechnet ihn mit festem Gerätepaar, festem flüchtigem Schlüssel und
-    festem IV nach: `Huelle.bereit()` hält Z_s gegen den Vektor — stimmt es
-    erst umgedreht, ist die Ordnung little-endian —, `Huelle2.bereit()`
-    rechnet die ganze Hülle; stimmen Kennung und TAG, trägt die Kette —
-    SHA-256, beide ECDH, HKDF, AES, HMAC, Bindung. Bis Uhr 6.0.0 maß
-    `Huelle.bereit()` die Byteordnung an einem Fall der Fassung 1
-    (`HuelleVektor.mc`); diese Datei ist seit KA-28 die einzige."""
+    festem IV nach: `Huelle.bereit()` hält Z_s gegen den Vektor — stimmt
+    es erst umgedreht, ist die Ordnung little-endian —,
+    `Huelle2.bereit()` rechnet die ganze Hülle; stimmen Kennung und TAG,
+    trägt die Kette — SHA-256, beide ECDH, HKDF, AES, HMAC, Bindung.
+    `Huelle.bereit()` misst die Byteordnung an einem Fall dieser
+    Datei."""
     f = next(f for f in v2["faelle"] if f["name"] == "kurz")
     if f["absender"] != "uhr":
         raise ValueError("HuelleVektor2.mc: der Fall „kurz“ kommt nicht von der Uhr")
     return "\n".join([
         "// ERZEUGT von tools/proben/huelle/referenz.py erzeugen — nicht von Hand ändern.",
-        "// Anlass: entfällt — Erzeuger (E-BR-05)",
-        "// Der Selbsttest der Gerätehülle (KG-03a, seit Uhr 6.0.1 der einzige):",
+        "// Anlass: entfällt — Erzeuger",
+        "// Der Selbsttest der Gerätehülle:",
         "// Fall „kurz“ aus tools/proben/huelle/vektoren-2.json.",
         "import Toybox.Lang;", "", "module HuelleVektor2 {",
         f"    const KONTO = {mc_bytes(v2['konto']['oeffentlich_hex'])};",
@@ -1933,8 +1925,7 @@ def selbstprobe() -> int:
     """Je Fehlerart ein Fall mit eingebautem Fehler und eine Gegenprobe."""
     faelle = []
     pub = sec1(schluessel_aus_name(EMPFAENGER).public_key())
-    # Fassung 2: je Vektorart eine Fehlerart. (Bis KA-07 standen davor vier
-    # Fälle gegen die Vektoren der Fassung 1.)
+    # Fassung 2: je Vektorart eine Fehlerart.
     v2 = vektoren2_bauen()
     faelle.append(("Gegenprobe 2: frische Vektoren", not pruefen2(v2)))
     w = json.loads(json.dumps(v2)); w["faelle"][0]["klartext_hex"] = "00"
@@ -1957,10 +1948,10 @@ def selbstprobe() -> int:
     zweit = next(f for f in w["einsaetze"] if f["name"] == "wechsel-zweites-geraet")
     zweit["erwartet"]["absender"] = w["geraete"]["handy"]["sid_hex"]
     faelle.append(("Fehler 2: zweites Gerät als das erste erwartet", bool(pruefen2(w))))
-    # Zähler am Inhalt (E-KA-69): je neuer Fehlerart einer.
-    # `pruefen2()` meldet JEDE veränderte Datei schon über den Vergleich mit
-    # dem Neubau; diese Fälle verlangen deshalb die Meldung der Prüfung
-    # selbst (`meldet`), nicht nur irgendeine.
+    # Zähler am Inhalt: je neuer Fehlerart einer. `pruefen2()` meldet
+    # JEDE veränderte Datei schon über den Vergleich mit dem Neubau;
+    # diese Fälle verlangen deshalb die Meldung der Prüfung selbst
+    # (`meldet`), nicht nur irgendeine.
     def fall(w, name):
         return next(f for f in w["einsaetze"] if f["name"] == name)
 
@@ -1985,14 +1976,14 @@ def selbstprobe() -> int:
     w = json.loads(json.dumps(v2))
     sendet = next(s for s in w["zaehler"]["schritte"] if s["tat"] == "verschliessen" and s["jetzt"] == T0 + 2000)
     sendet["z"] = sendet["jetzt"]
-    faelle.append(("Fehler 2: Zähler steigt beim Verschließen (E-KA-64)", meldet(w, '2/Zähler Schritt 5')))
+    faelle.append(("Fehler 2: Zähler steigt beim Verschließen", meldet(w, '2/Zähler Schritt 5')))
     w = json.loads(json.dumps(v2))
     zurueck = next(s for s in w["zaehler"]["schritte"] if s["jetzt"] == T0 + 900)
     zurueck["z"] = zurueck["letztes"] = T0 + 900
     faelle.append(("Fehler 2: Zähler fällt mit zurückgestellter Uhr", meldet(w, '2/Zähler Schritt 7')))
     w = json.loads(json.dumps(v2)); del w["zaehler"]
     faelle.append(("Fehler 2: Zählerfolge fehlt", meldet(w, 'die Zählerfolge fehlt')))
-    # Der Rückweg (E-KA-70, KA-09): je neuer Fehlerart einer.
+    # Der Rückweg: je neuer Fehlerart einer.
     def rfall(w, name):
         return next(f for f in w["rueckweg"]["einsaetze"] if f["name"] == name)
 
@@ -2009,7 +2000,7 @@ def selbstprobe() -> int:
     faelle.append(("Fehler 2: Hinweis nennt einen anderen Stand",
                    meldet(w, "anderer-absender-kleiner: Hinweis {")))
     w = json.loads(json.dumps(v2)); rfall(w, "gleiches-z-anderer-absender")["stand"]["a"] = handy_s
-    faelle.append(("Fehler 2: gleiches z vom anderen Absender geht still auf (F-KA-112)",
+    faelle.append(("Fehler 2: gleiches z vom anderen Absender geht still auf",
                    meldet(w, "gleiches-z-anderer-absender: ging auf, erwartet uhrzeit-pruefen")))
     w = json.loads(json.dumps(v2)); rfall(w, "anderer-absender-kleiner-bestaetigt")["bestaetigt"]["z"] -= 1
     faelle.append(("Fehler 2: Bestätigung für eine andere Hülle gilt",
@@ -2086,9 +2077,9 @@ def selbstprobe() -> int:
         faelle.append(("Fehler 2: Gerät fehlt im Gerätebuch", False))
     except HuelleFehler as e:
         faelle.append(("Fehler 2: Gerät fehlt im Gerätebuch", str(e) == "absender"))
-    # Fassung 1 öffnet kein Leser mehr (KA-07): eine echte, mit dem
-    # Kontoschlüssel verschlossene Hülle — auch ohne Gerätebuch, auch als
-    # Einsatzhülle und als Stück einer Spur.
+    # Fassung 1 öffnet kein Leser mehr: eine echte, mit dem
+    # Kontoschlüssel verschlossene Hülle — auch ohne Gerätebuch,
+    # auch als Einsatzhülle und als Stück einer Spur.
     alt = verschliessen(b"z" * 100, pub, "spur", "r", "0:1")
     try:
         Leser(konto, buch).huelle(alt, "spur", "r", "0:1")

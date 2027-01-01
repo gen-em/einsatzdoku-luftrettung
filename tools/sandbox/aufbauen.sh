@@ -13,12 +13,12 @@ set -uo pipefail
 
 WURZEL=${WURZEL:-$(cd "$(dirname "$0")/../.." && pwd)}
 ANDROID_SDK="${ANDROID_HOME:-/opt/android-sdk}"
-# CMDLINE-TOOLS 23.0. Bis zum 25.09.2026 stand hier
-# 12.0 — und dessen `avdmanager` kann Abbilder mit API „37.0" nicht lesen: Er
-# schreibt `target=android-0` in die AVD, gfxstream wird falsch eingerichtet,
-# und der Gast bricht mit `!hasReadColorBufferDma` ab (auf der Uhr
-# `system_server` im Minutentakt). Die Prüfsumme ist die aus Googles
-# Paketliste (`repository2-3.xml`, SHA-1), nicht eine selbst gerechnete.
+# CMDLINE-TOOLS 23.0. Nicht 12.0: Dessen `avdmanager` kann Abbilder mit API
+# „37.0" nicht lesen: Er schreibt `target=android-0` in die AVD, gfxstream
+# wird falsch eingerichtet, und der Gast bricht mit `!hasReadColorBufferDma`
+# ab (auf der Uhr `system_server` im Minutentakt). Die Prüfsumme ist die aus
+# Googles Paketliste (`repository2-3.xml`, SHA-1), nicht eine selbst
+# gerechnete.
 CMDTOOLS_FASSUNG="23.0"
 CMDTOOLS_URL="https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip"
 CMDTOOLS_SHA1="e025545c62a8e64c7559119566a569fb1dec5f60"
@@ -74,33 +74,32 @@ teil_web() {
     playwright_heben
 
     melde "Engines"
-    # JEDE BROWSERPROBE LÄUFT IN DREI ENGINES — also müssen
-    # alle drei da sein, und zwar in der Fassung, die zum Playwright oben
-    # gehört (1.64.1: chromium-1248, firefox-1555, webkit-2370). Früher
-    # sah dieser Schritt nur nach, ob IRGENDEIN `chromium-*` lag; nach dem
-    # Anheben hätte das alte `chromium-1194` des Abbilds genügt, und der
-    # Nachweis wäre am Start gescheitert statt hier. Deshalb fragt der Schritt
-    # Playwright selbst: `install` überspringt, was in seiner Fassung schon
-    # liegt (gemessen: rund 1 s), und lädt den Rest. Die alten Fassungen des
-    # Abbilds bleiben liegen; kein Werkzeug startet sie mehr. Die
-    # Bibliotheken oben kommen zuerst — sonst lädt Playwright herunter und
-    # bricht danach an der eigenen Prüfung der Systembibliotheken ab.
+    # JEDE BROWSERPROBE LÄUFT IN DREI ENGINES — also müssen alle drei da
+    # sein, und zwar in der Fassung, die zum Playwright oben gehört (1.64.1:
+    # chromium-1248, firefox-1555, webkit-2370). Nachzusehen, ob IRGENDEIN
+    # `chromium-*` liegt, genügt nicht: Nach einem Anheben genügte das alte
+    # des Abbilds, und der Nachweis scheiterte am Start statt hier. Deshalb
+    # fragt der Schritt Playwright selbst: `install` überspringt, was in
+    # seiner Fassung schon liegt (gemessen: rund 1 s), und lädt den Rest.
+    # Die alten Fassungen des Abbilds bleiben liegen; kein Werkzeug startet
+    # sie mehr. Die Bibliotheken oben kommen zuerst — sonst lädt Playwright
+    # herunter und bricht danach an der eigenen Prüfung der
+    # Systembibliotheken ab.
     PLAYWRIGHT_BROWSERS_PATH="$PW" PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD= \
         node "$(dirname "$PW_MODUL")/cli.js" install chromium firefox webkit >/dev/null 2>&1 \
         || zeile "ACHTUNG: Nachladen der Engines meldet einen Fehler — der Nachweis unten zeigt, was startet"
 
     melde "Python-Pakete"
-    # FESTE FASSUNGEN MIT HASHES: `tools/sandbox/
-    # anforderungen.txt`. Bis dahin holte dieser Teil jsonschema, cffi,
-    # pyftpdlib, paramiko und pyopenssl in der Fassung des Tages. Installiert
-    # wird weiterhin NUR, wenn ein Import scheitert — blind ersetzen macht
-    # mehr kaputt, als es heilt —, dann aber der ganze Satz aus der Datei,
-    # gegen seine Hashes. `--ignore-installed`, weil pip ein per apt
-    # gelegtes Paket nicht deinstallieren kann und sonst abbräche.
-    # Die drei Prüfungen: jsonschema; cryptography (AESGCM); die Gegenstellen
-    # der Versandprobe — pyOpenSSL ist dort KEIN Beiwerk: Ohne es fehlt
-    # pyftpdlib der TLS_FTPHandler, FTPS startet nicht, und die Gegenstellen
-    # brechen alle drei ab.
+    # FESTE FASSUNGEN MIT HASHES: `tools/sandbox/ anforderungen.txt`.
+    # jsonschema, cffi, pyftpdlib, paramiko und pyopenssl kommen in fester
+    # Fassung, nicht in der des Tages. Installiert wird weiterhin NUR, wenn
+    # ein Import scheitert — blind ersetzen macht mehr kaputt, als es heilt
+    # —, dann aber der ganze Satz aus der Datei, gegen seine Hashes.
+    # `--ignore-installed`, weil pip ein per apt gelegtes Paket nicht
+    # deinstallieren kann und sonst abbräche. Die drei Prüfungen: jsonschema;
+    # cryptography (AESGCM); die Gegenstellen der Versandprobe — pyOpenSSL
+    # ist dort KEIN Beiwerk: Ohne es fehlt pyftpdlib der TLS_FTPHandler, FTPS
+    # startet nicht, und die Gegenstellen brechen alle drei ab.
     local -a py_pruef=(
         'jsonschema|import jsonschema'
         'cryptography|from cryptography.hazmat.primitives.ciphers.aead import AESGCM'
@@ -160,20 +159,18 @@ teil_android() {
     fi
     melde "Android-SDK beschaffen (Plattform 37.0, Build-Tools 36.0.0)"
     yes | "$sdkm" --licenses >/dev/null 2>&1 || true
-    # EINE PLATTFORM: die, gegen die gebaut wird (`compileSdk` 37). Früher
-    # kam 36 dazu, nur weil der Prüfstand die
-    # Ausbaustufe an `platforms/android-36` erkannte — heute
-    # liest er `compileSdk`. Den Emulator und seine Abbilder holt die
-    # Stufe `emulator` — mehrere GB, die nur der Emulatorlauf braucht.
+    # EINE PLATTFORM: die, gegen die gebaut wird (`compileSdk` 37).
+    # Den Emulator und seine Abbilder holt die Stufe `emulator` —
+    # mehrere GB, die nur der Emulatorlauf braucht.
     "$sdkm" "platform-tools" "platforms;android-37.0" \
         "build-tools;36.0.0" >/dev/null 2>&1
 }
 
 cmdtools_holen() {
-    # AUCH IN EINEM SCHON EINGERICHTETEN CONTAINER. Bis zum 25.09.2026 prüfte
-    # die Stufe nur, ob die Plattformen da sind, und ließ ein veraltetes
-    # `cmdline-tools` stehen — genau das hat einmal einen Fehler verursacht. Maßgeblich
-    # ist die Fassung in `source.properties`, nicht das Dasein des Ordners.
+    # AUCH IN EINEM SCHON EINGERICHTETEN CONTAINER. Nur nach den Plattformen
+    # zu sehen genügt nicht: Ein veraltetes `cmdline-tools` bliebe stehen.
+    # Maßgeblich ist die Fassung in `source.properties`, nicht das Dasein des
+    # Ordners.
     local ziel="$ANDROID_SDK/cmdline-tools/latest" ist
     ist=$(sed -n 's/^Pkg.Revision=//p' "$ziel/source.properties" 2>/dev/null)
     [ "$ist" = "$CMDTOOLS_FASSUNG" ] && return 0
@@ -213,7 +210,7 @@ gradle_bezug() {
     melde "Gradle: Spiegel für Maven Central, Wiederholungen"
     mkdir -p "$HOME/.gradle/init.d"
     cat > "$HOME/.gradle/init.d/spiegel.gradle" <<'SPIEGEL'
-// Geschrieben von tools/sandbox/aufbauen.sh (E-AR-13). Nur Arbeitsumgebung.
+// Geschrieben von tools/sandbox/aufbauen.sh. Nur Arbeitsumgebung.
 beforeSettings { settings ->
     def spiegel = { repos ->
         repos.maven {
@@ -331,10 +328,11 @@ nachweis() {
     pw_ist=$(node -p "require('$(dirname "$PW_MODUL")/package.json').version" 2>/dev/null)
     pruefe "playwright     ${pw_ist:-fehlt} (soll $PW_FASSUNG)" "[ '$pw_ist' = '$PW_FASSUNG' ]"
     engines
-    # STUFENABHÄNGIG, damit der Nachweis einen Gegenstand hat. Bis zum
-    # 21.09.2026 prüfte er ausschließlich die Stücke der Stufe `web` — ein
-    # Lauf `uhr` meldete deshalb „Arbeitsumgebung vollständig", ohne ein
-    # einziges Uhr-Stück angesehen zu haben (Grundsatz 7).
+    # STUFENABHÄNGIG, damit der Nachweis einen Gegenstand hat. Geprüft
+    # werden die Stücke der gefahrenen Stufe, nicht nur die der Stufe
+    # `web` — sonst meldete ein Lauf `uhr` „Arbeitsumgebung
+    # vollständig", ohne ein einziges Uhr-Stück angesehen zu haben
+    # (Grundsatz 7).
     if [ -n "${STUFE_ANDROID:-}" ]; then
         pruefe "android-sdk     Plattform 37.0" "[ -d \"$ANDROID_SDK/platforms/android-37.0\" ]"
         pruefe "android-sdk     Build-Tools 36.0.0" "[ -d \"$ANDROID_SDK/build-tools/36.0.0\" ]"
@@ -367,11 +365,9 @@ nachweis() {
 
 # ------------------------------------------------------------------ Lauf
 
-# JEDER TEIL ZÄHLT SEINEN FEHLSCHLAG (21.09.2026). Bis dahin standen die
-# Aufrufe nackt da, und die Schale verwarf ihren Rückgabewert: Der
-# Uhr-Prüfstand konnte abbrechen, und der Lauf meldete trotzdem 0. Gemessen
-# am Lauf `aufbauen.sh uhr` vom 21.09.2026 — „Illegal option -o pipefail",
-# danach „Arbeitsumgebung vollständig", Rückgabewert 0.
+# JEDER TEIL ZÄHLT SEINEN FEHLSCHLAG (21.09.2026). Nackte Aufrufe genügen
+# nicht, die Schale verwirft ihren Rückgabewert: Der Uhr-Prüfstand könnte
+# abbrechen, und der Lauf meldete trotzdem 0.
 CIQ_BASIS_PFAD="${CIQ_BASIS:-$HOME/.ciq-pruefstand}"
 [ $# -eq 0 ] && set -- web
 for stufe in "$@"; do

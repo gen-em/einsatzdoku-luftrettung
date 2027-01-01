@@ -109,7 +109,7 @@ pruefe('Uhr-Fassung vor 1.9.0: kein Block',
 
 /* ---- 2. Die Handy-Form -------------------------------------------------- */
 
-pruefe('Handy nach E-S4-28',
+pruefe('Handy',
     ['art' => 'handy', 'teil' => null, 'hersteller' => 'Google', 'modell' => 'Pixel 8',
      'br' => 1080, 'ho' => 2400, 'touch' => true, 'fw' => '14', 'sdk' => 34,
      'app' => '0.7.7'],
@@ -211,8 +211,8 @@ $namen = [
     ['uhr',       'Uhr'],
     ['handy',     'Handy'],
     ['sonstiges', 'Gerät'],
-    // Kein Block heisst: Uhr-Fassung vor 1.9.0 — etwas anderes konnte damals
-    // nicht koppeln. Deshalb "Uhr" und nicht "Gerät".
+    // Kein Block heisst: Uhr-Fassung vor 1.9.0. Deshalb "Uhr" und nicht
+    // "Gerät".
     [null,        'Uhr'],
 ];
 foreach ($namen as [$art, $erwartet]) {

@@ -60,11 +60,10 @@ data class Sendebericht(
      */
     val fremderRueckstand: Int = 0,
     /**
-     * Dieses Handy kann seine Herkunft nicht belegen: Der Server hat bei der
-     * Kopplung nie `huelle: 2` gesagt (seit 0.27.0, KA-21), oder es fehlt
-     * das gültige Gerätepaar (seit KA-15, E-KA-80;
-     * [org.genem.nadoku.handy.tresor.Herkunft]). Es ist NICHTS gesendet —
-     * eine Hülle der Fassung 1 nimmt der Server seit Web 26.0.0 nicht mehr
+     * Dieses Handy kann seine Herkunft nicht belegen: Der Server hat bei
+     * der Kopplung nie `huelle: 2` gesagt, oder es fehlt das gültige
+     * Gerätepaar ([org.genem.nadoku.handy.tresor.Herkunft]). Es ist
+     * NICHTS gesendet — eine Hülle der Fassung 1 nimmt der Server nicht
      * an —, und der Puffer ist unberührt. Der Weg heraus ist eine neue
      * Kopplung.
      *
@@ -145,14 +144,11 @@ class Sender(
      */
     private val bindung: Rueckstandsbindung? = null,
     /**
-     * Der Geräteschlüssel für Fassung 2 (seit KA-06c). Gesendet wird nur in
-     * Fassung 2 — oder gar nicht: Ohne gültiges Paar geht seit KA-15 nichts
-     * hinaus (E-KA-80; bis dahin Fassung 1 als Rückfall), ohne `huelle: 2`
-     * seit 0.27.0 ebenso nichts (KA-21; bis dahin Fassung 1). `null` heißt
-     * also: Dieser Sender sendet nichts. Den
-     * Zähler der Einsatzhülle bekommt der Sender nicht mehr (bis KA-06f:
-     * `zaehler`, je Anfrage ein neuer, E-KA-64) — er liegt beim Paket im
-     * Puffer (E-KA-69).
+     * Der Geräteschlüssel für Fassung 2. Gesendet wird nur in Fassung 2 —
+     * oder gar nicht: Ohne gültiges Paar geht nichts hinaus, ohne `huelle:
+     * 2` ebenso nichts. `null` heißt also: Dieser Sender sendet nichts. Den
+     * Zähler der Einsatzhülle bekommt der Sender nicht; er liegt beim Paket
+     * im Puffer.
      */
     private val geraeteschluessel: org.genem.nadoku.handy.tresor.Geraeteschluessel? = null,
 ) {
@@ -169,10 +165,10 @@ class Sender(
      * einen Server, der gerade gesagt hat, wann er wieder will. Bei der
      * Mengenbremse ist das das Gegenteil des Gewollten.
      *
-     * IM SPEICHER, NICHT IN DER ABLAGE — dieselbe Abwägung wie bei der Uhr:
-     * Nach einem Neustart der App darf es früher einen Versuch geben; er
-     * kostet eine Anfrage und erfährt die Lage neu. Eine stehen gebliebene
-     * Sperre in der Ablage wäre teurer.
+     * IM SPEICHER, NICHT IN DER ABLAGE — dieselbe Abwägung wie bei der
+     * Uhr: Nach einem Neustart der App darf es einen Versuch vor der Zeit
+     * geben; er kostet eine Anfrage und erfährt die Lage neu. Eine stehen
+     * gebliebene Sperre in der Ablage wäre teurer.
      */
     var nichtVor: Instant? = null
         private set
@@ -192,20 +188,20 @@ class Sender(
          * mindestens einer je Dienst stattfindet (der Takt). Vor der Prüfung
          * der Zugangsdaten, damit auch ein ungekoppeltes Handy nichts
          * Altes behält. */
-        /* UND DIE FRIST NACH EINER ABMELDUNG (Nr. 471): 30 Tage nach der
-         * ersten 401/403 verlassen alle abgeschlossenen Pakete den Puffer,
-         * wie auf der Garmin-Uhr ([Abmeldefrist]). */
+        /* UND DIE FRIST NACH EINER ABMELDUNG: 30 Tage nach der ersten
+         * 401/403 verlassen alle abgeschlossenen Pakete den Puffer, wie
+         * auf der Garmin-Uhr ([Abmeldefrist]). */
         val abgewiesen = puffer.abgewieseneRaeumen(
             Zeit.iso(jetzt().minus(Raeumung.FRIST_TAGE, ChronoUnit.DAYS)),
         ).pakete
 
-        /* VOR DEM RÄUMEN NACH FRISTABLAUF EIN SENDEVERSUCH (seit Android
-         * 0.23.0, KA-04, F-KA-18). Die Frist beginnt mit der ersten 401/403
-         * — und bis dahin auch mit einer, die ein Zwischenstück schickte.
-         * Kommt jetzt ein Paket an, ist die Abmeldung widerlegt
-         * (`abmeldungVergessen()` unten), und die Räumung danach findet
-         * nichts mehr. Nur mit Zugangsdaten: Ohne sie gibt es nichts zu
-         * versuchen, und ein ungekoppeltes Handy räumt wie bisher sofort. */
+        /* VOR DEM RÄUMEN NACH FRISTABLAUF EIN SENDEVERSUCH. Die Frist
+         * beginnt mit der ersten 401/403 — und bis dahin auch mit einer,
+         * die ein Zwischenstück schickte. Kommt jetzt ein Paket an, ist die
+         * Abmeldung widerlegt (`abmeldungVergessen()` unten), und die
+         * Räumung danach findet nichts mehr. Nur mit Zugangsdaten: Ohne sie
+         * gibt es nichts zu versuchen, und ein ungekoppeltes Handy räumt
+         * sofort. */
         val b = bindung
         val nachholen = b != null && tresor.lesen() != null &&
             b.abmeldeFristBis?.let { !jetzt().isBefore(it) } == true
@@ -251,13 +247,8 @@ class Sender(
          * Fassung 1 hinaus), obwohl der Server gerade Fassung 2 zugesagt hat. */
         val zugang = if (gelesen.kontoschluessel == null) tresor.lesen() ?: gelesen else gelesen
 
-        /* OHNE HERKUNFTSNACHWEIS GEHT NICHTS HINAUS (seit KA-15, E-KA-80,
-         * und seit 0.27.0 ohne Ausnahme, KA-21). Bis KA-15 fiel der Sender
-         * hier still auf Fassung 1 zurück — nach dem Update von 0.24.0, das
-         * die alte Ablage des Geräteschlüssels löschte, oder wenn der
-         * Keystore keinen Eintrag liefert —, und bis 0.26.0 sendete eine
-         * Kopplung ohne `huelle: 2` Fassung 1 wie eh und je. Seit Web 26.0.0
-         * nimmt der Server Fassung 1 nicht mehr an (E-KA-60): Jede solche
+        /* OHNE HERKUNFTSNACHWEIS GEHT NICHTS HINAUS (und seit 0.27.0 ohne
+         * Ausnahme). Der Server nimmt Fassung 1 nicht an: Jede solche
          * Anfrage käme als `400` zurück, und das Paket läge danach als
          * „abgewiesen" im Puffer, statt nach einer neuen Kopplung
          * hinauszugehen. Vor der Bindung und vor jedem Griff in den Puffer:
@@ -278,8 +269,8 @@ class Sender(
         if (b != null && b.pruefen(ksText) == Bindungsstand.ANDERS) {
             grenze = b.gebundenBis
             /* `bestandBis` und nicht `rueckstandBis`: Auch ein OFFENES Paket
-             * unter der Grenze ist gebunden (KA-04) — mit `rueckstandBis` zählte
-             * es 0, und die Bindung fiele. */
+             * unter der Grenze ist gebunden — mit `rueckstandBis` zählte es
+             * 0, und die Bindung fiele. */
             fremd = grenze?.let { puffer.bestandBis(it) } ?: 0
             if (fremd == 0) {
                 b.loesen()              // nichts mehr gebunden — die Bindung ist leer
@@ -320,13 +311,13 @@ class Sender(
         kontoschluessel: ByteArray,
         fassung2: Fassung2,
     ): Sendebericht {
-        /* DER EINSATZ AUS EINEM AUGENBLICK (seit KA-06f, E-KA-69): Paket,
-         * Zähler und Phasen kommen zusammen aus dem Puffer, nicht das Paket
-         * aus der Warteschlange und die Phasen einen Atemzug später. Eine
-         * Phase, die dazwischen fiele, stünde sonst unter dem Zähler des
-         * Stands davor. Fehlt dem Einsatz der Zähler (Bestand aus Schema 2,
-         * oder der Gerätezähler war bei der Änderung nicht ablegbar), wird
-         * er hier EINMAL vergeben und abgelegt. */
+        /* DER EINSATZ AUS EINEM AUGENBLICK: Paket, Zähler und Phasen kommen
+         * zusammen aus dem Puffer, nicht das Paket aus der Warteschlange
+         * und die Phasen einen Atemzug später. Eine Phase, die dazwischen
+         * fiele, stünde sonst unter dem Zähler des Stands davor. Fehlt dem
+         * Einsatz der Zähler (Bestand aus Schema 2, oder der Gerätezähler
+         * war bei der Änderung nicht ablegbar), wird er hier EINMAL
+         * vergeben und abgelegt. */
         val paket: Paketzeile
         val phasen: List<Phaseneintrag>
         if (gereiht.art == Paketzeile.ART_EINSATZ) {
@@ -353,11 +344,11 @@ class Sender(
         val koerper = try {
             Sendekoerper.baue(paket, seqVon, punkte, phasen, kontoschluessel, fassung2, letztes).toString()
         } catch (e: org.genem.nadoku.handy.tresor.Schluesselausfall) {
-            /* DER KEYSTORE HAT DIE VEREINBARUNG VERWEIGERT (seit KA-06f): Der
+            /* DER KEYSTORE HAT DIE VEREINBARUNG VERWEIGERT: Der
              * Geräteschlüssel rechnet in einem Dienst des Systems, und der
              * kann ausfallen. Dann geht NICHTS hinaus — keine Anfrage, kein
-             * Ausweg ohne Herkunft, kein Vermerk am Paket — und der
-             * Lauf endet als „später erneut". Ohne diesen Zweig beendete die
+             * Ausweg ohne Herkunft, kein Vermerk am Paket — und der Lauf
+             * endet als „später erneut". Ohne diesen Zweig beendete die
              * Ausnahme den Sendefaden und mit ihm den Prozess, an dem die
              * Aufzeichnung hängt. */
             return Sendebericht(spaeterErneut = true)
@@ -373,17 +364,18 @@ class Sender(
                 nichtVor = null                 // eine angenommene Anfrage hebt jede Wartezeit auf
                 wartetWegenKontoVoll = false
                 bindung?.abmeldungVergessen()   // und widerlegt die Abmeldung
-                /* HÖCHSTENS BIS ZUM ENDE DES GESENDETEN (seit Android 0.23.0,
-                 * KA-04, E-KA-29). Eine größere Marke quittierte Punkte, die
-                 * der Server nie gesehen hat — und ein abgeschlossenes Paket
-                 * wäre danach entsorgt. Liegt beim Server schon mehr, kostet
-                 * die Deckelung nur Wiederholungen, die er übergeht. */
+                /* HÖCHSTENS BIS ZUM ENDE DES GESENDETEN. Eine größere Marke
+                 * quittierte Punkte, die der Server nie gesehen hat — und
+                 * ein abgeschlossenes Paket wäre danach entsorgt. Liegt beim
+                 * Server schon mehr, kostet die Deckelung nur
+                 * Wiederholungen, die er übergeht. */
                 val bestaetigt = minOf(antwort.naechsteSeq, seqVon + punkte.size)
-                /* BESTÄTIGT IST DER STAND, DEN DIESE ANFRAGE TRUG (Nr. 566):
-                 * `paket.aenderung` stammt aus derselben Lesung wie Körper und
-                 * Phasen. Fiel seither eine Phase oder der Abschluss, bleibt
-                 * das Paket sendepflichtig, und der nächste Durchgang dieser
-                 * Schleife schickt den neuen Stand. */
+                /* BESTÄTIGT IST DER STAND, DEN DIESE ANFRAGE TRUG:
+                 * `paket.aenderung` stammt aus derselben Lesung wie Körper
+                 * und Phasen. Fiel inzwischen eine Phase oder der
+                 * Abschluss, bleibt das Paket sendepflichtig, und der
+                 * nächste Durchgang dieser Schleife schickt den neuen
+                 * Stand. */
                 val gleicherStand = puffer.bestaetigungMerken(paket.id, bestaetigt, paket.aenderung)
                 var fertig = 0
                 /* AUFRÄUMEN ERST NACH `final` UND VOLLSTÄNDIGER BESTÄTIGUNG.

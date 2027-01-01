@@ -57,7 +57,7 @@ ui_seite_start(['titel' => 'Einsatz', 'karte' => true,
         <h1 id="title">Einsatz</h1>
       </div>
       <div class="titelzeile-aktionen">
-        <?php /* HAUPTAKTION (E-MA-27): Wer einen Einsatz ansieht, will ihn meist
+        <?php /* HAUPTAKTION: Wer einen Einsatz ansieht, will ihn meist
                  vervollstaendigen. Orange, einmal auf der Seite. */ ?>
         <?= ui_knopf(['text' => 'Bearbeiten', 'art' => 'haupt', 'symbol' => 'stift',
                       'href' => 'einsatz_form.php?id=' . $mid]) ?>
@@ -72,10 +72,8 @@ ui_seite_start(['titel' => 'Einsatz', 'karte' => true,
            * Primaerknopf neben „Bearbeiten": zwei primaere Knoepfe sind
            * ausdruecklich ein Anti-Muster.
            *
-           * MIT DEM ZEICHEN `herunterladen` (Konzept OF, E-OF-11). Bis dahin
-           * ohne Symbol, weil der Vorrat keines hatte; das Zeichen ist mit
-           * OF-07 freigegeben und steht an allen GPX-Abrufen gleich
-           * (Tagesuebersicht, Spurenseite, hier).
+           * MIT DEM ZEICHEN `herunterladen`. Das Zeichen steht an allen
+           * GPX-Abrufen gleich (Tagesuebersicht, Spurenseite, hier).
            *
            * NUR WENN ES EINE SPUR GIBT. Ein Eintrag, der zu einer Fehlermeldung
            * fuehrt, ist schlechter als keiner. */
@@ -181,7 +179,7 @@ ui_seite_start(['titel' => 'Einsatz', 'karte' => true,
         <?= ui_plakette('verschlüsselt', ['ton' => 'blau']) ?>
       </div>
       <div class="karte-inhalt">
-        <?php /* <dl> STATT <div> (F-MA-22, axe `dlitem`): Die Zeilen sind
+        <?php /* <dl> STATT <div> (axe `dlitem`): Die Zeilen sind
                  dt/dd-Paare in einem `.tagfeld`. */ ?>
         <dl class="tag-lese" id="liste-einsatz"></dl>
       </div>
@@ -202,13 +200,12 @@ ui_seite_start(['titel' => 'Einsatz', 'karte' => true,
       <div class="karte-inhalt"><dl class="tag-lese" id="liste-patientin"></dl></div>
     </section>
 
-    <?php /* „EINSATZ UND TRANSPORT" — DIESELBE GRUPPE WIE IM FORMULAR (OF-07,
-             E-OF-33): Transportart, Ziel, Schockraum, dazu am Fuss die
-             Plaketten Sekundär, Fehleinsatz, Winde und Bergwacht. Die standen
-             bis dahin am Fuss der Karte „Einsatz" — im Formular gehören ihre
-             Schalter aber in diese Karte, und wer vom einen zum anderen
+    <?php /* „EINSATZ UND TRANSPORT" — DIESELBE GRUPPE WIE IM FORMULAR:
+             Transportart, Ziel, Schockraum, dazu am Fuss die Plaketten
+             Sekundär, Fehleinsatz, Winde und Bergwacht. Im Formular gehören
+             ihre Schalter in diese Karte, und wer vom einen zum anderen
              wechselt, soll sie an derselben Stelle finden. Plaketten bleiben
-             es (E-P3-33): „Ja" in einer Zeile sagte weniger als das Wort. */ ?>
+             es: „Ja" in einer Zeile sagte weniger als das Wort. */ ?>
     <section class="karte karte-block-transport" hidden>
       <div class="karte-kopf"><h2 class="karte-titel">Einsatz und Transport</h2></div>
       <div class="karte-inhalt">
@@ -275,15 +272,15 @@ ui_seite_start(['titel' => 'Einsatz', 'karte' => true,
 <script src="<?= asset('assets/luftlinie.js') ?>"></script>
 <script<?= kopf_nonce_attr() ?>>
 const MID = <?= $mid ?>;
-/* Der Spurzustand kommt vom Server (S2/AP4) und nicht aus der API-Antwort:
+/* Der Spurzustand kommt vom Server und nicht aus der API-Antwort:
    Dasselbe Ergebnis entscheidet oben ueber den Menueeintrag; zwei Quellen
    koennten auseinanderlaufen. */
 const SPUR = <?= json_js(['hat' => $hatSpur, 'stufe' => (int)$spurStand['stufe'],
                               'n' => (int)$spurPunkte,
                               'n0' => (int)$spurStand['n_original']]) ?>;
 
-// Maskierung: Baustein B7 (assets/html.js). Hier stand eine eigene Fassung
-// ueber ein Hilfselement — sie maskierte drei Zeichen statt fuenf (M6-03).
+// Maskierung: Baustein B7 (assets/html.js). Eine eigene Fassung ueber ein
+// Hilfselement maskierte nur drei Zeichen statt fuenf.
 const esc = EdHtml.escape;
 function zeigeLadeFehler(msg){
   /* Kommt nichts mehr, dreht auch kein Ladeplatz weiter. */
@@ -294,7 +291,7 @@ function zeigeLadeFehler(msg){
   document.getElementById('loaderrorbox').hidden = false;
 }
 
-/* Die Karte entsteht ueber EdKarte.anlegen() (Schritt 15 AP8). Dort stehen
+/* Die Karte entsteht ueber EdKarte.anlegen(). Dort stehen
  * jetzt die vier Zeilen, die hier und auf drei weiteren Seiten gleich waren:
  * L.map, setView, attachBaseLayers, attachFullscreenControl.
  *
@@ -322,12 +319,12 @@ map.on('zoomend', () => {
 });
 
 let M = null;                  // die API-Antwort — hlPhase braucht Track und Phasen
-/* Die Toleranzen der Ausduennung fuer den Stufentext der GPX-Datei (S11-05d). */
+/* Die Toleranzen der Ausduennung fuer den Stufentext der GPX-Datei. */
 const GPX_TOL = <?= json_js([SPUR_TOL_WAAGERECHT_M, SPUR_TOL_SENKRECHT_M]) ?>;
 
-/* GPS-DATEN ALS GPX (S11-05d). Mit Rueckfrage wie vorher; die Datei entsteht
- * aus der geoeffneten Spur (`M.spur_punkte`, nach dem Entsperren). Die Stufe
- * ist die hoechste der Stuecke, die Originalzahl ihre Summe. */
+/* GPS-DATEN ALS GPX. Mit Rueckfrage; die Datei entsteht aus der
+ * geoeffneten Spur (`M.spur_punkte`, nach dem Entsperren). Die Stufe ist die
+ * hoechste der Stuecke, die Originalzahl ihre Summe. */
 document.querySelectorAll('[data-gpx-laden]').forEach(a => a.addEventListener('click', async ev => {
   ev.preventDefault();
   if (!await window.edConfirm(a.getAttribute('data-gpx-frage'), 'Herunterladen', 'normal')) { return; }
@@ -423,7 +420,7 @@ function bindMarkerHover(mk, idx){
   el.addEventListener('click', () => hlPhase(idx, 'toggle'));
 }
 
-/* ---- Teilstueck der angetippten Phase (E-P3-33, Mockup 20) ----------------
+/* ---- Teilstueck der angetippten Phase ----------------
  *
  * Die angetippte Phase hebt ihr Teilstueck des Tracks hervor: den Abschnitt
  * von der vorigen Phase mit GPS-Position bis zu ihr selbst, in Blau ueber der
@@ -486,7 +483,7 @@ function hlPhase(idx, on){
   }
 }
 
-/* ---- Reihenfolge innerhalb der Karten (Web 7.0.0, seit O4 je Karte) ------
+/* ---- Reihenfolge innerhalb der Karten (je Karte) ------
  *
  * Jede Zeile hat einen RANG, und eingefuegt wird an der Stelle, an die sie
  * gehoert — unabhaengig davon, wann ihr Wert eintrifft (die geschuetzten
@@ -521,8 +518,8 @@ const RANG = {
   transport_mode: 150,
   transport_dest: 160,
   schockraum:     170,
-  /* „Namen / Infos" der Bergwacht steht seit OF-07 hinter dem Transport, in
-     derselben Karte und derselben Folge wie im Formular (E-OF-33). */
+  /* „Namen / Infos" der Bergwacht steht hinter dem Transport, in derselben
+     Karte und derselben Folge wie im Formular. */
   bw_info:        180
 };
 
@@ -571,14 +568,15 @@ function markiere(rang, id){
  * sie zwischen Klartextfeldern, und ohne Kennzeichen sieht man ihnen nicht
  * an, dass sie den Server nie im Klartext erreichen.
  *
- * DAS SCHLOSS STEHT VOR DEM WORT, IN EINER EIGENEN SCHMALEN SPALTE (Konzept
- * OF, E-OF-28, Bild OF-P34-links). Hinter dem Wort stand es bei jedem Feld
+ * DAS SCHLOSS STEHT VOR DEM WORT, IN EINER EIGENEN SCHMALEN SPALTE
+ * (Konzept OF, Bild OF-P34-links). Hinter dem Wort stand es bei jedem Feld
  * an einer anderen Stelle, und die Werte daneben begannen je Zeile anders
- * weit rechts. Jetzt ist es eine Markierung am Zeilenanfang; die Spalte
- * stellt `.lese-schloss` im Stylesheet her, und Beschriftungen ohne Schloss
- * ruecken gleich weit ein. Name und Rolle dieser Funktion bleiben — der
- * Riegel `kennzeichnung` haelt jede Zeile an ihr fest. Im FORMULAR bleibt das
- * Schloss hinter dem Wort: Dort traegt die Beschriftung den Fokus.
+ * weit rechts. Deshalb ist es eine Markierung am Zeilenanfang; die Spalte
+ * stellt `.lese-schloss` im Stylesheet her, und Beschriftungen ohne
+ * Schloss ruecken gleich weit ein. Name und Rolle dieser Funktion bleiben
+ * — der Riegel `kennzeichnung` haelt jede Zeile an ihr fest. Im FORMULAR
+ * bleibt das Schloss hinter dem Wort: Dort traegt die Beschriftung den
+ * Fokus.
  *
  * Das <title> ist keine Zier: Ohne es waere das Symbol fuer einen
  * Bildschirmleser stumm (aria-hidden), und die Auskunft ginge genau denen
@@ -636,45 +634,41 @@ async function init(){
     document.getElementById('tagzurueck').hidden = false;
   }
 
-  /* Titel „Einsatz N", ab 720 px mit „· 07:42 Uhr" (E-P3-33). */
+  /* Titel „Einsatz N", ab 720 px mit „· 07:42 Uhr". */
   document.getElementById('title').innerHTML =
     `Einsatz ${m.day_no}<span class="nur-ab-720"> · ${esc(m.start_hhmm)} Uhr</span>`;
 
   /* Unterzeile: Zeitspanne, Herkunfts-Plakette (dazu „editiert", wenn von
    * Hand veraendert), Rettungsmittel und Standort aus den EINGEFRORENEN
-   * Spalten des Diensttags (E8). Faellt das Datum des Dienstes vom echten
-   * Einsatzdatum ab (E9), wird der Dienst ausdruecklich genannt — ohne das
+   * Spalten des Diensttags. Faellt das Datum des Dienstes vom echten
+   * Einsatzdatum ab, wird der Dienst ausdruecklich genannt — ohne das
    * saehe die Zuordnung wie ein Fehler aus. */
-  /* DIE PLAKETTE DER HERKUNFT (R64, E-R64-09).
-     Sechs Werte seit Web 14.0.0, einer je Client-App. `Wear` heisst: an der
-     Wear-OS-Uhr begonnen, vom Handy gesendet — das Geraet ist das Handy, der
-     Handgriff war an der Uhr.
+  /* DIE PLAKETTE DER HERKUNFT. Sechs Werte, einer je Client-App. `Wear`
+     heisst: an der Wear-OS-Uhr begonnen, vom Handy gesendet — das Geraet
+     ist das Handy, der Handgriff war an der Uhr.
 
-     RUECKFALL IST DER ROHWERT und nicht mehr 'Uhr'. `origin` ist eine
+     RUECKFALL IST DER ROHWERT, nicht 'Uhr'. `origin` ist eine
      VARCHAR-Spalte; was hier ankommt und nicht in der Tabelle steht, ist ein
      Client, den diese Fassung noch nicht kennt. Ihn als „Uhr" auszuweisen
      waere falsch und nicht als falsch zu erkennen — der Rohwert ist unschoen
      und sagt der Leserin, dass hier eine Beschriftung fehlt. */
-  /* Die Woerter stehen seit Web 20.47.0 im Katalog `HERKUNFT_TEXTE`
-     (`geraete_lib.php`, P5c/AP7) — dieselben, die hier standen; die Statistik
-     liest dort die lange Form. */
+  /* */
   const ORIGIN_LABEL = <?= json_js(array_map(static fn(array $t): string => $t['kurz'], HERKUNFT_TEXTE)) ?>;
-  /* `hat_ende`, nicht `has_p9` (Web 14.2.2, F-R64-05): Ob eine Endzeit
-     dasteht, entscheidet das ENDE des Einsatzes und nicht, ob jemand die
-     Phase 9 gesetzt hat. Ein geschnittener Einsatz hat keine Phase 9 und
-     trotzdem ein Ende. */
+  /* `hat_ende`, nicht `has_p9`: Ob eine Endzeit dasteht, entscheidet das
+     ENDE des Einsatzes und nicht, ob jemand die Phase 9 gesetzt hat. Ein
+     geschnittener Einsatz hat keine Phase 9 und trotzdem ein Ende. */
   const zeitteil = m.hat_ende
     ? `${m.start_hhmm} – ${m.end_hhmm} Uhr`
     : `${m.start_hhmm} Uhr – kein Ende`;
-  /* SPUR-PLAKETTE (S2/AP4, E-S2-09): dass hier eine Spur liegt.
-     Sie steht in derselben Zeile wie „Uhr" und „editiert" — auch das sind
-     Aussagen ueber die Beschaffenheit des Datensatzes, nicht ueber den
-     Einsatz. Ohne Spur keine Plakette; ein leeres Etikett erklaert nichts.
+  /* SPUR-PLAKETTE: dass hier eine Spur liegt. Sie steht in derselben
+     Zeile wie „Uhr" und „editiert" — auch das sind Aussagen ueber die
+     Beschaffenheit des Datensatzes, nicht ueber den Einsatz. Ohne Spur
+     keine Plakette; ein leeres Etikett erklaert nichts.
 
-     KEIN „GPS-Daten ausgedünnt" MEHR (Konzept OF, E-OF-12). Die orange
-     Plakette fuer Stufe 3 las sich wie eine Warnung, und es war keine: Die
-     Spur ist vollstaendig in der Form, die bleibt. Die Auskunft steht in der
-     GPX-Datei (Stufentext, `GPX_TOL`) und im Handbuch 4. */
+     KEIN „GPS-Daten ausgedünnt" MEHR. Die orange Plakette fuer Stufe 3 las
+     sich wie eine Warnung, und es war keine: Die Spur ist vollstaendig in
+     der Form, die bleibt. Die Auskunft steht in der GPX-Datei (Stufentext,
+     `GPX_TOL`) und im Handbuch 4. */
   const spurPlakette = SPUR.hat ? ' ' + EdHtml.plakette('GPS-Daten') : '';
   const kennzeichen = EdHtml.plakette(ORIGIN_LABEL[m.origin] || m.origin || 'Uhr')
     + (m.edited ? ' ' + EdHtml.plakette('editiert') : '')
@@ -689,10 +683,10 @@ async function init(){
     + (rest.length ? ' ' + esc(rest.join(' · ')) : '');
   meta.hidden = false;
 
-  /* Zusatzfelder (Server liefert nur befuellte) auf die Karten verteilen.
-   * Winde, Bergwacht, Sekundaer und Fehleinsatz werden NICHT als Zeilen
-   * gerendert, sondern als Plaketten am Fuss der Karte „Einsatz und
-   * Transport" gebuendelt (E-P3-33, E-OF-33). */
+  /* Zusatzfelder (Server liefert nur befuellte) auf die Karten
+   * verteilen. Winde, Bergwacht, Sekundaer und Fehleinsatz werden NICHT
+   * als Zeilen gerendert, sondern als Plaketten am Fuss der Karte
+   * „Einsatz und Transport" gebuendelt. */
   const wert = {};
   m.fields.forEach(f => { wert[f.col] = f.value; });
   const PLAKETTEN_FELDER = new Set(['secondary', 'false_alarm', 'winch',
@@ -703,7 +697,7 @@ async function init(){
     let dd = esc(f.value);
     /* Transportart und NA-Begleitung in EINER Zeile: „Luft, mit
      * NA-Begleitung" — die Begleitung ist eine Eigenschaft des Transports,
-     * keine zweite Angabe (Mockup 19). */
+     * keine zweite Angabe. */
     if (f.col === 'transport_mode' && wert.na_escort) { dd += ', mit NA-Begleitung'; }
     zeile(KARTE_ZIEL[f.col] || 'einsatz', RANG[f.col] ?? RANG_SONST, esc(f.label), dd);
   });
@@ -745,24 +739,24 @@ async function init(){
   });
   document.getElementById('crew-section').hidden = crewList.children.length === 0;
 
-  /* ---- Karte: Spur, Schilder, Ringe, Pfeile (E-P3-33/40, Mockup 26) ------
+  /* ---- Karte: Spur, Schilder, Ringe, Pfeile ------
    *
    * Die Spur faehrt in der ersten Spurfarbe (Orange). Start und Ende der
    * Spur sind Ringe: blau = Start, rot = Ende — am Schild des Ortes, an dem
    * die Spur beginnt oder endet, sonst als eigener Ringpunkt. Der Standort
    * kommt als Haus-Schild aus den eingefrorenen Tageskoordinaten, das
-   * Transportziel als Klinik-Schild — seit S11-05b erst nach dem Entsperren,
-   * weil es im `pat_blob` liegt (`zielUndHoeheOeffnen()`). */
+   * Transportziel als Klinik-Schild — erst nach dem Entsperren, weil es im
+   * `pat_blob` liegt (`zielUndHoeheOeffnen()`). */
   await ortsdatenOeffnen(m);
   await zielUndHoeheOeffnen(m);
 
-  /* HOEHE DES EINSATZORTS — nur luftgebunden (A13, Konzept 4.6). Sie gehoert
-   * in die Kleinzeile des Einsatzortes (Mockup 19); ohne Einsatzort-Zeile
-   * traegt eine eigene Zeile sie. Seit S11-05b liegt sie im `pat_blob`
-   * (`ortshoehe`) und steht deshalb erst nach dem Entsperren da — mit
-   * Schloss. Bodengebunden ist sie die Hoehe der Strasse und bleibt
-   * verborgen; bei einem noch nicht zugeordneten Diensttag
-   * (day_kind === null, E26) ebenso. */
+  /* HOEHE DES EINSATZORTS — nur luftgebunden. Sie
+   * gehoert in die Kleinzeile des Einsatzortes; ohne
+   * Einsatzort-Zeile traegt eine eigene Zeile sie. Sie liegt im
+   * `pat_blob` (`ortshoehe`) und steht deshalb erst nach dem Entsperren
+   * da — mit Schloss. Bodengebunden ist sie die Hoehe der Strasse und
+   * bleibt verborgen; bei einem noch nicht zugeordneten Diensttag
+   * (day_kind === null) ebenso. */
   hoeheZeigen = m.site_ele_m != null && m.day_kind === 'air';
   hoeheWert = m.site_ele_m;
   if (hoeheZeigen) {
@@ -824,9 +818,9 @@ async function init(){
   }
   else { map.setView([47.7, 10.3], 9); }
 
-  /* ---- Einsatzphasen: Zeilen mit Minutenabstand (E-P3-33, Mockup 19) -----
-   * Nummer, Name, Uhrzeit; klein darunter der Abstand zur vorigen Phase.
-   * Im Kartenkopf die Gesamtdauer. Hover/Tipp koppelt an die Karte. */
+  /* ---- Einsatzphasen: Zeilen mit Minutenabstand ----- Nummer, Name,
+   * Uhrzeit; klein darunter der Abstand zur vorigen Phase. Im Kartenkopf
+   * die Gesamtdauer. Hover/Tipp koppelt an die Karte. */
   const pb = document.getElementById('phasebody');
   let vorige = null;
   m.phases.forEach((p, idx) => {
@@ -845,25 +839,23 @@ async function init(){
     pb.appendChild(row);
     vorige = p.time;
   });
-  /* Die Phasenkarte stand seit dem Laden mit Ladeplatz da (E-S11-35);
-     ohne Phasen geht sie jetzt, wie jede leere Karte dieser Seite. */
+  /* Die Phasenkarte steht beim Laden mit Ladeplatz da; ohne
+     Phasen geht sie danach, wie jede leere Karte dieser Seite.
+     */
   document.getElementById('phasen-karte').hidden = !m.phases.length;
   if (m.phases.length) {
     /* Dieselbe Frage wie oben, dieselbe Antwort: Die Zahl im Kopf der
        Phasenkarte rechnet ohnehin von Beginn bis Ende des Einsatzes, nicht
        von Phase zu Phase — sie hing nur an Phase 9 als Stellvertreter. */
     if (m.hat_ende) {
-      /* '51min', '1h 06min' -- nicht '0:51 h' wie im Mockup (E-P3-32,
-         dokumentierte Abweichung). Hier stand eine eigene Fassung, und
-         ueber ihr der Satz, die Schreibweise sei projektweit dieselbe. Das
-         war falsch: Sie schrieb '1h 6min', die Einsatztabelle '1h 06min'.
-         Der Satz stimmt jetzt, aber aus einem anderen Grund -- es gibt nur
-         noch eine Fassung. Sichtbare Folge: die Minute ist immer
-         zweistellig (Schritt 15 AP8d).
+      /* '51min', '1h 06min' -- nicht '0:51 h' wie im Mockup
+         (dokumentierte Abweichung). Das war falsch: Sie schrieb '1h
+         6min', die Einsatztabelle '1h 06min'. Es gibt nur eine
+         Fassung. Sichtbare Folge: die Minute ist immer zweistellig.
 
          SEKUNDEN HINEIN: minutenDiff() gibt Minuten, EdFormat.dauer() will
-         Sekunden -- daher mal 60. Leerwert '' wie bisher; erreichbar ist er
-         hier nicht, weil minutenDiff() immer eine Zahl liefert. */
+         Sekunden -- daher mal 60. Leerwert ''; erreichbar ist er hier
+         nicht, weil minutenDiff() immer eine Zahl liefert. */
       document.getElementById('phasendauer').textContent =
         EdFormat.dauer(minutenDiff(m.start_hhmm, m.end_hhmm) * 60, '');
     }
@@ -900,14 +892,15 @@ async function init(){
   if (m.pat_blob && m.pat_wrap) { await zeigePat(m, bounds); }
 }
 
-/* Geschuetzte Angaben anzeigen. Ist der Inhaltsschluessel gesperrt, bietet
- * EdUnlock den Entsperrdialog an; bei Abbruch bleibt die Sperr-Meldung
- * stehen, deren Knopf diese Funktion erneut aufruft (E-P3-33: der Zustand
- * steht als Meldung ueber den Karten, nicht als Zeile in der Liste). */
-/* ---- Ortsdaten öffnen (S11-04c, E-S11-35) --------------------------------
+/* Geschuetzte Angaben anzeigen. Ist der Inhaltsschluessel gesperrt,
+ * bietet EdUnlock den Entsperrdialog an; bei Abbruch bleibt die
+ * Sperr-Meldung stehen, deren Knopf diese Funktion erneut aufruft (der
+ * Zustand steht als Meldung ueber den Karten, nicht als Zeile in der
+ * Liste). */
+/* ---- Ortsdaten öffnen --------------------------------
  *
  * Spur, Koordinaten der Phasen und Reanimation kommen als Gerätehüllen
- * (`api/mission.php`, S11-04b). `EdOrtsdaten.fuerAnsicht()` öffnet sie mit dem
+ * (`api/mission.php`). `EdOrtsdaten.fuerAnsicht()` öffnet sie mit dem
  * privaten Schlüssel des Kontos und legt sie dort ab, wo das Zeichnen sie
  * schon immer gesucht hat (`m.track`, `m.phases[].lat/lon/track_idx`,
  * `m.resus`). Der Ladeplatz sagt dabei, worauf gewartet wird: auf das
@@ -933,11 +926,11 @@ async function ortsdatenOeffnen(m){
   LADE_PHASEN.zeige('Phasen werden geöffnet …');
   try {
     await EdOrtsdaten.fuerAnsicht(m, ck);
-    /* BEFUND AN EINER ANGENOMMENEN HÜLLE (KA-11, M-KA-03 A): Die Karte
-     * erscheint, darüber die Meldung. */
+    /* BEFUND AN EINER ANGENOMMENEN HÜLLE: Die Karte erscheint,
+     * darüber die Meldung. */
     if (m.ort_uebernommen) {
-      /* M-KA-03 D (06e, E-KA-81): Altbestand ohne Herkunft, vom Browser
-       * geprüft übernommen. Die Karte erscheint normal. */
+      /* Altbestand ohne Herkunft, vom Browser geprüft
+       * übernommen. Die Karte erscheint normal. */
       ortsMeldung('info', 'Vom Browser übernommen am '
         + EdFormat.tag(new Date(m.ort_uebernommen * 1000).toISOString()) + '.',
         'Diese Ortsdaten kamen von einem Gerät, das ihre Herkunft noch nicht belegen konnte (alte App). '
@@ -959,11 +952,11 @@ async function ortsdatenOeffnen(m){
       const [auftakt, text] = grund === 'kein_paar'
         ? ['', 'Für dieses Konto ist noch kein Schlüssel für Uhr und Handy eingerichtet — die Ortsdaten lassen sich nicht öffnen. Einrichten: Einstellungen → Geräte.']
         : grund === 'zurueckgelegt'
-          /* M-KA-03 C: gleiches Gerät, kleinerer Zähler — kein Rückweg (E-KA-70). */
+          /* Gleiches Gerät, kleinerer Zähler — kein Rückweg. */
           ? ['Die Ortsdaten sind älter als der Stand, den dieser Browser kennt.',
              'Dasselbe Gerät hatte schon einen neueren Stand gesendet — jemand hat einen alten zurückgelegt. Die Ortsdaten werden nicht angezeigt; die übrigen Angaben stimmen. Sag der BetreiberIn Bescheid.']
           : grund === 'ohne-herkunft'
-            /* M-KA-03 E. */
+            /* Angenommen wird nichts ohne Nachweis. */
             ? ['Diese Ortsdaten tragen keinen Herkunftsnachweis.',
                'Seit der Umstellung verschließen Uhr und Handy mit ihrem Geräteschlüssel; dieser Stand kam ohne. Er wird nicht angezeigt. Koppele das Gerät neu (Einstellungen → Geräte).']
             : ['', 'Die Ortsdaten dieses Einsatzes lassen sich nicht öffnen. Die übrigen Angaben stimmen.'];
@@ -973,7 +966,7 @@ async function ortsdatenOeffnen(m){
   LADE_KARTE.weg(); LADE_PHASEN.weg();
 }
 
-/* ---- Befunde und Rückweg (KA-11, E-KA-70, -87, Mockup M-KA-03) ----------
+/* ---- Befunde und Rückweg ----------
  *
  * Eine Meldung je Lage, der vorhandene Baustein `EdHtml.meldung()`; die
  * Aktion ist sein `knopf`. `ueber`: über die Karte (sie wird gezeigt), sonst
@@ -999,12 +992,12 @@ async function geraetName(ck, sid){
   return 'einem anderen Gerät';
 }
 
-/* M-KA-03 B: anderes Gerät, Zähler kleiner, gleich oder schon einmal
- * verworfen. Die Karte bleibt leer, bis entschieden ist; „Diesen Stand
- * übernehmen" bestätigt genau diesen Hinweis (`fuerAnsicht(…, {bestaetigt})`,
- * E-KA-88) und lädt die Ansicht neu — dann gilt der Stand und die Karte
- * zeichnet ihn. „Nicht jetzt" lässt alles stehen; beim nächsten Öffnen kommt
- * der Hinweis wieder. */
+/* Anderes Gerät, Zähler kleiner, gleich oder schon einmal verworfen. Die
+ * Karte bleibt leer, bis entschieden ist; „Diesen Stand übernehmen"
+ * bestätigt genau diesen Hinweis (`fuerAnsicht(…, {bestaetigt})`) und lädt
+ * die Ansicht neu — dann gilt der Stand und die Karte zeichnet ihn. „Nicht
+ * jetzt" lässt alles stehen; beim nächsten Öffnen kommt der Hinweis wieder.
+ * */
 async function uhrzeitHinweis(m, ck, h){
   const dieses = await geraetName(ck, h.absender);
   const jenes  = await geraetName(ck, h.stand_absender);
@@ -1046,13 +1039,13 @@ async function uhrzeitHinweis(m, ck, h){
   });
 }
 
-/* TRANSPORTZIEL, ORTSHOEHE UND LETZTE ZIELKLINIK AUS DEM BLOB (S11-05b).
- * Bis dahin lieferte `api/mission.php` `dest_lat`, `dest_lon`, `dest_name`,
- * `site_ele_m` und `start_prev_dest` im Klartext. Jetzt liegen sie im
- * `pat_blob` dieses Einsatzes bzw. seines Vorgaengers, und diese Funktion
- * setzt sie nach dem Entsperren in genau diese Felder — Karte, Kleinzeile und
- * Luftlinie lesen sie wie vorher. Ohne Schluessel bleiben sie leer: kein
- * Klinik-Pin, keine Hoehe, keine Linie zur letzten Zielklinik. */
+/* TRANSPORTZIEL, ORTSHOEHE UND LETZTE ZIELKLINIK AUS DEM BLOB.
+ * `api/mission.php` liefert dafuer nichts im Klartext. Deshalb liegen
+ * sie im `pat_blob` dieses Einsatzes bzw. seines Vorgaengers, und diese
+ * Funktion setzt sie nach dem Entsperren in genau diese Felder — Karte,
+ * Kleinzeile und Luftlinie lesen sie dort. Ohne Schluessel
+ * bleiben sie leer: kein Klinik-Pin, keine Hoehe, keine Linie zur
+ * letzten Zielklinik. */
 async function zielUndHoeheOeffnen(m){
   m.dest_lat = null; m.dest_lon = null; m.dest_name = null;
   m.site_ele_m = null; m.start_prev_dest = null;
@@ -1096,31 +1089,28 @@ async function zeigePat(m, bounds){
 
   const o = r.daten || {};
   if (o.mission_no != null && String(o.mission_no) !== '') {
-    /* DAS SCHLOSS FEHLTE HIER ALS EINZIGEM (Web 19.1.1). Die Einsatznummer
-       liegt seit Web 2.9.0 im `pat_blob` — die Migration
-       `2026_07_29_einsatznummer_verschluesselt` hat die Spalte damals sogar
-       geloescht —, und sie steht hier ueberhaupt nur, WEIL entschluesselt
-       wurde: `zeigePat()` laeuft erst nach dem Entsperren. Sieben der acht
-       Zeilen dieses Blocks trugen das Zeichen, diese nicht. Das ist keine
-       Kleinigkeit: Wer die Karte liest, schliesst aus dem fehlenden Schloss,
-       dass die Nummer im Klartext liegt — und ein Leitstellen-Aktenzeichen ist
-       genau die Angabe, bei der jemand das wissen will. */
+    /* DAS SCHLOSS FEHLTE HIER ALS EINZIGEM. Die Einsatznummer liegt im
+       `pat_blob`, und sie steht hier ueberhaupt nur, WEIL entschluesselt
+       wurde: `zeigePat()` laeuft erst nach dem Entsperren. Das Schloss
+       gehoert deshalb auch an diese Zeile: Wer die Karte liest, schliesst
+       aus dem fehlenden Schloss, dass die Nummer im Klartext liegt — und ein
+       Leitstellen-Aktenzeichen ist genau die Angabe, bei der jemand das
+       wissen will. */
     zeile('patientin', RANG.mission_no, dtGeschuetzt('Einsatznummer'),
           esc(String(o.mission_no)));
   }
-  /* SCHLOSS AUCH IN DER PATIENTIN-KARTE (S3/AP6, E-S3-16). F-N1-B hielt es
-     hier fuer Laerm, weil die Karte ihre Plakette traegt. Die Rueckmeldung
-     vom 31.08.2026 sieht es andersherum: Name und Geburtsdatum sind die
-     beiden Angaben, bei denen jemand ausdruecklich wissen will, dass sie den
-     Server nie im Klartext erreichen — und eine Plakette ueber der Karte
+  /* SCHLOSS AUCH IN DER PATIENTIN-KARTE. Die Rueckmeldung vom 31.08.2026
+     sieht es andersherum: Name und Geburtsdatum sind die beiden Angaben,
+     bei denen jemand ausdruecklich wissen will, dass sie den Server nie
+     im Klartext erreichen — und eine Plakette ueber der Karte
      beantwortet das nicht fuer die einzelne Zeile. */
   const pname = EdPat.name(o);
   if (pname !== '') {
     zeile('patientin', RANG.pat_name, dtGeschuetzt('Name'), esc(pname));
   }
-  /* GEBURTSDATUM UND ALTER IN EINER ZEILE (Web 7.0.0): Das Alter FOLGT aus
-     dem Geburtsdatum, es ist keine zweite Angabe. Die Einheit wechselt mit
-     dem Alter (EdPat.alterText): Bei einem Saeugling ist „0" keine Auskunft,
+  /* GEBURTSDATUM UND ALTER IN EINER ZEILE: Das Alter FOLGT aus dem
+     Geburtsdatum, es ist keine zweite Angabe. Die Einheit wechselt mit dem
+     Alter (EdPat.alterText): Bei einem Saeugling ist „0" keine Auskunft,
      „3 Monate" oder „12 Tage" schon. Ohne Geburtsdatum bleibt es bei der
      Zeile „Alter" — dort steht dann der von Hand eingetragene, meist
      geschaetzte Wert. */
@@ -1132,20 +1122,20 @@ async function zeigePat(m, bounds){
   } else if (alterTxt) {
     zeile('patientin', RANG.pat_dob, dtGeschuetzt('Alter'), esc(alterTxt));
   }
-  /* EINSATZORT MIT KLEINZEILE (Mockup 19): Hoehe, Luftlinie und Strecke sind
+  /* EINSATZORT MIT KLEINZEILE: Hoehe, Luftlinie und Strecke sind
      Eigenschaften DIESES Ortes bzw. des Weges dorthin und stehen klein unter
      der Adresse. Die Ersatzzeile der Hoehe aus init() verschwindet dafuer;
      die Luftlinie traegt zeichneLuftlinie() nach, sobald sie gerechnet ist. */
   if (o.loc && o.loc.addr) {
     if (hoeheZeigen) { zeileEntferne('hoehe'); }
     const klein = [];
-    /* BESCHRIFTET (S3/AP6, E-S3-09). „1917 m" allein steht in einer Zeile
-       mit „Strecke 12,4 km" und sagt nicht, WAS 1917 Meter sind — der
-       Nachbarwert traegt sein Wort, dieser nicht. */
+    /* BESCHRIFTET. „1917 m" allein steht in einer Zeile mit „Strecke
+       12,4 km" und sagt nicht, WAS 1917 Meter sind — der Nachbarwert
+       traegt sein Wort, dieser nicht. */
     if (hoeheZeigen) { klein.push(`Höhe ${hoeheWert} m`); }
     /* KEIN LEERWERT: Die Bedingung derselben Zeile haelt null schon ab, und
        das Ergebnis laeuft unten durch esc() -- ein Gedankenstrich als Markup
-       stuende dort buchstaeblich auf dem Bildschirm (AP8d). */
+       stuende dort buchstaeblich auf dem Bildschirm. */
     if (m.distance_m != null) { klein.push('Strecke ' + EdFormat.km(m.distance_m)); }
     zeile('einsatz', RANG.pat_loc, dtGeschuetzt('Einsatzort'),
       esc(o.loc.addr)
@@ -1158,17 +1148,16 @@ async function zeigePat(m, bounds){
     }
   }
   // Beschreibung steht direkt unter dem Einsatzort statt in der generischen
-  // Zusatzfeldliste — sie liegt seit Web 3.3.0 im pat_blob (E5).
+  // Zusatzfeldliste — sie liegt im pat_blob.
   if (o.site_desc != null) {
     zeile('einsatz', RANG.pat_site_desc, dtGeschuetzt('Beschreibung Einsatzort'),
           esc(String(o.site_desc)));
   }
-  /* DER MANUELLE ABFAHRTORT (Web 21.1.5, Nr. 170, E-R4-25). Er liegt seit
-     Web 6.2.0 im Blob wie der Einsatzort, stand hier aber nur im Popup des
-     Kartenpunkts — ohne Beschriftung und ohne Schloss. Die Kennzeichnungsprobe
-     hat ihn als einziges der zehn Felder ohne Zeichen gefunden. Dieselbe
-     Bedingung wie im Formular: nur bei der Regel „Manueller Ort" und mit
-     Adresse; die drei anderen Regeln nennen keinen eigenen Ort. */
+  /* DER MANUELLE ABFAHRTORT. Er liegt im Blob wie der Einsatzort und
+     braucht deshalb Beschriftung und Schloss; das Popup des Kartenpunkts
+     hat beides nicht. Dieselbe Bedingung wie im Formular: nur bei der
+     Regel „Manueller Ort" und mit Adresse; die drei anderen Regeln nennen
+     keinen eigenen Ort. */
   if (m.start_src === 'manual' && o.start && o.start.addr) {
     zeile('einsatz', RANG.start_manual, dtGeschuetzt('Abfahrtort'),
           esc(String(o.start.addr)));
@@ -1176,10 +1165,9 @@ async function zeigePat(m, bounds){
   if (o.dx != null) {
     zeile('einsatz', RANG.pat_dx, dtGeschuetzt('Diagnose'), esc(String(o.dx)));
   }
-  /* KATALOGFELDER MIT 'store' => 'pat' (S9/AP7). Bis dahin kamen die Notizen
-     ueber `m.fields` aus der Spalte und landeten ueber KARTE_ZIEL/RANG in der
-     Einsatz-Karte; sie kommen jetzt von hier — dieselbe Karte, derselbe Rang,
-     aber mit Schloss, weil sie ab jetzt verschluesselt sind.
+  /* KATALOGFELDER MIT 'store' => 'pat'. Die Notizen kommen von hier
+     — dieselbe Karte und derselbe Rang wie die Felder aus `m.fields`, aber
+     mit Schloss, weil sie verschluesselt sind.
 
      ZEILENUMBRUECHE BLEIBEN. Die Notiz ist das einzige mehrzeilige Feld des
      Formulars, und zeile() setzt fertiges HTML: Ohne die Ersetzung stuenden
@@ -1187,8 +1175,8 @@ async function zeigePat(m, bounds){
      ausschliesslich das <br>, das dieser Code selbst schreibt. */
   for (const col of Object.keys(PAT_KAT)) {
     let wert = o[PAT_KAT[col].blob];
-    /* Ein Ortsfeld (seit S11-05b das Transportziel) liegt als {addr, lat,
-       lon} im Blob; gezeigt wird die Bezeichnung, der Ort ist der Pin. */
+    /* Ein Ortsfeld (das Transportziel) liegt als {addr, lat, lon} im
+       Blob; gezeigt wird die Bezeichnung, der Ort ist der Pin. */
     if (wert && typeof wert === 'object') { wert = wert.addr; }
     if (wert == null || String(wert).trim() === '') { continue; }
     zeile(KARTE_ZIEL[col] || 'einsatz', RANG[col] ?? RANG_SONST,
@@ -1198,12 +1186,12 @@ async function zeigePat(m, bounds){
   await zeichneLuftlinie(m, o, ck, bounds);
 }
 
-/* ---- Luftlinie ohne GPS-Aufzeichnung (E34/E35, A13g–A13i, A13n) ----------
+/* ---- Luftlinie ohne GPS-Aufzeichnung ----------
  *
  * Sie steht hier, im entschluesselten Teil: Ihr mittlerer Stuetzpunkt ist der
  * Einsatzort, und der liegt im pat_blob. Ohne Freischalten gibt es deshalb
  * keine Linie — auch dann nicht, wenn Abfahrtort und Zielklinik im Klartext
- * bekannt waeren (A13o).
+ * bekannt waeren.
  *
  * Die Regeln stehen in assets/luftlinie.js und nicht hier, weil die
  * Tagesuebersicht dieselben braucht. Diese Funktion beschafft nur die vier
@@ -1240,14 +1228,14 @@ async function zeichneLuftlinie(m, o, ck, bounds){
     EdGeo.markerPunkt([abfahrt.lat, abfahrt.lon], EdGeo.spurFarbe(0),
       'Abfahrtort' + (abfahrt.text ? '<br>' + esc(abfahrt.text) : '')).addTo(map);
   }
-  /* Die Laenge in der Kleinzeile des Einsatzortes (Mockup 19), ausdruecklich
-   * BENANNT — eine Luftlinie ist keine gefahrene Strecke (E36); die Erklaerung
+  /* Die Laenge in der Kleinzeile des Einsatzortes, ausdruecklich
+   * BENANNT — eine Luftlinie ist keine gefahrene Strecke; die Erklaerung
    * „gerade Verbindung, kein aufgezeichneter Weg" steht im Popup der Linie.
    * Gibt es keine Einsatzort-Zeile (Adresse leer), eine eigene Zeile. */
   const klein = document.getElementById('ortklein');
   /* KEIN LEERWERT, beide Male: EdLuftlinie.meter() summiert und gibt immer
      eine Zahl; punkte ist oben auf Laenge geprueft. Und beide Ziele vertragen
-     kein Markup -- textContent unten, esc() im else-Zweig (AP8d). */
+     kein Markup -- textContent unten, esc() im else-Zweig. */
   const text = 'Luftlinie ' + EdFormat.km(EdLuftlinie.meter(punkte));
   if (klein) {
     klein.textContent = klein.textContent

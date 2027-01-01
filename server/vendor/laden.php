@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * DER LADER FÜR DIE BEIDEN FREMDEN BIBLIOTHEKEN (S2/AP7).
+ * DER LADER FÜR DIE BEIDEN FREMDEN BIBLIOTHEKEN.
  *
  * WARUM ES HIER KEINEN COMPOSER GIBT. Die Anwendung wird per FTP auf einen
  * Webspace geschoben; ein `composer install` läuft dort nicht, und ein

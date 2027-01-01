@@ -340,8 +340,8 @@ const EdSchnitt = (() => {
       'Das Schneiden');
     if (!r.ok) { vorher(el, 'fehler', r.meldung); knopf.disabled = false; return; }
     const d = r.daten;
-    /* Der gesperrte Zeitraum ins Standbuch (KA-06b-3) — mit der Weiche aus
-       geschieht nichts. */
+    /* Der gesperrte Zeitraum ins Standbuch — mit der Weiche aus geschieht
+       nichts. */
     await EdOrtsdaten.sperreVermerken(seg.client_ref, w.vonGenau, w.bisGenau);
 
     /* NEU LADEN STATT NACHZIEHEN. Der Schnitt aendert die Einsatztabelle,
@@ -349,10 +349,10 @@ const EdSchnitt = (() => {
      * von Hand fortzuschreiben hiesse, vier Gelegenheiten zu schaffen, an
      * denen die Anzeige von der Datenbank abweicht.
      *
-     * DAS try UMSCHLIESST JETZT NUR NOCH DAS NACHLADEN. Der Ruf wirft nicht
-     * mehr -- sein Fehlschlag wird weiter oben an `r.ok` abgefangen, noch
-     * vor diesem Block. Faellt dagegen das Nachladen aus, soll der Knopf
-     * wieder frei werden, wie bisher. */
+     * DAS try UMSCHLIESST NUR DAS NACHLADEN. Der Ruf wirft nicht --
+     * sein Fehlschlag wird weiter oben an `r.ok` abgefangen, noch vor
+     * diesem Block. Faellt dagegen das Nachladen aus, soll der Knopf
+     * wieder frei werden. */
     try {
       await neuLaden();
       melde('ok', 'Der Einsatz ist entstanden — ' + d.genommen
@@ -370,8 +370,8 @@ const EdSchnitt = (() => {
                         'Das Rückgängigmachen');
     if (!r.ok) { melde('warn', r.meldung); return; }
     const d = r.daten;
-    /* DER VERMERK IM STANDBUCH GEHT MIT (06e, F-KA-128): Ohne das blieben die
-       zurückgekehrten Punkte in einer Spur der Fassung 2 verborgen. */
+    /* DER VERMERK IM STANDBUCH GEHT MIT: Ohne das blieben die zurückgekehrten
+       Punkte in einer Spur der Fassung 2 verborgen. */
     if (schnitt) { await EdOrtsdaten.sperreAufheben(schnitt.ref, schnitt.von, schnitt.bis); }
     /* Wie beim Schneiden: das try nur noch um das Nachladen. */
     try {
@@ -463,7 +463,7 @@ const EdSchnitt = (() => {
       stand: (seg.spur_stuecke || []).map(st => [st.seq_from, st.punkte]),
       stuecke, geloescht: drin.length }, 'Das Löschen');
     if (!r.ok) { vorher(el, 'fehler', r.meldung); knopf.disabled = false; return; }
-    await EdOrtsdaten.sperreVermerken(seg.client_ref, w.vonGenau, w.bisGenau);   // KA-06b-3
+    await EdOrtsdaten.sperreVermerken(seg.client_ref, w.vonGenau, w.bisGenau);
     try {
       await neuLaden();
       melde('ok', 'Gelöscht — ' + r.daten.geloescht + ' Punkte zwischen ' + w.bv + ' und ' + w.ev
@@ -512,10 +512,9 @@ const EdSchnitt = (() => {
     });
 
     /* DIE HANDLUNGEN EINMAL, IN ZWEI FORMEN (Design 9.3, wie
-     * `ui_zeilenaktionen()`): ab 720 px als Knopfreihe, darunter ein „⋯" mit
-     * Blatt. Bis Web 23.8.0 stand die Knopfreihe in jeder Breite; mit
-     * „Schneiden" UND „Schnitt zurücknehmen" lief die Zeile bei 390 px um
-     * 122 px über (Bilderlauf, Nachtdienst; Konzept RD, F-RD-24). */
+     * `ui_zeilenaktionen()`): ab 720 px als Knopfreihe, darunter ein „⋯"
+     * mit Blatt. Eine Knopfreihe in jeder Breite liefe mit „Schneiden"
+     * UND „Schnitt zurücknehmen" bei 390 px um 122 px über. */
     const eintraege = [];
     if (seg.n > 0) {
       eintraege.push({ art: 'neutral', text: 'Schneiden',

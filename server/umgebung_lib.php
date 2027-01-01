@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /* Der eine Leser fuer config.php. Laedt selbst nichts. */
 require_once __DIR__ . '/konfig_lib.php';
 
@@ -43,13 +43,13 @@ require_once __DIR__ . '/konfig_lib.php';
 const UMGEBUNG_FARBEN = ['orange'];
 
 /**
- * Fruehere Namen einer Farbe, die weiter gelten.
+ * Alte Namen einer Farbe, die weiter gelten.
  *
- * Bis Schritt 26 (Konzept MA) war das Etikett ROT, und so steht es in der
- * `config.php` von Staging. Seither ist es orange 800: Rot heisst in der
- * Oberflaeche Fehler, und eine Testanlage ist keiner. Ein alter Eintrag wird
- * still auf den neuen Namen gelesen — eine Warnung auf der Statusseite fuer
- * eine Datei, die niemand anfassen muss, waere Laerm.
+ * In aelteren `config.php` steht das Etikett als ROT. Gezeigt wird es in
+ * orange 800: Rot heisst in der Oberflaeche Fehler, und eine Testanlage ist
+ * keiner. Ein alter Eintrag wird still auf den neuen Namen gelesen — eine
+ * Warnung auf der Statusseite fuer eine Datei, die niemand anfassen muss,
+ * waere Laerm.
  */
 const UMGEBUNG_FARBEN_FRUEHER = ['rot' => 'orange'];
 

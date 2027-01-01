@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Rundlauf aufraeumen — was die Rundlauffaelle der Handy-App hochgeladen
- * haben, ueber die Wege der Anwendung wieder abraeumen (R4-21).
+ * haben, ueber die Wege der Anwendung wieder abraeumen.
  *
  * Anlass: Nr. 95 — die Rundlauffaelle liessen Diensttage, Einsaetze und
  * Spurpunkte im Konto 1 zurueck (gemessen zuletzt 18 Diensttage,
@@ -11,13 +11,12 @@ declare(strict_types=1);
  *
  * WARUM NICHT DIE `mariadb`-ZEILE DER KOPPLUNGSHILFE. Ein `DELETE` auf
  * `missions` und `rest_segments` liesse die Spur als Waise zurueck:
- * `track_stuecke` haengt an keinem Fremdschluessel (bis Web 22.7.0 ebenso
- * `track_points` und `track_blobs`), und die Spur fasst ausschliesslich
- * `spur_lib.php` an (CLAUDE.md 4). Genau das ist
- * der Verbindungsprobe passiert (F-R4-63). Dieses Skript geht deshalb den Weg
- * einer NutzerIn: Diensttag in den Papierkorb (`trash_delete_day()`), dann
- * endgueltig entfernen (`trash_purge_day()`) — mit Einsaetzen, Ruhesegmenten,
- * Spur, Schnitten und Sperrvermerken.
+ * `track_stuecke` haengt an keinem Fremdschluessel, und die Spur fasst
+ * ausschliesslich `spur_lib.php` an (CLAUDE.md 4). Genau das ist der
+ * Verbindungsprobe passiert. Dieses Skript geht deshalb den Weg einer
+ * NutzerIn: Diensttag in den Papierkorb (`trash_delete_day()`), dann
+ * endgueltig entfernen (`trash_purge_day()`) — mit Einsaetzen,
+ * Ruhesegmenten, Spur, Schnitten und Sperrvermerken.
  *
  * WELCHE DIENSTTAGE. Die der GERAETE des Kontos, nicht das ganze Konto: Wer
  * den Rundlauf gegen eine andere oertliche Installation faehrt, soll dort

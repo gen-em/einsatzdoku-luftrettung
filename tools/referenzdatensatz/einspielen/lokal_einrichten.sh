@@ -99,13 +99,13 @@ sh "$WURZEL/tools/referenzdatensatz/einspielen/lokal_starten.sh" >/dev/null
 
 echo "== 6. Admin-Passwort im Browser setzen"
 cd "$WURZEL/tools/referenzdatensatz/einspielen"
-# OHNE ROHRLEITUNG. Hier stand `node ... | sed 's/^/   /'`.
-# /bin/sh ist dash, und der Rueckgabewert einer Rohrleitung ist der des
-# LETZTEN Glieds -- `sed` gelingt immer. Das `set -e` oben griff deshalb
-# nicht: Scheiterte das Setzen des Passworts, lief das Skript weiter und
-# druckte am Ende Zugangsdaten, die es nie gesetzt hat. Ein stiller
-# Durchlauf mit falscher Erfolgsmeldung ist schlimmer als ein Abbruch.
-# `set -o pipefail` waere die naheliegende Loesung und geht in dash nicht.
+# OHNE ROHRLEITUNG. Nicht `node ... | sed 's/^/ /'`: /bin/sh ist dash,
+# und der Rueckgabewert einer Rohrleitung ist der des LETZTEN Glieds --
+# `sed` gelingt immer. Das `set -e` oben griff deshalb nicht: Scheiterte
+# das Setzen des Passworts, lief das Skript weiter und druckte am Ende
+# Zugangsdaten, die es nie gesetzt hat. Ein stiller Durchlauf mit
+# falscher Erfolgsmeldung ist schlimmer als ein Abbruch. `set -o
+# pipefail` waere die naheliegende Loesung und geht in dash nicht.
 PWLOG=$(mktemp)
 if NODE_PATH=${NODE_PATH:-/opt/node22/lib/node_modules} \
      node passwort_setzen.mjs "$LINK" "$ADMINPW" /tmp/admin-rc.json >"$PWLOG" 2>&1

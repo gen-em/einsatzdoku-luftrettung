@@ -14,14 +14,14 @@ derselbe Weg wie der Kreislauf). Ohne `--wirklich` zeigt es nur an.
 WAS ES BEHÄLT. Immer das eigene Konto und `demo@gen-em.org`; dazu die
 Adressen aus `NADOKU_STAGING_BEHALTEN` (kommagetrennt). Die Liste steht in
 der Umgebung der Arbeitsumgebung und nicht hier, weil dieses Repositorium
-öffentlich ist und dort keine echten Adressen stehen (E-KA-65). **Fehlt die
+öffentlich ist und dort keine echten Adressen stehen. **Fehlt die
 Variable, ist es rot und löscht nichts** — eine leere Liste hieße „alles
 außer mir", und darunter stünde das Konto der BetreiberIn.
 
 WAS ES NICHT WEISS. Ob gerade ein Lauf der Kette auf Staging prüft: Die
-Konten der Kette (`umlauf-…@example.invalid`, `neue@example.invalid`) legt
-der Kreislauf bei Bedarf neu an; mitten in einem Lauf gelöscht, scheitert
-er. Deshalb erst fahren, wenn der Auslieferungslauf durch ist (R91).
+Konten der Kette (`umlauf-…@example.invalid`, `neue@example.invalid`)
+legt der Kreislauf bei Bedarf neu an; mitten in einem Lauf gelöscht,
+scheitert er. Deshalb erst fahren, wenn der Auslieferungslauf durch ist.
 
 Aufruf:
     python3 tools/sandbox/staging_konten.py              # zeigt nur an

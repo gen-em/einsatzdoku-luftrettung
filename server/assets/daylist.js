@@ -9,7 +9,7 @@
  *
  * KEINE SONDERBEHANDLUNG FUER DEN KLICK AUF DIE UEBERSICHT. Der Weg in die
  * Zeitraum-Uebersicht ist ein eigenes Symbol RECHTS in der Zeile und liegt
- * ausserhalb des <summary>, in `.akkordeon-rahmen` (seit Web 23.11.2).
+ * ausserhalb des <summary>, in `.akkordeon-rahmen`.
  */
 (function () {
   'use strict';
@@ -28,9 +28,9 @@
   var wurzel = document.querySelector('.leiste-liste');
   if (!wurzel) { return; }
 
-  // Jahre: die Akkordeons in den Rahmen unmittelbar unter der Liste. Der
-  // Rahmen traegt daneben den Weg in die Uebersicht (seit Web 23.11.2;
-  // bis dahin stand er im <summary>, und dieses Skript fing seinen Klick ab).
+  // Jahre: die Akkordeons in den Rahmen unmittelbar unter der Liste.
+  // Der Rahmen traegt daneben den Weg in die Uebersicht (nicht im
+  // <summary>, sonst muesste dieses Skript seinen Klick abfangen).
   var jahre = Array.from(wurzel.querySelectorAll(':scope > .akkordeon-rahmen > .akkordeon'));
   verkoppeln(jahre);
 

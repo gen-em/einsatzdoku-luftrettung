@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * FORMAT — die eine Stelle, an der aus einem Wert ein Text fuer Menschen wird
  * ===========================================================================
@@ -222,8 +222,8 @@ function zeit_relativ(?string $utc): string
  * WARUM NEBEN `zeit_relativ()` UND `datum_zeit_text()`: Die eine sagt den
  * Abstand („vor 3 Stunden") und verliert die Uhrzeit, die andere sagt alles
  * und ist mit „08.11.2026, 23:24" zu breit — zwei Plaketten nebeneinander
- * brachen in der Zeile um (Konzept OF, E-OF-21). Die Uhrzeit braucht es nur
- * für die letzten zwei Tage; was älter ist, liest man am Tag.
+ * brachen in der Zeile um. Die Uhrzeit braucht es nur für die letzten zwei
+ * Tage; was älter ist, liest man am Tag.
  *
  * „HEUTE" IST DER ORTSTAG (`app.timezone`), nicht der UTC-Tag — zwischen 0
  * und 2 Uhr Ortszeit stünde sonst ein Lauf von gerade eben unter „gestern".
@@ -255,8 +255,8 @@ function zeit_relativ_kurz(?string $isoUtc): string
 }
 
 /**
- * Ein Kalendertag 'JJJJ-MM-TT' als 'TT.MM.JJJJ' — der Wert eines Datumsfelds
- * (Konzept OF, OF-03, E-OF-44). Leer, wenn es kein Tag ist. Gegenstück zu
+ * Ein Kalendertag 'JJJJ-MM-TT' als 'TT.MM.JJJJ' — der Wert eines
+ * Datumsfelds. Leer, wenn es kein Tag ist. Gegenstück zu
  * `datum_de_lesen()` in `eingabe_lib.php`; im Browser `EdFormat.tag()`.
  */
 function datum_de(?string $iso): string

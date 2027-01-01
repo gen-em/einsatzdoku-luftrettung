@@ -12,9 +12,6 @@
 #          behandler linkprobe vollstaendigkeit textprobe bestand pysyntax
 #          handbuch anker kennzeichnung fremdsummen dokumente druckblatt schranken
 #
-# Frueher waren das acht Ordner mit acht Anleitungen und acht
-# Aufrufkonventionen; die Messungen darunter sind beim Umzug unverändert
-# geblieben (acht Ausgaben bytegleich vor und nach dem Umzug).
 set -uo pipefail
 
 WURZEL="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -46,11 +43,10 @@ starter() {   # starter <name> — womit die Datei gefahren wird
 # aus der Ablaufdatei nach, FALLS dort wieder eine steht -- sie tut heute
 # nichts, und das ist der Zustand, den sie halten soll.
 #
-# WAS SIE FRUEHER WAR: die eine Stelle fuer eine Zahl, die vorher an zwei
-# stand. Als der Bestand von 398 auf 18 sank und die Ablaufdatei nachzog,
-# blieb die Kette auf 398 und war rot, ohne dass es auffiel.
-# Bis zum 22.09.2026 griff die Vorgabe ausserdem nur bei `alle`,
-# und die Kette ruft EINZELN auf.
+# WOZU: die eine Stelle fuer eine Zahl, die vorher an zwei stand. Als der
+# Bestand von 398 auf 18 sank und die Ablaufdatei nachzog, blieb die
+# Kette auf 398 und war rot, ohne dass es auffiel. Die Vorgabe greift
+# nicht nur bei `alle`, denn die Kette ruft EINZELN auf.
 zusatz() {
     [ "$1" = vollstaendigkeit ] || return 0
     python3 - <<'PY'
@@ -81,10 +77,8 @@ fall="${1:-}"
 
 case "$fall" in
   --liste)
-    # Maschinenlesbar, für den Bestandsriegel: So sieht BASH die
-    # Listen — mit Kommentaren, `+=` und Anführungszeichen, wie sie gelten.
-    # Bis dahin las der Riegel die Listen mit eigenen Mustern nach, und jede
-    # Gegenprüfrunde fand eine Schreibweise, die er anders las als bash.
+    # Maschinenlesbar, für den Bestandsriegel: So sieht BASH die Listen —
+    # mit Kommentaren, `+=` und Anführungszeichen, wie sie gelten.
     for n in "${NAMEN[@]}"; do printf 'NAME\t%s\t%s\n' "$n" "$(starter "$n")"; done
     for n in "${SELBST[@]}"; do printf 'SELBST\t%s\n' "$n"; done
     ;;

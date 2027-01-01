@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Das Fehlerprotokoll — ein Helfer und drei Behandler.
  *
@@ -404,9 +404,9 @@ function system_fehler_behandeln(int $no, string $text, string $datei = '', int 
  * Am Ende jeder Anfrage: Ist sie an einem schweren Fehler gestorben?
  *
  * Ein Parse-Fehler, ein Speicherende, ein Zeitende erreichen keinen der
- * beiden Behandler — PHP bricht ab. Hier ist die letzte Gelegenheit, es ins
- * Protokoll zu schreiben. Beim Speicherende kann auch das scheitern; dann
- * steht die Meldung, wie bisher, im Fehlerprotokoll des Webspace, denn PHP
+ * beiden Behandler — PHP bricht ab. Hier ist die letzte Gelegenheit, es
+ * ins Protokoll zu schreiben. Beim Speicherende kann auch das scheitern;
+ * dann steht die Meldung im Fehlerprotokoll des Webspace, denn PHP
  * schreibt sie selbst dorthin.
  */
 function system_abbruch_pruefen(): void

@@ -22,8 +22,8 @@ declare(strict_types=1);
  */
 
 /* config.php fehlt, solange die Anwendung nicht eingerichtet ist. db.php
- * bricht dann hart ab; login.php fängt das seit jeher mit derselben Zeile.
- * Ein Impressum ist das erste, was jemand auf einer frischen Installation
+ * bricht dann hart ab; login.php fängt das mit derselben Zeile. Ein
+ * Impressum ist das erste, was jemand auf einer frischen Installation
  * aufruft — es darf keinen weißen Fehler zeigen. */
 if (!is_file(__DIR__ . '/config.php')) { header('Location: install.php'); exit; }
 

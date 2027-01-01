@@ -326,5 +326,5 @@ ui_seite_start(['titel' => 'Zweitfaktor einrichten', 'klasse' => 'anmeldung-body
  </nav>
 </main>
 <?php ui_fuss_seite(['dunkel' => true]); ?>
-<?php /* Das Codeblatt: Übergabe von Fenster zu Fenster (KA-02). */
+<?php /* Das Codeblatt: Übergabe von Fenster zu Fenster. */
 ui_seite_ende(['skripte' => [...ZF_SKRIPTE, 'assets/blatt-uebergabe.js']]); ?>

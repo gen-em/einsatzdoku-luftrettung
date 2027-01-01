@@ -39,13 +39,13 @@ $quelleWeg = function () use ($pdo, $MAIL): void {
 
 if ($schritt === 'quelle') {
     $quelleWeg();
-    /* DER ZWECK DER FREIGABE IST „KONTO NEU AUFGESETZT": Ein Paket geht nur an das Herkunftskonto
-     * oder an ein Konto mit derselben Adresse, wie sie in der Begleitdatei
-     * steht. Die Probe stellt genau das nach: Die Quelle traegt beim Sichern
-     * die Adresse des Zielkontos — das Zielkonto weicht dafuer kurz auf einen
-     * Platzhalter aus (die Adresse ist eindeutig) —, danach gibt die Quelle
-     * sie ab und heisst wie bisher. Frueher ging die Freigabe an ein
-     * beliebiges Konto, und genau das war der Befund. */
+    /* DER ZWECK DER FREIGABE IST „KONTO NEU AUFGESETZT": Ein Paket geht nur
+     * an das Herkunftskonto oder an ein Konto mit derselben Adresse, wie sie
+     * in der Begleitdatei steht. Die Probe stellt genau das nach: Die Quelle
+     * traegt beim Sichern die Adresse des Zielkontos — das Zielkonto weicht
+     * dafuer kurz auf einen Platzhalter aus (die Adresse ist eindeutig) —,
+     * danach gibt die Quelle sie ab und heisst wieder wie vorher. Eine
+     * Freigabe an ein beliebiges Konto darf nicht gehen. */
     $zielAdresse = (string)$daten['ziel'];
     $zielId = (int)$pdo->query('SELECT id FROM users WHERE email = '
         . $pdo->quote($zielAdresse))->fetchColumn();
@@ -63,9 +63,9 @@ if ($schritt === 'quelle') {
     /* Das Paar der Quelle. Orte, Reanimation und Spur kommen schon
      * verschlossen aus dem Browser (Fassung 2, Absender das Konto); der
      * Server legt sie nur ab — wie der Rueckweg einer echten Sicherung:
-     * Nutzlast 13 mit Huelle im Eintrag, die Stuecke ueber die Spurkarte.
-     * Bis Web 26 nahm die Probe hier den Server-Weg, der Klartext selbst
-     * verschloss (Fassung 1); er fiel mit KA-07. */
+     * Nutzlast 13 mit Huelle im Eintrag, die Stuecke ueber die
+     * Spurkarte. Der Server verschliesst keinen Klartext, das tut die
+     * Probe. */
     require_once $w . '/kontopaar_lib.php';
     kp_ablegen($pdo, $uid, (string)$daten['spki'], (string)$daten['kp_privat']);
 
@@ -110,7 +110,7 @@ if ($schritt === 'quelle') {
      * Regel, Protokoll und Mail. Davor der Gegenfall — an ein fremdes Konto
      * geht es nicht, auch mit richtig abgetippter Adresse. */
     $fremd = edbak_freigabe_erlaubt($kennung, ['account_key' => 'x', 'email' => 'fremd@example.invalid']);
-    /* DIE ADRESSE ALLEIN GENUEGT ERST NACH DER FRIST (KA-03, F-KA-08): Dasselbe
+    /* DIE ADRESSE ALLEIN GENUEGT ERST NACH DER FRIST: Dasselbe
      * Zielkonto mit offener Adressbestaetigung bekommt nichts, ohne sie
      * schon. Die Marke steht nur fuer diese zwei Fragen. */
     $passend = ['id' => $zielId, 'account_key' => 'x', 'email' => $zielAdresse];
@@ -189,9 +189,9 @@ if ($schritt === 'pruefen') {
          * im Zielkonto liegen — er oeffnet sie mit dessen Paar. */
         'client_ref' => $r['client_ref'] ?? null,
         'ort_huelle' => ($r['ort_huelle'] ?? null) !== null ? base64_encode((string)$r['ort_huelle']) : null,
-        /* Die Einsatzhuelle der Fassung 2 bindet den Beginn (KA-14,
-         * F-KA-126): Ohne ihn geht sie mit `zeit` nicht auf. UTC, wie die
-         * Spalte. */
+        /* Die Einsatzhuelle der Fassung 2 bindet den Beginn: Ohne
+         * ihn geht sie mit `zeit` nicht auf. UTC, wie die Spalte.
+         * */
         'started_at' => $r['started_at'] ?? null,
         'stuecke'    => $mid ? spur2_lesen($pdo, 'mission', $mid) : [],
     ]), "\n";

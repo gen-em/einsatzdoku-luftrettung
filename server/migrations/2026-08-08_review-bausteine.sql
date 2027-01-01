@@ -54,7 +54,8 @@ ALTER TABLE deleted_refs
 ALTER TABLE deleted_refs DROP INDEX uq_dev_ref;
 
 -- ------------------------------------------------------------------------
--- Sortierregel der E-Mail-Spalte ausdruecklich festlegen. Bisher haengt die
--- Anmeldung an der Standardregel der jeweiligen Installation.
+-- Sortierregel der E-Mail-Spalte ausdruecklich festlegen. Ohne diese
+-- Spalte haengt die Anmeldung an der Standardregel der jeweiligen
+-- Installation.
 ALTER TABLE users
   MODIFY email VARCHAR(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;

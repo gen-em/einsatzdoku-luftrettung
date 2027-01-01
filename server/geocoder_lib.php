@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * ADRESSSUCHE — die Einstellungen dazu.
  *
@@ -209,9 +209,9 @@ function geocoder_adresse_pruefen(string $roh): ?string
  * Ein Rechnername, wie er in einer Kopfzeile stehen darf: Buchstaben, Ziffern,
  * Bindestrich, Punkte zwischen den Teilen — sonst nichts.
  *
- * WARUM SO STRENG (seit Web 24.12.0, KA-03, F-KA-28). `parse_url()` nimmt
- * Leerzeichen und Semikolons in den Host auf, und der Host ging ungeprueft in
- * `connect-src` der CSP: Eine Adresse wie `https://x.example; script-src-elem
+ * WARUM SO STRENG. `parse_url()` nimmt Leerzeichen und Semikolons in den Host
+ * auf, und der Host ging ungeprueft in `connect-src` der CSP: Eine Adresse
+ * wie `https://x.example; script-src-elem
  * * data` setzte eine eigene Direktive. Dieselbe Pruefung steht in
  * `kopf_csp()` noch einmal, damit auch ein Wert von vorher nicht durchkommt.
  */

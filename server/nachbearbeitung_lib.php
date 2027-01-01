@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Einmalige Nachbearbeitung nach dem Umbau auf Diensttage.
  *
@@ -322,9 +322,7 @@ function nb_stammdaten_offen_gesamt(): array
  * Die zweite Stufe: `base_id` auf NOT NULL setzen.
  *
  * Laeuft nur, wenn in KEINER der vier Tabellen noch eine Zeile ohne Standort
- * steht. Danach stimmen migrierte Datenbank und Neuinstallation in genau den
- * vier Spalten ueberein, in denen sie sich bis dahin unterschieden.
- * `vehicles` ist nicht dabei — dort ist die Nullbarkeit der gewollte
+ * steht. `vehicles` ist nicht dabei — dort ist die Nullbarkeit der gewollte
  * Endzustand.
  *
  * Idempotent: Eine Tabelle, deren Spalte schon NOT NULL traegt, wird

@@ -24,8 +24,8 @@ require_once __DIR__ . '/protokoll_lib.php';
  *
  * DER RENDERER BLEIBT AUF DEM SERVER (`rt_html()`). Die Vorschau beim Tippen
  * fragt `api/rechtstext_vorschau.php` — es gibt keinen zweiten Renderer im
- * Browser, der eines Tages anders läse als die öffentliche Seite. Ohne Skript
- * zeigt die Vorschau den gespeicherten Stand, wie bisher.
+ * Browser, der eines Tages anders läse als die öffentliche Seite. Ohne
+ * Skript zeigt die Vorschau den gespeicherten Stand.
  *
  * KEINE UNTERPUNKTE IN DER LEISTE: Die Seite trägt Reiter, und `menue.js`
  * baut dann keine.

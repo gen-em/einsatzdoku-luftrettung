@@ -56,11 +56,11 @@
   'use strict';
 
   const HOEHE_UNBEKANNT = -32768;
-  /* DIE SCHLEIFE AUS `crypto.js`, NICHT `Uint8Array.from(atob(t), fn)`
-     (Nr. 569). Die kurze Form stand hier bis Web 25.0.0 und ruft je Zeichen
-     eine Funktion: Am Messstand waren das beim Sichern 17 s und beim
-     GPX-Export 13 s Eigenzeit — mehr als jede einzelne Rechnung an der
-     Hülle. Dieselbe Lehre steht seit dem Messstand an `fromB64` selbst. */
+  /* DIE SCHLEIFE AUS `crypto.js`, NICHT `Uint8Array.from(atob(t), fn)`.
+     Die kurze Form ruft je Zeichen eine Funktion: Am Messstand sind das
+     beim Sichern 17 s und beim GPX-Export 13 s Eigenzeit — mehr als
+     jede einzelne Rechnung an der Hülle. Dieselbe Lehre steht seit dem
+     Messstand an `fromB64` selbst. */
   const b64 = EdCrypto.teile.fromB64;
 
   /** Ein Fehler mit benanntem Grund, damit die Seite sagen kann, was fehlt. */
@@ -86,8 +86,8 @@
     if (!priv || !pub) {
       throw fehler('kein_paar', 'Für dieses Konto ist noch kein Schlüsselpaar eingerichtet.');
     }
-    /* `ck` reist mit (KA-06b-3): Wer eine Hülle der Fassung 2 öffnet, braucht
-       das Standbuch des Kontos — Gerätebuch, Versatz, Sperren, Zähler. */
+    /* `ck` reist mit: Wer eine Hülle der Fassung 2 öffnet, braucht das
+       Standbuch des Kontos — Gerätebuch, Versatz, Sperren, Zähler. */
     return { priv: priv, pub: pub, ck: ck };
   }
 
@@ -122,10 +122,8 @@
   /** Der Ort einer Hülle der Stufe 2 oder 3. */
   const platzGepackt = (st) => st.seq_from + ':' + st.punkte + ':' + st.stufe + ':' + st.n_original;
 
-  /* NUR FASSUNG 2 (seit Web 27.0.0, KA-07). Eine Gerätehülle der Fassung 1
-     liest niemand mehr; `EdHuelle2` weist sie mit `ohne-herkunft` ab. Bis
-     Web 26.x las ein fremdes Paar im Freigabeweg noch beide, und bis Web
-     25.x jeder Weg ohne Standbuch. */
+  /* NUR FASSUNG 2. Eine Gerätehülle der Fassung 1 liest niemand;
+     `EdHuelle2` weist sie mit `ohne-herkunft` ab. */
 
   /** Was das Standbuch zu einem Datensatz weiß — leer ohne Inhaltsschlüssel
    *  (ein fremdes Paar im Freigabeweg hat kein Buch dieses Kontos). */
@@ -136,29 +134,29 @@
   }
 
   /**
-   * EIN PAAR FÜR VIELE HÜLLEN (Nr. 569) — für Export und Sicherung, die
-   * Tausende am Stück öffnen. `seitenbuch(ck)` liefert je Inhaltsschlüssel
-   * dasselbe Buch, rechnet dafür aber bei jedem Aufruf die Kennung des
-   * Kontos neu (AES-GCM und SHA-256); je Hülle gefragt waren das am
-   * Messstand 15 635 Aufrufe für einen Export. Hier wird das Buch EINMAL
-   * geholt und reist am Paar mit (`k.buch`) — im Speicher der Seite, so
-   * lange wie das Paar. Die Einzelansichten rufen das nicht und fragen je
-   * Hülle wie bisher. Lässt sich das Buch nicht holen, bleibt das Paar
-   * ohne, und jede Hülle meldet ihren Fehler selbst.
+   * EIN PAAR FÜR VIELE HÜLLEN — für Export und Sicherung, die Tausende am
+   * Stück öffnen. `seitenbuch(ck)` liefert je Inhaltsschlüssel dasselbe
+   * Buch, rechnet dafür aber bei jedem Aufruf die Kennung des Kontos neu
+   * (AES-GCM und SHA-256); je Hülle gefragt waren das am Messstand 15 635
+   * Aufrufe für einen Export. Hier wird das Buch EINMAL geholt und reist
+   * am Paar mit (`k.buch`) — im Speicher der Seite, so lange wie das
+   * Paar. Die Einzelansichten rufen das nicht und fragen je Hülle. Lässt
+   * sich das Buch nicht holen, bleibt das Paar ohne, und jede Hülle
+   * meldet ihren Fehler selbst.
    * @returns {Promise<object>} dasselbe `k`
    */
   async function fuerViele(k) {
     if (k && k.ck && !k.buch && typeof EdStandbuch !== 'undefined') {
-      try { k.buch = await EdStandbuch.seitenbuch(k.ck); } catch (e) { /* je Hülle, wie bisher */ }
+      try { k.buch = await EdStandbuch.seitenbuch(k.ck); } catch (e) { /* je Hülle */ }
     }
     return k;
   }
 
   /** Eine Spur mit mindestens einer Hülle der Fassung 2 — über `EdHuelle2`,
    *  mit den Regeln für Folge, Zeit und Herkunft. Ausgeblendet wird NUR mit
-   *  den Sperren des Klartexts (`sperren` des Aufrufers, leer = alle Punkte,
-   *  etwa für die Sicherung); die Vermerke des Standbuchs erklären Lücken
-   *  und blenden nichts aus (06e, F-KA-130). */
+   *  den Sperren des Klartexts (`sperren` des Aufrufers, leer = alle
+   *  Punkte, etwa für die Sicherung); die Vermerke des Standbuchs erklären
+   *  Lücken und blenden nichts aus. */
   async function spur2(stuecke, art, ref, sperren, k) {
     const sb = await standbuchFuer(k, ref);
     const ls = await EdHuelle2.leser(k, sb.buch ? await sb.buch.geraete() : {});
@@ -167,7 +165,7 @@
       { versatz: sb.e.d || 0, sperren: sb.e.x || [], stand: sb.e.s || null })
       .catch((e) => { e.art = art; throw e; });
     const punkte = r.punkte.filter((p) => !gesperrt(p.ts, sperren));
-    punkte.uebernommen = r.befund.uebernommen || null;   // 06e: für die Ansicht (E-KA-81)
+    punkte.uebernommen = r.befund.uebernommen || null;   // 06e: für die Ansicht
     return punkte;
   }
 
@@ -175,8 +173,8 @@
     return spur2(stuecke, art, ref, sperren, k);
   }
 
-  /* DER STAND DER EINSATZHÜLLE IM STANDBUCH (KA-10, E-KA-70, -88): die
-     Felder o, k, a, f, u eines Eintrags. */
+  /* DER STAND DER EINSATZHÜLLE IM STANDBUCH: die Felder o, k, a, f, u
+     eines Eintrags. */
   function standAus(e) {
     const aus = {};
     for (const f of EdHuelle2.STANDFELDER) { if (e && e[f] != null) { aus[f] = e[f]; } }
@@ -195,8 +193,8 @@
    *                       und es gab keine
    *   `uhrzeit-pruefen`   es gab eine, aber für einen ANDEREN Hinweis als
    *                       den, den der Stand jetzt ergibt — mit dem neuen
-   * Bis KA-10 stand hier `Math.max()`: Ein bewusst gesenkter Stand ließ sich
-   * so nicht schreiben, und wer ihn gesetzt hatte, blieb unbekannt.
+   * Kein `Math.max()`: Ein bewusst gesenkter Stand ließe sich so nicht
+   * schreiben, und wer ihn gesetzt hat, bliebe unbekannt.
    * @param r           was `EdHuelle2.einsatzLesen()` geliefert hat; `befund`
    *                    wird auf den Eintrag nachgezogen, der dann galt
    * @param bestaetigt  der bestätigte Hinweis, oder null
@@ -233,7 +231,7 @@
   }
 
   /**
-   * DIE EINSATZHÜLLE ÖFFNEN — MIT ABSENDER UND BEFUNDEN (KA-10).
+   * DIE EINSATZHÜLLE ÖFFNEN — MIT ABSENDER UND BEFUNDEN.
    * @returns {Promise<{inhalt: object, absender: string|null, befund: string[]}|null>}
    *   null ohne Hülle. `absender`: 'konto' oder die SID des Geräts (hex). `befund` weist nicht ab:
    *   'offen-nach-schluss', 'stand-uebernommen' (`EdHuelle2`).
@@ -248,10 +246,10 @@
     /* DER STAND GEHT BEIM LESEN MIT (wie `patLesen()`): Ein späteres
        Zurücklegen auf eine ältere Hülle fällt dann auf. Geschrieben wird,
        sobald der Eintrag danach ein anderer wäre — höherer Zähler, erster
-       Abschluss (`f` haftet, E-KA-76), ein Vermerk, der wegfällt, oder
-       nur der Absender, den ein Blatt von vor KA-09 nicht kennt. Die Seite
-       wartet nicht darauf; was dabei scheitert, steht beim nächsten Lesen
-       wieder an. */
+       Abschluss (`f` haftet), ein Vermerk, der wegfällt, oder nur der
+       Absender, den ein aelteres Blatt nicht kennt. Die Seite wartet
+       nicht darauf; was dabei scheitert, steht beim nächsten Lesen wieder
+       an. */
     if (sb.buch) {
       const alt = standAus(sb.e);
       let neu = null;
@@ -259,9 +257,9 @@
       if (neu && JSON.stringify(neu) !== JSON.stringify(alt)) {
         /* Auf einer Abschrift: Das Fortschreiben läuft der Rückgabe nach
            und darf deren `befund` nicht mehr ändern. */
-        /* GESAMMELT (KA-14, F-KA-124): Ein Export öffnet Tausende Hüllen,
-           und je Hülle ein Schreiben war eine Flut von 409 auf 16
-           Blättern. `fortschreibenGesammelt()` schreibt je Blatt einmal. */
+        /* GESAMMELT: Ein Export öffnet Tausende Hüllen, und je Hülle ein
+           Schreiben war eine Flut von 409 auf 16 Blättern.
+           `fortschreibenGesammelt()` schreibt je Blatt einmal. */
         sb.buch.fortschreibenGesammelt(m.client_ref, abnehmen(Object.assign({}, r), null, null))
           .catch(() => {});
       }
@@ -278,11 +276,11 @@
   }
 
   /**
-   * „DIESEN STAND ÜBERNEHMEN" (E-KA-70) — die bewusste Bestätigung eines
+   * „DIESEN STAND ÜBERNEHMEN" — die bewusste Bestätigung eines
    * Hinweises. `hinweis` ist der aus dem Fehler `uhrzeit-pruefen`, so
-   * zurückgegeben, wie er kam. Öffnet und prüft noch einmal alles; gilt der
-   * Hinweis nicht mehr (die Hülle, ihr Absender oder der Stand hat sich
-   * geändert), steht wieder ein Hinweis-Fehler da — der neue.
+   * zurückgegeben, wie er kam. Öffnet und prüft noch einmal alles; gilt
+   * der Hinweis nicht mehr (die Hülle, ihr Absender oder der Stand hat
+   * sich geändert), steht wieder ein Hinweis-Fehler da — der neue.
    *
    * ERST DAS STANDBUCH, DANN DIE HÜLLE: Der gesenkte Stand und der Vermerk
    * über den verworfenen werden geschrieben, und darauf wird GEWARTET. Geht
@@ -319,18 +317,18 @@
   }
 
   /**
-   * Eine Antwort von `api/mission.php` für die Einsatzansicht aufbereiten:
-   * `m.track` ([lat, lon] je Punkt), `m.spur_punkte` (mit Höhe und Zeit),
-   * `m.phases[i].lat/lon/track_idx` aus der Einsatzhülle, `m.resus` als
-   * Ereignislisten wie bisher. Die Phasen werden über Nummer und Zeit
+   * Eine Antwort von `api/mission.php` für die Einsatzansicht
+   * aufbereiten: `m.track` ([lat, lon] je Punkt), `m.spur_punkte` (mit
+   * Höhe und Zeit), `m.phases[i].lat/lon/track_idx` aus der Einsatzhülle,
+   * `m.resus` als Ereignislisten. Die Phasen werden über Nummer und Zeit
    * zugeordnet (beide Klartext); was nicht passt, über die Reihenfolge.
    *
-   * Dazu (KA-10): `m.ort_absender` (null, 'konto' oder die SID des Geräts)
-   * und `m.ort_befund` (Liste, siehe `einsatzOeffnen()`). Gilt die
+   * Dazu: `m.ort_absender` (null, 'konto' oder die SID des Geräts) und
+   * `m.ort_befund` (Liste, siehe `einsatzOeffnen()`). Gilt die
    * Einsatzhülle erst nach Bestätigung, WIRFT der Weg den Hinweis-Fehler
-   * (`grund` 'uhrzeit-pruefen') — `m.track` und `m.spur_punkte` stehen dann
-   * schon, Phasenorte und Reanimation nicht. Nach der Entscheidung der
-   * Person: derselbe Aufruf mit `{ bestaetigt: e.hinweis }`.
+   * (`grund` 'uhrzeit-pruefen') — `m.track` und `m.spur_punkte` stehen
+   * dann schon, Phasenorte und Reanimation nicht. Nach der Entscheidung
+   * der Person: derselbe Aufruf mit `{ bestaetigt: e.hinweis }`.
    */
   async function fuerAnsicht(m, ck, o) {
     const k = await schluessel(ck);
@@ -342,8 +340,8 @@
     const innen = auf ? auf.inhalt : null;
     m.ort_absender = auf ? auf.absender : null;
     m.ort_befund = auf ? auf.befund : [];
-    /* VOM BROWSER ÜBERNOMMEN (06e, E-KA-81, M-KA-03 D): die Einsatzhülle
-       oder ein Stück der Spur trägt das Kennzeichen. */
+    /* VOM BROWSER ÜBERNOMMEN : die Einsatzhülle oder ein Stück der
+       Spur trägt das Kennzeichen. */
     m.ort_uebernommen = (innen && innen.herkunft && innen.herkunft.uebernommen) || punkte.uebernommen || null;
     const phasen = (innen && innen.phasen) || [];
     const frei = phasen.slice();
@@ -375,7 +373,7 @@
   function melden(e, art, id) {
     if (e && e.grund === 'kein_paar') { return; }
     /* Ein Hinweis ist keine Hülle, die nicht aufging: Sie ist echt, nur die
-       Reihenfolge ist offen (E-KA-70) — das entscheidet die Person. */
+       Reihenfolge ist offen — das entscheidet die Person. */
     if (e && typeof EdHuelle2 !== 'undefined' && e.grund === EdHuelle2.UHRZEIT_PRUEFEN) { return; }
     if (typeof EdApi === 'undefined' || !id) { return; }
     const grund = e && GRUENDE.includes(e.grund) ? e.grund : 'unbekannt';
@@ -556,9 +554,9 @@
    * @param {Array} punkte  aus `spur()`: {seq, lat, lon, ele, ts}, sortiert
    * @returns {Promise<Array>} [{seq_from, punkte, ts_von, ts_bis, huelle}]
    */
-  /* DAS PAAR ZUM SCHREIBEN (KA-06b-3). Der Browser ist der Absender
+  /* DAS PAAR ZUM SCHREIBEN. Der Browser ist der Absender
    * „Konto" — dafür braucht er den privaten Teil, also den
-   * Inhaltsschlüssel (`o.ck`, F-KA-88). */
+   * Inhaltsschlüssel (`o.ck`). */
   async function schreibpaar(o) {
     await paarBereit();
     const pub = (typeof EdKontopaar !== 'undefined') ? EdKontopaar.oeffentlich() : null;
@@ -574,13 +572,12 @@
   }
 
   /**
-   * EINEN GESPERRTEN ZEITRAUM INS STANDBUCH (KA-06b-3, F-KA-87). Ein Schnitt
-   * oder ein Löschen lässt eine Lücke in der Folge der Stücke; in Fassung 2
-   * gilt sie nur, wenn ein Vermerk des Kontos sie deckt — sonst wäre
-   * „ein Stück entfernt" nicht von einem Schnitt zu unterscheiden. Die
-   * Vermerke stehen in der Zeit der Hülle (Klartext minus Versatz). Still:
-   * Ein Fehlschlag hier lässt
-   * den Schnitt stehen; die Lücke fällt dann beim Lesen auf.
+   * EINEN GESPERRTEN ZEITRAUM INS STANDBUCH. Ein Schnitt oder ein Löschen
+   * lässt eine Lücke in der Folge der Stücke; in Fassung 2 gilt sie nur,
+   * wenn ein Vermerk des Kontos sie deckt — sonst wäre „ein Stück entfernt"
+   * nicht von einem Schnitt zu unterscheiden. Die Vermerke stehen in der
+   * Zeit der Hülle (Klartext minus Versatz). Still: Ein Fehlschlag hier
+   * lässt den Schnitt stehen; die Lücke fällt dann beim Lesen auf.
    */
   async function sperreVermerken(ref, von, bis) {
     if (typeof PAT_WRAP === 'undefined') { return null; }
@@ -594,10 +591,10 @@
 
   /**
    * EINEN GESPERRTEN ZEITRAUM WIEDER AUS DEM STANDBUCH — für „Schnitt
-   * zurücknehmen" (06e, F-KA-128). Der Schnitt hatte ihn vermerkt
-   * (`sperreVermerken()`); bleibt der Vermerk stehen, zeigt eine Spur der
-   * Fassung 2 die zurückgekehrten Punkte nicht. Ausgetragen wird nur genau
-   * dieser Zeitraum. Still wie das Vermerken.
+   * zurücknehmen". Der Schnitt hatte ihn vermerkt (`sperreVermerken()`);
+   * bleibt der Vermerk stehen, zeigt eine Spur der Fassung 2 die
+   * zurückgekehrten Punkte nicht. Ausgetragen wird nur genau dieser
+   * Zeitraum. Still wie das Vermerken.
    */
   async function sperreAufheben(ref, von, bis) {
     if (typeof PAT_WRAP === 'undefined') { return null; }
@@ -627,11 +624,11 @@
 
   /**
    * GESPERRTE ZEITRÄUME VIELER AUFZEICHNUNGEN INS STANDBUCH — für das
-   * Einspielen einer Sicherung (KA-14, F-KA-122). Eine eingespielte Spur
-   * verschließt das Konto neu; eine Lücke, die ein Löschen oder Schneiden
-   * hinterlassen hat, gilt in Fassung 2 nur mit einem Vermerk im Standbuch
-   * (`luecke` sonst). Die Vermerke reisen in der Datei mit (`loeschungen`
-   * am Ruhesegment, `schnitte` am Einsatz) und gehen hier hinein, BEVOR die
+   * Einspielen einer Sicherung. Eine eingespielte Spur verschließt das
+   * Konto neu; eine Lücke, die ein Löschen oder Schneiden hinterlassen
+   * hat, gilt in Fassung 2 nur mit einem Vermerk im Standbuch (`luecke`
+   * sonst). Die Vermerke reisen in der Datei mit (`loeschungen` am
+   * Ruhesegment, `schnitte` am Einsatz) und gehen hier hinein, BEVOR die
    * Stücke gesendet werden. Anders als `sperreVermerken()` NICHT still:
    * Wer hier einen Fehler bekommt, darf die Spur nicht als übernommen
    * melden — sie ginge nicht mehr auf.
@@ -650,11 +647,11 @@
     return aus;
   }
 
-  /* DER VERSATZ BEIM SCHREIBEN (F-KA-129, V-KA-05). Ist ein Datensatz
-     umdatiert worden, steht `d` im Standbuch, und der Leser verlangt
-     Klartextzeit − Hüllenzeit = d. Was das Konto danach verschließt, trägt
-     deshalb die Zeit der Hülle (Klartext − d) — sonst scheiterte seine eigene
-     Hülle an `zeit`. Ohne Standbuch (fremdes Paar) 0. */
+  /* DER VERSATZ BEIM SCHREIBEN. Ist ein Datensatz umdatiert worden, steht
+     `d` im Standbuch, und der Leser verlangt Klartextzeit − Hüllenzeit =
+     d. Was das Konto danach verschließt, trägt deshalb die Zeit der Hülle
+     (Klartext − d) — sonst scheiterte seine eigene Hülle an `zeit`. Ohne
+     Standbuch (fremdes Paar) 0. */
   async function versatzFuer(k, ref) {
     if (!k || !k.ck || !ref) { return 0; }
     try { return (await standbuchFuer(k, ref)).e.d || 0; } catch (e) { return 0; }
@@ -741,7 +738,7 @@
         throw fehler('beginn', 'Zum Verschließen fehlt der Beginn des Einsatzes.');
       }
       const sb = await standbuchFuer(k, ref);
-      /* DAS KONTO TRÄGT `schluss` WEITER (E-KA-76): War der Einsatz schon
+      /* DAS KONTO TRÄGT `schluss` WEITER: War der Einsatz schon
          abgeschlossen (`f`), bleibt er es, auch wenn das Formular nichts
          davon weiß — sonst meldete der Browser seine eigene Hülle als
          `offen-nach-schluss`. */

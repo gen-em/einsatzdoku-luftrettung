@@ -59,10 +59,10 @@
   Array.prototype.forEach.call(bloecke, function (block) {
     /* Der Block der aktiven Seite bleibt, wie PHP ihn gesetzt hat — offen.
      * `.aktiv` steht am Eintrag, nicht am Block; hier wird danach gesucht. */
-    /* SEIT NV-03 (Konzept OF) auch der Block, den der Server als aktiven
-     * Bereich auszeichnet — auf der Uebersicht traegt keiner einen aktiven
-     * Eintrag, und am Schreibtisch ist der aktive Block der einzige, den
-     * die Leiste zeigt: zugeklappt stuende sie leer da. */
+    /* Auch der Block, den der Server als aktiven Bereich auszeichnet —
+     * auf der Uebersicht traegt keiner einen aktiven Eintrag, und am
+     * Schreibtisch ist der aktive Block der einzige, den die Leiste
+     * zeigt: zugeklappt stuende sie leer da. */
     var traegtAktiv = !!block.querySelector('.eintrag.aktiv')
                    || block.classList.contains('leiste-gruppe-aktiv');
     var gemerkt = lies(block.dataset.gruppe);
@@ -119,12 +119,12 @@
    * Reiterwechsel ihren Inhalt. */
   if (inhalt.querySelector('.reiter')) { return; }
 
-  /* NUR SICHTBARE KARTEN (Konzept OF, NV-03, OF-P-16, F-OF-11). Bis Web 24
-   * stand eine Marke auch fuer eine Karte, die in einem verborgenen Behaelter
-   * liegt — auf der Backup-Seite „Fuer dich freigegebenes Backup", das nur
-   * erscheint, wenn eine Freigabe vorliegt. Ein Sprung dorthin fuehrte ins
-   * Leere. Gefragt wird nach `[hidden]` an der Karte oder einem Vorfahren,
-   * nicht nach der Box: In der geschlossenen Schublade hat keine Karte eine
+  /* NUR SICHTBARE KARTEN. Ohne die Pruefung stuende eine Marke auch fuer
+   * eine Karte, die in einem verborgenen Behaelter liegt — auf der
+   * Backup-Seite „Fuer dich freigegebenes Backup", das nur erscheint,
+   * wenn eine Freigabe vorliegt. Ein Sprung dorthin fuehrte ins Leere.
+   * Gefragt wird nach `[hidden]` an der Karte oder einem Vorfahren, nicht
+   * nach der Box: In der geschlossenen Schublade hat keine Karte eine
    * Lage, und gezaehlt werden soll trotzdem. */
   var karten = [], liste = null, marken = [];
 
@@ -222,8 +222,8 @@
    */
   var wurzelstil = getComputedStyle(document.documentElement);
   var kopf = parseInt(wurzelstil.getPropertyValue('--kopf'), 10) || 56;
-  /* Unter der Kopfleiste klebt seit NV-01 die Bereichszeile; der Saum
-   * beginnt unter BEIDEN. */
+  /* Unter der Kopfleiste klebt die Bereichszeile; der Saum beginnt
+   * unter BEIDEN. */
   if (document.querySelector('.reiter-bereiche')) {
     kopf += parseInt(wurzelstil.getPropertyValue('--bereiche'), 10) || 48;
   }

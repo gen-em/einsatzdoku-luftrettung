@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/migration_lib.php';
 require_once __DIR__ . '/jobs_lib.php';
@@ -31,10 +31,10 @@ require_once __DIR__ . '/format_lib.php';   // groesse_text(), zeit_relativ(), d
  *
  * DIE AMPEL IST EINE TABELLE, KEINE MEINUNG (Ampeltabelle):
  *
- *   gruen    es ist in Ordnung (bis Schritt 26 blau)
- *   orange   es braucht Aufmerksamkeit, arbeitet aber
- *   rot      es arbeitet NICHT (oder etwas geht dabei verloren)
- *   neutral  nicht eingerichtet, oder eine reine Zahl ohne Wertung
+ *   gruen es ist in Ordnung orange es braucht Aufmerksamkeit,
+ *   arbeitet aber rot es arbeitet NICHT (oder etwas geht dabei
+ *   verloren) neutral nicht eingerichtet, oder eine reine Zahl
+ *   ohne Wertung
  *
  * NUR ORANGE UND ROT WERDEN GEZAEHLT. Neutral heisst „hier ist nichts
  * eingerichtet" und ist keine Aufforderung; gruen ist die Ruhe selbst.
@@ -298,9 +298,9 @@ function status_erhebung(): array
             . 'Kopfleiste steht deshalb ' . $umgebung['farbe'],
             'orange', 'Farbe unbekannt');
     }
-    /* DER NORMALFALL STEHT NICHT MEHR DA (seit Web 24.7, Konzept OF, E-OF-72):
-       ein Etikett mit bekannter Farbe oder keines — die Kopfleiste zeigt es
-       ohnehin. Die Zeile erscheint nur, wenn config.php sich widerspricht. */
+    /* DER NORMALFALL STEHT NICHT DA: ein Etikett mit bekannter Farbe oder
+       keines — die Kopfleiste zeigt es ohnehin. Die Zeile erscheint nur,
+       wenn config.php sich widerspricht. */
 
     /* ---- Adresse der Anlage ---------------------------------------------
      *
@@ -541,16 +541,17 @@ function status_erhebung(): array
         $kdfText .= '. Das Demo-Konto steht auf der Rundenzahl seiner Fixture und '
                   . 'zieht nicht nach (die stille Anhebung überspringt es, und der Reset '
                   . 'spielt die Fixture jedes Mal neu ein) — der Altwert bleibt in '
-                  . 'der Liste, bis der Referenzbestand neu gebaut ist (Backlog Nr. 155)';
+                  . 'der Liste, bis der Referenzbestand neu gebaut ist';
     }
     $server[] = status_z('Schlüsselableitung', $kdfText,
         $kdfVerwaist === [] ? 'gruen' : 'rot',
         $kdfVerwaist !== [] ? 'Anmeldung blockiert'
             : ($kdfAlt > 0 ? 'Übergang läuft' : 'in Ordnung'));
 
-    /* KEINE ZEILE „DATENBANK" MEHR (E-OF-72): Sie wurde nie auffaellig —
-       erreichbar beweist die Seite selbst, die Groesse steht in der Plattform
-       („Kontingent der Datenbank") und in den Servereinstellungen. */
+    /* KEINE ZEILE „DATENBANK" MEHR: Sie wurde nie auffaellig —
+       erreichbar beweist die Seite selbst, die Groesse steht in der
+       Plattform („Kontingent der Datenbank") und in den
+       Servereinstellungen. */
 
     /* ---- DIE VERBINDUNGSGRENZE ----------------------
      *
@@ -622,10 +623,10 @@ function status_erhebung(): array
     }
     $server[] = status_z('Verbindungen', $ulText, $ulTon, $ulPlak);
 
-    /* KEINE ZEILEN „GERAETEMODELLE" UND „PHP UND ZEITZONE" MEHR (E-OF-72).
-       Die erste heilte beim naechsten Joblauf von selbst und steht als Job
-       „Geraetemodelle nachloesen" unter Hintergrundjobs; die zweite wurde nie
-       auffaellig, die PHP-Fassung misst die Plattform. */
+    /* KEINE ZEILEN „GERAETEMODELLE" UND „PHP UND ZEITZONE" MEHR. Die erste
+       heilte beim naechsten Joblauf von selbst und steht als Job
+       „Geraetemodelle nachloesen" unter Hintergrundjobs; die zweite wurde
+       nie auffaellig, die PHP-Fassung misst die Plattform. */
 
     /* ---- RATENSCHUTZ --------------------------------
      *
@@ -649,10 +650,10 @@ function status_erhebung(): array
             'orange', 'aktiv', 'betrieb_sicherheit.php#k-bremse-global');
     }
 
-    /* KEINE ZEILE „GESPERRT" MEHR (E-OF-72): Eine Sperre laeuft von selbst
-       ab und verlangt keine Handlung; die Liste mit „aufheben" steht unter
-       Sicherheit (Kopfaktion dieser Seite). Die Verlangsamung darueber bleibt
-       — sie sagt, dass gerade jemand rät. */
+    /* KEINE ZEILE „GESPERRT" MEHR: Eine Sperre laeuft von selbst ab und
+       verlangt keine Handlung; die Liste mit „aufheben" steht unter
+       Sicherheit (Kopfaktion dieser Seite). Die Verlangsamung darueber
+       bleibt — sie sagt, dass gerade jemand rät. */
 
     /* ---- ABGEWIESENE GERAETEANMELDUNGEN -------------
      *
@@ -693,8 +694,8 @@ function status_erhebung(): array
 
     /* ---- E-Mail --------------------------------------------------------- */
     $mail = [];
-    /* KEINE ZEILE „SMTP" MEHR (E-OF-72): Ob SMTP eingerichtet ist, misst
-       die Plattform; ob es zustellt, sagt „Letzter Versand". */
+    /* KEINE ZEILE „SMTP" MEHR: Ob SMTP eingerichtet ist, misst die
+       Plattform; ob es zustellt, sagt „Letzter Versand". */
 
     /* DER VERSAND WIRD VERMERKT. Sonst koennte niemand
        sagen, ob je eine Mail hinausging: `smtp_eingerichtet()` prüft die
@@ -758,10 +759,10 @@ function status_erhebung(): array
         }
     }
 
-    /* „ANTWORT UND VERSAND" STEHT BEI DEN EMPFEHLUNGEN DER PLATTFORM (seit
-       Web 24.7, E-OF-72). Auf vielen Hostern fehlt fastcgi_finish_request
-       dauerhaft; die Zeile stand dann fuer immer orange, und handeln kann nur
-       die Hosterin. Als Empfehlung faerbt sie die Ampel nicht. */
+    /* „ANTWORT UND VERSAND" STEHT BEI DEN EMPFEHLUNGEN DER PLATTFORM. Auf
+       vielen Hostern fehlt fastcgi_finish_request dauerhaft; die Zeile
+       stand dann fuer immer orange, und handeln kann nur die Hosterin. Als
+       Empfehlung faerbt sie die Ampel nicht. */
     $entkoppelt = antwort_entkoppelbar();
 
     /* ---- Hintergrundjobs ------------------------------------------------- */
@@ -835,9 +836,9 @@ function status_erhebung(): array
                 $ton = 'gruen'; $pl = 'in Ordnung';
                 $klein = 'Zuletzt gelaufen ' . zeit_relativ($j['letzter_lauf']);
             }
-            /* NUR, WAS NICHT GRUEN IST, STEHT EINZELN (E-OF-72). Die
-               Hintergrundjobs zeigen jeden Job ohnehin Zeile fuer Zeile; hier
-               zaehlt eine Sammelzeile den Rest. */
+            /* NUR, WAS NICHT GRUEN IST, STEHT EINZELN. Die
+               Hintergrundjobs zeigen jeden Job ohnehin Zeile fuer
+               Zeile; hier zaehlt eine Sammelzeile den Rest. */
             if ($ton === 'gruen') { $jobsGruen++; continue; }
             $jobZeilen[] = status_z((string)$j['titel'], $klein, $ton, $pl, 'betrieb_jobs.php');
         }
@@ -969,8 +970,8 @@ function status_erhebung(): array
         $proz . ' %',
         'betrieb_server.php');
 
-    /* KEINE ZEILE „ABLAGE" MEHR (E-OF-72): Die Plattform misst dieselbe
-       Ablage („Ablage der Sicherungen", rot, wenn nicht beschreibbar). */
+    /* KEINE ZEILE „ABLAGE" MEHR: Die Plattform misst dieselbe Ablage
+       („Ablage der Sicherungen", rot, wenn nicht beschreibbar). */
 
     /* ---- Plattform ----------------------------------
      *
@@ -992,10 +993,11 @@ function status_erhebung(): array
      * PHP-Arbeitsprozess; die Frage „antwortet er?" beantwortet der Knopf
      * „Testmail an mich" darueber.
      *
-     * NUR ABWEICHENDE EMPFOHLEN-ZEILEN. Erfuellte Empfehlungen sind
-     * Bestaetigung ohne Handlung — zehn davon draengten die drei Zeilen weg,
-     * auf die es ankommt. Die Zahl steht seit Web 24.7 im Kartenkopf
-     * (`empfohlen` in der Rueckgabe), nicht mehr als Schlusszeile.
+     * NUR ABWEICHENDE EMPFOHLEN-ZEILEN. Erfuellte Empfehlungen
+     * sind Bestaetigung ohne Handlung — zehn davon draengten die
+     * drei Zeilen weg, auf die es ankommt. Die Zahl steht im
+     * Kartenkopf (`empfohlen` in der Rueckgabe), nicht als
+     * Schlusszeile.
      */
     $plattform = [];
     $pBefunde  = plattform_pruefen($pdo, false);
@@ -1038,14 +1040,14 @@ function status_erhebung(): array
             'neutral', 'Hinweis');
     }
 
-    /* ---- Konten (seit Web 24.7, E-OF-72) ----------------------------
+    /* ---- Konten ----------------------------
      *
-     * EIGENE KARTE fuer das, was die Konten der Anlage betrifft: wer handeln
-     * kann (aus Server), wie es um ihre Backups steht (aus Backups) und die
-     * Kontrollzahlen des Demo-Kontos (bis Web 24.6 auf `admin_demo.php`,
-     * E-OF-71). Die Papierkorbzahlen sind die Kontrolle des Resets: Der
-     * Papierkorb kommt aus der Fixture zurueck — steht eine auf null, hat
-     * das Einspielen etwas uebersprungen. */
+     * EIGENE KARTE fuer das, was die Konten der Anlage betrifft: wer
+     * handeln kann (aus Server), wie es um ihre Backups steht (aus Backups)
+     * und die Kontrollzahlen des Demo-Kontos. Die Papierkorbzahlen sind
+     * die Kontrolle des Resets: Der Papierkorb kommt aus der Fixture
+     * zurueck — steht eine auf null, hat das Einspielen etwas
+     * uebersprungen. */
     require_once __DIR__ . '/demo_lib.php';
     $demoId = demo_id();
     if ($demoId !== null) {
@@ -1076,8 +1078,8 @@ function status_erhebung(): array
 
     /* ---- Das Betriebsprotokoll, nur wenn es nicht schreibt -----------
      *
-     * Die Karte „Betriebsprotokoll" ist fort (E-OF-72) — ihre Zahlen stehen
-     * an den Reitern des Protokolls. Ihr eigentlicher Zweck bleibt hier:
+     * Die Karte „Betriebsprotokoll" ist fort — ihre Zahlen stehen an den
+     * Reitern des Protokolls. Ihr eigentlicher Zweck bleibt hier:
      * Scheitert das Schreiben, laeuft die Handlung weiter, und das muss
      * jemandem auffallen. */
     require_once __DIR__ . '/protokoll_lib.php';

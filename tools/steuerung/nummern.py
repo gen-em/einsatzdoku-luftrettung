@@ -28,11 +28,11 @@ gegen denselben Vorfahren, für jeden anderen Remote-Zweig gegen
 und der eigene Remote-Zweig zählt nicht mit. Rot ist jede Nummer, die der
 Arbeitsbaum neu anlegt und ein anderer auch.
 
-UND NICHT, WAS EIN OFFENER MERGE MITBRINGT. `Pruefablauf.md` 5.3 misst den
-Arbeitsbaum zwischen `git merge --no-commit` und dem Merge-Commit. Bis dahin
-ist der Vorfahr noch der alte Abzweigpunkt, und jede Nummer, die `main`
-seither vergeben hat, stand im Baum und in `origin/main` als „neu" —
-Scheinüberschneidungen (Nr. 352). Liegt `MERGE_HEAD` vor, zählt deshalb
+UND NICHT, WAS EIN OFFENER MERGE MITBRINGT. `Pruefablauf.md` 5.3 misst
+den Arbeitsbaum zwischen `git merge --no-commit` und dem Merge-Commit.
+Bis dahin ist der Vorfahr noch der alte Abzweigpunkt, und jede Nummer,
+die `main` danach vergeben hat, stuende im Baum und in `origin/main` als
+„neu" — Scheinüberschneidungen. Liegt `MERGE_HEAD` vor, zählt deshalb
 auch dessen Stand als alt.
 
 UND NICHT, WAS DER ANDERE VOM EIGENEN ZWEIG GEERBT HAT.
@@ -108,9 +108,9 @@ def messen(wurzel, holen=True):
         raise NichtGelaufen(f'{HAUPT} fehlt — ohne ihn gibt es keinen gemeinsamen Vorfahren')
     basis = git(wurzel, 'merge-base', 'HEAD', HAUPT).stdout.strip()
     alt = nummern_ref(wurzel, basis)
-    # Ein offener Merge (`git merge --no-commit`, Pruefablauf.md 5.3): Was der
-    # aufgenommene Stand schon trägt, ist nicht neu — nach dem Commit wäre es
-    # der Vorfahr (Nr. 352).
+    # Ein offener Merge (`git merge --no-commit`, Pruefablauf.md 5.3): Was
+    # der aufgenommene Stand schon trägt, ist nicht neu — nach dem Commit
+    # wäre es der Vorfahr.
     if git(wurzel, 'rev-parse', '--verify', '--quiet', 'MERGE_HEAD', pruefen=False).returncode == 0:
         alt |= nummern_ref(wurzel, 'MERGE_HEAD')
     meine = nummern_baum(wurzel) - alt
@@ -139,7 +139,7 @@ def bericht(doppelt, zahlen):
           f"die zusammen {zahlen['fremd']} Nummern neu anlegen")
     for n, ref in doppelt:
         print(f'  ! Nr. {n} legt auch {ref} an — eine der beiden muss eine andere Nummer '
-              f'nehmen (Spanne im Kopf von docs/Backlog.md, E-SD-21)')
+              f'nehmen (Spanne im Kopf von docs/Backlog.md)')
     print(f'{len(doppelt)} Überschneidungen')
     return 1 if doppelt else 0
 
@@ -160,9 +160,10 @@ def _commit(wurzel, text):
 
 
 def _anlage(ordner):
-    """Ein Ursprung mit main (Nr. 1, Erledigt Nr. 2), einem offenen Zweig
-    `fremd` (+5), einem gemergten Zweig `gemergt` (+7) und main danach (+8);
-    davon ein Klon `arbeit` auf Zweig `meins`, abgezweigt VOR 7 und 8."""
+    """Ein Ursprung mit main (Erledigt Nr. 2), einem offenen Zweig
+    `fremd` (+5), einem gemergten Zweig `gemergt` (+7) und main danach
+    (+8); davon ein Klon `arbeit` auf Zweig `meins`, abgezweigt VOR 7 und
+    8."""
     q = os.path.join(ordner, 'quelle')
     os.makedirs(q)
     git(q, 'init', '-q', '-b', 'main')
@@ -239,7 +240,7 @@ FAELLE = [
      set(), lambda a: _nachfolger(a)),
     ('GEGENPROBE: was er danach selbst anlegt, ist seins', {(9, 'origin/nachfolger')},
      lambda a: _nachfolger(a, 9)),
-    ('offener Merge: was main mitbringt, ist nicht neu (Nr. 352)', set(),
+    ('offener Merge: was main mitbringt, ist nicht neu', set(),
      lambda a: _offener_merge(a)),
     ('GEGENPROBE: was der Arbeitsbaum im offenen Merge selbst anlegt, bleibt sichtbar',
      {(5, 'origin/fremd')}, lambda a: _offener_merge(a, 5)),

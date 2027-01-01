@@ -9,12 +9,11 @@ Anlass: Nr. 188 — kein Prüfmittel misst Verweise zwischen Dokumenten
 Rückgabewert 0 = kein Befund · 1 = Befund (auch eine ungenutzte Ausnahme)
 · 2 = gemessen wurde nichts (kein Dokument gefunden).
 
-WOFÜR. Die Dokumentation war überall dort richtig, wo ein
-Werkzeug sie hielt, und dort falsch, wo niemand zählte: Pfade auf Dateien,
-die es nicht mehr gab, Zahlen neben Verzeichnissen, die längst andere waren,
-Kopfzeilen „Stand: 06.09.2026" über Dokumenten, die seither hundertmal
-geändert wurden, und eine `Technik.md`, deren Abschnitte nicht mehr in
-Reihenfolge standen. Vier Regeln, je eine für diese Klassen:
+WOFÜR. Die Dokumentation war überall dort richtig, wo ein Werkzeug sie
+hielt, und dort falsch, wo niemand zählte: Pfade auf Dateien, die es nicht
+gibt, Zahlen neben Verzeichnissen, die längst andere sind, Kopfzeilen mit
+einem Stand, der nicht stimmt, und Abschnitte, die nicht in Reihenfolge
+stehen. Vier Regeln, je eine für diese Klassen:
 
 1. `pfad` — jeder Pfad in Backticks und jedes Linkziel gegen `git ls-files`.
    Aufgelöst wird wohlwollend: wörtlich, relativ zum Dokument, unter
@@ -22,14 +21,14 @@ Reihenfolge standen. Vier Regeln, je eine für diese Klassen:
    `.github/workflows/`, `server/assets/`, als bloßer Dateiname irgendwo im
    Baum, als Endstück eines Pfads. Was dann noch fehlt, steht entweder in
    `dokumente-ausnahmen.md` (mit Klasse und Grund) oder ist ein Befund.
-2. `zahl` — eine Zahl am Verzeichnis („`symbole/` 55 Zeichen" im Baum,
-   „58 Dateien unter `…/symbole/`" im Text) muss eine der Zahlen sein, die
-   `ls` dort liefert: Einträge, Dateien, Ordner, Dateien der häufigsten
-   Endung, Dateien rekursiv. Das ist großzügig; es fängt eine veraltete Zahl,
-   nicht jede. Im Text zählt nur ein Hauptwort für Einträge (Dateien,
-   Zeichen, Prüfungen …). Eine Zahl, die ausdrücklich einen früheren Stand
-   nennt, steht mit Klasse und Grund in der Ausnahmeliste — gegen den Satz,
-   nicht gegen die Zeile.
+2. `zahl` — eine Zahl am Verzeichnis („`symbole/` 55 Zeichen" im Baum, „58
+   Dateien unter `…/symbole/`" im Text) muss eine der Zahlen sein, die `ls`
+   dort liefert: Einträge, Dateien, Ordner, Dateien der häufigsten Endung,
+   Dateien rekursiv. Das ist großzügig; es fängt eine veraltete Zahl, nicht
+   jede. Im Text zählt nur ein Hauptwort für Einträge (Dateien, Zeichen,
+   Prüfungen …). Eine Zahl, die ausdrücklich einen alten Stand nennt, steht
+   mit Klasse und Grund in der Ausnahmeliste — gegen den Satz, nicht gegen
+   die Zeile.
 3. `stand` — keine Kopfzeile „Stand: …" in den ersten acht Zeilen. Den Stand
    eines Dokuments kennt Git (Entscheidung der Betreiberin).
 4. `gliederung` — in `docs/Technik.md` sind die Kapitel `## N.` und die
@@ -40,10 +39,7 @@ Reihenfolge standen. Vier Regeln, je eine für diese Klassen:
    „`Technik.md` 4.14", „docs/Pruefablauf.md 6.4" oder „CLAUDE.md,
    Abschnitt 4" nennt ein Dokument, das es gibt, und eine Nummer, die dort
    als Überschrift steht. Das ist der Wegweiser, der nach einer neuen
-   Gliederung still auf den falschen Abschnitt zeigt. Ausgenommen sind die
-   zwei Fassungsgeschichten (`server/version.php`,
-   `android/version.properties`): Sie erzählen, was zur jeweiligen Fassung
-   galt, und nennen die Nummern von damals.
+   Gliederung still auf den falschen Abschnitt zeigt.
 
 WELCHE DOKUMENTE. `README.md`, `CLAUDE.md`, `docs/*.md` und jede
 `LIESMICH.md` im Baum — ohne die eingefrorenen (Changelog, Archive,
@@ -69,7 +65,6 @@ WURZEL = os.path.dirname(os.path.dirname(HIER))
 AUSNAHMEN = 'tools/quelltext/dokumente-ausnahmen.md'
 TECHNIK = 'docs/Technik.md'
 CODE = ('server/', 'tools/', 'android/', 'watch/', '.github/')
-FASSUNGSGESCHICHTE = {'server/version.php', 'android/version.properties'}
 # „`Technik.md` 4.14", „docs/Pruefablauf.md 6.4", „CLAUDE.md, Abschnitt 4" —
 # „Abschnitt"/„Kapitel" auch nach einem Zeilenumbruch im Kommentar
 ABSCHNITT_RE = re.compile(r'(?<![\w/.-])((?:[\w.-]+/)*([A-Z][\w-]*\.md))`?'
@@ -217,8 +212,7 @@ def nummern(wurzel, doc, vorrat={}):
 
 
 def code_dateien(dateien):
-    return sorted(f for f in dateien if f.startswith(CODE) and not f.endswith('.md')
-                  and f not in FASSUNGSGESCHICHTE)
+    return sorted(f for f in dateien if f.startswith(CODE) and not f.endswith('.md'))
 
 
 def ausnahme(regeln, text, genutzt):
@@ -385,7 +379,7 @@ def selbstprobe():
                            'Drei Dateien unter `server/sym/`.\n\n```\n├── server/\n│   ├── sym/   drei Zeichen\n```\n',
         # Der Verweis ist zerteilt, damit der echte Lauf ihn in dieser Datei nicht liest.
         'server/api/day.php': '<?php\n// Siehe `docs/Technik' + '.md` 2.2 und Technik' + '.md, Abschnitt 1.\n',
-        'server/version.php': '<?php\n// Damals Technik' + '.md 9.9.\n', 'server/sym/a.svg': '', 'server/sym/b.svg': '', 'server/sym/c.svg': '',
+        'server/sym/a.svg': '', 'server/sym/b.svg': '', 'server/sym/c.svg': '',
         AUSNAHMEN: '| Muster | Klasse | Grund |\n|---|---|---|\n',
     }
     def mit(aend):

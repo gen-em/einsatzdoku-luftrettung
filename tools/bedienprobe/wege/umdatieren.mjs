@@ -1,10 +1,10 @@
-/* Weg zu F-KA-129 — ein Diensttag wird umdatiert, die Ortsdaten gehen danach auf.
+/* Weg: ein Diensttag wird umdatiert, die Ortsdaten gehen danach auf.
  * ===========================================================================
  *
- * Konzept KA, 06e (KA-20, E-KA-101). Die Hüllen der Fassung 2 tragen ihre
- * Zeit absolut; nach dem Umdatieren gehen sie nur auf, wenn der Browser den
- * Versatz im Standbuch belegt hat (`assets/umdatieren.js`). Am Demo-Konto
- * (Fixture Format 4, alles Fassung 2):
+ * Konzept KA, 06e. Die Hüllen der Fassung 2 tragen ihre Zeit absolut;
+ * nach dem Umdatieren gehen sie nur auf, wenn der Browser den Versatz im
+ * Standbuch belegt hat (`assets/umdatieren.js`). Am Demo-Konto (Fixture
+ * Format 4, alles Fassung 2):
  *
  *   `umdatieren-versatz`  Diensttag eines Einsatzes mit Ortsdaten einen Tag
  *        vor, über die Seite samt Rückfrage → Startseite → der Einsatz öffnet
@@ -12,11 +12,11 @@
  *   `umdatieren-ohne-versatz`  Gegenprobe: dasselbe mit gesperrtem
  *        `umdatieren.js` → der Einsatz meldet „lassen sich nicht öffnen“.
  *
- * Danach setzt jeder Weg das Demo-Konto zurück (nur örtlich) und leert die
- * Mengenbremse der Demo-Anmeldung (`demo_zustand.php bremse`): Die beiden
- * Wege melden zusammen viermal neu an, und mit den drei Engines riss das
- * die Grenze von 20 je Stunde — der Rest des WebKit-Laufs, Bilderlauf und
- * Barrierefreiheit scheiterten an der Anmeldung (F-KA-132).
+ * Danach setzt jeder Weg das Demo-Konto zurück (nur örtlich) und leert
+ * die Mengenbremse der Demo-Anmeldung (`demo_zustand.php bremse`): Die
+ * beiden Wege melden zusammen viermal neu an, und mit den drei Engines
+ * riss das die Grenze von 20 je Stunde — der Rest des WebKit-Laufs,
+ * Bilderlauf und Barrierefreiheit scheiterten an der Anmeldung.
  *
  * Anlass: Nr. 590.
  */
@@ -30,10 +30,11 @@ const reset = () => {
   execFileSync('php', [ZUSTAND, 'reset'], { cwd: WURZEL, stdio: 'ignore' });
   execFileSync('php', [ZUSTAND, 'bremse'], { cwd: WURZEL, stdio: 'ignore' });
 };
-/* ERST DIE SEITE VERLASSEN, DANN ZURÜCKSETZEN UND ANMELDEN (F-KA-135). Der
- * Reset beendet die Sitzung; die offene Seite merkt es an einer Anfrage im
- * Hintergrund und leitet auf `login.php?ende=abgemeldet` — in WebKit mitten
- * in die Neuanmeldung hinein („interrupted by another navigation"). */
+/* ERST DIE SEITE VERLASSEN, DANN ZURÜCKSETZEN UND ANMELDEN. Der Reset
+ * beendet die Sitzung; die offene Seite merkt es an einer Anfrage im
+ * Hintergrund und leitet auf `login.php?ende=abgemeldet` — in WebKit
+ * mitten in die Neuanmeldung hinein („interrupted by another navigation").
+ * */
 const frisch = async (k) => {
   await k.seite.goto('about:blank').catch(() => {});
   reset();

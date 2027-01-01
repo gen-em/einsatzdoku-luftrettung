@@ -30,10 +30,7 @@ erste, und `&amp;` gilt als Trenner wie `&`. Drei Ergebnisse je Fund:
 WAS SIE NICHT KANN, und warum das kein Mangel ist:
 
   - Ein Verweis, dessen ZIEL erst zur Laufzeit entsteht, taucht hier nicht
-    auf. Zurzeit gibt es keinen; der letzte (`$seite . '&ev=' . $vid` in
-    `admin_stammdaten.php`) ist mit dem Umbau auf Dialoge entfallen, die
-    Seite selbst auch. Kaeme ein solcher
-    Fall neu dazu, faende die Probe ihn nicht — deshalb steht der Hinweis
+    auf. Zurzeit gibt es keinen. Kaeme ein solcher Fall neu dazu, faende die Probe ihn nicht — deshalb steht der Hinweis
     hier statt in einer Ausnahmeliste, die ihn verschwinden liesse.
   - Sie prueft NAMEN, nicht WERTE. Ein `?d=<Kalendertag>` an einer Seite, die
     unter `d` eine Kennung erwartet, ist fuer sie in Ordnung — er ist es
@@ -103,9 +100,9 @@ LIEST = (
     re.compile(r'''\$_GET\s*\[\s*"([^"]+)"\s*\]'''),
     re.compile(r"""\$_REQUEST\s*\[\s*'([^']+)'\s*\]"""),
     re.compile(r"""INPUT_GET\s*,\s*'([^']+)'"""),
-    # Seit Nr. 355 liest jede Seite ueber `get_text('name')` (`eingabe_lib.php`)
-    # und nicht mehr ueber `(string)($_GET['name'] ?? '')`. Ohne diese Form
-    # galten 33 Verweise als „FEHLT".
+    # Jede Seite liest ueber `get_text('name')` (`eingabe_lib.php`) und
+    # nicht ueber `(string)($_GET['name'] ?? '')`. Ohne diese Form galten
+    # 33 Verweise als „FEHLT".
     re.compile(r"""\bget_text\(\s*'([^']+)'"""),
 )
 

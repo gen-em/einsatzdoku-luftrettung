@@ -6,10 +6,10 @@
 // der Laufzeit ausloest. Jede Zeile steht auf dem Display (Blaettern mit
 // Hoch/Runter oder Wischen) und auf der Konsole des Simulators.
 //
-//   DIE BAUSTEINE (Krypto.mc, eine Rechnung neben der App) gegen die Faelle
-//   „kurz" und „spur-3" der Fassung 2 (Vektoren2.mc). Bis KA-28 mass die
-//   Probe sie an Fassung 1 (Vektoren.mc); die ist auf der Uhr fort.
-//   PAAR    Schluesselpaar aus festem d: stimmt der oeffentliche Teil nach
+//   DIE BAUSTEINE (Krypto.mc, eine Rechnung neben der App) gegen die
+//   Faelle „kurz" und „spur-3" der Fassung 2 (Vektoren2.mc). Gemessen wird
+//   an einem Fall der Fassung 2. PAAR Schluesselpaar aus festem d: stimmt
+//   der oeffentliche Teil nach
 //           der Umrechnung in SEC1 mit dem Vektor (EPK)?
 //   ECDH    Z_e gegen den Vektor — in welcher Byteordnung kommt es?
 //   HKDF    Schluesselableitung ueber HMAC gegen den Vektor (Z_e ‖ Z_s)
@@ -18,24 +18,23 @@
 //   HUELLE  die ganze Huelle je Fall byte-gleich
 //   PACKEN  gibt es eine Packfunktion (deflate)?
 //   T-PAAR  Zeit fuer ein frisches Schluesselpaar (dreimal)
-//   KURVE   weist createPublicKey() einen Punkt neben der Kurve ab? (F-S11-85)
+//   KURVE   weist createPublicKey() einen Punkt neben der Kurve ab?
 //   T-<form>-<n>  Spurstueck zu n Punkten in der Innenform binaer/json:
 //           Bauen und Verschliessen in ms, Groesse, Speicher (Zuwachs in kB
 //           gegen den Stand vor dem Schritt, solange alles lebt)
-//   SIGNATUR  kennt das Geraet eine Signatur (ECDSA o. ae.)? (KG-02)
+//   SIGNATUR  kennt das Geraet eine Signatur (ECDSA o. ae.)?
 //   GERAETEPAAR  ein dauerhaftes Paar: beim ersten Lauf erzeugt, privater
 //           Teil im Application.Storage; bei jedem weiteren Lauf daraus neu
 //           gebaut — ist der oeffentliche Teil derselbe, auch ueber eine neue
-//           FASSUNG der Probe (App-Update) hinweg? Zeit und Speicher. (KG-02)
+//           FASSUNG der Probe (App-Update) hinweg? Zeit und Speicher.
 //   T-STATISCH  ECDH mit dem dauerhaften Paar gegen den Empfaenger plus
 //           HMAC-SHA256 ueber 7000 B (500 Punkte binaer): was ein Nachweis
-//           der Herkunft ohne Signatur kostet (KG-02)
+//           der Herkunft ohne Signatur kostet
 //
-//   AB HIER DER KRYPTO-KERN DER APP (KG-03a): watch/source/Huelle.mc und
+//   AB HIER DER KRYPTO-KERN DER APP: watch/source/Huelle.mc und
 //   Huelle2.mc, mit uebersetzt (monkey.jungle) — nicht Krypto.mc daneben.
 //   APP-BEREIT  der Selbsttest der App fuer die Byteordnung, Huelle.bereit()
-//           (seit KA-28 an Z_s des Falls der Fassung 2; APP-HUELLE und
-//           APP-INNEN massen bis dahin Fassung 1 aus Huelle.mc)
+//           (an Z_s des Falls der Fassung 2)
 //   SID     Kennung des Absenders aus seinem Schluessel
 //   ZS      das statische Geheimnis Z_s und der oeffentliche Teil des
 //           Geraetepaars aus festem d
@@ -49,9 +48,9 @@
 //   GERAETEHUELLE, EINSATZ2, NEUSTART  mit dem abgelegten Paar und Zufall
 //           verschliessen: Form, Kennung, Z_s aus dem Speicher und nach
 //           einem nachgestellten Neustart aus dem Storage
-//   T-FASSUNG  500 Punkte durch den Weg der App (Fassung 2): Zeit und
-//           Speicher; Z_s neu (bis KA-28 auch Fassung 1 daneben)
-//   ZAEHLER-…  der Zaehler z der Einsatzhuelle (E-KA-69, KG-09): z gehoert
+//   T-FASSUNG 500 Punkte durch den Weg der App (Fassung 2): Zeit und
+//           Speicher; Z_s neu
+//   ZAEHLER-…  der Zaehler z der Einsatzhuelle: z gehoert
 //           zum Inhalt. Die Regel max(jetzt, letztes + 1) ohne Uhr (FOLGE);
 //           am Speicher mit der Zeit des Geraets, Senden zaehlt nicht (ZEIT);
 //           "gz" einer Uhr vor 5.0.0 und ein Paket ohne z (ALT); ueber das
@@ -90,7 +89,7 @@ class KryptoApp extends Application.AppBase {
 module Probe {
 
     // Fassung dieser Probe. Wer ein App-Update nachstellt, hebt sie und baut
-    // neu, OHNE den Speicher zu leeren (LIESMICH, KG-02).
+    // neu, OHNE den Speicher zu leeren (LIESMICH).
     const FASSUNG = 1;
 
     var zeilen as Array<String> = [];
@@ -204,8 +203,8 @@ module Probe {
                                          g[:fluechtig] as ByteArray, g[:iv] as ByteArray, null);
             urteil("HUELLE " + g[:name], Krypto.gleich(h, g[:huelle] as ByteArray), "(" + h.size() + " B)");
         } else if (n == 7) {
-            // Connect IQ 9.2.0 kennt kein deflate (api.mir durchsucht, S11-02);
-            // gefragt wird trotzdem das Geraet.
+            // Connect IQ 9.2.0 kennt kein deflate (api.mir durchsucht); gefragt
+            // wird trotzdem das Geraet.
             var da = (Toybox has :Compression) || (Toybox has :Zlib);
             melde("PACKEN " + (da ? "vorhanden" : "nicht vorhanden"));
         } else if (n == 8) {
@@ -222,10 +221,10 @@ module Probe {
             var json = (n % 2 == 0);
             spurstueck(punkte, json);
         } else if (n == 13) {
-            // Prueft createPublicKey(), ob der Punkt auf der Kurve liegt
-            // (F-S11-85)? Y um eins veraendert. Eine Meldung, kein Urteil:
-            // Huelle.schluesselSetzen() verlaesst sich darauf, und die Zeile
-            // sagt, ob es das darf.
+            // Prueft createPublicKey(), ob der Punkt auf der Kurve liegt?
+            // Y um eins veraendert. Eine Meldung, kein Urteil:
+            // Huelle.schluesselSetzen() verlaesst sich darauf, und die
+            // Zeile sagt, ob es das darf.
             var falsch = Vektoren2.KONTO.slice(0, 65);
             falsch[64] = (falsch[64] + 1) & 0xff;
             var was = "nicht geprueft";
@@ -319,9 +318,9 @@ module Probe {
         return a;
     }
 
-    // Der Ablauf der Kopplung auf der Uhr (KG-03a), mit Zufall. Was die
-    // Rechnung selbst betrifft, steht in ZUSAGE und WERT gegen den Vektor;
-    // hier geht es um die Reihenfolge und das Ablegen.
+    // Der Ablauf der Kopplung auf der Uhr, mit Zufall. Was die Rechnung
+    // selbst betrifft, steht in ZUSAGE und WERT gegen den Vektor; hier
+    // geht es um die Reihenfolge und das Ablegen.
     function kopplung() as Void {
         var ok = Huelle2.kopplungAbschliessen(Vektoren2.KONTO, Vektoren2.N_B) == null;   // laeuft keine
         var b = Huelle2.kopplungBeginnen();
@@ -376,11 +375,11 @@ module Probe {
     }
 
     // Die Einsatzhuelle: derselbe Inhalt wie PHASEN2 und REA2 der Referenz.
-    // Dreimal verschlossen (KG-09): offen, abgeschlossen, noch einmal
+    // Dreimal verschlossen: offen, abgeschlossen, noch einmal
     // abgeschlossen. Das Paket kommt ohne z (wie aus Uhr 5.0.0): Das erste
     // Verschliessen vergibt eines, `schluss` ein groesseres, das dritte
-    // keines -- gleiches z, innen byte-gleich, eine andere Huelle. Alle drei
-    // oeffnet extern.py und prueft die Folge von aussen.
+    // keines -- gleiches z, innen byte-gleich, eine andere Huelle. Alle
+    // drei oeffnet extern.py und prueft die Folge von aussen.
     function einsatz2() as Void {
         var d = { "startedAt" => "2026-07-17T08:31:05Z",
                   "phases" => [[4, "2026-07-17T08:51:02Z", 47.5601d, 10.7002d],
@@ -426,8 +425,7 @@ module Probe {
                        + " probe-spur 14:3 1784277135 " + a["huelle"]);
     }
 
-    // 500 Punkte durch den Weg der App (Fassung 2). Z_s liegt bereit. Bis
-    // KA-28 lief daneben derselbe Weg in Fassung 1 (Huelle.spurstueck()).
+    // 500 Punkte durch den Weg der App (Fassung 2). Z_s liegt bereit.
     function fassungen() as Void {
         var flat = punkte(0, 500, 1784277065);
         var vor = System.getSystemStats().usedMemory;
@@ -452,7 +450,7 @@ module Probe {
         Huelle.schluesselLoeschen();
     }
 
-    // ---- Der Zaehler z der Einsatzhuelle (E-KA-69, KG-09) ------------------
+    // ---- Der Zaehler z der Einsatzhuelle ------------------
     //
     // z gehoert zum INHALT: vergeben, wenn er sich aendert (Vergleich ueber
     // den SHA-256 ohne z), abgelegt mit dem Paket. Die Schritte laufen NACH
@@ -710,7 +708,7 @@ module Probe {
         gzSetzen(sichern);
     }
 
-    // Das dauerhafte Paar (KG-02). Meldungen, kein Urteil: Ein erster Lauf
+    // Das dauerhafte Paar. Meldungen, kein Urteil: Ein erster Lauf
     // erzeugt, ein zweiter vergleicht.
     function geraetepaar() as Void {
         var vor = System.getSystemStats().usedMemory;
@@ -746,7 +744,7 @@ module Probe {
         melde("Speicher +" + ((System.getSystemStats().usedMemory - vor) / 1024) + " kB");
     }
 
-    // Statisch-statische Einigung plus HMAC ueber ein Spurstueck (KG-02).
+    // Statisch-statische Einigung plus HMAC ueber ein Spurstueck.
     function statisch() as Void {
         var priv = Storage.getValue("kg_priv");
         if (!(priv instanceof ByteArray)) { melde("T-STATISCH ohne Paar"); return; }
@@ -802,8 +800,8 @@ module Probe {
         var t2 = System.getTimer();
         var nach = System.getSystemStats().usedMemory;
         var spitze = (mitte > nach ? mitte : nach) - vor;
-        // KURZE ZEILEN (S11-02, Foto der Fenix 6 Pro vom 13.10.2026): Eine
-        // Zeile mit allen Zahlen lief auf dem runden Display links und rechts
+        // KURZE ZEILEN (Foto der Fenix 6 Pro vom 13.10.2026): Eine Zeile
+        // mit allen Zahlen lief auf dem runden Display links und rechts
         // ueber den Rand. Je Angabe eine Zeile.
         melde("T-" + (json ? "json" : "binaer") + "-" + n);
         melde("bauen " + (t1 - t0) + " ms");

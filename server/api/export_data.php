@@ -195,11 +195,11 @@ function export_meta(array $b, int $userId): never
     }
 
     /* ---- Diensttage --------------------------------------------------------
-     * BEZEICHNUNGEN KOMMEN AUS DEN SNAPSHOT-SPALTEN, nicht aus den
-     * Stammdaten. Der frueher noetige Join auf `aircraft` und `bases` ist damit
-     * entfallen — und mit ihm die Luecke, dass ein geloeschtes Rettungsmittel
-     * einen Export ohne Bezeichnung hinterliess. Ein Export mit IDs waere
-     * ausserhalb dieser Anwendung ohnehin wertlos.
+     * BEZEICHNUNGEN KOMMEN AUS DEN SNAPSHOT-SPALTEN, nicht aus den Stammdaten.
+     * Ein Join auf `aircraft` und `bases` ist nicht noetig — und mit ihm gaebe
+     * es die Luecke, dass ein geloeschtes Rettungsmittel einen Export ohne
+     * Bezeichnung hinterlaesst. Ein Export mit IDs waere ausserhalb dieser
+     * Anwendung ohnehin wertlos.
      *
      * Die personenbezogenen Spalten werden ohne Flag durch NULL ersetzt, statt
      * sie aus der Spaltenliste zu nehmen: Der ANTWORTAUFBAU bleibt dadurch in
@@ -287,15 +287,14 @@ function export_meta(array $b, int $userId): never
             ? 'NULL AS ' . mf_bezeichner($sp) : $sqlCols[$i];
     }
     /* `d.day` kommt aus `days` und steht deshalb in keinem Register von
-     * `missions`. Sein Platz ist hinter `day_id` — dort stand er immer, und
-     * die Reihenfolge einer SELECT-Liste ist das, was ein Leser vergleicht. */
+     * `missions`. Sein Platz ist hinter `day_id`. */
     array_splice($einsCols, 2, 0, 'd.day');
     $st = $pdo->prepare(
-        /* DER ALIAS `manual` STEHT IN BACKTICKS —
-         * aus mf_spalten(), nicht von Hand. Auf MySQL 8.4.0 bis
-         * 8.4.10 ist `manual` auch als ALIAS ein reserviertes Wort; ohne die
-         * Backticks antwortete der Export dort mit 1064. Die Behebung steht an
-         * der einen Stelle, die aus dem Register SQL macht. */
+        /* DER ALIAS `manual` STEHT IN BACKTICKS — aus mf_spalten(), nicht
+         * von Hand. Auf MySQL 8.4.0 bis 8.4.10 ist `manual` auch als ALIAS
+         * ein reserviertes Wort; ohne die Backticks antwortet der Export
+         * dort mit 1064. Die Behebung steht an der einen Stelle, die aus dem
+         * Register SQL macht. */
         'SELECT ' . implode(', ', $einsCols) . "
          FROM missions x
          JOIN days d ON d.id = x.day_id
@@ -359,13 +358,12 @@ function export_meta(array $b, int $userId): never
     $missions = [];
     foreach ($missionRows as $r) {
         $id = (int)$r['id'];
-        /* RUECKFALL IST DER ROHWERT UND NICHT MEHR 'uhr'.
-         * Seit `origin` ein VARCHAR ist, kann dort ein Wert
-         * stehen, den diese Tabelle noch nicht kennt — ein kuenftiger Client.
-         * Ihn als "uhr" auszuliefern waere die schlechteste aller Antworten:
-         * falsch, und nicht als falsch zu erkennen. Der Rohwert ist im
-         * Zweifel unschoen, aber wahr — und er ist der Hinweis darauf, dass
-         * hier eine Beschriftung fehlt. */
+        /* RUECKFALL IST DER ROHWERT UND NICHT 'uhr'. `origin` ist ein
+         * VARCHAR, dort kann ein Wert stehen, den diese Tabelle noch nicht
+         * kennt — ein kuenftiger Client. Ihn als "uhr" auszuliefern waere
+         * die schlechteste aller Antworten: falsch, und nicht als falsch zu
+         * erkennen. Der Rohwert ist im Zweifel unschoen, aber wahr — und er
+         * ist der Hinweis darauf, dass hier eine Beschriftung fehlt. */
         $source = EXPORT_ORIGIN_LABEL[(string)$r['origin']] ?? (string)$r['origin'];
 
         $missions[] = [

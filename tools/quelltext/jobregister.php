@@ -13,11 +13,10 @@ declare(strict_types=1);
  * Abstand wieder. Verlangt ist deshalb ausdruecklich ein PRUEFMITTEL —
  * „sonst wandert das Problem nur eine Ebene weiter".
  *
- * DIE SICHTBARE BESCHREIBUNG WURDE VON WEB 20.26.0 BIS 24.6 ERZEUGT
- * (`jobs_katalog()` aus `array_keys(job_aufraeumen_schritte())`); seit Web
- * 24.7 ist sie ein kurzer Satz mit Beispielen (Konzept OF, E-OF-21), und die
- * Schritte zaehlt nur noch dieses Register. Die Registerzeile in der Dokumentation bleibt Prosa,
- * weil sie mehr sagt als eine Liste — sie wird ab jetzt nachgezaehlt.
+ * DIE SICHTBARE BESCHREIBUNG ist ein kurzer Satz mit Beispielen; die
+ * Schritte zaehlt dieses Register. Die Registerzeile in der
+ * Dokumentation bleibt Prosa, weil sie mehr sagt als eine Liste — sie
+ * wird hier nachgezaehlt.
  *
  * MIT DEM TOKENIZER, NICHT MIT `grep` — und nicht durch Ausfuehren.
  * `jobs_lib.php` laedt in Zeile 37 `db.php` und damit `config.php`; in Stufe

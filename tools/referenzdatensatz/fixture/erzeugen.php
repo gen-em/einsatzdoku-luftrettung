@@ -10,7 +10,7 @@ declare(strict_types=1);
  * Anlass: Nr. 388 — seit Web 23 brach dieses Skript mit Rueckgabe 2 ab,
  * und die eingecheckte Fixture liess sich nicht mehr neu erzeugen.
  *
- * ZWEI SCHRITTE, EIN AUFRUF (seit KA-13, Nr. 563):
+ * ZWEI SCHRITTE, EIN AUFRUF:
  *
  *   1. DIESES SKRIPT liest das Konto, wie es liegt, und schreibt einen
  *      ROHBESTAND in eine Zwischendatei: Konto- und Schluesselmaterial,
@@ -25,18 +25,18 @@ declare(strict_types=1);
  *      Schluessel, `edk2:`, Standbuch, Geraetebuch, Kontopaar. Was dabei wer
  *      verschliesst und warum, steht in seinem Kopf.
  *
- * BIS KA-13 oeffnete dieses Skript Stuecke und Einsatzhuellen selbst (in
- * PHP, nur Fassung 1) und schrieb Format 3 — Ortsdaten im Klartext, die der
- * Reset auf der Zielanlage in Fassung 1 verschloss. Mit umgelegter Weiche
- * liegt in einem Konto beides nebeneinander (Geraete, die neu gekoppelt
- * haben, senden Fassung 2; der Browser schreibt `edk2:`), und Fassung 1
- * truege keinen Herkunftsnachweis. Das Oeffnen steht deshalb an EINER
- * Stelle, in Python, bei der Referenz.
+ * Dieses Skript oeffnet nicht selbst Stuecke und Einsatzhuellen selbst
+ * (in PHP, nur Fassung 1) und schrieb Format 3 — Ortsdaten im Klartext,
+ * die der Reset auf der Zielanlage in Fassung 1 verschloss. Mit
+ * umgelegter Weiche liegt in einem Konto beides nebeneinander (Geraete,
+ * die neu gekoppelt haben, senden Fassung 2; der Browser schreibt
+ * `edk2:`), und Fassung 1 truege keinen Herkunftsnachweis. Das Oeffnen
+ * steht deshalb an EINER Stelle, in Python, bei der Referenz.
  *
  * WARUM NICHT AUS DER .edbak: Ihr Kern traegt `pat_blob` verschluesselt und
  * die Ortsdaten so, wie der Browser sie beim Sichern geoeffnet hat; den
  * Schluessel, unter dem die Datei versiegelt ist, kennt nur, wer sie
- * herunterlaedt, und das Schluesselmaterial des Kontos fehlt in ihr (F-RD-02).
+ * herunterlaedt, und das Schluesselmaterial des Kontos fehlt in ihr.
  *
  * DIESES SKRIPT LIEST NUR. Es schreibt zwei Dateien, sonst nichts.
  *
@@ -89,13 +89,13 @@ if ($u['role'] !== 'user') {
     abbruch("Das Demo-Konto muss die Rolle 'user' haben, hat aber '{$u['role']}'.");
 }
 /* DIE RUNDENZAHL DER FIXTURE IST `KDF_ITER_ZIEL` — durch Bau, nicht durch
- * einen Riegel. Bis KA-13 schrieb dieses Skript `kdf_iter` und die Huelle
- * des Kontos unveraendert in die Fixture und brach ab, wenn das Konto unter
- * dem Ziel stand: `api/kdf_upgrade.php` ueberspringt das Demo-Konto, ein
- * Altwert in der Fixture kaeme also nie mehr aus `KDF_ITER_LISTE` heraus.
- * Jetzt rechnet `verschliessen.py` Huelle und Anmelde-Hash selbst aus dem
- * Demo-Passwort, mit der Zahl, die hier mitgeht — die Fixture traegt das
- * Ziel, auf welcher Zahl das Konto auch steht. */
+ * einen Riegel. `kdf_iter` und die Huelle des Kontos gehen nicht
+ * unveraendert in die Fixture: `api/kdf_upgrade.php` ueberspringt das
+ * Demo-Konto, ein Altwert in der Fixture kaeme also nie aus
+ * `KDF_ITER_LISTE` heraus. Deshalb rechnet `verschliessen.py` Huelle und
+ * Anmelde-Hash selbst aus dem Demo-Passwort, mit der Zahl, die hier
+ * mitgeht — die Fixture traegt das Ziel, auf welcher Zahl das Konto auch
+ * steht. */
 
 /* DIE HUELLE DES KONTOS TRAEGT KEINEN ANTEIL (`edk2:`), SONST ABBRUCH.
  *

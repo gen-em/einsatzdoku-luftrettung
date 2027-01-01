@@ -7,10 +7,10 @@ declare(strict_types=1);
  *
  * Anlass: Nr. 204 — smtp_letzter_fehler() nannte den Grund des vorigen Versuchs
  *
- * DIE EMPFAENGER LIEGEN UNTER `mailprobe.pruefung`, nicht mehr unter
- * `.invalid`: Seit Nr. 450 reiht `mail_einreihen()` die reservierten
- * Domains gar nicht erst ein. Nach draussen geht trotzdem nichts — die
- * Probe stellt den Mailserver auf die Gegenstelle auf 127.0.0.1.
+ * DIE EMPFAENGER LIEGEN UNTER `mailprobe.pruefung`, nicht unter
+ * `.invalid`: `mail_einreihen()` reiht die reservierten Domains gar
+ * nicht erst ein. Nach draussen geht trotzdem nichts — die Probe
+ * stellt den Mailserver auf die Gegenstelle auf 127.0.0.1.
  *
  * Aufruf:  php tools/proben/mail/probe.php
  *
@@ -325,12 +325,12 @@ pruef('Empfaenger, Betreff und Rumpf sind geleert',
       'empfaenger=' . var_export($z['empfaenger'] ?? null, true));
 pruef('Zustellung unter 2 s', $d < 2.0, sprintf('%.2f s', $d));
 
-/* DIE KODIERUNG AUF DER LEITUNG. Frueher
- * gingen Umlaute und Gedankenstriche als rohe 8-Bit-Bytes hinaus, ohne
- * `Content-Transfer-Encoding` — ein strenger Empfaenger darf sie verwerfen.
- * Gemessen an dem, was die Gegenstelle mitgeschnitten hat: die Kopfzeile,
- * jede Zeile 7-Bit und unter 77 Zeichen, und der dekodierte Rumpf ist
- * wieder der Text mit seinen Umlauten. */
+/* DIE KODIERUNG AUF DER LEITUNG. Umlaute und Gedankenstriche als rohe
+ * 8-Bit-Bytes ohne `Content-Transfer-Encoding` darf ein strenger
+ * Empfaenger verwerfen. Gemessen an dem, was die Gegenstelle
+ * mitgeschnitten hat: die Kopfzeile, jede Zeile 7-Bit und unter 77
+ * Zeichen, und der dekodierte Rumpf ist wieder der Text mit seinen
+ * Umlauten. */
 $roh = (string)@file_get_contents($tmp . '/mitschnitt.eml');
 [$kopf, $rumpf] = array_pad(explode("\r\n\r\n", $roh, 2), 2, '');
 pruef('Kopfzeile Content-Transfer-Encoding: quoted-printable',
@@ -349,12 +349,12 @@ pruef('… und dekodiert wieder UTF-8 mit Umlauten und dem Link',
       mb_substr(preg_replace('/\s+/', ' ', $klar), 0, 60));
 
 /* ======================================================================== */
-abschnitt('3a  Ohne Benutzer oder Passwort — kein Versuch (R17-22, F-R17-46)');
-/* Frueher galt ein Mailserver ohne Anmeldedaten als eingerichtet,
- * `smtp_send()` schickte trotzdem `AUTH LOGIN` mit zwei Warnungen und
- * scheiterte. Die Betreiberin hat entschieden: Die Anmeldung ist Pflicht.
- * Also: nicht eingerichtet, die Probe sagt warum, und `smtp_send()` baut
- * gar keine Verbindung auf. */
+abschnitt('3a  Ohne Benutzer oder Passwort — kein Versuch');
+/* Ein Mailserver ohne Anmeldedaten gilt nicht als eingerichtet; sonst
+ * schickte `smtp_send()` `AUTH LOGIN` mit zwei Warnungen und scheiterte.
+ * Die Betreiberin hat entschieden: Die Anmeldung ist Pflicht. Also:
+ * nicht eingerichtet, die Probe sagt warum, und `smtp_send()` baut gar
+ * keine Verbindung auf. */
 $ohne = $cfg;
 $ohne['smtp']['user'] = '';
 file_put_contents($cfgPfad, "<?php return " . var_export($ohne, true) . ";\n");
@@ -380,8 +380,8 @@ pruef('mit Benutzer und Passwort wieder eingerichtet', smtp_eingerichtet() === t
 /* ======================================================================== */
 abschnitt('4  Vorlaeufige Absage — Leiter, Grund, Kennung');
 
-/* 450 STATT 550 seit Nr. 454: Eine 5xx beim Empfaenger ist endgueltig und
- * geht nicht mehr auf die Leiter (Abschnitt 4a). */
+/* 450 STATT 550: Eine 5xx beim Empfaenger ist endgueltig und geht nicht
+ * auf die Leiter (Abschnitt 4a). */
 mp_gegenstelle('aufschub');
 $pdo->exec('DELETE FROM mail_warteschlange');
 $e = mail_einreihen('passwort_reset', $adr, ['link' => $beispiel['link']]);
@@ -401,7 +401,7 @@ pruef('Naechster Versuch nach 300 s (erste Sprosse)', abs($abstand - 300) <= 2,
       $abstand . ' s');
 
 /* ======================================================================== */
-abschnitt('4a  Endgueltige Absage — sofort unzustellbar, nur beim Empfaenger (Nr. 454)');
+abschnitt('4a  Endgueltige Absage — sofort unzustellbar, nur beim Empfaenger');
 
 /* Anlass: Nr. 454 — eine 550 lief 24 Stunden lang die ganze Leiter durch.
  * Endgueltig ist nur, was den EMPFAENGER ablehnt: 5xx beim RCPT TO und nach
@@ -421,9 +421,9 @@ foreach ($faelle as [$art, $soll, $was]) {
                                                 'neu' => $beispiel['neu'],
                                                 'durch' => $beispiel['durch']]);
     $z = mp_letzte();
-    /* DIE RUECKGABE PASST ZUR ZEILE (Nr. 481): Bis Web 23.7.5 hiess jeder
-     * gescheiterte erste Versuch `wartet`, und die Seite sagte „wird erneut
-     * versucht" — auch bei einer Zeile, die schon `unzustellbar` stand. */
+    /* DIE RUECKGABE PASST ZUR ZEILE: Nicht jeder gescheiterte erste
+     * Versuch heisst `wartet` — eine Zeile, die schon `unzustellbar`
+     * ist, wird nicht erneut versucht. */
     $eSoll = $soll === 'unzustellbar' ? MAIL_UNZUSTELLBAR : MAIL_WARTET;
     pruef($was . ': mail_einreihen() meldet ' . $eSoll, $e === $eSoll, $e);
     $st = $pdo->prepare("SELECT COUNT(*) FROM protokoll_ereignisse
@@ -449,7 +449,7 @@ abschnitt('5  Fuenf Sprossen, dann unzustellbar — Adresse bleibt stehen');
  * die dritte Sprosse liegt bei 300+1800+7200 s. Der Reset-Link stirbt also an
  * seiner Frist, nicht an der Leiter. Beides wird gemessen, jedes an dem
  * Eintrag, fuer den es gilt. */
-mp_gegenstelle('aufschub');      // vorlaeufig: die Leiter (Nr. 454)
+mp_gegenstelle('aufschub');      // vorlaeufig: die Leiter
 $pdo->exec('DELETE FROM mail_warteschlange');
 mail_einreihen('adresswechsel', $adr, ['alt' => $beispiel['alt'],
                                        'neu' => $beispiel['neu'],
@@ -465,7 +465,7 @@ for ($i = 2; $i <= 5; $i++) {
 $z = mp_letzte();
 pruef('Nach fuenf Versuchen unzustellbar', ($z['zustand'] ?? '') === 'unzustellbar',
       (string)($z['zustand'] ?? '-') . ', versuche=' . (int)($z['versuche'] ?? 0));
-pruef('Die Adresse steht noch da (E-P5a-39)', ($z['empfaenger'] ?? null) === $adr,
+pruef('Die Adresse steht noch da', ($z['empfaenger'] ?? null) === $adr,
       var_export($z['empfaenger'] ?? null, true));
 pruef('Der Rumpf ist weg (Token!)', ($z['text'] ?? null) === null, '');
 
@@ -556,7 +556,7 @@ pruef('Keine dieser drei hat eine Zeile hinterlassen', $nachher === $vorher,
       $vorher . ' -> ' . $nachher);
 
 /* ======================================================================== */
-abschnitt('10a  Reservierte Domains — nicht eingereiht, ein Protokolleintrag (Nr. 450)');
+abschnitt('10a  Reservierte Domains — nicht eingereiht, ein Protokolleintrag');
 
 /* Anlass: Nr. 450 — Stufe 2 legt Konten unter `…@example.invalid` an, und
  * jede Einladung lief auf Staging die Leiter durch. */
@@ -648,13 +648,13 @@ pruef('Mit Einstellung: genau diese eine',
 /* ======================================================================== */
 abschnitt('13  Das Fehlerprotokoll nennt keinen Empfaenger');
 
-/* DIE MELDUNG STEHT IM REITER SYSTEM (`system_melden()`), nicht
- * in der Datei von `error_log`. Frueher las dieser Abschnitt die
- * Datei — und waere danach blind gewesen: 0 Byte, also auch 0 Adressen,
- * und die erste Pruefung gruen. Jetzt verlangt er einen Eintrag,
- * bevor er ihn nach der Adresse absucht, und haelt dessen Kennung gegen die
- * Fehlerspalte der Warteschlange — die Kennung ist der Faden zwischen
- * Ursache und Adressat. */
+/* DIE MELDUNG STEHT IM REITER SYSTEM (`system_melden()`), nicht in der
+ * Datei von `error_log`. Laese dieser Abschnitt die Datei, waere er
+ * danach blind: 0 Byte, also auch 0 Adressen, und die erste Pruefung
+ * gruen. Deshalb verlangt er einen Eintrag, bevor er ihn nach der
+ * Adresse absucht, und haelt dessen Kennung gegen die Fehlerspalte der
+ * Warteschlange — die Kennung ist der Faden zwischen Ursache und
+ * Adressat. */
 $sysVorher = (int)$pdo->query('SELECT COALESCE(MAX(id), 0) FROM protokoll_ereignisse')->fetchColumn();
 mp_gegenstelle('ablehnen');
 $pdo->exec('DELETE FROM mail_warteschlange');
@@ -708,9 +708,10 @@ try {
     $pdo->prepare("UPDATE users SET status = 'gesperrt' WHERE id = ?")->execute([$gesperrt]);
 
     $ziele = rundmail_empfaenger();
-    /* Konten der Anlage unter reservierten Domains (`…@example.invalid`,
-     * die Pruefkonten) reiht `mail_einreihen()` seit Nr. 450 nicht mehr
-     * ein — sie zaehlen nicht zu den Erreichbaren der Rundmail. */
+    /* Konten der Anlage unter reservierten Domains
+     * (`…@example.invalid`, die Pruefkonten) reiht `mail_einreihen()`
+     * nicht ein — sie zaehlen nicht zu den Erreichbaren der Rundmail.
+     * */
     $N = count(array_filter($ziele, static fn($m) => mail_domain_reserviert($m) === null));
     $drin = array_values(array_filter($ziele, static fn($m) => str_starts_with($m, 'rund-')));
     sort($drin);

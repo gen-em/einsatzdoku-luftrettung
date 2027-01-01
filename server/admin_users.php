@@ -112,8 +112,7 @@ const KONTEN_SPALTEN = [
 $notice = null; $error = null; $setzLink = null;
 $auswahlVerbraucht = false; $auswahlRest = '';
 
-/* EIN WERT AUS DER ADRESSE: `get_text()` (`eingabe_lib.php`, Nr. 355). Bis
- * Web 23.6.4 stand hier dieselbe Huelle als `get_text()`. */
+/* EIN WERT AUS DER ADRESSE: `get_text()` (`eingabe_lib.php`). */
 
 /* UMLEITEN NACH DEM POST. Was ein Konto anlegt
  * oder sichert, endet mit `flash_setzen()` und einer Umleitung auf dieselbe
@@ -124,12 +123,12 @@ $auswahlVerbraucht = false; $auswahlRest = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = post_text('action');
     handlung_erlaubt($action);   // der Support hat hier keine (Rolle vor Token)
-    /* EIN KONTO MIT RECHTEN NUR MIT FRISCHEM CODE (seit Web 24.12.0, KA-03,
-     * F-KA-03). Der Rollenwechsel eines bestehenden Kontos verlangt ihn seit
-     * P5c; das gleichwertige Anlegen war der Nachbarweg, ueber den eine
-     * uebernommene Sitzung sich ein dauerhaftes Konto mit Rechten
-     * verschaffen konnte. Ein Konto der Rolle `user` braucht ihn nicht. Vor
-     * dem Formular-Token, wie in `admin_user.php`. */
+    /* EIN KONTO MIT RECHTEN NUR MIT FRISCHEM CODE. Der Rollenwechsel eines
+     * bestehenden Kontos verlangt ihn ebenso; ohne ihn waere das
+     * gleichwertige Anlegen ein Nachbarweg, ueber den eine uebernommene
+     * Sitzung sich ein dauerhaftes Konto mit Rechten verschafft. Ein Konto
+     * der Rolle `user` braucht ihn nicht. Vor dem Formular-Token, wie in
+     * `admin_user.php`. */
     if ($action === 'user_add' && rolle_darf_support(post_text('role', 'user'))) {
         zweitfaktor_frisch_verlangen('konto_mit_rechten');
     }
@@ -216,7 +215,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($angelegt && rolle_darf_support($role)) {
                     /* JEDE BETREIBERIN ERFAEHRT VON EINEM NEUEN KONTO MIT
-                     * RECHTEN (KA-03) — ohne Adressen im Text, wie der
+                     * RECHTEN — ohne Adressen im Text, wie der
                      * Widerspruch gegen einen Adresswechsel. Wer es nicht
                      * selbst angelegt hat, sieht hier zuerst davon. */
                     foreach (mail_betreiberinnen() as $an) {
@@ -321,7 +320,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = 'Nicht erzeugt: ' . implode(' · ', array_unique($schlecht));
             }
             /* Zahl, Gruende und Restauswahl reisen ueber die Sitzung mit
-             * — die Restauswahl setzt das Skript unten wie bisher. */
+             * — die Restauswahl setzt das Skript unten. */
             flash_setzen('notice', $notice, '',
                          ['fehler' => $error, 'auswahl_rest' => $auswahlRest]);
             header('Location: ' . konten_weg());
@@ -659,8 +658,8 @@ ui_seite_start(['titel' => 'NutzerInnen']);
         if ($nurSupport && $key === 'admins') { continue; }
         $pillen[] = ['text' => $text, 'aktiv' => $filter === $key, 'zahl' => (int)$zahlen[$key],
                      'href' => konten_weg(['f' => $key === 'alle' ? '' : $key, 's' => '']),
-                     /* „Alle" ist kein gesetzter Filter; die anderen nimmt
-                      * das Kreuz ihrer Pille zurück (Filterknopf, E-OF-18). */
+                     /* „Alle" ist kein gesetzter Filter; die anderen nimmt das
+                      * Kreuz ihrer Pille zurück (Filterknopf). */
                      'vorgabe' => $key === 'alle',
                      'weg' => konten_weg(['f' => '', 's' => ''])];
     }
@@ -708,11 +707,10 @@ ui_seite_start(['titel' => 'NutzerInnen']);
             <td class="wahl-spalte"><?php if (!$nurSupport && $k['stand']['stand'] !== 'demo'): ?><input type="checkbox" data-kontowahl
                 value="<?= (int)$k['id'] ?>"
                 aria-label="<?= e((string)($k['name'] ?: $k['email'])) ?> auswählen"><?php endif; ?></td>
-            <?php /* DER NAME IST DER VERWEIS (E-OF-53). Bis Web 24.5 stand
-                     rechts eine Spalte „Öffnen" — bei 1024 px angeschnitten
-                     (Nr. 342). Ein Verweis je Zeile, für die Tastatur; der
-                     Vorlesetext sagt „Konto … öffnen". Ohne Namen trägt die
-                     Adresse den Verweis und steht nicht zweimal da. */ ?>
+            <?php /* DER NAME IST DER VERWEIS. Ein Verweis je Zeile, für
+                     die Tastatur; der Vorlesetext sagt „Konto … öffnen".
+                     Ohne Namen trägt die Adresse den Verweis und steht
+                     nicht zweimal da. */ ?>
             <td>
               <a class="konto-name" href="<?= e($ziel) ?>"><span class="nur-vorlesen">Konto </span><?=
                 e((string)($k['name'] ?: $k['email'])) ?><span class="nur-vorlesen"> öffnen</span></a>
@@ -825,7 +823,7 @@ ui_seite_start(['titel' => 'NutzerInnen']);
 <?php endif; ?>
 </script>
 <script<?= kopf_nonce_attr() ?>>
-/* AUSWAHL UEBER SEITEN HINWEG (E-P3-41).
+/* AUSWAHL UEBER SEITEN HINWEG.
  *
  * Die Sammelleiste soll „n ausgewählt" auch dann noch sagen, wenn man auf
  * Seite 3 weitergeblättert hat. Die Kaestchen der uebrigen Seiten stehen aber

@@ -267,7 +267,7 @@ $alt2 = sitzung_schreiben(['user_id' => $uid, 'epoch' => $epoch, 'last_seen' => 
 $keks = [session_name() => $alt2, $BIND => bin2hex(random_bytes(32))];
 $r = http('GET', 'einstellungen.php');
 pruefe($r['code'] === 200 && str_contains($r['rumpf'], $bindungEnde),
-       'mit irgendeinem Cookie → ende=bindung (keine Übernahme, E-SR-04)', (string)$r['code']);
+       'mit irgendeinem Cookie → ende=bindung (keine Übernahme)', (string)$r['code']);
 pruefe(!is_file($ort . '/sess_' . $alt2) || !str_contains((string)file_get_contents($ort . '/sess_' . $alt2), 'user_id'),
        '… und die Datei trägt danach keine Anmeldung mehr');
 

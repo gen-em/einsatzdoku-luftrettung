@@ -7,10 +7,9 @@
 #          bash tools/proben/proben.sh alle
 #          bash tools/proben/proben.sh --liste
 #
-# Frueher waren das zwanzig Ordner mit zwanzig Anleitungen und zwanzig
-# Aufrufkonventionen — `probe.php`, `pruefe.mjs`, `probe.mjs`, `pruefen.php`,
-# je nachdem, wer sie geschrieben hatte. Die Messungen darunter sind
-# unverändert; die Abnahme steht im Prüfdokument.
+# Ein Aufruf fuer alle Proben, statt je Ordner eine eigene Anleitung
+# und Aufrufkonvention. Die Messungen darunter sind unverändert; die
+# Abnahme steht im Prüfdokument.
 set -uo pipefail
 
 WURZEL="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -19,8 +18,7 @@ cd "$WURZEL" || exit 1
 # Die Versandprobe braucht laufende Gegenstellen. Mit einem Wurzelpfad als
 # Argument misst sie gegen das, was dort läuft (auch die echten Server aus
 # `echte_gegenstellen.sh`); ohne startet dieser Läufer die Nachbauten aus
-# `gegenstellen.py` und hält sie danach an. Bis dahin stand
-# sie unter „nicht in alle", und im Prüfstand war sie rot, ohne zu messen.
+# `gegenstellen.py` und hält sie danach an.
 versand_mit_nachbau() {
     if [ $# -gt 0 ]; then php tools/proben/versand/probe.php "$@"; return; fi
     local ordner pid rc=0 i

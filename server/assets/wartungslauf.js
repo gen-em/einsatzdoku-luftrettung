@@ -222,10 +222,10 @@
       throw Object.assign(new Error('Der Rundlauf weicht ab — nichts geschickt.'), { grund: 'rundlauf' });
     }
 
-    /* DIE ORTSHÖHE ÜBER DAS STANDBUCH (KA-06b-3): lesen beide Fassungen,
-       schreiben mit der Weiche an `edk2:` samt Blatt (Feld `blaetter`, nur
-       dann). Ein Konflikt am Blatt lässt die Spur liegen wie jedes andere
-       409 — der nächste Lauf zählt auf dem übernommenen Stand neu. */
+    /* DIE ORTSHÖHE ÜBER DAS STANDBUCH: lesen beide Fassungen, schreiben
+       mit der Weiche an `edk2:` samt Blatt (Feld `blaetter`, nur dann).
+       Ein Konflikt am Blatt lässt die Spur liegen wie jedes andere 409 —
+       der nächste Lauf zählt auf dem übernommenen Stand neu. */
     let klar = null;
     if (e.art === 'mission') {
       try {

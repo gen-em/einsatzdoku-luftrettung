@@ -15,21 +15,21 @@
 # Geraet und Zahl unter $CIQ_BASIS/syncseite/ — die Rechnung sagt, ob die
 # Bloecke sich beruehren, das Bild, ob es so aussieht.
 #
-# DIE BREITE (Nr. 470). Seit BR6-06 schreibt die Kopie je Bild auch die
-# groesste Ueberschreitung einer Zeile des unteren Blocks in die Konsole
-# ("SYNCBREITE <Textbreite minus Sehne> <Zeile>"), mit derselben Sehne, die
-# die App misst (Ui.kanteW). Gruen ist sie bei hoechstens 0. Bis dahin sah
-# nur das Bild, dass auf der Venu 3s bei sechs und sieben Zeilen beide Enden
-# von "Action halten: Geraet koppeln" fehlten.
-# SYNCSEITE_OHNE_KURZFORM=1 schaltet in der Kopie die Kurzform ab — die
-# Gegenprobe, dass die Messung den Fehler findet.
+# DIE BREITE. Seit BR6-06 schreibt die Kopie je Bild auch die groesste
+# Ueberschreitung einer Zeile des unteren Blocks in die Konsole
+# ("SYNCBREITE <Textbreite minus Sehne> <Zeile>"), mit derselben Sehne,
+# die die App misst (Ui.kanteW). Gruen ist sie bei hoechstens 0. Auf der
+# Venu 3s fehlen ohne Kurzform bei sechs und sieben Zeilen beide Enden von
+# "Action halten: Geraet koppeln". SYNCSEITE_OHNE_KURZFORM=1 schaltet in
+# der Kopie die Kurzform ab — die Gegenprobe, dass die Messung den Fehler
+# findet.
 #
-# DIE AUSNAHMEN (E-BR6-17, Q-BR6-10). Die Messung bleibt streng: Sehne MIT
-# dem Sicherheitsrand der App (16 Bezugspixel, auf der Venu 3s rund 28 px).
-# Wo eine Zeile bewusst ein Stueck in diesen Rand ragt, steht sie unten mit
-# Geraet, Zeilenzahl, Text, hoechstem erlaubtem Ueberstand und Grund. Sie
-# ist dann gruen, wird aber in JEDEM Lauf als Ausnahme genannt; ragt sie
-# weiter, oder steht dort ein anderer Text, ist sie rot.
+# DIE AUSNAHMEN. Die Messung bleibt streng: Sehne MIT dem Sicherheitsrand
+# der App (16 Bezugspixel, auf der Venu 3s rund 28 px). Wo eine Zeile
+# bewusst ein Stueck in diesen Rand ragt, steht sie unten mit Geraet,
+# Zeilenzahl, Text, hoechstem erlaubtem Ueberstand und Grund. Sie ist dann
+# gruen, wird aber in JEDEM Lauf als Ausnahme genannt; ragt sie weiter,
+# oder steht dort ein anderer Text, ist sie rot.
 #
 # AUFRUF   bash tools/uhr-pruefstand/syncseite/syncseite.sh [geraet ...]
 #          (Vorgabe fenix6pro fr945 venu3s; braucht `pruefstand.sh aufbau`)
@@ -49,8 +49,8 @@ fehler() { printf '\033[31mFEHLER:\033[0m %s\n' "$*" >&2; exit 1; }
 
 # geraet|zeilen|text|hoechstens px|grund
 AUSNAHMEN=(
-  "venu3s|6|Koppeln: Action halten|6|im Bild ganz lesbar; „… halten“ wie ueberall auf der Uhr (E-BR6-17)"
-  "venu3s|7|Koppeln: Action halten|6|im Bild ganz lesbar; „… halten“ wie ueberall auf der Uhr (E-BR6-17)"
+  "venu3s|6|Koppeln: Action halten|6|im Bild ganz lesbar; „… halten“ wie ueberall auf der Uhr"
+  "venu3s|7|Koppeln: Action halten|6|im Bild ganz lesbar; „… halten“ wie ueberall auf der Uhr"
 )
 ausnahme() {   # ausnahme <geraet> <zeilen> <text> -> erlaubter Ueberstand und Grund, sonst nichts
     local e g z t m r

@@ -166,9 +166,9 @@ export const wege = [
         const zeile = await s.evaluate(() => {
           const z = [...document.querySelectorAll('#k-zweitfaktor .zeile')]
             .find(e => e.textContent.includes('Gemerkte Geräte'));
-          /* Seit Web 24.5 (E-OF-19) steht die Zahl in der Kleinzeile
-             („1 Gerät · …"); seit Web 24.10.0 steht die Zeile im Dialog
-             „Zweitfaktor verwalten" — fürs Bild geöffnet. */
+          /* Die Zahl steht in der Kleinzeile („1 Gerät
+             · …"); die Zeile steht im Dialog „Zweitfaktor
+             verwalten" — fürs Bild geöffnet. */
           const d = document.getElementById('zf-verwalten');
           if (d && !d.open && window.edDialog) { window.edDialog.auf('zf-verwalten'); }
           const m = z ? /^(\d+|kein)\b/.exec(z.querySelector('.zeile-klein')?.textContent.trim() || '') : null;

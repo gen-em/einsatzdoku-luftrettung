@@ -97,10 +97,9 @@ try {
 $fehler = null;
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    /* NUR ZEICHENKETTEN. `email[]=…` liefe sonst in einen Typfehler, `wert[]=…`
-     * in eine Warnung im Reiter System — beides auf einer Seite, die jeder
-     * aufrufen kann. Ein Feld, das keine Zeichenkette ist, ist leer —
-     * `post_text()` (Nr. 355; bis Web 23.6.4 eine lokale Huelle `$feld`). */
+    /* NUR ZEICHENKETTEN. `email[]=…` liefe sonst in einen Typfehler,
+     * `wert[]=…` in eine Warnung im Reiter System — beides auf einer
+     * Seite, die jeder aufrufen kann. */
     $email = email_normalisieren(post_text('email'));
     $merkmale = [rate_merkmal_kennung($email)];
     $merkmaleIp = [rate_merkmal_ip()];    // dazu der Anschluss
@@ -166,8 +165,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 function notweg_konto(string $email): ?array
 {
     if ($email === '') { return null; }
-    /* Die Zeile liest `anmelde_konto()` (`db.php`), dieselbe wie die Anmeldung
-     * (Nr. 358). Hier bleibt nur die eigene Antwort auf einen Fehler. */
+    /* Die Zeile liest `anmelde_konto()` (`db.php`), dieselbe wie die
+     * Anmeldung. Hier bleibt nur die eigene Antwort auf einen Fehler. */
     try {
         $u = anmelde_konto('email', $email);
         return $u === false ? null : $u;
@@ -188,7 +187,7 @@ function notweg_passwort_passt(?array $u, string $tokensRoh): bool
 {
     /* `anteil_fehlt` ist hier ein Nein: Der Notweg ersetzt den Code, nicht die
      * Anmeldung, und die sagt den Grund selbst. Lesen, Pruefen und der
-     * Blindvergleich ohne Konto stehen an einer Stelle (`db.php`, Nr. 358). */
+     * Blindvergleich ohne Konto stehen an einer Stelle (`db.php`). */
     return anmelde_token_pruefen($u, anmelde_tokens_lesen($tokensRoh))[0] === 'ok';
 }
 
@@ -309,12 +308,12 @@ ui_kopf(['menue' => false]);
 </div>
 <script src="<?= asset('assets/crypto.js') ?>"></script>
 <script src="<?= asset('assets/inhalt2.js') ?>"></script>
-<?php /* DASSELBE VERFAHREN WIE DIE ANMELDUNG. Das Passwort
-         verlaesst den Browser nicht: Salz holen, je Rundenzahl das Token
-         ableiten, nur die Token schicken. Anders als die Anmeldung legt diese
-         Seite KEINE Ableitung ins Vormerkfach — sie meldet niemanden an.
-         Salz und Ableitung stehen seit Web 23.6.6 in
-         `EdCrypto.anmeldeTokens()`, fuer beide Seiten (Nr. 358). */ ?>
+<?php /* DASSELBE VERFAHREN WIE DIE ANMELDUNG. Das Passwort verlaesst den
+         Browser nicht: Salz holen, je Rundenzahl das Token ableiten, nur
+         die Token schicken. Anders als die Anmeldung legt diese Seite
+         KEINE Ableitung ins Vormerkfach — sie meldet niemanden an. Salz
+         und Ableitung stehen in `EdCrypto.anmeldeTokens()`, fuer beide
+         Seiten. */ ?>
 <script<?= kopf_nonce_attr() ?>>
 document.getElementById('notwegform').addEventListener('submit', async ev => {
   const f = ev.target;
@@ -325,9 +324,10 @@ document.getElementById('notwegform').addEventListener('submit', async ev => {
     state.textContent = 'Schlüssel wird abgeleitet …';
     const email = f.elements['email'].value.trim().toLowerCase();
     const pw = f.elements['password'].value;
-    /* Salz und Ableitung: `EdCrypto.anmeldeTokens()`, dieselbe Stelle wie die
-     * Anmeldung (Nr. 358). Nur die Token gehen hinaus; die Haelften
-     * bleiben ungenutzt — diese Seite meldet niemanden an. */
+    /* Salz und Ableitung: `EdCrypto.anmeldeTokens()`, dieselbe
+     * Stelle wie die Anmeldung. Nur die Token gehen hinaus; die
+     * Haelften bleiben ungenutzt — diese Seite meldet niemanden an.
+     * */
     let tokens;
     try {
       ({ tokens } = await EdCrypto.anmeldeTokens(email, pw));

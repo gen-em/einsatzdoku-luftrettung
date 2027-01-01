@@ -46,9 +46,9 @@
     <string name="sync_vollstaendig">Alles gesendet</string>
     <string name="sync_gekoppelt_mit">Gekoppelt · %1$s</string>
     <!-- Nur bei einer Kopplung mit Vergleichswert, nach der der Server huelle: 2
-         gesagt hat (KA-06c, M-KA-02 D) — sonst fehlt die Zeile. -->
+         gesagt hat — sonst fehlt die Zeile. -->
     <string name="sync_herkunft">Herkunft gesichert</string>
-    <!-- KA-15, E-KA-80, M-KA-03 F -->
+    <!-- Herkunft fehlt -->
     <string name="sync_herkunft_fehlt">Herkunft fehlt — neu koppeln</string>
     <string name="herkunft_fehlt_hinweis">Der Server nimmt nur noch Daten mit Herkunftsnachweis an, aber diesem Handy fehlt dafür sein Geräteschlüssel (etwa bei einer älteren Kopplung oder nach dem Update von 0.24.0). Bis du neu koppelst, sendet es nichts; die Daten bleiben gespeichert.</string>
     <string name="neu_koppeln">Neu koppeln</string>
@@ -105,10 +105,10 @@
     <string name="kopplung_abbrechen">Abbrechen</string>
     <string name="kopplung_neu">Neu beginnen</string>
 
-    <!-- Kopplung mit Vergleichswert (seit KA-06c, Mockup M-KA-02, E-KA-66):
-         Die App zeigt dieselbe sechsstellige Zahl wie der Browser. Sie ersetzt
-         die Frage "Zu diesem Konto koppeln?", sobald das Gerät einen
-         Schlüssel mitbringt; die maskierte Adresse bleibt darunter stehen. -->
+    <!-- Kopplung mit Vergleichswert: Die App zeigt dieselbe sechsstellige Zahl
+         wie der Browser. Sie ersetzt die Frage "Zu diesem Konto koppeln?",
+         sobald das Gerät einen Schlüssel mitbringt; die maskierte Adresse
+         bleibt darunter stehen. -->
     <string name="kopplung_wert_titel">Gleiche Zahl wie im Browser?</string>
     <string name="kopplung_wert_text">Der Browser zeigt jetzt eine sechsstellige Zahl. Stimmt sie mit dieser überein, gehört das Konto dir — dann im Browser und hier bestätigen.</string>
     <string name="kopplung_wert_zeigen">Vergleichswert</string>
@@ -326,8 +326,8 @@
     <string name="sync_ergebnis_konto_wartet">Konto wartet auf Freigabe · Senden angehalten</string>
     <string name="sync_ergebnis_konto_unbestaetigt">E-Mail-Adresse nicht bestätigt · Senden angehalten</string>
     <string name="sync_ergebnis_gesperrt">Gerät oder Konto gesperrt · im Web klären</string>
-    <!-- Nr. 471: 30 Tage nach der ersten 401/403 raeumt das Telefon seinen
-         Puffer, wie die Garmin-Uhr ("Daten bis TT.MM."). -->
+    <!-- 30 Tage nach der ersten 401/403 raeumt das Telefon seinen Puffer,
+         wie die Garmin-Uhr ("Daten bis TT.MM."). -->
     <string name="sync_frist">Ungesendete Pakete bleiben bis %1$s auf dem Telefon</string>
     <!-- 507 und Wartezeit nach 429/503. -->
     <string name="sync_ergebnis_konto_voll">Konto voll · im Web aufräumen</string>

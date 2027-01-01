@@ -63,15 +63,15 @@ foreach ($argv as $i => $a) {
     if ($a === '--frist' && isset($argv[$i + 1])) { $frist   = (int)$argv[$i + 1]; }
 }
 
-/* --aufheben: DIE KENNZEICHNUNG FUER DIE STUFE `verdichten` ZURUECKNEHMEN
- * (Konzept RD, RD-03). Der Wartungslauf antwortet dem Demo-Konto mit leeren
- * Listen und `409 demo` (Nr. 459) — richtig fuer die oeffentliche Demo,
- * aber das Referenzkonto soll ueber genau diesen regulaeren Weg verdichtet
- * werden. `einspielen.py` hebt die Kennzeichnung deshalb fuer die Dauer der
- * Stufe auf und setzt sie danach mit diesem Skript wieder. Dazwischen meldet
- * sich niemand im Browser an: Die stille Umstellung der Huelle auf `edka2:`
- * liefe nur dort, und `fixture/erzeugen.php` braeche dann ab.
- * Nur die Zeile `demo_user_id` faellt; die Resetmarke bleibt, wo sie ist. */
+/* --aufheben: DIE KENNZEICHNUNG FUER DIE STUFE `verdichten` ZURUECKNEHMEN.
+ * Der Wartungslauf antwortet dem Demo-Konto mit leeren Listen und `409 demo`
+ * — richtig fuer die oeffentliche Demo, aber das Referenzkonto soll ueber
+ * genau diesen regulaeren Weg verdichtet werden. `einspielen.py` hebt die
+ * Kennzeichnung deshalb fuer die Dauer der Stufe auf und setzt sie danach
+ * mit diesem Skript wieder. Dazwischen meldet sich niemand im Browser an:
+ * Die stille Umstellung der Huelle auf `edka2:` liefe nur dort, und
+ * `fixture/erzeugen.php` braeche dann ab. Nur die Zeile `demo_user_id`
+ * faellt; die Resetmarke bleibt, wo sie ist. */
 if ($aufheben) {
     $vorher = demo_id();
     db()->prepare('DELETE FROM app_state WHERE k = ?')->execute([DEMO_K_USER]);

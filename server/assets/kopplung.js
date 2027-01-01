@@ -14,10 +14,10 @@
  * fuehrt zum selben Ergebnis. Deshalb steht hier auch nichts, was die Seite
  * erst aufbaut — sie ist fertig, wenn diese Datei laedt.
  *
- * SEIT WEB 24.18.0 (KA-06d) DAZU DER VERGLEICHSWERT, und der ist keine
- * Bequemlichkeit: Ein Gerät mit Geräteschlüssel koppelt nur, wenn Browser
- * und Gerät dieselbe Zahl zeigen und die Person es hier bestätigt. Die
- * Rechnung steht in `huelle2.js` (`kopplungWert()`), die Reihenfolge hier:
+ * DAZU DER VERGLEICHSWERT, und der ist keine Bequemlichkeit: Ein Gerät
+ * mit Geräteschlüssel koppelt nur, wenn Browser und Gerät dieselbe
+ * Zahl zeigen und die Person es hier bestätigt. Die Rechnung steht in
+ * `huelle2.js` (`kopplungWert()`), die Reihenfolge hier:
  *   1. Rückfrage (Formular `data-kopplung-start`): SPK und Zusage zur
  *      Gerätekennung in die Sitzungsablage des Tabs, DANN N_b ziehen und
  *      mitschicken.
@@ -81,12 +81,11 @@
         const g = geraete[sid];
         if (g.bis == null && !da.has(g.geraet)) { await buch.geraetAustragen(sid); }
       }
-      /* „GERÄTE NEU VERBINDEN“ (Backlog Nr. 568, E-KA-92, M-KA-04 A): ein
-       * gekoppeltes Gerät mit Schlüssel, das nicht (mehr) im Gerätebuch
-       * dieses Browsers steht — nach einem neu angelegten Buch, oder in einem
-       * Browser, der die Kopplung nie gesehen hat. Seine Daten öffnen sich
-       * hier erst nach einer neuen Kopplung. Steht keines aus, fällt der
-       * Merker der Startseite. */
+      /* „GERÄTE NEU VERBINDEN“: ein gekoppeltes Gerät mit Schlüssel, das
+       * nicht (mehr) im Gerätebuch dieses Browsers steht — nach einem
+       * neu angelegten Buch, oder in einem Browser, der die Kopplung nie
+       * gesehen hat. Seine Daten öffnen sich hier erst nach einer neuen
+       * Kopplung. Steht keines aus, fällt der Merker der Startseite. */
       const imBuch = new Set(Object.values(geraete).filter(g => g.bis == null).map(g => g.geraet));
       const fehlen = JSON.parse(el.dataset.mitSchluessel || '[]').filter(id => !imBuch.has(id));
       /* Der Platz entsteht hier, vor der ersten Gerätekarte mit einem Gerät —

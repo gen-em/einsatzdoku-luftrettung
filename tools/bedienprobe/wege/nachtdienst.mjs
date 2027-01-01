@@ -103,10 +103,9 @@ export const wege = [
       const abst = ergebnisse.find((e) => !e.auf);
       const steigt = (w) => w.every((x, i) => i === 0 || x > w[i - 1]);
       /* DIE SOLLFOLGE KOMMT AUS `start_sort`, nicht aus einer festen Uhrzeit.
-       * Bis Schritt 24 stand hier `23:50` vor `01:40`; seit RD-02 beginnt
-       * der Abendeinsatz um 22:20, und ein Schnitt liegt um 00:20. Nach der
-       * Uhrzeit als Zeichenkette sortiert waere 00:20 · 01:40 · 19:09 · 22:20
-       * ebenfalls „steigend" — `steigt()` allein bemerkte das nicht. */
+       * Nach der Uhrzeit als Zeichenkette sortiert waere 00:20 · 01:40 ·
+       * 19:09 · 22:20 ebenfalls „steigend" — `steigt()` allein bemerkte das
+       * nicht. */
       const soll = Object.values(quellen.day).map(String).sort().map((x) => x.slice(11, 16));
       const okAuf = !!aufst && aufst.zeiten.length >= 3 && steigt(chronologisch(aufst.zeiten))
                     && aufst.zeiten.join() === soll.join();

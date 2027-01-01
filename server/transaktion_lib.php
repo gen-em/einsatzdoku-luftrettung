@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * TRANSAKTION — der eine Rahmen um eine Datenbanktransaktion
  * ===========================================================================
@@ -44,11 +44,11 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  *
  * WAS DABEI AUSEINANDERGELAUFEN IST, ist nicht die Absicht, sondern die
  * Sorgfalt: 14 der 42 `rollBack()`-Aufrufe stehen hinter einer Wache
- * (`inTransaction()` oder ein eigener Merker), 28 nicht. Ein `rollBack()` auf
- * einer Verbindung ohne offene Transaktion wirft — und zwar AUS DEM CATCH
- * HERAUS, womit die urspruengliche Ausnahme verlorengeht und im Protokoll
- * „There is no active transaction" steht statt des Grundes. Dieser Rahmen
- * fragt deshalb IMMER nach.
+ * (`inTransaction()` oder ein eigener Merker), 28 nicht. Ein `rollBack()`
+ * auf einer Verbindung ohne offene Transaktion wirft — und zwar AUS DEM
+ * CATCH HERAUS, womit die eigentliche Ausnahme verlorengeht und im
+ * Protokoll „There is no active transaction" steht statt des Grundes.
+ * Dieser Rahmen fragt deshalb IMMER nach.
  *
  * VERSCHACHTELUNGSFEST, UND ZWAR ASYMMETRISCH: PDO kennt keine echten
  * verschachtelten Transaktionen; ein zweites `beginTransaction()` wirft. Wer
@@ -103,9 +103,9 @@ function db_transaktion(PDO $pdo, callable $fn): mixed {
  *
  * EIN DEADLOCK TRIFFT MEHR. InnoDB rollt dann die GANZE Transaktion zurueck
  * und beendet sie. Schluckt der Helfer das, laeuft der Rest des Rumpfs von
- * `db_transaktion()` im Autocommit weiter, und jede weitere Anweisung BLEIBT;
- * erst `commit()` wirft. Nachgestellt in `totp_abschalten()` (MariaDB 10.11,
- * Backlog Nr. 354): Faktor an, Codes und Geraete zurueck, die Passkeys
+ * `db_transaktion()` im Autocommit weiter, und jede weitere Anweisung
+ * BLEIBT; erst `commit()` wirft. Nachgestellt in `totp_abschalten()`
+ * (MariaDB 10.11): Faktor an, Codes und Geraete zurueck, die Passkeys
  * geloescht.
  *
  * DESHALB fragt der Helfer VOR dem Schreiben, ob eine Transaktion laeuft, und
@@ -114,16 +114,16 @@ function db_transaktion(PDO $pdo, callable $fn): mixed {
  * Aufrufer, und der Rest des Rumpfs laeuft nicht mehr.
  *
  * DER FEHLERCODE ENTSCHEIDET, NICHT `inTransaction()`. Gemessen am
- * 03.11.2026 (Konzept BR5, F-BR5-15): Nach dem Deadlock meldet PDO weiter
+ * 03.11.2026 (Konzept BR5): Nach dem Deadlock meldet PDO weiter
  * `inTransaction() === true`, der Server `@@in_transaction = 0` — PDO fuehrt
  * einen eigenen Merker und erfaehrt vom Zuruecksetzen durch InnoDB nichts.
- * `@@in_transaction` wiederum kennt nur MariaDB. Was die Transaktion beendet,
- * sagen die Dokumentationen von MySQL und MariaDB an den Codes:
+ * `@@in_transaction` wiederum kennt nur MariaDB. Was die Transaktion
+ * beendet, sagen die Dokumentationen von MySQL und MariaDB an den Codes:
  *   1213  Deadlock — die ganze Transaktion ist zurueckgerollt;
  *   2006, 2013  Verbindung weg — die Transaktion mit ihr.
  * Eine abgelaufene Sperrzeit (1205) rollt ohne `innodb_rollback_on_timeout`
  * nur die Anweisung zurueck; sie und jeder andere Fehler (fehlende Tabelle)
- * werden weiter geschluckt wie zuvor (E-BR5-04).
+ * werden weiter geschluckt wie zuvor.
  */
 
 /** Fehlercodes, nach denen keine Transaktion mehr steht. */

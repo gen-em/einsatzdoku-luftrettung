@@ -33,14 +33,13 @@ async function einsaetze(k) {
     () => typeof dayMissions !== 'undefined' && dayMissions.length,
     null, { timeout: 20000 });
   /* OB EIN EINSATZ EINE SPUR HAT, SAGT DIE KLARTEXTZAHL, nicht `m.track`.
-   * `dayMissions` steht, bevor die Hüllen offen sind, und
-   * `m.track` füllt `EdOrtsdaten` erst danach, EINEN EINSATZ NACH DEM
-   * ANDEREN. Früher wartete der Weg, bis IRGENDEIN
-   * Einsatz offen war, und nahm dann den ersten mit höchstens einem Punkt als
-   * „ohne Spur" — in WebKit war das am 21.10.2026 Einsatz 1119 mit 393
-   * Punkten, nur noch nicht geöffnet. Das Formular zeigt `#start_src` aber
-   * nur ohne Aufzeichnung, und `selectOption` lief 30 s ins Leere (in
-   * WebKit 26 und 27.2 gleich). Die Punktzahl der Stücke (`spur_stuecke[].
+   * `dayMissions` steht, bevor die Hüllen offen sind, und `m.track` füllt
+   * `EdOrtsdaten` erst danach, EINEN EINSATZ NACH DEM ANDEREN. Auf
+   * IRGENDEINEN offenen Einsatz zu warten genügt nicht: Der erste mit
+   * höchstens einem Punkt wäre in WebKit womöglich nur noch nicht geöffnet
+   * und gälte als „ohne Spur". Das Formular zeigt `#start_src` aber nur
+   * ohne Aufzeichnung, und `selectOption` lief 30 s ins Leere (in WebKit
+   * 26 und 27.2 gleich). Die Punktzahl der Stücke (`spur_stuecke[].
    * punkte`) liegt im Klartext und steht mit der Liste da. */
   const l = await k.seite.evaluate(() => dayMissions.map(m => ({
     id: m.id, punkte: (m.spur_stuecke || []).reduce((n, st) => n + Number(st.punkte || 0), 0) })));
@@ -106,8 +105,8 @@ const EINBAUORTE = [
 /** Das Transportziel sichtbar machen: `show_if` haengt an der Transportart. */
 async function transportzielAuf(seite) {
   await seite.evaluate(() => {
-    /* Seit Web 24.8.0 eine Segmentwahl (Radiofelder) statt einer Liste
-       (Konzept OF, E-OF-33); `click()` loest `change` aus wie die Hand. */
+    /* Eine Segmentwahl (Radiofelder) statt einer Liste; `click()` loest
+       `change` aus wie die Hand. */
     const amb = document.querySelector('input[name="f_transport_mode"][value="ambulant"]');
     if (amb && amb.checked) {
       document.querySelector('input[name="f_transport_mode"][value="air"]').click();
@@ -275,7 +274,7 @@ export const wege = [
            + `${b.pfeile} Pfeile`,
         ok,
         bemerkung: b.pfeile
-          ? 'Pfeile gehören nicht in den Auswahldialog (E-S9-06 b)' : '',
+          ? 'Pfeile gehören nicht in den Auswahldialog' : '',
       };
     },
   },
@@ -405,9 +404,9 @@ export const wege = [
     async fahren(k) {
       const e = await einsaetze(k);
       await k.gehZu(formular(k, e.ohneSpur));
-      /* Seit Web 24.4 ist der Hinweis ein Zeichen neben der Lupe, sein Satz
-       * ein verborgener Tooltip (E-OF-07): ins Bild geholt wird das Zeichen,
-       * gezaehlt und gelesen wird weiter `.loc-datenschutz`. */
+      /* Der Hinweis ist ein Zeichen neben der Lupe, sein Satz ein
+       * verborgener Tooltip: ins Bild geholt wird das Zeichen, gezaehlt und
+       * gelesen wird weiter `.loc-datenschutz`. */
       await k.seite.locator('.ortsfeld-hinweis-knopf').first().scrollIntoViewIfNeeded();
       await k.seite.waitForTimeout(200);
       const b = await k.seite.evaluate(() => {

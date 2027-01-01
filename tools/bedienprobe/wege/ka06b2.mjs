@@ -1,4 +1,4 @@
-/* Wege aus Konzept KA, Paket KA-06b-2 — der Server für das Standbuch.
+/* Wege: der Server für das Standbuch.
  * ===========================================================================
  *
  * Über `EdStandbuch.apiTransport()` aus `assets/standbuch.js`, also über

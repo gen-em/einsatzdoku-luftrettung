@@ -10,8 +10,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 
 /**
- * Der Gerätezähler der Einsatzhülle — die Folge selbst (E-KA-69; bis KA-06f
- * E-KA-64).
+ * Der Gerätezähler der Einsatzhülle — die Folge selbst.
  *
  * Anlass: Nr. 563 — eine Hülle mit kleinerem Zähler als der zuletzt
  * abgenommenen weist der Browser als `zurueckgelegt` ab. Zählt das Handy

@@ -20,17 +20,17 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 # HTTPS umgeleitet werden und dort die 403 bekommen -- sonst antwortet der
 # unverschluesselte Kanal mit einer Auskunft.
 #
-# SEIT WEB 24.13.0 AUCH `migrations/` (KA-05, F-KA-38): Die SQL-Dateien
-# beschreiben das Schema und sind nur fuer `update.php` da.
+# AUCH `migrations/`: Die SQL-Dateien beschreiben das Schema und sind
+# nur fuer `update.php` da.
 RewriteRule ^(apk|demo|migrations)(/|$) - [F,L]
 
-# KEIN `Options -Indexes` HIER (KA-05, F-KA-38, F-KA-70): Erlaubt ein Hoster
-# `AllowOverride Options` nicht, antwortet JEDE Seite mit 500 — gemessen am
-# 11.11.2026 mit Apache 2.4.58. Ob Produktiv und Staging es erlauben, ist
-# nicht gemessen. Die Verzeichnisse mit Schutzwuerdigem sperren eigene Regeln
-# (darueber, darunter und `sicherungen/.htaccess`); ein Listing zeigt sonst
-# nur oeffentliche Dateinamen. Das Listing schaltet die BetreiberIn beim
-# Hoster ab (Pruefliste P-KA-10).
+# KEIN `Options -Indexes` HIER: Erlaubt ein Hoster `AllowOverride Options`
+# nicht, antwortet JEDE Seite mit 500 — gemessen am 11.11.2026 mit Apache
+# 2.4.58. Ob Produktiv und Staging es erlauben, ist nicht gemessen. Die
+# Verzeichnisse mit Schutzwuerdigem sperren eigene Regeln (darueber,
+# darunter und `sicherungen/.htaccess`); ein Listing zeigt sonst nur
+# oeffentliche Dateinamen. Das Listing schaltet die BetreiberIn beim
+# Hoster ab .
 
 # PUNKTDATEIEN NIEMALS AUSLIEFERN -- MIT GENAU EINER AUSNAHME.
 #
@@ -85,11 +85,11 @@ RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
   Require all denied
 </FilesMatch>
 
-# BIBLIOTHEKEN UND TEIL-VORLAGEN (seit Web 24.13.0, KA-05, F-KA-23). Sie
-# werden nur eingebunden; direkt aufgerufen lief bis dahin ihr Kopf ohne
-# Anmeldung, und `blatt_dialog.php` schrieb je Abruf eine Systemmeldung.
-# ZWEITE Schranke: Die erste steht in jeder dieser Dateien selbst (Wächter
-# auf `SCRIPT_FILENAME`, 404) und hält auch ohne Apache.
+# BIBLIOTHEKEN UND TEIL-VORLAGEN. Sie werden nur eingebunden; direkt
+# aufgerufen liefe ihr Kopf ohne Anmeldung, und `blatt_dialog.php`
+# schriebe je Abruf eine Systemmeldung. ZWEITE Schranke: Die erste
+# steht in jeder dieser Dateien selbst (Wächter auf
+# `SCRIPT_FILENAME`, 404) und hält auch ohne Apache.
 <FilesMatch "_(lib|teile|dialog)\.php$">
   Require all denied
 </FilesMatch>

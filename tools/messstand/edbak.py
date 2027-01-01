@@ -1,11 +1,10 @@
 """Eine Backup-Datei SCHREIBEN — das Gegenstück zu `vergleich/lesen.py`.
 
-SEIT WEB 23 FASSUNG 4. Der Einspielweg nimmt nur noch die
-mehrteilige Datei mit Nutzlast 13; die einteilige Fassung 3 mit Nutzlast 7,
-die dieses Werkzeug frueher schrieb, weist er ab. `schreiben_edbak_v4()`
-baut deshalb das ZIP, das auch der Browser baut (`einstellungen.php`,
-`assets/crypto.js` `sealTeil`): Manifest, Kopf, Eintragsteile, Spurteile mit
-Punktlisten.
+FASSUNG 4. Der Einspielweg nimmt nur die mehrteilige Datei mit
+Nutzlast 13; die einteilige Fassung 3 mit Nutzlast 7 weist er ab.
+`schreiben_edbak_v4()` baut deshalb das ZIP, das auch der Browser baut
+(`einstellungen.php`, `assets/crypto.js` `sealTeil`): Manifest, Kopf,
+Eintragsteile, Spurteile mit Punktlisten.
 
 WOFUER. Der Vervielfältiger (`vervielfaeltigen.py`) baut aus einem echten
 Referenz-Backup einen Großbestand. Er muss die entstandenen Nutzlasten
@@ -70,10 +69,10 @@ AAD_MARKE = "EDBAK4"
 def _web_version() -> str:
     """Die Fassung aus `server/version.php` — sie steht im Manifest.
 
-    Geprüft wird sie seit Web 28.0.0 nicht mehr, sondern die Kennung
-    (E-GV-11); gelesen bleibt sie, damit die Datei aussieht wie eine aus dem
-    Browser. Der Inhalt ist Punktklartext, den der Browser beim
-    Einspielen selbst verschließt — er trägt kein altes Format."""
+    Geprüft wird sie nicht, sondern die Kennung; gelesen bleibt sie,
+    damit die Datei aussieht wie eine aus dem Browser. Der Inhalt
+    ist Punktklartext, den der Browser beim Einspielen selbst
+    verschließt — er trägt kein altes Format."""
     import re
     quelle = (pathlib.Path(__file__).resolve().parents[2] / "server" / "version.php").read_text("utf-8")
     m = re.search(r"^const WEB_VERSION = '([0-9.]+)';", quelle, re.M)

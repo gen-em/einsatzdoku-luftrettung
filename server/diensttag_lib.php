@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Diensttage: anlegen, zuordnen, einfrieren, auflisten.
  *
@@ -257,8 +257,8 @@ function dt_typ_label(?string $typ): string
  * Welches der beiden Rettungsmittel beim Zusammenfuehren gewinnt — die EINE
  * Fassung dieser Regel.
  *
- * Sie stand bis dahin nur in `dt_zusammenfuehren()`, also innerhalb der
- * Transaktion. Seit die Vorschau den Typ des Ergebnisses nennt, braucht sie
+ * Innerhalb der Transaktion von `dt_zusammenfuehren()` allein kaeme sie zu
+ * spaet. Seit die Vorschau den Typ des Ergebnisses nennt, braucht sie
  * dieselbe Antwort schon vor dem Schreiben — und zwei Fassungen derselben
  * Regel laufen beim naechsten Sonderfall auseinander. Genau davor warnt der
  * Kommentar ueber dem UPDATE: Der Zieltag traege sonst den NAMEN des einen
@@ -317,9 +317,9 @@ function dt_rm_kurz(array $tag): string
 /**
  * Diensttage einer NutzerIn fuer Seitenleiste und Auswahllisten.
  *
- * Absteigend nach Datum und Dienstbeginn — die juengste Zeile zuerst, wie
- * bisher. `mehrfach` sagt, ob am selben Kalendertag mehr als ein Diensttag
- * liegt; nur dann muss die Anzeige die Uhrzeit dazusagen.
+ * Absteigend nach Datum und Dienstbeginn — die juengste Zeile zuerst.
+ * `mehrfach` sagt, ob am selben Kalendertag mehr als ein Diensttag liegt;
+ * nur dann muss die Anzeige die Uhrzeit dazusagen.
  */
 function dt_liste(int $userId, int $limit = 500): array
 {
@@ -458,9 +458,8 @@ function dt_vehicle_faehigkeiten(PDO $pdo, int $vehicleId): array
 /**
  * Einen Diensttag anlegen (jeder Start ein eigener).
  *
- * KEIN `INSERT IGNORE` und keine Pruefung auf ein vorhandenes Datum — das war
- * die Logik des Kalendertags und ist mit dem Tagesschluessel entfallen. Wer
- * zwei Dienste am selben Tag hat, bekommt zwei Zeilen; genau darum ging es.
+ * KEIN `INSERT IGNORE` und keine Pruefung auf ein vorhandenes Datum. Wer
+ * zwei Dienste am selben Tag hat, bekommt zwei Zeilen; genau darum geht es.
  *
  * $startedAt ist der echte Dienstbeginn in UTC. Fehlt er, wird Ortsmitternacht
  * des Datums genommen — dieselbe Ersatzregel wie in der Migration, damit die
@@ -613,7 +612,7 @@ function dt_zuordnen(PDO $pdo, int $userId, int $dayId, ?int $vehicleId, ?int $b
      * `$adhoc` traegt das Ergebnis von
      * `pruef_tagesrettungsmittel()` — Bezeichnung, Typ, Betriebsart und
      * entweder eine Standortkennung oder einen Standortnamen als Freitext.
-     * Es entsteht KEIN Stammdatensatz (F17): Was hier gespeichert wird, steht
+     * Es entsteht KEIN Stammdatensatz: Was hier gespeichert wird, steht
      * ausschliesslich in der Momentaufnahme des Tages.
      *
      * Der Weg ist eine Abzweigung und keine zweite Funktion, weil das
@@ -746,7 +745,7 @@ function dt_crew_speichern(PDO $pdo, int $dayId, array $namenJeRolle): void
 }
 
 /**
- * Zeitraum eines Diensttags fortschreiben (JSON-Vertrag 4.4).
+ * Zeitraum eines Diensttags fortschreiben (JSON-Vertrag 2.1).
  *
  * `started_at` wandert nur nach VORNE, `ended_at` nur nach HINTEN: Ein Dienst
  * umschliesst alles, was in ihm dokumentiert ist. Ein Einsatz, der um 00:40 des
@@ -767,7 +766,7 @@ function dt_zeitraum_fortschreiben(PDO $pdo, int $dayId, ?string $start, ?string
 }
 
 /**
- * Rueckfallebene fuer Uploads ohne `day_ref` (JSON-Vertrag 4.4).
+ * Rueckfallebene fuer Uploads ohne `day_ref` (JSON-Vertrag 2.1).
  *
  * Aeltere Uhr-Fassungen kennen keine Dienstkennung; fuer sie gilt weiterhin der
  * Weg ueber (user_id, day). DIESE EBENE BLEIBT DAUERHAFT — sie ist der Grund,
@@ -834,7 +833,7 @@ function dt_rueckfall(PDO $pdo, int $userId, string $day, ?string $startedAt = n
 }
 
 /**
- * Diensttag zu einer Uhr-Kennung finden oder anlegen (JSON-Vertrag 4.4).
+ * Diensttag zu einer Uhr-Kennung finden oder anlegen (JSON-Vertrag 2.1).
  *
  * Die Kennung liegt in `day_refs`, nicht in `days`: Nach dem Zusammenfuehren
  * traegt ein Diensttag legitim MEHRERE Kennungen, und ein Nachschlagen findet
@@ -1384,9 +1383,9 @@ function dt_zusammenfuehren(PDO $pdo, int $userId, int $zielId, int $quellId,
     $rCount = $u->rowCount();
 
     /* ---- Zeitraum, Art und die gewaehlten Angaben ----------------------- */
-    /* Beim Rettungsmittel entscheidet `dt_merge_rm_gewinner()` — dieselbe
-     * Funktion, die auch die Vorschau befragt. Vorher stand die
-     * Regel nur hier, und die Vorschau haette sie nachbauen muessen. */
+    /* Beim Rettungsmittel entscheidet `dt_merge_rm_gewinner()` —
+     * dieselbe Funktion, die auch die Vorschau befragt. Stuende die
+     * Regel nur hier, muesste die Vorschau sie nachbauen. */
     $vGewinner = dt_merge_rm_gewinner($ziel, $quelle, (string)($wahl['vehicle'] ?? 'ziel'));
 
     [$bGewinner] = $nimm('base');

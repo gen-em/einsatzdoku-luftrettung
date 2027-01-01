@@ -27,7 +27,7 @@
  * ===========================================================================
  *
  * `pat_key_check` ist die Prüfsumme des Inhaltsschlüssels, gesetzt beim
- * ersten Passwort und seither der Maßstab. Öffnete Schritt 2 aus irgendeinem
+ * ersten Passwort und danach der Maßstab. Öffnete Schritt 2 aus irgendeinem
  * Grund einen ANDEREN Schlüssel — ein Fehler in der Ableitung, ein halb
  * geschriebener Wrap, ein Konto in einer Umstellung —, dann verpackte
  * Schritt 4 diesen falschen Schlüssel, der Server nähme ihn an, und der neue
@@ -146,9 +146,9 @@
      *
      * Ich hatte hier zuerst die zweite stehen. Im Normalfall fällt das nicht
      * auf — beide liefern dasselbe. Während einer ANTEILSROTATION aber trägt
-     * die alte Hülle noch den alten Anteil, und die Erneuerung wäre für jedes
-     * Konto gescheitert, das sich seither nicht angemeldet hat. Also genau
-     * dann, wenn jemand sie am ehesten braucht. */
+     * die alte Hülle noch den alten Anteil, und die Erneuerung scheiterte
+     * für jedes Konto, das sich nach der Rotation noch nicht angemeldet hat.
+     * Also genau dann, wenn jemand sie am ehesten braucht. */
     const dk = await EdCrypto.datenschluessel(k.haelfteHex, o.wrapPw, o.anteile);
 
     let ck;

@@ -66,13 +66,13 @@ ui_seite_start(['titel' => 'Import / Export']);
                  . 'vollständige <a href="' . ui_e($backupZ) . '">Backup</a> und '
                  . 'einzelne GPS-Aufzeichnungen laufen über andere Wege.',
     ]); ?>
-    <?php /* ERST WÄHLEN, DANN FÜLLEN (Konzept OF, OF-04, E-OF-26, Bild
-             OF-P17-C). Bis Web 24.4 standen zwei Erklärungen über der Seite
-             und Import und Export als zwei lange Formulare untereinander. Jetzt
-             zwei Wahlkarten (`.wahlkarten`, `assets/wahlkarten.js`) mit je
-             einem Satz; darunter steht nur das gewählte Formular. Ohne Skript
-             stehen beide da. Steht `#exportform` in der Adresse, ist „Liste
-             ausgeben" gewählt. */ ?>
+    <?php /* ERST WÄHLEN, DANN FÜLLEN (Konzept OF, Bild OF-P17-C). Import
+             und Export stehen nicht als zwei lange Formulare
+             untereinander. Sondern zwei Wahlkarten (`.wahlkarten`,
+             `assets/wahlkarten.js`) mit je einem Satz; darunter steht nur
+             das gewählte Formular. Ohne Skript stehen beide da. Steht
+             `#exportform` in der Adresse, ist „Liste ausgeben" gewählt.
+             */ ?>
     <div class="wahlkarten" role="radiogroup" aria-label="Was möchtest du tun?" data-wahlkarten="iewahl">
       <label class="wahlkarte">
         <input type="radio" class="wahlkarte-box" name="iewahl" value="import" checked>

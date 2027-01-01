@@ -92,9 +92,9 @@ pruefe(seite.url().includes('einsatz.php'), 'Einsatzseite nicht erreicht');
 
 const spurEinsatz = await seite.locator('#map svg path, .leaflet-overlay-pane path').count();
 pruefe(spurEinsatz > 0, 'Keine Spur auf der Einsatzkarte');
-/* Die Phasen stehen seit E-P3-33 als Zeilen `.phasen-zeile`, nicht mehr als
-   Tabellenzeilen — `#phasebody tr` fand nichts und meldete einen Befund, den
-   es nicht gab (gefunden in KA-07, Nr. 567). */
+/* Die Phasen stehen als Zeilen `.phasen-zeile`, nicht als Tabellenzeilen
+   — `#phasebody tr` faende nichts und meldete einen Befund, den es nicht
+   gab . */
 const phasen = await seite.locator('#phasebody .phasen-zeile').count();
 pruefe(phasen > 0, 'Keine Phasenzeilen am Einsatz');
 
@@ -109,9 +109,10 @@ pruefe(!gesperrt, 'Geschützte Angaben sind gesperrt, obwohl frisch angemeldet')
    gab. Geprüft wird beides: dass die Beschriftung da ist UND dass ein Wert
    darunter steht (die Beschriftung allein bewiese nur, dass die Seite
    gerendert hat, nicht dass entschlüsselt wurde). */
-/* DAS SCHLOSS IST EIN SYMBOL, kein Zeichen (`dtGeschuetzt()`, `.lese-schloss`):
-   Ein Muster auf „🔒" im Text fand nichts mehr (gefunden in KA-07, Nr. 567).
-   Gesucht wird die Beschriftung MIT Schloss und der Wert daneben. */
+/* DAS SCHLOSS IST EIN SYMBOL, kein Zeichen (`dtGeschuetzt()`,
+   `.lese-schloss`): Ein Muster auf „🔒" im Text fand nichts mehr .
+   Gesucht wird die Beschriftung MIT Schloss und der Wert daneben.
+   */
 const diag = await seite.evaluate(() => {
   /* Die Zeile ist `<dt>Symbol Diagnose</dt><dd>Wert</dd>`; gelesen wird nur
      der Text der dt selbst, ohne den <title> des Symbols. */

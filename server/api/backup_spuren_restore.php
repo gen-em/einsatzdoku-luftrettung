@@ -7,8 +7,9 @@ require_once __DIR__ . '/../backup_lib.php';      // edbak_spuren_schreiben()
  * POST api/backup_spuren_restore.php — die Spuren eines Backups zurueckspielen.
  *
  * WOFUER. Der Kern ist eingespielt; der Server hat dabei
- * gesagt, unter welcher Kennung jede `spur_ref` angelegt wurde. Jetzt kommen
- * die Spuren, teilweise — hoechstens 2 MB je Anfrage.
+ * gesagt, unter welcher Kennung jede `spur_ref` angelegt wurde.
+ * Deshalb kommen die Spuren, teilweise — hoechstens 2 MB je
+ * Anfrage.
  *
  * Rumpf: {"spuren": [{"owner_type": "mission", "owner_id": 42, "stufe": 2,
  *                     "stuecke": [{seq_from, punkte, ts_von, ts_bis, huelle,
@@ -47,7 +48,7 @@ const BACKUP_SPUREN_RESTORE_MAX = 500;
 try {
     api_methode();
     csrf_check();   // Feld ODER Kopfzeile X-CSRF
-    /* DIE MENGENGRENZE (seit Web 24.13.0, KA-05, F-KA-10): ein anlegender Weg. */
+    /* DIE MENGENGRENZE: ein anlegender Weg. */
     require_once __DIR__ . '/../konten_einstellungen_lib.php';
     if (($voll = konto_anlegen_pruefen($userId)) !== null) {
         json_out(['error' => 'kontingent', 'grund' => $voll], 507);

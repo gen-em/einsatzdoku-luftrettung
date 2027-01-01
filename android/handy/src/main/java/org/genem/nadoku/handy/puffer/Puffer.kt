@@ -34,11 +34,11 @@ import org.genem.nadoku.handy.senden.Zaehlerausfall
  * Regel wie in `Uploader.mc`, und sie ist der Grund, warum ein Funkabriss
  * nichts kostet.
  *
- * DER ZÄHLER DER EINSATZHÜLLE (E-KA-69, seit KA-06f, Schema 3). Die Hülle
- * der Fassung 2 trägt einen Zähler `z`, und er gehört zum INHALT des
- * Einsatzes, nicht zum Verschließen ([Huellenzaehler]). Deshalb liegt er
- * hier, in `paket.zaehler`, und wird an genau den Stellen vergeben, an denen
- * sich ändert, was in der Hülle innen steht:
+ * DER ZÄHLER DER EINSATZHÜLLE (Schema 3). Die Hülle der Fassung 2 trägt
+ * einen Zähler `z`, und er gehört zum INHALT des Einsatzes, nicht zum
+ * Verschließen ([Huellenzaehler]). Deshalb liegt er hier, in
+ * `paket.zaehler`, und wird an genau den Stellen vergeben, an denen sich
+ * ändert, was in der Hülle innen steht:
  *
  *   - [paketAnlegen] eines Einsatzes   — `start` entsteht
  *   - [phaseAnhaengen]                 — die Phasenliste wächst (auch über
@@ -242,24 +242,24 @@ class Puffer(
      * sind leer und hängen an nichts — die Migration kann deshalb nichts
      * verlieren.
      *
-     * 2 → 3 (KA-06f, E-KA-69): `paket.zaehler` kommt hinzu, leer. Eine neue
-     * Spalte am Ende, keine Zeile wird angefasst — auch diese Migration kann
-     * nichts verlieren. VERGEBEN WIRD HIER NICHTS, mit Absicht: Ein Zähler
-     * entsteht aus der Datei des Gerätezählers, und eine Migration, die an
-     * einer nicht schreibbaren Datei scheitern kann, ließe die App mit dem
+     * 2 → 3: `paket.zaehler` kommt hinzu, leer. Eine neue Spalte am Ende,
+     * keine Zeile wird angefasst — auch diese Migration kann nichts
+     * verlieren. VERGEBEN WIRD HIER NICHTS, mit Absicht: Ein Zähler entsteht
+     * aus der Datei des Gerätezählers, und eine Migration, die an einer
+     * nicht schreibbaren Datei scheitern kann, ließe die App mit dem
      * einzigen Bestand ungesendeter Daten nicht mehr starten. Die
      * vorgefundenen Einsätze bekommen ihren Zähler beim ersten Verschließen
      * ([einsatzstand]) — einmal, abgelegt, danach immer denselben. Er liegt
-     * über jedem `z`, das dieses Handy unter der alten Regel (E-KA-64, je
-     * Anfrage neu) gesendet hat: Es ist derselbe Gerätezähler, und er steigt
-     * streng. Der Browser nimmt den vorgefundenen Stand also an.
+     * über jedem `z`, das dieses Handy unter der alten Regel (je Anfrage
+     * neu) gesendet hat: Es ist derselbe Gerätezähler, und er steigt streng.
+     * Der Browser nimmt den vorgefundenen Stand also an.
      *
-     * 3 → 4 (Nr. 566): `paket.aenderung` kommt hinzu, mit 0 für jede
-     * vorgefundene Zeile. Wieder eine Spalte am Ende, keine Zeile verliert
-     * etwas. 0 ist für den Bestand richtig: Eine Anfrage, deren Antwort noch
-     * aussteht, gibt es nach einem Neustart nicht — der Prozess, der sie
-     * stellte, ist fort —, also kann keine Bestätigung mit einem älteren
-     * Stand mehr eintreffen ([bestaetigungMerken]).
+     * 3 → 4: `paket.aenderung` kommt hinzu, mit 0 für jede vorgefundene
+     * Zeile. Wieder eine Spalte am Ende, keine Zeile verliert etwas. 0 ist
+     * für den Bestand richtig: Eine Anfrage, deren Antwort noch aussteht,
+     * gibt es nach einem Neustart nicht — der Prozess, der sie stellte,
+     * ist fort —, also kann keine Bestätigung mit einem älteren Stand mehr
+     * eintreffen ([bestaetigungMerken]).
      */
     override fun onUpgrade(db: SQLiteDatabase, alt: Int, neu: Int) {
         var stand = alt
@@ -366,13 +366,13 @@ class Puffer(
                 ContentValues().apply {
                     put("beendet_at", beendetAt)
                     put("final", 1)
-                    /* DER ABSCHLUSS IST SELBST ARBEIT (KA-06f, F-KA-117).
-                     * `final`, Endzeit, Strecke und — in Fassung 2 — die
-                     * Hülle mit SCHLUSS müssen hinaus, auch wenn danach kein
-                     * Punkt mehr fällt. Bis 0.24.x blieb `metadaten_bestaetigt`
-                     * hier stehen: War der Teil-Upload vollständig bestätigt,
-                     * hatte das Paket keine Arbeit mehr (`hatArbeit()`), und
-                     * der Abschluss erreichte den Server nie. */
+                    /* DER ABSCHLUSS IST SELBST ARBEIT. `final`, Endzeit,
+                     * Strecke und — in Fassung 2 — die Hülle mit SCHLUSS
+                     * müssen hinaus, auch wenn danach kein Punkt mehr fällt.
+                     * Bis 0.24.x blieb `metadaten_bestaetigt` hier stehen:
+                     * War der Teil-Upload vollständig bestätigt, hatte das
+                     * Paket keine Arbeit mehr (`hatArbeit()`), und der
+                     * Abschluss erreichte den Server nie. */
                     put("metadaten_bestaetigt", 0)
                     if (streckeM != null) put("strecke_m", streckeM)
                     if (anstiegM != null) put("anstieg_m", anstiegM)
@@ -386,7 +386,7 @@ class Puffer(
 
     /**
      * Die Änderungsnummer eines Pakets weiterzählen — NUR INNERHALB der
-     * Transaktion, die `metadaten_bestaetigt = 0` setzt (Nr. 566).
+     * Transaktion, die `metadaten_bestaetigt = 0` setzt.
      *
      * WARUM ES SIE GIBT. Eine Bestätigung gilt dem Stand, den die Anfrage
      * TRUG, nicht dem, der beim Eintreffen der Antwort im Puffer steht.
@@ -437,11 +437,11 @@ class Puffer(
      * byte-gleich" wäre gebrochen, und zwar selten und ohne Meldung. Deshalb
      * eine Transaktion um beide.
      *
-     * @param zaehlerSichern Wird für Fassung 2 verschlossen? Dann bekommt ein
-     *   Einsatz ohne Zähler hier einen — einmal, abgelegt, bevor er
-     *   zurückgegeben wird; die nächste Anfrage liest denselben. `false`
-     *   lässt die Spalte, wie sie ist — das war der Weg der Fassung 1;
-     *   seit 0.27.0 ruft der [Sender] nur noch mit `true` (KA-21).
+     * @param zaehlerSichern Wird für Fassung 2 verschlossen? Dann
+     *   bekommt ein Einsatz ohne Zähler hier einen — einmal, abgelegt,
+     *   bevor er zurückgegeben wird; die nächste Anfrage liest
+     *   denselben. `false` lässt die Spalte, wie sie ist — das war der
+     *   Weg der Fassung 1; der [Sender] ruft nur mit `true`.
      * @return `null`, wenn es das Paket nicht mehr gibt
      * @throws Zaehlerausfall wenn ein Zähler fällig ist und sich nicht
      *   ablegen lässt — dann darf keine Hülle entstehen
@@ -621,8 +621,8 @@ class Puffer(
      * Uhr/Handy werden **beide Einträge gesendet** — gesendet, nicht nur
      * gespeichert.
      *
-     * UND EIN NEUER ZÄHLER, in derselben Transaktion (E-KA-69): Die
-     * Phasenliste steht in der Einsatzhülle, und sie ist jetzt eine andere.
+     * UND EIN NEUER ZÄHLER, in derselben Transaktion: Die Phasenliste steht
+     * in der Einsatzhülle, und sie ist danach eine andere.
      */
     fun phaseAnhaengen(paketId: Long, nummer: Int, at: String, breite: Double?, laenge: Double?, quelle: String) {
         schreibe { it.transaction {
@@ -666,7 +666,7 @@ class Puffer(
      * Datensatz überhaupt einmal angekommen ist: Ein Paket ohne Punkte
      * (ein Einsatz, der nur Phasen trägt) hätte sonst nie „Arbeit erledigt".
      *
-     * NUR DER STAND, DEN DIE ANFRAGE TRUG (Nr. 566). `aenderung` ist die
+     * NUR DER STAND, DEN DIE ANFRAGE TRUG. `aenderung` ist die
      * Änderungsnummer aus der [Paketzeile], aus der die Anfrage gebaut
      * wurde. Steht im Puffer inzwischen eine andere — eine Phase, ein
      * Abschluss fiel, während die Anfrage unterwegs war —, bleibt
@@ -712,10 +712,10 @@ class Puffer(
      * Solange der Server nicht bestätigt hat, liegt alles noch hier.
      *
      * @param aenderung Wenn gesetzt: nur entsorgen, wenn das Paket noch
-     *   diesen Stand hat (Nr. 566) — geprüft in derselben Transaktion wie
-     *   das Löschen. Eine Phase, die die Uhr einem abgeschlossenen Einsatz
-     *   nachreicht, während seine letzte Antwort eintrifft, fiele sonst mit
-     *   ihm weg.
+     *   diesen Stand hat — geprüft in derselben Transaktion wie das
+     *   Löschen. Eine Phase, die die Uhr einem abgeschlossenen Einsatz
+     *   nachreicht, während seine letzte Antwort eintrifft, fiele sonst
+     *   mit ihm weg.
      * @return ob gelöscht wurde
      */
     fun paketEntsorgen(paketId: Long, aenderung: Long? = null): Boolean =
@@ -878,8 +878,7 @@ class Puffer(
 
     /**
      * Der ganze Bestand bis zu dieser Nummer: jedes Paket, das noch nicht
-     * vollständig bestätigt ist — **offene eingeschlossen** (seit Android
-     * 0.23.0, KA-04).
+     * vollständig bestätigt ist — **offene eingeschlossen**.
      *
      * WARUM NICHT [rueckstandBis]. Jener zählt nur abgeschlossene Pakete. Eine
      * Bindung, die ein offenes Paket deckt (vorgefundener Bestand bei einer
@@ -1092,14 +1091,14 @@ data class Paketzeile(
     val metadatenBestaetigt: Boolean,
     val fehlerhaft: Boolean,
     /**
-     * Der Zähler `z` der Einsatzhülle zu DIESEM Stand des Einsatzes
-     * (E-KA-69); `null` bei Ruhesegmenten und bei einem Einsatz, dessen
-     * Stand noch keinen hat ([Puffer.einsatzstand] vergibt ihn dann).
+     * Der Zähler `z` der Einsatzhülle zu DIESEM Stand des Einsatzes;
+     * `null` bei Ruhesegmenten und bei einem Einsatz, dessen Stand
+     * noch keinen hat ([Puffer.einsatzstand] vergibt ihn dann).
      */
     val zaehler: Long? = null,
     /**
-     * Die Änderungsnummer dieses Stands (Nr. 566, Schema 4): steigt mit
-     * jeder Phase und jedem Schließen. Eine Bestätigung gilt nur, wenn sie
+     * Die Änderungsnummer dieses Stands (Schema 4): steigt mit jeder
+     * Phase und jedem Schließen. Eine Bestätigung gilt nur, wenn sie
      * noch dieselbe ist ([Puffer.bestaetigungMerken]).
      */
     val aenderung: Long = 0,

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DIE EINSTELLUNGEN RUND UM KONTEN.
  *
@@ -93,12 +93,11 @@ const KONTEN_GRENZE_EINSAETZE_VORGABE = 5000;
 const KONTEN_GRENZE_MB_VORGABE        = 250;
 
 /**
- * DIE GRENZEN DES DEMO-KONTOS — fest, eng, ohne Einstellung (seit Web 24.13.0,
- * KA-05, F-KA-10, E-KA-32). Sein Passwort ist öffentlich, und bis dahin füllte
- * jeder Besucher über Import und Wiederherstellung die gemeinsame Datenbank.
- * 500 Einsätze und 50 MB lassen der Vorlage (111 Einsätze, Stand 11.11.2026)
- * Luft für Erweiterungen. Die Verwaltung kann sie nicht ändern — die Grenzen
- * des Demo-Kontos weist `admin_user.php` ab (R17-20).
+ * DIE GRENZEN DES DEMO-KONTOS — fest, eng, ohne Einstellung. Sein Passwort
+ * ist öffentlich, und sonst füllte jeder Besucher über Import und
+ * Wiederherstellung die gemeinsame Datenbank. 500 Einsätze und 50 MB lassen
+ * der Vorlage Luft für Erweiterungen. Die Verwaltung kann sie nicht ändern
+ * — die Grenzen des Demo-Kontos weist `admin_user.php` ab.
  */
 const KONTEN_DEMO_GRENZE_EINSAETZE = 500;
 const KONTEN_DEMO_GRENZE_MB        = 50;
@@ -416,13 +415,13 @@ function konto_voll_satz(array $fuell): string
 }
 
 /**
- * DARF DIESES KONTO NOCH ANLEGEN? Die eine Prüfung an jedem anlegenden Weg
- * (seit Web 24.13.0, KA-05, F-KA-10). `null` heißt ja, sonst der Satz.
+ * DARF DIESES KONTO NOCH ANLEGEN? Die eine Prüfung an jedem anlegenden
+ * Weg. `null` heißt ja, sonst der Satz.
  *
- * WARUM AN JEDEM WEG. Bis dahin stand die Grenze nur in `ingest.php`; Import,
- * GPX, die drei Wiederherstellungswege und das Formular legten ohne sie an —
- * jedes Konto, auch das öffentliche Demo-Konto, füllte so die gemeinsame
- * Datenbank bis zum Kontingent des Hosters (Bedrohungsmodell G4, R26).
+ * WARUM AN JEDEM WEG. Stuende die Grenze nur in `ingest.php`, legten
+ * Import, GPX, die drei Wiederherstellungswege und das Formular ohne sie an
+ * — jedes Konto, auch das öffentliche Demo-Konto, könnte so die gemeinsame
+ * Datenbank bis zum Kontingent des Hosters füllen (Bedrohungsmodell G4).
  *
  * BEARBEITEN UND LÖSCHEN BLEIBEN FREI: Wer die Grenze erreicht, muss
  * aufräumen können. Wer das Ergebnis bekommt, antwortet `507 kontingent`

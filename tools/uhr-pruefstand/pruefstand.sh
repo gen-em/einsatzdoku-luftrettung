@@ -11,13 +11,12 @@
 set -euo pipefail
 
 SDK_VERSION="${CIQ_SDK_VERSION:-9.2.0}"
-# DIE PRUEFSUMME DES SDK. Bis dahin kam das SDK ohne jede
-# Pruefung — auch im Uhr-Job der Auslieferung, mit dem das Store-Paket fuer
-# 99 Uhren entsteht. Garmin veroeffentlicht keine Summe; diese ist die eines
-# Abrufs vom 25.10.2026 (`connectiq-sdk-lin-9.2.0-2026-06-09-92a1605b2.zip`,
-# 213 780 514 Byte). Wer `CIQ_SDK_VERSION` aendert, traegt die Summe der
-# neuen Fassung hier ein — ohne Eintrag bricht `sdk_holen` ab, statt
-# ungeprueft zu entpacken.
+# DIE PRUEFSUMME DES SDK. Das SDK kommt nicht ohne Pruefung — auch im
+# Uhr-Job der Auslieferung nicht, mit dem das Store-Paket entsteht. Garmin
+# veroeffentlicht keine Summe; diese ist die eines Abrufs vom 25.10.2026
+# (`connectiq-sdk-lin-9.2.0-2026-06-09-92a1605b2.zip`, 213 780 514 Byte).
+# Wer `CIQ_SDK_VERSION` aendert, traegt die Summe der neuen Fassung hier ein
+# — ohne Eintrag bricht `sdk_holen` ab, statt ungeprueft zu entpacken.
 declare -A SDK_SHA256=(
     [9.2.0]=4907d8455b651c5a00a865e364cc4f1921c055b9279c7c8634c7a7a6773b5593
 )
@@ -73,7 +72,7 @@ for e in json.load(sys.stdin):
 ")
     [ -n "$datei" ] || fehler "SDK-Fassung $SDK_VERSION nicht im Verzeichnis"
     local soll="${SDK_SHA256[$SDK_VERSION]:-}"
-    [ -n "$soll" ] || fehler "Fuer SDK $SDK_VERSION steht keine Pruefsumme in SDK_SHA256 — ungeprueft wird nicht entpackt (F-R17-20)"
+    [ -n "$soll" ] || fehler "Fuer SDK $SDK_VERSION steht keine Pruefsumme in SDK_SHA256 — ungeprueft wird nicht entpackt"
 
     mkdir -p "$BASIS"
     curl -sS -L --max-time 1800 -o "$BASIS/sdk.zip" \
@@ -175,11 +174,9 @@ pfadtiefe() {
 # Ein fehlendes Geraet ist deshalb kein fehlendes Ziel, sondern ein
 # Uebersetzungsfehler, auch fuer ein Ziel, das daliegt.
 #
-# Gemessen am 05.09.2026: `aufbau` mit der Vorgabe holte die drei Zielgeraete,
-# danach brach `bauen fenix6pro` mit "is not a valid device / family
-# qualifier" fuer die uebrigen 96 Manifest-Geraete ab. Bis dahin stand in
-# LIESMICH.md, die drei Zielgeraete reichten "fuer Bauen und Starten" — das
-# galt vor dem geraeteweisen Jungle und war seither falsch.
+# Gemessen am 05.09.2026: `aufbau` mit der Vorgabe holte die drei
+# Zielgeraete, danach brach `bauen fenix6pro` mit "is not a valid device /
+# family qualifier" fuer die uebrigen 96 Manifest-Geraete ab.
 manifest_geraete() {
     grep -o 'iq:product id="[^"]*"' "$WURZEL/watch/manifest.xml" | cut -d'"' -f2
 }
@@ -206,8 +203,8 @@ geraetedateien() {
     fi
 
     # Schriften und Geraete werden GETRENNT geprueft und getrennt geholt.
-    # Bis zum 05.09.2026 hingen beide an einem Merker: Fehlte ein Geraet, kam
-    # der Schriftenabruf mit — 1,2 GB fuer eine Datei von 40 kB.
+    # Beide haengen nicht an einem Merker: Fehlte ein Geraet, kaeme der
+    # Schriftenabruf mit — 1,2 GB fuer eine Datei von 40 kB.
     [ -n "$(ls -A "$GARMIN_HOME/Fonts" 2>/dev/null)" ] || schriften_fehlen=1
 
     if [ -z "${fehlende// /}" ] && [ "$voll" -eq 0 ] && [ "$schriften_fehlen" -eq 0 ]; then
@@ -401,8 +398,8 @@ umgebung() {
 }
 
 # DER JUNGLE IST OPTIONAL, DIE SCHALTER SIND ES AUCH — und beides an
-# derselben Stelle. Bis zum 03.09.2026 nahm diese Funktion das zweite Argument
-# unbesehen als Jungle-Pfad. Der in der LIESMICH dokumentierte Aufruf
+# derselben Stelle. Das zweite Argument ist nicht unbesehen ein
+# Jungle-Pfad. Der in der LIESMICH dokumentierte Aufruf
 #
 #     pruefstand.sh bauen fenix6pro -l 3
 #
@@ -423,11 +420,11 @@ bauen() {
     # DIESELBE GRAFIKFALLE WIE IN `reihe` (Begruendung dort): monkeyc skaliert
     # das Launcher-Icon ueber java.awt.BufferedImage und braucht dafuer eine
     # Grafikumgebung. Ohne sie endet der Lauf in einem AWTError statt in einer
-    # ERROR-Zeile. `reihe` setzt headless, `bauen` tat es bis zum 03.09.2026
-    # nicht — und `umgebung` leert JAVA_TOOL_OPTIONS sogar ausdruecklich.
-    # Aufgefallen an `bauen venu3s tools/uhr-pruefstand/eingabe-probe/monkey.jungle`; Geraete,
-    # deren Icon exakt passt (fenix6pro, fr945), bauen ohne die Zeile durch,
-    # und deshalb sah der Ausfall nach einem Geraeteproblem aus.
+    # ERROR-Zeile. `reihe` und `bauen` setzen headless, denn `umgebung` leert
+    # JAVA_TOOL_OPTIONS ausdruecklich. Aufgefallen an `bauen venu3s
+    # tools/uhr-pruefstand/eingabe-probe/monkey.jungle`; Geraete, deren Icon
+    # exakt passt (fenix6pro, fr945), bauen ohne die Zeile durch, und deshalb
+    # sah der Ausfall nach einem Geraeteproblem aus.
     export JAVA_TOOL_OPTIONS="-Djava.awt.headless=true"
     melde "Uebersetzen fuer $geraet"
     monkeyc -f "$jungle" -d "$geraet" -o "$AUSGABE/$geraet.prg" \
@@ -437,12 +434,11 @@ bauen() {
 
 anzeige_starten() {
     umgebung
-    # EINE ANZEIGE, DIE ANTWORTET, NICHT EINE, DIE IN DER LISTE STEHT.
-    # Ein Xvfb, dem `beenden` eben das Ende geschickt hat, steht
-    # noch einen Augenblick in der Prozessliste. Bis zum 18.10.2026 reichte
-    # das hier als „laeuft", und der Simulator kam danach ohne Anzeige hoch
-    # ("Can't create a GtkStyleContext without a display connection") — im
-    # Pruefstand einmal im Uhr-Rundlauf, nach 48 s, ohne Meldung.
+    # EINE ANZEIGE, DIE ANTWORTET, NICHT EINE, DIE IN DER LISTE STEHT. Ein
+    # Xvfb, dem `beenden` eben das Ende geschickt hat, steht noch einen
+    # Augenblick in der Prozessliste. Als „laeuft" reicht das nicht: Der
+    # Simulator kaeme danach ohne Anzeige hoch ("Can't create a
+    # GtkStyleContext without a display connection").
     if pgrep -f "Xvfb $ANZEIGE" >/dev/null; then
         xdpyinfo -display "$ANZEIGE" >/dev/null 2>&1 && return
         for _ in $(seq 1 20); do pgrep -f "Xvfb $ANZEIGE" >/dev/null || break; sleep 0.5; done
@@ -604,20 +600,19 @@ kryptoreihe() { CIQ_JUNGLE="$KRYPTO_JUNGLE" reihe "$@"; }
 
 kryptoprobe() {
     local geraete="${*:-$ZIEL_GERAETE}" schlecht=0 g pid log
-    # FRISCHER SIMULATOR. Im Pruefstand vom 17.10.2026
-    # blieb die Ausgabe auf allen drei Geraeten 120 s leer — 0 von 3 —, mit
-    # einem Simulator, der seit Stunden durch Handlaeufe gelaufen war. Einzeln
-    # nachgefahren, frisch und nach einem Rundlauf: 7 gut, 0 Fehler, 16 s.
-    # Die Ursache ist nicht gefunden; der Altzustand ist der einzige
-    # Unterschied, und ein Lauf soll nicht den Zustand eines frueheren messen.
+    # FRISCHER SIMULATOR. Im Pruefstand vom 17.10.2026 blieb die Ausgabe auf
+    # allen drei Geraeten 120 s leer — 0 von 3 —, mit einem Simulator, der
+    # seit Stunden durch Handlaeufe gelaufen war. Einzeln nachgefahren, frisch
+    # und nach einem Rundlauf: 7 gut, 0 Fehler, 16 s. Die Ursache ist nicht
+    # gefunden; der Altzustand ist der einzige Unterschied, und ein Lauf soll
+    # nicht den Zustand eines anderen messen.
     #
-    # NUR DEN SIMULATOR, NICHT DIE ANZEIGE. Bis zum 18.10.2026 stand
-    # hier `beenden`, und das raeumt auch Xvfb ab. `anzeige_starten` fand den
-    # sterbenden Xvfb danach noch in der Prozessliste, startete keinen neuen,
-    # und der Simulator kam ohne Anzeige hoch ("Can't create a GtkStyleContext
-    # without a display connection") — 0 von 3, "Unable to connect to
-    # simulator". Einzeln war es nicht aufgefallen, weil dort zwischen den
-    # Befehlen genug Zeit lag.
+    # NUR DEN SIMULATOR, NICHT DIE ANZEIGE. Nicht `beenden`, das raeumt auch
+    # Xvfb ab. `anzeige_starten` fand den sterbenden Xvfb danach noch in der
+    # Prozessliste, startete keinen neuen, und der Simulator kam ohne Anzeige
+    # hoch ("Can't create a GtkStyleContext without a display connection") —
+    # 0 von 3, "Unable to connect to simulator". Einzeln war es nicht
+    # aufgefallen, weil dort zwischen den Befehlen genug Zeit lag.
     pkill -x simulator 2>/dev/null || true
     for _ in $(seq 1 20); do pgrep -x simulator >/dev/null || break; sleep 0.5; done
     umgebung; simulator_starten
@@ -639,12 +634,10 @@ kryptoprobe() {
 # ---- Stufe II: im Simulator starten, je Geraet ein Abbild --------------------
 #
 # Teuer (rund eine Minute je Geraet), deshalb nur fuer die Vertreter der
-# Klassen. monkeydo wird bewusst direkt gestartet und wieder beendet statt
-# ueber starten() — in einer Schleife blockiert das sonst (s. LIESMICH).
-# DIE TASTENFOLGE. Bis dahin fotografierte
-# `bildreihe` nur den Startbildschirm; wer eine andere Ansicht brauchte, baute
-# sich eine eigene Schleife. Jetzt nimmt sie als drittes Argument
-# eine Folge, durch Kommas getrennt, die nach dem Laden und VOR dem Abzug
+# Klassen. monkeydo wird bewusst direkt gestartet und wieder beendet
+# statt ueber starten() — in einer Schleife blockiert das sonst (s.
+# LIESMICH). DIE TASTENFOLGE. `bildreihe` nimmt als drittes Argument eine
+# Folge, durch Kommas getrennt, die nach dem Laden und VOR dem Abzug
 # gefahren wird:
 #   Down              Tastendruck (xdotool-Name)
 #   hold:Return[:s]   Langdruck, Vorgabe 1,6 s (keydown, warten, keyup)
@@ -762,12 +755,12 @@ taste()   {
 # Kompilat die andere trug.
 #
 # WONACH DIE DATEIEN HEISSEN, WEISS MAN NICHT. Nicht nach dem Geraet und nicht
-# verlaesslich nach dem Kompilat: Am 02.09.2026 ergaben zzprobe.prg und qq7.prg
-# — beide aus demselben Quelltext uebersetzt — jeweils V2.SET und V2.DAT, den
-# Namen eines frueher geladenen v2.prg; uuid_alt.prg dagegen legte UUID_ALT.SET
-# an. Der Name klebt offenbar an der App, nicht an der Datei, und ueberlebt das
-# Loeschen der Ablage. Praktische Folge: Wer eine Ablage leeren will, leert sie
-# GANZ, und liest aus einem Dateinamen NICHT ab, zu welcher App er gehoert.
+# verlaesslich nach dem Kompilat: Mehrere .prg aus demselben Quelltext koennen
+# dieselben Ablagenamen (.SET, .DAT) bekommen, den Namen eines schon geladenen
+# Programms. Der Name klebt offenbar an der App, nicht an der Datei, und
+# ueberlebt das Loeschen der Ablage. Praktische Folge: Wer eine Ablage leeren
+# will, leert sie GANZ, und liest aus einem Dateinamen NICHT ab, zu welcher App
+# er gehoert.
 #
 # Das VERZEICHNIS muss stehen bleiben. Fehlt SETTINGS ganz, wirft
 # Properties.getValue() einen Fehler, den ein "catch (e)" NICHT faengt: Die App
@@ -815,9 +808,7 @@ pruefen() {
     printf '%-28s %s\n' "Schriften"  "$(find "$GARMIN_HOME/Fonts" -name '*.cft' 2>/dev/null | wc -l) Dateien"
     # Die Zahl, die ueber Bauen oder Nicht-Bauen entscheidet, ist die
     # Manifest-Abdeckung — nicht die der Zielgeraete. Sie steht deshalb hier
-    # und nennt beide Seiten: gefunden von gebraucht. Bis zum 05.09.2026
-    # meldete `pruefen` drei vorhandene Zielgeraete und damit Vollzug, obwohl
-    # 96 Manifest-Geraete fehlten und kein einziger Uebersetzungslauf durchkam.
+    # und nennt beide Seiten: gefunden von gebraucht.
     local soll ist
     soll="$(manifest_geraete | grep -c .)"
     ist=0
@@ -887,9 +878,9 @@ Befehle:
   alle [schalter]            aufbauen und alle Zielgeraete uebersetzen
   starten <geraet> [sek]     Simulator starten und App laden (Vorgabe 25 s)
   bildreihe <liste> [ziel] [folge]
-                             je Geraet laden, Tastenfolge fahren (Nr. 92,
+                             je Geraet laden, Tastenfolge fahren (
                              z. B. "Down,Down,hold:Return,wait:8"), abbilden
-  kryptoreihe <liste>        Krypto-Probe (S11-02) fuer alle Geraete der Liste uebersetzen
+  kryptoreihe <liste>        Krypto-Probe fuer alle Geraete der Liste uebersetzen
   kryptoprobe [geraet…]      Krypto-Probe im Simulator, je Geraet bis ERGEBNIS
   konsole                    Ausgabe des Simulators nachlesen
   abbild [datei]             Bildschirmabzug des Simulatorfensters

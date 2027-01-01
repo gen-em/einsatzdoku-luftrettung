@@ -59,10 +59,10 @@ class Uhrannahme(
      */
     private val ortung: () -> String? = { null },
     /**
-     * Ist das Handy gekoppelt? Ohne Kopplung beginnt die Uhr keinen Dienst
-     * (KA-04, F-KA-06): Was das Handy dann aufzeichnete, ginge an das Konto,
-     * das als Nächstes koppelt. Vorgabe `true` für die Prüffälle, die davon
-     * nicht handeln; im Betrieb `tresor.gekoppelt()`.
+     * Ist das Handy gekoppelt? Ohne Kopplung beginnt die Uhr keinen Dienst:
+     * Was das Handy dann aufzeichnete, ginge an das Konto, das als Nächstes
+     * koppelt. Vorgabe `true` für die Prüffälle, die davon nicht handeln;
+     * im Betrieb `tresor.gekoppelt()`.
      */
     private val gekoppelt: () -> Boolean = { true },
     /** Die Uhr des Handys — einsetzbar, damit der Prüfstand die Zeit stellen kann. */
@@ -111,8 +111,8 @@ class Uhrannahme(
         val zeitpunkt = Instant.ofEpochMilli(m.zeitMs)
         if (!plausibel(zeitpunkt, empfangen)) return false
         return when (m.art) {
-            /* NUR GEKOPPELT (KA-04, F-KA-06): sonst quittiert, nicht gewirkt —
-             * die Standmeldung sagt der Uhr, warum (`gekoppelt`). */
+            /* NUR GEKOPPELT: sonst quittiert, nicht gewirkt — die Standmeldung
+             * sagt der Uhr, warum (`gekoppelt`). */
             Ereignisart.DIENST_BEGINNEN ->
                 gekoppelt() && klammer.beginnen(modus(), zeitpunkt).neu
             Ereignisart.DIENST_BEENDEN -> klammer.beenden(zeitpunkt)
@@ -165,10 +165,10 @@ class Uhrannahme(
      *  - **nicht in der Zukunft** — die Uhr war dabei, aber nicht voraus;
      *  - **nicht vor dem laufenden Dienst** — ein Ereignis, das älter ist als
      *    der Dienst, gehört zu keinem;
-     *  - **ohne laufenden Dienst nicht älter als [OHNE_DIENST_HOECHSTENS]**
-     *    (seit Android 0.23.0, KA-04, F-KA-32, E-KA-28): Bis dahin hatte die
-     *    Prüfung hier keine untere Grenze, und ein nie zugestelltes
-     *    „Dienst beginnen" konnte Tage später eine Aufzeichnung starten.
+     *  - **ohne laufenden Dienst nicht älter als
+     *    [OHNE_DIENST_HOECHSTENS]**: Ohne untere Grenze könnte ein nie
+     *    zugestelltes „Dienst beginnen" Tage später eine Aufzeichnung
+     *    starten.
      *
      * Ein unplausibles Ereignis wird **nicht gewirkt, aber quittiert** —
      * dieselbe Regel wie für eine Phase ohne Dienst: Die Uhr soll es nicht
@@ -194,8 +194,8 @@ class Uhrannahme(
         val ZEITTOLERANZ: Duration = Duration.ofMinutes(5)
 
         /**
-         * Wie alt ein Ereignis ohne laufenden Dienst höchstens sein darf
-         * (E-KA-28): **zwölf Stunden** — ein spät zugestelltes „Dienst
+         * Wie alt ein Ereignis ohne laufenden Dienst höchstens sein
+         * darf: **zwölf Stunden** — ein spät zugestelltes „Dienst
          * beginnen" derselben Schicht wirkt, eines von gestern nicht.
          */
         val OHNE_DIENST_HOECHSTENS: Duration = Duration.ofHours(12)

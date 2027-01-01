@@ -123,7 +123,7 @@ fun NAdokuOberflaeche(app: NAdokuApp) {
             hoechstePaketId = { app.puffer.hoechstePaketId() },
             rueckstandBis = { app.puffer.rueckstandBis(it) },
             dienstLaeuft = { app.klammer.laeuft() },
-            // Mit Geräteschlüssel: Kopplung mit Vergleichswert (KA-06c).
+            // Mit Geräteschlüssel: Kopplung mit Vergleichswert.
             geraeteschluessel = app.geraeteschluessel,
             bestand = { app.puffer.bestand() },
         )
@@ -175,9 +175,9 @@ fun NAdokuOberflaeche(app: NAdokuApp) {
                         )
 
                     /* DER WERT STEHT, UND ER BLEIBT STEHEN, bis Mensch und
-                     * Browser entschieden haben. Hat die App schon Ja gesagt
-                     * (`wartet: browser`), zeigt sie das Warten statt der
-                     * Knöpfe — ein zweites Ja gibt es nicht (M-KA-02 C). */
+                     * Browser entschieden haben. Hat die App schon Ja
+                     * gesagt (`wartet: browser`), zeigt sie das Warten
+                     * statt der Knöpfe — ein zweites Ja gibt es nicht. */
                     is Sitzungsstand.Vergleich -> {
                         val bisher = schritt as? Kopplungsschritt.Vergleich
                         schritt = Kopplungsschritt.Vergleich(
@@ -414,7 +414,7 @@ private fun GekoppelteOberflaeche(
         ortungFrei = ergebnis[Manifest.permission.ACCESS_FINE_LOCATION] == true
         /* GEFRAGT WIRD NUR, WENN ES ETWAS ZU TUN GIBT. Steht die Freistellung
          * schon — etwa weil das Gerät sie von sich aus gewährt oder die
-         * NutzerIn sie früher gesetzt hat —, wäre der Hinweis eine Frage nach
+         * NutzerIn sie schon gesetzt hat —, wäre der Hinweis eine Frage nach
          * etwas Erledigtem. Das Lesen des Zustands braucht keine
          * Berechtigung. */
         if (ortungFrei && !app.einstellungen.akkuHinweisGezeigt && !akkuFreigestellt(kontext)) {
@@ -499,8 +499,8 @@ private fun GekoppelteOberflaeche(
         /* ABGEMELDET MIT RÜCKSTAND: Das Trennen ist erlaubt, und die Frage
          * sagt, was mit dem Rückstand geschieht. Sonst sperrt der Rückstand
          * das Trennen, und die Frage bleibt die alte. */
-        /* Ebenso, wenn die Herkunft fehlt (KA-15): Dann lässt `trennen()`
-         * trotz Rückstand zu und bindet ihn an das Konto. */
+        /* Ebenso, wenn die Herkunft fehlt: Dann lässt `trennen()` trotz
+         * Rückstand zu und bindet ihn an das Konto. */
         val gebundenFrage = (app.bindung.abgemeldet ||
             herkunft == org.genem.nadoku.handy.tresor.Herkunftsstand.FEHLT) && rueckstand > 0
         Rueckfrage(

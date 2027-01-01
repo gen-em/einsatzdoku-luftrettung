@@ -20,9 +20,8 @@
  *
  *   1. Die Rückfrage nach dem Schlüssel erscheint überhaupt.
  *   2. Ein FALSCHER Schlüssel wird abgewiesen, und es wird nichts geschrieben.
- *   3. Scheitert das Vermerken der Freigabe (Netz weg), sagt die Seite
- *      „Fertig" mit Ton warn und „unklar" — die Daten sind da (früher
- *      meldete sie das Einspielen als fehlgeschlagen).
+ *   3. Scheitert das Vermerken der Freigabe (Netz weg), sagt die
+ *      Seite „Fertig" mit Ton warn und „unklar" — die Daten sind da.
  *   4. Mit dem richtigen kommen die Angaben an — mit einem ANDEREN
  *      Chiffretext als in der Quelle (umgeschlüsselt) und demselben Klartext.
  *
@@ -34,10 +33,10 @@
  * Aufruf:
  *   node tools/proben/freigabe/probe.mjs [basis] [ziel-email] [ziel-passwort]
  *
- * OHNE ZIELKONTO LEGT SIE SICH EINES AN: `umlauf-freigabe@…` über
- * den Anlegeweg des Kreislaufs (`pruefkonto.py`), und räumt es danach weg.
- * Früher arbeitete sie am Konto des edbak-Kreislaufs und war nur grün,
- * wenn der vorher gelaufen war. Wer ein Konto nennt, bekommt es
+ * OHNE ZIELKONTO LEGT SIE SICH EINES AN: `umlauf-freigabe@…` über den
+ * Anlegeweg des Kreislaufs (`pruefkonto.py`), und räumt es danach weg.
+ * Sie arbeitet an eigenen Konten, sonst wäre sie nur grün, wenn der
+ * edbak-Kreislauf vorher gelaufen ist. Wer ein Konto nennt, bekommt es
  * unverändert — und es wird nicht gelöscht.
  */
 import { execFileSync } from 'node:child_process';
@@ -88,13 +87,13 @@ await kontext.route('**/api/wartungslauf.php', (r) => r.fulfill({ status: 200,
 const seite = await kontext.newPage();
 const konsole = [];
 seite.on('console', m => { if (m.type() === 'error') konsole.push(m.text()); });
-/* DAS ERWARTETE 409 (KA-14, F-KA-123): Beim zweiten Einspielen (Schritt 5)
- * ist der Einsatz schon da; mit der Weiche an meldet der Server das mit
- * 409 `blatt`/`uebersprungen`, und die Seite sendet ohne dessen Zähler
- * noch einmal (E-KA-58). Das ist der Vertrag, kein Fehler — der Browser
- * schreibt ihn trotzdem als Konsolenfehler. Gezählt wird jedes solche 409
- * an der Antwort selbst; so viele 409-Zeilen fallen am Ende heraus, und
- * keine mehr. */
+/* DAS ERWARTETE 409: Beim zweiten Einspielen (Schritt 5) ist der Einsatz
+ * schon da; mit der Weiche an meldet der Server das mit 409
+ * `blatt`/`uebersprungen`, und die Seite sendet ohne dessen Zähler noch
+ * einmal. Das ist der Vertrag, kein Fehler — der Browser schreibt ihn
+ * trotzdem als Konsolenfehler. Gezählt wird jedes solche 409 an der
+ * Antwort selbst; so viele 409-Zeilen fallen am Ende heraus, und keine
+ * mehr. */
 let erwartet409 = 0;
 seite.on('response', async (r) => {
   if (r.status() !== 409 || !/api\/backup_eintraege_restore\.php/.test(r.url())) { return; }
@@ -119,11 +118,11 @@ try {
     }
   }
   const KLARTEXT = { diag: 'Freigabeprobe-Diagnose', alter: 42 };
-  /* SEIT KA-07 (Web 27) IN FASSUNG 2, und zwar alles: Hülle `edk2:` unter
-   * dem Wiederherstellungsschlüssel, Block und privater Teil `edk2:`, Orte,
-   * Reanimation und Spur als Gerätehülle Fassung 2 mit dem Konto als
-   * Absender. Bis dahin baute die Probe `edk1:` über `EdCrypto.encrypt()`
-   * und ließ den Server Orte und Spur verschließen (Fassung 1). */
+  /* IN FASSUNG 2, und zwar alles: Hülle `edk2:` unter dem
+   * Wiederherstellungsschlüssel, Block und privater Teil `edk2:`,
+   * Orte, Reanimation und Spur als Gerätehülle Fassung 2 mit dem
+   * Konto als Absender. Orte und Spur verschließt die Probe selbst,
+   * nicht der Server. */
   const mat = await seite.evaluate(async (klar) => {
     const code = EdCrypto.newRecoveryCode();
     const ck   = EdCrypto.randomHex(32);
@@ -178,12 +177,12 @@ try {
          `${q.zip_versiegelt} von ${q.zip_eintraege} Einträgen`);
   /* Nur an Herkunft oder dieselbe Adresse, mit
      Protokolleintrag. */
-  pruefe(q.fremd_erlaubt === false, 'Freigabe an ein fremdes Konto ist abgewiesen (R17-20)',
+  pruefe(q.fremd_erlaubt === false, 'Freigabe an ein fremdes Konto ist abgewiesen',
          'erlaubt=' + q.fremd_erlaubt);
   pruefe(q.adresse_ohne_frist === true && q.adresse_mit_frist === false,
-         'Freigabe über die Adresse: ohne offene Bestätigung erlaubt, mit offener abgewiesen (KA-03, F-KA-08)',
+         'Freigabe über die Adresse: ohne offene Bestätigung erlaubt, mit offener abgewiesen',
          `ohne ${q.adresse_ohne_frist}, mit ${q.adresse_mit_frist}`);
-  pruefe(q.protokolliert >= 1, 'Die Freigabe steht im Protokoll (R17-20)',
+  pruefe(q.protokolliert >= 1, 'Die Freigabe steht im Protokoll',
          q.protokolliert + ' Einträge kontobackup_freigegeben');
   pruefe(q.begleit_versiegelt === true,
          'Auch die Begleitdatei konto.json ist versiegelt',
@@ -211,17 +210,15 @@ try {
    * Zeitlage, im Pruefstand zweimal von vier Laeufen (22/9). Gewartet wird
    * hoechstens 20 s; danach scheitert die Probe mit diesem Grund.
    *
-   * UND ZWAR AUF DER ERSTEN SEITE. Das Paar entsteht
-   * nur dort, weil nur dort das Anmelde-Token liegt; bis zum 19.10.2026
-   * wartete die Probe erst auf einstellungen.php. In Chromium kam das Paar
-   * trotzdem an, in Firefox und WebKit nie. Der Schluss, nicht gemessen:
-   * Der Seitenwechsel bricht das Anlegen dort ab, und die zweite Seite hat
-   * kein Token mehr. Gemessen ist: Wartet die Probe hier, ist sie in allen
-   * drei Engines grün (23/23), und das Paar steht auf der ersten Seite
-   * nach 1152 ms (Firefox), 596 ms (WebKit), 599 ms
-   * (Chromium). Dass ein Mensch, der die erste Seite so schnell verlässt,
-   * bis zur nächsten Anmeldung kein Paar hat, ist ein Befund an der
-   * Anwendung, nicht an der Probe. */
+   * UND ZWAR AUF DER ERSTEN SEITE. Das Paar entsteht nur dort, weil nur
+   * dort das Anmelde-Token liegt. In Chromium kam das Paar trotzdem an, in
+   * Firefox und WebKit nie. Der Schluss, nicht gemessen: Der Seitenwechsel
+   * bricht das Anlegen dort ab, und die zweite Seite hat kein Token mehr.
+   * Gemessen ist: Wartet die Probe hier, ist sie in allen drei Engines
+   * grün (23/23), und das Paar steht auf der ersten Seite nach 1152 ms
+   * (Firefox), 596 ms (WebKit), 599 ms (Chromium). Dass ein Mensch, der
+   * die erste Seite so schnell verlässt, bis zur nächsten Anmeldung kein
+   * Paar hat, ist ein Befund an der Anwendung, nicht an der Probe. */
   let paarDa = false;
   for (let i = 0; i < 40 && !paarDa; i++) {
     paarDa = php('paar', { ziel: ZIEL }).paar === true;
@@ -237,16 +234,16 @@ try {
          'Und er fragt nach dem Wiederherstellungsschlüssel',
          'das Paket trägt geschützte Angaben');
 
-  /* ---- 3a. Das Paket kommt ohne `pat_key_check` (KA-03, F-KA-08) -------
-   * Der Browser prüft den Schlüssel an `pat_wrap_rc`; die Prüfsumme der
-   * Quelle braucht er nicht, und mit ihr ließ sich deren Anmeldung
-   * übernehmen. Gemessen an der Antwort, die der Kasten selbst abruft. */
+  /* ---- 3a. Das Paket kommt ohne `pat_key_check` ------- Der Browser
+   * prüft den Schlüssel an `pat_wrap_rc`; die Prüfsumme der Quelle
+   * braucht er nicht, und mit ihr ließ sich deren Anmeldung übernehmen.
+   * Gemessen an der Antwort, die der Kasten selbst abruft. */
   const paketAntwort = await seite.evaluate(async () => {
     const r = await fetch('api/adminbackup_freigabe.php', { credentials: 'same-origin' });
     return r.ok ? r.json() : { status: r.status };
   });
   pruefe(typeof paketAntwort.pat_wrap_rc === 'string' && !('pat_key_check' in paketAntwort),
-         'Die Freigabe liefert pat_wrap_rc, aber kein pat_key_check (KA-03, F-KA-08)',
+         'Die Freigabe liefert pat_wrap_rc, aber kein pat_key_check',
          Object.keys(paketAntwort).filter(k => k.startsWith('pat_')).join(', '));
 
   /* ---- 4. Ein FALSCHER Schlüssel schreibt nichts ----------------------- */
@@ -261,11 +258,11 @@ try {
   pruefe(nachFalsch.angekommen === false,
          '...und es wurde NICHTS geschrieben', 'kein Einsatz im Zielkonto');
 
-  /* ---- 5a. Richtiger Schlüssel, aber das Vermerken scheitert --
-   * Nur der POST an die Freigabe wird abgebrochen — der Abruf des Pakets
+  /* ---- 5a. Richtiger Schlüssel, aber das Vermerken scheitert -- Nur
+   * der POST an die Freigabe wird abgebrochen — der Abruf des Pakets
    * (GET) und das Einspielen laufen durch. So sieht ein Netzfehler genau
-   * zwischen Einspielen und Vermerken aus, und das ist der Fall, in dem die
-   * Seite früher „fehlgeschlagen" sagte, obwohl alles da war. */
+   * zwischen Einspielen und Vermerken aus, und das ist der Fall, in dem
+   * „fehlgeschlagen" falsch wäre, weil alles da ist. */
   const nurVermerk = r => (r.request().method() === 'POST' ? r.abort('failed') : r.continue());
   await seite.route('**/api/adminbackup_freigabe.php', nurVermerk);
   await seite.fill('#freigabecode', mat.code);
@@ -338,9 +335,8 @@ try {
          ort.fehler || `Phase 4 bei ${ort.lat}, ${ort.rea} Reanimation, ${ort.punkte} Punkte`);
 
   /* ---- 6. Und der Klartext ist derselbe --------------------------------- */
-  /* Über das Standbuch, wie jeder Leseweg der Anwendung: Seit Web 25.0.0
-   * ist der Block `edk2:`, und `EdCrypto.decrypt()` weist ihn ab
-   * (`gebunden`, E-KA-52 (8); KA-14, F-KA-126). */
+  /* Über das Standbuch, wie jeder Leseweg der Anwendung: Der
+   * Block ist `edk2:`. */
   const klarZurueck = await seite.evaluate(async (n) => {
     const eintrag = await EdCrypto.inhaltLesen();
     const ck = eintrag && eintrag.schluessel;

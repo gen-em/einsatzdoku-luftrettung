@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * HANDBUCH UND „WAS IST NADOKU" ALS SEITEN DER ANWENDUNG.
  *
@@ -343,8 +343,8 @@ function doku_seite(string $name): ?array
 
     $html = $p->text($md);
 
-    /* ZWEI NACHBESSERUNGEN FUER BARRIEREFREIHEIT (F-MA-22, axe-core), am
-     * fertigen HTML statt in der vendorierten Bibliothek:
+    /* ZWEI NACHBESSERUNGEN FUER BARRIEREFREIHEIT (axe-core), am fertigen
+     * HTML statt in der vendorierten Bibliothek:
      *  - Eine LEERE KOPFZELLE (`| | Spalte |`) ist keine Kopfzelle; ein
      *    Screenreader kuendigt sonst eine Spalte ohne Namen an
      *    (`empty-table-header`). Sie wird eine gewoehnliche Zelle.

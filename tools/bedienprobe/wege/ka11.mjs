@@ -1,11 +1,11 @@
-/* Wege aus Konzept KA, Paket KA-11 — Befunde und Rückweg in der Einsatzansicht.
+/* Wege: Befunde und Rückweg in der Einsatzansicht.
  * ===========================================================================
  *
- * Mockup M-KA-03 (E-KA-87). Einen echten Hinweis „Uhrzeit prüfen" erzeugt
- * nur ein zweites Gerät mit nachgehender Uhr; den Kern dafür misst die
- * Hüllen- und die Ortsdatenprobe (`tools/proben/huelle/`, 606 und 17
- * Prüfungen). Hier geht es um die SEITE: Steht die Meldung an der richtigen
- * Stelle, mit dem richtigen Ton, und tun die Knöpfe, was sie sagen?
+ * Einen echten Hinweis „Uhrzeit prüfen" erzeugt nur ein zweites Gerät
+ * mit nachgehender Uhr; den Kern dafür misst die Hüllen- und die
+ * Ortsdatenprobe (`tools/proben/huelle/`, 606 und 17 Prüfungen). Hier
+ * geht es um die SEITE: Steht die Meldung an der richtigen Stelle, mit
+ * dem richtigen Ton, und tun die Knöpfe, was sie sagen?
  *
  * Dazu fängt der Weg `assets/ortsdaten.js` ab und hängt eine Hülle um
  * `EdOrtsdaten.fuerAnsicht()`: Beim ersten Aufruf wirft sie, was der Kern
@@ -40,7 +40,7 @@ async function einmalWerfen(seite, fall) {
     window.__ka11.aufrufe.push(o && o.bestaetigt ? o.bestaetigt : null);
     /* Auch in die Sitzungsablage: Das Übernehmen lädt die Seite neu, und
        in WebKit kam der Neuladen schneller als die Abfrage des Wegs — der
-       Weg las null (F-KA-134). Die Ablage überlebt den Neuladen. */
+       Weg las null. Die Ablage überlebt den Neuladen. */
     if (o && o.bestaetigt) { try { sessionStorage.setItem('__ka11', JSON.stringify(o.bestaetigt)); } catch (x) { /* dann eben nicht */ } }
     if (erst) {
       erst = false;
@@ -120,13 +120,13 @@ export const wege = [
         const neu = k.seite.waitForNavigation({ timeout: 20000 });
         await k.seite.click('[data-rueckweg="uebernehmen"]');
         await neu.catch(() => {});
-        /* Gelesen NACH dem Neuladen, aus der Sitzungsablage (F-KA-134). */
+        /* Gelesen NACH dem Neuladen, aus der Sitzungsablage. */
         const h = await k.seite.evaluate(() => {
           try { return JSON.parse(sessionStorage.getItem('__ka11') || 'null'); } catch (x) { return null; }
         });
         const genau = JSON.stringify(h) === JSON.stringify(HINWEIS);
         const ok = warn && ohneKnopf && genau;
-        return { ist: `Meldung ${warn ? 'wie M-KA-03 B' : `ABWEICHEND (${m.klasse}; ${m.knoepfe.join('|')})`}; `
+        return { ist: `Meldung ${warn ? 'wie im Mockup' : `ABWEICHEND (${m.klasse}; ${m.knoepfe.join('|')})`}; `
                     + `„Nicht jetzt“ ${ohneKnopf ? 'nimmt die Knöpfe' : 'LÄSST SIE STEHEN'}; `
                     + `Übernehmen ${genau ? 'bestätigt genau den Hinweis' : 'bestätigt ETWAS ANDERES'}, Seite neu geladen`,
                  ok };

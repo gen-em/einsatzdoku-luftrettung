@@ -272,12 +272,12 @@ function spaltendefinition(PDO $pdo, string $tabelle, string $spalte): array
  * Kopie von `server/` in einem Wegwerfverzeichnis und legt die config.php
  * dorthin. Die Anlage wird nie angefasst.
  *
- * BIS NR. 510 lag die Wegwerf-config.php an der Stelle der echten, und die
- * echte wartete daneben auf ihre Rueckkehr. In diesem Fenster sah jede
- * Anfrage an die oertliche Anlage die Probe-Datenbank mit offenen
+ * BIS NR. 510 lag die Wegwerf-config.php an der Stelle der echten, und
+ * die echte wartete daneben auf ihre Rueckkehr. In diesem Fenster sah
+ * jede Anfrage an die oertliche Anlage die Probe-Datenbank mit offenen
  * Migrationen, der Torwaechter schaltete die Wartung ein, und
  * `wartung.lock` blieb liegen, als die echte config.php zurueck war — im
- * Pruefstand vier Proben mit 503 danach (Konzept RD, F-RD-23).
+ * Pruefstand vier Proben mit 503 danach.
  *
  * Kopiert wird, was PHP laedt; Doku, Bilder, Demo-Bestand, Sicherungen und
  * die Zustandsverzeichnisse nicht. Das Verzeichnis geht am Ende, auch wenn
@@ -539,7 +539,7 @@ pruefe('Lauf 1: zwei gesperrt, und es hat sich nichts geaendert',
        'gesperrt ' . $lauf['blockiert'] . ', nullbar ' . $nullbar5($pdo) . ' von 6');
 $c5 = $pdo->query('SELECT role_code FROM day_crew WHERE day_id = 1 ORDER BY role_code')
           ->fetchAll(PDO::FETCH_COLUMN);
-pruefe('Lauf 1: der Tag mit Tagesrettungsmittel hat die Rollen der Luft (Nr. 169)',
+pruefe('Lauf 1: der Tag mit Tagesrettungsmittel hat die Rollen der Luft',
        $c5 === ['fr', 'hems', 'other', 'p1', 'p2'], implode(', ', $c5));
 
 $frei = migrationen_lauf($pdo, true, [$ID5[0] => true, $ID5[1] => true]);
@@ -601,7 +601,7 @@ sag();
  *
  * Wie db.php mit `time_zone = '+00:00'`: TIMESTAMP wird in der Zeitzone der
  * Sitzung gelesen und geschrieben. */
-sag('FALL 6 — days.created_at aus started_at, gekappt (Nr. 158)');
+sag('FALL 6 — days.created_at aus started_at, gekappt');
 $pdo = frisch();
 schema_oder_raus('Fall 6');
 $pdo->exec("SET time_zone = '+00:00'");
@@ -677,7 +677,7 @@ $alt7 = static function (): PDO {
     $pdo = frisch();
     schema_oder_raus('Fall 7');
     /* Den Stand VOR dem Verschliessen herstellen: die vier Tabellen und
-     * sechs Spalten, wie sie frueher in schema.sql standen. */
+     * sechs Spalten. */
     $pdo->exec('ALTER TABLE mission_phases ADD COLUMN lat DOUBLE NULL, ADD COLUMN lon DOUBLE NULL');
     $pdo->exec('ALTER TABLE missions ADD COLUMN site_ele_m INT NULL,
                 ADD COLUMN transport_dest VARCHAR(190) NULL,
@@ -758,7 +758,7 @@ $d7 = (string)($z7[3] ?? '');
 pruefe('A: ... nennt jede Spalte mit Inhalt',
        str_contains($d7, 'mission_phases.lat: 1 Zeile') && str_contains($d7, 'missions.transport_dest: 1 Zeile')
        && str_contains($d7, 'track_points.owner_id: 2 Zeilen'));
-pruefe('A: ... und Konto und Datensatz (E-S11-83)',
+pruefe('A: ... und Konto und Datensatz',
        str_contains($d7, 'Konto 1 „eins@example.invalid“: 1 × Einsatz (Nr. 1)')
        && str_contains($d7, 'Konto 2 „zwei@example.invalid“: 1 × Einsatz (Nr. 2), 1 × Ruhesegment (Nr. 5)'),
        mb_substr($d7, (int)mb_strpos($d7, 'Betroffen'), 160));
@@ -776,7 +776,7 @@ $prot7 = (int)$pdo->query("SELECT COUNT(*) FROM protokoll_ereignisse
                             WHERE art = 'migration_ausgefuehrt'
                               AND JSON_EXTRACT(daten, '$.id') = '$ID7'
                               AND text LIKE '%FREIGABE%'")->fetchColumn();
-pruefe('A: eine Protokollzeile haelt die Freigabe fest (E-S11-82)', $prot7 === 1, $prot7 . ' Zeilen');
+pruefe('A: eine Protokollzeile haelt die Freigabe fest', $prot7 === 1, $prot7 . ' Zeilen');
 
 /* ---- Anlage B: kein Inhalt ------------------------------------------------- */
 $pdo = $alt7();
@@ -799,16 +799,15 @@ sag();
 /* ANLASS: Nr. 458. Die Abfrage gruppierte nach `o.id`, und ihre Unterabfrage
  * `geschnitten` griff auf `s.owner_type` und `s.owner_id` zu — weder
  * gruppiert noch aggregiert. MariaDB laesst das durch, MySQL mit
- * `ONLY_FULL_GROUP_BY` (Vorgabe ab 5.7) lehnt es mit 1055 ab; auf Staging
- * antwortete der Wartungslauf deshalb seit dem 19.10.2026 bei jedem Aufruf
- * mit 500. Dieselbe Art Fehler stand schon einmal in `admin_users.php`. Eine
- * Abfrage, die je Fassung anders gilt, gehoert hierher und nicht in eine
- * Probe gegen die eine oertliche Datenbank.
+ * `ONLY_FULL_GROUP_BY` (Vorgabe ab 5.7) lehnt es mit 1055 ab. Dieselbe Art
+ * Fehler stand schon einmal in `admin_users.php`. Eine Abfrage, die je
+ * Fassung anders gilt, gehoert hierher und nicht in eine Probe gegen die
+ * eine oertliche Datenbank.
  *
  * DIE ZEILEN SCHREIBT DIE PROBE UNMITTELBAR, an `spur_lib.php` vorbei: Sie
  * misst die Abfrage, nicht das Schreiben, und die Datenbank wird am Ende
  * geworfen. Die Huellen sind leer — die Liste liest sie nicht. */
-sag('FALL 8 — Liste der faelligen Spuren (Nr. 458)');
+sag('FALL 8 — Liste der faelligen Spuren');
 $pdo = frisch();
 schema_oder_raus('Fall 8');
 require_once $WURZEL . '/spur_lib.php';
@@ -822,7 +821,7 @@ $faelle8 = [1 => [1, 1, 1, false],    // Stufe 1: packen
             3 => [1, 1, 2, true],     // neuer Schnitt: neu packen
             4 => [1, 40, 3, false],   // schon duenn: nicht faellig
             5 => [0, 1, 1, false],    // offen: nicht faellig
-            6 => [1, 1, 1, 'ganz']];  // Schnitt deckt jedes Stueck: nicht faellig (F-RD-08)
+            6 => [1, 1, 1, 'ganz']];  // Schnitt deckt jedes Stueck: nicht faellig
 $stueck8 = $pdo->prepare("INSERT INTO track_stuecke
         (owner_type, owner_id, seq_from, punkte, n_original, ts_von, ts_bis, stufe, huelle,
          erstellt_am, geaendert_am) VALUES (?, ?, 0, 1, 1, 0, 0, ?, '', ?, ?)");
@@ -831,10 +830,10 @@ foreach ($faelle8 as $id => [$final, $tage, $stufe, $schnitt]) {
                    VALUES (?, 1, ?, ?, ?, ?)')
         ->execute([$id, "probe-$id", $t8($tage + 1), $t8($tage), $final]);
     $stueck8->execute(['mission', $id, $stufe, $t8($tage), $t8($tage)]);
-    /* DAS STUECK LIEGT BEI ts 0. Ein Schnitt von 5 bis 5 deckt es nicht (Fall
-     * 3: neu packen); einer von 0 bis 9 deckt es ganz (Fall 6: nach dem
-     * Ausblenden bliebe kein Punkt, die Spur ist nicht faellig — Konzept RD,
-     * F-RD-08). Bis RD-04 stand hier 0 bis 0, und das deckte Fall 3 ganz. */
+    /* DAS STUECK LIEGT BEI ts 0. Ein Schnitt von 5 bis 5 deckt es nicht
+     * (Fall 3: neu packen); einer von 0 bis 9 deckt es ganz (Fall 6: nach
+     * dem Ausblenden bliebe kein Punkt, die Spur ist nicht faellig —
+     * Konzept RD). */
     if ($schnitt) {
         $pdo->prepare("INSERT INTO track_cuts (user_id, owner_type, owner_id, mission_id,
                          von_ts, bis_ts, n_punkte, erstellt_am)
@@ -845,13 +844,13 @@ foreach ($faelle8 as $id => [$final, $tage, $stufe, $schnitt]) {
 $pdo->prepare('INSERT INTO rest_segments (id, user_id, client_ref, started_at, ended_at, final)
                VALUES (1, 1, ?, ?, ?, 1)')->execute(['probe-r1', $t8(2), $t8(1)]);
 $stueck8->execute(['rest', 1, 1, $t8(1), $t8(1)]);
-/* UEBER `db()`, NICHT UEBER `$pdo` — der Kern des Falls (F-BR6-07). Die
- * Anwendung bereitet Anweisungen ECHT vor (`ATTR_EMULATE_PREPARES => false`
- * in `db.php`); dann ist `s.owner_type = ?` fuer MySQL ein Parameter und
- * keine Konstante, und es erkennt die Abhaengigkeit nicht. Mit der
- * Vorgabe von PDO (nachgeahmt) steht dort `'mission'`, und dieselbe Abfrage
- * laeuft auf MySQL 8.4.0 durch — gemessen beim ersten Versuch dieses Falls.
- * `db()` liest die config.php, die diese Probe oben auf `$DB` gestellt hat. */
+/* UEBER `db()`, NICHT UEBER `$pdo` — der Kern des Falls. Die Anwendung
+ * bereitet Anweisungen ECHT vor (`ATTR_EMULATE_PREPARES => false` in
+ * `db.php`); dann ist `s.owner_type = ?` fuer MySQL ein Parameter und keine
+ * Konstante, und es erkennt die Abhaengigkeit nicht. Mit der Vorgabe von
+ * PDO (nachgeahmt) steht dort `'mission'`, und dieselbe Abfrage laeuft auf
+ * MySQL 8.4.0 durch — gemessen beim ersten Versuch dieses Falls. `db()`
+ * liest die config.php, die diese Probe oben auf `$DB` gestellt hat. */
 try {
     $k8 = spur2_faellig_kandidaten(db(), 1, $jetzt8, [], null);
     $liste8 = implode(' ', array_map(static fn($k) => $k['art'][0] . $k['id'] . '>' . $k['ziel_stufe'], $k8));

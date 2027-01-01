@@ -262,7 +262,7 @@ def spur_bauen(dienst: dict, einsatz: dict, koords: list, routen: dict,
 
 def uebungsspur(dienst: dict, uebung: dict, vorbild: dict, routen: dict,
                 pos: tuple) -> list[tuple]:
-    """Die Bewegung eines Uebungssegments (Konzept RD, E-RD-12): roh.
+    """Die Bewegung eines Uebungssegments: roh.
 
     Das Fahrzeug faehrt oder fliegt die Strecke seines Vorbilds — eines
     Einsatzes desselben Dienstes — von der Basis zum Einsatzort, steht dort
@@ -319,9 +319,9 @@ def ruhespur(dienst: dict, stueck: dict, routen: dict,
         return spur.ausduennen(_uebung_einsetzen(punkte, dienst, uebung, routen, nach))
 
     geo = _routen_nachschlagen(routen, stueck["ref"], 0)
-    # 0,95 und nicht 0,8: Ist das Ruhe-Segment kurz, wurde der Rueckweg
-    # frueher in vier Fuenftel davon gepresst -- und der Rueckflug erreichte
-    # 346 km/h. Er darf das Segment fast ganz ausfuellen; danach steht das
+    # 0,95 und nicht 0,8: Ist das Ruhe-Segment kurz, pressten vier
+    # Fuenftel den Rueckweg zusammen -- und der Rueckflug erreichte 346
+    # km/h. Er darf das Segment fast ganz ausfuellen; danach steht das
     # Fahrzeug eben nur kurz.
     weg_s = (min(geo["properties"]["dauer_s"], (t1 - t0) * 0.95) if geo
              else min(wegpunkte.abstand_m(*von, *nach) / 1000.0 / 190.0 * 3600.0,
@@ -732,7 +732,7 @@ def main() -> int:
                 }, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
         # SPURFAELLE AM SEGMENT (Konzept RD): Uebung und Luecken, adressiert
-        # ueber `segment` wie die Schnitte (E-RD-04).
+        # ueber `segment` wie die Schnitte.
         uebung_je = {u["segment"]: u for u in d.get("uebungen", [])}
         luecken_je: dict[str, list[dict]] = {}
         for lk in d.get("luecken", []):

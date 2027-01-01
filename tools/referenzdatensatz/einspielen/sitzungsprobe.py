@@ -2,12 +2,11 @@
 """Sitzungsprobe — oeffnet `sitzung.py` BEIDE Arten der Schluesselhuelle?
 
 DIE FRAGE. Eine Schluesselhuelle traegt entweder `edk2:` ohne Anteil
-(Datenschluessel = Haelfte der Ableitung) oder `edka2:<kennung>:` mit Anteil
-(Datenschluessel = HKDF aus Haelfte und Konto-Anteil). Der Bestand fuehrt
-beide: Das Demo-Konto bekommt bauartbedingt keinen Anteil, jedes andere
-Konto stellt beim ersten Anmelden IM BROWSER um, und `sitzung.py` stellt
-ausdruecklich nicht um — sie liest, was dasteht. (Bis Web 26 hiessen die
-beiden `edk1:` und `edka1:`; seit KA-07, Web 27, gibt es sie nicht mehr.)
+(Datenschluessel = Haelfte der Ableitung) oder `edka2:<kennung>:` mit
+Anteil (Datenschluessel = HKDF aus Haelfte und Konto-Anteil). Der
+Bestand fuehrt beide: Das Demo-Konto bekommt bauartbedingt keinen
+Anteil, jedes andere Konto stellt beim ersten Anmelden IM BROWSER um,
+und `sitzung.py` stellt ausdruecklich nicht um — sie liest, was dasteht.
 
 Damit haengt der ganze Pruefstand daran, dass `sitzung.py` beide Arten
 oeffnet. Tut sie es nicht, faellt das nicht als Fehler auf, sondern als etwas

@@ -30,10 +30,10 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * Der Geräteschlüssel im ECHTEN Android Keystore (Gerätetest, seit KA-06f).
+ * Der Geräteschlüssel im ECHTEN Android Keystore (Gerätetest).
  *
  * Anlass: Nr. 563 — der Geräteschlüssel belegt die Herkunft einer Hülle nur,
- * solange ihn niemand kopieren kann (F-KA-85, E-KA-71).
+ * solange ihn niemand kopieren kann .
  *
  * WOFÜR ES DIESE DATEI GIBT. `GeraeteschluesselTest` prüft die Regeln der
  * Kopplung über einer Schlüsselablage im Speicher — mit gewöhnlichen
@@ -148,7 +148,7 @@ class GeraeteschluesselGeraetTest {
         assertEquals("im Keystore erzeugt, nicht eingeführt", KeyProperties.ORIGIN_GENERATED, info.origin)
         assertEquals(256, info.keySize)
 
-        /* NUR BERICHTET, NICHT VERLANGT (E-KA-71): wo der Keystore dieses
+        /* NUR BERICHTET, NICHT VERLANGT: wo der Keystore dieses
          * Geräts den Schlüssel hält. 1 = gesicherte Umgebung (TEE),
          * 2 = StrongBox, 0 = Software, -1/-2 = unbekannt. */
         Log.i("NAdokuPruefung", "Geraeteschluessel: securityLevel=${info.securityLevel}")

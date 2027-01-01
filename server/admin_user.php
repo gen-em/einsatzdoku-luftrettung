@@ -153,9 +153,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* ---- Kontodaten: EIN Formular, EIN Speichern --------------
      *
-     * Vorher waren es drei. Drei Formulare heissen drei Absendevorgaenge fuer
-     * eine Aenderung, die man als eine denkt („Name und Rolle richtigstellen")
-     * — und jedes mit eigener Meldung, die die vorige ueberschreibt.
+     * Drei Formulare heissen drei Absendevorgaenge fuer eine Aenderung, die
+     * man als eine denkt („Name und Rolle richtigstellen") — und jedes mit
+     * eigener Meldung, die die vorige ueberschreibt.
      *
      * Reihenfolge im Code: erst die beiden, die nicht scheitern koennen, dann
      * die E-Mail-Adresse. Bricht die Adresse ab (Dublette), sind Name und
@@ -390,11 +390,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             /* ---- FREISCHALTUNG: die NutzerIn erfaehrt es
              *
-             * NUR `wartet` -> `aktiv`. Beim Entsperren (`gesperrt` -> `aktiv`)
-             * geht keine Mail: Wer gesperrt war, weiss in aller Regel warum,
-             * und eine automatische Nachricht „dein Zugang ist frei" waere
-             * dort das falsche Wort. Beim Wartenden ist sie das einzige
-             * Zeichen — er hat sich registriert und seither nichts gehoert.
+             * NUR `wartet` -> `aktiv`. Beim Entsperren (`gesperrt` ->
+             * `aktiv`) geht keine Mail: Wer gesperrt war, weiss in aller
+             * Regel warum, und eine automatische Nachricht „dein Zugang ist
+             * frei" waere dort das falsche Wort. Beim Wartenden ist sie das
+             * einzige Zeichen — er hat sich registriert und danach nichts
+             * gehoert.
              *
              * OHNE `$notice` ZU AENDERN: Die Verwaltung sieht, dass
              * freigeschaltet ist; ob die Mail durchkommt, entscheidet die
@@ -419,7 +420,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $offenAdr = adresse_unbestaetigt($uid);
         if (demo_ist_demo($uid)) {
             $error = 'Das Demo-Konto bekommt keinen Setz-Link: Sein Passwort ist '
-                   . 'öffentlich und steht im Handbuch (E-P1-19).';
+                   . 'öffentlich und steht im Handbuch.';
         } elseif ($offenAdr !== null) {
             /* KEIN SETZ-LINK AN EINE UNBESTAETIGTE ADRESSE. */
             $error = 'Die Anmeldeadresse dieses Kontos wurde von der Verwaltung geändert '
@@ -580,9 +581,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         edbak_paket_zurueckspielen($kennung, $datei, $uid);
                     if ($okE) {
                         $notice = 'Konto-Backup eingespielt.';
-                        /* Verworfene Werte nennen und orange melden
-                         * — bis dahin blieb der
-                         * Bericht hier ganz ungelesen. */
+                        /* Verworfene Werte nennen und orange
+                         * melden. */
                         $verworfen = edbak_verworfen_satz((array)$bericht);
                         if ($verworfen !== '') {
                             $notice .= $verworfen;
@@ -1015,8 +1015,8 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
              *                der Schreibweg lese daraus „NutzerIn" und
              *                antwortete auf jedes Speichern von Name oder
              *                Adresse mit einer Rollen-Fehlermeldung.
-             *   eigenes    — Kleintext wie bisher, aber ohne Sperre: Man darf
-             *                sich hochstufen, nur nicht herabstufen (das
+             *   eigenes — Kleintext ohne Sperre: Man darf sich
+             *                hochstufen, nur nicht herabstufen (das
              *                faengt der Schreibweg).
              *
              * Das `disabled` ist die ANZEIGE der Regel; die Regel selbst
@@ -1406,10 +1406,10 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
         $istFreigabe = $freigabe && ($freigabe['datei'] ?? '') === $p['datei'];
         $befund = $befunde[(string)$p['datei']];
         $zeit = edbak_zeitpunkt_text($p['erzeugt']);
-        /* NUR DER BEFUND TRAEGT EINE PLAKETTE. „lesbar" stand
-           bisher an JEDER Zeile — bei drei Paketen dreimal dasselbe Wort,
-           das nie etwas anderes sagt. Dieselbe Ueberlegung wie bei den
-           Statuskacheln der NutzerInnen-Liste: Null ist kein Befund. */
+        /* NUR DER BEFUND TRAEGT EINE PLAKETTE. „lesbar" an JEDER Zeile
+           hieße bei drei Paketen dreimal dasselbe Wort, das nie etwas
+           anderes sagt. Dieselbe Ueberlegung wie bei den Statuskacheln
+           der NutzerInnen-Liste: Null ist kein Befund. */
         $plaketten = $istFreigabe ? ui_plakette('freigegeben', ['ton' => 'gruen']) : '';
         if ($befund !== null) {
             $plaketten .= ui_plakette($befund, ['ton' => $befund === 'altes Format' ? 'orange' : 'rot']);

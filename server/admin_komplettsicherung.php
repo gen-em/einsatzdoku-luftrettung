@@ -6,7 +6,7 @@ require_once __DIR__ . '/auth_guard.php';
 require_betreiberin();
 require_once __DIR__ . '/komplett_lib.php';
 require_once __DIR__ . '/jobs_lib.php';
-require_once __DIR__ . '/sicherungsziele_teile.php';  /* die Karte „Backup-Ziele" (E-OF-24) */
+require_once __DIR__ . '/sicherungsziele_teile.php';  /* die Karte „Backup-Ziele" */
 require_once __DIR__ . '/format_lib.php';  /* groesse_text(), zahl_text() — ausdruecklich, nicht ueber die Ladekette. */
 
 /**
@@ -23,10 +23,10 @@ require_once __DIR__ . '/format_lib.php';  /* groesse_text(), zahl_text() — au
  *   3. Die STÄNDE, jeder mit zwei Wegen heraus: unverschlüsselt für `mysql`
  *      und phpMyAdmin, oder unter einer Passphrase zum Weitergeben.
  *   4. Die BACKUP-ZIELE als letzte Karte — dieselbe wie in den
- *      Servereinstellungen (`sicherungsziele_teile.php`, E-OF-24).
+ *      Servereinstellungen (`sicherungsziele_teile.php`).
  *
- * DIE FORM (E-OF-23, Bild OF-P26): oben der Stand, offen; darunter Regeln,
- * Stände und Backup-Ziele als Klappkarten mit Stand und Plakette, wie die
+ * DIE FORM (Bild OF-P26): oben der Stand, offen; darunter Regeln, Stände
+ * und Backup-Ziele als Klappkarten mit Stand und Plakette, wie die
  * Servereinstellungen.
  *
  * DER DOWNLOAD IST EIN POST UND KEIN LINK. Für die unverschlüsselte Fassung
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
                . 'heutigen noch dem bisherigen. Er öffnet nur mit dem Wert vom Blatt, das damals '
                . 'galt. Es wurde nichts heruntergeladen.';
     } elseif ($art === 'pw' && mb_strlen($pw) < PW_MIN_LAENGE) {
-        /* Die Mindestlänge eines Kontopassworts (seit Web 24.13.0, E-KA-33). */
+        /* Die Mindestlänge eines Kontopassworts. */
         $error = 'Die Passphrase muss mindestens ' . PW_MIN_LAENGE . ' Zeichen haben. '
                . 'Es wurde nichts heruntergeladen.';
     } else {
@@ -268,10 +268,10 @@ ui_seite_start(['titel' => 'Komplett-Backup']);
   </form>
 
   <?php /* „JETZT SICHERN" IST DIE EINE HAUPTAKTION DER SEITE (Knopfart
-           `haupt`, E-OF-23, E-OF-55 — die siebte Seite nach E-MA-27). Läuft
-           ein Stand, gibt es nichts zu starten; dann stehen „Fortsetzen" und
-           „Abbrechen" an ihrer Stelle, und keine von beiden ist orange: Sie
-           setzen eine Handlung fort, statt sie zu beginnen. */ ?>
+           `haupt` — die siebte Seite). Läuft ein Stand, gibt es nichts zu
+           starten; dann stehen „Fortsetzen" und „Abbrechen" an ihrer
+           Stelle, und keine von beiden ist orange: Sie setzen eine
+           Handlung fort, statt sie zu beginnen. */ ?>
   <?php ui_titelzeile([
       'titel' => 'Komplett-Backup',
       'unter' => 'Die ganze Installation als versiegelter SQL-Dump, ohne '
@@ -308,11 +308,9 @@ ui_seite_start(['titel' => 'Komplett-Backup']);
   <?php endif; ?>
 
   <?php /* ---- Stand (offen) ----------------------------------------------
-       OFFEN, WEIL ER ZÄHLT (E-OF-23): Wie alt der jüngste Stand ist, wie viel
-       Platz die Stände belegen und ob einer fällig ist — das will wissen,
-       wer die Seite aufruft. Bis Web 24.6 standen diese drei Zeilen unter
-       dem Formular der Regeln, und der letzte Lauf hatte eine Karte für sich.
-       Die Plakette sagt den Zustand in einem Wort. */ ?>
+       OFFEN, WEIL ER ZÄHLT: Wie alt der jüngste Stand ist, wie viel Platz die
+       Stände belegen und ob einer fällig ist — das will wissen, wer die Seite
+       aufruft. Die Plakette sagt den Zustand in einem Wort. */ ?>
   <?php
   $standPlakette = $laeuft
       ? ui_plakette('läuft', ['ton' => 'gruen'])
@@ -325,7 +323,7 @@ ui_seite_start(['titel' => 'Komplett-Backup']);
   ?>
     <?php
     /* DER JÜNGSTE STAND TRÄGT DEN UMFANG DES LETZTEN LAUFS, wenn er aus ihm
-     * stammt — vorher stand das in einer eigenen Karte „Letzter Lauf". */
+     * stammt. */
     $umfang = '';
     if ($stand === 'fertig' && $staende !== []
         && (string)($z['name'] ?? '') === (string)$staende[0]['datei']) {
@@ -514,10 +512,11 @@ ui_seite_start(['titel' => 'Komplett-Backup']);
     <?php endif; ?>
   <?php ui_karte_ende(true); ?>
 
-  <?php /* ---- Backup-Ziele -------------------------------------------------
-       DIESELBE KARTE WIE IN DEN SERVEREINSTELLUNGEN (E-OF-24): ein Baustein,
-       zwei Orte. Ihre Formulare posten an `admin_sicherungsziele.php`, und
-       das leitet hierher zurück. */ ?>
+  <?php /* ---- Backup-Ziele
+       ------------------------------------------------- DIESELBE KARTE WIE
+       IN DEN SERVEREINSTELLUNGEN: ein Baustein, zwei Orte. Ihre Formulare
+       posten an `admin_sicherungsziele.php`, und das leitet hierher zurück.
+       */ ?>
   <?php sicherungsziele_karte('admin_komplettsicherung.php', $zielMeldung); ?>
 
   <?php sicherungsziele_dialoge('admin_komplettsicherung.php', $zielMeldung); ?>

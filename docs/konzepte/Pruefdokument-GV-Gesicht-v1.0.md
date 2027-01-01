@@ -1,6 +1,6 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-08 (Web 28.3.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
@@ -10,6 +10,7 @@ Stand 2027-01-01, nach GV-08 (Web 28.3.0). Es wächst mit jedem Paket und wird m
 - **Die Backups auf Staging und Produktiv.** Gemessen ist mit Dateien der örtlichen Anlage. Das sind die Punkte 3 bis 6.
 - **1 254 Textstellen im dunklen Bilderlauf.** Sie stehen über einer Karte oder einem Verlauf; das Messmittel kann ihren Kontrast nicht entscheiden.
 - **Der Startbildschirm echter Geräte.** Chromium bestätigt die Manifeste; wie S24 und iPhone Symbol und Namen zeigen, sieht nur das Gerät. Das ist Punkt 9.
+- **Die geänderten Kommentare auf ihren Sinn.** Maschinell belegt ist, dass der Code gleich blieb. Ob jeder umformulierte Satz stimmt, ist nur in Stichproben gelesen.
 
 ## 2. Grenzen der benutzten Prüfmittel
 

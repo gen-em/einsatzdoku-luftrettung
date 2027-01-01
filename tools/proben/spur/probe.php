@@ -58,16 +58,14 @@ echo "Spurprobe gegen $konto\n";
 
 /* ---- Teil 1 — Ausduennung ueber die Punkte der Referenzsicherung ---------- */
 
-echo "\n  Teil 1 — Ausduennung: haelt sie ihre Zusage? (E-S2-05)\n";
+echo "\n  Teil 1 — Ausduennung: haelt sie ihre Zusage?\n";
 
 /* DIE PUNKTE KOMMEN AUS DER REFERENZSICHERUNG (`tools/referenzdatensatz/
- * referenz/`, verschlüsselt mit dem öffentlichen Demo-Passwort): Die ausgelieferte
- * Fixture trägt seit Format 4 nur verschlossene Hüllen der Fassung 2, und der
- * Server kann sie nicht öffnen. Bis Web 26.x kamen die Punkte aus der letzten
- * Fixture im alten Format (Format 3), die mit KA-07 entfiel. Die Ausdünnung
- * ist eine Rechnung über Punkte — welche Datei sie liefert, ändert an der
- * Zusage nichts. Geöffnet wird mit `lesen.py`, demselben Leser wie im
- * Kreislauf. */
+ * referenz/`, verschlüsselt mit dem öffentlichen Demo-Passwort): Die
+ * ausgelieferte Fixture trägt seit Format 4 nur verschlossene Hüllen der
+ * Fassung 2, und der Server kann sie nicht öffnen. Die Ausdünnung ist eine
+ * Rechnung über Punkte — welche Datei sie liefert, ändert an der Zusage
+ * nichts. Geöffnet wird mit `lesen.py`, demselben Leser wie im Kreislauf. */
 $refOrdner = dirname(__DIR__, 2) . '/referenzdatensatz/referenz';
 $refDatei = (glob($refOrdner . '/nadoku-backup-*.edbak') ?: [''])[0];
 $fx = ['missions' => [], 'rest_segments' => []];
@@ -134,7 +132,7 @@ pruefe($dpSpuren > 0 && $dpVerletzt === 0,
            : "$dpVerletzt Spuren — erste: $dpErste");
 $anteil = 100 * $dpBehalten / max(1, $dpPunkte);
 pruefe($anteil > 25.0 && $anteil < 60.0,
-       'Der behaltene Anteil liegt im erwarteten Band (E-S2-05: rund 37 %)',
+       'Der behaltene Anteil liegt im erwarteten Band (rund 37 %)',
        sprintf('%.2f %% (%d von %d Punkten)', $anteil, $dpBehalten, $dpPunkte));
 pruefe($phasenNach === $phasenVor,
        'Die Ausduennung nimmt der Hoehenermittlung keinen Phasenpunkt',

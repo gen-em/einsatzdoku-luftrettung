@@ -477,7 +477,7 @@ auseinanderlaufen kann.
 
 <!-- ERZEUGT von tools/erzeugen/design.py — nicht von Hand ändern. -->
 
-150 Token in 21 Gruppen, alle aus `:root` in `server/assets/style.css`. Die Spalte **benutzt** zählt die `var()`-Verweise im übrigen Stylesheet.
+150 Token in 16 Gruppen, alle aus `:root` in `server/assets/style.css`. Die Spalte **benutzt** zählt die `var()`-Verweise im übrigen Stylesheet.
 
 **Leitwerte**
 
@@ -491,11 +491,6 @@ auseinanderlaufen kann.
 | `--orange` | `var(--genem-philipp-orange)` | 0 |  |
 | `--blau` | `var(--genem-max-blau)` | 4 |  |
 | `--rot` | `var(--genem-newroz-rot)` | 4 |  |
-
-**Flächen**
-
-| Token | Wert | benutzt | |
-|---|---|--:|---|
 | `--flaeche-seite` | `var(--genem-flaeche-standard)` | 1 |  |
 | `--flaeche-karte` | `var(--genem-flaeche-karte)` | 19 |  |
 | `--flaeche-abgesetzt` | `var(--genem-flaeche-abgesetzt)` | 35 |  |
@@ -522,19 +517,9 @@ auseinanderlaufen kann.
 | `--linie` | `var(--genem-linie)` | 48 |  |
 | `--linie-stark` | `var(--genem-linie-stark)` | 22 |  |
 | `--mechanik` | `var(--genem-sand)` | 11 |  |
-
-**Aktion — Dunkelblau**
-
-| Token | Wert | benutzt | |
-|---|---|--:|---|
 | `--aktion` | `var(--genem-aktion)` | 16 |  |
 | `--aktion-hover` | `var(--genem-aktion-hover)` | 2 |  |
 | `--auf-aktion` | `var(--genem-text-auf-aktion)` | 6 |  |
-
-**Hauptaktion — Philipp-Orange, höchstens einmal je Seite**
-
-| Token | Wert | benutzt | |
-|---|---|--:|---|
 | `--aktion-haupt` | `var(--genem-aktion-haupt)` | 2 |  |
 | `--aktion-haupt-hover` | `var(--genem-aktion-haupt-hover)` | 2 |  |
 | `--auf-aktion-haupt` | `var(--genem-text-auf-aktion-haupt)` | 2 |  |
@@ -577,11 +562,6 @@ auseinanderlaufen kann.
 | Token | Wert | benutzt | |
 |---|---|--:|---|
 | `--fokus` | `var(--genem-max-blau)` | 6 |  |
-
-**Umgebungsetikett (Staging, Demo)**
-
-| Token | Wert | benutzt | |
-|---|---|--:|---|
 | `--umgebung-flaeche` | `var(--genem-orange-800)` | 1 |  |
 | `--umgebung-text` | `var(--genem-orange-200)` | 2 |  |
 
@@ -657,7 +637,7 @@ auseinanderlaufen kann.
 | `--blatt-zeile` | `50px` | 1 | Zeilenhöhe im Aktionsblatt |
 | `--unterpunkt` | `28px` | 2 | Sprungmarke unter dem Menüpunkt |
 | `--feld-breit` | `36rem` | 4 | Höchstbreite eines Felds: Listensuche, Felder der Einstellungen |
-| `--lese-beschriftung` | `14rem` | 1 | Beschriftungsspalte der Einsatzansicht ab 720 px (E-OF-28, Bild OF-P34) |
+| `--lese-beschriftung` | `14rem` | 1 | Beschriftungsspalte der Einsatzansicht ab 720 px (Bild OF-P34) |
 | `--feld-datum` | `calc(11ch + 2 * var(--abstand-3) + 2 * var(--strich))` | 1 |  |
 | `--uebersicht-spalte` | `240px` | 1 | schmalste Spalte der Einstellungs-Übersicht |
 | `--suchfeld` | `48px` | 2 | das große Suchfeld |
@@ -696,11 +676,6 @@ auseinanderlaufen kann.
 | `--karte-tablet` | `220px` | 1 |  |
 | `--karte-desktop` | `300px` | 4 |  |
 | `--karte-gross` | `min(60vh, 520px)` | 2 |  |
-
-**Spurfarben**
-
-| Token | Wert | benutzt | |
-|---|---|--:|---|
 | `--spur-1` | `var(--genem-philipp-orange)` | 1 |  |
 | `--spur-2` | `var(--genem-max-blau)` | 0 |  |
 | `--spur-3` | `var(--genem-newroz-rot)` | 0 |  |
@@ -1134,18 +1109,18 @@ AGPL-3.0; siehe `docs/Lizenzen.md`.
 | `abmelden.svg` | Tabler Icons „logout" (MIT) | 1 |
 | `aktualisieren.svg` | Tabler Icons „refresh" (MIT) | 1 |
 | `balken.svg` | Tabler Icons „chart-bar" (MIT) | 4 |
-| `bergwacht.svg` | Tabler Icons „mountain" (MIT) | 33 |
+| `bergwacht.svg` | Tabler Icons „mountain" (MIT) | 31 |
 | `datenbank.svg` | Tabler Icons „database" (MIT) | 10 |
 | `drucken.svg` | Tabler Icons „printer" (MIT) | 3 |
 | `einsatzort.svg` | Tabler Icons „map-pin-plus" (MIT) | 1 |
-| `fahrzeug.svg` | Tabler Icons „ambulance" (MIT) | 21 |
+| `fahrzeug.svg` | Tabler Icons „ambulance" (MIT) | 20 |
 | `filter.svg` | Tabler Icons „filter" (MIT) | 12 |
 | `geraet-entkoppeln.svg` | Tabler Icons „link-off" (MIT) | 1 |
-| `gruppe.svg` | Tabler Icons „users" (MIT) | 22 |
+| `gruppe.svg` | Tabler Icons „users" (MIT) | 21 |
 | `haken.svg` | Tabler Icons „check" (MIT) | 41 |
 | `haus.svg` | Tabler Icons „home" (MIT) | 4 |
 | `herunterladen.svg` | Tabler Icons „download" (MIT) | 7 |
-| `hilfe.svg` | Tabler Icons „help-circle" (MIT) | 18 |
+| `hilfe.svg` | Tabler Icons „help-circle" (MIT) | 17 |
 | `hinweis.svg` | Tabler Icons „info-circle" (MIT) | 38 |
 | `hochladen.svg` | Tabler Icons „upload" (MIT) | 1 |
 | `hubschrauber.svg` | Tabler Icons „helicopter" (MIT) | 23 |
@@ -1174,19 +1149,19 @@ AGPL-3.0; siehe `docs/Lizenzen.md`.
 | `schliessen.svg` | Tabler Icons „x" (MIT) | 16 |
 | `schloss-offen.svg` | Tabler Icons „lock-open" (MIT) | 5 |
 | `schloss.svg` | Tabler Icons „lock" (MIT) | 21 |
-| `server.svg` | Tabler Icons „server" (MIT) | 15 |
+| `server.svg` | Tabler Icons „server" (MIT) | 11 |
 | `sicherung.svg` | Tabler Icons „archive" (MIT) | 25 |
 | `sonne.svg` | Tabler Icons „sun" (MIT) | 2 |
 | `sonstiges.svg` | Tabler Icons „dots-circle-horizontal" (MIT) | 78 |
 | `sortieren.svg` | Tabler Icons „arrows-sort" (MIT) | 4 |
-| `standort.svg` | Tabler Icons „map-pin" (MIT) | 26 |
-| `status.svg` | Tabler Icons „activity" (MIT) | 54 |
+| `standort.svg` | Tabler Icons „map-pin" (MIT) | 25 |
+| `status.svg` | Tabler Icons „activity" (MIT) | 53 |
 | `stern.svg` | Tabler Icons „star" (MIT) | 7 |
 | `stift.svg` | Tabler Icons „pencil" (MIT) | 9 |
 | `tausch.svg` | Tabler Icons „arrows-exchange" (MIT) | 16 |
-| `uhr.svg` | Tabler Icons „device-watch" (MIT) | 283 |
+| `uhr.svg` | Tabler Icons „device-watch" (MIT) | 281 |
 | `uhrzeit.svg` | Tabler Icons „clock" (MIT) | 4 |
-| `veranstaltung.svg` | Tabler Icons „ticket" (MIT) | 11 |
+| `veranstaltung.svg` | Tabler Icons „ticket" (MIT) | 9 |
 | `vollbild.svg` | Tabler Icons „maximize" (MIT) | 1 |
 | `warnung.svg` | Tabler Icons „alert-triangle" (MIT) | 31 |
 | `werkzeug.svg` | Tabler Icons „tool" (MIT) | 0 |
@@ -1272,60 +1247,60 @@ für eine Rückfrage — nicht für ein neues Element.
 | Baustein | Klasse | Regel im Stylesheet | `ui.php` |
 |---|---|---|--:|
 | `ui_seite_start()` | — | Hüllenfunktion, kein eigenes Element | 53 |
-| `ui_seite_ende()` | — | Hüllenfunktion, kein eigenes Element | 181 |
-| `ui_favicon()` | — | Hüllenfunktion, kein eigenes Element | 248 |
-| `ui_symbol()` | `.symbol` | ja (+14 Unterklassen) | 310 |
+| `ui_seite_ende()` | — | Hüllenfunktion, kein eigenes Element | 182 |
+| `ui_favicon()` | — | Hüllenfunktion, kein eigenes Element | 249 |
+| `ui_symbol()` | `.symbol` | ja (+14 Unterklassen) | 311 |
 | `ui_logo_masse()` | `.logo-masse` | **keine** | 505 |
 | `ui_kopf()` | `.kopf` | ja (+30 Unterklassen) | 601 |
 | `ui_geruest_start()` | `.inhalt` | ja | 712 |
-| `ui_leiste_ende()` | `.leiste` | ja (+28 Unterklassen) | 811 |
-| `ui_geruest_ende()` | `.inhalt` | ja | 836 |
-| `ui_leiste_diensttage()` | `.leiste-liste` | ja | 890 |
-| `ui_zaehler()` | `.zaehler` | ja (+2 Unterklassen) | 1139 |
-| `ui_leiste_einstellungen()` | `.leiste-liste` | ja | 1299 |
-| `ui_einstellungen_uebersicht()` | `.uebersicht-raster` | ja | 1375 |
-| `ui_fuss_seite()` | `.fuss-seite` | ja | 1451 |
-| `ui_hinweise()` | `.hinweise` | ja | 1499 |
-| `ui_umgebung_hinweis()` | `.hinweis-umgebung` | ja | 1527 |
-| `ui_ankuendigung()` | `.meldung-ankuendigung` | ja | 1562 |
-| `ui_demo_hinweis()` | `.demo-hinweis` | ja | 1615 |
-| `ui_datenschutz_hinweis()` | `.datenschutz-hinweis` | **keine** | 1668 |
-| `ui_meldung_markup()` | `.meldung` | ja (+19 Unterklassen) | 1733 |
-| `ui_knopf()` | `.knopf` | ja (+19 Unterklassen) | 1779 |
-| `ui_codeblock_lang()` | `.codeblock-lang` | ja | 1831 |
-| `ui_plakette()` | `.plakette` | ja (+6 Unterklassen) | 1865 |
-| `ui_ladeplatz()` | `.ladeplatz` | ja (+3 Unterklassen) | 1896 |
-| `ui_karte_start()` | `.karte` | ja (+44 Unterklassen) | 1943 |
-| `ui_karte_ende()` | `.karte` | ja (+44 Unterklassen) | 2038 |
-| `ui_nach_oben()` | `.nach-oben` | ja | 2073 |
-| `ui_sprungliste()` | `.sprungliste` | ja | 2115 |
-| `ui_kartenfilter()` | `.kartenfilter` | ja (+4 Unterklassen) | 2163 |
-| `ui_zeile()` | `.zeile` | ja (+40 Unterklassen) | 2225 |
-| `ui_zeile_mehr()` | `.zeile-mehr` | ja | 2280 |
-| `ui_reiter()` | `.reiter` | ja (+18 Unterklassen) | 2337 |
-| `ui_listenkopf()` | `.listenkopf` | ja | 2441 |
-| `ui_listenfuss()` | `.listenfuss` | ja | 2553 |
-| `ui_zeitraumwahl()` | `.zeitraumwahl` | ja (+5 Unterklassen) | 2611 |
-| `ui_diagramm_skala()` | `.diagramm-skala` | **keine** | 2659 |
-| `ui_diagramm_saeulen()` | `.diagramm-saeulen` | ja | 2693 |
-| `ui_diagramm_balken()` | `.diagramm-balken` | ja | 2765 |
-| `ui_titelzeile()` | `.titelzeile` | ja (+7 Unterklassen) | 2789 |
-| `ui_aktionen()` | `.aktionen` | ja (+2 Unterklassen) | 2831 |
-| `ui_datum_eingabe()` | `.datum-eingabe` | **keine** | 2917 |
-| `ui_feld()` | `.feld` | ja (+31 Unterklassen) | 2940 |
-| `ui_schalter()` | `.schalter` | ja (+27 Unterklassen) | 3011 |
-| `ui_segment_markup()` | `.segment` | ja (+23 Unterklassen) | 3055 |
-| `ui_wahlliste()` | `.wahlliste` | ja | 3125 |
-| `ui_zeilenaktionen()` | `.zeile-aktionen` | ja | 3169 |
-| `ui_speichern_leiste()` | `.speichern` | ja (+4 Unterklassen) | 3268 |
-| `ui_kennzahl()` | `.kennzahl` | ja (+20 Unterklassen) | 3340 |
-| `ui_abbruch()` | `.rahmen` | ja (+3 Unterklassen) | 3381 |
-| `ui_csrf_bootstrap()` | `.csrf-bootstrap` | **keine** | 3473 |
-| `ui_geocoder_bootstrap()` | `.geocoder-bootstrap` | **keine** | 3511 |
-| `ui_geocoder_hinweis()` | `.geocoder-hinweis` | **keine** | 3542 |
-| `ui_ortsfeld()` | `.ortsfeld-zeile` | ja | 3571 |
-| `ui_tabellen_bootstrap()` | `.tabellen-bootstrap` | **keine** | 3715 |
-| `ui_krypto_bootstrap()` | — | Hüllenfunktion, kein eigenes Element | 3796 |
+| `ui_leiste_ende()` | `.leiste` | ja (+28 Unterklassen) | 810 |
+| `ui_geruest_ende()` | `.inhalt` | ja | 835 |
+| `ui_leiste_diensttage()` | `.leiste-liste` | ja | 886 |
+| `ui_zaehler()` | `.zaehler` | ja (+2 Unterklassen) | 1129 |
+| `ui_leiste_einstellungen()` | `.leiste-liste` | ja | 1288 |
+| `ui_einstellungen_uebersicht()` | `.uebersicht-raster` | ja | 1364 |
+| `ui_fuss_seite()` | `.fuss-seite` | ja | 1439 |
+| `ui_hinweise()` | `.hinweise` | ja | 1487 |
+| `ui_umgebung_hinweis()` | `.hinweis-umgebung` | ja | 1515 |
+| `ui_ankuendigung()` | `.meldung-ankuendigung` | ja | 1550 |
+| `ui_demo_hinweis()` | `.demo-hinweis` | ja | 1603 |
+| `ui_datenschutz_hinweis()` | `.datenschutz-hinweis` | **keine** | 1656 |
+| `ui_meldung_markup()` | `.meldung` | ja (+19 Unterklassen) | 1721 |
+| `ui_knopf()` | `.knopf` | ja (+19 Unterklassen) | 1766 |
+| `ui_codeblock_lang()` | `.codeblock-lang` | ja | 1818 |
+| `ui_plakette()` | `.plakette` | ja (+6 Unterklassen) | 1852 |
+| `ui_ladeplatz()` | `.ladeplatz` | ja (+3 Unterklassen) | 1883 |
+| `ui_karte_start()` | `.karte` | ja (+44 Unterklassen) | 1929 |
+| `ui_karte_ende()` | `.karte` | ja (+44 Unterklassen) | 2024 |
+| `ui_nach_oben()` | `.nach-oben` | ja | 2059 |
+| `ui_sprungliste()` | `.sprungliste` | ja | 2101 |
+| `ui_kartenfilter()` | `.kartenfilter` | ja (+4 Unterklassen) | 2149 |
+| `ui_zeile()` | `.zeile` | ja (+40 Unterklassen) | 2211 |
+| `ui_zeile_mehr()` | `.zeile-mehr` | ja | 2266 |
+| `ui_reiter()` | `.reiter` | ja (+18 Unterklassen) | 2323 |
+| `ui_listenkopf()` | `.listenkopf` | ja | 2427 |
+| `ui_listenfuss()` | `.listenfuss` | ja | 2539 |
+| `ui_zeitraumwahl()` | `.zeitraumwahl` | ja (+5 Unterklassen) | 2598 |
+| `ui_diagramm_skala()` | `.diagramm-skala` | **keine** | 2645 |
+| `ui_diagramm_saeulen()` | `.diagramm-saeulen` | ja | 2679 |
+| `ui_diagramm_balken()` | `.diagramm-balken` | ja | 2751 |
+| `ui_titelzeile()` | `.titelzeile` | ja (+7 Unterklassen) | 2775 |
+| `ui_aktionen()` | `.aktionen` | ja (+2 Unterklassen) | 2817 |
+| `ui_datum_eingabe()` | `.datum-eingabe` | **keine** | 2904 |
+| `ui_feld()` | `.feld` | ja (+31 Unterklassen) | 2927 |
+| `ui_schalter()` | `.schalter` | ja (+27 Unterklassen) | 2998 |
+| `ui_segment_markup()` | `.segment` | ja (+23 Unterklassen) | 3042 |
+| `ui_wahlliste()` | `.wahlliste` | ja | 3111 |
+| `ui_zeilenaktionen()` | `.zeile-aktionen` | ja | 3155 |
+| `ui_speichern_leiste()` | `.speichern` | ja (+4 Unterklassen) | 3254 |
+| `ui_kennzahl()` | `.kennzahl` | ja (+20 Unterklassen) | 3326 |
+| `ui_abbruch()` | `.rahmen` | ja (+3 Unterklassen) | 3367 |
+| `ui_csrf_bootstrap()` | `.csrf-bootstrap` | **keine** | 3459 |
+| `ui_geocoder_bootstrap()` | `.geocoder-bootstrap` | **keine** | 3497 |
+| `ui_geocoder_hinweis()` | `.geocoder-hinweis` | **keine** | 3528 |
+| `ui_ortsfeld()` | `.ortsfeld-zeile` | ja | 3557 |
+| `ui_tabellen_bootstrap()` | `.tabellen-bootstrap` | **keine** | 3699 |
+| `ui_krypto_bootstrap()` | — | Hüllenfunktion, kein eigenes Element | 3780 |
 
 55 Funktionen mit Markup in `server/ui.php`, davon 4 Hüllenfunktionen ohne eigenes Element.
 **Ohne Regel im Stylesheet:** `ui_logo_masse()`, `ui_datenschutz_hinweis()`, `ui_diagramm_skala()`, `ui_datum_eingabe()`, `ui_csrf_bootstrap()`, `ui_geocoder_bootstrap()`, `ui_geocoder_hinweis()`, `ui_tabellen_bootstrap()` — jede davon ist zu prüfen: entweder ein Behälter, der zu Recht keine Gestaltung braucht, oder eine Lücke.

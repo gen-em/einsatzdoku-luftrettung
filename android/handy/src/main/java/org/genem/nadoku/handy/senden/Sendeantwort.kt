@@ -112,12 +112,12 @@ sealed interface Sendeantwort {
         const val WARTEN_HOECHSTENS_S = 6 * 3600L
 
         fun lese(code: Int, koerper: String?, retryAfterS: Long? = null): Sendeantwort {
-            /* ENDGÜLTIG NUR MIT DEM FELD DES VERTRAGS (seit Android 0.23.0,
-             * KA-04, F-KA-18, E-KA-26). Bis dahin parkte jede 400 ein Paket
-             * für immer, und jede 401/403 startete die 30-Tage-Frist —
-             * gleich, wer sie schickte. Ein Zwischenstück (Anmeldeseite eines
-             * WLANs, ein Proxy) antwortet mit denselben Zahlen, aber ohne den
-             * Rumpf von `ingest.php`; das ist „später erneut", nichts sonst. */
+            /* ENDGÜLTIG NUR MIT DEM FELD DES VERTRAGS. Sonst parkte jede
+             * 400 ein Paket für immer, und jede 401/403 startete die
+             * 30-Tage-Frist — gleich, wer sie schickt. Ein Zwischenstück
+             * (Anmeldeseite eines WLANs, ein Proxy) antwortet mit denselben
+             * Zahlen, aber ohne den Rumpf von `ingest.php`; das ist „später
+             * erneut", nichts sonst. */
             val fehler = if (code in 400..403) alsJson(koerper)?.optString("error").orEmpty() else ""
             if (code == 400) return when (fehler) {
                 "payload" -> Fehlerhaft

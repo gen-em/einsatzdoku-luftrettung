@@ -476,11 +476,11 @@ messungen.push(await messen('Anmelden', async () => {
  * deckelt sie bei 500 Einträgen — auch bei 1029 Diensttagen stehen also
  * höchstens 500 im Markup.
  *
- * SEIT WEB 21.4.0 SAGT SIE ES, und das misst dieser Schritt
- * mit: Stehen 500 Verweise da, muss der Hinweis „… 500 jüngsten
- * Diensttage …" darunter stehen. Der Messstandbestand hat über 1000 Tage;
- * genau 500 (dann ohne Hinweis richtig) kommen hier nicht vor. Mehr als
- * 500 hieße, der Deckel ist fort. */
+ * DIE SEITE SAGT ES, und das misst dieser Schritt mit: Stehen 500
+ * Verweise da, muss der Hinweis „… 500 jüngsten Diensttage …" darunter
+ * stehen. Der Messstandbestand hat über 1000 Tage; genau 500 (dann ohne
+ * Hinweis richtig) kommen hier nicht vor. Mehr als 500 hieße, der
+ * Deckel ist fort. */
 messungen.push(await messen('Startseite (Tagesliste)', async () => {
   await seite.goto(`${basis}/index.php`, { waitUntil: 'domcontentloaded', timeout: 180000 });
   await seite.locator('aside a[href*="?d="]').first().waitFor({ state: 'attached', timeout: 180000 });
@@ -489,7 +489,7 @@ messungen.push(await messen('Startseite (Tagesliste)', async () => {
     .filter({ hasText: 'jüngsten' }).count();
   if (tage > 500) { throw new Error(`${tage} Tagesverweise — der Deckel der Leiste fehlt`); }
   if (tage === 500 && hinweis !== 1) {
-    throw new Error('500 Tagesverweise, aber kein Hinweis auf ältere Diensttage (Nr. 37)');
+    throw new Error('500 Tagesverweise, aber kein Hinweis auf ältere Diensttage');
   }
   return { tagesverweise: tage, leistenhinweis: hinweis === 1 };
 }));
@@ -541,11 +541,11 @@ messungen.push(suche);
 
 /* ---- DIE BEIDEN LANGE OFFENEN MESSUNGEN ---------------------------------
  *
- * AUCH DIE ZEITRAUMUEBERSICHT HAT IHREN DECKEL: 200
- * Zeilen wie die Suche. Gemessen vorher, am 27.09.2026 im Pruefstand:
- * 88,11 s bei 4071 Einsaetzen und 4071 Zeilen (am 16.09.2026 auf einem
- * anderen Rechner 42,61 s bei 3983). Der Schritt unten ist seither auch
- * ein Riegel: Mehr als 200 Zeilen sind ein Fehler.
+ * AUCH DIE ZEITRAUMUEBERSICHT HAT IHREN DECKEL: 200 Zeilen wie die
+ * Suche. Gemessen vorher, am 27.09.2026 im Pruefstand: 88,11 s bei
+ * 4071 Einsaetzen und 4071 Zeilen (am 16.09.2026 auf einem anderen
+ * Rechner 42,61 s bei 3983). Der Schritt unten ist auch ein Riegel:
+ * Mehr als 200 Zeilen sind ein Fehler.
  *
  *
  * Lange offen geblieben waren die
@@ -567,20 +567,20 @@ messungen.push(suche);
  * Einsatzzahl steht mit im Protokoll. Eine Zeit ohne die Zahl daneben waere
  * keine Auskunft (CLAUDE.md 6).
  */
-/* DIE UHR LAEUFT NUR UEBER DAS, WAS DIE ABNAHME MEINT. Frueher begann sie mit dem Laden der STARTSEITE — die brauchte
- * der Schritt nur, um das Jahr zu finden, und sie hat ihren eigenen Schritt
- * (rund 1,1 s) — und endete erst nach dem Zaehlen der Zeilen, das wartet,
- * bis der gedrosselte Hauptfaden frei wird. Am 28.09.2026 gemessen: 1,1 s
- * Startseite, 4,4 s bis zur Zeile, dann noch 0,9 s fuer zwei Abfragen.
+/* DIE UHR LAEUFT NUR UEBER DAS, WAS DIE ABNAHME MEINT. Die Messung beginnt
+ * nicht mit dem Laden der STARTSEITE (die braucht der Schritt nur, um das
+ * Jahr zu finden, und sie hat ihren eigenen Schritt) und endet nicht erst
+ * nach dem Zaehlen der Zeilen, das wartet, bis der gedrosselte Hauptfaden
+ * frei wird. Am 28.09.2026 gemessen: 1,1 s Startseite, 4,4 s bis zur Zeile,
+ * dann noch 0,9 s fuer zwei Abfragen.
  *
  * Jetzt: das Jahr VOR der Uhr; die Dauer von `zeitraum.php` bis Playwright
  * die erste Zeile SIEHT; danach, ohne Uhr, der Riegel und die zweite Zahl
  * `fertig_s` — wann der Hauptfaden zur Ruhe kommt (Ende der letzten
  * Langaufgabe, von der Seite selbst ab ihrer Navigation gemessen). Die
  * erste ist die Abnahme, die zweite wird genannt, nicht gehalten: Die Seite
- * zeichnet in Stuecken, und dadurch ist sie frueher zu sehen
- * (Median 3,7 statt 5,8 s), aber rund 0,7 s spaeter fertig (7,0 statt
- * 6,3 s) — gemessen am 28.09.2026 mit genau diesem Schritt, je fuenf Laeufe. */
+ * zeichnet in Stuecken: Sie ist dadurch eher zu sehen (Median 3,7 statt 5,8
+ * s), aber rund 0,7 s spaeter fertig. */
 await seite.goto(`${basis}/index.php`, { waitUntil: 'domcontentloaded', timeout: 180000 });
 const zeitraumZiel = await seite.locator('aside a[href*="?d="]').first()
                                 .getAttribute('href').catch(() => null);
@@ -789,8 +789,8 @@ if (!ziele || !ziele.einsatz || !ziele.tag) {
   for (const pwOn of [true, false]) {
   const gpx = await messen(`GPX über einen Zeitraum (Export Profil B, Passwort ${pwOn ? 'an' : 'aus'})`, async () => {
     await seite.goto(`${basis}/import.php`, { waitUntil: 'domcontentloaded', timeout: 180000 });
-    /* Seit Web 24.5.0 (Konzept OF, E-OF-26) steht das Exportformular hinter
-       der Wahlkarte „Liste ausgeben" — erst waehlen, dann fuellen. */
+    /* Das Exportformular steht hinter der Wahlkarte „Liste ausgeben" —
+       erst waehlen, dann fuellen. */
     await seite.evaluate(() => {
       const r = document.querySelector('input[name="iewahl"][value="export"]');
       if (r && !r.checked) { r.click(); }
@@ -826,14 +826,10 @@ if (!ziele || !ziele.einsatz || !ziele.tag) {
     await dl.saveAs(ziel);
     const meldung = (await seite.locator('#exp_state').textContent().catch(() => '') || '').trim();
     const spuren = Number(/(\d+) GPX-Tracks enthalten/.exec(meldung)?.[1] || 0);
-    /* Abschnitte: ab „Daten werden geladen…" bis „Fertig". Die
-     * Zeilen „Tracks n / m" zählen zusammen. SEIT NR. 569 GEHT JEDE
-     * GPX-DATEI SOFORT INS ARCHIV: Das Packen der Spuren liegt seither in
-     * diesem Abschnitt und nicht mehr in „Archiv packen" (dort bleiben die
-     * fünf Tabellen und der Abschluss) — die Namen sagen es, und die
-     * Abschnitte älterer Protokolle sind damit nicht vergleichbar, die
-     * Summe ist es. Wie schon zuvor zählt das Bauen der CSV-Tabellen zum
-     * Abschnitt davor: Es läuft im selben Zug wie der Textwechsel. */
+    /* Abschnitte: ab „Daten werden geladen…" bis „Fertig". Die Zeilen
+     * „Tracks n / m" zählen zusammen. JEDE GPX-DATEI GEHT SOFORT INS
+     * ARCHIV: Hier zählt das Bauen der CSV-Tabellen zum Abschnitt davor:
+     * Es läuft im selben Zug wie der Textwechsel. */
     const zustand = await seite.evaluate(() => window.__messstand.zustand);
     const abschnitte = {};
     const beginn = zustand.findIndex(z => z[1].startsWith('Daten werden geladen'));

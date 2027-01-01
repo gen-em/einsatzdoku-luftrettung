@@ -83,9 +83,8 @@ class HandyBildTest {
      * Bildschirme, auf denen mit Absicht KEIN farbiger Knopf steht.
      *
      * Die Regel unten fragt „ist hier eine Handlung erreichbar?" und sucht
-     * dafür die Primärfarbe — bislang war der farbige Knopf immer die
-     * Haupthandlung. Es gibt einen Bildschirm, auf dem es keine gibt, und das
-     * ist kein Versäumnis:
+     * dafür die Primärfarbe. Es gibt einen Bildschirm, auf dem es keine
+     * gibt, und das ist kein Versäumnis:
      *
      * **`kopplung-code`** zeigt den Code und wartet darauf, dass ein Mensch
      * ihn im Browser einträgt. Die App ist an dieser Stelle nicht am Zug; sie
@@ -104,8 +103,8 @@ class HandyBildTest {
     /**
      * Die Flächenfarben, an denen ein Bedienelement im Bild zu erkennen ist:
      * Aktion, Hauptaktion, Gefahr — je Modus aus den Ressourcen gelesen
-     * (`rolle_aktion`, `rolle_aktion_haupt`, `rolle_gefahr`), nicht als Hexwert
-     * hier. Bis Android 0.21.1 standen hier Orange und Rot fest.
+     * (`rolle_aktion`, `rolle_aktion_haupt`, `rolle_gefahr`), nicht als
+     * Hexwert hier.
      */
     private var knopffarben: Set<Int> = emptySet()
 
@@ -301,8 +300,8 @@ class HandyBildTest {
             rueckstand = 2,
             sendeergebnis = Sendeergebnis(Sendeausgang.SCHLUESSEL_ABGEWIESEN, "12:41"),
         ),
-        /* DIE FRIST NACH EINER ABMELDUNG (Nr. 471): Ergebniszeile und
-         * darunter das Datum, bis zu dem die Pakete bleiben. */
+        /* DIE FRIST NACH EINER ABMELDUNG: Ergebniszeile und darunter
+         * das Datum, bis zu dem die Pakete bleiben. */
         "sende-frist" to dienst(
             rueckstand = 2,
             sendeergebnis = Sendeergebnis(Sendeausgang.SCHLUESSEL_ABGEWIESEN, "12:41"),
@@ -366,9 +365,9 @@ class HandyBildTest {
                 aufStarten = {}, aufAntwort = {},
             )
         },
-        /* Seit KA-06c (M-KA-02): der Vergleichswert, das Warten auf den
-         * Browser, die Ablehnung im Browser und der Fall ohne
-         * Kontoschlüssel (F-KA-108). */
+        /* Der Vergleichswert, das Warten auf den Browser, die
+         * Ablehnung im Browser und der Fall ohne
+         * Kontoschlüssel. */
         "kopplung-vergleich" to {
             KopplungAnsicht(
                 schritt = Kopplungsschritt.Vergleich("AB3K7Q", "ph***@gen-em.org", "482913", restSekunden = 540),
@@ -427,9 +426,9 @@ class HandyBildTest {
     fun alleBildschirmeInDreiBreiten() {
         val messungen = mutableListOf<Messung>()
 
-        /* HELL UND DUNKEL (seit Android 0.22.0). Die Rollen schalten über
-         * `values-night/` um; Robolectric folgt dem Qualifier `night`. Die
-         * hellen Bilder behalten ihren Namen, die dunklen tragen `-dunkel`. */
+        /* HELL UND DUNKEL. Die Rollen schalten über `values-night/` um;
+         * Robolectric folgt dem Qualifier `night`. Die hellen Bilder
+         * behalten ihren Namen, die dunklen tragen `-dunkel`. */
         for ((modus, qualifier) in listOf("" to "notnight", "-dunkel" to "night")) {
             for (breiteDp in breiten) {
                 RuntimeEnvironment.setQualifiers("w${breiteDp}dp-h800dp-$qualifier-xhdpi")
@@ -530,13 +529,13 @@ class HandyBildTest {
          * verkaufen. Sie stehen stattdessen in ihrer eigenen Zeile unten. */
         /* `knopfDp > 0.0` STAND BIS ZU DIESEM PAKET NUR IM KOMMENTAR.
          *
-         * Der Absatz darueber sagt seit jeher „nur dort geprueft, wo ein
-         * farbiger Knopf im Bild ist" -- die Bedingung dafuer fehlte im Code.
-         * Aufgefallen ist es erst, als mit `kopplung-code` der erste
-         * Bildschirm OHNE farbigen Knopf dazukam: Er meldete 0,0 dp und damit
-         * „Bedienhoehe unter 48 dp", obwohl er gar keinen Knopf hat, dessen
-         * Hoehe zu klein sein koennte. Eine Regel, die einen fehlenden Knopf
-         * als zu flachen meldet, misst nicht, was sie sagt. */
+         * Der Absatz darueber sagt „nur dort geprueft, wo ein farbiger Knopf
+         * im Bild ist" -- die Bedingung dafuer fehlte im Code. Aufgefallen
+         * ist es erst, als mit `kopplung-code` der erste Bildschirm OHNE
+         * farbigen Knopf dazukam: Er meldete 0,0 dp und damit „Bedienhoehe
+         * unter 48 dp", obwohl er gar keinen Knopf hat, dessen Hoehe zu klein
+         * sein koennte. Eine Regel, die einen fehlenden Knopf als zu flachen
+         * meldet, misst nicht, was sie sagt. */
         val zuFlach = messungen.filter {
             it.knopfDp > 0.0 && !it.unterDerFaltkante && it.knopfDp < sollDp - 1.0
         }
@@ -729,9 +728,8 @@ class HandyBildTest {
      *
      * Jeder Knopf sitzt in der Karte, und die hat Rand (`Abstand.vier`). Wer
      * die aeusserste Spalte erreicht, ist entweder breiter als der Platz oder
-     * schon beschnitten — beides will man wissen. Das ist die Frage, die von
-     * der urspruenglich gemessenen „verlangten Breite" uebrig bleibt, nachdem
-     * sich herausgestellt hat, dass die nichts messen kann.
+     * schon beschnitten — beides will man wissen. Das ist die Frage, die sich
+     * messen laesst; die „verlangte Breite" kann nichts messen.
      */
     private fun knopfAmRand(punkte: IntArray, breite: Int, hoehe: Int): Boolean {
         for (y in kopfEnde(punkte, breite, hoehe) until hoehe) {

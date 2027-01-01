@@ -93,14 +93,13 @@ def schritt_konto(a) -> None:
 
 
 def grenze_heben() -> None:
-    """Die Mengengrenze des Messkontos aufheben (seit KA-05).
+    """Die Mengengrenze des Messkontos aufheben.
 
     Der Messstand misst den UNGÜNSTIGSTEN Bestand, nicht einen typischen —
-    16 Dateien wachsen über die 5 000 Einsätze der Vorgabe hinaus. Seit
-    Web 24.13.0 achten auch die Wiederherstellungswege die Grenze (F-KA-10),
-    und die 16. Datei bekam `507 kontingent`. Das Konto bekommt deshalb eine
-    eigene, sehr hohe Grenze; gemessen wird weiter die Anlage, nicht die
-    Grenze.
+    16 Dateien wachsen über die 5 000 Einsätze der Vorgabe hinaus. Auch
+    die Wiederherstellungswege achten die Grenze, und die 16. Datei bekam
+    `507 kontingent`. Das Konto bekommt deshalb eine eigene, sehr hohe
+    Grenze; gemessen wird weiter die Anlage, nicht die Grenze.
     """
     skript = (
         '$w = getenv("EDOKU_WURZEL"); require_once $w . "/db.php";'
@@ -298,9 +297,6 @@ def schritt_statistik(a) -> None:
                 antwort = s.get(f"betrieb_statistik.php?r={r}{zusatz}")
                 zeiten.append(time.monotonic() - t0)
                 # Der Reiter traegt den Zeitraum in seiner Adresse.
-                # Seit Web 23.12.0 (Konzept OF, NV-01) steht der Text in einem
-                # <span>; beide Formen gelten, damit ein aelterer Stand messbar
-                # bleibt.
                 kopf = (f'class="reiter-punkt aktiv" href="?r={r}{zusatz.replace("&", "&amp;")}"'
                         f' aria-current="page">')
                 ist_aktiv = (kopf + text + '<') in antwort.text \
@@ -408,7 +404,7 @@ def main() -> int:
     p.add_argument("--nur", default="",
                    help="Schritt browser: nur Schritte, deren Name einen dieser "
                         "Teile trägt (Komma), z. B. 'Backup,GPX' -- der Rest wird "
-                        "ausgelassen und so genannt (Nr. 569)")
+                        "ausgelassen und so genannt")
     p.add_argument("--profil", default="",
                    help="Schritt browser: Verzeichnis für ein CPU-Profil je Schritt "
                         "(kostet Zeit -- keine Vergleichszahl)")

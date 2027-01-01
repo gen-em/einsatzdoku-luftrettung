@@ -6,15 +6,14 @@
  * vorkommen. Gemessen wird bei mehreren Fensterbreiten, damit auch die
  * gesammelten Media Queries mitgeprueft werden.
  *
- * JE SEITE EIN DOKUMENT. Traegt eine Probe die Trennmarke
- * aus proben.py (STUECK), wird jedes Stueck fuer sich geladen und gemessen,
- * und die Signatur nennt seine Quelle: `seiten.html[einsatz.php]`. Vorher
- * lagen alle Seiten in einem Dokument; eine Regel fuer Seite A aenderte dessen
- * Hoehe und damit `top`/`bottom` jedes absolut gesetzten Elements auf allen
- * Seiten — und eine Seite B, die ein solches Element dazubekam, brachte eine
- * ungeplante Signatur mit, ohne dass an ihr etwas geaendert war.
- * Jedes Stueck wird je Stylesheet EINMAL geladen und fuer alle Breiten nur
- * neu vermessen; das haelt die Laufzeit trotz sechzig Dokumenten klein.
+ * JE SEITE EIN DOKUMENT. Traegt eine Probe die Trennmarke aus proben.py
+ * (STUECK), wird jedes Stueck fuer sich geladen und gemessen, und die
+ * Signatur nennt seine Quelle: `seiten.html[einsatz.php]`. Laegen alle
+ * Seiten in einem Dokument, aenderte eine Regel fuer Seite A dessen Hoehe
+ * und damit `top`/`bottom` jedes absolut gesetzten Elements auf allen
+ * Seiten. Jedes Stueck wird je Stylesheet EINMAL geladen und fuer alle
+ * Breiten nur neu vermessen; das haelt die Laufzeit trotz sechzig Dokumenten
+ * klein.
  */
 const PW = require('playwright');
 const fs = require('fs');
@@ -34,8 +33,8 @@ function stuecke(html) {
 }
 /* `--motor <name>` wird vor den Stellungsangaben herausgenommen, damit SP,
  * ALT und NEU an ihrer Stelle bleiben, gleich wo der Schalter steht. */
-/* `--geplant <datei>` und `--geplant-schreiben <datei>` ebenso — siehe unten bei GEPLANT; `--geerbt <datei>` seit dem
- * 26.09.2026. */
+/* `--geplant <datei>` und `--geplant-schreiben <datei>` ebenso — siehe unten bei GEPLANT; `--geerbt
+ * <datei>` ebenso. */
 const SCHALTER = {};
 const ARGV = (() => {
   const a = process.argv.slice(2);
@@ -57,7 +56,7 @@ const PROBEN = (process.env.PROBEN || 'seiten.html,katalog.html').split(',');
  * uebrigen waren die eigentliche Aenderung (`a.zeile:hover` und Nachbarn) und
  * blieben ungesehen; wer nur die Ausgabe liest, haelt die Liste fuer
  * vollstaendig, weil nichts sagt, dass sie es nicht ist. Die Kopfzeile nennt
- * die richtige Zahl — die Beispielliste tut es seither auch:
+ * die richtige Zahl — die Beispielliste auch:
  *   BEISPIELE=99 node stilvergleich.js …
  * (08.09.2026) */
 const BEISPIELE = parseInt(process.env.BEISPIELE || '8', 10);
@@ -103,19 +102,18 @@ const LAYOUTMASSE = ['width', 'height', 'inline-size', 'block-size',
  * `--geplant-schreiben <datei>` schreibt die gemessenen Signaturen hin; die
  * Datei steht dann im Diff des Pull Requests und wird dort gelesen.
  *
- * GEERBTE ZEILEN (`--geerbt <datei>`). Mit dem Merge landet die
- * Liste auf `main`, und dort ist sie falsch: Das Stylesheet von `main` ist
- * dann das, gegen das sie geschrieben wurde, der nächste Lauf misst keine
- * ihrer Abweichungen mehr. Bis zum 26.09.2026 musste deshalb nach jedem Merge
- * jemand die Datei von Hand leeren. Jetzt übergibt `gegen.sh` die Liste des
+ * GEERBTE ZEILEN (`--geerbt <datei>`). Mit dem Merge landet die Liste auf
+ * `main`, und dort ist sie falsch: Das Stylesheet von `main` ist dann das,
+ * gegen das sie geschrieben wurde, der nächste Lauf misst keine ihrer
+ * Abweichungen mehr. Deshalb übergibt `gegen.sh` die Liste des
  * Vergleichsstands, und eine Zeile, die NICHT gemessen wird und dort
  * wortgleich steht, zählt nicht — sie wird mit Zahl genannt, nicht still
  * übergangen. NUR diese eine Kategorie: Eine gemessene Abweichung ohne
  * Zeile bleibt rot, eine eigene Zeile ohne Messung auch. Wortgleich allein
- * reicht nicht, um eine Zeile zu streichen — dieselbe Signatur kann in zwei
- * Pull Requests hintereinander gewollt sein (`body <html> : height` ändert
- * sich mit fast jeder Regel); deshalb entscheidet die Messung, nicht die
- * Liste. */
+ * reicht nicht, um eine Zeile zu streichen — dieselbe Signatur kann in
+ * zwei Pull Requests hintereinander gewollt sein (`body <html> : height`
+ * ändert sich mit fast jeder Regel); deshalb entscheidet die Messung,
+ * nicht die Liste. */
 const SIGNATUREN = new Map();   // probe \t wer -> Set(eigenschaft)
 function signatur_merken(probe, wer, eigenschaften) {
   const k = probe + '\t' + wer;
@@ -166,10 +164,10 @@ function eigenschaften(css) {
    *
    * `CHROMIUM=<pfad>` gilt weiter, aber nur fuer Chromium. Ohne ihn nimmt
    * Playwright jede Engine aus PLAYWRIGHT_BROWSERS_PATH, und zwar in der
-   * Fassung, die zu ihm gehoert. Frueher stand hier als Vorgabe der feste
-   * Pfad `chromium-1194` — das Chromium von Playwright 1.56. Nach dem
-   * Anheben haette der Vergleich damit ein Chromium gefahren, das kein
-   * anderes Pruefmittel mehr misst. */
+   * Fassung, die zu ihm gehoert. Kein fester Pfad `chromium-1194` als
+   * Vorgabe — das ist das Chromium von Playwright 1.56. Nach dem Anheben
+   * haette der Vergleich damit ein Chromium gefahren, das kein anderes
+   * Pruefmittel mehr misst. */
   const auf = MOTOR === 'chromium' && process.env.CHROMIUM
     ? { executablePath: process.env.CHROMIUM }
     : {};
@@ -207,22 +205,22 @@ function eigenschaften(css) {
         try { a.finish(); } catch (e) { a.pause(); a.currentTime = 0; }
       }
     });
-    /* OHNE BOX KEIN PIXELMASS. Inhalt eines geschlossenen
-     * `<details>` wird nicht gelayoutet; Firefox liefert für seine Breite
-     * trotzdem einen Pixelwert — aus irgendeinem früheren Layout, nicht aus
-     * dieser Breite. Am 21.10.2026 stand so `div.filterfelder` in
-     * `suche.php` mit 1680 gegen 1920 px da, in jeder Fensterbreite, bei
-     * identischem Stylesheet: einer von drei Läufen rot, ohne Ursache im
-     * Stylesheet. Für ein Element IM INHALT EINES GESCHLOSSENEN `<details>`
-     * (nicht in seinem `<summary>`) werden die Maße, die erst das Layout ausrechnet, deshalb als
-     * „ohne Box" gemessen — in allen Engines gleich; alle anderen
-     * Eigenschaften werden weiter verglichen.
-     * NICHT für jedes Element ohne Box: Ein `display:none`-Element (Dialog,
-     * Menü) liefert in allen drei Engines seinen BERECHNETEN Wert, etwa
-     * `width: 320px` aus dem Stylesheet, und eine Änderung daran soll der
-     * Vergleich weiter finden. Der erste Entwurf maskierte alle Elemente
-     * ohne Box — 12 994 von 63 570 Messungen, ein Fünftel der Abdeckung —
-     * und war trotzdem nur zufällig grün (siehe unten). */
+    /* OHNE BOX KEIN PIXELMASS. Inhalt eines geschlossenen `<details>` wird
+     * nicht gelayoutet; Firefox liefert für seine Breite trotzdem einen
+     * Pixelwert — aus irgendeinem alten Layout, nicht aus dieser Breite. Am
+     * 21.10.2026 stand so `div.filterfelder` in `suche.php` mit 1680 gegen
+     * 1920 px da, in jeder Fensterbreite, bei identischem Stylesheet: einer
+     * von drei Läufen rot, ohne Ursache im Stylesheet. Für ein Element IM
+     * INHALT EINES GESCHLOSSENEN `<details>` (nicht in seinem `<summary>`)
+     * werden die Maße, die erst das Layout ausrechnet, deshalb als „ohne
+     * Box" gemessen — in allen Engines gleich; alle anderen Eigenschaften
+     * werden weiter verglichen. NICHT für jedes Element ohne Box: Ein
+     * `display:none`-Element (Dialog, Menü) liefert in allen drei Engines
+     * seinen BERECHNETEN Wert, etwa `width: 320px` aus dem Stylesheet, und
+     * eine Änderung daran soll der Vergleich weiter finden. Der erste
+     * Entwurf maskierte alle Elemente ohne Box — 12 994 von 63 570
+     * Messungen, ein Fünftel der Abdeckung — und war trotzdem nur zufällig
+     * grün (siehe unten). */
     return await seite.evaluate(([props, sep, layout]) => {
       const out = [];
       const nurLayout = new Set(layout);
@@ -318,7 +316,7 @@ function eigenschaften(css) {
   console.log('');
   console.log(gemessen + ' Elementmessungen, ' + abweichungen + ' Abweichungen, '
               + props.length + ' Eigenschaften je Element  [' + MOTOR + ']');
-  console.log(ohneBox + ' davon im Inhalt eines geschlossenen <details> — Layoutmaße als „(ohne Box)" verglichen (Nr. 393)');
+  console.log(ohneBox + ' davon im Inhalt eines geschlossenen <details> — Layoutmaße als „(ohne Box)" verglichen');
 
   const ist = signaturen_zeilen();
   if (SCHALTER['--geplant-schreiben']) {
@@ -330,7 +328,7 @@ function eigenschaften(css) {
       '# jede Zeile ist eine Aussage: „das soll sich aendern". Nach dem Merge',
       '# bleibt sie stehen: Der naechste Lauf findet ihre Zeilen wortgleich im',
       '# Vergleichsstand und zaehlt sie nicht, solange sie nicht gemessen werden',
-      '# (Nr. 330). Die naechste Gestaltungsaenderung schreibt sie neu.', ''];
+      '# Die naechste Gestaltungsaenderung schreibt sie neu.', ''];
     fs.writeFileSync(SCHALTER['--geplant-schreiben'], kopf.concat(ist).join('\n') + '\n');
     console.log(ist.length + ' Signaturen geschrieben: ' + SCHALTER['--geplant-schreiben']);
     process.exit(0);

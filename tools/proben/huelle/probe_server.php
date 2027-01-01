@@ -12,13 +12,10 @@
  *              (`gh2_probe_verschliessen()`) öffnet die Referenz, Absender
  *              erkannt; eine der Referenz vom Probegerät öffnet
  *              `gh2_probe_oeffnen()`
- *   Gegenlage  eine Hülle der Fassung 1 (`gh_verschliessen()`) weist die
- *              Referenz als `ohne-herkunft` ab, `gh2_probe_oeffnen()` an der
- *              Länge — seit KA-07 öffnet niemand mehr Fassung 1
+ *   Gegenlage eine Hülle der Fassung 1 (`gh_verschliessen()`) weist die
+ *              Referenz als `ohne-herkunft` ab, `gh2_probe_oeffnen()` an
+ *              der Länge — niemand öffnet Fassung 1
  *   Ableitung  `kdf_haelfte()` aus demo_lib.php gegen die Vektoren
- *
- * Bis KA-26 hielt diese Probe Fassung 1 byte-gleich gegen `vektoren.json`
- * (je Fall, gepackt, Rundlauf); die Datei und der Server-Teil sind fort.
  *
  * Aufruf:  php tools/proben/huelle/probe_server.php
  * Rückgabe: 0 alles gleich · 1 Abweichung · 2 nicht gelaufen

@@ -268,8 +268,8 @@ def main() -> int:
     # OHNE ANGABE das Umlaufkonto des edbak-Kreislaufs, das der Pruefstand
     # vorher faehrt (`nach` in pruefablauf.json). NICHT das des
     # csv-Kreislaufs: Eine csv-Ausfuhr traegt keine GPS-Punkte, und Teil 1
-    # braucht ein Ruhesegment mit Spur. Frueher kamen
-    # Konto und Passwort aus zwei Umgebungswerten, die niemand setzte.
+    # braucht ein Ruhesegment mit Spur. Konto und Passwort kommen nicht
+    # aus Umgebungswerten, die niemand setzt.
     p.add_argument("--konto", default=kreislauf.umlauf_konto("edbak"),
                    help="WEGWERFKONTO, nicht die Demo")
     p.add_argument("--passwort", default=kreislauf.UMLAUF_PASSWORT)

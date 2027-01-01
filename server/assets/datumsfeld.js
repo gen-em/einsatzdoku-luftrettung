@@ -1,12 +1,11 @@
 /* Gen-EM NAdoku — Datumseingabe als TT.MM.JJJJ (`.feld-datum`).
  * ===========================================================================
  *
- * WOFUER (Konzept OF, OF-03, E-OF-06, -44, -54). `<input type="date">` zeigte
- * je nach Browser und Systemsprache „dd/mm/yyyy" oder „mm/dd/yyyy", klappte
- * einen Kalender auf und war am Schreibtisch so schmal, dass das Jahr
- * abgeschnitten wurde. Das Datumsfeld ist ein Textfeld mit derselben Maske
- * wie die Zeitfelder (`zeitfeld.js`): Wer „07112026" tippt, sieht
- * „07.11.2026"; ohne Kalender.
+ * WOFUER. `<input type="date">` zeigte je nach Browser und Systemsprache
+ * „dd/mm/yyyy" oder „mm/dd/yyyy", klappte einen Kalender auf und war am
+ * Schreibtisch so schmal, dass das Jahr abgeschnitten wurde. Das Datumsfeld
+ * ist ein Textfeld mit derselben Maske wie die Zeitfelder (`zeitfeld.js`):
+ * Wer „07112026" tippt, sieht „07.11.2026"; ohne Kalender.
  *
  * WAS ES TUT: beim Tippen die Punkte setzen (nach zwei und vier Ziffern),
  * beim Verlassen pruefen und auf zwei Stellen auffuellen („7.1.2026" →

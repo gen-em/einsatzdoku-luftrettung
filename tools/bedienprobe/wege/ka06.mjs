@@ -1,24 +1,22 @@
-/* Wege aus Konzept KA, Paket KA-06 (Ableitung, vorab) — F-KA-13 und F-KA-16.
+/* Wege:
  * ===========================================================================
  *
  * Auf einer angemeldeten Seite mit dem Rüstzeug (`crypto.js`, `unlock.js`):
  *
  *   - `ka06-ableitung`: Die Rundenzahl hat eine Untergrenze von 310 000, das
- *     Salz eine Form (32 Zeichen Hex). Eine Antwort des Salz-Endpunkts mit
- *     1 000 Runden oder einem leeren Salz wird abgewiesen, und zwar mit
+ *     Salz eine Form (32 Zeichen Hex). Eine Antwort des Salz-Endpunkts mit 1
+ *     000 Runden oder einem leeren Salz wird abgewiesen, und zwar mit
  *     `status` — die Anmeldeseite sagt dann „derzeit nicht möglich" statt
- *     „Browser unterstützt nicht". Bis Web 24.13.0 nahm der Browser alles ab
- *     1 000 und jedes Salz.
+ *     „Browser unterstützt nicht". Unter 1 000 und mit einem falschen Salz
+ *     nimmt der Browser nichts ab.
  *   - `ka06-vormerkfach`: Das Fach hat eine Frist. Ein Fach von vor sieben
  *     Minuten und eines ohne Zeitstempel liefert `holeAbleitungen()` nicht
  *     mehr und räumt es; ein frisches liefert es. Danach die eigentliche
  *     Lücke: ein frisches Fach, dann die Startseite des Prüfkontos — ein
  *     Konto, dem weder Rückweg noch Kontopaar fehlt und dessen Startseite
- *     den Inhaltsschlüssel beim Laden nicht braucht. Bis Web 24.13.0 blieb
- *     das Fach dort stehen (gemessen; Suche, Import und die Startseite des
- *     Demo-Kontos fragen nach dem Schlüssel und räumten es schon immer).
- *     Eine Grenze bleibt: Einstellungen → Profil lädt `unlock.js` nicht,
- *     dort räumt erst die Frist.
+ *     den Inhaltsschlüssel beim Laden nicht braucht. Eine Grenze bleibt:
+ *     Einstellungen → Profil lädt `unlock.js` nicht, dort räumt erst die
+ *     Frist.
  */
 const SALZ = '0123456789abcdef0123456789abcdef';
 

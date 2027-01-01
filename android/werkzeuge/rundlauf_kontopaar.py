@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Rundlauf: dem Prüfkonto ein Schlüsselpaar geben, falls es keines hat.
 
-Anlass: Nr. 491. Seit S11 verschließt das Handy jedes Paket mit dem
-öffentlichen Schlüssel des Kontos und sendet ohne ihn nichts. Konto 1 einer
-frisch eingerichteten örtlichen Anlage (`admin@example.invalid`) hat keines —
-das legt erst ein Browser nach der Anmeldung an. Die Sende-Rundläufe
+Anlass: Nr. 491. Das Handy verschließt jedes Paket mit dem öffentlichen
+Schlüssel des Kontos und sendet ohne ihn nichts. Konto 1 einer frisch
+eingerichteten örtlichen Anlage (`admin@example.invalid`) hat keines — das
+legt erst ein Browser nach der Anmeldung an. Die Sende-Rundläufe
 (`MissionRundlaufTest`, `SendeRundlaufTest`) meldeten deshalb „0 Anfragen",
 und die App verhielt sich dabei richtig.
 

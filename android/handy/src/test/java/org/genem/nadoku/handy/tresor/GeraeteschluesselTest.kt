@@ -26,8 +26,8 @@ import javax.crypto.KeyAgreement
  * Anlass: Nr. 563 — der Vergleichswert schützt nur, wenn das Gerät `N_g`
  * erst nach dem Festlegen herausgibt und danach bei seinem Paar bleibt; und
  * eine abgebrochene Kopplung darf das Paar nicht kosten, unter dem der
- * Rückstand noch hinausgeht. Seit KA-06f liegt der Schlüssel im Keystore und
- * die Verwaltung daneben: Die Übergänge laufen über zwei Ablagen, und jeder
+ * Rückstand noch hinausgeht. Der Schlüssel liegt im Keystore und die
+ * Verwaltung daneben: Die Übergänge laufen über zwei Ablagen, und jeder
  * muss einen Prozesstod an jeder Stelle vertragen.
  *
  * WAS HIER GEMESSEN WIRD: die Regeln ([AbgelegterGeraeteschluessel]) und die

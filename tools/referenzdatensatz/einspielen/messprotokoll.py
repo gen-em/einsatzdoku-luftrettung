@@ -98,7 +98,7 @@ def main() -> int:
     s = protokoll
     md = f"""# Messprotokoll des Einspiellaufs
 
-**Vorarbeit zu R19** (E-P1-14). Bemessungsgrundlage für den P5-Entwurf einer
+**Vorarbeit zu R19**. Bemessungsgrundlage für den P5-Entwurf einer
 Mengenbremse an `ingest.php`. **Erhebung, keine Schutzmaßnahme.**
 
 ## Was hier gemessen ist

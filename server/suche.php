@@ -80,9 +80,10 @@ ui_seite_start(['titel' => 'Suche']);
                Einsätzen über 50 km suchte, musste raten, ob das eine Zeit-, eine
                Wert- oder eine Einsatzfrage ist.
 
-               Jetzt schneidet die Gliederung nach dem, WORÜBER gefiltert wird:
-               der Einsatz selbst (wann, wie weit, wie lange, überhaupt einer),
-               die Patientin, der Transport, die Beteiligten, die Bergrettung.
+               Deshalb schneidet die Gliederung nach dem, WORÜBER gefiltert
+               wird: der Einsatz selbst (wann, wie weit, wie lange, überhaupt
+               einer), die Patientin, der Transport, die Beteiligten, die
+               Bergrettung.
 
                DIE KURZNAMEN IM FRAGMENT BLEIBEN, WAS SIE SIND (kv, ab, lv …):
                Sie stehen in verschickten Links, und ein umbenannter Parameter
@@ -103,9 +104,9 @@ ui_seite_start(['titel' => 'Suche']);
           <div class="feldblock">
             <span class="feld-label">Datum</span>
             <div class="fld-reihe">
-              <?php /* TT.MM.JJJJ statt `type="date"` (Konzept OF, E-OF-54);
-                       in Adresse und Vergleich steht weiter ISO (Art
-                       `datum` unten). */ ?>
+              <?php /* TT.MM.JJJJ statt `type="date"`; in Adresse und
+                       Vergleich steht weiter ISO (Art `datum`
+                       unten). */ ?>
               <label for="f-dv">von <?= ui_datum_eingabe(['id' => 'f-dv',
                      'attr' => ' aria-label="Datum von"']) ?></label>
               <label for="f-db">bis <?= ui_datum_eingabe(['id' => 'f-db',
@@ -377,12 +378,12 @@ ui_seite_start(['titel' => 'Suche']);
 <script src="<?= asset('assets/geo.js') ?>"></script>
 <script<?= kopf_nonce_attr() ?>>
 let missions = [];        // gesamter Bestand aus api/suchindex.php
-/* Welche Fähigkeiten im Bestand überhaupt eingerichtet sind — Luft UND Boden
-   (E-ZE-31). Steuert die Spalten „Winde" und „Bergwacht" der Tabelle. */
+/* Welche Fähigkeiten im Bestand überhaupt eingerichtet sind — Luft UND
+   Boden. Steuert die Spalten „Winde" und „Bergwacht" der Tabelle. */
 let faehig = { winch: false, bergwacht: false };
 let entsperrt = false;    // geschuetzte Angaben verfuegbar?
 
-/* ZWEI AUSWAHLLISTEN MIT FESTEM WERTEVORRAT (Web 6.2.0).
+/* ZWEI AUSWAHLLISTEN MIT FESTEM WERTEVORRAT.
  *
  * Sie unterscheiden sich von allen uebrigen Auswahlfeldern dieser Seite: Die
  * anderen entstehen aus dem BESTAND (jeder vorkommende Standort, jede
@@ -404,12 +405,12 @@ const ART_OPTIONEN = <?php
     }
     echo json_js($artOpt, JSON_UNESCAPED_UNICODE);
 ?>;
-/* WELCHE FELDER DER KATALOG KENNT UND WELCHER ART SIE SIND (S3/AP9,
-   E-S3-08). Erzeugt aus mission_fields.php, samt Unterfeldern — keine
-   zweite Liste, die man beim naechsten Feld nachzupflegen vergisst. Der
-   Browser braucht die ART, weil „gefuellt" je nach Art etwas anderes heisst:
-   Bei einem Haken zaehlt nur `wahr`, bei einer Auswahl zaehlt auch die
-   Null („0 Cycles" ist eine Angabe). */
+/* WELCHE FELDER DER KATALOG KENNT UND WELCHER ART SIE SIND. Erzeugt aus
+   mission_fields.php, samt Unterfeldern — keine zweite Liste, die man
+   beim naechsten Feld nachzupflegen vergisst. Der Browser braucht die
+   ART, weil „gefuellt" je nach Art etwas anderes heisst: Bei einem
+   Haken zaehlt nur `wahr`, bei einer Auswahl zaehlt auch die Null („0
+   Cycles" ist eine Angabe). */
 const KATALOG_ART = <?php
     $FELDER = require __DIR__ . '/mission_fields.php';
     $arten = [];
@@ -422,18 +423,17 @@ const KATALOG_ART = <?php
     $sammle($FELDER);
     echo json_js($arten, JSON_UNESCAPED_UNICODE);
 ?>;
-/* WELCHE SPALTE AN WELCHER FAEHIGKEIT HAENGT (Schritt 15 AP9a).
+/* WELCHE SPALTE AN WELCHER FAEHIGKEIT HAENGT.
    Aus 'cap_gate' im Katalog, VERERBT AUF DIE UNTERFELDER: `winch_cycles`
    steht unter `winch` und haengt damit an derselben Faehigkeit, ohne einen
    eigenen Eintrag zu brauchen. Dieselbe Ueberlegung wie bei KATALOG_ART --
    keine zweite Liste, die man beim naechsten Feld nachzupflegen vergisst.
 
-   WOZU. Die Sichtbarkeit der Filter folgte seit S3 ALLEIN dem Bestand: Wo
-   kein Einsatz einen Haken trug, verschwand der Filter. Fuer die
-   Bergrettungsfelder war das zu eng -- ein Bestand mit eingerichteter
-   Winde, in dem noch niemand gewindet hat, liess sich nach der Winde gar
-   nicht durchsuchen, auch nicht nach „nein". Genau das soll die Suche
-   koennen, sobald die Faehigkeit vorkommt. */
+   WOZU. Die Sichtbarkeit der Filter folgt nicht ALLEIN dem Bestand. Fuer
+   die Bergrettungsfelder waere das zu eng -- ein Bestand mit
+   eingerichteter Winde, in dem noch niemand gewindet hat, liesse sich
+   nach der Winde gar nicht durchsuchen, auch nicht nach „nein". Genau
+   das soll die Suche koennen, sobald die Faehigkeit vorkommt. */
 const KATALOG_CAP = <?php
     $caps = [];
     $sammleCap = function (array $felder, string $erbe) use (&$sammleCap, &$caps): void {
@@ -455,7 +455,7 @@ const TRANSPORT_OPTIONEN = <?php
 ?>;
 
 /* Rollenkatalog und die Kurznamen ihrer Filter im URL-Fragment. Beides kommt
-   aus CREW_ROLES (db.php, E4); die Kurznamen der fuenf Flugrollen sind
+   aus CREW_ROLES (db.php); die Kurznamen der fuenf Flugrollen sind
    historisch (c1…c5) und bleiben, weil sie in verschickten Links stehen. */
 const CREW_ROLLEN = <?= json_js(array_keys(CREW_ROLES)) ?>;
 <?php /* DIE VERSCHLUESSELTEN KATALOGFELDER. Der Suchindex liefert sie
@@ -503,16 +503,16 @@ const esc = EdHtml.escape;
  * ================================================================== */
 const FILTER = [
   { kurz: 'q', el: 'f-q', art: 'text', gruppe: null },
-  /* ART `datum` (seit Web 24.4, Konzept OF, E-OF-54): Das Feld zeigt
-     TT.MM.JJJJ, Adresse und Vergleich tragen weiter JJJJ-MM-TT — verschickte
-     Links mit `#dv=2026-01-01` bleiben gueltig. */
+  /* ART `datum`: Das Feld zeigt TT.MM.JJJJ, Adresse und Vergleich
+     tragen weiter JJJJ-MM-TT — verschickte Links mit
+     `#dv=2026-01-01` bleiben gueltig. */
   { kurz: 'dv', el: 'f-dv', art: 'datum', gruppe: 'einsatz', titel: 'seit' },
   { kurz: 'db', el: 'f-db', art: 'datum', gruppe: 'einsatz', titel: 'bis' },
   { kurz: 'zv', el: 'f-zv', art: 'text', gruppe: 'einsatz', titel: 'Alarm ab' },
   { kurz: 'zb', el: 'f-zb', art: 'text', gruppe: 'einsatz', titel: 'Alarm bis' },
   { kurz: 'wd', el: 'f-wd', art: 'haken', gruppe: 'einsatz', titel: 'Wochentage' },
-  /* Winde und Bergwacht liegen seit Web 7.0.0 in EINEM Block „Bergrettung".
-     Die Kurznamen bleiben unveraendert — sie stehen in verschickten Links. */
+  /* Winde und Bergwacht liegen in EINEM Block „Bergrettung". Die Kurznamen
+     bleiben unveraendert — sie stehen in verschickten Links. */
   { kurz: 'wi', el: 'f-wi', art: 'segment', gruppe: 'bergrettung', spalte: 'winch', titel: 'Windeneinsatz' },
   { kurz: 'cv', el: 'f-cv', art: 'text', gruppe: 'bergrettung', spalte: 'winch_cycles', titel: 'Cycles ab' },
   { kurz: 'cb', el: 'f-cb', art: 'text', gruppe: 'bergrettung', spalte: 'winch_cycles', titel: 'Cycles bis' },
@@ -528,11 +528,11 @@ const FILTER = [
   { kurz: 'sr', el: 'f-sr', art: 'segment', gruppe: 'transport', spalte: 'schockraum', titel: 'Schockraum' },
   { kurz: 'fe', el: 'f-fe', art: 'segment', gruppe: 'einsatz', spalte: 'false_alarm', titel: 'Fehleinsatz' },
   { kurz: 'st', el: 'f-st', art: 'text', gruppe: 'wer', titel: 'Standort' },
-  /* 'ac' hiess bis Web 5.10.0 „Maschine" und filterte nach aircraft. Der
-     Parametername BLEIBT, obwohl das Feld jetzt Rettungsmittel heisst: Die
-     Namen im Fragment sind Teil verschickter Links, und ein umbenannter
-     Parameter bricht sie stillschweigend. Was er filtert, ist unveraendert —
-     der Name des Rettungsmittels des Diensttags. */
+  /* 'ac' filtert nicht nach aircraft. Der Parametername BLEIBT,
+     obwohl das Feld Rettungsmittel heisst: Die Namen im Fragment sind
+     Teil verschickter Links, und ein umbenannter Parameter bricht sie
+     stillschweigend. Was er filtert, ist unveraendert — der Name des
+     Rettungsmittels des Diensttags. */
   { kurz: 'ac', el: 'f-veh', art: 'text', gruppe: 'wer', titel: 'Rettungsmittel' },
   { kurz: 'art', el: 'f-art', art: 'text', gruppe: 'wer', titel: 'Art' },
   /* Besatzungsfilter je Rolle. Die Kurznamen c1…c5 der fuenf Flugrollen sind
@@ -541,8 +541,8 @@ const FILTER = [
      serverseitig in CREW_KURZ und nicht als zweite Liste hier. */
   ...CREW_FILTER,
   { kurz: 'rm', el: 'f-rm', art: 'text', gruppe: 'wer', titel: 'Weiteres Mittel' },
-  /* Die Gruppe „werte" ist entfallen: Alter gehoert zur Patientin, Strecke und
-     Dauer zum Einsatz. Die Kurznamen sind dieselben geblieben. */
+  /* KEINE GRUPPE „werte": Alter gehoert zur Patientin, Strecke und
+     Dauer zum Einsatz. */
   { kurz: 'av', el: 'f-av', art: 'text', gruppe: 'patient', titel: 'Alter ab' },
   { kurz: 'ab', el: 'f-ab', art: 'text', gruppe: 'patient', titel: 'Alter bis' },
   { kurz: 'kv', el: 'f-kv', art: 'text', gruppe: 'einsatz', titel: 'ab km' },
@@ -558,7 +558,7 @@ function wertLesen(f) {
     return [...$(f.el).querySelectorAll('input[type=checkbox]')]
       .filter(c => c.checked).map(c => c.value).join(',');
   }
-  /* Segmentwahl (Dreiwert, P3/O6): Werttraeger ist der gewaehlte Radioknopf.
+  /* Segmentwahl (Dreiwert): Werttraeger ist der gewaehlte Radioknopf.
      Die gespeicherten Werte sind unveraendert '' / 'j' / 'n' — sie stehen in
      verschickten Links. */
   if (f.art === 'segment') {
@@ -578,16 +578,15 @@ function wertSetzen(f, v) {
   }
   if (f.art === 'segment') {
     const gruppe = $(f.el);
-    /* KEIN SELEKTOR MIT DEM WERT (Backlog Nr. 153).
+    /* KEIN SELEKTOR MIT DEM WERT.
      *
-     * Hier stand ein querySelector auf `input[value="<Wert>"]`, und der Wert
-     * kommt aus dem URL-Fragment — URLSearchParams dekodiert, aus `#wi=%22`
-     * wurde also ein Selektor mit drei Anfuehrungszeichen (""").
-     * Der wirft einen SyntaxError, und weil `fragmentLesen()` ausserhalb des
-     * try steht, riss er den ganzen Seitenaufbau mit: keine Trefferliste,
-     * keine Filterzahl, und die Freitextsuche blieb bis zum Neuladen
-     * wirkungslos. Die Folge war also groesser, als „bricht die Auswahl"
-     * vermuten laesst.
+     * Kein querySelector auf `input[value="<Wert>"]`: Der Wert kommt aus dem
+     * URL-Fragment, URLSearchParams dekodiert, und aus `#wi=%22` würde ein
+     * Selektor mit drei Anfuehrungszeichen ("""). Der wirft einen
+     * SyntaxError, und weil `fragmentLesen()` ausserhalb des try steht, riss
+     * er den ganzen Seitenaufbau mit: keine Trefferliste, keine Filterzahl,
+     * und die Freitextsuche blieb bis zum Neuladen wirkungslos. Die Folge
+     * war also groesser, als „bricht die Auswahl" vermuten laesst.
      *
      * Die drei Werte stehen ohnehin als Radios da; sie zu VERGLEICHEN
      * braucht weder Selektor noch Maskierung. `CSS.escape()` taete es auch,
@@ -681,8 +680,8 @@ function fuelleCodeSelect(id, liste) {
 }
 
 function baueAuswahllisten() {
-  /* Die Dreiwert-Felder sind seit P3/O6 Segmentwahlen aus dem Markup
-     (egal / ja / nein) — hier ist nichts mehr zu füllen. */
+  /* Die Dreiwert-Felder sind Segmentwahlen aus dem Markup (egal / ja
+     / nein) — hier ist nichts zu füllen. */
   fuelleCodeSelect('f-art', ART_OPTIONEN);
   fuelleCodeSelect('f-ta', TRANSPORT_OPTIONEN);
   fuelleSelect('f-bu', optionen(missions.map(m => m.bw_unit)));
@@ -773,8 +772,8 @@ function inBereich(wert, von, bis) {
  * zufällig über eine Feldgrenze hinweg trifft.
  */
 function baueHeuhaufen(m) {
-  /* `transport_dest` steht nicht mehr hier oben (S11-05b): Es liegt im Blob
-     und kommt unten mit den Katalogfeldern dazu — erst nach dem Entsperren. */
+  /* `transport_dest` steht nicht hier oben: Es liegt im Blob und kommt
+     unten mit den Katalogfeldern dazu — erst nach dem Entsperren. */
   const teile = [
     m.bw_unit, m.bw_info, m.other_ema,
     m.base, m.vehicle, m.vehicle_kurz
@@ -782,15 +781,12 @@ function baueHeuhaufen(m) {
 
   if (m._pat) {
     teile.push(m._pat.mission_no, m._pat.last, m._pat.first, m._pat.dx);
-    // Beschreibung Einsatzort liegt seit Web 3.3.0 im pat_blob und ist damit
-    // erst nach dem Entsperren durchsuchbar — wie Diagnose und Einsatzort.
+    // Beschreibung Einsatzort liegt im pat_blob und ist damit erst nach dem
+    // Entsperren durchsuchbar — wie Diagnose und Einsatzort.
     if (m._pat.site_desc) { teile.push(m._pat.site_desc); }
-    /* NOTIZEN seit S9/AP7 ebenfalls im Blob — und damit erst nach dem
-       Entsperren durchsuchbar. Vorher standen sie als `m.notes` im Klartext
-       oben in dieser Liste und waren als einziges Freitextfeld OHNE Entsperren
-       zu finden; genau das war der Bruch, den AP7 schliesst. Wer die Notiz
-       jetzt sucht und nicht entsperrt hat, findet sie nicht — wie bei
-       Diagnose und Einsatzort. */
+    /* NOTIZEN ebenfalls im Blob — und damit erst nach dem Entsperren
+       durchsuchbar. Wer die Notiz sucht und nicht entsperrt hat,
+       findet sie nicht — wie bei Diagnose und Einsatzort. */
     for (const col of Object.keys(PAT_KAT)) {
       const wert = m._pat[PAT_KAT[col].blob];
       /* Ein Ortsfeld (das Transportziel) liegt als {addr, lat, lon} im Blob;
@@ -814,8 +810,7 @@ let freitext = null;
 
 function trifft(m) {
   /* Freitext: der Ausdruck muss auf den Heuhaufen dieses Einsatzes passen
-     (assets/suchtext.js). Ohne Operatoren ist das wie bisher „jedes Wort muss
-     irgendwo vorkommen" — UND über die Wörter, ODER über die Felder. */
+     (assets/suchtext.js). */
   if (freitext !== null && !freitext(m._hay)) { return false; }
 
   const dv = EdFormat.datumLesen(feld('f-dv')), db = EdFormat.datumLesen(feld('f-db'));
@@ -883,41 +878,36 @@ function gruppenOeffnen() {
   const irgendwas = FILTER.some(f => f.kurz !== 'q' && wertLesen(f) !== '');
   document.querySelectorAll('.filtergruppe').forEach(d => {
     const eigene = FILTER.some(f => f.gruppe === d.dataset.gruppe && wertLesen(f) !== '');
-    /* Ohne jeden gesetzten Filter bleibt „Einsatz" offen (Mockup 28): Eine
+    /* Ohne jeden gesetzten Filter bleibt „Einsatz" offen: Eine
        Spalte aus fuenf zugeklappten Zeilen sagt nicht, was sie kann. */
     d.open = eigene || (!irgendwas && d.dataset.gruppe === 'einsatz');
   });
 }
 
 /* ====================================================================
- * FILTER, DIE ES NUR BEI PASSENDEM BESTAND GIBT (Web 5.10.0, neu gefasst
- * in S3/AP9 nach E-S3-08).
+ * FILTER, DIE ES NUR BEI PASSENDEM BESTAND GIBT.
  *
- * Wer nie windet, hatte sechs Winden-Felder in der Spalte stehen — Filter,
- * die garantiert null Treffer ergeben, und zwar dauerhaft. Sie kosteten
- * Platz und Aufmerksamkeit und legten nahe, hier sei etwas einzustellen.
+ * Wer nie windet, haette sonst sechs Winden-Felder in der Spalte stehen — Filter,
+ * die garantiert null Treffer ergeben, und zwar dauerhaft. Sie kosten
+ * Platz und Aufmerksamkeit und legen nahe, hier sei etwas einzustellen.
  *
- * BIS S3 STANDEN HIER ZWEI HANDGEPFLEGTE LISTEN: `GRUPPE_NUR_WENN` mit
- * einer Bedingung je Block und `FELD_NUR_WENN` mit einer je Einzelfeld.
- * Genau der Einzelfall-Wildwuchs, den der Feldkatalog abschaffen sollte —
- * jedes neue Feld hätte einen dritten Eintrag gebraucht, und wer ihn
- * vergisst, merkt es nie: Ein dauerhaft leerer Filter sieht aus wie ein
- * Filter.
- *
- * JETZT ENTSTEHT DIE REGEL AUS DEM KATALOG. Jeder Filter, der zu einer
+ * DIE REGEL ENTSTEHT AUS DEM KATALOG, nicht aus einer Liste von Hand: Jedes
+ * neue Feld braeuchte dort einen eigenen Eintrag, und wer ihn vergisst, merkt
+ * es nie — ein dauerhaft leerer Filter sieht aus wie ein Filter.
+ * Jeder Filter, der zu einer
  * Katalogspalte gehört, trägt sie als `spalte`; `KATALOG_ART` sagt, welcher
  * Art sie ist. Sichtbar ist ein Filter, wenn der Bestand zu seiner Spalte
  * etwas führt. Ein Filter OHNE Spalte — Zeitraum, Uhrzeit, Wochentag,
  * Strecke, Dauer, Alter, Standort, Rettungsmittel, Besatzung — ist immer
  * sinnvoll und steht immer da. Ein BLOCK verschwindet, wenn alle seine
- * Filter verschwunden sind; er braucht keine eigene Bedingung mehr.
+ * Filter verschwunden sind; er braucht keine eigene Bedingung.
  *
- * EINE ABFRAGE, KEIN FELD-FUER-FELD-SCAN: Der ganze Bestand liegt seit
- * Web 5.10.0 ohnehin im Browser (api/suchindex.php, einmal je Seitenaufruf,
- * fünf SQL-Abfragen unabhängig von der Zahl der Einsätze). Die Sichtbarkeit
- * entsteht in EINEM Durchgang über dieses Feld — nicht in einem je Filter.
- * Eine zusätzliche Serverabfrage, wie E-S3-08 sie beschreibt, wäre dieselbe
- * Auskunft ein zweites Mal geholt.
+ * EINE ABFRAGE, KEIN FELD-FUER-FELD-SCAN: Der ganze Bestand liegt ohnehin
+ * im Browser (api/suchindex.php, einmal je Seitenaufruf, fünf SQL-Abfragen
+ * unabhängig von der Zahl der Einsätze). Die Sichtbarkeit entsteht in
+ * EINEM Durchgang über dieses Feld — nicht in einem je Filter. Eine
+ * zusätzliche Serverabfrage, wäre dieselbe Auskunft ein zweites Mal
+ * geholt.
  *
  * Geprüft wird der GESAMTE Bestand, nicht die aktuelle Trefferliste — sonst
  * verschwände ein Filter, sobald ein anderer die passenden Einsätze gerade
@@ -969,8 +959,7 @@ function gruppenSichtbarkeit() {
 
   FILTER.forEach(f => {
     if (!f.gruppe) { return; }                 // das Freitextfeld
-    /* EIN FELD AN EINER FAEHIGKEIT FOLGT DER FAEHIGKEIT, NICHT DEM BESTAND
-       (Schritt 15 AP9a). Winde und Bergwacht sind durchsuchbar, sobald die
+    /* EIN FELD AN EINER FAEHIGKEIT FOLGT DER FAEHIGKEIT, NICHT DEM BESTAND. Winde und Bergwacht sind durchsuchbar, sobald die
        Faehigkeit im Bestand vorkommt -- luft- wie bodengebunden, denn die
        Suche sucht im ganzen Bestand. Ohne diese Zeile fiel der Block
        „Bergrettung" an einem Bestand mit eingerichteter, aber nie benutzter
@@ -992,13 +981,13 @@ function gruppenSichtbarkeit() {
 
 /* ---- Anzeige -------------------------------------------------------- */
 
-/* ZEILEN JE SEITE (Web 5.10.0).
+/* ZEILEN JE SEITE.
  *
- * Vorher gab es keine Grenze: Beim Öffnen der Suche stand der GESAMTE Bestand
- * als Tabelle da, und jeder Tastendruck im Suchfeld baute ihn neu auf. 200
- * Zeilen sind mehr, als man an einem Stück durchsieht, und wenig genug, dass
- * der Aufbau nicht auffällt. Gefunden wird über die Filter — wer scrollen
- * muss, hat noch nicht genug gefiltert.
+ * Ohne Grenze stünde beim Öffnen der Suche der GESAMTE Bestand als Tabelle
+ * da, und jeder Tastendruck im Suchfeld baute ihn neu auf. 200 Zeilen sind
+ * mehr, als man an einem Stück durchsieht, und wenig genug, dass der Aufbau
+ * nicht auffällt. Gefunden wird über die Filter — wer scrollen muss, hat
+ * noch nicht genug gefiltert.
  *
  * Was die Grenze NICHT antastet: Gefiltert, sortiert und gezählt wird über den
  * vollständigen Bestand. Die Zeile über der Tabelle nennt weiterhin die wahre
@@ -1006,23 +995,22 @@ function gruppenSichtbarkeit() {
  * der Tabelle steht das Nachladen — sichtbar nur, wenn wirklich etwas fehlt. */
 const ZEILEN_JE_SEITE = 200;
 
-let trefferworte = [];   // die hervorzuhebenden Suchwoerter (E-P3-36)
+let trefferworte = [];   // die hervorzuhebenden Suchwoerter
 
 const tabelle = EdMissionTable.erzeuge({
   table: $('suchtable'),
-  /* Unter 720 px die Kachel statt der Tabelle — mit Artzeichen und Datum,
-     weil die Treffer aus verschiedenen Tagen kommen, und einzeiliger
-     Diagnose (E-P3-32/36). Beide Formen entstehen aus demselben
+  /* Unter 720 px die Kachel statt der Tabelle — mit Artzeichen und
+     Datum, weil die Treffer aus verschiedenen Tagen kommen, und
+     einzeiliger Diagnose. Beide Formen entstehen aus demselben
      Zeilenbestand; welche zu sehen ist, sagt das Stylesheet. */
   kacheln: $('suchkacheln'),
   kachelOpts: { artDatum: true, knapp: true },
   hervor: maskiert => EdSuchtext.hervor(maskiert, trefferworte),
   sortKey: 'day', sortAsc: false,   // neueste zuerst
   seite: ZEILEN_JE_SEITE,
-  /* Das mobile Sortierblatt und seine Beschriftung baut seit Schritt 15
-     AP9b das Modul (dieselben 22 Zeilen standen in zeitraum.php). Was hier
-     bleibt, gehoert zu DIESER Seite: Der Sortierschluessel steht im
-     Fragment, damit ein geteilter Link ihn mitbringt. */
+  /* Das mobile Sortierblatt und seine Beschriftung baut das Modul. Was
+     hier bleibt, gehoert zu DIESER Seite: Der Sortierschluessel steht
+     im Fragment, damit ein geteilter Link ihn mitbringt. */
   sortblatt: document.getElementById('sortliste'),
   sortlabel: document.getElementById('sortlabel'),
   onSortChange: () => fragmentSchreiben(),
@@ -1034,18 +1022,18 @@ const tabelle = EdMissionTable.erzeuge({
     $('leer').hidden = gesamt > 0;
     $('suchtable').hidden = gesamt === 0;
 
-    /* Kopf der Trefferkarte: Zahl und km-Summe (Mockup 27/28). Die
+    /* Kopf der Trefferkarte: Zahl und km-Summe. Die
        Bestandszahl steht NUR dabei, wenn gefiltert wird — ohne Filter waere
        „82 von 82" eine Zahl, die sich selbst erklaert. Sie ist die einzige
-       bewusste Ergaenzung gegenueber dem Mockup: Ohne sie ginge die Auskunft
-       „wie viel vom Ganzen" verloren, die es seit Web 5.10.0 gibt. */
+       bewusste Ergaenzung gegenueber dem Mockup: Ohne sie ginge die
+       Auskunft „wie viel vom Ganzen" verloren, die es gibt. */
     const n = aktiveFilter();
     const gefiltert = n > 0 || $('f-q').value.trim() !== '';
     const km = zeilen.reduce((s, m) => s + (m.distance_m || 0), 0);
     const teile = [gefiltert ? `${gesamt} von ${missions.length}` : String(gesamt)];
     /* Ganze Kilometer: Die Summe ueber Dutzende Einsaetze auf 100 m genau
        anzugeben behauptet eine Genauigkeit, die keine Aussage traegt.
-       Gerechnet wird sie in EdFormat (Schritt 15 AP8d, R83); DIE EINHEIT
+       Gerechnet wird sie in EdFormat; DIE EINHEIT
        BLEIBT HIER, weil kmSumme() die nackte Zahl liefert -- nicht jede
        Aufrufstelle setzt eine. Kein Leerwert: `km > 0` schliesst den
        Leerfall vor dem Aufruf aus. */
@@ -1057,7 +1045,7 @@ const tabelle = EdMissionTable.erzeuge({
   }
 });
 
-/* ---- Filterzustand: Plaketten, Gruppenzahlen, Knopfzahl (E-P3-36) ------
+/* ---- Filterzustand: Plaketten, Gruppenzahlen, Knopfzahl ------
  *
  * Alles aus DEMSELBEN Katalog: Was ein Filter heisst, steht als `titel` an
  * seinem Eintrag, was er gerade sagt, liest wertLesen(). Eine zweite Liste
@@ -1070,15 +1058,12 @@ function plakettenText(f, wert) {
     return wert.split(',').map(v => WOCHENTAGE[v] || v).join(', ');
   }
   if (f.art === 'segment') { return `${f.titel}: ${wert === 'j' ? 'ja' : 'nein'}`; }
-  /* Die beiden Datumsfilter zeigen ihren Tag deutsch. Gerechnet wird das seit
-     Schritt 15 AP8d in EdFormat und nicht mehr hier: Die Zerlegung an dieser
-     Stelle machte aus einem ISO-Zeitstempel still '14T10:00:00Z.08.2026' und
-     warf bei null.
-     LEERWERT IST `wert` SELBST. Erreichbar ist der Leerfall nicht -- die
-     Aufrufstelle nimmt nur Filter mit `wertLesen(f) !== ''`, und ein
-     Datumsfeld (`type=date`) gibt ohnehin nur '' oder einen gueltigen Tag
-     heraus. Steht dort trotzdem einmal etwas Unbrauchbares, erscheint es
-     wortwoertlich auf der Plakette statt halb zerlegt. */
+  /* Die beiden Datumsfilter zeigen ihren Tag deutsch. Gerechnet wird das in
+     EdFormat und nicht hier. LEERWERT IST `wert` SELBST. Erreichbar ist der
+     Leerfall nicht -- die Aufrufstelle nimmt nur Filter mit `wertLesen(f)
+     !== ''`, und ein Datumsfeld (`type=date`) gibt ohnehin nur '' oder einen
+     gueltigen Tag heraus. Steht dort trotzdem einmal etwas Unbrauchbares,
+     erscheint es wortwoertlich auf der Plakette statt halb zerlegt. */
   if (f.kurz === 'dv' || f.kurz === 'db') {
     return `${f.titel} ${EdFormat.tag(wert, wert)}`;
   }
@@ -1125,7 +1110,7 @@ function zeigeFilterzustand(treffer) {
   knopfzahl.hidden = gesetzt.length === 0;
 
   /* „n Treffer zeigen" im Fuss der Schublade — die Zahl lebt, weil die Suche
-     schon beim Tippen filtert (E-P3-36). */
+     schon beim Tippen filtert. */
   $('trefferzeigen').querySelector('span').textContent =
     treffer === 1 ? '1 Treffer zeigen' : `${treffer} Treffer zeigen`;
 }
@@ -1149,7 +1134,7 @@ async function entschluesselePat() {
      Diese Seite muss ihre Trefferliste auch GESPERRT zeigen und dabei den
      Altersfilter sperren — sonst saehe er benutzbar aus und lieferte
      stumm nichts. Genau deshalb gibt EdPat.listeLaden() zurueck, statt zu
-     entscheiden (Schritt 15 AP8f). */
+     entscheiden. */
   /* DIE GEZEIGTEN ZEILEN ZUERST. Die Tabelle zeigt 200
      aus dem ganzen Bestand; die werden zuerst geoeffnet und neu gezeichnet,
      dann der Rest, und erst danach wird wie zuvor neu gefiltert. Bis dahin
@@ -1179,9 +1164,9 @@ async function entschluesselePat() {
   $('alterlock').hidden = entsperrt;
 
   if (ck) {
-    /* Ein unlesbarer Datensatz darf die Liste nicht zerstoeren — er darf aber
-     * auch nicht aussehen wie einer ohne Angaben. Beides entscheidet EdPat,
-     * nicht diese Seite (M6-06, Baustein B8). _pat setzt die Schleife dort
+    /* Ein unlesbarer Datensatz darf die Liste nicht zerstoeren — er darf
+     * aber auch nicht aussehen wie einer ohne Angaben. Beides entscheidet
+     * EdPat, nicht diese Seite (Baustein B8). _pat setzt die Schleife dort
      * bereits; hier bleibt nur, was die Suche daraus macht. */
     missions.forEach(patUebernehmen);
     const tzGewaehlt = $('f-tz').value;   // eine Wahl aus dem Adressfilter bleibt stehen
@@ -1204,16 +1189,16 @@ function patUebernehmen(m) {
   m._dx  = o.dx != null ? o.dx : null;
   m._age = EdPat.alterAnzeige(o, m.day);
   if (o.loc && o.loc.addr) { m._ort = EdMissionTable.extractOrt(o.loc.addr); }
-  /* DAS TRANSPORTZIEL AUS DEM BLOB (S11-05b). Bis dahin lieferte der
-     Suchindex es im Klartext; jetzt steht es erst nach dem Entsperren
-     unter demselben Namen da, und Filter und Auswahlliste lesen es wie
-     vorher. */
+  /* DAS TRANSPORTZIEL AUS DEM BLOB. Der Suchindex liefert es
+     nicht im Klartext; es steht erst nach dem Entsperren unter
+     demselben Namen da, und Filter und Auswahlliste lesen es
+     dort. */
   m.transport_dest = (o.transport_dest && o.transport_dest.addr) || null;
 }
 
 /* ---- Start ---------------------------------------------------------- */
 
-/* ---- Farbstreifen der Treffer (E-P3-36, Mockup 27/28) ------------------
+/* ---- Farbstreifen der Treffer ------------------
  *
  * DIESELBE FARBE WIE AUF DER TAGESKARTE: Ein Einsatz traegt hier die
  * Spurfarbe, die er an SEINEM Diensttag hat — die Position innerhalb des
@@ -1242,16 +1227,15 @@ function verdrahten() {
   $('f-q').addEventListener('input', anwenden);
   /* ALLE FILTER LIEGEN IN DER LEISTE (F-P3-AG).
    *
-   * Hier stand `.filterspalte` — die eigene Leiste der Suchseite, die O2
-   * ersatzlos gestrichen hat (sie steht auf der Streichliste). Der Selektor
-   * traf seit Web 9.1.0 nichts mehr: Kein Datum, keine Auswahl, kein Haken
-   * loeste noch eine neue Suche aus; nur das Freitextfeld mit seinem eigenen
-   * Zuhoerer wirkte. Gemessen an 82 Einsaetzen: „Datum von 01.12.2026"
-   * lieferte unveraendert 82 Treffer.
+   * Der Selektor traf nichts mehr: Kein Datum, keine Auswahl, kein Haken
+   * loeste noch eine neue Suche aus; nur das Freitextfeld mit seinem
+   * eigenen Zuhoerer wirkte. Gemessen an 82 Einsaetzen: „Datum von
+   * 01.12.2026" lieferte unveraendert 82 Treffer.
    *
-   * Der Zuhoerer haengt jetzt an der Leiste selbst und ausserdem an `input`,
-   * damit Datums-, Zahlen- und Zeitfelder schon beim Tippen filtern — die
-   * Schublade nennt ihre Trefferzahl lebend (E-P3-36). */
+   * Der Zuhoerer haengt deshalb an der Leiste selbst und ausserdem
+   * an `input`, damit Datums-, Zahlen- und Zeitfelder schon beim
+   * Tippen filtern — die Schublade nennt ihre Trefferzahl lebend.
+   * */
   const leiste = document.getElementById('leiste');
   ['input', 'change'].forEach(ereignis => {
     leiste.addEventListener(ereignis, ev => {
@@ -1271,7 +1255,7 @@ function verdrahten() {
   });
   $('unlockbtn').addEventListener('click', () => entschluesselePat());
 
-  // Das ✕ im Suchfeld (E-P3-36) — es erscheint erst mit Inhalt.
+  // Das ✕ im Suchfeld — es erscheint erst mit Inhalt.
   $('qleeren').addEventListener('click', () => {
     $('f-q').value = '';
     anwenden();
@@ -1309,15 +1293,15 @@ function verdrahten() {
   baueAuswahllisten();
   verdrahten();
   /* Welche Spalten die Tabelle zeigt, entscheidet der GESAMTE Bestand und
-     nicht die Trefferliste (A13d) — sonst käme und ginge die Windenspalte
+     nicht die Trefferliste — sonst käme und ginge die Windenspalte
      beim Tippen im Suchfeld. Der Aufruf steht deshalb hier, einmal, und nicht
      in anwenden().
 
-     WINDE UND BERGWACHT FOLGEN SEIT SCHRITT 15 AP9 DER FÄHIGKEIT (E-ZE-31),
-     und zwar über LUFT UND BODEN — anders als in der Zeitraumübersicht. Die
-     Suche sucht im ganzen Bestand; ein bodengebundener Bergwacht-Dienst ist
-     genauso ein Treffer wie ein Hubschrauber. `api/suchindex.php` liefert die
-     Fähigkeiten deshalb ohne Artfilter. */
+     WINDE UND BERGWACHT FOLGEN DER FÄHIGKEIT, und zwar
+     über LUFT UND BODEN — anders als in der Zeitraumübersicht. Die Suche
+     sucht im ganzen Bestand; ein bodengebundener Bergwacht-Dienst ist
+     genauso ein Treffer wie ein Hubschrauber. `api/suchindex.php` liefert
+     die Fähigkeiten deshalb ohne Artfilter. */
   tabelle.setSpaltenBestand(missions);
   tabelle.setFaehigkeiten(faehig);
   // Erst die Auswahllisten füllen, dann das Fragment anwenden — sonst hätten

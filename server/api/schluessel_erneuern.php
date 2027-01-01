@@ -67,10 +67,10 @@ require_once __DIR__ . '/../ratelimit_lib.php';
 api_methode();
 csrf_check();
 
-/* DAS DEMO-KONTO ERNEUERT NICHTS (seit Web 24.12.0, KA-03, F-KA-41). Sein
- * Passwort ist oeffentlich; bis dahin konnte jeder Besucher `pat_wrap_rc`
- * tauschen und je Aufruf eine Mail einreihen. Der Reset der Verwaltung stellt
- * das Konto ohnehin aus der Vorlage her. */
+/* DAS DEMO-KONTO ERNEUERT NICHTS. Sein Passwort ist oeffentlich; sonst
+ * koennte jeder Besucher `pat_wrap_rc` tauschen und je Aufruf eine Mail
+ * einreihen. Der Reset der Verwaltung stellt das Konto ohnehin aus der
+ * Vorlage her. */
 require_once __DIR__ . '/../demo_lib.php';
 if (demo_ist_demo($userId)) {
     json_out(['error' => 'demo',

@@ -16,7 +16,7 @@
 # davon ist nachgebaut.
 #
 # WIEDERHOLBAR. Ein Konto mit Passwort bleibt, wie es ist; eines ohne (ein
-# abgebrochener frueherer Lauf) bekommt einen neuen Setz-Token. Deshalb ruft
+# abgebrochener Lauf) bekommt einen neuen Setz-Token. Deshalb ruft
 # `tools/sandbox/hochfahren.sh` das Skript bei jedem Start: Eine Anlage, die
 # ohne sie eingerichtet wurde, bekommt die Konten nachgereicht, ohne dass
 # jemand `--neu` fahren und die Datenbank loeschen muss.

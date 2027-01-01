@@ -13,7 +13,7 @@ on:
         required: true
         type: string
       probelauf:
-        description: 'PROBELAUF — nichts ausliefern, nur den Weg messen (E-KH-08).'
+        description: 'PROBELAUF — nichts ausliefern, nur den Weg messen.'
         required: false
         type: boolean
         default: false
@@ -56,13 +56,12 @@ jobs:
     # der grünen Läufe unten; wer den Namen ändert, ändert es dort mit.
     name: ausliefern
     runs-on: ubuntu-26.04
-    # ZEITLIMIT (KA-01, F-KA-44). Gemessen: höchstens rund 3 Minuten
-    # (Produktion 23.6.0 am 01.11.2026, Staging bis 10.11.2026). Das Limit
-    # liegt über der Grenze, die das Backup-Tor selbst zieht — 2 Runden zu
-    # 40 Aufrufen, je bis 60 s Antwortzeit und 20 s Pause, also höchstens
-    # rund 107 Minuten —, damit das Tor „ABBRUCH" sagt und nicht das Limit.
-    # Darüber Luft für einen vollen Abgleich. Die Vorgabe von GitHub wären
-    # sechs Stunden mit zugeschalteter Wartung.
+    # ZEITLIMIT. Gemessen: höchstens rund 3 Minuten. Das Limit liegt über
+    # der Grenze, die das Backup-Tor selbst zieht — 2 Runden zu 40
+    # Aufrufen, je bis 60 s Antwortzeit und 20 s Pause, also höchstens
+    # rund 107 Minuten —, damit das Tor „ABBRUCH" sagt und nicht das
+    # Limit. Darüber Luft für einen vollen Abgleich. Die Vorgabe von
+    # GitHub wären sechs Stunden mit zugeschalteter Wartung.
     timeout-minutes: 150
     # Zeigt dieser Ausdruck ins Leere, läuft der Job ohne Pflichtfreigabe — grün
     # und ungefragt; nach jeder Änderung mit einem Probelauf nachmessen.
@@ -105,11 +104,11 @@ jobs:
             fehlt="ja"
           fi
           if [ -z "${FTP_ZIELPFAD:-}" ]; then
-            echo "::error::Die Variable FTP_ZIELPFAD der Umgebung $UMGEBUNG ist leer. Bis AP6 sprang hier ein Vorgabewert ein (Produktiv './httpdocs/', Staging './staging/') -- er ist absichtlich weg (E-KH-07), weil er eine falsch eingerichtete Anlage nicht auffallen liess. Eintragen unter Settings -> Environments -> $UMGEBUNG -> Variables."
+            echo "::error::Die Variable FTP_ZIELPFAD der Umgebung $UMGEBUNG ist leer. Einen Vorgabewert gibt es absichtlich nicht, weil er eine falsch eingerichtete Anlage nicht auffallen liess. Eintragen unter Settings -> Environments -> $UMGEBUNG -> Variables."
             fehlt="ja"
           fi
           if [ -z "${FTP_STATE_PFAD:-}" ]; then
-            echo "::error::Die Variable FTP_STATE_PFAD der Umgebung $UMGEBUNG ist leer. Vorgabewert war '../.deploy-state-produktion.json' bzw. '../.deploy-state-staging.json'; er ist weg (E-KH-07). ZWEI NAMEN, NICHT EINER -- teilen sich beide Umgebungen einen FTP-Zugang, ueberschrieben sie sonst einander die Zustandsdatei. Eintragen unter Settings -> Environments -> $UMGEBUNG -> Variables."
+            echo "::error::Die Variable FTP_STATE_PFAD der Umgebung $UMGEBUNG ist leer. Vorgabewert war '../.deploy-state-produktion.json' bzw. '../.deploy-state-staging.json'; er ist weg. ZWEI NAMEN, NICHT EINER -- teilen sich beide Umgebungen einen FTP-Zugang, ueberschrieben sie sonst einander die Zustandsdatei. Eintragen unter Settings -> Environments -> $UMGEBUNG -> Variables."
             fehlt="ja"
           fi
           if [ -n "$fehlt" ]; then
@@ -144,7 +143,7 @@ jobs:
             echo 'Geschrieben wird nichts außer der Probedatei und der Zustandsdatei;'
             echo 'die Probedatei wird im selben Schritt wieder gelöscht, die'
             echo 'Zustandsdatei bleibt liegen und wird bei jedem weiteren Lauf'
-            echo 'nur noch vorgefunden (AP4, E-KH-26).'
+            echo 'nur noch vorgefunden.'
             echo
             echo '**Und der Job `staging` läuft gar nicht mit** — seit AP5. Vorher'
             echo 'tat er es, und er hat dabei wirklich nach Staging ausgeliefert'
@@ -245,7 +244,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${WACHE_BASIS:-}" ]; then
-            echo "::error::Die Repositoriums-Variable WACHE_BASIS ist leer. Bis AP6 sprang in der Wache ein Vorgabewert ein; er ist weg (E-KH-07). Ohne sie kann niemand sagen, ob Kette und Wache dieselbe Anlage meinen. Eintragen unter Settings -> Secrets and variables -> Actions -> Variables."
+            echo "::error::Die Repositoriums-Variable WACHE_BASIS ist leer. Einen Vorgabewert gibt es nicht. Ohne sie kann niemand sagen, ob Kette und Wache dieselbe Anlage meinen. Eintragen unter Settings -> Secrets and variables -> Actions -> Variables."
             exit 1
           fi
           norm() { printf '%s' "$1" | sed 's:/*$::' | tr 'A-Z' 'a-z'; }
@@ -262,8 +261,8 @@ jobs:
       - name: Zielprobe — liegt eine hochgeladene Datei wirklich unter der Basisadresse?
         # Selbstprobe zuerst — ein kaputtes Werkzeug sähe sonst grün aus.
         # Eingänge nur über `env:`, nie als `${{ inputs.… }}` im Skript: Dort
-        # würde freier Text zu Shell-Code (KA-01, F-KA-14). Das Passwort liest
-        # `zielprobe.py` aus FTP_PASSWORD, nicht von der Befehlszeile (F-KA-37).
+        # würde freier Text zu Shell-Code. Das Passwort liest `zielprobe.py`
+        # aus FTP_PASSWORD, nicht von der Befehlszeile.
         env:
           FTP_SERVER:    ${{ secrets.FTP_SERVER }}
           FTP_USERNAME:  ${{ secrets.FTP_USERNAME }}
@@ -422,7 +421,7 @@ jobs:
             echo 'soll es nicht geben.'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Zustandsdatei der Aktion bereitstellen (AP4, F-KH-U-25)
+      - name: Zustandsdatei der Aktion bereitstellen
         # Bleibt, auch wenn die Datei liegt: Fehlt sie, stirbt die Aktion an
         # `ECONNRESET`; eine vorhandene fasst der Schritt nie an.
         env:
@@ -452,12 +451,12 @@ jobs:
             --ftp-pfad "$ZIEL" \
             --zustandspfad "$ZUSTAND"
           {
-            echo '### Zustandsdatei bereitgestellt (AP4)'
+            echo '### Zustandsdatei bereitgestellt'
             echo
             echo 'Der Schritt davor legt die Zustandsdatei an, falls sie fehlt. Ohne'
             echo 'sie sendet die Aktion `RETR` auf einen Namen, den es nicht gibt —'
             echo 'der Datenkanal steht dann schon, der Server schließt ihn, und'
-            echo '`basic-ftp` liest `ECONNRESET` auf dem Datensocket (F-KH-U-25).'
+            echo '`basic-ftp` liest `ECONNRESET` auf dem Datensocket.'
             echo
             echo '**Läuft der Abgleich jetzt durch, ist die Abhilfe bewiesen** — und'
             echo 'zwar ohne einen Finger an der laufenden Anlage: Es geht in'
@@ -480,10 +479,10 @@ jobs:
           username:   ${{ secrets.FTP_USERNAME }}
           password:   ${{ secrets.FTP_PASSWORD }}
           protocol:   ftps
-          # Das Zertifikat des Hosters wird geprüft (KA-01, F-KA-02). Ohne die
-          # Zeile gilt `loose`, und wer sich dazwischensetzt, bekommt das
-          # FTP-Passwort. Scheitert die Prüfung, passt der Name in FTP_SERVER
-          # nicht zum Zertifikat: den Namen berichtigen, nicht den Schalter.
+          # Das Zertifikat des Hosters wird geprüft. Ohne die Zeile gilt
+          # `loose`, und wer sich dazwischensetzt, bekommt das FTP-Passwort.
+          # Scheitert die Prüfung, passt der Name in FTP_SERVER nicht zum
+          # Zertifikat: den Namen berichtigen, nicht den Schalter.
           security:   strict
           port:       21
           local-dir:  ./server/
@@ -500,10 +499,9 @@ jobs:
           state-name: ${{ inputs.probelauf_gespraech && '.deploy-state-gespraech.json' || env.ZUSTANDSPFAD }}
           # Sechs Pfade, die nur auf dem Server liegen, und `install.php` (das
           # Runbook lässt sie nach der Einrichtung löschen) — sieben, und die
-          # Zahl ist der Prüfwert; die vier Verzeichnisse stehen als `x/**` und
-          # `x/`, weil die Aktion beides getrennt prüft. Früher waren es acht:
-          # `wartung.lock` und `ueberlast.json` lagen im Webroot und liegen
-          # seither in `.zustand/`. Eine Datei am alten Ort
+          # Zahl ist der Prüfwert; die vier Verzeichnisse stehen als `x/**`
+          # und `x/`, weil die Aktion beides getrennt prüft. Liegen
+          # `wartung.lock` oder `ueberlast.json` noch im Webroot einer Anlage,
           # löscht die Aktion nicht — sie entfernt nur, was sie selbst
           # hochgeladen hat —, und die neue Fassung räumt sie selbst weg.
           exclude: |
@@ -564,8 +562,8 @@ jobs:
 
       - name: Wenn etwas schiefging — was jetzt gilt und was zu tun ist
         # Auch bei Abbruch: Läuft der Job in sein Zeitlimit, gilt er als
-        # abgebrochen, nicht als gescheitert — und gerade dann soll die Ansage
-        # kommen, ob die Wartung an ist (KA-01, F-KA-44).
+        # abgebrochen, nicht als gescheitert — und gerade dann soll die
+        # Ansage kommen, ob die Wartung an ist.
         if: ${{ failure() || cancelled() }}
         env:
           UMGEBUNG: ${{ inputs.umgebung }}
@@ -607,7 +605,7 @@ jobs:
             echo '   Code zurückzurollen und das Schema vorwärts zu lassen ergibt'
             echo '   eine Anwendung, die es nie gab.'
             echo
-            echo '**Die Wartung schaltet die Kette NICHT von selbst aus** (E-KH-06):'
+            echo '**Die Wartung schaltet die Kette NICHT von selbst aus**:'
             echo 'Mitten im Abgleich liegt ein gemischter Stand, und eine Anwendung,'
             echo 'die den ausliefert, ist schlimmer als eine, die geschlossen ist.'
             echo 'Von Hand geht es unter **Betrieb → Updates → Wartung beenden**.'

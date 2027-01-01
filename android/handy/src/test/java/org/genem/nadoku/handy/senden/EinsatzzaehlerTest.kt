@@ -34,11 +34,11 @@ import java.time.Instant
 import java.util.Base64
 
 /**
- * Wann das Handy den Zähler `z` der Einsatzhülle vergibt (E-KA-69, KA-06f).
+ * Wann das Handy den Zähler `z` der Einsatzhülle vergibt.
  *
- * Anlass: Nr. 563 — bis KA-06f hob jeder Sendeversuch den Zähler (E-KA-64),
- * und ein Handy, das nach einer Übergabe seinen alten, unveränderten Stand
- * nachsandte, gewann gegen den Abschluss des anderen Geräts.
+ * Anlass: Nr. 563 — hübe jeder Sendeversuch den Zähler, ein Handy, das
+ * nach einer Übergabe seinen alten, unveränderten Stand nachsandte, gewann
+ * gegen den Abschluss des anderen Geräts.
  *
  * WAS HIER GEMESSEN WIRD, an Puffer, Sendekörper und Sender zusammen, mit
  * echtem SQLite und der echten Zählerdatei:
@@ -387,9 +387,8 @@ class EinsatzzaehlerTest {
         assertFalse(JSONObject(String(dritte, Charsets.UTF_8)).getBoolean("schluss"))
 
         /* Der Abschluss, in derselben Sekunde: + 1. Davor ein Punkt, wie er
-         * im Dienst fällt — er kostet kein z. (Bis F-KA-117 brauchte dieser
-         * Fall den Punkt, sonst ging der Abschluss nicht hinaus; das misst
-         * jetzt `SenderTest.einAbschlussOhneNeuenPunktGehtHinaus`.) */
+         * im Dienst fällt — er kostet kein z. ( das misst jetzt
+         * `SenderTest.einAbschlussOhneNeuenPunktGehtHinaus`.) */
         jetzt = T0 + 1000
         puffer.punktAnhaengen(id, Rohpunkt(47.57, 10.71, 801.0, jetzt))
         assertEquals("ein Punkt kostet kein z", T0 + 1000, z(id))
@@ -507,11 +506,11 @@ class EinsatzzaehlerTest {
     }
 
     /**
-     * Ohne `huelle: 2` geht seit Android 0.27.0 nichts hinaus (KA-21) — und
-     * weil nichts verschlossen wird, vergibt der Sender auch keinen Zähler.
-     * Ersetzt `fassung1VergibtNichtsBeimSenden`: Bis 0.26.0 ging hier eine
-     * Hülle der Fassung 1 hinaus, die keinen Zähler kennt; die Lage gibt es
-     * nicht mehr, wohl aber die Zusage, dass ohne Hülle kein `z` entsteht.
+     * Ohne `huelle: 2` geht nichts hinaus — und weil nichts verschlossen
+     * wird, vergibt der Sender auch keinen Zähler. Ersetzt
+     * `fassung1VergibtNichtsBeimSenden`: Bis 0.26.0 ging hier eine Hülle
+     * der Fassung 1 hinaus, die keinen Zähler kennt; die Lage gibt es nicht
+     * mehr, wohl aber die Zusage, dass ohne Hülle kein `z` entsteht.
      */
     @Test fun ohneHuelle2VergibtNichtsUndSendetNichts() {
         val server = PruefServer().also { offen += it }

@@ -62,14 +62,14 @@ if (!is_file($serverPfad . '/db.php')) {
 }
 require_once $serverPfad . '/db.php';
 require_once $serverPfad . '/geraete_lib.php';
-/* DIE LOGIK STECKT SEIT WEB 20.15.0 IN DER BIBLIOTHEK.
+/* DIE LOGIK STECKT IN DER BIBLIOTHEK.
  *
- * Sie stand bis dahin HIER, und das war die Grenze der Sache: Auf einem
- * Webspace ohne SSH gibt es diesen Weg nicht, und die betroffenen Geraete
- * holten ihre Angabe erst bei der naechsten Kopplung nach — also womoeglich
- * nie. Jetzt fuehrt derselbe Kern auch der Hintergrundjob `nachaufloesen`
- * aus, und dieses Skript bleibt, was es immer war: die VORSCHAU mit Namen
- * und Zeile, und der Weg fuer den, der lieber selbst zusieht. */
+ * HIER allein genuegt es nicht: Auf einem Webspace ohne SSH gibt es
+ * diesen Weg nicht, und die betroffenen Geraete holten ihre Angabe
+ * womoeglich nie nach. Denselben Kern fuehrt deshalb auch der
+ * Hintergrundjob `nachaufloesen` aus, und dieses Skript bleibt, was es
+ * immer war: die VORSCHAU mit Namen und Zeile, und der Weg fuer den, der
+ * lieber selbst zusieht. */
 require_once $serverPfad . '/geraetemodelle_lib.php';
 
 $pdo = db();

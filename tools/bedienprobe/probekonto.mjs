@@ -47,7 +47,7 @@ export function probekontoAnlegen(adresse, passwort, rolle, name = 'Bedienprobe'
     $pw = ${JSON.stringify(passwort)}; $salz = bin2hex(random_bytes(16)); $iter = KDF_ITER_ZIEL;
     /* Ab 1 200 000 Runden rechnet der Browser Ableitung 2 (Wurzel 32 Byte,
        Token per HKDF, crypto.js ABLEITUNG2_AB) — seit Web 25.0.0 ist das
-       das Ziel (KA-14). Mit Ableitung 1 passte das Token nicht mehr, und
+       das Ziel. Mit Ableitung 1 passte das Token nicht mehr, und
        jeder Weg blieb auf login.php stehen. */
     $tok = $iter >= 1200000
         ? bin2hex(hash_hkdf("sha256", hash_pbkdf2("sha256", $pw, hex2bin($salz), $iter, 32, true), 32, "nadoku-ableitung-2|token", ""))

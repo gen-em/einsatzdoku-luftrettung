@@ -165,7 +165,7 @@ pruefe(rw_oeffentlich_pruefen('kein Base64 !') !== null && rw_oeffentlich_pruefe
        'Unsinn in der Form des öffentlichen Teils: abgewiesen');
 
 /* ---- 4. Prüfregeln des Paars ------------------------------------------------- */
-echo "== A4. Prüfregeln (E-RW-05)\n";
+echo "== A4. Prüfregeln\n";
 pruefe((bool)preg_match(RW_OEFFENTLICH_RE, $pub) && strlen($pub) === 124,
        'RW_OEFFENTLICH_RE nimmt einen P-256-SPKI', strlen($pub) . ' Zeichen');
 $chiffre = base64_encode(random_bytes(160));
@@ -173,7 +173,7 @@ pruefe((bool)preg_match(RW_PRIVAT_RE, 'edk2:' . $chiffre), 'RW_PRIVAT_RE nimmt e
 pruefe(!preg_match(RW_PRIVAT_RE, 'edka2:01234567:' . $chiffre),
        'RW_PRIVAT_RE weist edka2: ab — der private Teil hängt nie am Server-Anteil');
 pruefe(!preg_match(RW_PRIVAT_RE, 'edk1:' . $chiffre) && !preg_match(RW_PRIVAT_RE, $chiffre),
-       'RW_PRIVAT_RE weist das alte Format ab (edk1:, ohne Kennung; seit Web 27.0.0, KA-07)');
+       'RW_PRIVAT_RE weist das alte Format ab (edk1:, ohne Kennung)');
 
 /* ---- 5. Statuszeile ---------------------------------------------------------- */
 echo "== A5. Statuszeile „Rückweg-Prüfung\" in drei Lagen\n";
@@ -257,10 +257,10 @@ try {
 } catch (PDOException $e) {
     $abbruch = 'wirft';
 }
-pruefe($abbruch === 'wirft', 'ein anderer Datenbankfehler bricht ab, statt als „spalten" zu gelten (F-P5c-166)', $abbruch);
+pruefe($abbruch === 'wirft', 'ein anderer Datenbankfehler bricht ab, statt als „spalten" zu gelten', $abbruch);
 
 /* ---- 8. Das Kontopaket trägt das Paar nicht ---------------------------------- */
-echo "== A8. Kontopaket und Freigabe ohne das Paar (E-RW-09)\n";
+echo "== A8. Kontopaket und Freigabe ohne das Paar\n";
 /* GEZÄHLT IN DEN ZEICHENKETTEN DES QUELLTEXTS, nicht in Kommentaren: Die
  * Spaltenlisten stehen als SQL in Zeichenketten, und ein Kommentar, der die
  * Spalten nennt, ist keine Spaltenliste. */

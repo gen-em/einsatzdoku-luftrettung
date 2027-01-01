@@ -5,13 +5,12 @@
  * Leseregeln für Spur und Einsatzhülle und rechnet Zusage und Vergleichswert
  * der Kopplung. Format und Prüfvektoren stehen im Kopf von
  * `tools/proben/huelle/referenz.py` und nur dort; die Hüllenprobe hält diese
- * Datei byte-gleich dagegen. Fassung 1 stand bis Web 26.x in crypto.js.
+ * Datei byte-gleich dagegen.
  *
- * WAS DAS PROBLEM WAR (Audit KA, F-KA-12, Nr. 563). Eine Hülle der Fassung 1
- * baut, wer den öffentlichen Kontoschlüssel kennt — der Server, jedes
- * gekoppelte Gerät. Die Zeiten standen relativ zu einem Klartextanker und
- * ließen sich verschieben; ein fehlendes Stück und eine ältere Einsatzhülle
- * fielen nicht auf.
+ * WAS DAS PROBLEM WAR. Eine Hülle der Fassung 1 baut, wer den öffentlichen
+ * Kontoschlüssel kennt — der Server, jedes gekoppelte Gerät. Die Zeiten
+ * standen relativ zu einem Klartextanker und ließen sich verschieben; ein
+ * fehlendes Stück und eine ältere Einsatzhülle fielen nicht auf.
  *
  * WAS FASSUNG 2 TUT.
  *
@@ -42,11 +41,10 @@
  *   Kopplung       laenge, zusage
  * Was aufgeht, trägt seinen ABSENDER: 'konto' oder die SID des Geräts (hex).
  *
- * NUR FASSUNG 2. Die Schreibwege schreiben sie seit Web 26.0.0; seit Web
- * 27.0.0 (KA-07) öffnet auch niemand mehr Fassung 1 (`ohne-herkunft`) — auf
- * keiner Anlage liegt noch eine (E-KA-104). Bis dahin hob der Anhebelauf sie
- * mit `spurUebernehmen()` und `einsatzUebernehmen()`; was er gehoben
- * hat, trägt weiter den Merker „übernommen“ und wird so angezeigt.
+ * NUR FASSUNG 2. Die Schreibwege schreiben sie; Fassung 1 öffnet niemand
+ * (`ohne-herkunft`) — auf keiner Anlage liegt noch eine. Was ein
+ * Anhebelauf aus Fassung 1 gehoben hat, trägt den Merker „übernommen“ und
+ * wird so angezeigt.
  *
  * Braucht: EdCrypto (crypto.js), EdInhalt (inhalt2.js). Legt `EdHuelle2` an.
  */
@@ -74,12 +72,12 @@ const EdHuelle2 = (() => {
     new Uint8Array(await crypto.subtle.digest('SHA-256', verbinde(...teile)));
   const bytes = h => (typeof h === 'string' ? T.fromB64(h) : h);
 
-  /* JE SEITE GEMERKT, NIE ABGELEGT (Nr. 569). Was sich je Absender nicht
-   * ändert, wird einmal gerechnet statt je Hülle — ein Export öffnet
-   * Tausende: die Kennung (`sidFach`), der importierte statische Schlüssel
-   * und Z_s (`zsFach`). Alle Fächer hängen am GANZEN öffentlichen Schlüssel
-   * (65 Byte, hex), nie an der Kennung oder an der Reihenfolge der Aufrufe:
-   * Ein Fach, das beim Wechsel des Absenders den alten Wert lieferte, ließe
+  /* JE SEITE GEMERKT, NIE ABGELEGT. Was sich je Absender nicht ändert, wird
+   * einmal gerechnet statt je Hülle — ein Export öffnet Tausende: die
+   * Kennung (`sidFach`), der importierte statische Schlüssel und Z_s
+   * (`zsFach`). Alle Fächer hängen am GANZEN öffentlichen Schlüssel (65
+   * Byte, hex), nie an der Kennung oder an der Reihenfolge der Aufrufe: Ein
+   * Fach, das beim Wechsel des Absenders den alten Wert lieferte, ließe
    * jede Hülle des zweiten mit `pruefwert` scheitern — die Hüllenprobe
    * öffnet deshalb Konto und Gerät im Wechsel. Sie leben im Speicher der
    * Seite und verschwinden mit ihr; in eine Ablage geht davon nichts. */
@@ -385,7 +383,7 @@ const EdHuelle2 = (() => {
       throw fehler('ohne-schluss');
     }
 
-    /* Entdoppeln wie bisher (ortsdaten.js): gepackte Stücke zuerst, dann
+    /* Entdoppeln wie in ortsdaten.js: gepackte Stücke zuerst, dann
      * Gerätestücke über der Marke. */
     const nach = new Map();
     let marke = 0;
@@ -400,15 +398,15 @@ const EdHuelle2 = (() => {
         if (x.von + i >= marke && !nach.has(x.von + i)) { nach.set(x.von + i, p); }
       });
     }
-    /* KEIN AUSBLENDEN HIER (06e, F-KA-130): Die Vermerke des Standbuchs
-       ERKLÄREN Lücken, sie blenden nichts aus. Ausblenden tut der Aufrufer
-       mit den Sperren des Klartexts, wie in Fassung 1 — sonst verlöre die
-       Sicherung (Aufruf ohne Sperren) jeden geschnittenen Punkt. */
+    /* KEIN AUSBLENDEN HIER: Die Vermerke des Standbuchs ERKLÄREN Lücken,
+       sie blenden nichts aus. Ausblenden tut der Aufrufer mit den Sperren
+       des Klartexts, wie in Fassung 1 — sonst verlöre die Sicherung
+       (Aufruf ohne Sperren) jeden geschnittenen Punkt. */
     const punkte = [...nach.entries()].sort((a, b) => a[0] - b[0])
       .map(([seq, p]) => ({ seq: seq, lat: p[0], lon: p[1], ele: p[2], ts: p[3] + versatz }));
     const herkunft = [...new Set(offen.map(x => x.absender))].sort();
-    /* `uebernommen`: wann das Konto Altdaten der Fassung 1 übernommen hat
-       (06e, E-KA-81) — der späteste Zeitpunkt an einem Stück, sonst null. */
+    /* `uebernommen`: wann das Konto Altdaten der Fassung 1 übernommen hat —
+       der späteste Zeitpunkt an einem Stück, sonst null. */
     const uebernommen = offen.reduce((m, x) => (x.uebernommen && x.uebernommen > (m || 0) ? x.uebernommen : m), null);
     return { punkte: punkte, befund: { herkunft: herkunft, schluss: schluss, gedeckt: ende,
                                        uebernommen: uebernommen } };
@@ -424,21 +422,21 @@ const EdHuelle2 = (() => {
    *           `u` (Vermerke [[z_v, sid, t], …] über verworfene Stände)
    * @returns {Promise<{inhalt: object, absender: string, befund: string[]}>}
    *
-   * DER HINWEIS (KA-09/-10, E-KA-70, -88). Zwischen zwei GERÄTEN ist ein
-   * kleinerer oder gleicher Zähler — oder einer, den ein Vermerk als
-   * verworfen führt — weder Annahme noch Abweisung: geworfen wird ein Fehler
-   * mit `grund` 'uhrzeit-pruefen', `hinweis` { art, z, absender, o,
-   * stand_absender, vermerk } und `inhalt` (das geöffnete Innere), NACH
-   * allen harten Prüfungen. Die Bestätigung ist dieser Hinweis selbst,
-   * zurückgegeben als `o.bestaetigt`: Sie gilt nur, wenn er dem Hinweis in
-   * jedem Feld gleicht, den die Hülle JETZT ergibt. Einen harten Grund hebt
-   * sie nicht auf. Die Tabelle steht im Kopf von `referenz.py`, „DER RÜCKWEG".
+   * DER HINWEIS. Zwischen zwei GERÄTEN ist ein kleinerer oder gleicher
+   * Zähler — oder einer, den ein Vermerk als verworfen führt — weder Annahme
+   * noch Abweisung: geworfen wird ein Fehler mit `grund` 'uhrzeit-pruefen',
+   * `hinweis` { art, z, absender, o, stand_absender, vermerk } und `inhalt`
+   * (das geöffnete Innere), NACH allen harten Prüfungen. Die Bestätigung ist
+   * dieser Hinweis selbst, zurückgegeben als `o.bestaetigt`: Sie gilt nur,
+   * wenn er dem Hinweis in jedem Feld gleicht, den die Hülle JETZT ergibt.
+   * Einen harten Grund hebt sie nicht auf. Die Tabelle steht im Kopf von
+   * `referenz.py`, „DER RÜCKWEG".
    *
-   * `befund` weist NICHT ab (KA-06f, E-KA-69): `offen-nach-schluss` heißt,
-   * die angenommene Hülle trägt `schluss: false`, obwohl zu diesem Einsatz
-   * schon eine abgeschlossene abgenommen war — gleich von welchem Absender
-   * (E-KA-76); `stand-uebernommen`: Der gezeigte Stand liegt bewusst unter
-   * einem verworfenen oder gleichauf. Referenz: `einsatz_befunde()`.
+   * `befund` weist NICHT ab: `offen-nach-schluss` heißt, die angenommene
+   * Hülle trägt `schluss: false`, obwohl zu diesem Einsatz schon eine
+   * abgeschlossene abgenommen war — gleich von welchem Absender;
+   * `stand-uebernommen`: Der gezeigte Stand liegt bewusst unter einem
+   * verworfenen oder gleichauf. Referenz: `einsatz_befunde()`.
    */
   async function einsatzLesen(ls, ref, huelle, startedTs, o) {
     o = o || {};
@@ -600,9 +598,9 @@ const EdHuelle2 = (() => {
 
   /* ---- Kopplung: Zusage und Vergleichswert ------------------------------
    *
-   * Der zweite Kanal für beide öffentlichen Schlüssel (F-KA-17): sechs
-   * Ziffern, die Gerät und Webseite zeigen. Kurz darf der Wert nur sein,
-   * weil sich das Gerät FESTLEGT (die Zusage), bevor es die Zufallszahl des
+   * Der zweite Kanal für beide öffentlichen Schlüssel: sechs Ziffern,
+   * die Gerät und Webseite zeigen. Kurz darf der Wert nur sein, weil
+   * sich das Gerät FESTLEGT (die Zusage), bevor es die Zufallszahl des
    * Browsers kennt — sonst rechnete, wer den Server beschreibt, in
    * Millisekunden ein Schlüsselpaar aus, dessen Wert passt.
    *

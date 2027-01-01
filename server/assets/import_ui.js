@@ -796,12 +796,12 @@
                 };
                 pat = await ortsdatenBauen(m, eintrag, pat, alt, kk);
                 keys = Object.keys(pat);
-                /* VERSCHLOSSEN WIRD BEIM SENDEN (KA-06b-3), über das
-                   Standbuch: Mit der Weiche an braucht der Block den nächsten
-                   Zähler und sein Blatt in derselben Anfrage, und beides
-                   gehört an den Zeitpunkt, an dem gesendet wird. Die Kennung
-                   ist die, unter der der Einsatz liegen wird — beim
-                   Überschreiben die des vorhandenen. */
+                /* VERSCHLOSSEN WIRD BEIM SENDEN, über das Standbuch: Mit der
+                   Weiche an braucht der Block den nächsten Zähler und sein
+                   Blatt in derselben Anfrage, und beides gehört an den
+                   Zeitpunkt, an dem gesendet wird. Die Kennung ist die,
+                   unter der der Einsatz liegen wird — beim Überschreiben die
+                   des vorhandenen. */
                 blob = keys.length ? { ref: alt ? alt.client_ref : eintrag.client_ref,
                                        klartext: JSON.stringify(pat) } : null;
 
@@ -927,9 +927,9 @@
     }
 
     /** Die Nutzlast senden: die geschützten Angaben jetzt verschließen
-     *  (`EdStandbuch.patSchreibenViele()`, KA-06b-3) und — nur mit der
-     *  Weiche an — die Blätter im Feld `blaetter` mitschicken. Mit der
-     *  Weiche aus geht dieselbe Anfrage wie bisher hinaus. */
+     *  (`EdStandbuch.patSchreibenViele()`) und — nur mit der Weiche an
+     *  — die Blätter im Feld `blaetter` mitschicken. Mit der Weiche
+     *  aus geht dieselbe Anfrage hinaus. */
     async function nutzlastSenden(n) {
         var ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
         var ziele = n.missions.filter(function (m) { return m._pat; });

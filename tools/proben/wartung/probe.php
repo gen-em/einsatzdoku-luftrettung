@@ -40,16 +40,15 @@ declare(strict_types=1);
  * Cookie. Das ist genau das, was der Server nach einer gelungenen Anmeldung
  * vorfindet.
  *
- * SEIT WEB 20.26.0 REICHT DAFUER `session_save_path()` NICHT MEHR.
- * Die Anwendung legt ihre Sitzungen selbst in
- * `server/.sitzungen/` ab — aber nur im Web-Lauf; auf der Kommandozeile
- * richtet `sitzung_ablage()` bewusst nichts ein, damit ein Cron-Nutzer das
- * Verzeichnis nicht mit fremdem Eigentuemer anlegt. Diese Probe LAEUFT auf
- * der Kommandozeile und spricht einen Server ueber HTTP an: Ohne den Griff
- * in `sitzung_ort()` schriebe sie in den Hosterpfad, waehrend der Server in
- * `.sitzungen/` sucht. Alle Sitzungsfaelle fielen dann um — mit „nicht
- * angemeldet", also aussehend wie ein Fehler der ANWENDUNG statt wie einer
- * der Probe.
+ * `session_save_path()` REICHT DAFUER NICHT. Die Anwendung legt ihre
+ * Sitzungen selbst in `server/.sitzungen/` ab — aber nur im Web-Lauf; auf
+ * der Kommandozeile richtet `sitzung_ablage()` bewusst nichts ein, damit
+ * ein Cron-Nutzer das Verzeichnis nicht mit fremdem Eigentuemer anlegt.
+ * Diese Probe LAEUFT auf der Kommandozeile und spricht einen Server ueber
+ * HTTP an: Ohne den Griff in `sitzung_ort()` schriebe sie in den
+ * Hosterpfad, waehrend der Server in `.sitzungen/` sucht. Alle
+ * Sitzungsfaelle fielen dann um — mit „nicht angemeldet", also aussehend
+ * wie ein Fehler der ANWENDUNG statt wie einer der Probe.
  *
  * DIE BETREIBERIN TRAEGT `totp_seit`.
  * Ohne Zweitfaktor fuehrte `auth_guard.php` sie auf `zweitfaktor.php` —
@@ -219,11 +218,11 @@ function sitzung_halb_anlegen(int $uid, string $email): string {
                                               'bis' => time() - 60, 'demo' => false]]);
 }
 
-/** Die Bindung je geschriebener Sitzung — Kennung → Cookiewert (seit Web
- *  21.7.0). Ohne sie beendet `auth_guard.php` jede
- *  Sitzung dieser Probe mit dem Grund `bindung`, bevor das Wartungstor
- *  gefragt ist, und `login.php` verwirft den halben Stand aus 12a nicht
- *  wegen der Frist, sondern wegen der Bindung. */
+/** Die Bindung je geschriebener Sitzung — Kennung → Cookiewert. Ohne
+ *  sie beendet `auth_guard.php` jede Sitzung dieser Probe mit dem Grund
+ *  `bindung`, bevor das Wartungstor gefragt ist, und `login.php`
+ *  verwirft den halben Stand aus 12a nicht wegen der Frist, sondern
+ *  wegen der Bindung. */
 $BINDUNGEN = [];
 
 /** Der Anhang an den `Cookie:`-Kopf: `; EDBIND=…`, wenn die Sitzung eine hat. */
@@ -455,7 +454,7 @@ $a6d = hole('betrieb_status.php', $sidAdmin);
 $a6e = hole('betrieb_statistik.php', $sidAdmin);
 pruefe($a6b['code'] === 200 && $a6c['code'] === 200
        && $a6d['code'] === 200 && $a6e['code'] === 200,
-       '6   ... und die vier anderen Betriebsseiten ebenso (F-S8-P-04)',
+       '6   ... und die vier anderen Betriebsseiten ebenso',
        'jobs ' . $a6b['code'] . ', server ' . $a6c['code']
        . ', status ' . $a6d['code'] . ', statistik ' . $a6e['code']);
 
@@ -468,7 +467,7 @@ pruefe($a6b['code'] === 200 && $a6c['code'] === 200
  * Wert hinter genau der Tuer, die man ohne ihn nicht mehr aufbekommt. */
 $a6f = hole('betrieb_schluesselblatt.php', $sidAdmin);
 pruefe($a6f['code'] === 200,
-       '6a  betrieb_schluesselblatt.php mit BetreiberIn-Sitzung -> 200 (S10/AP3)',
+       '6a  betrieb_schluesselblatt.php mit BetreiberIn-Sitzung -> 200',
        'HTTP ' . $a6f['code']);
 
 /* WER IN DER AUSNAHMELISTE STEHT, ZEIGT DEN BALKEN.
@@ -491,21 +490,22 @@ pruefe($ohneBalken === [],
 
 /* KOMPLETT-BACKUP UND BACKUP-ZIELE.
  *
- * Frueher antworteten beide im Wartungsmodus mit 503 — und die Seite
- * Updates bot, wenn der Torwaechter geschlossen hatte, einen Knopf zum
- * Komplett-Backup an, der genau dort hineinfuehrte. Gemessen wird hier, dass
- * beide antworten UND den Balken tragen: Ein Statuscode allein sagt nicht,
- * was die Seite zeigt (siehe oben). */
+ * Antworteten beide im Wartungsmodus mit 503, boete die Seite Updates bei
+ * geschlossenem Torwaechter einen Knopf zum Komplett-Backup an, der genau
+ * dort hineinfuehrt. Gemessen wird hier, dass beide antworten UND den
+ * Balken tragen: Ein Statuscode allein sagt nicht, was die Seite zeigt
+ * (siehe oben). */
 $a6g = hole('admin_komplettsicherung.php', $sidAdmin);
-/* SEIT WEB 24.7 IST „BACKUP-ZIELE" EINE KARTE (Konzept OF, E-OF-24, -45):
- * `admin_sicherungsziele.php` leitet bei GET auf die Servereinstellungen um
- * und muss das auch in der Wartung tun — nicht mit 503 stehen bleiben. */
+/* „BACKUP-ZIELE" IST EINE KARTE: `admin_sicherungsziele.php` leitet bei
+ * GET auf die Servereinstellungen um und muss das auch in der Wartung
+ * tun — nicht mit 503 stehen bleiben.
+ * */
 $a6h = hole('admin_sicherungsziele.php', $sidAdmin);
 $a6hZiel = preg_match('/^Location:\s*(\S+)/mi', (string)$a6h['kopf'], $mZ) ? $mZ[1] : '';
 pruefe($a6g['code'] === 200 && str_contains($a6g['rumpf'], 'Wartungsmodus seit')
        && str_contains($a6g['rumpf'], 'k-backup-ziele')
        && $a6h['code'] === 302 && str_starts_with($a6hZiel, 'betrieb_server.php'),
-       '6b  Komplett-Backup offen, mit Balken und Ziele-Karte; die Ziele-Seite leitet um (P5c/AP9, OF-06)',
+       '6b  Komplett-Backup offen, mit Balken und Ziele-Karte; die Ziele-Seite leitet um',
        'komplett ' . $a6g['code'] . ', ziele ' . $a6h['code'] . ' → ' . $a6hZiel);
 
 /* DAS SCHLUESSELBLATT TRAEGT IHN NICHT — UND ZWAR ABSICHTLICH.
@@ -535,9 +535,10 @@ pruefe($a7b['code'] === 302,
        '7   update.php (alte Adresse) leitet weiter statt 503', 'HTTP ' . $a7b['code']);
 
 require_once $wurzel . '/jobs_lib.php';
-/* SEIT KA-03 GEHASHT: Die Probe erzeugt sich beide Tokens selbst und legt die
+/* GEHASHT: Die Probe erzeugt sich beide Tokens selbst und legt die
  * gespeicherten Werte danach zurueck. Die Fehlversuche im Topf `pair` raeumt
- * der Block selbst weg, sonst sperrte der zehnte Lauf den eigenen Anschluss. */
+ * der Block selbst weg, sonst sperrte der zehnte Lauf den eigenen Anschluss.
+ * */
 $ketteVorher = app_state_lesen(KETTE_TOKEN_SCHLUESSEL);
 $jobVorher   = app_state_lesen(JOB_TOKEN_SCHLUESSEL);
 $pdo->exec("DELETE FROM rate_limits WHERE topf = 'pair'");
@@ -558,7 +559,7 @@ try {
     $a9a = hole('jobs.php', null, ['token' => $token, 'aktion' => 'zustand']);
     pruefe($a9a['code'] === 403 && app_state_lesen(KETTE_TOKEN_SCHLUESSEL) === null,
            '9a  ohne Kettentoken: das Job-Token oeffnet keine Aktion, und es wird nichts '
-           . 'uebernommen (seit KA-03 kein Uebergang mehr)', 'HTTP ' . $a9a['code']);
+           . 'uebernommen', 'HTTP ' . $a9a['code']);
 
     $a9b = hole('jobs.php?token=' . urlencode($token) . '&aktion=zustand');
     pruefe($a9b['code'] === 405 && ($a9b['daten']['error'] ?? '') === 'method',
@@ -585,7 +586,7 @@ try {
            '9f  Token in der Adresse, Aktion im Rumpf -> 403 token (genau das Protokollleck)',
            'HTTP ' . $a9f['code']);
 
-    /* 9g  GEHASHT GESPEICHERT (KA-03, F-KA-19): Keiner der beiden
+    /* 9g  GEHASHT GESPEICHERT: Keiner der beiden
      * Klartextwerte steht in `app_state`. */
     $roh = (string)$pdo->query("SELECT GROUP_CONCAT(v) FROM app_state WHERE k IN ('jobs_token','kette_token')")
                        ->fetchColumn();
@@ -645,7 +646,7 @@ pruefe($a11['code'] !== 503, '11  wiederherstellen.php mit Admin-Sitzung: nicht 
  * wie sie ankommt; und mit dem Formular, das sie braucht. */
 $a11a = hole('zweitfaktor_notweg.php');
 pruefe($a11a['code'] === 200 && str_contains($a11a['rumpf'], 'id="notwegform"'),
-       '11a zweitfaktor_notweg.php ohne Sitzung: 200 mit Formular (SR-04)',
+       '11a zweitfaktor_notweg.php ohne Sitzung: 200 mit Formular',
        'HTTP ' . $a11a['code']);
 
 $a12 = hole('assets/style.css');
@@ -712,7 +713,7 @@ pruefe($quellBloecke !== [] && $gefunden === count($quellBloecke)
        . 'stehen so in der Auslieferung (abgelaufene halbe Anmeldung, HTTP '
        . $a10h['code'] . '); ohne Sitzung ' . count($ohneSummen) . ' Bloecke, '
        . $fremd . ' davon fremd — sonst ginge die Integritaetswache '
-       . 'bei jedem Update rot (Nr. 140)');
+       . 'bei jedem Update rot');
 
 /* ======================================================================
  * Teil 3 — Schalten, kaputter Inhalt, Antwortzeit
@@ -780,11 +781,11 @@ pruefe($rc === 0 && count($aus) > 3,
 /* Die Ausnahmeliste wird gegen die Entscheidung gezaehlt, nicht gegen sich
  * selbst: Wer eine Datei aus der Liste herausnimmt, soll hier scheitern und
  * nicht erst auf dem Produktivserver. */
-/* `auth_salt.php` steht in der Liste:
- * `login.php` stand schon in der Liste, war ohne diesen Nebenaufruf aber
- * nicht benutzbar — der Browser holt dort Salt und Rundenzahlen und leitet
- * ohne sie kein Token ab. Erwartung 10 meldete trotzdem gruen, weil sie das
- * Formular sah und nicht seinen Weg; Erwartung 10a misst ihn seither. */
+/* `auth_salt.php` steht in der Liste: `login.php` stand schon in der
+ * Liste, war ohne diesen Nebenaufruf aber nicht benutzbar — der Browser
+ * holt dort Salt und Rundenzahlen und leitet ohne sie kein Token ab.
+ * Erwartung 10 allein genuegt nicht, weil sie das Formular sieht und nicht
+ * seinen Weg; den misst Erwartung 10a. */
 /* `betrieb_schluesselblatt.php` steht in der Liste.
  * Die Begruendung steht bei Erwartung 6a: Wer den Server-Anteil vom Blatt
  * abliest, tut das in einer Wartungslage — die Seite hinter der Sperre waere
@@ -804,7 +805,7 @@ sort($sollAusnahmen);
 $istAusnahmen = WARTUNG_AUSNAHMEN;
 sort($istAusnahmen);
 pruefe($istAusnahmen === $sollAusnahmen,
-       '17  Ausnahmeliste ist genau die aus E-S5W-04 + S8/AP2 + S8/AP4 + Nr. 171 + S10 + P5a/AP8 + P5c/AP9 + SR-07 + SR-04',
+       '17  Ausnahmeliste ist genau die vereinbarte',
        implode(', ', $istAusnahmen));
 
 /* Die Regel am Code: login.php muss `role` lesen und im Wartungsmodus fuer
@@ -812,10 +813,9 @@ pruefe($istAusnahmen === $sollAusnahmen,
  * erreichbar (das Token entsteht im Browser per PBKDF2), also wird die
  * Stelle gelesen — mit Nennung dessen, was gelesen wurde. */
 $loginQuelle = (string)file_get_contents($wurzel . '/login.php');
-/* DIE NUTZERABFRAGE STEHT SEIT WEB 23.6.6 IN `anmelde_konto()` (db.php),
- * gemeinsam fuer Anmeldung und Notzugang (Nr. 358, E-BR5-07). Gelesen wird
- * deshalb der Rumpf dieser Funktion, und dazu, dass login.php sie ruft —
- * bis dahin stand die Spaltenliste in login.php selbst (F-BR5-29). */
+/* DIE NUTZERABFRAGE STEHT IN `anmelde_konto()` (db.php), gemeinsam fuer
+ * Anmeldung und Notzugang. Gelesen wird deshalb der Rumpf dieser
+ * Funktion, und dazu, dass login.php sie ruft. */
 $dbQuelle = (string)file_get_contents($wurzel . '/db.php');
 $kontoRumpf = preg_match('/\nfunction anmelde_konto\(.*?\n}\n/s', $dbQuelle, $t) ? $t[0] : '';
 pruefe(str_contains($kontoRumpf, 'kdf_iter, logo_wahl, role')
@@ -932,10 +932,10 @@ pruefe(str_contains($seite['rumpf'], 'liefern ihre Daten danach')
 
 /* 19a  DER RUECKWEG.
  *
- * Bis dahin trug die Seite NULL Verweise — gemessen am gerenderten Markup —,
- * und der einzige Weg zurueck war, `betrieb_updates.php` von Hand zu tippen.
- * Das Handbuch (12.3) beschrieb den Weg trotzdem. Faellig geworden ist der
- * Punkt erst, als die Anmeldung im Wartungsmodus ging: Vorher kam man gar nicht erst so weit, weil sich
+ * Die Seite braucht einen Verweis zurueck, sonst bliebe nur,
+ * `betrieb_updates.php` von Hand zu tippen. Das Handbuch (12.3) beschrieb
+ * den Weg trotzdem. Faellig geworden ist der Punkt erst, als die Anmeldung
+ * im Wartungsmodus ging: Vorher kam man gar nicht erst so weit, weil sich
  * das Anmeldeformular nicht abschicken liess. */
 pruefe(str_contains($seite['rumpf'], 'href="betrieb_updates.php"')
        && str_contains($seite['rumpf'], 'Zur Verwaltung'),
@@ -948,11 +948,10 @@ pruefe(str_contains($loginQuelle, 'wartung_antwort_seite(false);')
        '19a ... und login.php zeigt sie ohne ihn (Rolle bekannt, reicht nicht)');
 
 /* Das Logo der Wartungsseite (statt logo_stamm(), das die Datenbank
- * braucht). Bis Schritt 26 warf die Seite eine Muenze, und hier stand
- * „zwanzig Aufrufe zeigen beide Logos". Seither ist es fest der
- * Hubschrauber: Die Produktmarke darf nicht je Seitenaufruf wechseln
- * (Branding-Repo, Produktmarken.md, Regel 9). Zehn Aufrufe muessen also
- * genau EIN Logo zeigen, und zwar dieses. */
+ * braucht). Das Logo ist fest der Hubschrauber: Die Produktmarke darf
+ * nicht je Seitenaufruf wechseln (Branding-Repo, Produktmarken.md,
+ * Regel 9). Zehn Aufrufe muessen also genau EIN Logo zeigen, und zwar
+ * dieses. */
 $logos = [];
 for ($i = 0; $i < 10; $i++) {
     if (preg_match('/images\/(nadoku-[a-z]+-farbig)\.svg/', hole('index.php')['rumpf'], $m)) {
@@ -988,7 +987,7 @@ pruefe(array_keys($logos) === ['nadoku-hubschrauber-farbig'],
  * und sie bleibt stehen. Das ist kein Versehen: Ein Update laeuft nun einmal
  * in der Wartung, und beide Seiten stehen in WARTUNG_AUSNAHMEN (Erwartung 6).
  * ====================================================================== */
-echo "\n  Teil 6 — Migrationen: eine Zaehlweise (Nr. 149)\n";
+echo "\n  Teil 6 — Migrationen: eine Zaehlweise\n";
 
 require_once $wurzel . '/migration_lib.php';
 
@@ -1112,7 +1111,7 @@ if ($bereit) {
  * `migrationen_tor_zuruecksetzen()` — der Aufruf, den
  * `wiederherstellen.php` jetzt macht — ihn wieder sehend macht.
  * ====================================================================== */
-echo "\n  Teil 7 — der Torwaechter (E-P5a-20, Nr. 54)\n";
+echo "\n  Teil 7 — der Torwaechter\n";
 
 $torBereit = $bereit && $kandidat !== null && $migAlt !== null;
 $torWeg    = null;   // Kennung, die dieser Teil aus dem Register genommen hat
@@ -1242,7 +1241,7 @@ pruefe(wartung_aktiv() && $r35['code'] === 503,
 clearstatcache();
 pruefe(!is_file(WARTUNG_DATEI_ALT) && is_file(WARTUNG_DATEI)
        && str_contains((string)@file_get_contents(WARTUNG_DATEI), 'alte Fassung'),
-       '35  ... und die erste Anfrage zieht sie nach .zustand/ um, mit ihrem Inhalt (F-R17-72)',
+       '35  ... und die erste Anfrage zieht sie nach .zustand/ um, mit ihrem Inhalt',
        (is_file(WARTUNG_DATEI_ALT) ? 'alte liegt noch' : 'alte weg') . ', '
        . (is_file(WARTUNG_DATEI) ? 'neue da' : 'neue fehlt'));
 pruefe(wartung_ausschalten() && !is_file(WARTUNG_DATEI_ALT) && !wartung_aktiv(),

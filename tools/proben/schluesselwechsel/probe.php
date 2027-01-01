@@ -57,15 +57,14 @@ declare(strict_types=1);
  *      NutzerIn im Browser und hat kein Adminkonto — die Sitzung einer
  *      BetreiberIn hat diese Probe ohnehin.)
  *   8. DER RÜCKWEG B → A — mit demselben Job. Er ist kein Aufräumen, sondern
- *      der zweite Wechsel: Der erste hat auch die Geheimnisse der Anlage selbst
- *      umgehüllt (die Zweitfaktoren der Prüfkonten), und ohne ihn wären sie
- *      nach dem Zurücklegen von `config.php` unlesbar. Er steht von Hand in
- *      `config.php` (A neu, B bisher) und misst damit den Beginn, den der Job
- *      einem solchen Wechsel gibt. Gezählt wird, dass danach jedes
+ *      der zweite Wechsel: Der erste hat auch die Geheimnisse der Anlage
+ *      selbst umgehüllt (die Zweitfaktoren der Prüfkonten), und ohne ihn
+ *      wären sie nach dem Zurücklegen von `config.php` unlesbar. Er steht von
+ *      Hand in `config.php` (A neu, B bisher) und misst damit den Beginn, den
+ *      der Job einem solchen Wechsel gibt. Gezählt wird, dass danach jedes
  *      Stück der Anlage mit A öffnet. WIRD ER NICHT FERTIG, LEGT ER NICHTS
- *      ZURÜCK: A und B bleiben in `config.php`, die
- *      Stand-Datei bleibt, und ein zweites `--zurueck` macht weiter. Bis Web
- *      21.12.0 warf er B in diesem Fall weg. Als B gilt nur ein Wert, der
+ *      ZURÜCK: A und B bleiben in `config.php`, die Stand-Datei bleibt, und
+ *      ein zweites `--zurueck` macht weiter. Als B gilt nur ein Wert, der
  *      nicht A ist.
  *
  * DIE JOBS STEHEN WÄHREND DER PROBE STILL (`jobs_pause()`). Sonst trüge
@@ -119,8 +118,8 @@ require_once $srv . '/einstieg_lib.php';
 require_once $srv . '/mail_lib.php';
 require_once $wurzel . '/tools/sandbox/konfig_stellen.php';
 /* Die BetreiberInnen, die Post bekommen KOENNEN — Konten der Anlage unter
- * `.invalid` & Co. (`admin@example.invalid`) reiht `mail_einreihen()` seit
- * Nr. 450 nicht mehr ein. */
+ * `.invalid` & Co. (`admin@example.invalid`) reiht `mail_einreihen()`
+ * nicht ein. */
 function swp_erreichbar(): int
 {
     require_once __DIR__ . '/../../../server/mail_lib.php';
@@ -273,12 +272,12 @@ function rueckweg(array $s): array
                 'unter_b' => null, 'hand' => null];
     $a = strtolower((string)$s['a_hex']);
     $b = isset($s['b_hex']) ? strtolower((string)$s['b_hex']) : null;
-    /* A IST NIE B. Kam beim Wettlauf keines der
-     * Kinder durch, stand bis dahin A als `b_hex` in der Datei — der Rückweg
-     * schrieb A und A, die Lage hieß `bereit`, der Job tat nichts, und jedes
-     * `--zurueck` endete „nicht fertig". Wechselte der Hauptlauf danach selbst,
-     * stand sein B' nirgends sonst und wurde überschrieben. Jetzt nimmt der
-     * Rückweg B dann aus config.php, wie nach dem Bedienweg. */
+    /* A IST NIE B. Kommt beim Wettlauf keines der Kinder durch, darf A nicht
+     * als `b_hex` in der Datei stehen — der Rückweg schriebe A und A, die
+     * Lage hieße `bereit`, der Job täte nichts, und jedes `--zurueck` endete
+     * „nicht fertig". Wechselte der Hauptlauf danach selbst, stand sein B'
+     * nirgends sonst und wurde überschrieben. Deshalb nimmt der Rückweg B
+     * dann aus config.php, wie nach dem Bedienweg. */
     if ($b === $a) { $b = null; }
     /* WOHER B, WENN DER STAND ES NICHT KENNT: Nach dem Bedienweg hat der
      * Browser gewechselt. Dann ist B, was in config.php neben A steht — als
@@ -392,12 +391,12 @@ function rueckweg(array $s): array
         $bericht['umgehuellt'] = (int)($z['umgehuellt'] ?? 0);
         if (($z['phase'] ?? '') !== 'fertig' || (array)($z['fehler'] ?? []) !== []
             || $bericht['fehler'] !== null) {
-            /* NICHT FERTIG: NICHTS ZURÜCKLEGEN. Bis Web
-             * 21.12.0 legte der Rückweg config.php hier trotzdem zurück und
-             * löschte die Stand-Datei — B stand danach nirgends mehr, und was
-             * noch unter B lag, war ohne Rückweg. Jetzt bleiben A und B in
-             * config.php, die Datei bleibt, und ein zweites --zurueck macht
-             * weiter. Gezählt wird, was noch unter B liegt. */
+            /* NICHT FERTIG: NICHTS ZURÜCKLEGEN. Der Rückweg darf config.php
+             * hier nicht zurücklegen und die Stand-Datei löschen — B stünde
+             * danach nirgends mehr, und was noch unter B liegt, wäre ohne
+             * Rückweg. Deshalb bleiben A und B in config.php, die Datei
+             * bleibt, und ein zweites --zurueck macht weiter. Gezählt wird,
+             * was noch unter B liegt. */
             $unterB = 0;
             foreach (SW_ZWECKE as $zw) {
                 foreach (sw_stuecke($zw) as $st) {
@@ -570,7 +569,7 @@ echo "Schlüsselwechselprobe gegen $basis — Schlüssel A $Akenn, "
 
 try {
     /* ---- 1. Inventar aus den Aufrufern -------------------------------------- */
-    teil('1. Inventar aus den Aufrufern (F-SR-01)');
+    teil('1. Inventar aus den Aufrufern');
     $orte = [];
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($srv, FilesystemIterator::SKIP_DOTS));
     foreach ($it as $f) {
@@ -688,9 +687,9 @@ try {
     $archivAlt = protokoll_archiv_name($archivVon, $Akenn);
     @mkdir(protokoll_archiv_wurzel(), 0770, true);
     $archivTeil = str_repeat("{\"art\":\"probe\"}\n", 300);
-    /* `zeilen` und `gekuerzt` LEER UND ALS OBJEKT, wie der Archivjob sie
-     * schreibt (Backup-Format 7.1) — das Umhüllen machte daraus bis Web
-     * 21.12.0 `[]`. */
+    /* `zeilen` und `gekuerzt` LEER UND ALS OBJEKT, wie der Archivjob
+     * sie schreibt (Backup-Format 7.1), auch nach dem Umhüllen, nicht
+     * als `[]`. */
     $manifestA = ['format' => 'nadoku-protokollarchiv', 'fassung' => 1, 'von' => $archivVon,
                   'bis' => $archivVon, 'kennung' => $Akenn, 'teile' => ['probe.jsonl'],
                   'zeilen' => new stdClass(), 'gekuerzt' => new stdClass()];
@@ -739,8 +738,8 @@ try {
         'Block ' . (int)$kz['siegel_i']);
     /* Das Konto für die Seitenabrufe — VOR dem Zählen der Empfängerinnen,
      * denn es ist selbst eine BetreiberIn mit Passwort. */
-    /* NICHT UNTER `.invalid` (seit Nr. 450): Die Mails an jede BetreiberIn
-     * sollen gezaehlt werden, und `mail_einreihen()` reiht reservierte
+    /* NICHT UNTER `.invalid`: Die Mails an jede BetreiberIn sollen
+     * gezaehlt werden, und `mail_einreihen()` reiht reservierte
      * Domains nicht mehr ein. Nach draussen geht trotzdem nichts — der
      * Mailserver der oertlichen Anlage ist 127.0.0.1. */
     $bid = $konto('schluesselwechselprobe-betrieb@probe.pruefung', 'betreiberin');
@@ -761,7 +760,7 @@ try {
     [$ok, $was] = serverschluessel_wechseln(false);
     pruefe(!$ok && str_contains($was, 'bestätigen') && konfig('server_key_alt', null) === null
         && strtolower((string)konfig('server_key', '')) === $A,
-        'ohne Haken: abgewiesen, config.php unverändert (E-SR-63)', $was);
+        'ohne Haken: abgewiesen, config.php unverändert', $was);
     if (anteil_zustand(true)['stand'] === 'bereit') {
         /* OHNE `konfig_stellen()`: Dessen Abbruchsicherung
          * legt beim Ende des Prozesses den Text von HIER zurück — nach einem
@@ -777,9 +776,9 @@ try {
         }
         config_gemerktes_verwerfen();
         pruefe(!$ok && str_contains($was, 'Server-Anteils') && konfig('server_key_alt', null) === null,
-            'neben einer Anteil-Rotation: abgewiesen (E-SR-60)', $was);
+            'neben einer Anteil-Rotation: abgewiesen', $was);
     } else {
-        pruefe(false, 'neben einer Anteil-Rotation: abgewiesen (E-SR-60)',
+        pruefe(false, 'neben einer Anteil-Rotation: abgewiesen',
             'nicht gemessen — die Anlage hat keinen Server-Anteil (Lage „' . anteil_zustand()['stand'] . '")');
     }
 
@@ -798,7 +797,7 @@ try {
     }
     pruefe(!$okS && str_contains($wasS, 'seit ') && str_contains($wasS, 'spätestens')
         && hash_file('sha256', $pfadKonfig) === $vorSperre,
-        'eine stehende Sperre: abgewiesen mit „seit" und „spätestens … frei", config.php unverändert (F-SR-86)',
+        'eine stehende Sperre: abgewiesen mit „seit" und „spätestens … frei", config.php unverändert',
         $wasS);
 
     /* DIE RÜCKNAHME EINES HALBEN GRIFFS: Steht in `server_key`
@@ -825,7 +824,7 @@ try {
     pruefe(str_contains($wasR1, 'dazwischen') && $altR1 === $A
         && $wasR2 === 'eigen' && konfig('server_key_alt', null) === null
         && strtolower((string)konfig('server_key', '')) === $A,
-        'Rücknahme eines halben Griffs: ein fremder server_key lässt server_key_alt stehen, der eigene halbe geht (F-SR-86)',
+        'Rücknahme eines halben Griffs: ein fremder server_key lässt server_key_alt stehen, der eigene halbe geht',
         mb_substr($wasR1, 0, 60));
 
     /* EIN `server_key_alt` GLEICH DEM HEUTIGEN — so bleibt ein Wechsel
@@ -834,7 +833,7 @@ try {
     konfig_stellen_schreiben($pfadKonfig, array_merge(konfig_stellen_lesen($pfadKonfig), ['server_key_alt' => $A]));
     $zw = serverschluessel_zustand(true);
     pruefe($zw['stand'] === 'bereit' && $zw['kennung_alt'] === null && $zw['kennung'] === $Akenn,
-        'server_key_alt = server_key: Lage bereit, kein Wechsel mit sich selbst (F-SR-78)', $zw['stand']);
+        'server_key_alt = server_key: Lage bereit, kein Wechsel mit sich selbst', $zw['stand']);
     /* … und keine zweite Kachel mit derselben Kennung auf dem Blatt.
      * Die Sitzung dient auch Teil 4. OPcache
      * sieht die neue config.php erst nach revalidate_freq. */
@@ -845,23 +844,23 @@ try {
     $kachelW = preg_match_all('/class="blatt-kachel-name">([^<]+)</', $blattW['rumpf'], $m) ? $m[1] : [];
     pruefe($blattW['code'] === 200 && in_array('Serverschlüssel', $kachelW, true)
         && !in_array('Serverschlüssel (bisheriger)', $kachelW, true),
-        'Blatt bei server_key_alt = server_key: keine Kachel „bisheriger" (F-SR-86)',
+        'Blatt bei server_key_alt = server_key: keine Kachel „bisheriger"',
         "HTTP {$blattW['code']}: " . implode(' | ', $kachelW));
 
     /* ---- 4. Der Wechsel A → B ------------------------------------------------ */
     teil('4. Der Wechsel A → B — zweimal gleichzeitig');
     $betreiberinnen = swp_erreichbar();
-    /* ZWEI PROZESSE, EIN STARTSCHUSS. Lief
-     * der Wechsel ohne Sperre, überschriebe je nach Verschränkung der zweite
-     * den frisch gewürfelten Schlüssel des ersten. Jetzt hält jeder die
-     * Sperre der Jobzeile: genau einer kommt durch, der andere wartet und
-     * hört „gleich noch einmal" oder „läuft bereits". JEDER HAT config.php
-     * VOR DEM STARTSCHUSS GELESEN — wie eine Seite, die beim Aufruf schon
+    /* ZWEI PROZESSE, EIN STARTSCHUSS. Lief der Wechsel ohne Sperre,
+     * überschriebe je nach Verschränkung der zweite den frisch gewürfelten
+     * Schlüssel des ersten. Deshalb hält jeder die Sperre der Jobzeile:
+     * genau einer kommt durch, der andere wartet und hört „gleich noch
+     * einmal" oder „läuft bereits". JEDER HAT config.php VOR DEM
+     * STARTSCHUSS GELESEN — wie eine Seite, die beim Aufruf schon
      * angemeldet prüft. Ohne das läse der zweite meist frisch, und der Fall
-     * eines Prozesses mit gemerktem Stand käme nicht vor; die
-     * Gegenprobe ohne Sperre blieb so grün. Sicher für die Anlage:
-     * Kein Häppchen läuft (die Jobs stehen still), unter B liegt also noch
-     * nichts, und A steht in der Stand-Datei. */
+     * eines Prozesses mit gemerktem Stand käme nicht vor; die Gegenprobe
+     * ohne Sperre blieb so grün. Sicher für die Anlage: Kein Häppchen läuft
+     * (die Jobs stehen still), unter B liegt also noch nichts, und A steht
+     * in der Stand-Datei. */
     $kindSkript = sys_get_temp_dir() . '/swp-kind-' . bin2hex(random_bytes(4)) . '.php';
     file_put_contents($kindSkript, '<?php' . "\n" . 'declare(strict_types=1);
 $w = $argv[1]; $start = (float)$argv[2];
@@ -917,20 +916,20 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     pruefe(!$ok3 && str_contains($was3, 'bereits') && hash_file('sha256', $pfadKonfig) === $vorDritt,
         'ein weiterer Wechsel während des Wechsels: abgewiesen, config.php unverändert', $was3);
     pruefe(app_state_lesen(BLATT_BESTAETIGT_K) === null && blatt_neu_weil() === 'serverschluessel',
-        'Blatt-Marke gelöscht, Grund „serverschluessel" (Nr. 233, E-SR-11)');
+        'Blatt-Marke gelöscht, Grund „serverschluessel"');
     $prot = static fn(string $art): int => (int)$pdo->query("SELECT COUNT(*) FROM protokoll_ereignisse
         WHERE id > {$stand['max_prot']} AND art = '$art'")->fetchColumn();
     $post = static fn(): int => (int)$pdo->query("SELECT COUNT(*) FROM mail_warteschlange
         WHERE id > {$stand['max_mail']} AND schluessel = 'serverschluessel_gewechselt'")->fetchColumn();
     pruefe($prot('serverschluessel_gewechselt') === 1, 'Protokoll: serverschluessel_gewechselt, einmal');
-    /* OHNE SMTP NICHT GEMESSEN — und damit rot. Bis Web
-     * 21.12.0 hieß es dann „ok": eine grüne Zahl ohne Gegenstand. */
+    /* OHNE SMTP NICHT GEMESSEN — und damit rot. „ok" waere hier eine
+     * grüne Zahl ohne Gegenstand. */
     pruefe(smtp_eingerichtet() && $post() === $betreiberinnen,
-        'Mail an jede BetreiberIn mit Passwort (E-SR-62)',
+        'Mail an jede BetreiberIn mit Passwort',
         smtp_eingerichtet() ? $post() . " von $betreiberinnen" : 'nicht gemessen — SMTP nicht eingerichtet');
     [$ok, $was] = anteil_wechseln();
     pruefe(!$ok && str_contains($was, 'Serverschlüssels') && anteil_zustand(true)['stand'] !== 'rotation',
-        'Anteil wechseln während des Wechsels: abgewiesen (E-SR-60)', $was);
+        'Anteil wechseln während des Wechsels: abgewiesen', $was);
     [$ok, $was] = serverschluessel_alt_entfernen();
     pruefe(!$ok && substr_count($was, '.') >= 3 && str_contains($was, 'umgehüllt')
         && str_contains($was, 'Komplett-Stand') && str_contains($was, 'Rückfrage')
@@ -951,7 +950,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     $sollK = ['Serverschlüssel', 'Serverschlüssel (bisheriger)'];
     if (anteil_zustand()['kennung'] !== null) { $sollK[] = 'Server-Anteil'; }
     pruefe($blatt['code'] === 200 && $kachel === $sollK && str_contains($blatt['rumpf'], 'NICHT vernichten'),
-        'Blatt während des Wechsels: ' . count($sollK) . ' Kacheln, der bisherige mit dem Satz aus E-SR-10',
+        'Blatt während des Wechsels: ' . count($sollK) . ' Kacheln, der bisherige mit seinem Satz',
         "HTTP {$blatt['code']}: " . implode(' | ', $kachel));
     $karte = hole('betrieb_server.php', $sitz);
     pruefe($karte['code'] === 200 && str_contains($karte['rumpf'], 'Wechsel läuft: neu ' . $Bkenn)
@@ -1021,7 +1020,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     $bed = sw_bedingungen();
     pruefe(($e['fehler'] ?? null) === null && $wartet !== null && $wartet > time() + 500
         && !$bed['inventar'] && str_contains(implode(' ', $bed['fehlt']), 'beginnt um'),
-        'umgehüllt — der Nachweis wartet die Frist ab (E-SR-73), Bedingung 1 zu',
+        'umgehüllt — der Nachweis wartet die Frist ab, Bedingung 1 zu',
         'Phase ' . ($zz['phase'] ?? '?') . ', wartet bis ' . ($wartet !== null ? gmdate('H:i:s', $wartet) : '—')
         . ($e['fehler'] ?? ''));
     $sysZeilen = static fn(): int => (int)$pdo->query("SELECT COUNT(*) FROM protokoll_ereignisse
@@ -1029,13 +1028,13 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     pruefe(in_array($begleitName, $fehlerNamen, true)
         && $mit((string)file_get_contents(edbak_ordner($kennung) . '/konto.json'), edbak_begleit_zweck($kennung)) === 'alt'
         && str_contains(implode(' ', $bed['fehlt']), 'ließen sich nicht umhüllen') && $sysZeilen() === 2,
-        'ein Stück, das wirft: genannt, liegt noch unter A, einmal im Reiter System (F-SR-81)',
+        'ein Stück, das wirft: genannt, liegt noch unter A, einmal im Reiter System',
         implode(' · ', $fehlerNamen) . ' · System ' . $sysZeilen());
     pruefe(in_array($archivDrittName, $fehlerNamen, true)
         && !in_array($archivDrittName, (array)($zz['verloren'] ?? []), true)
         && is_file(protokoll_archiv_wurzel() . '/' . $archivDritt),
         'ein Archiv, das sich nicht in den Arbeitsordner schreiben lässt: in der Fehlerliste, '
-        . 'nicht „mit keinem der beiden" (F-SR-85)',
+        . 'nicht „mit keinem der beiden"',
         'Fehler ' . count($fehlerNamen) . ', verloren: ' . implode(' · ', (array)($zz['verloren'] ?? [])));
     $karte = hole('betrieb_server.php', $sitz);
     pruefe($karte['code'] === 200 && str_contains($karte['rumpf'], 'Nachweis ab')
@@ -1067,7 +1066,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
         . ', Nachweis ' . json_encode($zz['zahlen'] ?? []) . ($e['fehler'] ?? ''));
     pruefe($prot('serverschluessel_umgehuellt') === 1, 'Protokoll: serverschluessel_umgehuellt, einmal');
     pruefe(($zz['komplett_auftrag'] ?? null) === 'vorgemerkt' && (komp_zustand()['stand'] ?? null) === 'dump',
-        'nach dem Nachweis ist ein Komplett-Stand vorgemerkt (Q-SR-03), nicht vorher',
+        'nach dem Nachweis ist ein Komplett-Stand vorgemerkt, nicht vorher',
         (string)($zz['komplett_auftrag'] ?? '—') . ', Auftrag ' . (string)(komp_zustand()['stand'] ?? '—'));
 
     $archivNeu = protokoll_archiv_name($archivVon, $Bkenn);
@@ -1106,21 +1105,21 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     $verl = (array)($zz['verloren'] ?? []);
     pruefe(in_array('Zweitfaktor-Geheimnis des Kontos Nr. ' . $uidFremd, $verl, true)
         && totp_geheimnis($uidFremd) === null,
-        'das fremd versiegelte Stück: gezählt und genannt, nicht angefasst (E-SR-61)', implode(' · ', $verl));
+        'das fremd versiegelte Stück: gezählt und genannt, nicht angefasst', implode(' · ', $verl));
     pruefe(in_array('Konto-Backup ' . $paket3, $verl, true) && ($zz['phase'] ?? '') === 'fertig'
         && hash_file('sha256', edbak_ordner($kennung) . '/' . $paket3) === $paket3Summe,
-        'Paket mit kaputtem Teil: verloren genannt, unangetastet — und der Wechsel wurde trotzdem fertig (F-SR-81)');
+        'Paket mit kaputtem Teil: verloren genannt, unangetastet — und der Wechsel wurde trotzdem fertig');
     $archivDrittNeu = protokoll_archiv_name($archivVon3, $Bkenn);
     $md = protokoll_archiv_manifest($archivDrittNeu);
     pruefe(!is_file(protokoll_archiv_wurzel() . '/' . $archivDritt) && $md !== null
         && ($md['kennung'] ?? null) === $Bkenn
         && sk_oeffnen((string)$zipTeil(protokoll_archiv_wurzel() . '/' . $archivDrittNeu, 'probe.jsonl.sk'),
                       protokoll_archiv_zweck($archivDrittNeu, 'probe.jsonl')) === $archivTeil,
-        'Archiv mit fremder Kennung im Namen, unter A versiegelt: umgehüllt und umbenannt (F-SR-81)', $archivDrittNeu);
+        'Archiv mit fremder Kennung im Namen, unter A versiegelt: umgehüllt und umbenannt', $archivDrittNeu);
     $zeilenObjekt = (string)zip_eintrag(protokoll_archiv_wurzel() . '/' . $archivNeu, 'manifest.json.sk');
     $mj = (string)sk_oeffnen($zeilenObjekt, protokoll_archiv_zweck($archivNeu, 'manifest.json'));
     pruefe(str_contains($mj, '"gekuerzt": {}') && str_contains($mj, '"zeilen": {}'),
-        'Archiv-Manifest: leere „zeilen"/„gekuerzt" bleiben Objekte (F-SR-81)');
+        'Archiv-Manifest: leere „zeilen"/„gekuerzt" bleiben Objekte');
 
     /* Der halb versiegelte Komplett-Stand — weiter mit dem, was ein Häppchen
      * von `komp_schub_lauf()` tut. */
@@ -1136,7 +1135,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     }
     pruefe($neuBegonnen && (komp_kopf_lesen("$kompBau/ziel.edk")['kopf']['kennung'] ?? null) === $Bkenn
         && komp_serverschluessel_fuer("$kompBau/ziel.edk")[1] === 'neu' && hash_equals($kompRoh, $klarZurueck),
-        'Komplett-Stand über den Wechsel: neu versiegelt, Kopf mit B, ganz unter B, derselbe Inhalt (E-SR-72)',
+        'Komplett-Stand über den Wechsel: neu versiegelt, Kopf mit B, ganz unter B, derselbe Inhalt',
         $neuBegonnen ? 'neu begonnen' : 'NICHT neu begonnen');
     $bed = sw_bedingungen();
     pruefe($bed['inventar'] && !$bed['komplett'] && !$bed['blatt'] && !$bed['alle'],
@@ -1157,7 +1156,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     pruefe($nachEinspielen && (sw_zustand()['phase'] ?? '') === 'fertig' && sw_bedingungen()['inventar']
         && in_array('Zweitfaktor-Geheimnis des Kontos Nr. ' . $uidFremd, $verlNeu, true),
         'nach dem Einspielen: Nachweis von vorn, Beginn bleibt, „mit keinem der beiden" neu gezählt — '
-        . 'dann wieder nachgewiesen (F-SR-80, F-SR-85)',
+        . 'dann wieder nachgewiesen',
         'zurückgesetzt ' . ($nachEinspielen ? 'ja' : 'NEIN') . ', danach ' . (string)(sw_zustand()['phase'] ?? '?')
         . ', verloren ' . count($verlNeu));
 
@@ -1179,7 +1178,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     pruefe(($zl1['phase'] ?? '') === 'fertig' && ($zl1['nachweis_begonnen'] ?? null) !== null
         && ($zl2['phase'] ?? '') === 'fertig' && $prot('serverschluessel_umgehuellt') === $protVor + 1
         && sw_bedingungen()['inventar'],
-        'ein Nachweis ohne Stück: einmal fertig, Bedingung 1 offen, kein zweites „umgehüllt" (F-SR-85)',
+        'ein Nachweis ohne Stück: einmal fertig, Bedingung 1 offen, kein zweites „umgehüllt"',
         'Protokoll +' . ($prot('serverschluessel_umgehuellt') - $protVor) . ', Beginn '
         . (($zl1['nachweis_begonnen'] ?? null) ?? 'leer'));
 
@@ -1199,7 +1198,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     pruefe($lageAb === 'abweichend' && ($zAb2['begonnen'] ?? null) === ($zAb['begonnen'] ?? 'x')
         && (sw_zustand()['begonnen'] ?? null) === ($zAb['begonnen'] ?? 'x')
         && $prot('serverschluessel_gewechselt') === $gewVor,
-        'Lage „abweichend" im Wechsel: Zustand bleibt, nach der Reparatur kein zweiter Beginn (F-SR-85)',
+        'Lage „abweichend" im Wechsel: Zustand bleibt, nach der Reparatur kein zweiter Beginn',
         "Lage $lageAb, Beginn " . (($zAb2['begonnen'] ?? null) === ($zAb['begonnen'] ?? 'x') ? 'gleich' : 'NEU'));
 
     /* EIN ZUSTAND EINES ANDEREN SCHLÜSSELPAARS IN DER PHASE „fertig": Die Zeile
@@ -1223,7 +1222,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     pruefe($karteK['code'] === 200 && str_contains($karteK['rumpf'], 'die Umhüllung hat noch nicht begonnen')
         && $plaketteUmh === 'nicht begonnen'
         && str_contains($karteK['rumpf'], SWP_KNOPF_WEITER),
-        'Karte: Zustand eines anderen Schlüsselpaars („fertig") — „nicht begonnen" und der Knopf dazu (F-SR-87)',
+        'Karte: Zustand eines anderen Schlüsselpaars („fertig") — „nicht begonnen" und der Knopf dazu',
         "HTTP {$karteK['code']}, Plakette „{$plaketteUmh}\"");
 
     /* FEST: zwei Auskünfte, die sonst nur
@@ -1257,12 +1256,12 @@ echo json_encode(["ok" => $ok, "was" => $was]);
     $plaketteF2 = preg_match('/Umhüllung<\/span>.*?zeile-plaketten">(.*?)<\/div>/su', $karteF2['rumpf'], $mF2)
         ? trim(strip_tags($mF2[1])) : '';
     pruefe($karteF1['code'] === 200 && str_contains($karteF1['rumpf'], '· und 3 weitere') && $plaketteF1 === '23',
-        'Karte über der Decke mitten im ersten Durchgang: „und 3 weitere", Plakette 23 (F-SR-88)',
+        'Karte über der Decke mitten im ersten Durchgang: „und 3 weitere", Plakette 23',
         "HTTP {$karteF1['code']}, Plakette „{$plaketteF1}\"");
     pruefe($karteF2['code'] === 200 && str_contains($karteF2['rumpf'], 'die Zahl der Stücke zählt das erste Häppchen')
         && $plaketteF2 === 'wird gezählt' && !str_contains($karteF2['rumpf'], 'noch 0 von 0')
         && str_contains($statusF2['rumpf'], 'die Zahl der Stücke zählt das erste Häppchen'),
-        'Karte und Statuszeile ungezählt: „wird gezählt", nicht „noch 0 von 0" (F-SR-88)',
+        'Karte und Statuszeile ungezählt: „wird gezählt", nicht „noch 0 von 0"',
         "HTTP {$karteF2['code']}/{$statusF2['code']}, Plakette „{$plaketteF2}\"");
 
     /* ---- 6. Abschluss --------------------------------------------------------- */
@@ -1288,7 +1287,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
         WHERE id > {$stand['max_mail']} AND schluessel = 'serverschluessel_gewechselt'
           AND zustand = 'ueberholt'")->fetchColumn();
     pruefe(smtp_eingerichtet() && $postAb === $betreiberinnen && $post() === $betreiberinnen && $offenBeginn === 0,
-        'Mail zum Abschluss an jede BetreiberIn, eigener Schlüssel — keine Beginn-Mail überholt (F-SR-82)',
+        'Mail zum Abschluss an jede BetreiberIn, eigener Schlüssel — keine Beginn-Mail überholt',
         smtp_eingerichtet() ? "Abschluss $postAb, Beginn " . $post() . " von $betreiberinnen, überholt $offenBeginn"
                             : 'nicht gemessen — SMTP nicht eingerichtet');
     pruefe(totp_geheimnis($uid) === $totpKlar && edbak_paket_teil_lesen($kennung, $paket, 'kern.json') === $teilKlar['kern.json']
@@ -1320,17 +1319,17 @@ echo json_encode(["ok" => $ok, "was" => $was]);
         && !str_contains($zeileA, 'Herunterladen') && !str_contains($zeileA, 'name="passphrase"')
         && !str_contains($zeileA, 'feld-hinweis'),
         'Liste der Komplett-Stände: der Stand unter drittem Schlüssel — ein Glied der Kleinzeile, '
-        . 'kein Herunterladen, keine Passphrase, kein Absatz (F-SR-82, F-SR-87)',
+        . 'kein Herunterladen, keine Passphrase, kein Absatz',
         "HTTP {$liste['code']}" . ($zeileA === '' ? ' — Zeile nicht gefunden' : ', ' . strlen($zeileA) . ' Zeichen gelesen'));
     $dlVor = $prot('komplett_heruntergeladen');
     $dl = hole('admin_komplettsicherung.php', $sitz, ['action' => 'herunterladen', 'art' => 'klar', 'datei' => $standA]);
     pruefe($dl['code'] === 200 && str_contains($dl['rumpf'], 'Es wurde nichts heruntergeladen')
         && $prot('komplett_heruntergeladen') === $dlVor,
-        'Download dieses Stands: abgewiesen, ohne Eintrag „heruntergeladen" (F-SR-82)',
+        'Download dieses Stands: abgewiesen, ohne Eintrag „heruntergeladen"',
         "HTTP {$dl['code']}, Einträge " . ($prot('komplett_heruntergeladen') - $dlVor));
 
     /* ---- 7. Freigabe widerrufen ----------------------------------------------- */
-    teil('7. Freigabe widerrufen ohne gültige Kennung (Nr. 344)');
+    teil('7. Freigabe widerrufen ohne gültige Kennung');
     $wurzelDatei = edbak_wurzel() . '/konto.json';
     $vorher = is_file($wurzelDatei);
     $w = hole('admin_sicherungen.php', $sitz, ['action' => 'widerrufen', 'handgriff' => str_repeat('0', 16)]);
@@ -1357,7 +1356,7 @@ echo json_encode(["ok" => $ok, "was" => $was]);
         && smtp_eingerichtet() && $h['mails'] === $h['betreiberinnen']
         && $h['erledigt'] === 0 && $h['versucht'] === 0,
         'der Rückweg steht von Hand in config.php: der Job beginnt ihn wie einen Wechsel — Protokoll, '
-        . 'Blatt fällig, Mail für den Mailjob; das Häppchen endet nach dem Beginn (E-SR-74, F-SR-85)',
+        . 'Blatt fällig, Mail für den Mailjob; das Häppchen endet nach dem Beginn',
         is_array($h) ? "Protokoll {$h['protokoll']}, Blatt " . ($h['blatt'] ? 'fällig' : 'NICHT fällig')
                        . ", Mails {$h['mails']} von {$h['betreiberinnen']}, versucht {$h['versucht']}"
                        . ", erledigt {$h['erledigt']}"

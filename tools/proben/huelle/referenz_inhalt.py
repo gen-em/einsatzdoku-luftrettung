@@ -25,7 +25,7 @@ Wer das Format ändert, ändert es HIER und erzeugt die Vektoren neu.
 
     Größenklassen der Innenlänge: 128, 256, 512, 1024, 2048, 4096, danach
     jedes Vielfache von 4096. Ein Patientenblock hat mindestens 512 — ein
-    fast leerer sieht aus wie ein gewöhnlicher (F-KA-30).
+    fast leerer sieht aus wie ein gewöhnlicher.
 
     Zweck     Bezug                      Z
     pat       client_ref des Einsatzes   Zähler des Blocks (Standbuch, Feld p)
@@ -50,11 +50,11 @@ DER RÜCKWEG BLEIBT. `kp`, `rw` und `wrap`/"rc" brauchen zum Öffnen nur
 ihren Schlüssel und feste Zeichenketten — nichts vom Server, keinen Anteil.
 Der Wiederherstellungsschlüssel allein öffnet weiter alles (CLAUDE.md 4).
 
-FASSUNG 1 WIRD SEIT WEB 27.0.0 NICHT MEHR GELESEN (KA-07, E-KA-104):
-"edk1:" ‖ Base64(NONCE ‖ CT ‖ TAG) oder dasselbe ohne Kennung, AES-256-GCM
-ohne Zusatzdaten, die Nutzlast ungepolstert — als Block `altformat`, als
-Hülle (auch `edka1:`) `kennung`, wie im Browser. `verschliessen1()` baut
-sie nur noch als Gegenlage. Bis Web 26.x öffnete der Anhebelauf sie.
+FASSUNG 1 WIRD NICHT GELESEN: "edk1:" ‖ Base64(NONCE ‖ CT ‖ TAG)
+oder dasselbe ohne Kennung, AES-256-GCM ohne Zusatzdaten, die
+Nutzlast ungepolstert — als Block `altformat`, als Hülle (auch
+`edka1:`) `kennung`, wie im Browser. `verschliessen1()` baut sie
+nur als Gegenlage.
 
 =========================================================================
 Das Standbuch — der Zählerstand, den der Server nicht fälschen kann
@@ -79,32 +79,31 @@ damit der nächste Browser nicht bei null anfängt.
       o   Zähler der zuletzt abgenommenen Einsatzhülle;  k: 1 = sie kam vom Konto
       a   wer `o` gesetzt hat, wenn es ein GERÄT war: seine SID, 16 Hex-Zeichen
           (klein). Fehlt mit `k` (die beiden schließen einander aus; stehen
-          doch beide, gilt `k`) und in Blättern von vor KA-09 — dort gilt der
-          Absender des Stands als unbekannt, und gelesen wird streng wie
-          bisher (E-KA-70; Regel und Vektoren in `referenz.py`, „DER RÜCKWEG").
-      f   1 = zu diesem Einsatz ist schon eine Einsatzhülle mit `schluss: true`
-          abgenommen worden — haftet, wird nie gelöscht (E-KA-69, Befund
+          doch beide, gilt `k`) und in Blättern älteren Stands — dort gilt
+          der Absender des Stands als unbekannt, und gelesen wird streng
+          (Regel und Vektoren in `referenz.py`, „DER RÜCKWEG").
+      f 1 = zu diesem Einsatz ist schon eine Einsatzhülle mit `schluss:
+          true` abgenommen worden — haftet, wird nie gelöscht (Befund
           `offen-nach-schluss`; Regel und Vektoren in `referenz.py`).
       u   Vermerke der bewussten Bestätigung „diesen Stand übernehmen":
           [[z_v, "<sid>", t], …] — der Stand z_v des Geräts <sid> ist zur Zeit
           t (Unix-Sekunden) verworfen worden. Nach SID sortiert, je Absender
-          höchstens einer; fehlt, wenn leer (E-KA-70, `referenz.py`).
+          höchstens einer; fehlt, wenn leer (`referenz.py`).
           Ein Blatt mit `a`, `f` und `u` byte-genau: Vektoren `standblaetter`.
       s   [gedeckt bis, Stufe] der abgenommenen Spur
       d   Versatz in Sekunden (Umdatierung des Diensttags): Klartextzeit −
           Zeit in der Hülle
       x   Löschvermerke [[von, bis], …] in der Zeit der Hülle
-    zu    bis Web 26.x: Der Anhebelauf ist durch. Wird geschrieben und
-          gelesen, wirkt aber nicht mehr: Ein Block der Fassung 1 ist seit
-          Web 27.0.0 in jedem Blatt `altformat`.
+    zu Der Anhebelauf ist durch. Wird geschrieben und gelesen, wirkt
+          aber nicht: Ein Block der Fassung 1 ist in jedem Blatt
+          `altformat`.
 
 DIE REGELN BEIM LESEN (`blatt_oeffnen()`, `pat_lesen()`):
     blatt-zurueckgelegt   der Server liefert ein Blatt mit kleinerer Version,
                           als dieser Browser schon gesehen hat (der Anker)
     zurueckgelegt         Z des Blocks < p des Eintrags
     altformat             ein Block, der nicht "edk2:" ist (Fassung 1) —
-                          vor jeder anderen Prüfung (bis Web 26.x nur in
-                          einem Blatt mit "zu")
+                          vor jeder anderen Prüfung
     Z > p oder kein Eintrag: kein Fehler — das Blatt hinkt (ein verlorener
     Schreibvorgang); der Browser trägt nach. Fälschen kann das niemand: Ein
     höheres Z entsteht nur mit dem Schlüssel.
@@ -130,7 +129,7 @@ bestätigt (`referenz.py`), und bekommt `bis`, wenn das Gerät ausgetragen
 wird. `Leser` in `referenz.py` liest genau diese Form.
 
 =========================================================================
-Die Ableitung aus dem Passwort, Fassung 2 (F-KA-29)
+Die Ableitung aus dem Passwort, Fassung 2
 =========================================================================
 
     Wurzel = PBKDF2-HMAC-SHA256(Passwort (UTF-8), Salz, Runden, 32 Byte)
@@ -253,8 +252,7 @@ def oeffnen(schluessel: bytes, text: str, zweck: str, bezug: str) -> tuple[bytes
 
 
 def verschliessen1(schluessel: bytes, nutzlast: bytes, nonce: bytes) -> str:
-    """Fassung 1, wie `EdCrypto.encrypt()` bis Web 26.x — nur noch als
-    Gegenlage: Kein Leser öffnet sie (KA-07). `oeffnen1()` ist entfallen."""
+    """Fassung 1 — nur als Gegenlage: Kein Leser öffnet sie."""
     return KENNUNG1 + base64.b64encode(nonce + AESGCM(schluessel).encrypt(nonce, nutzlast, None)).decode()
 
 
@@ -279,7 +277,7 @@ def huelle_oeffnen(schluessel: bytes, text: str, art: str) -> str:
         kennung, _, rest = text[len(HUELLE_KENNUNG):].partition(":")
         # Die Kennung des Anteils hat eine Form (acht Hexzeichen, wie im
         # Browser). Eine leere öffnete sonst als Hülle OHNE Anteil — der
-        # Browser weist sie ab, die Referenz tat es bis KA-06b-1 nicht.
+        # Browser weist sie ab, die Referenz auch.
         if not re.fullmatch(r"[0-9a-f]{8}", kennung):
             raise InhaltFehler("kennung")
         text = KENNUNG + rest
@@ -354,7 +352,7 @@ def pat_lesen(schluessel: bytes, text: str, ref: str, blatt: dict | None) -> tup
     eintrag = (blatt or {}).get("e", {}).get(kennung(ref), {})
     stand = eintrag.get("p", 0)
     if not text.startswith(KENNUNG):
-        raise InhaltFehler("altformat")               # Fassung 1, seit Web 27.0.0 in jedem Blatt
+        raise InhaltFehler("altformat")               # Fassung 1, in jedem Blatt
     klar, z = oeffnen(schluessel, text, "pat", ref)
     if z < stand:
         raise InhaltFehler("zurueckgelegt")
@@ -515,7 +513,7 @@ def vektoren_bauen() -> dict:
         {"name": "rc-huelle-als-pw", "grund": "pruefwert", "schluessel_hex": rc.hex(), "art": "pw",
          "text": aus["huellen"][0]["text"]},
     ]
-    # Hüllen der Fassung 1 (KA-07): `edka1:`, `edk1:` und ohne Kennung — jede
+    # Hüllen der Fassung 1: `edka1:`, `edk1:` und ohne Kennung — jede
     # `kennung`, ehe ein Schlüssel angefasst wird. Echt verschlossen, mit dem
     # richtigen Schlüssel: Abgewiesen wird die Form, nicht ein falscher Wert.
     h1 = {art: verschliessen1(k, ck.hex().encode(), _n("huelle1-" + art)) for art, k in (("pw", dk), ("rc", rc))}
@@ -543,8 +541,7 @@ def vektoren_bauen() -> dict:
     lage("blatt-hinkt", z4, blatt, {"z": 4, "gebunden": True, "blatt_hinkt": True}, anker=17)
     lage("ohne-eintrag", pat_a, blatt_leer, {"z": 3, "gebunden": True, "blatt_hinkt": True}, anker=17)
     lage("ohne-blatt", pat_a, None, {"z": 3, "gebunden": True, "blatt_hinkt": True})
-    # Fassung 1 ist seit Web 27.0.0 in jedem Blatt `altformat` (KA-07) — bis
-    # dahin im offenen Blatt Altbestand und nur im geschlossenen ein Befund.
+    # Fassung 1 ist in jedem Blatt `altformat`, offen wie geschlossen.
     lage("fassung-1", alt1, blatt_leer, "altformat", anker=17)
     lage("fassung-1-ohne-kennung", ohne_kennung, blatt_leer, "altformat")
     lage("zurueckgelegt", z2, blatt, "zurueckgelegt", anker=17)
@@ -559,11 +556,11 @@ def vektoren_bauen() -> dict:
         {"name": "blatt-als-buch", "grund": "pruefwert", "anker": None, "text": blatt},
     ]
 
-    # --- Blätter mit den Feldern des Rückwegs (E-KA-70, KA-09): `a`, `f`, `u`
-    # byte-genau. Die Einträge entstehen aus der Regel in `referenz.py`, nicht
-    # von Hand: ein Stand des Handys, dann die bewusst übernommene Hülle der
-    # Uhr mit kleinerem Zähler. Eine Liste am Ende der Datei — so kippt beim
-    # Anfügen keine Zeile.
+    # --- Blätter mit den Feldern des Rückwegs: `a`, `f`, `u` byte-genau. Die
+    # Einträge entstehen aus der Regel in `referenz.py`, nicht von Hand: ein
+    # Stand des Handys, dann die bewusst übernommene Hülle der Uhr mit
+    # kleinerem Zähler. Eine Liste am Ende der Datei — so kippt beim Anfügen
+    # keine Zeile.
     REF_E = "m-20261111-0004"
     uhr_s, handy_s = (sid(sec1(_g(n).public_key())).hex() for n in ("uhr", "handy"))
     vom_handy = stand_nach_abnahme({"z": T_HUELLE + 1320, "schluss": False}, handy_s, None)
@@ -708,9 +705,10 @@ def selbstprobe() -> int:
     falsch("Fehler: Blattnummer verfälscht", lambda w: w["stand"]["blattnummern"].update({REF_B: 99}))
     falsch("Fehler: Hülle mit falschem Inhaltsschlüssel", lambda w: w["schluessel"].update(ck_hex="00" * 32))
     falsch("Fehler: Gerätebuch zurückgelegt geht auf", lambda w: w["geraetebuch"]["gegenlagen"][0].update(anker=4))
-    # Die Felder des Rückwegs im Blatt (KA-09): `pruefen()` meldet jede
+    # Die Felder des Rückwegs im Blatt: `pruefen()` meldet jede
     # veränderte Datei schon über den Vergleich mit dem Neubau — `neu=w`
-    # schaltet ihn hier aus; verlangt ist die Meldung der Prüfung selbst.
+    # schaltet ihn hier aus; verlangt ist die Meldung der Prüfung
+    # selbst.
     def meldet(name, teil, aendern):
         w = kopie(); aendern(w)
         faelle.append((name, any(teil in f for f in pruefen(w, neu=w))))
@@ -786,8 +784,8 @@ def selbstprobe() -> int:
         faelle.append(("Fehler: Hülle des ausgetragenen Handys geht auf", False))
     except R.HuelleFehler as f_:
         faelle.append(("Fehler: Hülle des ausgetragenen Handys geht auf", str(f_) == "absender-gesperrt"))
-    # Drei Fälle aus der Gegenlesung des Browserkerns (KA-06b-1): Wo der
-    # Browser strenger war, war die Referenz falsch.
+    # Drei Fälle aus der Gegenlesung des Browserkerns: Wo der Browser
+    # strenger war, war die Referenz falsch.
     def grund(fn):
         try:
             fn(); return None

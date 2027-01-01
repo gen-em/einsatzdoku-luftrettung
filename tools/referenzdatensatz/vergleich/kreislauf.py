@@ -22,12 +22,13 @@ Aufruf:
 werden dann ueber `jobs.php`, `aktion=pause`, angehalten statt ueber die
 Kommandozeile. Ohne den Schalter bleibt es beim lokalen Weg.
 
-GEHEIMNISSE STEHEN NIE AUF DER BEFEHLSZEILE (KA-01, F-KA-37): Die Kette
-reicht Kettentoken, Passwort und Zweitfaktor des Pruefkontos ueber
+GEHEIMNISSE STEHEN NIE AUF DER BEFEHLSZEILE: Die Kette reicht
+Kettentoken, Passwort und Zweitfaktor des Pruefkontos ueber
 Umgebungsvariablen herein, und die Schalter `--jobs-token-aus`,
 `--admin-passwort-aus` und `--admin-totp-aus` nennen nur deren NAMEN. Die
-Befehlszeile sieht jeder Prozess desselben Laeufers. `--admin-passwort` und
-`--admin-totp` bleiben fuer die Sandbox, deren Werte kein Geheimnis sind.
+Befehlszeile sieht jeder Prozess desselben Laeufers. `--admin-passwort`
+und `--admin-totp` bleiben fuer die Sandbox, deren Werte kein Geheimnis
+sind.
 
 --frisch loescht ein bereits vorhandenes Umlaufkonto vorher ueber den
 Adminbereich. Ohne diesen Schalter bricht der Lauf ab, wenn das Konto schon
@@ -43,7 +44,7 @@ Einen dritten Lauf mit der einteiligen Datei der Nutzlast 7 gibt es nicht:
 Der Einspielweg nimmt nur Nutzlast 13.
 
 `neueste()` verweigert die Arbeit, wenn der Ordner mehr als eine Datei je
-Format traegt — „sortiert und nimmt die erste" war ein frueherer Fehler.
+Format traegt — „sortiert und nimmt die erste" waere falsch.
 
 HTTPS, NICHT HTTP. Das Sitzungs-Cookie traegt `Secure`. Chromium schickt es
 auch ueber http://127.0.0.1, Pythons `requests` nicht: Die Anmeldung geht
@@ -73,12 +74,11 @@ import vergleichen                    # noqa: E402
 
 # DIE UMGEBUNG DARF DEN PFAD SETZEN (16.09.2026).
 #
-# Bis dahin stand hier eine KONSTANTE, die unten in drei Kindprozesse
-# fest durchgereicht wurde (env=…, "PLAYWRIGHT_MODUL": PLAYWRIGHT). Sie
-# ueberschrieb damit ein von aussen gesetztes PLAYWRIGHT_MODUL — der Pfad
-# war nicht einmal ueber die Umgebung zu heilen. Der Vorgabewert ist der
-# der Arbeitsumgebung dieses Projekts; auf einem GitHub-Laeufer gibt es
-# ihn nicht, und die Kette konnte den Lauf deshalb nirgends hinbiegen.
+# Keine KONSTANTE, die an die Kindprozesse fest durchgereicht wird: Sie
+# ueberschriebe ein von aussen gesetztes PLAYWRIGHT_MODUL. Der
+# Vorgabewert ist der der Arbeitsumgebung dieses Projekts; auf einem
+# GitHub-Laeufer gibt es ihn nicht, und die Kette konnte den Lauf
+# deshalb nirgends hinbiegen.
 #
 # `or` und nicht `.get(k, default)`: Damit faengt es auch ein LEER
 # gesetztes PLAYWRIGHT_MODUL= ab. Dieselbe Form wie in
@@ -94,9 +94,9 @@ def melde(t: str) -> None:
 def aus_umgebung(variable: str, schalter: str) -> str:
     """Den Wert der Umgebungsvariablen, die ein `--…-aus`-Schalter nennt.
 
-    Leer oder nicht gesetzt ist ein Bedienfehler (Rückgabewert 2), keine
-    stille Vorgabe: Wer den Schalter gibt, meint ein Geheimnis, und ein
-    fehlendes Geheimnis soll laut scheitern (KA-01, F-KA-37).
+    Leer oder nicht gesetzt ist ein Bedienfehler (Rückgabewert 2),
+    keine stille Vorgabe: Wer den Schalter gibt, meint ein Geheimnis,
+    und ein fehlendes Geheimnis soll laut scheitern.
     """
     wert = os.environ.get(variable, "")
     if not wert.strip():
@@ -177,13 +177,12 @@ def konto_loeschen(basis: str, admin: AdminZugang, konto: str,
 
     # DIE KENNUNG STEHT VOR DER ADRESSE, NICHT DARIN.
     #
-    # Frueher war die Kontenzeile <a href="admin_user.php?id=N">adresse</a>,
-    # und der Ausdruck `id=(\d+)"[^>]*>([^<]+)</a>` holte beides in einem Griff.
-    # Mit dem Umbau der Liste stimmt das nicht mehr: Ab 720 px ist sie
-    # eine Tabelle, deren Zeile die Kennung in `data-ziel` traegt und deren
-    # Verweis „Öffnen" heisst; darunter ist sie eine `.zeile`, deren Verweis den
-    # Text in ein <span class="zeile-haupt"> wickelt. In beiden Faellen findet
-    # `>([^<]+)</a>` die Adresse nicht — der Ausdruck lieferte NULL Paare.
+    # Adresse und Kennung stehen nicht in einem Griff in der Kontenzeile. Ab
+    # 720 px ist sie eine Tabelle, deren Zeile die Kennung in `data-ziel`
+    # traegt und deren Verweis „Öffnen" heisst; darunter ist sie eine
+    # `.zeile`, deren Verweis den Text in ein <span class="zeile-haupt">
+    # wickelt. In beiden Faellen findet `>([^<]+)</a>` die Adresse nicht — der
+    # Ausdruck lieferte NULL Paare.
     #
     # Aufgefallen ist es erst spaet, weil `--frisch` nur dann hier hereinlaeuft,
     # wenn das Umlaufkonto schon besteht; beim ersten Lauf auf einer frischen
@@ -202,12 +201,11 @@ def konto_loeschen(basis: str, admin: AdminZugang, konto: str,
 
     # DAS LOESCHEN LIEGT AUF DER KONTOSEITE, NICHT IN DER LISTE.
     #
-    # Frueher nahm `admin_users.php` ein `action=user_del` mit der
-    # Kennung entgegen. Seit die Kontoseite die Drehscheibe ist, steht die
-    # Loeschung dort — `admin_user.php?id=N` mit `action=user_delete` — und sie
-    # verlangt eine ZWEITE STUFE: Die E-Mail-Adresse muss abgetippt werden,
-    # serverseitig geprueft. Der alte Aufruf lief ins Leere und meldete nichts;
-    # die Funktion merkte es erst an der Gegenprobe unten.
+    # Seit die Kontoseite die Drehscheibe ist, steht die Loeschung dort —
+    # `admin_user.php?id=N` mit `action=user_delete` — und sie verlangt eine
+    # ZWEITE STUFE: Die E-Mail-Adresse muss abgetippt werden, serverseitig
+    # geprueft. Der alte Aufruf lief ins Leere und meldete nichts; die Funktion
+    # merkte es erst an der Gegenprobe unten.
     #
     # `sicherungen_mit=1` ist die Vorbelegung der Oberflaeche: Zum Umlaufkonto
     # gehoerende Admin-Backups gehen mit. Genau das ist hier richtig — ein
@@ -223,20 +221,20 @@ def konto_loeschen(basis: str, admin: AdminZugang, konto: str,
 
 
 # Die reservierten Endungen aus RFC 2606 und 6761 — dieselben wie
-# `MAIL_RESERVIERTE_DOMAINS` in server/mail_lib.php. An sie verschickt die
-# Anlage nichts (Nr. 450).
+# `MAIL_RESERVIERTE_DOMAINS` in server/mail_lib.php. An sie
+# verschickt die Anlage nichts.
 RESERVIERTE_ENDUNGEN = ("invalid", "test", "example", "localhost")
 
 
 def pruefkonto_reserviert(konto: str) -> None:
     """Ein Pruefkonto liegt unter einer reservierten Domain — sonst Abbruch.
 
-    WARUM (Konzept KA, KA-06b-3): Ein Handlauf gegen Staging mit
+    WARUM: Ein Handlauf gegen Staging mit
     `UMLAUF_KONTO=umlauf-edbak@gen-em.org` legte Konten unter einer echten
-    Domain an. Jede Einladung ging an den Mailserver, kam mit 550 zurueck und
-    stand danach wochenlang als „2 unzustellbar" auf der Statusseite. Unter
-    `.invalid` reiht die Anlage gar nicht erst ein. Eine Zeile hier haelt
-    jeden Anlegeweg der Pruefwerkzeuge, weil sie alle hierher fuehren
+    Domain an. Jede Einladung ging an den Mailserver, kam mit 550 zurueck
+    und stand danach wochenlang als „2 unzustellbar" auf der Statusseite.
+    Unter `.invalid` reiht die Anlage gar nicht erst ein. Eine Zeile hier
+    haelt jeden Anlegeweg der Pruefwerkzeuge, weil sie alle hierher fuehren
     (`konto_anlegen()`, `pruefkonto.py`, der Messstand).
     """
     domain = konto.rpartition("@")[2].rstrip(".").lower()
@@ -244,14 +242,14 @@ def pruefkonto_reserviert(konto: str) -> None:
         raise RuntimeError(
             f"Pruefkonto '{konto}' liegt nicht unter einer reservierten Domain "
             f"(.invalid, .test, .example, .localhost) — die Einladung ginge an "
-            f"einen echten Mailserver. Anlass: Nr. 450, KA-06b-3.")
+            f"einen echten Mailserver. Anlass: Nr. 450.")
 
 
 def konto_einladen(basis: str, admin: AdminZugang, konto: str, rolle: str = "user") -> str:
     """Konto ueber den Einladungsweg anlegen; gibt den Link zum Passwortsetzen.
 
-    Eigene Funktion seit KA-02: Die Notfallblattprobe setzt das Passwort
-    selbst im Browser, damit sie die Erstvergabe mitschneiden kann."""
+    Eigene Funktion: Die Notfallblattprobe setzt das Passwort selbst im
+    Browser, damit sie die Erstvergabe mitschneiden kann."""
     pruefkonto_reserviert(konto)
     s = sitzungsmodul.Sitzung(basis).anmelden(*admin)
     s.csrf_auffrischen("admin_users.php")
@@ -339,9 +337,9 @@ def jobs_pause(sekunden: int, basis: str = "", token: str = "") -> None:
     OHNE TOKEN: über die Kommandozeile, `php server/jobs.php --pause`. Das
     setzt voraus, dass die Installation auf DIESEM Rechner liegt.
 
-    WARUM ES DEN ERSTEN WEG SEIT WEB 20.16.0 GIBT. Es gab nur den zweiten, und
-    Stufe 2 der Auslieferungskette läuft auf einem GitHub-Läufer gegen ein
-    fernes Staging. Dort gibt es keine `config.php`, und der Lauf brach ab mit
+    WARUM ES DEN ERSTEN WEG GIBT: Stufe 2 der Auslieferungskette läuft auf
+    einem GitHub-Läufer gegen ein fernes Staging. Dort gibt es keine
+    `config.php`, und der Lauf brach ab mit
     „require_once(.../server/config.php): Failed to open stream". Der Aufruf
     war nicht falsch geschrieben — das Werkzeug nahm an, `--basis` sei
     derselbe Rechner (17.09.2026).
@@ -349,7 +347,7 @@ def jobs_pause(sekunden: int, basis: str = "", token: str = "") -> None:
     if token:
         tor = WURZEL.parents[1] / "tools" / "kette" / "tor.py"
         # Das Token geht über die Umgebung, nicht über die Befehlszeile
-        # (KA-01, F-KA-37) — `tor.py` liest es aus `JOBS_TOKEN`.
+        # — `tor.py` liest es aus `JOBS_TOKEN`.
         e = lauf([sys.executable, str(tor), "pause", "--basis", basis,
                   "--sekunden", str(sekunden)],
                  env={**os.environ, "JOBS_TOKEN": token})
@@ -366,7 +364,7 @@ def jobs_pause(sekunden: int, basis: str = "", token: str = "") -> None:
             f"HINWEIS: Ohne --jobs-token läuft dieser Schritt über die "
             f"KOMMANDOZEILE und setzt eine Installation auf DIESEM Rechner "
             f"voraus. Gegen ein fernes {basis or '--basis'} braucht es "
-            f"--jobs-token (Backlog Nr. 219).")
+            f"--jobs-token.")
     melde("  " + e.stdout.strip())
 
 
@@ -426,10 +424,9 @@ def main() -> int:
     # mit einem Token, das einer anderen gehört. Der Schalter wird jetzt
     # ausdrücklich gegeben oder gar nicht; die Kette gibt ihn (17.09.2026).
     #
-    # SEIT KA-01 NENNT DER SCHALTER DIE VARIABLE, NICHT DEN WERT (F-KA-37). Die
-    # Regel darüber gilt weiter: Ohne den Schalter liest das Werkzeug KEIN
-    # Token, auch wenn `JOBS_TOKEN` gesetzt ist. Bis KA-01 hieß er
-    # `--jobs-token` und trug das Token auf die Befehlszeile.
+    # DER SCHALTER NENNT DIE VARIABLE, NICHT DEN WERT. Die Regel
+    # darüber gilt weiter: Ohne den Schalter liest das Werkzeug KEIN
+    # Token, auch wenn `JOBS_TOKEN` gesetzt ist.
     p.add_argument("--jobs-token-aus", default="", metavar="VAR",
                    help="Name der Umgebungsvariablen mit dem Kettentoken der "
                         "Installation; nötig, wenn --basis NICHT auf diesem "

@@ -252,13 +252,12 @@ if ($offen) {
 
 $t0 = microtime(true);
 
-/* FELDER NUR ALS ZEICHENKETTE. Bis dahin endete
- * `email[]=…` in einem TypeError und einer 500, `name[]`, `website[]` und
- * `zeit[]` in je einer PHP-Warnung im Reiter System — beides ohne Auskunft,
- * aber eine Einladung, den Reiter mit Zeilen zu fuellen. Eine Liste ist hier
- * nie gemeint; sie gilt als leer. Die Haekchen `ew[…]` SIND eine Liste und
- * bleiben, wie sie sind. Seit Web 23.6.5 ueber `post_text()` (`eingabe_lib.php`,
- * Nr. 355) — bis dahin stand hier eine lokale Huelle `$feld`. */
+/* FELDER NUR ALS ZEICHENKETTE. Sonst endete `email[]=…` in einem TypeError
+ * und einer 500, `name[]`, `website[]` und `zeit[]` in je einer PHP-Warnung
+ * im Reiter System — eine Einladung, den Reiter mit Zeilen zu fuellen. Eine
+ * Liste ist hier nie gemeint; sie gilt als leer. Die Haekchen `ew[…]` SIND
+ * eine Liste und bleiben, wie sie sind. Gelesen wird ueber `post_text()`
+ * (`eingabe_lib.php`). */
 
 $done = false;
 $error = null;

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DER ZWEITFAKTOR.
  *
@@ -395,11 +395,11 @@ function totp_anmeldung_pruefen(int $userId, string $eingabe, ?string $nur = nul
  * zuruecksetzen laesst, weil das Handy weg ist, will auch den Laptop nicht
  * mehr als bekannt gelten lassen, auf dem jemand anders sitzen koennte.
  *
- * IN DERSELBEN TRANSAKTION: Bis dahin
- * liefen Geraete und Passkeys nach dem Commit. Brach das Loeschen ab, war der
- * Faktor aus und die Passkeys standen noch — und beim naechsten Einschalten
- * galten sie wieder. Jetzt gilt alles oder nichts, wie beim Passwortwechsel;
- * die Protokolleintraege stehen mit in der Transaktion.
+ * IN DERSELBEN TRANSAKTION: Nach dem Commit waere es zu spaet. Brach das
+ * Loeschen ab, war der Faktor aus und die Passkeys standen noch — und beim
+ * naechsten Einschalten galten sie wieder. Deshalb gilt alles oder nichts,
+ * wie beim Passwortwechsel; die Protokolleintraege stehen mit in der
+ * Transaktion.
  */
 function totp_abschalten(int $userId, string $weg): bool
 {
@@ -443,13 +443,13 @@ function totp_abschalten(int $userId, string $weg): bool
  * Geraet zum bekannten machen. KEIN User-Agent, KEIN Geraetename: Das
  * erste waere Telemetrie, das zweite eine Eingabe, die niemand pflegt.
  *
- * DIE DAUER WIRD BEIM PRUEFEN GERECHNET, NICHT BEIM MERKEN. Die
- * Zeile traegt `angelegt_am`; gueltig ist sie, solange `angelegt_am` plus
- * die HEUTIGE Dauer ihrer Rollengruppe in der Zukunft liegt. So gilt eine
- * verkuerzte Einstellung sofort fuer alle, und „aus" (0) meldet alle Geraete
- * auf einmal ab — sonst hiesse „aus" erst in 30 Tagen aus. Das Cookie selbst
- * traegt die Dauer von damals als Ablauf; es darf laenger leben als die
- * Zeile, nicht umgekehrt.
+ * DIE DAUER WIRD BEIM PRUEFEN GERECHNET, NICHT BEIM MERKEN. Die Zeile traegt
+ * `angelegt_am`; gueltig ist sie, solange `angelegt_am` plus die HEUTIGE
+ * Dauer ihrer Rollengruppe in der Zukunft liegt. So gilt eine verkuerzte
+ * Einstellung sofort fuer alle, und „aus" (0) meldet alle Geraete auf einmal
+ * ab — sonst hiesse „aus" erst in 30 Tagen aus. Das Cookie selbst traegt die
+ * Dauer vom Anlegen als Ablauf; es darf laenger leben als die Zeile, nicht
+ * umgekehrt.
  *
  * GEMERKT WIRD NUR NACH EINEM CODE AUS DER APP — nicht nach einem
  * Wiederherstellungscode und nicht nach dem Rueckweg: In beiden Lagen fehlte
@@ -582,9 +582,9 @@ function zweitfaktor_geraet_erkannt(int $userId): bool
 
 /**
  * Traegt dieser Browser ein gueltiges gemerktes Geraet des Kontos mit dieser
- * Adresse? Fuer die Anmeldesperre (seit Web 24.12.0, KA-03, F-KA-42): Wer
- * eine Adresse kennt, sperrte deren Anmeldung wiederholt — mit diesem Cookie
- * trifft die Sperre den Rater, nicht die Inhaberin.
+ * Adresse? Fuer die Anmeldesperre: Wer eine Adresse kennt, sperrte deren
+ * Anmeldung wiederholt — mit diesem Cookie trifft die Sperre den Rater,
+ * nicht die Inhaberin.
  *
  * GESUCHT WIRD UEBER DAS COOKIE, NICHT UEBER DIE ADRESSE: Ohne Cookie keine
  * Abfrage, mit Cookie genau eine, gleich ob es die Adresse gibt — die

@@ -15,15 +15,13 @@
  *
  * Aufruf (rundlauf.sh tut es): php pruefen.php <einsatz-ref> <ruhe-ref> [2 <spk>]
  *
- * FASSUNG 2 (seit Uhr 5.0.0, KG-03b, Nr. 577): mit `2` und dem
- * Geraeteschluessel (Base64, aus der Kopplung) oeffnet fassung2.py jede
- * Huelle mit der Referenz; dazu muss jedes Stueck den Kopf tragen, das
- * letzte den Merker SCHLUSS, und die Einsatzhuelle Fassung 2 mit Zaehler.
- * SEIT KA-28 NUR NOCH FASSUNG 2: Bis dahin oeffnete diese Datei ohne `2`
- * Fassung 1 selbst (`gh_probe_oeffnen()`, entfallen mit KA-26); die Uhr
- * sendet sie seit 6.0.0 nicht mehr, und kein Leser oeffnet sie. Ohne `2`
+ * FASSUNG 2: mit `2` und dem Geraeteschluessel (Base64, aus der
+ * Kopplung) oeffnet fassung2.py jede Huelle mit der Referenz; dazu
+ * muss jedes Stueck den Kopf tragen, das letzte den Merker SCHLUSS,
+ * und die Einsatzhuelle Fassung 2 mit Zaehler. NUR FASSUNG 2: Ohne `2`
  * und Geraeteschluessel bricht sie ab, statt etwas anderes zu messen.
- * Ausgabe: je Pruefung eine Zeile, am Ende "N Pruefungen, M Fehlschlaege".
+ * Ausgabe: je Pruefung eine Zeile, am Ende "N Pruefungen, M
+ * Fehlschlaege".
  */
 declare(strict_types=1);
 
@@ -78,10 +76,9 @@ $demo = demo_id();
 if ($demo === null) { fwrite(STDERR, "Kein Demo-Konto.\n"); exit(2); }
 $konto = $pdo->query('SELECT * FROM users WHERE id = ' . (int)$demo)->fetch(PDO::FETCH_ASSOC);
 /* Schluesselhuelle und privater Teil des Kontopaars liegen als `edk2:`
- * (Zaehler ‖ Laenge ‖ Nutzlast ‖ Polster, gebunden an Zweck und Bezug, seit
- * der Fixture in Fassung 2, KA-13). demo_inhaltsschluessel() oeffnet die
- * Huelle mit dem Demo-Passwort (seit KA-24 nur noch `edk2:`); bis KA-28
- * stand hier dieselbe Rechnung von Hand, mit `edk1:` als Rueckfall. */
+ * (Zaehler ‖ Laenge ‖ Nutzlast ‖ Polster, gebunden an Zweck und
+ * Bezug). demo_inhaltsschluessel() oeffnet die Huelle mit dem
+ * Demo-Passwort (nur `edk2:`). */
 try {
     $ck = demo_inhaltsschluessel($konto);
 } catch (RuntimeException $e) {
@@ -128,13 +125,8 @@ if ($m !== false) {
     $ph->execute([$m['id']]);
     $phasen = $ph->fetchAll(PDO::FETCH_ASSOC);
     pruefe(count($phasen) === 3, 'drei Phasen im Klartext (Nummer und Zeit): ' . count($phasen));
-    /* DIE SPALTEN GIBT ES NICHT MEHR, und die
-     * Pruefung fragt deshalb die Tabelle, nicht die Zeilen. Einmal stand
-     * hier `SELECT … lat, lon FROM mission_phases` — geschrieben zwei Tage,
-     * bevor die Spalten entfielen. Der Rundlauf laeuft nur,
-     * wenn `watch/` oder `tools/uhr-pruefstand/` beruehrt ist; so brach er
-     * eine Woche lang mit „Unknown column 'lat'" ab, ohne dass ihn jemand
-     * fuhr. Keine Spalte ist die schaerfere Aussage als „keine
+    /* SPALTEN `lat`/`lon` GIBT ES NICHT, und die
+     * Pruefung fragt deshalb die Tabelle, nicht die Zeilen. Keine Spalte ist die schaerfere Aussage als „keine
      * Zeile mit Wert": Ein Klartext-Ort kann gar nicht mehr ankommen. */
     pruefe(!db_hat_spalte($pdo, 'mission_phases', 'lat') && !db_hat_spalte($pdo, 'mission_phases', 'lon'),
            'keine Koordinatenspalte in mission_phases (seit S11-12) — kein Ort im Klartext');
@@ -142,8 +134,8 @@ if ($m !== false) {
     try {
         $innen = json_decode(oeffne((string)$m['ort_huelle'], 'einsatz', $einsatzRef), true);
         pruefe(is_array($innen) && ($innen['fassung'] ?? 0) === 2, 'Einsatzhuelle geht auf, Fassung 2');
-        /* Zaehler: die Sekunde der letzten Aenderung am Inhalt (E-KA-69),
-         * also nicht kleiner als der Beginn dieses Laufs. */
+        /* Zaehler: die Sekunde der letzten Aenderung am Inhalt, also
+         * nicht kleiner als der Beginn dieses Laufs. */
         pruefe(is_int($innen['z'] ?? null) && $innen['z'] >= (int)getenv('RUNDLAUF_LAUF')
                && ($innen['schluss'] ?? null) === true,
                'Einsatzhuelle Fassung 2: Zaehler ' . json_encode($innen['z'] ?? null) . ' ab Laufbeginn, schluss');
@@ -196,7 +188,7 @@ if ($m !== false) {
      * einmal falsch rot). */
     pruefe(($alle[1][2] ?? null) === 4501 && ($alle[2][2] ?? null) === -13
            && isset($alle[0]) && $alle[0][2] === null,
-           'Hoehe: 4500,5 m -> 4501 (ueber 3276 m, F-S11-64), -12,5 -> -13, keine -> -32768');
+           'Hoehe: 4500,5 m -> 4501 (ueber 3276 m), -12,5 -> -13, keine -> -32768');
     pruefe(isset($stuecke[0]) && (int)$stuecke[0]['ts_von'] === T0 && (int)$stuecke[1]['ts_bis'] === T0 + 599 * 5,
            'Zeitraum im Klartext: ts_von und ts_bis der Stuecke');
     pruefe($merker === [0, 1], 'Merker: SCHLUSS nur am letzten Stueck ' . json_encode($merker));

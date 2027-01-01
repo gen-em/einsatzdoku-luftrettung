@@ -145,7 +145,7 @@ pruefe(totp_code_normieren('K7QF2MX0') === null, 'eine Null ist kein Zeichen der
  * bzw. `db_hat_spalte()` = nein); jeder andere Fehler bricht ab. Gemessen mit
  * einer Verbindung, deren `prepare()` wirft — eine echte Datenbank lässt sich
  * so gezielt nicht stören. */
-echo "== 2b. Datenbankfehler: abbrechen statt stumm (F-P5c-166)\n";
+echo "== 2b. Datenbankfehler: abbrechen statt stumm\n";
 final class ProbeKaputtePdo extends PDO
 {
     public function __construct() {}
@@ -180,8 +180,8 @@ register_shutdown_function(static function () use ($pdo, $uid, $merkmal): void {
     $pdo->prepare("DELETE FROM rate_limits WHERE merkmal = ?")->execute([$merkmal]);
     /* Die Sperre, die die Fehlversuche auslösen, steht nicht nur im Zähler,
      * sondern als Ereignis in `sicherheit_ereignisse` — und blieb dort nach
-     * jedem Lauf liegen (Nr. 385: 13 Zeilen in drei Tagen; die
-     * Protokollprobe griff danach ins falsche Archiv). */
+     * jedem Lauf liegen (die Protokollprobe griffe danach ins falsche
+     * Archiv). */
     $pdo->prepare('DELETE FROM sicherheit_ereignisse WHERE merkmal = ?')->execute([$merkmal]);
     $pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$uid]);
     $pdo->exec("DELETE FROM users WHERE email LIKE 'zweitfaktor-bf-%@probe.pruefung'");
@@ -190,10 +190,10 @@ register_shutdown_function(static function () use ($pdo, $uid, $merkmal): void {
 /** Eine Anfrage mit eigener Cookieführung: Das Sitzungscookie trägt `secure`,
  *  und curl schickt es über HTTP nicht zurück — deshalb von Hand.
  *
- *  EIN BEHÄLTER, NICHT EIN COOKIE: Zur
- *  Sitzung gehört das Bindungscookie `EDBIND`. Bis dahin hielt `$keks` nur
- *  das zuletzt gesetzte Cookie, und das reichte, weil es nur eines gab. Jetzt
- *  hält es alle, nach Namen; ein gelöschtes (leer oder `deleted`) fällt heraus. */
+ *  EIN BEHÄLTER, NICHT EIN COOKIE: Zur Sitzung gehört das
+ *  Bindungscookie `EDBIND`. `$keks` muss alle Cookies halten, nicht
+ *  nur das zuletzt gesetzte. Deshalb hält es alle, nach Namen; ein
+ *  gelöschtes (leer oder `deleted`) fällt heraus. */
 function http(string $methode, string $pfad, array $felder = [], ?string $json = null, string $csrf = ''): array
 {
     global $basis, $keks;
@@ -268,7 +268,7 @@ pruefe($z['code'] === 200 && $hatQr, 'zweitfaktor.php → 200 mit otpauth-Adress
 pruefe($rohDb !== null && $geheimSeite === totp_base32($rohDb)
        && str_contains(html_entity_decode($q[1] ?? ''), 'secret=' . $geheimSeite),
        'Geheimnis auf der Seite = versiegeltes in der Datenbank = das in der Adresse');
-pruefe(!totp_an($uid), 'angefangen heißt noch nicht eingeschaltet (E-P5c-54)');
+pruefe(!totp_an($uid), 'angefangen heißt noch nicht eingeschaltet');
 $z2 = http('GET', 'zweitfaktor.php');
 $geheim2 = preg_match('/class="codeblock-wert">([A-Z2-7 ]+)</', $z2['rumpf'], $gs2) ? str_replace(' ', '', $gs2[1]) : '';
 pruefe($geheim2 !== '' && $geheim2 === $geheimSeite, 'Neuladen behält das Geheimnis');
@@ -297,7 +297,7 @@ pruefe($a['code'] === 303 && str_ends_with($a['ort'], 'login.php'),
        'mit Zweitfaktor: Passwort → 303 auf login.php', $a['code'] . ' ' . $a['ort']);
 $b = http('GET', 'api/range.php');
 pruefe($b['code'] === 401 && str_contains($b['rumpf'], 'nicht_angemeldet'),
-       'halbe Anmeldung: API → 401 JSON (E-P5c-53)', $b['code'] . ' ' . substr($b['rumpf'], 0, 80));
+       'halbe Anmeldung: API → 401 JSON', $b['code'] . ' ' . substr($b['rumpf'], 0, 80));
 $b = http('GET', 'index.php');
 pruefe($b['code'] === 302 && str_ends_with($b['ort'], 'login.php'), 'halbe Anmeldung: index.php → login.php');
 $f = code_senden('000000');
@@ -357,7 +357,7 @@ pruefe($r['code'] === 302 && $st === 'aktiv', 'nach dem Code: angemeldet, Lösch
  * ist sein Zweck. `passwort()` beginnt mit einem leeren Behälter (ein neuer
  * Browser); `$mitGeraet()` behält das Gerätecookie (derselbe Browser nach
  * dem Abmelden). */
-echo "== 5b. Gerät merken (SR-02)\n";
+echo "== 5b. Gerät merken\n";
 if (!zweitfaktor_geraete_da($pdo)) {
     pruefe(false, 'Gerät merken', 'die Tabelle vertraute_geraete fehlt — update.php, nicht gemessen');
 } else {
@@ -395,7 +395,7 @@ if (!zweitfaktor_geraete_da($pdo)) {
     pruefe(str_contains($s['rumpf'], 'name="merken"') && str_contains($s['rumpf'], 'Dieses Gerät 7 Tage merken'),
            'Code-Schritt (Admin): Haken „Dieses Gerät 7 Tage merken"');
     $s = http('GET', 'login.php?art=rc');
-    pruefe(!str_contains($s['rumpf'], 'name="merken"'), 'im Formular des Wiederherstellungscodes kein Haken (E-SR-18)');
+    pruefe(!str_contains($s['rumpf'], 'name="merken"'), 'im Formular des Wiederherstellungscodes kein Haken');
     $pdo->prepare("UPDATE users SET role = 'user' WHERE id = ?")->execute([$uid]);
     $s = http('GET', 'login.php');
     pruefe(str_contains($s['rumpf'], 'Dieses Gerät 30 Tage merken'), 'dasselbe Konto als NutzerIn: „30 Tage" — die andere Gruppe');
@@ -415,7 +415,7 @@ if (!zweitfaktor_geraete_da($pdo)) {
     pruefe($a['code'] === 302 && str_ends_with($a['ort'], 'index.php'),
            'derselbe Browser nach dem Abmelden: Passwort → 302 auf index.php, kein Code', $a['code'] . ' ' . $a['ort']);
 
-    // 2a. Die Kontosperre trifft den Rater, nicht das gemerkte Gerät (KA-03, F-KA-42)
+    // 2a. Die Kontosperre trifft den Rater, nicht das gemerkte Gerät
     for ($i = 0; $i < 60 && rate_erlaubt('login', null, rate_nur_konto($mail)); $i++) {
         rate_misserfolg('login', null, rate_nur_konto($mail));
     }
@@ -431,7 +431,7 @@ if (!zweitfaktor_geraete_da($pdo)) {
     $keks = $merkKeks;
     $a = $mitGeraet();
     pruefe($a['code'] === 302 && str_ends_with($a['ort'], 'index.php'),
-           'gesperrtes Konto, gemerktes Gerät: angemeldet — die Sperre trifft es nicht (F-KA-42)',
+           'gesperrtes Konto, gemerktes Gerät: angemeldet — die Sperre trifft es nicht',
            $a['code'] . ' ' . $a['ort']);
     http('GET', 'logout.php');
     $pdo->prepare('DELETE FROM rate_limits WHERE merkmal = ?')->execute([$merkmal]);
@@ -595,7 +595,7 @@ if (!zweitfaktor_geraete_da($pdo)) {
  * DIE FRIST WIRD IN DER SITZUNGSDATEI GESTELLT, nicht abgewartet: 15 Minuten
  * sind zu lang fuer eine Probe. Gestellt wird die eine Zahl hinter
  * `zf_frisch_bis|i:`, sonst nichts. */
-echo "== 5c. Frischer Code (SR-07)\n";
+echo "== 5c. Frischer Code\n";
 if (!zweitfaktor_geraete_da($pdo)) {
     pruefe(false, 'Frischer Code', 'die Tabelle vertraute_geraete fehlt — update.php, nicht gemessen');
 } else {
@@ -672,7 +672,7 @@ if (!zweitfaktor_geraete_da($pdo)) {
         $frischStellen(time() + 600);
         $faelle = ['https://boese.invalid/'                  => 'index.php',
                    '//boese.invalid/betrieb_server.php'      => 'index.php',
-                   'admin_installation.php'                  => 'index.php',   // keine Seite der Liste (bis KA-03: admin_users.php)
+                   'admin_installation.php'                  => 'index.php',   //
                    'betrieb_server.php?x=<script>#k-schluessel' => 'betrieb_server.php#k-schluessel',
                    'admin_user.php?id=' . $uid               => 'admin_user.php?id=' . $uid];
         $ist = [];
@@ -710,7 +710,7 @@ if (!zweitfaktor_geraete_da($pdo)) {
  *
  * DAS KONTO WIRD BETREIBERIN wie in 5c — das Schluesselblatt zeigt die
  * Frische an der Seite selbst. */
-echo "== 5d. Passkeys an der Anlage (SR-09)\n";
+echo "== 5d. Passkeys an der Anlage\n";
 if (!pk_tabelle_da($pdo) || !zweitfaktor_geraete_da($pdo) || !db_hat_spalte($pdo, 'passkeys', 'rp_id')) {
     pruefe(false, 'Passkeys an der Anlage', 'die Tabelle passkeys fehlt oder ist alt — update.php, nicht gemessen');
 } else {
@@ -772,8 +772,8 @@ if (!pk_tabelle_da($pdo) || !zweitfaktor_geraete_da($pdo) || !db_hat_spalte($pdo
                'falsche Signatur: bleibt im Code-Schritt, Meldung, nicht angemeldet, ein Fehlversuch',
                "HTTP {$f['code']}, Versuche $vorV → " . $versuche());
 
-        // 2b. Das Feld als Liste und ueber dem Deckel
-        //     (B-4): abgewiesen und gezaehlt, ohne PHP-Warnung im Reiter System
+        // 2b. Das Feld als Liste und ueber dem Deckel: abgewiesen und gezaehlt,
+        //     ohne PHP-Warnung im Reiter System
         $vorS = $systemZeilen();
         $vorV = $versuche();
         $f = http('POST', 'login.php', ['csrf' => csrf_von($f['rumpf']), 'schritt' => 'code',
@@ -841,9 +841,9 @@ if (!pk_tabelle_da($pdo) || !zweitfaktor_geraete_da($pdo) || !db_hat_spalte($pdo
         $b = http('GET', 'betrieb_schluesselblatt.php');
         $seite = http('GET', $b['ort']);
         /* 5a. AUCH DIE BESTAETIGUNGSSEITE nimmt das Feld als Liste und ueber
-         *     dem Deckel ohne PHP-Warnung (dritte Lesung 3B-1): bis dahin nur
-         *     am Code-Schritt gemessen. Jede Einsendung verbraucht die
-         *     Herausforderung; die naechste Seite stellt eine neue. */
+         *     dem Deckel ohne PHP-Warnung, nicht nur der Code-Schritt. Jede
+         *     Einsendung verbraucht die Herausforderung; die naechste Seite
+         *     stellt eine neue. */
         $vorS = $systemZeilen();
         $vorV = $versuche();
         $bl = http('POST', $b['ort'], ['csrf' => csrf_von($seite['rumpf']), 'passkey_antwort' => ['x']]);
@@ -1079,8 +1079,8 @@ pruefe($ohneAdmin['verwaltung'] === $ohne['verwaltung'] - 1,
        'ein Admin ohne Zweitfaktor fällt aus der Zahl der handlungsfähigen',
        json_encode($ohne) . ' → ' . json_encode($ohneAdmin));
 $zeile = null;
-/* In jeder Karte gesucht: Seit Web 24.7 steht die Zeile in „Konten",
-   nicht mehr in „Server" (Konzept OF, E-OF-72). */
+/* In jeder Karte gesucht: Die Zeile steht in „Konten", nicht in
+   „Server". */
 foreach (status_erhebung()['karten'] as $k) {
     foreach ($k['zeilen'] as $z) {
         if ($z['text'] === 'Verwaltungskonten') { $zeile = $z; }
@@ -1126,7 +1126,7 @@ foreach ($faelle as [[$v, $b, $a], [$plakette, $ton, $fall]]) {
  * DER WERT IN `app_state` STEHT AM ENDE WIEDER WIE VORHER — der Erfolgsfall
  * würfelt ihn neu, und die örtliche Anlage soll den Wert behalten, den sie
  * vor der Probe hatte. */
-echo "== 8. Notzugang der einzigen BetreiberIn (SR-04)\n";
+echo "== 8. Notzugang der einzigen BetreiberIn\n";
 $pdo->exec("DELETE FROM users WHERE email LIKE 'zweitfaktor-bf-%@probe.pruefung'");
 $nwMail = 'zweitfaktor-notweg@probe.pruefung';
 $nwZwei = 'zweitfaktor-notweg-zwei@probe.pruefung';
@@ -1233,14 +1233,14 @@ try {
     $s2 = $nwSitzung();
     pruefe($s1['get']['code'] === 200 && $s1['kennung'] !== '' && $s2['kennung'] !== ''
            && $s1['kennung'] !== $s2['kennung'],
-           'GET: 200, jede Sitzung bekommt ihren eigenen Namen (E-SR-82)',
+           'GET: 200, jede Sitzung bekommt ihren eigenen Namen',
            $s1['get']['code'] . ' ' . $s1['kennung'] . ' / ' . $s2['kennung']);
     pruefe($nwGleich($s1['get']['rumpf']) === $nwGleich($s2['get']['rumpf']),
            'GET: der Rumpf ist bis auf Token, Nonce und Namen gleich');
     $s1b = http('GET', 'zweitfaktor_notweg.php');   // $keks steht noch auf $s2
     pruefe(str_contains($s1b['rumpf'], $s2['kennung']), 'GET in derselben Sitzung: derselbe Name');
     pruefe((glob($srv . '/*.txt') ?: []) === $txtVorher,
-           'GET schreibt keine Datei ins Anwendungsverzeichnis (E-SR-81)');
+           'GET schreibt keine Datei ins Anwendungsverzeichnis');
     pruefe(str_contains($s1['get']['rumpf'], "SELECT v FROM app_state WHERE k = 'notzugang_geheim'")
            && !str_contains($s1['get']['rumpf'], $nwWert()),
            'GET nennt die Abfrage, aber nie den Wert');
@@ -1396,7 +1396,7 @@ try {
                            AND art = 'totp_zurueckgesetzt' AND betroffen_user_id = $nwId")->fetchAll(PDO::FETCH_ASSOC);
     pruefe(count($prot) === 1 && (json_decode((string)$prot[0]['daten'], true)['weg'] ?? '') === 'notweg'
            && $prot[0]['urheber_art'] === 'job' && str_contains((string)$prot[0]['text'], 'Notzugang'),
-           'Protokoll „totp_zurueckgesetzt": weg = notweg, Urheber job (E-SR-86), Text nennt den Notzugang',
+           'Protokoll „totp_zurueckgesetzt": weg = notweg, Urheber job, Text nennt den Notzugang',
            json_encode($prot));
     $mails = $pdo->prepare("SELECT text FROM mail_warteschlange WHERE id > ? AND schluessel = 'totp_zurueckgesetzt'
                               AND empfaenger = ?");

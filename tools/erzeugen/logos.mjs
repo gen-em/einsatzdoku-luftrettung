@@ -3,12 +3,12 @@
  *
  * WOFUER. Die Anwendung liefert die Produktmarke NAdoku in drei Fassungen
  * als SVG aus (farbig, farbig-negativ, weiss — Branding-Repo
- * `gen-em/gen-em-branding`, `1 Logos/Produktmarken/NAdoku/`, seit
- * Schritt 26). Alles Uebrige ist ABLEITUNG und soll keine sein, die jemand
- * in einem Bildprogramm nachbaut — sonst driften Zeichen und Favicon
- * auseinander, sobald eine Farbe sich aendert. Genau das war einmal der
- * Fall: Die Logodateien trugen Naeherungen der Markenfarben, und das Favicon
- * trug sie mit (Backlog Nr. 62).
+ * `gen-em/gen-em-branding`, `1 Logos/Produktmarken/NAdoku/`). Alles
+ * Uebrige ist ABLEITUNG und soll keine sein, die jemand in einem
+ * Bildprogramm nachbaut — sonst driften Zeichen und Favicon auseinander,
+ * sobald eine Farbe sich aendert. Genau das war einmal der Fall: Die
+ * Logodateien trugen Naeherungen der Markenfarben, und das Favicon trug
+ * sie mit.
  *
  * WAS GEHOLT WIRD, je Zeichen (Hubschrauber, NEF), seit Repo-Commit
  * e7bf4fc aus `1 Logos/Produktmarken/NAdoku/Favicon/<hubschrauber|nef>/`
@@ -17,10 +17,10 @@
  *   favicon.svg          -> favicon-<stamm>.svg
  *   favicon-32.png       -> favicon-<stamm>-32.png
  *   apple-touch-icon.png -> apple-touch-<stamm>.png   (180 px auf Schnee)
- * und einmal `favicon.ico` des Hubschraubers -> `server/favicon.ico` (16,
- * 32, 48 px, der Standard der Installation). Bis dahin zeichnete dieses
- * Skript die Favicons selbst nach dem Rezept des Repos; zwei Erzeuger fuer
- * dieselben Dateien laufen frueher oder spaeter auseinander (E-MA-35).
+ * und einmal `favicon.ico` des Hubschraubers -> `server/favicon.ico`
+ * (16, 32, 48 px, der Standard der Installation). Dieses Skript
+ * zeichnet die Favicons nicht selbst; zwei Erzeuger fuer dieselben
+ * Dateien laufen frueher oder spaeter auseinander.
  *   icon-192.png, icon-512.png, icon-maskable-512.png
  *                        -> symbol-<stamm>-192.png, -512.png, -maskierbar-512.png
  *   site.webmanifest     -> <stamm>.webmanifest; Farben und Symbolliste aus
@@ -30,8 +30,7 @@
  * WAS ENTSTEHT, je Zeichen:
  *   <stamm>-farbig.png,        500 px breit — die Quelle der Bildmarken der
  *   <stamm>-farbig-negativ.png Android-App (`android/werkzeuge/bildmarken.sh`;
- *                              die App nennt die dunkle Fassung „weiss", wie
- *                              das Web bis Schritt 26)
+ *                              die App nennt die dunkle Fassung „weiss")
  *
  * WANN LAUFEN LASSEN. Immer, wenn eine Datei der Produktmarke sich aendert
  * oder das Repo nachgezogen wird.

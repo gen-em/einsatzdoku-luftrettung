@@ -10,20 +10,18 @@
 # nachbaut".
 #
 # Das Rezept ist aus den vorhandenen Dateien zurueckgerechnet und reproduziert
-# sie PIXELGLEICH (geprueft mit `compare -metric AE`, Ergebnis 0 fuer alle vier
-# Dateien, die es vorher schon gab) — bis zum 13.09.2026 stand hier das
-# staerkere "bitgleich", das dieses Messmittel nicht deckt. Warum:
-# LIESMICH.md, Abschnitt "Warum es dieses Werkzeug gibt".
+# sie PIXELGLEICH (geprueft mit `compare -metric AE`); "bitgleich" deckt
+# dieses Messmittel nicht. Warum: LIESMICH.md, Abschnitt "Warum es dieses
+# Werkzeug gibt".
 #
 # Anleitung: LIESMICH.md im selben Verzeichnis.
 
 set -euo pipefail
 
 WURZEL="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-# Seit Schritt 26 die Fassung „farbig-negativ" der Produktmarke
-# (Branding-Repo): Grundform Schnee, Federfarben bleiben — das, was hier
-# bis dahin „weiss" hiess (die Dunkelgrund-Fassung). Neu erzeugt mit Uhr
-# 4.3.3 (Schritt 26, MA-17, Backlog Nr. 520).
+# Die Fassung „farbig-negativ" der Produktmarke (Branding-Repo):
+# Grundform Schnee, Federfarben bleiben (die Dunkelgrund-Fassung). Neu
+# erzeugt mit Uhr 4.3.3.
 HELI="$WURZEL/server/assets/images/nadoku-hubschrauber-farbig-negativ.svg"
 NEF="$WURZEL/server/assets/images/nadoku-nef-farbig-negativ.svg"
 UHR="$WURZEL/watch"

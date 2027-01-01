@@ -1,9 +1,9 @@
 /* Wege der Gruppe `AP4` — Rettungsmittel: Typ, Kurzname, Standort optional.
  * ===========================================================================
  *
- *   E-S9-09  Vier Typen, ein Kurzname, der Standort wird freiwillig
- *   Nr. 69   Der Kurzname steht in der Leiste
- *   PS-10.1  Typ und Kurzname überleben Zuordnung und Rückweg
+ *   Vier Typen, ein Kurzname, der Standort wird freiwillig ·
+ *   Der Kurzname steht in der Leiste · Typ und Kurzname
+ *   überleben Zuordnung und Rückweg
  *
  * WARUM DIESE WEGE DURCH DAS FORMULAR GEHEN UND NICHT ÜBER SQL: Die
  * Regeln je Typ (Rollen-Vorlagen nur bei „Standard", Betriebsart bei
@@ -17,13 +17,12 @@
  * wieder ab — dasselbe Muster wie bei den Windenkacheln in `ap3.mjs`.
  */
 
-/* ZWEI ADRESSEN STATT EINER. Früher stand alles auf dem
- * Reiter `t=rettungsmittel`; den gibt es nicht mehr. Was an einem Standort
- * haengt, steht auf SEINER Seite, und was an keinem haengt, auf der LISTE
- * (Karte „Ohne Standort"). Die Wege legen beides an —
- * deshalb liest `liste()` beide Seiten und `loeschen()` sucht auf beiden.
- * Eine Probe, die nur die eine kennt, meldet „0 angelegt" fuer einen
- * Datensatz, der sehr wohl entstanden ist, und laesst ihn stehen. */
+/* ZWEI ADRESSEN STATT EINER. Was an einem Standort haengt, steht auf
+ * SEINER Seite, und was an keinem haengt, auf der LISTE (Karte „Ohne
+ * Standort"). Die Wege legen beides an — deshalb liest `liste()` beide
+ * Seiten und `loeschen()` sucht auf beiden. Eine Probe, die nur die eine
+ * kennt, meldet „0 angelegt" fuer einen Datensatz, der sehr wohl
+ * entstanden ist, und laesst ihn stehen. */
 const LISTE = k => `${k.basis}/einstellungen.php?t=standorte`;
 const SEITE = (k, bid) => `${k.basis}/einstellungen.php?t=standort&s=${bid}`;
 
@@ -42,10 +41,9 @@ async function ersterStandort(k) {
 /**
  * Ein Rettungsmittel anlegen — IM DIALOG.
  *
- * Früher stand unter der Liste ein Formular (`form.ac-form`); die
- * Probe füllte es und drückte den Knopf. Das Formular gibt es nicht mehr:
- * „Anlegen" im Kartenkopf öffnet `#dlg-veh`. Der Weg der Probe ist
- * damit ein Klick länger — und misst dafür genau das, was eine Person tut.
+ * Ein Formular auf der Seite gibt es nicht: „Anlegen" im
+ * Kartenkopf öffnet `#dlg-veh`. Der Weg der Probe ist damit ein
+ * Klick länger — und misst dafür genau das, was eine Person tut.
  *
  * `ohneStandort` ist kein Haken mehr, sondern der erste Eintrag der
  * Standortauswahl (Wert 0). Die Auswahl erscheint nur bei den Typen ohne
@@ -138,13 +136,12 @@ const ZEILEN_LESEN = () => {
 /**
  * ALLE Rettungsmittel mit ihren sichtbaren Angaben — ueber ALLE Seiten.
  *
- * Früher stand der ganze Bestand auf einer Seite, und „6 insgesamt"
- * war eine Abfrage. Jetzt traegt jede Standortseite die Rettungsmittel IHRES
- * Standorts und die Liste die Karte „Ohne Standort" — wer nur die erste
- * Seite liest, zaehlt 5 statt 6 und haelt den Referenzbestand fuer
- * verkleinert. Gelesen wird deshalb jede Standortseite der Liste und die
- * Liste selbst; die Karte, in der eine Zeile steht, kommt mit (`karte`), und
- * genau daran unterscheiden die Wege „am Standort" von „ohne Standort".
+ * Dabei traegt jede Standortseite die Rettungsmittel IHRES Standorts und
+ * die Liste die Karte „Ohne Standort" — wer nur die erste Seite liest,
+ * zaehlt 5 statt 6 und haelt den Referenzbestand fuer verkleinert. Gelesen
+ * wird deshalb jede Standortseite der Liste und die Liste selbst; die
+ * Karte, in der eine Zeile steht, kommt mit (`karte`), und genau daran
+ * unterscheiden die Wege „am Standort" von „ohne Standort".
  */
 async function liste(k) {
   const auf = () => k.seite.evaluate(
@@ -183,11 +180,10 @@ async function loeschen(k, name, bid) {
     }, [ZEILEN_LESEN.toString(), name]);
     if (formular === null) { return false; }
     if (!formular) { throw new Error(`Löschformular von „${name}" ohne id`); }
-    /* AUF DIE SEITE WARTEN, NICHT AUF DIE UHR. Hier standen fest
-       400 ms nach dem Abschicken — dasselbe Muster, das im vierten vollen
-       Prüfstand in `ap5.mjs` sechs Wege gekostet hat (dort `abschicken()`):
-       Kommt die Antwort später, schlägt ihre Navigation in den nächsten
-       `gehZu()` ein, und der meldet „interrupted by another navigation". */
+    /* AUF DIE SEITE WARTEN, NICHT AUF DIE UHR. Feste 400 ms nach dem
+       Abschicken genügen nicht (`abschicken()` in `ap5.mjs`): Kommt die
+       Antwort später, schlägt ihre Navigation in den nächsten `gehZu()`
+       ein, und der meldet „interrupted by another navigation". */
     await Promise.all([
       k.seite.waitForNavigation({ waitUntil: 'load' }).catch(() => {}),
       k.seite.evaluate((id) => document.getElementById(id).submit(), formular),

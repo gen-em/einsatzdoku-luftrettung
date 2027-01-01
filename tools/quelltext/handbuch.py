@@ -14,13 +14,12 @@ die Kodierung, rendert es nicht; und ein Bild aus fremder Quelle zeigt die
 Anwendung nicht an, weil sie keine fremde Quelle zur Laufzeit lädt
 (`CLAUDE.md` 4).
 
-FRÜHER EIN SCHRITT IN STUFE 1, den der Prüfstand nie fuhr. Die
-Prüfung ist dieselbe geblieben — `cmark-gfm --validate-utf8`, dazu das
-Muster für ein Bild mit Adresse — und um EINE Zeile gewachsen: Die Kodierung
-wird streng gelesen. `--validate-utf8` scheitert an kaputten Bytes nicht, es
-ERSETZT sie still durch U+FFFD und endet mit 0; der Tor-Schritt hätte ein
-kaputtes Handbuch grün gemeldet. Gefunden von der Selbstprobe dieser Datei
-beim Umzug. `cmark-gfm` kommt mit der Ausbaustufe `web`
+EINE EIGENE PRÜFUNG — `cmark-gfm --validate-utf8`, dazu das Muster für ein
+Bild mit Adresse — und um EINE Zeile gewachsen: Die Kodierung wird streng
+gelesen. `--validate-utf8` scheitert an kaputten Bytes nicht, es ERSETZT sie
+still durch U+FFFD und endet mit 0; der Tor-Schritt hätte ein kaputtes
+Handbuch grün gemeldet. Gefunden von der Selbstprobe dieser Datei beim
+Umzug. `cmark-gfm` kommt mit der Ausbaustufe `web`
 (`tools/sandbox/aufbauen.sh`) und im Tor über `apt-get`. Fehlt es, ist das
 rc 2 — rot, nicht still grün.
 """

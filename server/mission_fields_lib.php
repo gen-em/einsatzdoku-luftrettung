@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Abgeleitete Sichten auf den zentralen Feldkatalog (mission_fields.php).
  *
@@ -245,18 +245,18 @@ function mf_ort_spalten(array $f): array
 /**
  * Optionen eines Auswahlfeldes als `wert => beschriftung`.
  *
- * DER GESPEICHERTE WERT IST NICHT IMMER DIE BESCHRIFTUNG. Bis dahin
- * war er es immer: 'options' war eine einfache Liste, und was dort stand, ging
- * genau so in die Spalte. Mit der Transportart geht das nicht mehr auf — die
- * Spalte ist ein `ENUM('air','ground','ambulant')`, angezeigt gehoert „Luft",
- * „Boden", „Ambulant". Ein Katalog, der die Beschriftung speichert, haette dort
- * eine abgeschnittene Zelle erzeugt (MySQL-Warnung 1265), und zwar still.
+ * DER GESPEICHERTE WERT IST NICHT IMMER DIE BESCHRIFTUNG. 'options' ist
+ * nicht immer eine einfache Liste, deren Eintraege genau so in der Spalte
+ * stehen. Mit der Transportart geht das nicht auf — die Spalte ist ein
+ * `ENUM('air','ground','ambulant')`, angezeigt gehoert „Luft", „Boden",
+ * „Ambulant". Ein Katalog, der die Beschriftung speichert, haette dort eine
+ * abgeschnittene Zelle erzeugt (MySQL-Warnung 1265), und zwar still.
  *
  * Beide Schreibweisen sind deshalb zulaessig, und diese Funktion ist die
  * einzige Stelle, die sie unterscheidet:
  *
- *   ['0','1','2']                         Wert = Beschriftung (wie bisher)
- *   ['air' => 'Luft', 'ground' => 'Boden'] Wert links, Beschriftung rechts
+ *   ['0','1','2'] Wert = Beschriftung ['air' => 'Luft', 'ground' =>
+ *   'Boden'] Wert links, Beschriftung rechts
  *
  * Auch die Listen aus 'options_src' (Stammdaten) laufen hier durch — sie sind
  * Listen, und fuer sie aendert sich nichts.
@@ -478,7 +478,7 @@ function mf_missions_gruende(): array
         'other_resources' =>
             'TOTE ALTSPALTE. Seit der Migration 2026_07 liegen die weiteren Rettungsmittel als Zeilen in mission_resources und werden als \'resources\' gesichert. Die Spalte wurde damals nur nicht geloescht.',
         'notes' =>
-            'Seit Web 19.0.0 liegt die Einsatznotiz im pat_blob und faellt mit ihm unter die Export-Schranke (S9/AP7). Die Spalte traegt nur noch Altbestand, den api/pat_anheben.php abraeumt.',
+            'Seit Web 19.0.0 liegt die Einsatznotiz im pat_blob und faellt mit ihm unter die Export-Schranke. Die Spalte traegt nur noch Altbestand, den api/pat_anheben.php abraeumt.',
         'created_at' =>
             'Im Backup enthalten (die Datei soll den Bestand vollstaendig abbilden), im Export nicht: Dort steht der Anlegezeitpunkt der DATEI im Kopf, und zwei Zeitpunkte gleichen Namens nebeneinander wurden verwechselt.',
         'deleted_at' =>
@@ -574,10 +574,11 @@ function mf_spalten(string $zweck, string $praefix = '', bool $alias = true,
  * BACKTICKS AUCH UM DEN NAMEN, NICHT NUR UM DEN ALIAS. In die Liste der
  * Sicherung fliessen ueber `$extraCols` Namen, die noch dazukommen. Heute
  * ist keiner reserviert; die Bauform ist der Punkt — eine Spaltenliste per
- * `implode()` ueber die blossen Namen haette auf MySQL 8.4.0 bis 8.4.10
- * das Einspielen verhindert. Diese Datei macht SQL-Text aus Spaltennamen, und nur sie:
- * `mf_spalten_sql()` fuer einen Zweck, `mf_liste_sql()` fuer eine Liste,
- * die ein Aufrufer selbst erweitert, `mf_bezeichner()` fuer einen Namen.
+ * `implode()` ueber die blossen Namen verhinderte mit einem reservierten
+ * Namen das Einspielen. Diese Datei macht SQL-Text aus Spaltennamen, und
+ * nur sie: `mf_spalten_sql()` fuer einen Zweck, `mf_liste_sql()` fuer eine
+ * Liste, die ein Aufrufer selbst erweitert, `mf_bezeichner()` fuer einen
+ * Namen.
  */
 function mf_spalten_sql(string $zweck, string $praefix = '', bool $alias = true): string
 {

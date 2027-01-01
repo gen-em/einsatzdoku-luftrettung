@@ -1,9 +1,9 @@
-/* Weg zu Backlog Nr. 568 — ein Gerätebuch, das nicht aufgeht.
+/* Weg: ein Gerätebuch, das nicht aufgeht.
  * ===========================================================================
  *
- * E-KA-92, Mockup M-KA-04. Liefert der Server ein Gerätebuch, das der
- * Browser nicht öffnen kann (beschädigt oder ersetzt), repariert der
- * Browser es selbst — er übernimmt dabei NICHTS vom Server:
+ * Liefert der Server ein Gerätebuch, das der Browser nicht öffnen
+ * kann (beschädigt oder ersetzt), repariert der Browser es selbst —
+ * er übernimmt dabei NICHTS vom Server:
  *
  *   - `geraetebuch-unlesbar-neu`: Dieser Browser hat keine eigene Fassung.
  *     Er legt ein neues, leeres Buch mit einer Version über der des Servers
@@ -32,7 +32,7 @@ const buchLeeren = () => execFileSync('mariadb', ['nadoku', '-e',
 const PROBEGERAET = 'probe-nr568-geraet';
 const geraetAnlegen = () => execFileSync('mariadb', ['nadoku', '-e',
   `INSERT INTO devices (user_id, device_id, api_key_hash, label, active, geraet_art, spk, herkunft)
-   SELECT id, '${PROBEGERAET}', 'x', 'Probegerät Nr. 568', 1, 'handy',
+   SELECT id, '${PROBEGERAET}', 'x', 'Probegerät Buch', 1, 'handy',
           REPLACE(TO_BASE64(CONCAT(0x04, RANDOM_BYTES(64))), CHAR(10), ''), 1 FROM users WHERE email = 'admin@example.invalid';`],
   { cwd: WURZEL, stdio: 'ignore' });
 const geraetLoeschen = () => execFileSync('mariadb', ['nadoku', '-e',

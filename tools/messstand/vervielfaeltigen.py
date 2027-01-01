@@ -50,12 +50,12 @@ Grund ist eine gemessene Überraschung: Der erste Lauf meldete 5046 Einsätze
 und legte 4744 an — 302 fehlten, ab Runde 26 dreizehn je Runde.
 
 Die Ursache ist die Regel D1 des Einspielwegs, und sie ist richtig so: Ein in
-der Datei AKTIVER Diensttag, dessen Datum im Zielkonto einen Tag im Papierkorb
-trifft, wird übersprungen ("Ablehnen statt Zurückholen", `backup_lib.php`).
-Die Referenz trägt einen Diensttag im Papierkorb; vervielfältigt trägt ihn
-jede Runde. Bei drei Tagen Versatz landen spätere Runden mit ihren aktiven
-Tagen zwangsläufig auf den Papierkorbdaten früherer — und verlieren sie
-mitsamt ihren Einsätzen.
+der Datei AKTIVER Diensttag, dessen Datum im Zielkonto einen Tag im
+Papierkorb trifft, wird übersprungen ("Ablehnen statt Zurückholen",
+`backup_lib.php`). Die Referenz trägt einen Diensttag im Papierkorb;
+vervielfältigt trägt ihn jede Runde. Bei drei Tagen Versatz landen spätere
+Runden mit ihren aktiven Tagen zwangsläufig auf den Papierkorbdaten der
+anderen — und verlieren sie mitsamt ihren Einsätzen.
 
 Der Papierkorb ist für einen MENGENPRUEFSTAND ohnehin nicht die Frage: Was
 er beim Sichern und Zurückspielen bedeutet, prüfen der Kreislauf und
@@ -73,13 +73,13 @@ AUFRUF
     python3 vervielfaeltigen.py --runden-je-datei 2      # kleinere Pakete
 
 Wie viele Einsätze in eine Datei gehen, entschied bei der einteiligen Datei
-`post_max_size` des Zielservers: Sie ging am Stück hinauf
-(rund 28 KB je Einsatz, bei 8 MB also rund 280 Einsätze). Seit Fassung 4
-schickt der Browser Kopf, Fenster zu 250 Einträgen und Spurteile einzeln;
-die Grenze trifft nur noch das einzelne Teil. Der Vorgabewert bleibt bei drei
-Runden je Datei, damit eine Datei mehrere Eintragsfenster trägt und das
-Einspielen in Fenstern gemessen wird — gemessen am 19.10.2026: 312 Einsätze,
-192 303 Punkte, 8 Teile, 2,30 MB.
+`post_max_size` des Zielservers: Sie ging am Stück hinauf (rund 28 KB je
+Einsatz, bei 8 MB also rund 280 Einsätze). Der Browser schickt Kopf,
+Fenster zu 250 Einträgen und Spurteile einzeln; die Grenze trifft nur das
+einzelne Teil. Der Vorgabewert bleibt bei drei Runden je Datei, damit eine
+Datei mehrere Eintragsfenster trägt und das Einspielen in Fenstern gemessen
+wird — gemessen am 19.10.2026: 312 Einsätze, 192 303 Punkte, 8 Teile, 2,30
+MB.
 """
 from __future__ import annotations
 
@@ -221,11 +221,11 @@ def runde_bauen(quelle: dict, runde: int, abstand_tage: int) -> dict:
         sek = int(delta.total_seconds())
         for pt in (n.get("track") or []):
             pt[4] = int(pt[4]) + sek
-        # Die Loeschvermerke (Nutzlast 13) wandern mit der Spur, aus demselben
-        # Grund wie die Schnitte oben. Bis KA-14 blieben sie in der Zeit der
-        # Runde 0 stehen; das fiel erst auf, als die Weiche umlag: Eine Spur
-        # mit Luecke gilt in Fassung 2 nur mit einem Vermerk, der die Luecke
-        # deckt, und das Einspielen lehnt sie sonst ab (F-KA-122).
+        # Die Loeschvermerke (Nutzlast 13) wandern mit der Spur, aus
+        # demselben Grund wie die Schnitte oben. Sie duerfen nicht in der
+        # Zeit der Runde 0 stehen bleiben: Eine Spur mit Luecke gilt in
+        # Fassung 2 nur mit einem Vermerk, der die Luecke deckt, und das
+        # Einspielen lehnt sie sonst ab.
         for lv in (n.get("loeschungen") or []):
             lv["von_ts"] = int(lv["von_ts"]) + sek
             lv["bis_ts"] = int(lv["bis_ts"]) + sek

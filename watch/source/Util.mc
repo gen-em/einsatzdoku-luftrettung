@@ -11,12 +11,11 @@ module Util {
 
     // ---- Client-Kennung fuer Einsaetze und Ruhesegmente --------------------
     //
-    // WAS SIE IST
-    // Die Kennung ("client_ref") ist der Anker der Idempotenz: Der Server
-    // erkennt an ihr, ob ein Upload denselben Einsatz betrifft wie ein
-    // frueherer. Sie muss auf DIESEM Geraet eindeutig sein und darf sich
-    // niemals wiederholen — der eindeutige Schluessel auf dem Server lautet
-    // (Geraetekennung, client_ref).
+    // WAS SIE IST Die Kennung ("client_ref") ist der Anker der
+    // Idempotenz: Der Server erkennt an ihr, ob ein Upload denselben
+    // Einsatz betrifft wie ein anderer. Sie muss auf DIESEM Geraet
+    // eindeutig sein und darf sich niemals wiederholen — der eindeutige
+    // Schluessel auf dem Server lautet (Geraetekennung, client_ref).
     //
     // WAS VORHER FALSCH WAR
     // Sie bestand aus Praefix plus Zeitstempel in Sekunden ("m-1785000000").
@@ -152,7 +151,7 @@ module Util {
         }
     }
 
-    /* DIE MUSTER DER REANIMATION (E-KG-11 bis -13, seit Uhr 4.5.0).
+    /* DIE MUSTER DER REANIMATION.
      *
      * Eine Regel statt einer Tabelle: KURZ (0,2 s) bestaetigt eine Buchung --
      * einmal ohne, zweimal mit Neustart des Countdowns. LANG (2 s) gehoert
@@ -160,10 +159,10 @@ module Util {
      * mit 100 %.
      *
      * JEDES MUSTER IN EINEM AUFRUF. Ein neuer Aufruf bricht den laufenden ab
-     * (am Geraet beobachtet, Geraete-Eingabe.md 2): Bis Uhr 4.4.0 folgte der
-     * Bestaetigung einer Rhythmuskontrolle sofort der Doppelpuls des
-     * Countdown-Neustarts, und gespuert wurde nur dieser. Drei lange Pulse
-     * mit zwei Pausen sind fuenf Abschnitte, unter der Grenze von acht. */
+     * (am Geraet beobachtet, Geraete-Eingabe.md 2): Folgte der Bestaetigung
+     * einer Rhythmuskontrolle sofort der Doppelpuls des Countdown-Neustarts,
+     * wuerde nur dieser gespuert. Drei lange Pulse mit zwei Pausen sind
+     * fuenf Abschnitte, unter der Grenze von acht. */
     const REA_STAERKE = 100;
     const REA_KURZ_MS = 200;
     const REA_KURZ_PAUSE_MS = 200;

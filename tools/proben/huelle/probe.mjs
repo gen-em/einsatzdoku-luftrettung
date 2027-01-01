@@ -12,11 +12,9 @@
  * und Öffnen eines Spurstücks zu 200 und 500 Punkten in beiden Innenformen
  * (Median aus 9), Absender das Konto.
  *
- * FASSUNG 1 (Kennbyte 0x01, `edk1:`, `edka1:`) misst diese Probe seit
- * KA-07 (Web 27.0.0) nur noch als Gegenlage: Sie muss überall scheitern
- * (`ohne-herkunft`, `kennung`, `altformat`). Bis dahin lief vorweg eine
- * eigene Seite gegen `vektoren.json` und die Gerätehülle der Fassung 1 aus
- * `crypto.js`; beide sind entfernt.
+ * FASSUNG 1 (Kennbyte 0x01, `edk1:`, `edka1:`) misst diese Probe nur
+ * als Gegenlage: Sie muss überall scheitern (`ohne-herkunft`,
+ * `kennung`, `altformat`).
  *
  * `--bestand <Ordner>` nimmt die Skripte aus einem anderen Ordner als
  * `server/assets/` — für die Gegenprobe gegen einen älteren Stand. Was dort

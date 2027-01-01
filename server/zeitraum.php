@@ -44,11 +44,10 @@ ui_seite_start(['titel' => $titel, 'karte' => true]);
 <?php ui_geruest_start(['hilfe' => 'hilfe.php#4-4-diensttage-leiste-jahres-und-monatsuebersicht', 'aktiv' => 'start', 'leiste' => 'diensttage',
                         'zeitraum' => ['jahr' => $jahr, 'monat' => $monat]]); ?>
     <?php
-    /* SEGMENTWAHL NACH ART (vorher eine eigene Tableiste `.arttabs`).
+    /* SEGMENTWAHL NACH ART.
        Sie steht in den Aktionen der Titelzeile — am Desktop rechts neben dem
        Titel, mobil vollbreit darunter. Der Baustein bringt die Bedienung mit:
-       Radios in einer Gruppe wandern von sich aus mit den Pfeiltasten, der
-       eigene keydown-Handler der alten Tableiste ist damit entfallen. */
+       Radios in einer Gruppe wandern von sich aus mit den Pfeiltasten. */
     ob_start();
     ui_segment(['name' => 'art', 'id' => 'artwahl', 'wert' => 'mix',
                 'label' => 'Ansicht nach Art des Diensttags',
@@ -154,7 +153,7 @@ const MONAT = <?= json_js($monat) ?>;
 // Karte bleibt ausgeblendet (CSS [hidden]), bis feststeht, dass mindestens
 // ein Pin gezeichnet wird — preferCanvas fuer performantes Rendering bei
 // mehreren hundert Einsaetzen.
-/* Die Karte entsteht ueber EdKarte.anlegen() (Schritt 15 AP8).
+/* Die Karte entsteht ueber EdKarte.anlegen().
  *
  * DER AUSGANGSAUSSCHNITT STEHT, BEVOR EIN PIN DAZUKOMMT — EdKarte setzt ihn
  * als erstes, vor den Ebenen. Ohne ihn gilt die Karte als "noch nicht
@@ -173,7 +172,7 @@ const map = EdKarte.anlegen('rangemap',
   { mitte: [48.5, 10.5], zoom: 7, leaflet: { preferCanvas: true } });
 
 let missions = [];
-let bases    = [];        // Standorte der Diensttage des Zeitraums (E-P3-40)
+let bases    = [];        // Standorte der Diensttage des Zeitraums
 let fixierteMid = null;   // per Klick festgesetzte Einsatz-ID oder null
 
 /* Diensttage des Zeitraums, gesamt und nach Art (api/range.php). Sie zaehlen
@@ -181,14 +180,14 @@ let fixierteMid = null;   // per Klick festgesetzte Einsatz-ID oder null
    deshalb kommen sie aus der Datenbank und nicht aus der Einsatzliste. */
 let tageGesamt = 0;
 let tageArt = { air: 0, ground: 0, neutral: 0 };
-/* Welche Faehigkeiten die LUFT-Diensttage des Zeitraums tragen (E-S9-04).
-   Aus api/range.php, nicht aus der Einsatzliste gerechnet — der Unterschied
+/* Welche Faehigkeiten die LUFT-Diensttage des Zeitraums tragen. Aus
+   api/range.php, nicht aus der Einsatzliste gerechnet — der Unterschied
    ist der ganze Punkt: „null Windeneinsaetze" ist etwas anderes als „Winde
    nicht eingerichtet". Vorgabe `false`, damit eine alte Antwort ohne den
    Schluessel die Kacheln versteckt statt sie falsch zu zeigen. */
 let faehig = { winch: false, bergwacht: false };
 
-/* Tableiste und gewaehlte Ansicht (E28).
+/* Tableiste und gewaehlte Ansicht.
  *
  * `tabsAn` sagt, ob es ueberhaupt etwas zu waehlen gibt: nur wenn im Zeitraum
  * BEIDE Arten vorliegen. `ansicht` ist dann der gewaehlte Tab; ohne Tableiste
@@ -197,16 +196,15 @@ let faehig = { winch: false, bergwacht: false };
 let tabsAn = false;
 let ansicht = 'mix';
 
-/* FARBEN AUS DEN TOKEN (E-P3-18). Zwei Hexwerte standen hier fest im Skript;
-   seit O7 kommen sie aus :root, wie in geo.js. Die Hervorhebung war ROT und
-   ist jetzt ORANGE: Rot heißt in dieser Oberfläche „Aufmerksamkeit" (Fehler,
-   Löschen), und ein Höchstwert ist kein Fehler (E-P3-37). */
+/* FARBEN AUS DEN TOKEN. Sie kommen aus :root, wie in geo.js. Die Hervorhebung ist ORANGE,
+   nicht ROT: Rot heißt in dieser Oberfläche „Aufmerksamkeit" (Fehler,
+   Löschen), und ein Höchstwert ist kein Fehler. */
 const _wurzel = getComputedStyle(document.documentElement);
 const token = n => _wurzel.getPropertyValue(n).trim();
 const FARBE_HERVOR = token('--orange');
 const FARBE_NORMAL = token('--blau');
 
-/* Alle Pins in EINER Ebene. Der Tab filtert die Karte mit (A13b), und eine
+/* Alle Pins in EINER Ebene. Der Tab filtert die Karte mit, und eine
    Ebene laesst sich leeren, ohne die Karte selbst anzufassen. */
 const pinLayer = L.layerGroup().addTo(map);
 
@@ -214,11 +212,11 @@ const pinLayer = L.layerGroup().addTo(map);
  * Definitionen stehen in assets/missiontable.js.
  *
  * WARUM TAG UND DAUER WEITER VON DORT KOMMEN und nicht unmittelbar aus
- * EdFormat: Seit Schritt 15 AP8d sind `fmtTag` und `fmtDur` dort nur noch
- * Weiterleitungen -- aber sie tragen den LEERWERT der Tabelle ('' fuer den
- * Tag, 'kein Ende' fuer die Dauer). Wer hier EdFormat.tag/.dauer naehme,
- * muesste ihn ein zweites Mal hinschreiben, und die beiden Uebersichten
- * liefen beim naechsten Mal auseinander.
+ * EdFormat: `fmtTag` und `fmtDur` sind dort nur Weiterleitungen -- aber
+ * sie tragen den LEERWERT der Tabelle ('' fuer den Tag, 'kein Ende' fuer
+ * die Dauer). Wer hier EdFormat.tag/.dauer naehme, muesste ihn ein
+ * zweites Mal hinschreiben, und die beiden Uebersichten liefen beim
+ * naechsten Mal auseinander.
  *
  * Die vier Zuweisungen lesen `EdMissionTable` zur LADEZEIT. Das traegt:
  * `assets/missiontable.js` steht als <script src> ueber diesem Block, sein
@@ -233,12 +231,12 @@ const extractOrt = EdMissionTable.extractOrt;
 function fmtDe1(n){ return n.toFixed(1).replace('.', ','); }
 
 /* ====================================================================
- * KACHELN JE TAB (Abschnitt 3.7.2, E32/E33).
+ * KACHELN JE TAB.
  *
  * Die Beschriftungen sind tababhaengig: Der Luftrettungs-Tab behaelt die
  * gewohnte Flugterminologie, die uebrigen sprechen neutral. Fuer eine rein
  * luftgebundene Nutzung aendert sich an der Auswertung damit nichts — genau
- * das ist der Zweck (A13f).
+ * das ist der Zweck.
  *
  * Ein Eintrag je Kachel:
  *   id       Kennung, nur fuer die Hervorhebung und zum Wiederfinden
@@ -249,32 +247,28 @@ function fmtDe1(n){ return n.toFixed(1).replace('.', ','); }
  *            verknuepft sie mit ihrem Traeger-Einsatz
  *   nurWenn  (liste, faehig) => bool, datengetriebene Sichtbarkeit.
  *            `liste` ist die GEFILTERTE Einsatzliste der Ansicht, `faehig`
- *            die Faehigkeiten der Luft-Diensttage des GANZEN Zeitraums
- *            (E-S9-04). Wer ueber Vorhandensein statt ueber Zaehlung
- *            entscheidet, nimmt das zweite — es steht auch dann, wenn kein
- *            Einsatz die Sache je ausgeloest hat.
+ *            die Faehigkeiten der Luft-Diensttage des GANZEN Zeitraums.
+ *            Wer ueber Vorhandensein statt ueber Zaehlung entscheidet,
+ *            nimmt das zweite — es steht auch dann, wenn kein Einsatz die
+ *            Sache je ausgeloest hat.
  * ================================================================== */
 
-/* Ein Eintrag je Kachel — seit O7 mit GETRENNTER EINHEIT:
+/* Ein Eintrag je Kachel — mit GETRENNTER EINHEIT:
      wert     (k) => Zahl als Text, OHNE Einheit
      einheit  (k) => "km" | "h" | "m" | "" — sie wird kleiner gesetzt
-   Vorher lieferte eine einzige Funktion "61,0 km" am Stück; der Baustein
-   (ui_kennzahl / .kennzahl-einheit) setzt die Einheit aber kleiner, und das
-   geht nur, wenn sie ein eigenes Element ist. */
+   Der Baustein (ui_kennzahl / .kennzahl-einheit) setzt die Einheit
+   kleiner, und das geht nur, wenn sie ein eigenes Element ist. */
 
-/* SUMMEN OHNE NACHKOMMA, EINZELWERTE MIT (Mockup 30: „486 km" für die Summe,
+/* SUMMEN OHNE NACHKOMMA, EINZELWERTE MIT („486 km" für die Summe,
    „61,0 km" für die längste Strecke). Eine Summe über Dutzende Einsätze auf
    100 m genau anzugeben behauptet eine Genauigkeit, die die Einzelwerte nicht
-   haben — dieselbe Regel wie im Kopf der Trefferliste (O6).
+   haben — dieselbe Regel wie im Kopf der Trefferliste.
 
-   DIE RECHNUNG STEHT SEIT SCHRITT 15 AP8d IN DER ZENTRALE `EdFormat`
-   (assets/format.js), nicht mehr hier: `EdFormat.km(m, { einheit: false })`
+   DIE RECHNUNG STEHT IN DER ZENTRALE `EdFormat`
+   (assets/format.js), nicht hier: `EdFormat.km(m, { einheit: false })`
    fuer den Einzelwert, `EdFormat.kmSumme(m)` fuer die Summe. Den
    Tausenderpunkt bringt `kmSumme()` mit, damit „1.633" nicht als Kommazahl
-   gelesen wird -- diese Seite hatte ihn schon, die Startseite nicht, und
-   genau das war der Grund fuer die Zentrale. Die beiden Formatierer, die
-   hier standen (`wertKm`, `wertKmSumme`), sind damit entfallen; ein dritter
-   (`fmtKmDe`) hatte keinen einzigen Aufrufer und ist mitgegangen.
+   gelesen wird.
 
    OHNE LEERWERT, und das ist nachgesehen statt angenommen: Die Einzelwerte
    stehen hinter `k.maxKm.wert != null`, die Summe rechnet auf `k.km`, das
@@ -286,8 +280,8 @@ function wertGanz(n){ return Number(n).toLocaleString('de-DE'); }
    und Windenzahlen fehlen hier, weil sie sich über beide Arten nicht sinnvoll
    addieren lassen.
 
-   MOBIL SICHTBAR sind die vier mit `mobil: true` (E-P3-37) — und das sind
-   NICHT einfach die ersten vier: Für den Boden zählen Einsätze, Diensttage,
+   MOBIL SICHTBAR sind die vier mit `mobil: true` — und das sind NICHT
+   einfach die ersten vier: Für den Boden zählen Einsätze, Diensttage,
    Einsatzkilometer und die längste Einsatzdauer, für die Luft die
    Winden-Cycles statt des Durchschnitts. Die Auswahl steht deshalb an der
    Kachel und nicht als Positionsregel im Erzeuger. */
@@ -296,7 +290,7 @@ const KACHELN_BODEN = [
   { id: 'tage',         label: 'Diensttage', mobil: true,      wert: k => String(k.tage) },
   { id: 'avgmissions',  label: 'Ø Einsätze / Diensttag',       wert: k => k.tage > 0 ? fmtDe1(k.n / k.tage) : '–' },
   { id: 'secondary',    label: 'Sekundärtransporte',           wert: k => String(k.sek) },
-  /* Die einzige Kachel, die es in der Luftansicht NICHT gibt (E32/A13f),
+  /* Die einzige Kachel, die es in der Luftansicht NICHT gibt,
      obwohl der Haken auch luftgebunden zur Verfügung steht. */
   { id: 'fehl',         label: 'Fehleinsätze',                 wert: k => String(k.fehl) },
   { id: 'totalkm',      label: 'Einsatzkilometer gesamt', mobil: true,
@@ -305,25 +299,24 @@ const KACHELN_BODEN = [
     wert: k => k.maxKm.wert != null ? EdFormat.km(k.maxKm.wert, { einheit: false }) : '–',
     einheit: k => k.maxKm.wert != null ? 'km' : '' },
   /* OHNE Einheit: fmtDur() liefert „1h 28min" — die Einheit steckt schon im
-     Wert. Das Mockup schreibt „0:58 h"; die Anwendung schreibt Dauern seit
-     jeher als „52min" / „1h 28min", und diese Schreibweise gilt (dieselbe
-     dokumentierte Abweichung wie in O4 auf der Einsatzansicht). */
+     Wert. Das Mockup schreibt „0:58 h"; die Anwendung schreibt Dauern
+     als „52min" / „1h 28min", und diese Schreibweise gilt (dieselbe
+     dokumentierte Abweichung wie auf der Einsatzansicht). */
   { id: 'maxdauer',     label: 'Längste Einsatzdauer',    extrem: 'maxDauer', mobil: true,
     wert: k => k.maxDauer.wert != null ? fmtDur(k.maxDauer.wert) : '–' }
 ];
 
-/* GEMISCHT ZEIGT VIER (E-P3-37) — das ist die Funktionsänderung dieses
-   Pakets. Bisher teilte „Gemischt" den Bodensatz mit acht; über beide Arten
-   hinweg sind Kilometer, Dauern und Fehleinsätze aber Äpfel und Birnen: Eine
+/* GEMISCHT ZEIGT VIER — das ist die Funktionsänderung dieses Pakets.
+   „Gemischt" teilt den Bodensatz mit acht nicht; über beide Arten hinweg
+   sind Kilometer, Dauern und Fehleinsätze aber Äpfel und Birnen: Eine
    Flugstrecke von 61 km und eine Fahrstrecke von 12 km stehen für ganz
    verschiedene Einsätze, und ihre Summe beantwortet keine Frage, die jemand
-   stellt. Was über beide Arten trägt, sind Anzahl, Diensttage, ihr Verhältnis
-   und die Sekundärtransporte. Die übrigen Zahlen stehen unverändert in den
-   beiden Artenansichten. */
+   stellt. Was über beide Arten trägt, sind Anzahl, Diensttage, ihr
+   Verhältnis und die Sekundärtransporte. Die übrigen Zahlen stehen
+   unverändert in den beiden Artenansichten. */
 const KACHELN_GEMISCHT = KACHELN_BODEN.slice(0, 4).map(d => ({ ...d, mobil: true }));
 
-/* Die zehn Kacheln der Luftrettung — unverändert in Beschriftung und Umfang
-   (A13f). Die beiden Windenkacheln stehen am ENDE, weil sie als einzige
+/* Die zehn Kacheln der Luftrettung — unverändert in Beschriftung und Umfang. Die beiden Windenkacheln stehen am ENDE, weil sie als einzige
    verschwinden können: eine Lücke mitten im Raster wäre schwerer zu lesen als
    eine kürzere letzte Reihe. */
 const KACHELN_LUFT = [
@@ -341,16 +334,15 @@ const KACHELN_LUFT = [
   { id: 'maxhoehe',     label: 'Höchster Einsatzort',   extrem: 'maxHoehe',
     wert: k => k.maxHoehe.wert != null ? wertGanz(k.maxHoehe.wert) : '–',
     einheit: k => k.maxHoehe.wert != null ? 'm' : '' },
-  /* NACH FAEHIGKEIT, NICHT NACH ZAEHLUNG (E-S9-04, PS-4, Backlog Nr. 104).
-     Kehrt E30/A13d ausdruecklich um. Bis Web 15.8.0 stand hier
-     `liste.some(m => m.winch)`: keine Winde geflogen, keine Kachel — und
-     damit war „null Windeneinsätze" von „Winde nicht eingerichtet" nicht zu
-     unterscheiden. Das eine ist eine Aussage über den Dienst, das andere
-     eine über die Stammdaten, und der Auftraggeber will die erste. Trägt ein
-     Luft-Diensttag des Zeitraums die Fähigkeit, steht die Kachel — auch mit
-     dem Wert 0. Trägt keiner sie, fehlt sie wie bisher.
+  /* NACH FAEHIGKEIT, NICHT NACH ZAEHLUNG.
+     Mit `liste.some(m => m.winch)` hieße es: keine Winde geflogen, keine
+     Kachel — und damit wäre „null Windeneinsätze" von „Winde nicht
+     eingerichtet" nicht zu unterscheiden. Das eine ist eine Aussage über
+     den Dienst, das andere eine über die Stammdaten, und der Auftraggeber
+     will die erste. Trägt ein Luft-Diensttag des Zeitraums die Fähigkeit,
+     steht die Kachel — auch mit dem Wert 0. Trägt keiner sie, fehlt sie.
 
-     Die Fähigkeit ist am Diensttag EINGEFROREN (E29); ein später
+     Die Fähigkeit ist am Diensttag EINGEFROREN; ein später
      abgewähltes Windenrettungsmittel nimmt einem vergangenen Zeitraum seine
      Kachel deshalb nicht weg. */
   { id: 'winchcycles',  label: 'Winden-Cycles', mobil: true,   wert: k => String(k.winden),
@@ -362,9 +354,9 @@ const KACHELN_LUFT = [
 
 const KACHELSATZ = { air: KACHELN_LUFT, ground: KACHELN_BODEN, mix: KACHELN_GEMISCHT };
 
-/* Spalten je Satz (E-P3-37: „Spaltenzahl folgt dem Satz"). Vier Kacheln in
-   vier Spalten, acht in zwei Reihen zu vier, zehn in zwei Reihen zu fünf —
-   so bleibt keine Reihe halb leer. Gilt erst ab 720 px; darunter sind es
+/* Spalten je Satz („Spaltenzahl folgt dem Satz"). Vier Kacheln in vier
+   Spalten, acht in zwei Reihen zu vier, zehn in zwei Reihen zu fünf — so
+   bleibt keine Reihe halb leer. Gilt erst ab 720 px; darunter sind es
    immer zwei. */
 const SPALTEN_JE_SATZ = { air: 5, ground: 4, mix: 4 };
 
@@ -419,13 +411,12 @@ function zeichneStatistik(liste, tage){
 
   const satz = KACHELSATZ[ansicht].filter(def => !def.nurWenn || def.nurWenn(liste, faehig));
 
-  /* MOBIL VIER (E-P3-37). Welche vier, sagt die Kachel selbst (`mobil`).
-     Fällt eine davon am Bestand weg — die Winden-Cycles in einem Zeitraum,
-     dessen Luft-Diensttage die Winde gar nicht tragen (seit Web 15.9.0 der
-     Auslöser, vorher: kein Windeneinsatz) —, rückt die nächste des Satzes
-     nach: Vier Kacheln füllen zwei Reihen zu zweit, drei ließen eine halbe
-     Reihe leer. Das steht so nicht im Konzept; dort ist der Fall
-     „Luftansicht ohne Winde" nicht bedacht. */
+  /* MOBIL VIER. Welche vier, sagt die Kachel selbst (`mobil`). Fällt eine
+     davon am Bestand weg — die Winden-Cycles in einem Zeitraum, dessen
+     Luft-Diensttage die Winde gar nicht tragen —, rückt die nächste des
+     Satzes nach: Vier Kacheln füllen zwei Reihen zu zweit, drei ließen
+     eine halbe Reihe leer. Das steht so nicht im Konzept; dort ist der
+     Fall „Luftansicht ohne Winde" nicht bedacht. */
   const vorn = satz.filter(d => d.mobil);
   while (vorn.length < 4 && vorn.length < satz.length) {
     const naechste = satz.find(d => !vorn.includes(d));
@@ -457,12 +448,12 @@ function zeichneStatistik(liste, tage){
     tile.appendChild(wert);
     tile.appendChild(lab);
 
-    /* Extremwert-Kacheln behalten ihr bisheriges Verhalten: OHNE Kandidat
-       bleiben sie stumm statt zu verschwinden (Konzept 4.6) — sie zeigen
+    /* Extremwert-Kacheln behalten ein eigenes Verhalten: OHNE Kandidat
+       bleiben sie stumm statt zu verschwinden — sie zeigen
        einen Gedankenstrich und sind nicht anklickbar. MIT Kandidat tragen
-       sie seit O7 den Punkt oben rechts und den TAG in der Beschriftung
-       (E-P3-37): „Längste Flugstrecke · 14.08." beantwortet die Frage
-       „welcher Einsatz war das?" schon vor dem Klick. */
+       sie den Punkt oben rechts und den TAG in der Beschriftung:
+       „Längste Flugstrecke · 14.08." beantwortet die Frage „welcher
+       Einsatz war das?" schon vor dem Klick. */
     if (def.extrem && k[def.extrem].mid != null) {
       const traeger = missions.find(m => m.id === k[def.extrem].mid);
       if (traeger) {
@@ -518,9 +509,9 @@ function verdrahteExtremKachel(tile){
     document.querySelectorAll('.kennzahl.aktiv').forEach(t => t.classList.remove('aktiv'));
     fixierteMid = mid;
     tile.classList.add('aktiv');
-    /* Die Zeile erst in die Anzeige holen (Web 21.4.0): Seit der
-       Seitengrenze steht sie nicht mehr sicher da. zeigeEinsatz() zeichnet
-       dafür neu, und onAfterDraw wendet die Festsetzung von oben an. */
+    /* Die Zeile erst in die Anzeige holen: Wegen der Seitengrenze steht
+       sie nicht sicher da. zeigeEinsatz() zeichnet dafür neu, und
+       onAfterDraw wendet die Festsetzung von oben an. */
     tabelle.zeigeEinsatz(mid);
     wendeHervorhebungAn(mid);
     const zeile = document.querySelector(`#rangebody tr[data-mid="${mid}"]`);
@@ -573,38 +564,35 @@ document.addEventListener('click', ev => {
 const tabelle = EdMissionTable.erzeuge({
   table: document.getElementById('rangetable'),
   /* Unter 720 px die Kachel statt der Tabelle — mit Artzeichen und Datum,
-     weil die Einsätze aus verschiedenen Tagen kommen (E-P3-32/37). Beide
-     Formen entstehen aus demselben Zeilenbestand; welche zu sehen ist, sagt
-     das Stylesheet. */
+     weil die Einsätze aus verschiedenen Tagen kommen. Beide Formen
+     entstehen aus demselben Zeilenbestand; welche zu sehen ist, sagt das
+     Stylesheet. */
   kacheln: document.getElementById('rangekacheln'),
   kachelOpts: { artDatum: true, knapp: true },
   sortKey: 'day', sortAsc: true,
-  /* HOECHSTENS 200 ZEILEN AUF EINMAL (Web 21.4.0, R4-17, Nr. 37, E-R4-16) —
-     dieselbe Grenze wie in der Suche. Bis hierher zeichnete diese Seite
-     jede Zeile des Zeitraums: Der Messstand brauchte für ein Jahr mit
-     rund 4000 Einsätzen 42 s bis 88 s bis zur ersten Zeile, je nach
-     Rechner, und die Suche über den ganzen Bestand daneben keine 6 s.
-     Begrenzt ist nur die TABELLE (und unter 720 px die Kacheln). Die
-     Kopfzahl, die km-Summe, die Statistik-Kacheln und die Karte rechnen
-     weiter über den ganzen Zeitraum — die Karte zeichnet alle Pins, auch
-     die der Zeilen, die noch nicht dastehen. Das ist Absicht: Der Zeitraum
-     ist der Rahmen, die Tabelle nur seine Liste. */
+  /* HOECHSTENS 200 ZEILEN AUF EINMAL — dieselbe Grenze wie in der Suche.
+     Bis hierher zeichnete diese Seite jede Zeile des Zeitraums: Der
+     Messstand brauchte für ein Jahr mit rund 4000 Einsätzen 42 s bis 88 s
+     bis zur ersten Zeile, je nach Rechner, und die Suche über den ganzen
+     Bestand daneben keine 6 s. Begrenzt ist nur die TABELLE (und unter 720
+     px die Kacheln). Die Kopfzahl, die km-Summe, die Statistik-Kacheln und
+     die Karte rechnen weiter über den ganzen Zeitraum — die Karte zeichnet
+     alle Pins, auch die der Zeilen, die noch nicht dastehen. Das ist
+     Absicht: Der Zeitraum ist der Rahmen, die Tabelle nur seine Liste. */
   seite: 200,
-  /* Das mobile Sortierblatt und seine Beschriftung baut seit Schritt 15
-     AP9b das Modul. Hier standen 22 Zeilen, die in suche.php zeichengleich
-     noch einmal standen — und ein Klick darin stellte um, ohne dass sich
-     etwas bewegte: setSort() zeichnete nicht, und diese Seite auch nicht. */
+  /* Das mobile Sortierblatt und seine Beschriftung baut das Modul. Ein
+     Klick darin muss zeichnen; setSort() allein zeichnet nicht. */
   sortblatt: document.getElementById('sortliste'),
   sortlabel: document.getElementById('sortlabel'),
   onAfterDraw: (gesamt, gezeigt, zeilen) => {
     document.getElementById('leer').hidden = gesamt > 0;
     document.getElementById('rangetable').hidden = gesamt === 0;
 
-    /* Kopf der Einsatzkarte: Zahl und km-Summe (Mockup 29/31). Anders als auf
-       der Suchseite steht hier NIE „n von m": Der Zeitraum ist der Rahmen,
-       nicht ein Filter über einem größeren Bestand — die Artenwahl daneben
-       sagt schon, welcher Ausschnitt gemeint ist. Seit der Seitengrenze
-       (Web 21.4.0) steht wie dort „200 angezeigt" dahinter, sobald die
+    /* Kopf der Einsatzkarte: Zahl und km-Summe. Anders als
+       auf der Suchseite steht hier NIE „n von m": Der Zeitraum ist der
+       Rahmen, nicht ein Filter über einem größeren Bestand — die Artenwahl
+       daneben sagt schon, welcher Ausschnitt gemeint ist. Wegen der
+       Seitengrenze steht wie dort „200 angezeigt" dahinter, sobald die
        Tabelle weniger zeigt, als der Zeitraum hat: Zahl und Summe bleiben
        die des ganzen Zeitraums, und das soll man nicht raten müssen. */
     const km = zeilen.reduce((sum, m) => sum + (m.distance_m || 0), 0);
@@ -626,19 +614,19 @@ const tabelle = EdMissionTable.erzeuge({
 /* ====================================================================
  * Tabs nach Art (Abschnitt 3.7.1).
  *
- * Die Tableiste erscheint NUR, wenn im Zeitraum beide Arten vorliegen (E28) —
+ * Die Tableiste erscheint NUR, wenn im Zeitraum beide Arten vorliegen —
  * ein einzelner Tab waere eine Wahl ohne Alternative. Liegt nur eine Art vor,
  * bestimmt sie allein die Beschriftung der Kacheln; gezeigt wird trotzdem
  * ALLES, einschliesslich der Einsaetze neutraler Diensttage. Sonst fehlten sie
  * in der einzigen Ansicht, die es dann gibt.
  * ================================================================== */
 
-/** Die Einsaetze der gewaehlten Ansicht (A13b: Kacheln, Tabelle und Karte). */
+/** Die Einsaetze der gewaehlten Ansicht (Kacheln, Tabelle und Karte). */
 function gefiltert(){
   if (!tabsAn) { return missions; }
   if (ansicht === 'air')    { return missions.filter(m => m.kind === 'air'); }
   if (ansicht === 'ground') { return missions.filter(m => m.kind === 'ground'); }
-  return missions;   // „Gemischt" enthaelt auch die neutralen Diensttage (E31)
+  return missions;   // „Gemischt" enthaelt auch die neutralen Diensttage
 }
 
 /** Divisor der Durchschnitte: die Diensttage der gewaehlten Ansicht. */
@@ -649,7 +637,7 @@ function tageDerAnsicht(){
   return tageGesamt;
 }
 
-/* Der Hinweis auf neutrale Diensttage (E31). Er steht ueberall dort, wo
+/* Der Hinweis auf neutrale Diensttage. Er steht ueberall dort, wo
  * neutrale Diensttage MITGEZAEHLT werden — in „Gemischt" und in einer Ansicht
  * ohne Tableiste. In den beiden Artentabs nicht: Dort sind sie nicht dabei,
  * und ein Hinweis auf etwas Nichtgezaehltes verwirrt mehr, als er erklaert. */
@@ -662,11 +650,10 @@ function zeigeNeutralHinweis(){
       ? 'Ein Diensttag dieses Zeitraums ist mitgezählt, aber noch keiner Art zugeordnet'
       : `${n} Diensttage dieses Zeitraums sind mitgezählt, aber noch keiner Art zugeordnet`)
     + ' — ihnen fehlt Standort oder Rettungsmittel.';
-  /* Derselbe Meldungs-Baustein wie ueberall, seit Schritt 15 ueber
-     EdHtml.meldung() -- das Browser-Gegenstueck zu ui_meldung_markup().
-     Gebaut wird er hier, weil erst die Antwort weiss, ob der Hinweis noetig
+  /* Gebaut wird er hier, weil erst die Antwort weiss, ob der Hinweis noetig
      ist. Der Knopf bleibt von Hand geschrieben: Zu ui_knopf() gibt es kein
-     JS-Gegenstueck. Er geht unmaskiert durch, genau wie beim PHP-Baustein. */
+     JS-Gegenstueck. Er geht unmaskiert durch, genau wie beim PHP-Baustein.
+     */
   box.innerHTML = EdHtml.meldung('warn', text, {
     knopf: '<a class="knopf knopf-neutral" href="nachbearbeitung.php">'
          + '<span>Zuordnung nachtragen</span></a>'
@@ -677,7 +664,7 @@ function zeigeNeutralHinweis(){
 /** Segmentwahl anzeigen und den aktiven Punkt setzen. */
 function zeichneSegment(){
   const wahl = document.getElementById('artwahl');
-  /* Die Wahl erscheint NUR, wenn im Zeitraum beide Arten vorliegen (E28) —
+  /* Die Wahl erscheint NUR, wenn im Zeitraum beide Arten vorliegen —
      ein einzelnes Segment wäre eine Wahl ohne Alternative. */
   wahl.hidden = !tabsAn;
   if (!tabsAn) { return; }
@@ -686,17 +673,17 @@ function zeichneSegment(){
   });
 }
 
-/* IN STUECKEN ZEICHNEN (Web 21.6.1, R4-27, Nr. 37, E-R4-64). Ein Jahr mit
- * 4071 Einsaetzen war EINE Aufgabe von 2,7 bis 3,8 s (Messstand, Drossel 6×):
- * erste Zeichnung, Entschluesseln aller Einsaetze, zweite Zeichnung mit
- * Tabelle, Statistik und 4071 Pins. So lange stand die Seite — die erste
- * Zeile war laengst im DOM, aber nicht zu sehen, und kein Klick kam an.
- * Jetzt darf der Browser vor und nach dem Entschluesseln ein Bild zeichnen,
- * und die Karte kommt jedes Mal ein Bild nach der Tabelle. Keine Aufgabe dauert
- * mehr laenger als rund 0,7 s, und die Tabelle ist nach 3,7 s statt 5,8 s
- * zu sehen (Median aus fuenf Laeufen). DER PREIS: Fertig ist die Seite rund
- * 0,7 s spaeter (7,0 statt 6,3 s) — die Bilder dazwischen kosten Zeit. Das
- * ist gewollt (E-R4-64): Wer die Seite oeffnet, will zuerst die Liste.
+/* IN STUECKEN ZEICHNEN. Ein Jahr mit 4071 Einsaetzen war EINE Aufgabe von 2,7
+ * bis 3,8 s (Messstand, Drossel 6×): erste Zeichnung, Entschluesseln aller
+ * Einsaetze, zweite Zeichnung mit Tabelle, Statistik und 4071 Pins. So lange
+ * stand die Seite — die erste Zeile war laengst im DOM, aber nicht zu sehen,
+ * und kein Klick kam an. Deshalb darf der Browser vor und nach dem
+ * Entschluesseln ein Bild zeichnen, und die Karte kommt jedes Mal ein Bild
+ * nach der Tabelle. Keine Aufgabe dauert mehr laenger als rund 0,7 s, und die
+ * Tabelle ist nach 3,7 s statt 5,8 s zu sehen (Median aus fuenf Laeufen). DER
+ * PREIS: Fertig ist die Seite rund 0,7 s spaeter (7,0 statt 6,3 s) — die
+ * Bilder dazwischen kosten Zeit. Das ist gewollt: Wer die Seite oeffnet, will
+ * zuerst die Liste.
  *
  * Das Abwarten eines Bildes steht in `EdHtml.naechstesBild()`,
  * weil die Suche es ebenso braucht. */
@@ -721,12 +708,11 @@ function zeichne(o){
   const liste = gefiltert();
   zeichneSegment();
   zeigeNeutralHinweis();
-  /* Die Spaltensichtbarkeit der Tabelle richtet sich nach DIESER Liste
-     (A13d) — mit EINER Ausnahme: Winde und Bergwacht folgen seit Schritt 15
-     AP9 der FAEHIGKEIT, nicht dem Bestand (E-ZE-31). Die Kacheln oben machen
-     es seit E-S9-04 genauso; hier stand bis jetzt `liste.some(m => m.winch)`,
-     und dadurch zeigte dieselbe Seite die Kachel „Winden-Cycles" und keine
-     Windenspalte, sobald im Zeitraum niemand gewindet hatte.
+  /* Die Spaltensichtbarkeit der Tabelle richtet sich nach DIESER Liste — mit EINER Ausnahme: Winde und Bergwacht folgen der
+     FAEHIGKEIT, nicht dem Bestand. Die Kacheln oben machen es genauso;
+     `liste.some(m => m.winch)` zeigte auf derselben Seite die Kachel
+     „Winden-Cycles" und keine Windenspalte, sobald im Zeitraum niemand
+     gewindet hat.
 
      IM BODENGEBUNDENEN TAB BLEIBEN BEIDE SPALTEN WEG, auch wenn ein
      bodengebundener Diensttag die Faehigkeit traegt. `faehig` zaehlt ohnehin
@@ -754,11 +740,11 @@ function zeichneKarte(liste){
   missions.forEach(m => { m._marker = null; });
   const bounds = [];
 
-  /* DAS STANDORT-HAUS (E-P3-40). Es steht auf jeder Karte, sobald Koordinaten
-     vorliegen — und anders als die Einsatzorte braucht es dafür KEINEN
-     Inhaltsschlüssel: Der Standort des Diensttags ist Klartext (api/range.php).
-     Die Karte kann damit auch im gesperrten Zustand etwas zeigen; nur die
-     Einsatzorte bleiben dann aus.
+  /* DAS STANDORT-HAUS. Es steht auf jeder Karte, sobald Koordinaten vorliegen
+     — und anders als die Einsatzorte braucht es dafür KEINEN
+     Inhaltsschlüssel: Der Standort des Diensttags ist Klartext
+     (api/range.php). Die Karte kann damit auch im gesperrten Zustand etwas
+     zeigen; nur die Einsatzorte bleiben dann aus.
 
      In den beiden Artenansichten stehen nur die Standorte dieser Art: Eine
      Wache, an der in diesem Monat kein Hubschrauber stand, gehört nicht auf
@@ -812,7 +798,7 @@ function setzeAnsicht(neu){
   fragmentSchreiben();
 }
 
-/* DER TAB STEHT IM URL-FRAGMENT, nicht als Abfrageparameter (A13b) — wie der
+/* DER TAB STEHT IM URL-FRAGMENT, nicht als Abfrageparameter — wie der
  * gesamte Filterzustand der Suche. Fragmente werden nicht an den Server
  * gesendet und landen damit nicht im Zugriffsprotokoll; ausserdem ist der Tab
  * eine Frage der Ansicht, nicht der Daten, die api/range.php liefert.
@@ -842,8 +828,7 @@ window.addEventListener('hashchange', () => {
 });
 
 /* Die Segmentwahl ist eine Radiogruppe: Der Wechsel mit den Pfeiltasten
-   kommt vom Browser, der eigene keydown-Handler der alten Tableiste ist
-   damit entfallen. Gehorcht wird `change`, nicht `click` — sonst löste die
+   kommt vom Browser. Gehorcht wird `change`, nicht `click` — sonst löste die
    Tastaturbedienung nichts aus. */
 document.getElementById('artwahl').addEventListener('change', ev => {
   if (ev.target.name === 'art') { setzeAnsicht(ev.target.value); }
@@ -881,7 +866,7 @@ function zeigeFehler(msg){
   faehig  = Object.assign({ winch: false, bergwacht: false }, d.faehigkeiten || {});
 
   /* Welche Ansicht es gibt, entscheiden die DIENSTTAGE des Zeitraums, nicht
-     die Einsaetze (E28): Ein bodengebundener Dienst ohne einen einzigen
+     die Einsaetze: Ein bodengebundener Dienst ohne einen einzigen
      Einsatz ist trotzdem ein bodengebundener Dienst, und die Kachel
      „Diensttage" zaehlt ihn. */
   if (tageArt.air > 0 && tageArt.ground > 0) { tabsAn = true; ansicht = 'mix'; }
@@ -911,10 +896,9 @@ function zeigeFehler(msg){
 /* Geschuetzte Angaben nachtragen. Ist der Inhaltsschluessel gesperrt, bietet
  * EdUnlock den Entsperrdialog an; bei Abbruch bleibt es beim Sperrhinweis,
  * dessen Knopf diese Funktion erneut aufruft. Ein zweiter Durchlauf ist
- * gefahrlos: ohne Schluessel wurde vorher kein Pin gezeichnet. */
+ * gefahrlos: ohne Schluessel ist noch kein Pin gezeichnet. */
 async function entschluesselePat(){
-  /* Schluessel, Banner, Entschluesseln und Zaehlen: EdPat.listeLaden()
-     (Schritt 15 AP8f). Der Nachlauf bleibt hier — diese Seite vermerkt
+  /* Schluessel, Banner, Entschluesseln und Zaehlen: EdPat.listeLaden(). Der Nachlauf bleibt hier — diese Seite vermerkt
      die Koordinate nur und ueberlaesst das Zeichnen dem Tab. */
   /* DIE GEZEIGTEN ZEILEN ZUERST: erst die 200 der
      Tabelle, die neu gezeichnet wird, dann der Rest; danach wie zuvor
@@ -963,8 +947,8 @@ function patUebernehmen(m) {
   if (o.loc && o.loc.lat != null) {
     m._lat = o.loc.lat; m._lon = o.loc.lon; m._addr = o.loc.addr;
   }
-  /* Die Hoehe des Einsatzorts (Kachel „Hoechster Einsatzort") liegt seit
-     S11-05b im Blob; gesperrt bleibt die Kachel leer. */
+  /* Die Hoehe des Einsatzorts (Kachel „Hoechster Einsatzort") liegt im
+     Blob; gesperrt bleibt die Kachel leer. */
   if (o.ortshoehe != null) { m.site_ele_m = Number(o.ortshoehe); }
 }
 

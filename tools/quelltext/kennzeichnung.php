@@ -153,8 +153,8 @@ function kz_pruefen(string $form, string $lese, string $ui, array $katalog, stri
                                  preg_match("~'titel'\s*=>\s*'" . preg_quote($wert, '~') . "'~", $a)
                                  && preg_match("~'geschuetzt'\s*=>\s*true~", $a)),
                 'dt'      => (bool)preg_match('~\bzeile\([^;]*?\bdtGeschuetzt\(\s*\'' . preg_quote($wert, '~') . '\'\s*\)~s', $text),
-                /* Seit S11-05b (Anlass: Nr. 43): das Ortsfeld eines Katalogfelds
-                 * im Blob — das Formular zeichnet es mit Variablen
+                /* Anlass: Nr. 43: das Ortsfeld eines Katalogfelds im
+                 * Blob — das Formular zeichnet es mit Variablen
                  * (`'geschuetzt' => $pat`), nicht mit einem Literal. */
                 'katalogort' => ($katalog[$wert]['store'] ?? null) === 'pat'
                              && ($katalog[$wert]['type'] ?? '') === 'loc'

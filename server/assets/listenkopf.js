@@ -11,11 +11,11 @@
  * steht in der Filterreihe, das Formular um das Suchfeld herum — im Bild
  * sind es zwei Zeilen, im Formular eine Anfrage.
  *
- * Dazu die Zeitraumwahl der Statistik (unten) und, seit Web 24.4, der
- * Filterknopf (Konzept OF, E-OF-18): Ohne Skript ist er verborgen und die
- * Filterreihe offen; hier wird er gezeigt, die Reihe zugeklappt, und ein
- * Klick klappt sie auf und zu. Gemerkt wird nichts — gesetzte Filter stehen
- * als Pillen unter der Suche.
+ * Dazu die Zeitraumwahl der Statistik (unten) und,, der Filterknopf: Ohne
+ * Skript ist er verborgen und die Filterreihe offen; hier wird er
+ * gezeigt, die Reihe zugeklappt, und ein Klick klappt sie auf und zu.
+ * Gemerkt wird nichts — gesetzte Filter stehen als Pillen unter der
+ * Suche.
  *
  * EINMAL JE SEITE: Listenkopf und Zeitraumwahl binden das Skript beide ein.
  */
@@ -58,8 +58,8 @@
    * kein Verlassen. */
   Array.prototype.forEach.call(document.querySelectorAll('[data-zeitraum]'), function (paar) {
     var form = paar.closest('form');
-    /* Seit Web 24.4 Textfelder TT.MM.JJJJ (`.feld-datum`, E-OF-54); abgeschickt
-     * wird erst, wenn beide einen gueltigen Tag tragen. */
+    /* Textfelder TT.MM.JJJJ (`.feld-datum`); abgeschickt wird erst, wenn
+     * beide einen gueltigen Tag tragen. */
     var felder = paar.querySelectorAll('input.feld-datum');
     if (!form || felder.length !== 2) { return; }
     var stand = function () { return felder[0].value + '|' + felder[1].value; };

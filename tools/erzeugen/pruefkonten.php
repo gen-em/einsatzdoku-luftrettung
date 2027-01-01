@@ -45,11 +45,11 @@ const STARTWERT = 4711;
 /* ARGUMENTE NACH IHRER GESTALT, NICHT NACH IHRER STELLE.
  *
  * Der Kopf sagt: „Optional als weiteres Argument der Pfad zu server/." Stand
- * die Anzahl fest auf $argv[2], hiess das beim Aufruf
- * `pruefkonten.php anlegen /pfad/zu/server` in Wahrheit „Anzahl = 0" — und
- * die Antwort war „Anzahl zwischen 1 und 5000 angeben", eine Meldung zu einer
- * Zahl, die gar niemand angegeben hatte. Jetzt ist die Anzahl das Argument,
- * das nur aus Ziffern besteht, und der Pfad das mit einem Schraegstrich. */
+ * die Anzahl fest auf $argv[2], hiess das beim Aufruf `pruefkonten.php
+ * anlegen /pfad/zu/server` in Wahrheit „Anzahl = 0" — und die Antwort war
+ * „Anzahl zwischen 1 und 5000 angeben", eine Meldung zu einer Zahl, die gar
+ * niemand angegeben hatte. Deshalb ist die Anzahl das Argument, das nur aus
+ * Ziffern besteht, und der Pfad das mit einem Schraegstrich. */
 $befehl = (string)($argv[1] ?? '');
 $anzahl = 300;
 $serverArg = null;

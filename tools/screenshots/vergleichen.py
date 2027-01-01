@@ -114,7 +114,7 @@ def ist_ausgenommen(zeile: str, muster: dict, seite: str = "") -> str:
 def seite_von(dateiname: str) -> str:
     """`46-betrieb-updates-1280.png` -> `46-betrieb-updates`.
 
-    BEIDE ENDUNGEN, und das war ein Fehler: Hier stand nur `.png`. Fuer einen
+    BEIDE ENDUNGEN, und das war ein Fehler: Nicht nur `.png`. Fuer einen
     Textabzug (`…-1280.txt`) blieb der Name damit ungekuerzt, die
     Seitenbindung einer Ausnahme (`seiten`) lief ins Leere, und die Ausnahme
     meldete sich als tot — waehrend die Abweichung als offen gezaehlt wurde.

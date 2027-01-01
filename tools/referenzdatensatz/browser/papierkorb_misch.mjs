@@ -298,11 +298,11 @@ await seite.setInputFiles('#bfile', datei);
 await seite.fill('#ipw', bpw);
 await seite.click('#impbtn');
 await rueckfragen();
-/* Auf die MELDUNG warten, nicht auf einen Wortlaut. Begründung
-   ausführlich in kreislauf_edbak.mjs: Ein Fortschrittstext ist reiner Text,
-   ein Ergebnis ist `<div class="meldung meldung-…">`. Der frühere Ausdruck
-   kannte den Abbruch nicht und wartete dann 300 s auf einen Zustand, den es
-   längst gab. */
+/* Auf die MELDUNG warten, nicht auf einen Wortlaut. Begründung ausführlich
+   in kreislauf_edbak.mjs: Ein Fortschrittstext ist reiner Text, ein
+   Ergebnis ist `<div class="meldung meldung-…">`. Ein Ausdruck, der den
+   Abbruch nicht kennt, wartet 300 s auf einen Zustand, den es längst gibt.
+   */
 const impMeldung = seite.locator('#impstate .meldung');
 try {
   await impMeldung.first().waitFor({ state: 'attached', timeout: 900000 });

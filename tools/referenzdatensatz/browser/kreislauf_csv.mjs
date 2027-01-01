@@ -125,8 +125,8 @@ pruefe(/Fertig/i.test(commitZustand), `Import gescheitert: ${commitZustand}`);
 // ---- Erneut exportieren, mit denselben Einstellungen wie die Referenz ----
 await seite.goto(`${basis}/import.php`, { waitUntil: 'domcontentloaded' });
 await seite.waitForTimeout(1500);
-/* SEIT WEB 24.5.0 (Konzept OF, E-OF-26): erst waehlen, dann fuellen — das
-   Exportformular steht verborgen hinter der Wahlkarte „Liste ausgeben". */
+/* Erst waehlen, dann fuellen — das Exportformular steht verborgen hinter
+   der Wahlkarte „Liste ausgeben". */
 await seite.evaluate(() => {
   const r = document.querySelector('input[name="iewahl"][value="export"]');
   if (r && !r.checked) { r.click(); }

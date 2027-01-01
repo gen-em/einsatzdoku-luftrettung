@@ -2,10 +2,10 @@
  * Zusammenführen.
  * ===========================================================================
  *
- *   E-S9-09 / Nr. 69   Der Kurzname steht in der Leiste — in JEDER Breite
- *   M-S9-08 Variante 2 Im Band 1024–1199 px bleibt er sichtbar, das
- *                      Akkordeon rückt dort je Ebene 8 statt 12 px ein
- *   M-S9-09 Variante c Die Vorschau des Zusammenführens nennt den Typ, die
+ *   Der Kurzname steht in der Leiste — in JEDER Breite · Im Band
+ *   1024–1199 px bleibt er sichtbar, das
+ *                      Akkordeon rückt dort je Ebene 8 statt 12 px ein ·
+ *   Die Vorschau des Zusammenführens nennt den Typ, die
  *                      Wahlzeilen nennen Typ und Kurznamen
  *
  * WARUM DIESE WEGE UND NICHT DIE AUS `ap4.mjs`: Die beiden Wege in `ap4.mjs`
@@ -123,10 +123,10 @@ async function zuordnen(k, tag, vehWert, baseWert) {
     document.getElementById('dayform').addEventListener('submit', () => { window.__abgeschickt++; }, { capture: true });
   });
   await k.seite.locator('#dayform button[type="submit"]').first().click();
-  /* 30 s STATT 15, UND DER TEXT IM FEHLER: In Firefox
-     lief die Grenze im vollen Lauf einmal ab, einzeln nie, und der Weg sagte
-     nur „Timeout". Jetzt wartet er auch auf einen Fehlertext und nennt, was
-     in `#savestate` stand. */
+  /* 30 s STATT 15, UND DER TEXT IM FEHLER: In Firefox lief die Grenze im
+     vollen Lauf einmal ab, einzeln nie, und der Weg sagte nur „Timeout".
+     Deshalb wartet er auch auf einen Fehlertext und nennt, was in
+     `#savestate` stand. */
   const stand = await k.seite.waitForFunction(
     () => {
       const t = document.getElementById('savestate').textContent || '';
@@ -228,12 +228,12 @@ export const wege = [
         const band = breite >= 1024 && breite < 1200;
         const sollEin = band ? '4px' : '12px';   // freigegebene Einrueckung
         const sollSicht = band ? m.mitKurz : m.gesamt;
-        /* SEIT DEM DEMO-AUSBAU SIND ES MEHRERE. Bis dahin trug KEIN Diensttag
-           des Bestands einen Kurznamen, und dieser Weg setzte den einen, den
-           er selbst zuordnete („BW Hoch"). Jetzt fuehren D17, D18 und D19
-           welche (BW-NA, VEF). Verlangt wird deshalb nicht mehr „genau
-           einer", sondern: der selbst gesetzte ist dabei, und JEDER Kurzname
-           im Band ist auch sichtbar — das ist die Zusage, um die es geht. */
+        /* ES SIND MEHRERE. Dieser Weg setzt einen Kurznamen am Diensttag,
+           den er selbst zuordnet („BW Hoch"). Dazu fuehren D17, D18 und
+           D19 welche (BW-NA, VEF). Verlangt wird deshalb nicht „genau
+           einer", sondern: der selbst gesetzte ist dabei, und JEDER
+           Kurzname im Band ist auch sichtbar — das ist die Zusage, um die
+           es geht. */
         const ok = m.gesamt > 0 && m.mitKurz >= 1 && m.texte.includes('BW Hoch')
                 && m.sichtbar === sollSicht && m.sichtbarKurz === m.mitKurz
                 && m.kurzMitUhrzeit === 0

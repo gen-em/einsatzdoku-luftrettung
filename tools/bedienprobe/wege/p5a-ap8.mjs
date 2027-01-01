@@ -1,8 +1,8 @@
 /* Wege der Gruppe `P5a-AP8` — Betrieb → Status → Sicherheit.
  * ===========================================================================
  *
- *   E-P5a-08   Die Unterseite mit fünf Karten und dem einen Knopf, der
- *              etwas ändert: „Aufheben".
+ *   Die Unterseite mit fünf Karten und dem einen Knopf, der etwas
+ *              ändert: „Aufheben".
  *
  * WARUM DIESE SEITE HIER STEHT UND NICHT NUR IM BILDERLAUF. Der Bilderlauf
  * fotografiert; er hat noch nie einen Knopf gedrückt. „Aufheben" ist die

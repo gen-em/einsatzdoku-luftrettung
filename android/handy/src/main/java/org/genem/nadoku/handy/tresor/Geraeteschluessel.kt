@@ -9,9 +9,9 @@ import java.security.interfaces.ECPublicKey
 import java.util.Base64
 
 /**
- * Der Absender einer Hülle der Fassung 2: der statische P-256-Schlüssel
- * dieses Handys, soweit die App ihn zu sehen bekommt (KA-06c, seit KA-06f
- * ohne privaten Teil).
+ * Der Absender einer Hülle der Fassung 2: der statische
+ * P-256-Schlüssel dieses Handys, soweit die App ihn zu sehen bekommt
+ * (ohne privaten Teil).
  *
  * WOFÜR. Mit ihm verschließt das Handy Hüllen der Fassung 2
  * ([Geraetehuelle.verschliessen2]); der Browser des Kontos erkennt daran,
@@ -26,10 +26,10 @@ import java.util.Base64
  * bekommt das Ergebnis.
  *
  * `Z_s` WIRD NICHT AUFBEWAHRT — weder auf der Platte noch in einem Feld
- * über den Aufruf hinaus (E-KA-71). Wer `Z_s` zu einem Kontoschlüssel hat,
- * baut für dieses Konto Hüllen im Namen des Handys, so gut wie mit dem
- * privaten Teil selbst; ein abgelegtes `Z_s` nähme dem Keystore also genau
- * das, wofür er da ist. Deshalb je Hülle eine Vereinbarung.
+ * über den Aufruf hinaus. Wer `Z_s` zu einem Kontoschlüssel hat, baut für
+ * dieses Konto Hüllen im Namen des Handys, so gut wie mit dem privaten
+ * Teil selbst; ein abgelegtes `Z_s` nähme dem Keystore also genau das,
+ * wofür er da ist. Deshalb je Hülle eine Vereinbarung.
  */
 interface Absender {
 
@@ -113,10 +113,10 @@ sealed class Festlegung {
         FORM,
 
         /**
-         * Eine frühere Antwort nannte einen anderen Kontoschlüssel oder ein
-         * anderes `N_b`. Nach dem Offenlegen von `N_g` darf sich nichts mehr
-         * ändern, was in den Wert eingeht — sonst rechnete, wer den Server
-         * beschreibt, sich in Ruhe ein passendes Paar aus.
+         * Eine andere Antwort nannte einen anderen Kontoschlüssel oder ein
+         * anderes `N_b`. Nach dem Offenlegen von `N_g` darf sich nichts
+         * mehr ändern, was in den Wert eingeht — sonst rechnete, wer den
+         * Server beschreibt, sich in Ruhe ein passendes Paar aus.
          */
         ANDERES_PAAR,
     }
@@ -149,8 +149,8 @@ interface Geraeteschluessel {
 
     /**
      * Der Absender zum gültigen Paar, oder `null`: Dieses Handy hat keines.
-     * Dann sendet es gar nicht (seit KA-15, E-KA-80, wo der Server
-     * `huelle: 2` gesagt hat; seit 0.27.0 ohne Ausnahme, KA-21; [Herkunft]).
+     * Dann sendet es gar nicht (wo der Server `huelle: 2` gesagt hat; seit
+     * 0.27.0 ohne Ausnahme; [Herkunft]).
      */
     fun liefern(): Absender?
 
@@ -201,9 +201,9 @@ interface Geraeteschluessel {
  * Versuch ist, `N_g`, Kontoschlüssel, `N_b` — als ein Stück Klartext, das
  * die Unterklasse ablegt ([laden], [ablegen]).
  *
- * WARUM ZWEI. Was ein Schlüssel ist, soll die App nie als Bytes halten
- * (E-KA-71); was keiner ist, kann der Keystore nicht aufnehmen. `N_g` ist
- * bis zum Offenlegen geheim und muss einen Prozesstod überdauern — es liegt
+ * WARUM ZWEI. Was ein Schlüssel ist, soll die App nie als Bytes halten;
+ * was keiner ist, kann der Keystore nicht aufnehmen. `N_g` ist bis zum
+ * Offenlegen geheim und muss einen Prozesstod überdauern — es liegt
  * deshalb in der Verwaltung, und die liegt auf dem Gerät verschlüsselt
  * ([DateiGeraeteschluessel]).
  *
@@ -347,7 +347,7 @@ abstract class AbgelegterGeraeteschluessel(
         val v = Versuch(Eintrag(name, spk), Kopplungswert.zufall(), null, null)
         val neu = Inhalt(bisher.gueltig, v)
         schreiben(neu)
-        waisenLoeschen(neu)         // der ältere Versuch und was frühere Abbrüche hinterließen
+        waisenLoeschen(neu)         // der ältere Versuch und was Abbrüche hinterließen
         return Kopplungsbeginn(spk.copyOf(), Kopplungswert.zusage(v.nG, spk))
     }
 
@@ -399,9 +399,9 @@ abstract class AbgelegterGeraeteschluessel(
     }
 
     @Synchronized override fun vergessen() {
-        /* ERST DIE VERWALTUNG: Mit ihr ist `N_g` fort und kein Name mehr
-         * gültig. Dann JEDER Eintrag der Schlüsselablage, nicht nur die
-         * beiden genannten — auch die Waisen früherer Abbrüche. */
+        /* ERST DIE VERWALTUNG: Mit ihr ist `N_g` fort und kein Name
+         * mehr gültig. Dann JEDER Eintrag der Schlüsselablage, nicht
+         * nur die beiden genannten — auch die Waisen nach Abbrüchen. */
         ablegen(null)
         still { for (n in schluessel.namen()) schluessel.loeschen(n) }
     }
@@ -426,13 +426,12 @@ abstract class AbgelegterGeraeteschluessel(
  * Der Geräteschlüssel auf dem Gerät: die Schlüssel im Android Keystore, die
  * Verwaltung in einer Datei, verschlüsselt mit dem Schlüssel des Tresors.
  *
- * WAS DER KEYSTORE JETZT SCHÜTZT (F-KA-85, E-KA-71, -72; seit KA-06f). Der
- * private Teil des Geräteschlüssels entsteht im Keystore, ist nicht
- * exportierbar und rechnet dort (`PURPOSE_AGREE_KEY`). Er liegt in keiner
- * Datei der App und zu keiner Zeit im Speicher ihres Prozesses. Wer das
- * Dateisystem kopiert, wer ein Speicherabbild zieht, wer mit einem Debugger
- * in den Prozess kommt, findet ihn nicht — bis KA-06f lag er als Geheimtext
- * in `geraet.bin` und zum Rechnen entschlüsselt im Speicher.
+ * WAS DER KEYSTORE SCHÜTZT. Der private Teil des Geräteschlüssels
+ * entsteht im Keystore, ist nicht exportierbar und rechnet dort
+ * (`PURPOSE_AGREE_KEY`). Er liegt in keiner Datei der App und zu keiner
+ * Zeit im Speicher ihres Prozesses. Wer das Dateisystem kopiert, wer
+ * ein Speicherabbild zieht, wer mit einem Debugger in den Prozess
+ * kommt, findet ihn nicht.
  *
  * WAS ER NICHT SCHÜTZT, und das gehört in denselben Absatz:
  *  - **Benutzen ist nicht Besitzen, aber es reicht für den Augenblick.** Wer
@@ -453,8 +452,8 @@ abstract class AbgelegterGeraeteschluessel(
  *    Gerätetest berichtet es, ohne es zu verlangen.
  *  - Öffnen kann der Schlüssel nichts, wie zuvor (Bedrohungsmodell, Lage H).
  *
- * NUR EIN WEG (E-KA-72). `minSdk` ist 31, und erst ab dort rechnet der
- * Keystore ECDH. Es gibt keinen Rückfall auf eine Datei: Ein Handy, dessen
+ * NUR EIN WEG. `minSdk` ist 31, und erst ab dort rechnet der Keystore
+ * ECDH. Es gibt keinen Rückfall auf eine Datei: Ein Handy, dessen
  * Keystore das Paar nicht erzeugt, koppelt nicht.
  *
  * DIE VERWALTUNGSDATEI trägt keinen Schlüssel, aber `N_g` — geheim bis zum
@@ -463,8 +462,8 @@ abstract class AbgelegterGeraeteschluessel(
  * und GCM hält sie unverfälscht: Wer sie umschriebe, um einen anderen
  * Eintrag gültig zu machen, bräuchte den Schlüssel der Datei.
  *
- * EIN NEUER DATEINAME, nicht `geraet.bin`: Unter dem alten lag bis Android
- * 0.24.x der private Teil selbst. Was so heißt, wird beim Start gelöscht
+ * EIN NEUER DATEINAME, nicht `geraet.bin`: Unter dem alten liegt der
+ * private Teil selbst. Was so heißt, wird beim Start gelöscht
  * ([AlteGeraeteablage]) — und das soll nie eine Datei treffen, die gilt.
  */
 class DateiGeraeteschluessel(
@@ -501,8 +500,8 @@ class DateiGeraeteschluessel(
 }
 
 /**
- * Die Ablage bis Android 0.24.x: `geraet.bin`, darin der private Teil des
- * Geräteschlüssels als Geheimtext (KA-06c, F-KA-85).
+ * Die alte Ablage: `geraet.bin`, darin der private Teil des
+ * Geräteschlüssels als Geheimtext.
  *
  * SIE WIRD GELÖSCHT, NICHT ÜBERNOMMEN. Ein Schlüssel, der schon einmal als
  * Bytes in einer Datei und im Speicher lag, wird nicht dadurch besser, dass
