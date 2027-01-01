@@ -1,0 +1,2235 @@
+{
+ "stand_baum": "4f78c8d7 (Zweig von Schritt 13)",
+ "gemessen_am": "2027-01-01",
+ "verfahren": "statisch, drei unabhaengige Pruefungen (A, B = Opus, F = Fable); Vereinigung aller Funde; folgenlos nur einstimmig oder nach Gegenprobe (LIESMICH)",
+ "rangfolge": [
+  "folgenlos",
+  "voll",
+  "proben",
+  "ohne Eintrag = voll"
+ ],
+ "immer_messen": [
+  "alle Riegel",
+  "erzeugen",
+  "steuerung",
+  "nummern",
+  "stilvergleich",
+  "kreislauf-edbak",
+  "komplettprobe"
+ ],
+ "voll": [
+  "server/**",
+  "android/**",
+  "watch/**",
+  ".claude/**",
+  ".gitattributes",
+  ".gitignore",
+  "tools/motor.mjs",
+  "tools/proben/proben.sh",
+  "tools/pruefstand/**",
+  "tools/sandbox/**",
+  "tools/zweitfaktor/**",
+  "tools/referenzdatensatz/einspielen/**",
+  "tools/referenzdatensatz/demo-zugang.mjs",
+  "tools/referenzdatensatz/vergleich/pruefkonto.py",
+  "tools/referenzdatensatz/vergleich/kreislauf.py"
+ ],
+ "folgenlos": {
+  "muster": [
+   "docs/konzepte/**",
+   "docs/mockups/**",
+   "docs/store/**",
+   "docs/rechtstexte/**",
+   "tools/**/LIESMICH.md"
+  ],
+  "dateien": [
+   ".github/workflows/ausliefern-lauf.yml",
+   ".github/workflows/auslieferung.yml",
+   ".github/workflows/integritaet.yml",
+   ".github/workflows/pruefung.yml",
+   "CLAUDE.md",
+   "LICENSE",
+   "README.md",
+   "docs/Backup-Format.md",
+   "docs/Bedrohungsmodell.md",
+   "docs/CHANGELOG.md",
+   "docs/Export-Format.md",
+   "docs/Installation.md",
+   "docs/JSON-Vertrag.md",
+   "docs/Lizenzen.md",
+   "docs/Rahmenplan-Archiv-2.md",
+   "docs/Rahmenplan-Archiv.md",
+   "docs/Sandbox-Setup.md",
+   "docs/Uhr-Layout_Regeln.md",
+   "geraete.png",
+   "tools/bedienprobe/ausgabe/bericht.json",
+   "tools/bedienprobe/ausgabe/bericht.md",
+   "tools/erzeugen/erzeugen.sh",
+   "tools/erzeugen/geraetemodelle-nachaufloesen.php",
+   "tools/erzeugen/geraetemodelle.py",
+   "tools/erzeugen/handbuchbilder-handy.sh",
+   "tools/erzeugen/handbuchbilder-uhr.sh",
+   "tools/erzeugen/handbuchbilder.mjs",
+   "tools/erzeugen/logos.mjs",
+   "tools/erzeugen/pruefkonten.php",
+   "tools/erzeugen/uhr-bilder.sh",
+   "tools/erzeugen/wegwerfdomains.py",
+   "tools/integritaetswache/wache.py",
+   "tools/kette/apkablage.py",
+   "tools/kette/appbau.sh",
+   "tools/kette/baumsuche.py",
+   "tools/kette/freigabe.py",
+   "tools/kette/laeufer.py",
+   "tools/kette/stufe2-anforderungen.txt",
+   "tools/kette/stufe2-npm/package-lock.json",
+   "tools/kette/stufe2-npm/package.json",
+   "tools/kette/zielprobe.py",
+   "tools/kettenaufrufe/pruefen.py",
+   "tools/messstand/ausgangsmessung.md",
+   "tools/proben/rechtstexte/pruefen.php",
+   "tools/quelltext/anker.php",
+   "tools/quelltext/behandler.php",
+   "tools/quelltext/bestand.py",
+   "tools/quelltext/csp.php",
+   "tools/quelltext/dokumente-ausnahmen.md",
+   "tools/quelltext/dokumente.py",
+   "tools/quelltext/druckblatt.py",
+   "tools/quelltext/fremdsummen.py",
+   "tools/quelltext/handbuch.py",
+   "tools/quelltext/installweiche.php",
+   "tools/quelltext/jobregister.php",
+   "tools/quelltext/kennzeichnung-soll.md",
+   "tools/quelltext/kennzeichnung.php",
+   "tools/quelltext/linkprobe-ausnahmen.md",
+   "tools/quelltext/linkprobe.py",
+   "tools/quelltext/migrationsregister-ausnahmen.json",
+   "tools/quelltext/migrationsregister.php",
+   "tools/quelltext/pruefen.sh",
+   "tools/quelltext/pysyntax.py",
+   "tools/quelltext/schranken.py",
+   "tools/quelltext/sitzungshaertung.php",
+   "tools/quelltext/textprobe-altbestand.json",
+   "tools/quelltext/textprobe-ausnahmen.json",
+   "tools/quelltext/textprobe-sperrliste.json",
+   "tools/quelltext/textprobe.py",
+   "tools/quelltext/vollstaendigkeit-ausnahmen.md",
+   "tools/quelltext/vollstaendigkeit-ohne-regel.md",
+   "tools/quelltext/vollstaendigkeit-selektoren.md",
+   "tools/quelltext/vollstaendigkeit-streichliste.md",
+   "tools/quelltext/vollstaendigkeit-vorher-klassen.txt",
+   "tools/quelltext/vollstaendigkeit-zusagen.md",
+   "tools/quelltext/vollstaendigkeit.py",
+   "tools/quelltext/zerlegen.py",
+   "tools/referenzdatensatz/browser/angriffswerte.mjs",
+   "tools/referenzdatensatz/browser/csv_import.mjs",
+   "tools/referenzdatensatz/browser/demo_bremse.mjs",
+   "tools/referenzdatensatz/browser/demo_fassung2.mjs",
+   "tools/referenzdatensatz/browser/demo_pruefen.mjs",
+   "tools/referenzdatensatz/browser/papierkorb_misch.mjs",
+   "tools/referenzdatensatz/browser/referenz_export.mjs",
+   "tools/referenzdatensatz/fixture/abgleich.py",
+   "tools/referenzdatensatz/fixture/erzeugen.php",
+   "tools/referenzdatensatz/fixture/riegelprobe.php",
+   "tools/referenzdatensatz/fixture/verschliessen.py",
+   "tools/referenzdatensatz/generator/erzeugen.py",
+   "tools/referenzdatensatz/generator/gelaende.py",
+   "tools/referenzdatensatz/generator/pruefen.py",
+   "tools/referenzdatensatz/generator/routen/fahrzeiten.json",
+   "tools/referenzdatensatz/generator/routen/fahrzeiten_holen.py",
+   "tools/referenzdatensatz/generator/routen/routen_holen.py",
+   "tools/referenzdatensatz/generator/routen/routen_soll.json",
+   "tools/referenzdatensatz/generator/routen/strecke_01315838e02534ea.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_01cd1ef75fae46fd.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_03b2d8fd34b29302.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_03dbcca6641e74be.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_04ec8d8f62661228.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_051fcb2072fbcdc1.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_05447279b9563f80.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_078c38af0e766972.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_07eafa3b6701cf94.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_0addd79b6c717939.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_0dff173f62dc66f6.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_0fd73a3dda0068c7.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_1007c81fb554e666.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_1161f87f9ecd1a0f.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_12d092c0a56ed60f.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_165910b91e190c7e.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_16b1c9b33b28e1ce.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_17fcba6930f34d8e.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_18290dd5a5c6a882.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_1aa12226a0154fc3.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_1b489274414a25a3.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_1cd3ffa28c604551.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_1e06ed57e046897c.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_1e86ceba51719df7.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_202e6b325596539f.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_20c5032a62922fc8.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_21d48402cef1be28.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_25fc42eeda595732.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_29f6c411e3a47591.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_2b598e959bd25cf9.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_2b9ba1dc91f8cd03.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_303751c058dbeaa2.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_36ac3713c593b253.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_392b0f56ee574331.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_3c5de3433fe274ad.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_41deaff9d0da22ff.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_43b15f3c99483804.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_482e8da5a083ac8c.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_4a34447540792932.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_5055ec4ab815a7e9.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_592398ceae392292.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_5b80d98f775238f7.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_5b988a0d56397428.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_5cc948d809050e05.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_6104ccd00c1539b0.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_61203213941c4a7d.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_6292af55d32151d9.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_6347963408d6b23a.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_656456873db8edad.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_6651001156b37781.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_6825d24a0df11997.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_6c4e13bd15cca699.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_6eab3eff9b3efaaf.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_7260bbd3281e8819.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_72bae955b6c63130.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_7617021665c5fbe1.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_764271cd78ae0f14.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_7d04b8668367eefd.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_7d9ec935fd9ffb48.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_7f47b8fbf120f6e2.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_8045317a1c6bd580.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_84d1e5c331d82c68.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_86fe592d62c1e19c.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_8905f3dbe7f89b6d.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_9508b5b1d3822385.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_96954bf81bf35e24.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_98077257460e6bcb.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_98d8467355d7b213.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_991f87d2db717f68.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_9a516a5fd427f76d.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_a24c59e647470729.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_a37830c2cf2276ca.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_a3ccdfe9d7500ffd.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_a71da2adab3ba847.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_aa4ee22d33072469.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_aaa211e66314d743.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_ab6973b44c739934.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_acd4d3d8a67666e5.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_ad8cc0fbd36aaa13.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_aec1b71241d08a76.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_b37cee698743706b.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_b4c1de49b5e4a9cc.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_b72385c271e5ad40.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_b75626a68782b402.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_bb3510cc21f06b89.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_bcdf15245b51a395.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_c08fd97fac1f119c.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_c3cedb50f922b4b1.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_c52dabf5a3a1adba.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_c693f6a3f08e929f.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_c9dcab40795af50f.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_cccc784de3c10c10.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_cea3233cd80ef3e7.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_d29c038f9fd4445b.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_d9d02be820822f8e.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_da64e82c808cc445.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_dc018d0fd8db2bd7.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_dc8ab20c032403e2.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_e07913c930c03cd3.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_e55358253e76abeb.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_ecfdf736870dc6d4.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_f199c003fa7656cf.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_f50f21a0928005ef.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_f81dd42b478940d4.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_fac43872f4881cdd.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_faf65f688f59fbc0.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_fb2315fc6531bdc8.geojson",
+   "tools/referenzdatensatz/generator/routen/strecke_fe22dc5331e07400.geojson",
+   "tools/referenzdatensatz/generator/spur.py",
+   "tools/referenzdatensatz/quelldaten/FORMAT.md",
+   "tools/referenzdatensatz/quelldaten/aufbauen.py",
+   "tools/referenzdatensatz/quelldaten/dienste/D01.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D02.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D03.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D04.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D05.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D06.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D07.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D08.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D09.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D10.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D11.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D12.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D13.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D14.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D15.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D16.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D17.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D18.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D19.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D20.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D21.json",
+   "tools/referenzdatensatz/quelldaten/dienste/D22.json",
+   "tools/referenzdatensatz/quelldaten/geraete.json",
+   "tools/referenzdatensatz/quelldaten/katalog.py",
+   "tools/referenzdatensatz/quelldaten/matrix_abgleich.md",
+   "tools/referenzdatensatz/quelldaten/pruefen.py",
+   "tools/referenzdatensatz/quelldaten/pruefschritte/sperrliste.json",
+   "tools/referenzdatensatz/quelldaten/schema/dienst.schema.json",
+   "tools/referenzdatensatz/quelldaten/schema/stammdaten.schema.json",
+   "tools/referenzdatensatz/quelldaten/wegpunkte.py",
+   "tools/screenshots/kontrast.py",
+   "tools/screenshots/vergleichen.py",
+   "tools/spaltenregister/pruefen.php",
+   "tools/stilvergleich/chunks.py",
+   "tools/stilvergleich/kaskade.py",
+   "tools/zaehlung/register.php",
+   "tools/zaehlung/zaehlen.php"
+  ]
+ },
+ "proben": {
+  "docs/Backlog-Erledigt.md": {
+   "einig": [
+    "nummern",
+    "steuerung"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Backlog.md": {
+   "einig": [
+    "nummern",
+    "steuerung"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Betreiberhandbuch.md": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Design.md": {
+   "einig": [
+    "erzeugen"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Handbuch.md": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Pruefablauf.md": {
+   "einig": [
+    "erzeugen"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Rahmenplan-Verlauf.md": {
+   "einig": [
+    "steuerung"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Rahmenplan.md": {
+   "einig": [
+    "steuerung"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Technik.md": {
+   "einig": [
+    "rollenprobe"
+   ],
+   "nicht_einig": []
+  },
+  "docs/Was-ist-NAdoku.md": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/anmeldung-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/backup-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/diensttag-anlegen-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/diensttag-daten-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/diensttag-zusammenfuehren-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/einsatz-schneiden-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/einsatz-verschieben-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/einsatzansicht-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/einsatzformular-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/geraet-koppeln-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/geraete-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/gps-daten-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/handy-einsatz.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/handy-gesendet.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/handy-koppeln-vergleich.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/handy-start.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/import-export-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/papierkorb-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/profil-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/s4-rest/01-kopplung-bereit.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/02-kopplung-code.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/03-kopplung-frage.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/04-gekoppelt.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/05-r57-hinweis-360.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/06-r57-hinweis-1280.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/07-akku-hinweis.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/08-r64-geraete-mit-modell.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/s4-rest/09-r64-tag-mit-schnitt.png": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ]
+  },
+  "docs/bilder/schublade-mobil.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/standort-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/standorte-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/suche-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/tagesuebersicht-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/tagesuebersicht-einsaetze-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/tagesuebersicht-mobil.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/uhr-einsatz.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/uhr-reanimation.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/uhr-start.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "docs/bilder/zeitraum-desktop.png": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "tools/barrierefreiheit/probe.mjs": {
+   "einig": [
+    "barrierefreiheit"
+   ],
+   "nicht_einig": []
+  },
+  "tools/barrierefreiheit/vendor/axe-core-LICENSE": {
+   "einig": [],
+   "nicht_einig": [
+    "barrierefreiheit"
+   ]
+  },
+  "tools/barrierefreiheit/vendor/axe.min.js": {
+   "einig": [
+    "barrierefreiheit",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/attrappe.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/neuladen.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/probe.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/probekonto.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/vendor/jsQR.js": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/admin_installation.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/admin_komplettsicherung.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/admin_protokoll.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/admin_rechtstexte.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/admin_sicherungen.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/admin_sicherungsziele.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/admin_users.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ap1.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ap2.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ap3.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ap4.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ap4a.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ap5.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ap6.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/betrieb_jobs.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/betrieb_server.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/betrieb_sicherheit.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/betrieb_statistik.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/betrieb_status.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/betrieb_updates.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/da.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/einstellungen_profil.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/einstellungen_profil_passkey.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/einstellungen_profil_rueckweg.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/geraete_buch.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ka05.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ka06.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ka06b2.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ka06b3.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ka06d.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/ka11.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/mr.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/nachtdienst.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/p5a-ap8.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/registrieren.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/umdatieren.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/zeitraum.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/bedienprobe/wege/zweitfaktor.mjs": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/erzeugen/design.py": {
+   "einig": [
+    "erzeugen"
+   ],
+   "nicht_einig": []
+  },
+  "tools/kette/tor.py": {
+   "einig": [],
+   "nicht_einig": [
+    "bilderlauf",
+    "bilderlauf-dunkel",
+    "kreislauf-csv",
+    "kreislauf-edbak"
+   ]
+  },
+  "tools/messstand/browserprobe.mjs": {
+   "einig": [
+    "messstand"
+   ],
+   "nicht_einig": []
+  },
+  "tools/messstand/edbak.py": {
+   "einig": [
+    "messstand"
+   ],
+   "nicht_einig": []
+  },
+  "tools/messstand/einspielen.mjs": {
+   "einig": [
+    "messstand"
+   ],
+   "nicht_einig": []
+  },
+  "tools/messstand/messen.py": {
+   "einig": [
+    "messstand"
+   ],
+   "nicht_einig": []
+  },
+  "tools/messstand/serverprobe.py": {
+   "einig": [
+    "messstand"
+   ],
+   "nicht_einig": []
+  },
+  "tools/messstand/vervielfaeltigen.py": {
+   "einig": [
+    "messstand"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/abmelden/probe.html": {
+   "einig": [
+    "abmelde-probe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/abmelden/pruefe.mjs": {
+   "einig": [
+    "abmelde-probe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/anteil/betriebslauf.mjs": {
+   "einig": [],
+   "nicht_einig": [
+    "anteilprobe"
+   ]
+  },
+  "tools/proben/anteil/endpunkt.py": {
+   "einig": [],
+   "nicht_einig": [
+    "anteilprobe"
+   ]
+  },
+  "tools/proben/anteil/huelle_stellen.py": {
+   "einig": [],
+   "nicht_einig": [
+    "anteilprobe"
+   ]
+  },
+  "tools/proben/anteil/probe.php": {
+   "einig": [
+    "anteilprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/anteil/umstellungslauf.mjs": {
+   "einig": [],
+   "nicht_einig": [
+    "anteilprobe"
+   ]
+  },
+  "tools/proben/container/lesen_pruefen.py": {
+   "einig": [
+    "containerprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/container/probe.mjs": {
+   "einig": [
+    "containerprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/container/spuren_bauen.php": {
+   "einig": [
+    "containerprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/csp-browser/browserprobe.mjs": {
+   "einig": [
+    "browserprobe-csp"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/freigabe/probe.mjs": {
+   "einig": [
+    "freigabeprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/freigabe/vorbereiten.php": {
+   "einig": [
+    "freigabeprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/frist/laden.html": {
+   "einig": [
+    "fristprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/frist/probe.html": {
+   "einig": [
+    "fristprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/frist/pruefe.mjs": {
+   "einig": [
+    "fristprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/geraete/probe.php": {
+   "einig": [
+    "geraeteprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/gpx11.xsd": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/probe.mjs": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/schema.php": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/soll/dateinamen.json": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/soll/eingabe.json": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/soll/einzeln_duenn.gpx": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/soll/einzeln_original.gpx": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/soll/mehrere_duenn.gpx": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/gpx/soll/mehrere_gemischt.gpx": {
+   "einig": [
+    "gpxprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/huelle/ausduennen_cli.php": {
+   "einig": [
+    "huellenprobe",
+    "kreislauf-csv"
+   ],
+   "nicht_einig": [
+    "android-bau",
+    "freigabeprobe",
+    "gpxprobe",
+    "kontopaarprobe",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ]
+  },
+  "tools/proben/huelle/geraet.php": {
+   "einig": [
+    "gpxprobe",
+    "huellenprobe",
+    "ingestprobe",
+    "kopplungsprobe",
+    "ortsdatenprobe",
+    "spaltenregister-wegprobe",
+    "verbindungsprobe",
+    "wartungslaufprobe",
+    "wiederherstellung"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/geraet_cli.php": {
+   "einig": [
+    "gpxprobe",
+    "huellenprobe",
+    "ortsdatenprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/geraetehuelle_lib.php": {
+   "einig": [
+    "gpxprobe",
+    "huellenprobe",
+    "ingestprobe",
+    "kopplungsprobe",
+    "ortsdatenprobe",
+    "spaltenregister-wegprobe",
+    "verbindungsprobe",
+    "wartungslaufprobe",
+    "wiederherstellung"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/ortsdaten_probe.mjs": {
+   "einig": [
+    "huellenprobe"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/probe.mjs": {
+   "einig": [
+    "huellenprobe"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/probe.sh": {
+   "einig": [
+    "huellenprobe"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/probe_server.php": {
+   "einig": [
+    "huellenprobe"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/pruefungen2.js": {
+   "einig": [
+    "huellenprobe"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/referenz.py": {
+   "einig": [
+    "freigabeprobe",
+    "gpxprobe",
+    "huellenprobe",
+    "kontopaarprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "uhr-rundlauf",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": [
+    "android-bau",
+    "uhr-krypto"
+   ]
+  },
+  "tools/proben/huelle/referenz_inhalt.py": {
+   "einig": [
+    "freigabeprobe",
+    "gpxprobe",
+    "huellenprobe",
+    "kontopaarprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": [
+    "android-bau",
+    "uhr-krypto",
+    "uhr-rundlauf"
+   ]
+  },
+  "tools/proben/huelle/vektoren-2.json": {
+   "einig": [
+    "android-bau",
+    "huellenprobe"
+   ],
+   "nicht_einig": [
+    "uhr-krypto"
+   ]
+  },
+  "tools/proben/huelle/vektoren-inhalt.json": {
+   "einig": [
+    "huellenprobe"
+   ],
+   "nicht_einig": [
+    "android-bau"
+   ]
+  },
+  "tools/proben/huelle/zeiten_cli.php": {
+   "einig": [
+    "huellenprobe",
+    "kreislauf-csv"
+   ],
+   "nicht_einig": [
+    "android-bau",
+    "freigabeprobe",
+    "gpxprobe",
+    "kontopaarprobe",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ]
+  },
+  "tools/proben/ingest/probe.php": {
+   "einig": [
+    "ingestprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/jobs/probe.php": {
+   "einig": [
+    "jobprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/komplett/klickweg.mjs": {
+   "einig": [],
+   "nicht_einig": [
+    "komplettprobe"
+   ]
+  },
+  "tools/proben/komplett/probe.php": {
+   "einig": [
+    "komplettprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/kontopaar/probe.mjs": {
+   "einig": [
+    "kontopaarprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/kopplung/probe.php": {
+   "einig": [
+    "kopplungsprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/kopplung/rundlauf.mjs": {
+   "einig": [],
+   "nicht_einig": [
+    "kopplungsprobe"
+   ]
+  },
+  "tools/proben/mail/gegenstelle.py": {
+   "einig": [
+    "mailprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/mail/probe.php": {
+   "einig": [
+    "mailprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/notfallblatt/probe.mjs": {
+   "einig": [
+    "notfallblattprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/ortsdaten/csvlesen.py": {
+   "einig": [
+    "ortsdatenprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/ortsdaten/probe.mjs": {
+   "einig": [
+    "ortsdatenprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/passkey/bauen.php": {
+   "einig": [
+    "passkeyprobe",
+    "zweitfaktorprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/passkey/probe.php": {
+   "einig": [
+    "passkeyprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/protokoll/fehlerrouter.php": {
+   "einig": [
+    "protokollprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/protokoll/probe.php": {
+   "einig": [
+    "protokollprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/raten/probe.php": {
+   "einig": [
+    "ratenprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/rollen/probe.php": {
+   "einig": [
+    "rollenprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/rueckweg/probe.mjs": {
+   "einig": [
+    "rueckwegprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/rueckweg/probe.php": {
+   "einig": [
+    "rueckwegprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/rueckweg/probe.sh": {
+   "einig": [
+    "rueckwegprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/schluesselwechsel/probe.php": {
+   "einig": [
+    "bedienprobe",
+    "schluesselwechselprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/sitzung/probe.php": {
+   "einig": [
+    "sitzungsprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/spur/probe.php": {
+   "einig": [
+    "spurprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/verbindung/probe.php": {
+   "einig": [
+    "verbindungsprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/versand/echte_gegenstellen.sh": {
+   "einig": [],
+   "nicht_einig": [
+    "versandprobe"
+   ]
+  },
+  "tools/proben/versand/gegenstellen.py": {
+   "einig": [
+    "versandprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/versand/probe.php": {
+   "einig": [
+    "versandprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/wartung/probe.php": {
+   "einig": [
+    "wartungsprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/wartungslauf/probe.mjs": {
+   "einig": [
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/wartungslauf/probe.php": {
+   "einig": [
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/wartungslauf/probe.sh": {
+   "einig": [
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/wiederherstellung/probe.php": {
+   "einig": [
+    "wiederherstellung"
+   ],
+   "nicht_einig": []
+  },
+  "tools/proben/zweitfaktor/probe.php": {
+   "einig": [
+    "zweitfaktorprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/browser/bedienen.mjs": {
+   "einig": [
+    "kreislauf-csv"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/browser/demo_zustand.php": {
+   "einig": [
+    "bedienprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/browser/download_lib.mjs": {
+   "einig": [
+    "kreislauf-csv",
+    "kreislauf-edbak"
+   ],
+   "nicht_einig": [
+    "spaltenregister-wegprobe"
+   ]
+  },
+  "tools/referenzdatensatz/browser/kreislauf_csv.mjs": {
+   "einig": [
+    "kreislauf-csv"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/browser/kreislauf_edbak.mjs": {
+   "einig": [
+    "kreislauf-edbak"
+   ],
+   "nicht_einig": [
+    "spaltenregister-wegprobe"
+   ]
+  },
+  "tools/referenzdatensatz/demo_zugang.py": {
+   "einig": [
+    "freigabeprobe",
+    "gpxprobe",
+    "kontopaarprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/generator/krypto.py": {
+   "einig": [
+    "freigabeprobe",
+    "gpxprobe",
+    "kontopaarprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/quelldaten/stammdaten.json": {
+   "einig": [
+    "kreislauf-csv"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/referenz/nadoku-backup-2027-01-01.edbak": {
+   "einig": [
+    "kreislauf-edbak",
+    "messstand",
+    "spurprobe"
+   ],
+   "nicht_einig": [
+    "gpxprobe",
+    "kreislauf-csv",
+    "spaltenregister-wegprobe"
+   ]
+  },
+  "tools/referenzdatensatz/referenz/nadoku_export_01-01-2027_csv_mit-pers_unverschl_demo-nutzerin.zip": {
+   "einig": [
+    "gpxprobe",
+    "kreislauf-csv"
+   ],
+   "nicht_einig": [
+    "kreislauf-edbak",
+    "messstand",
+    "spaltenregister-wegprobe",
+    "spurprobe"
+   ]
+  },
+  "tools/referenzdatensatz/referenz/umriss.json": {
+   "einig": [],
+   "nicht_einig": [
+    "gpxprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "spaltenregister-wegprobe",
+    "spurprobe"
+   ]
+  },
+  "tools/referenzdatensatz/vergleich/ausnahmen/csv_umlauf.json": {
+   "einig": [
+    "kreislauf-csv"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/vergleich/ausnahmen/edbak_umlauf.json": {
+   "einig": [
+    "kreislauf-edbak"
+   ],
+   "nicht_einig": [
+    "spaltenregister-wegprobe"
+   ]
+  },
+  "tools/referenzdatensatz/vergleich/lesen.py": {
+   "einig": [
+    "containerprobe",
+    "freigabeprobe",
+    "gpxprobe",
+    "kontopaarprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "spurprobe",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/vergleich/normalisieren.py": {
+   "einig": [
+    "freigabeprobe",
+    "gpxprobe",
+    "kontopaarprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/referenzdatensatz/vergleich/vergleichen.py": {
+   "einig": [
+    "freigabeprobe",
+    "gpxprobe",
+    "kontopaarprobe",
+    "kreislauf-csv",
+    "kreislauf-edbak",
+    "messstand",
+    "notfallblattprobe",
+    "ortsdatenprobe",
+    "rueckwegprobe",
+    "spaltenregister-wegprobe",
+    "wartungslaufprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/schemaprobe/probe.php": {
+   "einig": [
+    "schemaprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/screenshots/aufnehmen.mjs": {
+   "einig": [
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "tools/screenshots/ausnahmen.json": {
+   "einig": [
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "tools/screenshots/kacheln.mjs": {
+   "einig": [
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "tools/screenshots/seiten.json": {
+   "einig": [
+    "bilderlauf",
+    "bilderlauf-dunkel"
+   ],
+   "nicht_einig": []
+  },
+  "tools/spaltenregister/wegprobe.py": {
+   "einig": [
+    "spaltenregister-wegprobe"
+   ],
+   "nicht_einig": []
+  },
+  "tools/steuerung/decken.py": {
+   "einig": [
+    "steuerung"
+   ],
+   "nicht_einig": [
+    "nummern"
+   ]
+  },
+  "tools/steuerung/nummern.py": {
+   "einig": [
+    "nummern"
+   ],
+   "nicht_einig": []
+  },
+  "tools/steuerung/uebersicht.py": {
+   "einig": [
+    "steuerung"
+   ],
+   "nicht_einig": [
+    "nummern"
+   ]
+  },
+  "tools/steuerung/verschieben.py": {
+   "einig": [],
+   "nicht_einig": [
+    "nummern"
+   ]
+  },
+  "tools/stilvergleich/cssparse.py": {
+   "einig": [
+    "stilvergleich"
+   ],
+   "nicht_einig": []
+  },
+  "tools/stilvergleich/gegen.sh": {
+   "einig": [
+    "stilvergleich"
+   ],
+   "nicht_einig": []
+  },
+  "tools/stilvergleich/geplant-chromium.txt": {
+   "einig": [
+    "stilvergleich"
+   ],
+   "nicht_einig": []
+  },
+  "tools/stilvergleich/geplant-firefox.txt": {
+   "einig": [
+    "stilvergleich"
+   ],
+   "nicht_einig": []
+  },
+  "tools/stilvergleich/geplant-webkit.txt": {
+   "einig": [
+    "stilvergleich"
+   ],
+   "nicht_einig": []
+  },
+  "tools/stilvergleich/klassen.py": {
+   "einig": [],
+   "nicht_einig": [
+    "stilvergleich"
+   ]
+  },
+  "tools/stilvergleich/proben.py": {
+   "einig": [
+    "stilvergleich"
+   ],
+   "nicht_einig": []
+  },
+  "tools/stilvergleich/stilvergleich.js": {
+   "einig": [
+    "stilvergleich"
+   ],
+   "nicht_einig": []
+  },
+  "tools/uhr-pruefstand/eingabe-probe/manifest.xml": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/eingabe-probe/monkey.jungle": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/eingabe-probe/resources/drawables/drawables.xml": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/eingabe-probe/resources/drawables/launcher_icon.png": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/eingabe-probe/resources/strings/strings.xml": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/eingabe-probe/source/ProbeApp.mc": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/geraete.md": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/geraetedateien.sha256": {
+   "einig": [
+    "uhr-krypto",
+    "uhr-stufe1"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/geraeteklassen.py": {
+   "einig": [
+    "uhr-krypto",
+    "uhr-stufe1"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/extern.py": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/manifest.xml": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/monkey.jungle": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/resources/drawables/drawables.xml": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/resources/drawables/launcher_icon.png": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/resources/strings/strings.xml": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/source/Krypto.mc": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/source/KryptoApp.mc": {
+   "einig": [
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/krypto-probe/source/Vektoren2.mc": {
+   "einig": [
+    "huellenprobe",
+    "uhr-krypto"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/netzprobe/manifest.xml": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/netzprobe/monkey.jungle": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/netzprobe/resources/drawables/drawables.xml": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/netzprobe/resources/drawables/launcher_icon.png": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/netzprobe/resources/strings/strings.xml": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/netzprobe/source/ProbeApp.mc": {
+   "einig": [],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/pruefstand.sh": {
+   "einig": [
+    "uhr-krypto",
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ],
+   "nicht_einig": []
+  },
+  "tools/uhr-pruefstand/rea/ReaProbe.mc": {
+   "einig": [
+    "uhr-rea"
+   ],
+   "nicht_einig": [
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/rea/rea.sh": {
+   "einig": [
+    "uhr-rea"
+   ],
+   "nicht_einig": [
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/rundlauf/Rundlauf.mc": {
+   "einig": [
+    "uhr-rundlauf",
+    "uhr-syncseite"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-sendeweg",
+    "uhr-stufe1"
+   ]
+  },
+  "tools/uhr-pruefstand/rundlauf/fassung2.py": {
+   "einig": [
+    "uhr-rundlauf"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/rundlauf/pruefen.php": {
+   "einig": [
+    "uhr-rundlauf"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/rundlauf/rundlauf.sh": {
+   "einig": [
+    "uhr-rundlauf"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-sendeweg",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/sendeweg/SendewegProbe.mc": {
+   "einig": [
+    "uhr-sendeweg"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/sendeweg/sendeweg.sh": {
+   "einig": [
+    "uhr-sendeweg"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-stufe1",
+    "uhr-syncseite"
+   ]
+  },
+  "tools/uhr-pruefstand/syncseite/SyncProbe.mc": {
+   "einig": [
+    "uhr-syncseite"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1"
+   ]
+  },
+  "tools/uhr-pruefstand/syncseite/syncseite.sh": {
+   "einig": [
+    "uhr-syncseite"
+   ],
+   "nicht_einig": [
+    "uhr-rea",
+    "uhr-rundlauf",
+    "uhr-sendeweg",
+    "uhr-stufe1"
+   ]
+  }
+ },
+ "lesart": {
+  "einig": "alle drei Pruefungen nennen die Abhaengigkeit; zaehlt fuer 5.3 und fuer B5",
+  "nicht_einig": "nur ein oder zwei Pruefungen nennen sie; zaehlt fuer 5.3 (muss neu messen), nicht fuer B5",
+  "von_hand_gefahren": "kein Pruefstand ruft diese Dateien auf; nur Notiz, fuer die Auswahl gilt ihr Eintrag unter proben",
+  "immer_messen": "kreislauf-edbak und komplettprobe nur, wenn der Grundlauf sie zu fahren hatte oder ein anderer Punkt aus 5.3 sie verlangt"
+ },
+ "ohne_eintrag_heute": [
+  "tools/bedienprobe/vendor/jsQR-LICENSE",
+  "tools/kette/zustand.py"
+ ],
+ "von_hand_gefahren": [
+  "tools/proben/anteil/betriebslauf.mjs",
+  "tools/proben/anteil/umstellungslauf.mjs",
+  "tools/proben/anteil/endpunkt.py",
+  "tools/proben/anteil/huelle_stellen.py",
+  "tools/proben/komplett/klickweg.mjs",
+  "tools/proben/kopplung/rundlauf.mjs",
+  "tools/proben/versand/echte_gegenstellen.sh"
+ ]
+}
