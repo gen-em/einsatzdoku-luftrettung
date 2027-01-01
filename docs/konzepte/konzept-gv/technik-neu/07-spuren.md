@@ -78,3 +78,19 @@ Transaktion an. **Das Segment bleibt, wie es ist;** ein Vermerk in `track_cuts` 
   Zeitraum für immer, und niemand sieht es.
 - Zeiten kommen fertig in Ortszeit vom Server. Rechnete der Browser mit `new Date()`, schnitte er auf einem Gerät in
   anderer Zeitzone daneben.
+
+### Wartungslauf im Browser {#wartungslauf}
+
+Geräte schicken kleine, ungepackte Stücke. Zusammenfügen und Ausdünnen kann nur, wer sie öffnen kann. Der Server weiß aus
+den Klartextzahlen, **was fällig ist** (`spur2_faellig()`), und tauscht nur, **was sich seit dem Lesen nicht geändert hat**.
+
+1. Fällig ist ein abgeschlossener Einsatz mit ungepacktem Stück, einer 31 Tage nach dem Ende oder einer mit einem Schnitt,
+   der jünger ist als sein jüngstes Stück. Je Aufruf kommen höchstens 20.
+2. `wartungslauf.js` öffnet, dünnt aus, baut **ein** gepacktes Stück, öffnet es wieder und vergleicht Punkt für Punkt.
+3. `spur2_wartung_tauschen()` tauscht; weder Stufe noch `n_original` dürfen sinken. Ein 409 ist der normale Ausgang eines
+   Wettlaufs.
+
+Ein gepacktes Stück deckt `seq_from` bis `seq_from + n_original − 1`; danach sendet das Gerät weiter. Der Lauf arbeitet still
+auf der Startseite und sichtbar unter Einstellungen → Backup; nach dem Passwort fragt er nie. Was er nicht öffnen kann,
+lässt er für diese Sitzung aus. Proben, die Daten vergleichen, beantworten `api/wartungslauf.php` selbst mit „nichts
+fällig", sonst verändert er ihren Bestand.

@@ -86,3 +86,24 @@ Blöcke offen stehen; `menue.js` legt darüber, was in dieser Sitzung geändert 
 aus den Karten der Seite und brauchen dafür eine `id` mit `k-`. Seiten mit Reitern bekommen keine. Die Menüzähler liegen 60
 Sekunden in `app_state`; `status_lib.php` wird erst hinter der Rollenprüfung geladen, weil der Einrichter `ui.php` ohne
 Datenbank braucht.
+
+### Handbücher als Seiten {#dokuseiten}
+
+`hilfe.php`, `betreiberhandbuch.php` und `ueber.php` zeigen die Markdown-Dateien aus `docs/`; `doku_pfad()` sucht erst dort,
+dann in `server/doku/`, wohin die Kette sie kopiert. **Bilder holt der Browser,** und der sieht `docs/` nicht: Wer selbst
+hochlädt, kopiert `docs/bilder/` nach `server/doku/bilder/`.
+
+`DokuMarkdown` lässt kein rohes HTML und nur **relative** Bilder zu; Parsedown prüft auch im sicheren Modus nur das Schema,
+nicht die Herkunft. Jede Überschrift bekommt eine Sprungmarke. **Eine gedruckte Marke gilt für immer:** Was auf einem Blatt
+steht, hält `DOKU_WEITERE_MARKEN`, und `tools/quelltext/anker.php` prüft es.
+
+### Farben und Dark Mode {#farben}
+
+Die Farbwerte kommen aus dem Branding-Repo. Abschnitt 2 von `style.css` trägt dessen `farben.css` wörtlich, mit Commit und
+Prüfsumme; darunter stehen die **Rollen** der Anwendung (`--text`, `--aktion` …). Regeln benutzen nur Rollen, Leitwerte nur,
+wo die Marke gemeint ist. Wer die Farben nachzieht, ersetzt beide Blöcke (hell und dunkel) samt Prüfsumme und rechnet
+`tools/screenshots/kontrast.py`.
+
+Der Dark Mode ist eine zweite Zuordnung derselben Rollen. Das Attribut `data-theme` setzt der Server, damit nichts
+aufblitzt; ohne Anmeldung gilt das Gerät. Der Umschalter in der Kopfleiste gilt bis zur Abmeldung, die Einstellung am Konto
+dauerhaft. Hell bleiben Karte, Kopfleiste, Druckblätter und jeder Ausdruck.

@@ -157,3 +157,20 @@ Der Job `protokoll_archiv` packt alle 7 Tage jeden Reiter als JSON-Zeilen, versi
 `sicherungen/protokoll/` (Format: `Backup-Format.md` 7). IP-Adressen und Merkmale bleiben draußen, Adressen im Text der
 Verwaltung bleiben drin. Ohne Serverschlüssel entsteht kein Archiv. Die Kennung des Schlüssels steht im Namen, daran
 erkennt die Seite eines von einem anderen Schlüssel.
+
+### Health-Endpunkt {#health}
+
+`GET api/health.php` mit der Kopfzeile `X-Health-Token`; `?token=` geht auch, steht dann aber im Zugriffslog des Hosters.
+Erzeugt wird der Token unter Betrieb → Hintergrundjobs; ohne ihn ist der Endpunkt aus, und die Antwort verrät das nicht.
+
+| Lage | Antwort |
+|---|---|
+| in Ordnung | 200, `ok: true` |
+| Datenbank fort, Migration offen | 503, `ok: false` |
+| Token fehlt oder falsch | 403 `token` |
+| mehr als 60 je Minute | 429 |
+| Wartung oder Überlast | 503 `maintenance` oder `ausgelastet`, vor der Token-Prüfung |
+
+Felder: `web_version`, `db`, `migration_ausstehend`, `jobs_alter_s`, `system_24h`, `protokoll_fehler`, `speicher_pct`; keine
+Konten, keine Mengen. Was sich nicht feststellen lässt, ist `null`. Der Topf wächst nicht mit, sonst träfe er das eigene
+Monitoring.
