@@ -1,0 +1,4 @@
+1	ueberblick	übernommen
+2	verzeichnis	gekürzt: Dateibeschreibungen stehen im Kopf jeder Datei, Werkzeuge in ihrer LIESMICH
+2.1	werkzeuge	gestrichen: Motoren und Zahlen stehen in Pruefablauf 1 und 6, tools/motor.mjs und tools/pruefstand/motoren.md
+3	datenmodell	gekürzt: Spaltengeschichte weg, gefallene Tabellen weg
