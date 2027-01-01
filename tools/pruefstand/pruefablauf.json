@@ -256,6 +256,12 @@
       "bemerkung": "Breiten und Seiten waehlt seit PU-04 auswahl.py --bilderlauf (E-PU-03, -04, -11, Q-PU-03): drei Breiten (360, 1024, 1920) in klein, fuenf (390, 768, 1024, 1200, 1600) im schmalen Lauf ab neben, zehn beim vollen Lauf und ab neben bei beruehrtem Stylesheet oder ui.php; die Seiten ueber ihre eigene Datei (--nur), alle bei einer geteilten Datei und beim vollen Lauf. pruefen.sh setzt {breiten} auf den Satz und {seiten} auf --nur LISTE oder nichts; der Bericht traegt breiten= und seiten=, das Tor rechnet nach (Lage 6). Engines wie jede Probe mit \"motoren\": true (R89, E-PU-02). Bis PU-04 hiess der Aufruf --stufe {stufe}, und klein mass trotz anderslautender Doku alle Seiten (F-PU-07).",
       "motoren": true
     },
+    "bilderlauf-dunkel": {
+      "aufruf": "node tools/screenshots/aufnehmen.mjs --dunkel --breiten drei",
+      "braucht": "installation",
+      "demo": true,
+      "bemerkung": "Anlass Nr. 521: alle Seiten in der dunklen Darstellung, drei Breiten (360, 1024, 1920), dazu der Textkontrast je Aufnahme (axe-core). Nur Chromium: gesucht wird eine Farbe in der falschen Rolle, und die ist in jeder Engine dieselbe. Laeuft beim vollen Lauf (auswahl.py, VOLL_PROBEN) und wenn das Werkzeug selbst beruehrt ist."
+    },
     "stilvergleich": {
       "aufruf": "bash tools/stilvergleich/gegen.sh",
       "braucht": "nichts",
@@ -997,10 +1003,12 @@
       "ab": "klein",
       "pfade": [
         "tools/screenshots/aufnehmen.mjs",
+        "tools/screenshots/kacheln.mjs",
         "tools/screenshots/seiten.json"
       ],
       "proben": [
-        "bilderlauf"
+        "bilderlauf",
+        "bilderlauf-dunkel"
       ],
       "anlass": "F-PU-08 (PU-04): Wer den Bilderlauf oder seine Seitenliste aendert, faehrt ihn. Bis dahin fuehrte keine Zeile von tools/screenshots/ zum Bilderlauf -- nur der Stilvergleich und der Riegel kettenaufrufe sahen die Datei."
     },

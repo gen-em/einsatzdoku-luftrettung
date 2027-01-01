@@ -32,7 +32,7 @@ früherer Stand genannt, im Satz erkennbar. `Beispiel`: ein Platzhalter.
 | `/api/(health\.php)?\|/login\.php` | Adresse | Pfade der Anwendung als URL |
 | `konto\.json\|manifest\.json\|kopf\.json\|(eintraege\|spuren)/0001\.json\|tracks/\|LIESMICH\.txt` | Format | Bestandteile der Sicherungs- und Exportarchive (`Backup-Format.md`, `Export-Format.md`) |
 | `lauf\.json\|rc\.json\|sendeplan\.json\|generator/ausgabe/` | Format | Ausgaben der Werkzeuge des Referenzdatensatzes beim Lauf |
-| `\.bau/\|emulator-bilder/\|build/.*\|watch/bin/\|signatur\.properties` | Format | Bau- und Prüfausgaben (`.gitignore`); `signatur.properties` liegt nur örtlich neben `android/LIESMICH.md` |
+| `\.bau/\|ausgabe-dunkel/\|kacheln/\|emulator-bilder/\|build/.*\|watch/bin/\|signatur\.properties` | Format | Bau- und Prüfausgaben (`.gitignore`); `signatur.properties` liegt nur örtlich neben `android/LIESMICH.md` |
 | `\.git/\|\.claude/settings\.local\.json` | Fremd | Verwaltung von Git und Claude Code, nicht im Baum |
 | `/(opt\|usr\|etc)/.*` | Fremd | Pfade im Container (`Sandbox-Setup.md`) |
 | `GARMIN/(Apps\|APPS)/\|Devices/\|Fonts/\|compiler\.json\|first_stage_ramdisk/` | Fremd | Ordner auf der Uhr, im Connect-IQ-SDK und im Emulatorabbild |

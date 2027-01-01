@@ -499,7 +499,7 @@ Einträge sind die Wege durch die Anwendung. Am Handy stehen die Sprungmarken
 immer, dort ohne Markierung: Die Schublade liegt vor dem Inhalt, und wer sie
 geöffnet hat, sieht die Karten nicht. Ein Sprung schließt sie.
 
-![Dieselbe Seite bei 390 px und die geöffnete Schublade](bilder/schublade-mobil.png)
+![Dieselbe Seite am Handy, 414 px breit, mit geöffneter Schublade](bilder/schublade-mobil.png)
 
 Die **Diensttage-Leiste** begleitet alle Inhaltsseiten — auch Einsatzansicht
 und Formular. Sie ist nach Jahr und Monat gruppiert (Abschnitt 4.4).

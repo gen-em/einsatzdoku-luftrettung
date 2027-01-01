@@ -20,7 +20,8 @@
  *                             36 px am Zeigergerät ab 1024 px. Benannte
  *                             Ausnahme: der Filterknopf neben dem
  *                             48-px-Suchfeld der Suche
- *   - Kontraste der Token     aus dem Stylesheet gerechnet
+ *   - Textkontrast            nur mit `--dunkel`: jeder Text gegen die Fläche,
+ *                             auf der er steht (axe-core, `color-contrast`)
  *
  * AUFRUF
  *   sh tools/referenzdatensatz/einspielen/lokal_starten.sh    (einmal)
@@ -29,6 +30,7 @@
  *   node tools/screenshots/aufnehmen.mjs --breiten fuenf       (Breitensatz)
  *   node tools/screenshots/aufnehmen.mjs --klein              (1x statt 2x)
  *   node tools/screenshots/aufnehmen.mjs --finger             (Fingergerät)
+ *   node tools/screenshots/aufnehmen.mjs --dunkel             (dunkle Darstellung)
  *
  * ZEIGER ODER FINGER. Ohne `--finger` laeuft der Browser als Zeigergeraet
  * (`hasTouch:false`) — das ist der Regelfall an einem Bildschirm ab 1024 px
@@ -38,6 +40,12 @@
  * wurde es, weil ein Bildschirm ab 1024 px in aller Regel eine Maus hat und
  * die Bilder den Regelfall zeigen sollen. Beide Laeufe messen, nur der
  * Sollwert unterscheidet sich.
+ *
+ * HELL ODER DUNKEL. `--dunkel` stellt `prefers-color-scheme: dark` am Kontext
+ * ein und schreibt nach `ausgabe-dunkel/`. Ein Text in der falschen Rolle
+ * läuft nicht über und wirft keinen Fehler; er ist nur nicht zu lesen.
+ * Deshalb misst dieser Lauf zusätzlich den Textkontrast je Seite und Breite
+ * (Anlass: Nr. 521). Hell misst ihn die Barrierefreiheitsprobe.
  *
  * AUSGABE unter tools/screenshots/ausgabe/ (steht in .gitignore):
  *   einzeln/<seite>-<breite>.png      die Einzelbilder
@@ -68,6 +76,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
+import { kachelnAusAblage } from './kacheln.mjs';
 
 /* Hinter einem HTTPS_PROXY (etwa in der Claude-Umgebung) braucht Nodes
  * eingebautes fetch die Variable NODE_USE_ENV_PROXY — und die wird nur beim
@@ -112,6 +121,7 @@ const ROLLE_SUPPORT = { email: wert('--rolle-support', 'bilderlauf-support@probe
 const KONTEN = { demo: DEMO, betreiberin: ADMIN, admin: ROLLE_ADMIN, support: ROLLE_SUPPORT };
 const SKALA  = flag('--klein') ? 1 : 2;
 const FINGER = flag('--finger');
+const DUNKEL = flag('--dunkel');
 const FILTER = (wert('--nur', '') || '').split(',').filter(Boolean);
 const MOTOR  = motorWahl(argv);
 /* JE ENGINE EIN ORDNER: Der Prüfstand fährt den Lauf dreimal
@@ -119,7 +129,11 @@ const MOTOR  = motorWahl(argv);
  * für alle stand nach dem Prüfstand nur der Bericht von WebKit da — der von
  * Firefox mit seinem Konsolenfehler war weg. Chromium bleibt bei `ausgabe/`,
  * weil Kontrast und Vergleich dort lesen. */
-const AUSGABE = join(HIER, MOTOR === 'chromium' ? 'ausgabe' : `ausgabe-${MOTOR}`);
+const AUSGABE = join(HIER, 'ausgabe' + (DUNKEL ? '-dunkel' : '') + (MOTOR === 'chromium' ? '' : `-${MOTOR}`));
+
+/* Der Textkontrast kommt aus derselben vendorierten axe-core wie die
+ * Barrierefreiheitsprobe; sie prüft dort auch die Summe der Datei. */
+const AXE = DUNKEL ? readFileSync(join(HIER, '..', 'barrierefreiheit', 'vendor', 'axe.min.js'), 'utf8') : '';
 
 /* Fuer den Wartungsmodus einer FERNEN Installation — siehe den Block bei
  * `wartungAn()`. Ohne Token bleibt es beim lokalen Weg. */
@@ -151,7 +165,7 @@ const ETIKETT = wert('--etikett', '');
  * Liste, weil motorWahl() sie aus demselben argv liest. */
 const BEKANNT = new Set(['--basis', '--demo', '--demo-pw', '--admin', '--admin-pw',
                          '--rolle-admin', '--rolle-admin-pw', '--rolle-support', '--rolle-support-pw',
-                         '--klein', '--finger', '--nur', '--stufe', '--breiten', '--selbstprobe',
+                         '--klein', '--finger', '--dunkel', '--nur', '--stufe', '--breiten', '--selbstprobe',
                          '--motor', '--jobs-token', '--etikett']);
 const MIT_WERT = new Set(['--basis', '--demo', '--demo-pw', '--admin', '--admin-pw',
                           '--rolle-admin', '--rolle-admin-pw', '--rolle-support', '--rolle-support-pw',
@@ -289,7 +303,7 @@ if (OHNE_WARTUNGSWEG) {
  *    Umgebung nicht an die Kachelserver, und die Egress-Sperre setzt die
  *    Verbindung zurueck — der Fehlercode steht dann in der Meldung, ohne dass
  *    der Gastgebername ueberall mitkaeme (Erklaerung im Absatz zu
- *    kachelAntwort() weiter unten).
+ *    kacheln.mjs).
  *
  * ---- WARUM KLASSE 3 AN DIE FUNDSTELLE GEBUNDEN IST -------------------------
  *
@@ -641,48 +655,33 @@ function seitenregelnMessen() {
         return ergebnis;
 }
 
+/* ---- Der Textkontrast (`--dunkel`, Anlass: Nr. 521) -----------------------
+ *
+ * axe-core rechnet je Text die Farbe gegen die Flächen, die wirklich darunter
+ * liegen, mit 4,5 : 1 und 3 : 1 für große Schrift. Was es nicht entscheiden
+ * kann (Text über einem Bild), zählt es als `unklar`; die Zahl steht im
+ * Bericht und hält nicht auf. `geprueft` zählt die Textknoten, damit null
+ * Befunde nicht dasselbe heißen wie nichts gemessen. */
+async function kontrastMessen() {
+  const r = await window.axe.run(document, { runOnly: ['color-contrast'] });
+  const knoten = (l) => l.reduce((n, x) => n + x.nodes.length, 0);
+  return {
+    geprueft: knoten(r.passes) + knoten(r.violations),
+    unklar: knoten(r.incomplete),
+    funde: r.violations.flatMap((v) => v.nodes).map((n) => {
+      const d = (n.any[0] || {}).data || {};
+      return { wo: n.target.join(' '), vorn: d.fgColor, grund: d.bgColor,
+               ist: d.contrastRatio, soll: d.expectedContrastRatio };
+    }),
+  };
+}
+
 rmSync(AUSGABE, { recursive: true, force: true });
 mkdirSync(join(AUSGABE, 'einzeln'), { recursive: true });
 mkdirSync(join(AUSGABE, 'bogen'), { recursive: true });
 mkdirSync(join(AUSGABE, 'texte'), { recursive: true });
 
 const browser = await starten(PW, MOTOR, { finger: FINGER });
-
-/* Kartenkacheln liefert NODE, nicht der Browser.
- *
- * Der Pruef-Browser kommt in der Claude-Umgebung nicht an tile.openstreetmap.org:
- * Direktverbindungen setzt die Egress-Sperre zurueck, und auch mit
- * --proxy-server bricht der TLS-Handschlag nach dem CONNECT ab
- * (ERR_CONNECTION_RESET; per NetLog belegt, unabhaengig von TLS-Version und
- * Post-Quantum-Merkmalen — der Weg ist fuer diesen Browser schlicht zu).
- * Nodes fetch kommt durch den Umgebungsproxy dagegen zuverlaessig an (siehe
- * Neustart-Weiche oben). Also faengt eine Playwright-Route die Kachelabrufe ab
- * und beantwortet sie aus einem Node-Abruf — mit Lager je URL, damit 232
- * Aufnahmen die Kachelserver nicht 232-fach fragen. Nebeneffekt: Die Bilder
- * werden deterministischer, und ohne Proxy (lokaler Rechner) funktioniert
- * derselbe Weg unveraendert direkt. */
-const kachelLager = new Map();
-async function kachelAntwort(route) {
-  const url = route.request().url();
-  try {
-    if (!kachelLager.has(url)) {
-      const a = await fetch(url, { headers: { 'User-Agent': 'nadoku-pruefwerkzeug/1.0' } });
-      kachelLager.set(url, {
-        status: a.status,
-        ct: a.headers.get('content-type') || 'image/png',
-        body: Buffer.from(await a.arrayBuffer()),
-      });
-    }
-    const k = kachelLager.get(url);
-    await route.fulfill({ status: k.status, contentType: k.ct, body: k.body });
-  } catch {
-    await route.abort('failed');
-  }
-}
-const KACHELMUSTER = [
-  'https://tile.openstreetmap.org/**',
-  'https://*.tile.openstreetmap.org/**',
-];
 
 /* EINE Seite je Rolle, nicht eine je Aufnahme.
  *
@@ -778,6 +777,7 @@ async function anmelden(rolle) {
     ignoreHTTPSErrors: istOertlich(BASIS), deviceScaleFactor: SKALA,
     viewport: { width: 1280, height: 900 },
     hasTouch: FINGER,
+    colorScheme: DUNKEL ? 'dark' : 'light',
   });
   /* DER WARTUNGSLAUF BLEIBT AUS: Er packt und dünnt im
      Browser aus, sobald eine Seite ihn anstößt (Startseite, Reiter Backup),
@@ -787,7 +787,7 @@ async function anmelden(rolle) {
      eigenen Probe. */
   await kontext.route('**/api/wartungslauf.php', (r) => r.fulfill({ status: 200,
     contentType: 'application/json', body: '{"ok":true,"spuren":[],"aufzeichnungen":0,"diensttage":0}' }));
-  for (const muster of KACHELMUSTER) await kontext.route(muster, kachelAntwort);
+  await kachelnAusAblage(kontext);
   const seite = await kontext.newPage();
   const drin = await anmeldenAuf(seite, rolle);
   if (!drin.ok) {
@@ -1476,7 +1476,8 @@ async function gehZu(rolle, adresse, zielPfad) {
 
 /* ---- Eine Aufnahme --------------------------------------------------------- */
 const bericht = { basis: BASIS, skala: SKALA, seiten: [], knopf: [], etikett: [],
-                  etikettGeprueft: { titel: 0, kopf: 0 }, stand: new Date().toISOString() };
+                  etikettGeprueft: { titel: 0, kopf: 0 }, kontrast: [], kontrastGeprueft: 0, kontrastUnklar: 0,
+                  stand: new Date().toISOString() };
 /* Aufnahmen, bei denen die Sitzung mitten im Lauf neu aufgebaut werden
  * musste (Demo-Reset), und solche, die deshalb GAR NICHT entstanden. */
 const verlorene = [];
@@ -1918,6 +1919,13 @@ for (const eintrag of liste) {
     })).catch(() => ({ scrollWidth: 0, innerWidth: b, knoepfe: [], taeter: null,
                        ausbruch: [], karten: 0, rollen: [] }));
     mass.regeln = await seite.evaluate(seitenregelnMessen).catch(() => null);
+    if (DUNKEL && !hin.abbruch) {
+      await seite.evaluate(AXE);
+      const k = await seite.evaluate(kontrastMessen);
+      bericht.kontrastGeprueft += k.geprueft;
+      bericht.kontrastUnklar += k.unklar;
+      for (const f of k.funde) { bericht.kontrast.push({ seite: eintrag.name, breite: b, ...f }); }
+    }
 
     const datei = join(AUSGABE, 'einzeln', `${eintrag.name}-${b}.png`);
     if (hin.abbruch) {
@@ -2130,6 +2138,14 @@ if (verlorene.length || ausgefallen.length) {
   }
 }
 
+if (DUNKEL) {
+  md += `\n## Textkontrast\n\n${bericht.kontrastGeprueft} Texte geprüft, `
+     +  `**${bericht.kontrast.length}** unter dem Sollwert, ${bericht.kontrastUnklar} nicht entscheidbar.\n\n`;
+  for (const k of bericht.kontrast) {
+    md += `- \`${k.seite}\` @ ${k.breite}: ${k.wo} — ${k.vorn} auf ${k.grund}, ${k.ist} : 1 (soll ${k.soll})\n`;
+  }
+}
+
 writeFileSync(join(AUSGABE, 'bericht.md'), md);
 writeFileSync(join(AUSGABE, 'bericht.json'), JSON.stringify(bericht, null, 2) + '\n');
 
@@ -2243,6 +2259,15 @@ for (const e of bericht.etikett.slice(0, 20)) {
 }
 if (bericht.etikett.length > 20) console.log(`  … und ${bericht.etikett.length - 20} weitere`);
 
+if (DUNKEL) {
+  console.log(`Textkontrast dunkel: ${bericht.kontrastGeprueft} Texte geprüft · `
+    + `${bericht.kontrast.length} unter dem Sollwert · ${bericht.kontrastUnklar} nicht entscheidbar`);
+  for (const k of bericht.kontrast.slice(0, 30)) {
+    console.log(`  ${k.seite} @ ${k.breite}: ${k.wo} — ${k.vorn} auf ${k.grund}, ${k.ist} : 1 (soll ${k.soll})`);
+  }
+  if (!bericht.kontrastGeprueft) { console.log('  ACHTUNG: kein Text geprüft.'); }
+}
+
 console.log(`Bericht: ${join(AUSGABE, 'bericht.md')}`);
 
 await browser.close();
@@ -2255,4 +2280,5 @@ if (wartungHaengt) {
 process.exit(gesamtUeberlauf === 0 && gesamtKonsole === 0
              && bericht.knopf.length === 0 && ausgefallen.length === 0
              && bericht.etikett.length === 0 && regelBefund.length === 0
+             && bericht.kontrast.length === 0 && (!DUNKEL || bericht.kontrastGeprueft > 0)
              && !wartungHaengt ? 0 : 1);

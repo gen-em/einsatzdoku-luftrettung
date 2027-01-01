@@ -1,6 +1,6 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-07 (Web 28.3.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-08 (Web 28.3.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
@@ -8,11 +8,13 @@ Stand 2027-01-01, nach GV-07 (Web 28.3.0). Es wächst mit jedem Paket und wird m
 - **Firefox und WebKit.** Je Paket wird in Chromium gemessen; alle drei Engines laufen im vollen Prüfstand von GV-15.
 - **Der Vertrag an echten Geräten.** Das Verhalten von Uhr und Handy ist am Code gelesen; gemessen ist die Serverseite. Ein eigener Handpunkt entsteht nicht, weil GV-03 keinen Code ändert.
 - **Die Backups auf Staging und Produktiv.** Gemessen ist mit Dateien der örtlichen Anlage. Das sind die Punkte 3 bis 6.
+- **1 254 Textstellen im dunklen Bilderlauf.** Sie stehen über einer Karte oder einem Verlauf; das Messmittel kann ihren Kontrast nicht entscheiden.
 - **Der Startbildschirm echter Geräte.** Chromium bestätigt die Manifeste; wie S24 und iPhone Symbol und Namen zeigen, sieht nur das Gerät. Das ist Punkt 9.
 
 ## 2. Grenzen der benutzten Prüfmittel
 
 - Die Mailprobe rendert jede Vorlage und misst die Zustellung an einer nachgebauten Gegenstelle. Wie ein echtes Postfach Absender und Betreff zeigt, sagt sie nicht. Das ist Punkt 2.
+- Der Bildlauf fürs Handbuch belegt, dass zwei Läufe gleiche Bytes liefern. Ob ein Bild zeigt, was der Text daneben sagt, sieht nur ein Mensch.
 
 ## 3. Handprüfliste
 

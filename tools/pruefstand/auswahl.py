@@ -229,6 +229,8 @@ def drei_aus(a):
 # Seiten, obwohl die Doku „berührte Seiten" sagte (F-PU-07).
 SEITEN_JSON = os.path.join(WURZEL, 'tools', 'screenshots', 'seiten.json')
 SEITEN_PROBEN = ('bilderlauf', 'bedienprobe')
+# Was nur der volle Lauf dazuholt: der Bilderlauf in der dunklen Darstellung.
+VOLL_PROBEN = ('bilderlauf-dunkel',)
 VORAB = ('erzeugen',)          # läuft vor den Riegeln, wenn ausgewählt (E-PU-07)
 ALLE = 'alle'
 
@@ -439,6 +441,8 @@ def proben_mit_umfang(proben, stufe, umfang, dateien, a, seiten):
             aus.remove(p)
         elif wahl is not None and p not in aus:
             aus.append(p)
+    if umfang != SCHMAL:
+        aus += [p for p in VOLL_PROBEN if p not in aus]
     return aus
 
 
@@ -742,6 +746,9 @@ def selbstprobe(a):
          b('klein', SCHMAL, ['server/index.php']) == 'drei' and b('neben', SCHMAL, ['server/index.php']) == 'fuenf'),
         ('breiten: neben mit style.css zehn, mit ui.php zehn',
          b('neben', SCHMAL, ['server/assets/style.css']) == 'zehn' and b('neben', SCHMAL, ['server/ui.php']) == 'zehn'),
+        ('proben: der dunkle Bilderlauf nur beim vollen Lauf',
+         'bilderlauf-dunkel' in proben_mit_umfang([], 'neben', 'voll:zehner', [], a, se)
+         and 'bilderlauf-dunkel' not in proben_mit_umfang([], 'neben', SCHMAL, ['server/index.php'], a, se)),
         ('breiten: voll zehn, auch in klein',
          b('klein', 'voll:hand', []) == 'zehn' and b('haupt', 'voll:haupt', []) == 'zehn'),
         ('breiten: motor.mjs hebt die Engines, nicht die Breiten',

@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-08 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0) |
+| In Arbeit | GV-09 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -98,6 +98,8 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-23 | Mit der Spalte „Status" blieben dem Namen in der Kontenliste bei 1 024 px noch rund 50 px. Das Mockup zeigte nur 1 280 px. Behoben in GV-05: „Seit" erscheint erst ab 1 200 px |
 | F-GV-24 | Konto-Backups des Demo-Kontos aus der Zeit vor GV-05 bleiben auf der Platte liegen und sind in der Oberfläche nicht erreichbar, weil die Kontoseite die Karte beim Demo-Konto ausblendet. Sie schaden nicht und werden nicht von selbst gelöscht. Wer sie loswerden will, löscht den Kontoordner unter `server/sicherungen/` von Hand |
 | F-GV-25 | Die Tageskachel zeigte einen Fehleinsatz nie, obwohl das Handbuch es beschrieb: `api/day.php` lieferte das Feld nicht, weil es kein `day_col` trug. Behoben in GV-06 |
+| F-GV-26 | Der Demo-Bestand enthält Einsätze mit Testzeichenketten („<img src=x …"), und die Datenbank setzt Geräteanlage und laufende Nummern mit der echten Uhr. Beides gehört nicht ins Handbuch. Der Bildlauf nimmt deshalb einen festen Diensttag ohne diese Einträge, setzt die Gerätedaten auf feste Werte und zählt die Nummern im Bild neu |
+| F-GV-27 | Die Karte der Tagesübersicht passt ihren Ausschnitt mal vor, mal nach dem Wachsen ihres Behälters ein. Sichtbar ist das nicht, die Bilder wichen aber um bis zu 3 400 Bildpunkte an den Linienkanten ab. Der Bildlauf setzt die Karte vor dem Abzug einmal neu; an der Anwendung ist nichts geändert |
 
 ## 3. Entscheidungen
 
@@ -446,6 +448,18 @@ Firefox und WebKit laufen in GV-15.
 
 Nicht geprüft: Ablegen auf echten Geräten und der Dateityp auf dem Apache der Anlagen (P-GV-09).
 
+### GV-08 (2027-01-01)
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Läufe hintereinander liefern gleiche Bytes | `handbuchbilder`, drei volle Läufe, Prüfsummen verglichen | je 43 Bilder, 43 von 43 in allen drei Läufen gleich; 0 Seiten ohne Bild |
+| Gegenprobe Nr. 521: falsche Farbrolle am Kartentitel | `aufnehmen.mjs --dunkel` und hell, axe-core `color-contrast` | dunkel rot, 24 von 251 Texten unter Sollwert (1,26 : 1); hell grün, 0 |
+| Dunkler Lauf, voller Umfang | 86 Seiten × 3 Breiten, Chromium | 258 Bilder, Überlauf 0, Konsole 0, Seitenregeln 0; 49 055 Texte gemessen, 0 unter Sollwert, 1 254 nicht entscheidbar (Text über Karte oder Verlauf) |
+| Umfangswahl des Prüfstands | `auswahl.py --selbstprobe` | 104 Lagen, 0 Fehlschläge |
+| Handy- und Uhrbilder | `HandyBildTest`, `UhrBildTest`; Simulator fēnix 7 | 8 und 3 Bilder, angesehen |
+
+Nicht gemessen: ob die 1 254 nicht entscheidbaren Texte dunkel lesbar sind. Firefox und WebKit laufen in GV-15.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -484,3 +498,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-05 | **Erledigt, Web 28.1.0.** Spalte „Status" nach Variante B, Worte und Töne einmal in `KONTO_STATUS_ANZEIGE`, auch für die Kontoseite. Das Demo-Konto ist über `edbak_ohne_demo_sql()` aus Zahlen, Mail und Auftrag genommen und wird auch einzeln abgelehnt. **Entscheidungen:** „aktiv" steht als bloßes Wort, damit die Spalte nie leer ist; auf dem Handy entfällt es. Die Kachel „Konten" auf der Seite Konto-Backups heißt „Konten, ohne Demo", solange es ein Demo-Konto gibt. Der Bilderlauf bekommt vier feste Prüfkonten (`pruefkonten.sh`). **Probleme:** F-GV-23, F-GV-24; F-GV-22 behoben |
 | 2027-01-01 | GV-06 | **Erledigt, Web 28.2.0.** Eine Spalte „Merkmale" in Suche, Zeitraum und Tagesübersicht; Tabelle und Kachel lesen dieselbe Liste. Ein Haken im Feldkatalog wird von selbst ein Merkmal. **Entscheidungen:** Der Fehleinsatz steht jetzt auch in der Tagesübersicht; er fehlte dort nur, weil eine eigene Spalte fast immer leer war. Winde und Bergwacht folgen in der Tabelle weiter der Fähigkeit (E-ZE-31). Sortiert wird nach der Reihenfolge Winde, Bergwacht, Sekundär, Fehleinsatz; ein alter Suchlink mit einer der vier Spalten fällt auf das Datum zurück. Zwischen 720 und 1 279 px rollen Suche und Zeitraum weiter, wie in Q-GV-07 genannt. **Probleme:** F-GV-25 |
 | 2027-01-01 | GV-07 | **Erledigt, Web 28.3.0.** `logos.mjs` holt die Symbole und schreibt beide Manifeste; Farben aus dem Branding-Repo (`238e561`), Name, Start und Pfade aus der Anwendung. **Entscheidungen:** Beide Manifeste haben dieselbe Startadresse, damit ein Zeichenwechsel keine zweite App ergibt. Ohne Anmeldung gilt der Standard der Installation, ab Werk der Hubschrauber, wie beim Browser-Symbol. `.htaccess` nennt den Dateityp, weil viele Hoster die Endung nicht kennen. **Probleme:** Die Probe zuerst gegen die meldende CSP gefahren belegte nichts, das Manifest lädt dort auch ohne Freigabe; sie misst jetzt unter scharfer CSP |
+| 2027-01-01 | GV-08 | **Erledigt, nur Werkzeuge.** Der Bilderlauf fährt mit `--dunkel` und misst dort den Kontrast jeder Seite; im vollen Prüfstand läuft er über drei Breiten mit (Nr. 521). Drei Erzeuger schreiben die Handbuchbilder unter festen Namen. **Entscheidungen:** Die Uhr steht auf dem Tag nach dem letzten Demo-Dienst, der Demo-Hinweis ist ausgeblendet, 256 Farben halten ein Bild bei rund 100 KB. Die Kachelablage liegt örtlich und nicht im Repositorium. **Probleme:** Gleiche Bytes verlangten mehr als Uhr und Bestand (F-GV-26, F-GV-27); eine deutsche Beschriftung am Dateifeld zeigt nur der vollständige Chromium. Im Handbuch sind die neuen Bilder erst nach GV-11 eingebunden |

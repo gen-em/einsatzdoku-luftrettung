@@ -672,22 +672,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-521. **Der Bilderlauf nimmt den Dark Mode nicht auf.** · gehört zu: 13 · Stand: offen · seit 07.11.2026
-     *Aufgenommen 07.11.2026 mit MA-07 (F-MA-15).* Seit Web 23.10.0 gibt
-     es eine dunkle Darstellung (`prefers-color-scheme` und `data-theme`),
-     und `tools/screenshots/aufnehmen.mjs` fährt nur hell. Ein Überlauf,
-     eine unsichtbare Kante oder ein Text in der falschen Rolle, die nur im
-     Dunkeln auftreten, findet damit niemand; `kontrast.py` rechnet die
-     Paare beider Modi, sieht aber keine Seite. Ein Lauf dunkel über alle
-     Seiten und zehn Breiten verdoppelte die Zeit des Bilderlaufs (heute
-     rund 25 Minuten). *Weg:* Schalter `--dunkel` (Kontext mit
-     `colorScheme: 'dark'`), im vollen Lauf dunkel in Chromium allein über
-     drei Breiten, Ausgabe getrennt. *Abnahme:* eine absichtlich falsche
-     Rolle (`color:var(--dunkelblau)` auf einer Karte) ist im dunklen Lauf
-     als Befund sichtbar, im hellen nicht.
-
-<!-- -->
-
 563. **Chiffretexte und Gerätedaten sind an nichts gebunden — Formatwechsel KA-06.** · gehört zu: 28 · Stand: teilweise · seit 11.11.2026
      *Aufgenommen 11.11.2026 als Anlass der Referenz `tools/proben/huelle/referenz_inhalt.py`.*
      Wer die Datenbank beschreibt, vertauscht Patientenblöcke zwischen

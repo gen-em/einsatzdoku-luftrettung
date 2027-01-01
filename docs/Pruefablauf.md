@@ -395,6 +395,11 @@ was fehlt.
 **Eine Hauptstufe, die mit `--stufe klein` gefahren wurde, fällt im Tor
 auf** — das ist eine der roten Lagen in 5.1.
 
+**Die dunkle Darstellung** misst `bilderlauf-dunkel` (Nr. 521): alle Seiten
+in drei Breiten, nur in Chromium, und dazu jeden Text gegen seine Fläche. Er
+läuft beim vollen Lauf und wenn das Werkzeug selbst berührt ist; sonst sieht
+die Barrierefreiheitsprobe eine Auswahl der Seiten dunkel.
+
 **Die Seitenwahl** (seit PU-04, E-PU-04, Q-PU-03). Eine Seite aus
 `tools/screenshots/seiten.json` gilt als berührt, wenn **ihre eigene Datei**
 berührt ist — der Pfad ohne Anfrage, ein Platzhalter über
@@ -502,7 +507,7 @@ Zwei Dinge hängen mit daran, und beide sind gemessen:
 | `docs/rechtstexte/*.md`, `server/nutzungsbedingungen.php`, `server/avv.php`, `server/datenschutz.php` | klein | `rechtstexte` | P3/O10 |
 | `server/assets/style.css`, `tools/stilvergleich/**` | klein | `stilvergleich`, `bilderlauf`, `kontraste`, `barrierefreiheit` | P0/A3 |
 | `server/*.php`, `server/assets/*.js` | klein | `bilderlauf`, `bedienprobe`, `barrierefreiheit` | Nr. 185, 225; PS-2 |
-| `tools/screenshots/aufnehmen.mjs`, `tools/screenshots/seiten.json` | klein | `bilderlauf` | F-PU-08 (PU-04): Wer den Bilderlauf oder seine Seitenliste aendert, faehrt ihn. Bis dahin fuehrte keine Zeile von tools/screenshots/ zum Bilderlauf -- nur der Stilvergleich und der Riegel kettenaufrufe sahen die Datei. |
+| `tools/screenshots/aufnehmen.mjs`, `tools/screenshots/kacheln.mjs`, `tools/screenshots/seiten.json` | klein | `bilderlauf`, `bilderlauf-dunkel` | F-PU-08 (PU-04): Wer den Bilderlauf oder seine Seitenliste aendert, faehrt ihn. Bis dahin fuehrte keine Zeile von tools/screenshots/ zum Bilderlauf -- nur der Stilvergleich und der Riegel kettenaufrufe sahen die Datei. |
 | `tools/bedienprobe/*.mjs`, `tools/bedienprobe/wege/**` | klein | `bedienprobe` | F-PU-08 (PU-04): Wer die Bedienprobe oder einen ihrer Wege aendert, faehrt sie. Bis dahin fuehrte nur wege/registrieren.mjs dorthin (Muster registrierung). Nicht tools/bedienprobe/**: ausgabe/bericht.* ist eingecheckt, und jeder Lauf haette den naechsten ausgeloest. |
 | `tools/barrierefreiheit/**` | klein | `barrierefreiheit` | Nr. 524 (Schritt 26, MA-15): Wer die Probe, ihre Seitenliste oder die vendorierte Bibliothek aendert, faehrt sie. |
 | `.github/workflows/*.yml`, `tools/**` | klein | `kettenaufrufe` | Nr. 217 |
@@ -1285,6 +1290,21 @@ F-BR-19) — vier davon blieben damals grün.
 Danach läuft es wie jedes andere: Der Prüfstand wählt es nach der Berührung
 aus, der Bericht nennt seine Zahl, und das Tor liest den Bericht gegen (5).
 Endet `bericht.py` mit einem Fehler, ist der Lauf rot (seit BR-04, Nr. 314).
+
+### 6.13 Die Bilder des Handbuchs
+
+Vor jeder Hauptfassung entstehen alle Bilder unter `docs/bilder/` neu, aus
+drei Erzeugern und nie von Hand:
+
+```bash
+bash tools/erzeugen/erzeugen.sh handbuchbilder          # Weboberfläche
+bash tools/erzeugen/erzeugen.sh handbuchbilder-handy    # Handy-App
+bash tools/erzeugen/erzeugen.sh handbuchbilder-uhr      # Uhr-App
+```
+
+Danach im Handbuch ansehen, ob jedes Bild noch zeigt, was der Text daneben
+sagt. Das misst kein Werkzeug. Ändert ein Paket eine abgebildete Seite
+sichtbar, entsteht ihr Bild im selben Paket neu (`--nur <name>`).
 
 ---
 

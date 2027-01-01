@@ -159,6 +159,7 @@ tools/referenzdatensatz/einspielen/*rc.json
 tools/referenzdatensatz/referenz/.export_lauf.json
 tools/screenshots/ausgabe/
 tools/screenshots/ausgabe-*/
+tools/screenshots/kacheln/
 # Bericht und Bilder der Klickprobe (tools/klickprobe/probe.mjs). Sie
 # entstehen bei jedem Lauf neu und gehoeren als Zahl ins Pruefdokument, nicht
 # als Datei ins Repositorium -- dieselbe Regel wie beim Bilderlauf daneben.

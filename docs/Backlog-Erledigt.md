@@ -11624,3 +11624,20 @@ zutreffen.
      Erledigt 01.01.2027 mit GV-06 (Web 28.2.0): Die vier Hakenspalten sind
      eine Spalte „Merkmale“; der Bilderlauf nennt für Suche und Zeitraum ab
      1280 px keinen rollenden Behälter mehr.
+
+521. **Der Bilderlauf nimmt den Dark Mode nicht auf.** · gehört zu: 13 · Stand: erledigt · seit 07.11.2026
+     *Aufgenommen 07.11.2026 mit MA-07 (F-MA-15).* Seit Web 23.10.0 gibt
+     es eine dunkle Darstellung (`prefers-color-scheme` und `data-theme`),
+     und `tools/screenshots/aufnehmen.mjs` fährt nur hell. Ein Überlauf,
+     eine unsichtbare Kante oder ein Text in der falschen Rolle, die nur im
+     Dunkeln auftreten, findet damit niemand; `kontrast.py` rechnet die
+     Paare beider Modi, sieht aber keine Seite. Ein Lauf dunkel über alle
+     Seiten und zehn Breiten verdoppelte die Zeit des Bilderlaufs (heute
+     rund 25 Minuten). *Weg:* Schalter `--dunkel` (Kontext mit
+     `colorScheme: 'dark'`), im vollen Lauf dunkel in Chromium allein über
+     drei Breiten, Ausgabe getrennt. *Abnahme:* eine absichtlich falsche
+     Rolle (`color:var(--dunkelblau)` auf einer Karte) ist im dunklen Lauf
+     als Befund sichtbar, im hellen nicht.
+     Erledigt 01.01.2027 mit GV-08 (Werkzeug, ohne Fassung): `aufnehmen.mjs
+     --dunkel` misst den Kontrast jeder Seite in der dunklen Darstellung und
+     läuft im vollen Prüfstand über drei Breiten mit.

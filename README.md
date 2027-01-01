@@ -48,8 +48,8 @@ wird nur der Weg hinein.
 
 | | |
 |---|---|
-| ![Tagesübersicht am Schreibtisch](docs/bilder/tagesuebersicht-desktop.png) | **Tagesübersicht**, 1440 px: links die Diensttage nach Jahr und Monat, oben die Angaben des Tages, darunter Karte und Einsatztabelle. |
-| ![Tagesübersicht auf dem Handy](docs/bilder/tagesuebersicht-mobil.png) ![Die Schublade](docs/bilder/schublade-mobil.png) | **Dasselbe bei 390 px.** Aus der Tabelle wird eine Kachelliste, aus der Leiste eine Schublade hinter dem Menüknopf. Keine Seite läuft waagerecht aus dem Bild — in keiner der acht geprüften Breiten. |
+| ![Tagesübersicht am Schreibtisch](docs/bilder/tagesuebersicht-desktop.png) | **Tagesübersicht**, 1920 px: links die Diensttage nach Jahr und Monat, oben die Angaben des Tages, darunter die Einsatztabelle, rechts die Karte. |
+| ![Tagesübersicht auf dem Handy](docs/bilder/tagesuebersicht-mobil.png) ![Die Schublade](docs/bilder/schublade-mobil.png) | **Dasselbe bei 414 px.** Aus der Tabelle wird eine Kachelliste, aus der Leiste eine Schublade hinter dem Menüknopf. Keine Seite läuft waagerecht aus dem Bild — in keiner der acht geprüften Breiten. |
 | ![Einsatzansicht](docs/bilder/einsatzansicht-desktop.png) | **Einsatzansicht:** Phasen, Karte, geschützte Angaben. Diagnose, Alter, Einsatzort und die übrigen geschützten Angaben werden erst im Browser entschlüsselt. |
 | ![Zeitraumübersicht](docs/bilder/zeitraum-desktop.png) | **Zeitraum:** Kennzahlen je Jahr oder Monat, darunter dieselbe Einsatztabelle wie in der Suche. |
 
