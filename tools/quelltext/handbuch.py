@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Rendern Handbuch und „Was ist NAdoku" überhaupt?
+"""Rendern Handbuch, Betreiberhandbuch und „Was ist NAdoku" überhaupt?
 
     python3 tools/quelltext/handbuch.py
     python3 tools/quelltext/handbuch.py --selbstprobe
 
-Rückgabewert 0 = beide rendern, kein Bild aus fremder Quelle · 1 = Befund ·
+Rückgabewert 0 = alle rendern, kein Bild aus fremder Quelle · 1 = Befund ·
 2 = nicht gelaufen (`cmark-gfm` fehlt).
 
-WOFÜR. Die Anwendung zeigt beide Dokumente als Seiten
-(`hilfe.php`, `ueber.php`) und rendert sie zur Laufzeit aus dem Markdown im
+WOFÜR. Die Anwendung zeigt die drei Dokumente als Seiten
+(`hilfe.php`, `betreiberhandbuch.php`, `ueber.php`) und rendert sie zur Laufzeit aus dem Markdown im
 Repositorium. Fehlt eines, zeigt die Seite „Dieses Dokument fehlt"; bricht
 die Kodierung, rendert es nicht; und ein Bild aus fremder Quelle zeigt die
 Anwendung nicht an, weil sie keine fremde Quelle zur Laufzeit lädt
@@ -32,7 +32,7 @@ import tempfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL = os.path.dirname(os.path.dirname(HIER))
-DOKUMENTE = ['docs/Handbuch.md', 'docs/Was-ist-NAdoku.md']
+DOKUMENTE = ['docs/Handbuch.md', 'docs/Betreiberhandbuch.md', 'docs/Was-ist-NAdoku.md']
 FREMD_RE = re.compile(r'!\[[^]]*\]\((https?:)?//')
 
 
@@ -44,7 +44,7 @@ def messen(wurzel, dokumente=DOKUMENTE):
     for rel in dokumente:
         pfad = os.path.join(wurzel, rel)
         if not os.path.isfile(pfad):
-            befunde.append(f'{rel} fehlt — hilfe.php bzw. ueber.php zeigen dann „Dieses Dokument fehlt".')
+            befunde.append(f'{rel} fehlt — die Seite dazu zeigt dann „Dieses Dokument fehlt".')
             continue
         with open(pfad, 'rb') as f:
             roh = f.read()

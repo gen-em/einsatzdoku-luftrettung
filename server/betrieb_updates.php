@@ -36,7 +36,7 @@ $pdo = db();
  * CSRF; ein Schalter dort waere ein Schalter ohne Nachweis, wer ihn betaetigt
  * hat. Wer per SSH schalten muss, legt `.zustand/wartung.lock` von Hand an
  * — die Datei IST der
- * Schalter, und das steht im Runbook.
+ * Schalter, und das steht im Betreiberhandbuch.
  *
  * UMLEITEN NACH DEM POST: Ein Schalter, der
  * umgelegt hat, endet mit `flash_setzen()` und einer Umleitung in die Karte

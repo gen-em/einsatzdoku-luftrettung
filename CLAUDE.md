@@ -49,6 +49,7 @@ Diese fünf Punkte sind kein Nachklapp, sondern Teil der Änderung:
    Regel kann also unbemerkt reißen; wer einen Eintrag schreibt, zählt selbst
    nach.
 3. **Dokumentation nachziehen** — `docs/Handbuch.md` (Bedienung),
+   `docs/Betreiberhandbuch.md` (Verwaltung, Betrieb, Notfälle),
    `docs/Technik.md` (Architektur, Verzeichnisstruktur, Runbook), bei
    Schnittstellenänderungen `docs/JSON-Vertrag.md`, `docs/Export-Format.md`,
    `docs/Backup-Format.md`. **Entfernte Funktionen werden ausgetragen**, nicht
@@ -348,7 +349,7 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
   ausgenommen. *(Bis dahin stand der Satz hier, und er war falsch: Der Hash
   war bcrypt des Tokens ohne Anteil, und an ihm ließ sich offline raten,
   F-R17-01.)* Der Preis: Fehlt der Anteil, meldet sich niemand an, auch die
-  BetreiberIn nicht (E-R17-44, Runbook `Technik.md` 13).
+  BetreiberIn nicht (E-R17-44, `docs/Betreiberhandbuch.md`).
   **`config.php` ist damit Schlüsselträger aller Konten** — das
   Wiederanlaufpaket (vier Stücke) und das Schlüsselblatt sind Pflicht, nicht
   Empfehlung. Wer diesen Absatz zitiert, zitiert den nächsten Satz mit:

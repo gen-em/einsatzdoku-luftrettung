@@ -419,9 +419,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
          *
          * BEIDE GEHOEREN INS WIEDERANLAUFPAKET. Es hat VIER Stuecke:
          * config.php, Serverschluessel, Server-Anteil, Zugang zum Ziel. Das
-         * steht in docs/Technik.md, Abschnitt 13, und im Kopf dieser
+         * steht in docs/Betreiberhandbuch.md und im Kopf dieser
          * config.php gleich mit — denn wer die Datei zum ersten Mal oeffnet,
-         * liest sie und nicht das Runbook. */
+         * liest sie und nicht das Handbuch. */
         $config = [
             'db'  => ['dsn' => "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
                       'user' => $dbUser, 'pass' => $dbPass],
@@ -447,8 +447,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              . "//\n"
              . "// Beide gehören zusammen mit dieser Datei ins getrennt aufbewahrte\n"
              . "// Wiederanlaufpaket. Das Schlüsselblatt (Betrieb →\n"
-             . "// Servereinstellungen) druckt sie mit Kennung; docs/Technik.md,\n"
-             . "// Runbook, sagt wohin.\n"
+             . "// Servereinstellungen) druckt sie mit Kennung;\n"
+             . "// docs/Betreiberhandbuch.md sagt, wohin damit.\n"
              . 'return ' . var_export($config, true) . ";\n";
 
         if (file_put_contents($configPath, $php, LOCK_EX) === false) {

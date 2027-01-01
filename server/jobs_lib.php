@@ -187,7 +187,7 @@ function jobs_pause_bis(): ?string
  *   beschreibung was er tut, in EINEM kurzen Satz ohne Punkt — er steht als
  *                Kleinzeile unter dem Titel (Betrieb -> Hintergrundjobs und
  *                Statusseite, Konzept OF). Was ein Job im Einzelnen tut und
- *                warum, steht im Handbuch 12.4 und in Technik 4.7, nicht
+ *                warum, steht im Betreiberhandbuch und in Technik 4.7, nicht
  *                hier:
  *   taeglich     true  = hoechstens einmal je Kalendertag (Aufraeumarbeiten)
  *                false = laeuft, solange es Rueckstand gibt

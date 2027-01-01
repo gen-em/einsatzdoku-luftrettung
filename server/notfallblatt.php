@@ -155,7 +155,7 @@ kopfzeilen_seite();
 <h2>So benutzt du es</h2>
 <ol><li>Anmeldeseite → „Passwort vergessen?" → Adresse eintragen.</li><li>Den Link aus der Mail öffnen und den Schlüssel von diesem Blatt eintippen.</li><li>Neues Passwort setzen. Du bekommst einen <strong>neuen</strong> Schlüssel und ein neues Blatt — dieses ist dann ungültig.</li></ol>
 <h2>Wann es ungültig wird</h2>
-<p>Sobald du unter Einstellungen → Profil den Schlüssel erneuerst, oder nach einer Wiederherstellung. Mehr im Handbuch, Kapitel „Verschlüsselung der Patientendaten": <?= $h($ohneSchema !== '' ? $ohneSchema : '…') ?>/hilfe.php#5-verschluesselung-der-patientendaten-pflicht</p>
+<p>Sobald du unter Einstellungen → Profil den Schlüssel erneuerst, oder nach einer Wiederherstellung. Mehr im Handbuch, Kapitel „Verschlüsselung der Patientendaten": <?= $h($ohneSchema !== '' ? $ohneSchema : '…') ?>/hilfe.php#verschluesselung</p>
 </div>
 <footer class="blatt-fuss"><span>Notfallblatt · <?= $h(instanz_kurz()) ?> · Web <?= $h(WEB_VERSION) ?> · freie Software (AGPL v3)</span><span>Seite 1 von 1</span></footer>
 <?php /* NUR AM BILDSCHIRM: Druckknopf und Rückweg — derselbe Knopf und

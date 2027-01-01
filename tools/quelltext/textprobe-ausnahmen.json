@@ -160,11 +160,11 @@
       "begruendung": "Der Katalog HERKUNFT_TEXTE (P5c/AP7) beschriftet die Herkunft eines Einsatzes fuer die Statistik der BetreiberIn. `watch` ist die Garmin-App und nichts anderes; `wear` steht als „Wear-OS-Uhr\" daneben. Ein geraetefreies „Uhr\" machte die beiden Zeilen der Karte ununterscheidbar — keine Neutralitaet, sondern eine geloeschte Information. Dieselbe Ueberlegung wie `statistik-hersteller-garmin`. Die kurze Form fuer die Plakette am Einsatz bleibt „Uhr\"."
     },
     {
-      "id": "handbuch-statistik-garmin",
-      "datei": "docs/Handbuch.md",
-      "abschnitt": "^### 12\\.2 Statistik",
+      "id": "betreiberhandbuch-statistik-garmin",
+      "datei": "docs/Betreiberhandbuch.md",
+      "abschnitt": "^## Statistik",
       "klasse": "G",
-      "begruendung": "Der Handbuch-Abschnitt 12.2 „Statistik“ (bis S8/AP8 „Betrieb → Statistik“) beschreibt eine Zaehlung von Herstellern. „Garmin-Uhren“ gegen „Android-Handys“ ist genau die Unterscheidung, um die es dort geht; ein geraetefreies „Uhren“ waere keine Neutralitaet, sondern eine geloeschte Information. Drei Stellen: die Herkunft der Einsaetze (seit P5c/AP7), die Aufzaehlung der Geraetearten und der Kasten, der die Herstellerableitung erklaert. Dieselbe Begruendung wie `statistik-hersteller-garmin` fuer den Code."
+      "begruendung": "Der Abschnitt „Statistik“ zaehlt Hersteller und Herkunft auf. „Garmin-Uhr“ gegen „Android-Handy“ ist genau die Unterscheidung, um die es dort geht; ein geraetefreies „Uhren“ waere eine geloeschte Information. Dieselbe Begruendung wie `statistik-hersteller-garmin` fuer den Code."
     },
     {
       "id": "garmin-zusatz",
@@ -652,11 +652,18 @@
       "begruendung": "Die Logo-Wahl aus E-P3-20 bietet ausdruecklich zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Wert benennt, WELCHES BILD gewaehlt ist — beide Arten stehen gleichrangig nebeneinander, und genau das ist der Zweck der Wahl. Bis Web 15.0.0 deckte die dateiweite Ausnahme `update-migrationen` diese Zeile mit ab; seit S8/AP2 steht der Migrationskatalog woanders, und seit S8/AP3 steht die Logo-Karte auf der Seite „Installation“. Es ist jetzt EINE Zeile: Die Konstante INSTALLATION_LOGOS ist die einzige Stelle mit den drei Werten — Rueckmeldung und Segmentwahl lesen beide aus ihr."
     },
     {
-      "id": "handbuch-logowahl-installation",
-      "datei": "docs/Handbuch.md",
-      "zeile": "\\*\\*Das Logo\\*\\* darunter wählt zwischen",
+      "id": "betreiberhandbuch-geraeteverlust-garmin",
+      "datei": "docs/Betreiberhandbuch.md",
+      "zeile": "Auf einer Garmin-Uhr und dem Handy liegen",
+      "klasse": "G",
+      "begruendung": "Der Satz gilt fuer die Garmin-Uhr und nicht fuer die Wear-OS-Uhr, die weder Serveradresse noch Schluessel kennt; der naechste Satz sagt es. Ein geraetefreies „Uhr“ waere eine falsche Warnung."
+    },
+    {
+      "id": "betreiberhandbuch-logowahl",
+      "datei": "docs/Betreiberhandbuch.md",
+      "zeile": "\\*\\*Logo\\*\\*: Hubschrauber \\(RTH\\)",
       "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet ausdruecklich zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz benennt, WELCHES BILD zur Wahl steht — beide Arten stehen gleichrangig nebeneinander, und genau das ist der Zweck der Wahl. Dieselbe Begruendung wie `logowahl-installation` fuer den Code (server/admin_installation.php); der Handbuch-Abschnitt „Installation“ (11.3) ist mit S8/AP3 entstanden und beschreibt dieselbe Bedienung. Der Anker hiess bis Web 20.8.0 „Das Logo links waehlt zwischen\"; seit der Karte „Name\" (P5a/AP5) steht das Logo DARUNTER statt links, und der Satz wurde entsprechend umgeschrieben."
+      "begruendung": "Die Logo-Wahl bietet zwei gleichrangige Zeichen an, Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz benennt, welches BILD zur Wahl steht, nicht die Einsatzart. Dieselbe Begruendung wie `logowahl-installation` fuer den Code."
     },
     {
       "id": "spur-fachbegriff-code",
@@ -972,17 +979,6 @@
       "zeile": "Aus den GPS-Daten und den Phasenkoordinaten lässt sich der\\s+Einsatzort rekonstruieren",
       "klasse": "Bestand",
       "begruendung": "Nutzungsbedingungen 4.4: der Satz von der Rekonstruierbarkeit, seit S11 falsch (F-R17-60). Bis zur Rechtstext-Runde vor dem v1.0-Tag (Backlog Nr. 400, E-R17-29): Die Betreiberin berichtigt AVV und Nutzungsbedingungen selbst, beide sind auf Produktiv eingespielt, und eine neue Fassung sperrt den Login bis zur Annahme. Sobald der Satz berichtigt ist, greift diese Regel nicht mehr und die Probe wird rot — dann wird sie gestrichen."
-    },
-    {
-      "id": "zusage-hb-textbaustein-alte-fassung",
-      "bereich": "c",
-      "datei": "docs/Handbuch.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "bis dahin lagen GPS-Spur, Phasenorte",
-      "klasse": "C",
-      "begruendung": "Handbuch 11.5a: Der Textbaustein sagt, dass seine Fassung seit Web 22 gilt und was BIS DAHIN im Klartext lag — damit, wer die alte übernommen hat, sie ersetzt. Geschichte mit Versionsangabe, kein heutiger Wortlaut."
     },
     {
       "id": "zusage-export-altbestand-weg",

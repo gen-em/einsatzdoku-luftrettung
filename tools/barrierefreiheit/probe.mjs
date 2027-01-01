@@ -55,7 +55,7 @@ const SEITEN = [
   { rolle: null,    breiten: [1440, 390], dunkel: true, liste: [
     ['Anmeldung', 'login.php'], ['Registrierung', 'registrieren.php'],
     ['Passwort vergessen', 'reset_request.php'], ['Impressum', 'impressum.php'],
-    ['Datenschutz', 'datenschutz.php']] },
+    ['Datenschutz', 'datenschutz.php'], ['Betreiberhandbuch', 'betreiberhandbuch.php']] },
   { rolle: 'demo',  breiten: [1440, 390], dunkel: true, liste: [
     ['Startseite', 'index.php'], ['Tagesübersicht', 'TAG'], ['Einsatzansicht', 'EINSATZ'],
     ['Einsatzformular', 'FORMULAR'], ['Diensttag anlegen', 'diensttag_neu.php'],

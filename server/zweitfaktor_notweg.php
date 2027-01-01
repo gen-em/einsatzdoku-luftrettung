@@ -265,7 +265,7 @@ ui_kopf(['menue' => false]);
       'titel' => 'Notzugang zum Zweitfaktor',
       'unter' => 'Für die <strong>einzige</strong> BetreiberIn, die Zweitgerät, '
                . 'Wiederherstellungscodes und Notfallblatt verloren hat. Die Reihenfolge '
-               . 'steht im <a href="hilfe.php#wenn-die-einzige-betreiberin-den-zweitfaktor-verliert-seit-web-21-13-0">Handbuch</a>.',
+               . 'steht im <a href="betreiberhandbuch.php#der-notzugang-zum-zweitfaktor">Betreiberhandbuch</a>.',
   ]); ?>
 
   <?php ui_meldung(null, $fehler); ?>

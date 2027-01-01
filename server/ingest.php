@@ -677,7 +677,7 @@ for ($anlauf = 1; ; $anlauf++) {
          * NEUE Datensaetze sind nicht betroffen: `$existing` ist dann null. Eine
          * verlorene Uhr kann also weiterhin Einsaetze ANLEGEN -- die sind sichtbar
          * und loeschbar und ueberschreiben nichts. Der Weg dagegen ist das Trennen
-         * des Geraets (Handbuch 12). */
+         * des Geraets (Betreiberhandbuch). */
         $fensterZu = false;
         if ($existing) {
             $lies = static function (?string $wert): ?int {

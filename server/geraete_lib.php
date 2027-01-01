@@ -363,7 +363,7 @@ function geraet_bezeichnung(?string $art, ?string $modell, ?string $teil): strin
  * Uhr oder Handy wartet, kommt erst nach einer neuen Kopplung an dieses
  * Konto an. Fuer ein verlorenes Geraet ist Deaktivieren der richtige Griff:
  * wirkt sofort, Daten bleiben, und es sendet nach dem Reaktivieren weiter
- * (Runbook „Geraet verloren", `Technik.md` 13). Eine Pause von einem Tag
+ * (Betreiberhandbuch, „… eine Uhr oder ein Handy verloren ging"). Eine Pause von einem Tag
  * ist die Grenze, ab der „wartet noch etwas?" eine echte Frage ist.
  *
  * @param array  $d     die Geraetezeile mit `last_seen` und `seit_h` (Stunden

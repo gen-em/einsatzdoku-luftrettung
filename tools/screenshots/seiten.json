@@ -73,6 +73,13 @@
       "ganzseitig": false
     },
     {
+      "name": "02j-betreiberhandbuch",
+      "gruppe": "Öffentlich",
+      "rolle": "aus",
+      "pfad": "betreiberhandbuch.php",
+      "ganzseitig": false
+    },
+    {
       "name": "02f-notfallblatt",
       "gruppe": "Öffentlich",
       "rolle": "aus",

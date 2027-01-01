@@ -32,7 +32,7 @@ require_once __DIR__ . '/format_lib.php';  // groesse_text(), zahl_text(), datum
  *                    Fall „Konto geloescht und neu aufgesetzt". Sie
  *                    haben keine Kontoseite; ihr Weg ist nur hier.
  *   (Die drei Backups, die Freigabe und die Schluessel erklaert das
- *   Handbuch 11.4, nicht eine Karte hier.)
+ *   Betreiberhandbuch, nicht eine Karte hier.)
  *
  * Die Seite liest damit EIN Verzeichnis fuer die Zahlen (edbak_ablage_zahlen)
  * und EIN weiteres fuer die verwaisten Ordner. Eine Kontenschleife gibt es nicht.

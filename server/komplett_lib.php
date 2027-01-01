@@ -14,7 +14,7 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * Serverschluessel — also genau das, womit sich diese Datei oeffnen laesst.
  * Beides in dieselbe Datei zu legen hiesse, das Schloss an den Schluessel zu
  * binden. `config.php` gehoert ins getrennt aufbewahrte WIEDERANLAUFPAKET
- * (docs/Technik.md, Abschnitt 13). Ebenfalls nicht drin: die Dateiablage unter
+ * (docs/Betreiberhandbuch.md). Ebenfalls nicht drin: die Dateiablage unter
  * `sicherungen/` — die Kontopakete sichern nichts, was nicht ohnehin in der
  * Datenbank steht, und wuerden die Datei vervielfachen.
  *
@@ -873,7 +873,7 @@ function komp_kopfzeilen(PDO $pdo, array $tabellen, array $z): array
         '-- NICHT ENTHALTEN: config.php (Datenbankzugang, Serverschlüssel, SMTP).',
         '-- Sie gehört ins getrennt aufbewahrte Wiederanlaufpaket; ohne den',
         '-- Serverschlüssel daraus ist eine versiegelte Fassung dieser Datei',
-        '-- nicht zu öffnen. Siehe docs/Technik.md, Abschnitt 13.',
+        '-- nicht zu öffnen. Siehe docs/Betreiberhandbuch.md.',
         '-- OHNE ZEILEN: ' . implode(', ', array_keys(KOMP_OHNE_ZEILEN))
             . ' — das Schema steht darin, die Zeilen nicht: IP- und',
         '-- E-Mail-Adressen mit eigener, kurzer Frist. Nach dem',

@@ -33,7 +33,7 @@ declare(strict_types=1);
  *
  * - Ob `pair.php` das Ergebnis wirklich in die Spalten schreibt. Das braucht
  *   eine Datenbank; der Weg dafür steht in `docs/konzepte/` beim jeweiligen
- *   Prüfdokument bzw. im Runbook (`docs/Technik.md`, Abschnitt 13).
+ *   Prüfdokument bzw. im Betreiberhandbuch (`docs/Betreiberhandbuch.md`).
  * - Ob die Modelltabelle richtig ist. Sie ist erzeugt
  *   (`tools/erzeugen/ (geraetemodelle)`); diese Probe setzt eine EIGENE, kleine Tabelle,
  *   damit sie nicht vom ausgelieferten Bestand abhängt.

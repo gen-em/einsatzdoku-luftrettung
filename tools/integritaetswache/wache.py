@@ -844,7 +844,7 @@ def lauf(basis: str, unsicher: bool, teil: str = 'alle') -> int:
             print(f'    {z}')
         print('\n  Die ausgelieferte Fassung ist nicht die des Repositoriums.')
         print('  Das kann ein vergessener Deploy sein — oder eine Manipulation.')
-        print('  Was zu tun ist, steht in docs/Technik.md, Abschnitt 13 (Runbook),')
+        print('  Was zu tun ist, steht in docs/Betreiberhandbuch.md,')
         print('  unter „Die Integritätswache ist rot". Vorher NICHTS ueberschreiben.')
     if not abweichung and not unerreichbar:
         print('\n  Kein Unterschied.')

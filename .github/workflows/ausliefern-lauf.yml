@@ -366,7 +366,7 @@ jobs:
           python3 tools/kette/tor.py --selbstprobe
           python3 tools/kette/tor.py backup --basis "$BASIS"
 
-      - name: Handbuch und „Was ist NAdoku" nach server/doku kopieren
+      - name: Handbücher und „Was ist NAdoku" nach server/doku kopieren
         if: ${{ !inputs.probelauf }}
         run: |
           # Die Aktion lädt nur `server/`; ohne diese Kopie löscht der Abgleich
@@ -374,7 +374,7 @@ jobs:
           # — kein Prüfschritt merkt es.
           set -euo pipefail
           mkdir -p server/doku
-          cp docs/Handbuch.md docs/Was-ist-NAdoku.md server/doku/
+          cp docs/Handbuch.md docs/Betreiberhandbuch.md docs/Was-ist-NAdoku.md server/doku/
           if [ -d docs/bilder ]; then cp -r docs/bilder server/doku/; fi
           echo "Kopiert:"; ls -l server/doku/
 

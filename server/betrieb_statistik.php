@@ -43,7 +43,7 @@ require_once __DIR__ . '/format_lib.php';   // zahl_text(), prozent_text(), proz
  * nach Mitternacht beginnt, gehoert hier zum Tag seines Beginns, in der
  * Statistik der NutzerIn zum Dienst des Vortags — die Summe hier kann um
  * einzelne Einsaetze von der Summe der NutzerInnen-Statistiken abweichen.
- * Das Handbuch (12.2) sagt es; der Satz unter der Karte sagt, wie gezaehlt
+ * Das Betreiberhandbuch sagt es; der Satz unter der Karte sagt, wie gezaehlt
  * wird.
  *
  * JEDES FENSTER HAT EINE OBERGRENZE: „7 Tage"

@@ -802,8 +802,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
             rate_misserfolg('login_ip', null);
             rate_global_misserfolg();
             system_melden('login', 'Anmeldung ohne Server-Anteil — ein Anmeldehash '
-                        . 'nennt einen Anteil, den config.php nicht trägt (Runbook: '
-                        . '„Der Server-Anteil fehlt")');
+                        . 'nennt einen Anteil, den config.php nicht trägt (Betreiberhandbuch: '
+                        . '„Was tun, wenn die Anmeldung Server-Anteil fehlt sagt")');
             $error = 'Die Anmeldung ist gerade nicht möglich: Dieser Installation fehlt '
                    . 'der Server-Anteil, mit dem die Anmeldedaten geschützt sind. Die '
                    . 'BetreiberIn ist informiert. Mit „Passwort vergessen?" und dem '

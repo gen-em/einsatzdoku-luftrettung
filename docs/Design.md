@@ -608,7 +608,7 @@ auseinanderlaufen kann.
 |---|---|--:|---|
 | `--abstand-1` | `4px` | 91 |  |
 | `--abstand-2` | `8px` | 137 |  |
-| `--abstand-3` | `12px` | 172 |  |
+| `--abstand-3` | `12px` | 173 |  |
 | `--abstand-4` | `16px` | 77 |  |
 | `--abstand-5` | `24px` | 39 |  |
 
@@ -624,7 +624,7 @@ auseinanderlaufen kann.
 
 | Token | Wert | benutzt | |
 |---|---|--:|---|
-| `--kopf` | `56px` | 19 |  |
+| `--kopf` | `56px` | 20 |  |
 | `--knopf` | `44px` | 51 |  |
 | `--bereiche` | `48px` | 5 |  |
 | `--leiste` | `260px` | 2 | Seitenleiste ab 1200 |
@@ -850,7 +850,8 @@ Einstellungen (E-P5c-06 ist damit aufgehoben):
 - **Der Weg ins Handbuch ist das „?" der Kopfleiste**, und es öffnet das
   **Kapitel der Seite**: Einstellungsseiten über `ui_hilfe_marke()` (eine
   Marke je Menüpunkt), andere Seiten über `ui_geruest_start(['hilfe' =>
-  'hilfe.php#…'])`; ohne Marke das ganze Handbuch. Die Marken stehen als
+  'hilfe.php#…'])`; ohne Marke das ganze Handbuch. Seiten unter Verwaltung
+  und Betrieb führen ins Betreiberhandbuch (`betreiberhandbuch.php#…`). Die Marken stehen als
   ganzer Verweis im Quelltext, und der Riegel `anker` hält jedes Ziel.
 - **Der Seitenkopf** (`ui_titelzeile(['unter' => …])` oder
   `<p class="seiten-erklaerung">`) trägt höchstens einen Satz.

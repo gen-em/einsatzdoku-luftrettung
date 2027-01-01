@@ -2048,7 +2048,7 @@ Drei Wege spielen dieselbe Datei ein:
 3. **Von Hand** über Abschnitt 6.6 und dann Weg 1.
 
 Nach jedem davon gehört der **Migrationslauf** (`update.php`), wenn der Dump
-aus einer älteren Fassung stammt. Das Runbook (`docs/Technik.md`, Abschnitt 13)
+aus einer älteren Fassung stammt. Das Betreiberhandbuch (`docs/Betreiberhandbuch.md`)
 führt die ganze Reihenfolge auf.
 
 ### 6.8 Die Rolle im Dump (seit Web 15.0.0)

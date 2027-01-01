@@ -132,9 +132,9 @@ echo "== 6a. Handbuch und Bilder nach server/doku kopieren"
 # Zahl nicht zuordnen kann, sucht sie in der eigenen Aenderung. Gemessen am
 # 21.09.2026; nach dem Kopierschritt 0.
 mkdir -p "$SERVER/doku"
-cp "$WURZEL/docs/Handbuch.md" "$WURZEL/docs/Was-ist-NAdoku.md" "$SERVER/doku/"
+cp "$WURZEL/docs/Handbuch.md" "$WURZEL/docs/Betreiberhandbuch.md" "$WURZEL/docs/Was-ist-NAdoku.md" "$SERVER/doku/"
 if [ -d "$WURZEL/docs/bilder" ]; then cp -r "$WURZEL/docs/bilder" "$SERVER/doku/"; fi
-echo "   Handbuch, Was-ist-NAdoku und $(ls "$WURZEL/docs/bilder" 2>/dev/null | wc -l) Bilder"
+echo "   Handbuch, Betreiberhandbuch, Was-ist-NAdoku und $(ls "$WURZEL/docs/bilder" 2>/dev/null | wc -l) Bilder"
 
 echo "== 6b. Zweitfaktor des Pruefkontos mit bekanntem Geheimnis"
 # Das Pruefkonto ist eine BetreiberIn, und fuer sie

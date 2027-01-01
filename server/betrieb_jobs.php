@@ -374,8 +374,8 @@ ui_seite_start(['titel' => 'Hintergrundjobs']);
     <?php if ($jobsMeldung): ?>
       <?= ui_meldung_markup($jobsMeldung[0], $jobsMeldung[1]) ?>
     <?php endif; ?>
-    <?php /* EIN SATZ JE KARTE. Die Erklaerung steht im Handbuch 12.4, „Die
-             drei Auslöser, Budget und Reihenfolge". Die Warnung zur Adresse
+    <?php /* EIN SATZ JE KARTE. Die Erklaerung steht im Betreiberhandbuch,
+             „Hintergrundjobs". Die Warnung zur Adresse
              bleibt als Meldung. */ ?>
     <p class="feld-hinweis">Einer der drei Wege genügt; ohne Einrichtung läuft
        die Arbeit huckepack auf den Anfragen mit.</p>
@@ -519,7 +519,7 @@ ui_seite_start(['titel' => 'Hintergrundjobs']);
   <?php ui_karte_ende(true); ?>
   <?php /* KEINE KARTE „WAS HIER GILT":
            Budget, Reihenfolge, Pausieren auf der Kommandozeile und „Ein
-           Rückstand ist kein Fehler" stehen im Handbuch 12.4. */ ?>
+           Rückstand ist kein Fehler" stehen im Betreiberhandbuch. */ ?>
 
 <?php ui_geruest_ende(); ?>
 <?php ui_seite_ende(['skripte' => ['assets/kopieren.js']]); ?>

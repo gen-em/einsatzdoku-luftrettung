@@ -133,7 +133,7 @@ fi
 # mehr. `server/doku/` traegt ein eigenes `.gitignore`, das alles ignoriert —
 # es entsteht hier und wird nie committet.
 mkdir -p server/doku
-cp docs/Handbuch.md docs/Was-ist-NAdoku.md server/doku/ 2>/dev/null || true
+cp docs/Handbuch.md docs/Betreiberhandbuch.md docs/Was-ist-NAdoku.md server/doku/ 2>/dev/null || true
 [ -d docs/bilder ] && cp -r docs/bilder server/doku/
 
 # ---- 4. Nachweis ----------------------------------------------------------

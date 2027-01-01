@@ -147,6 +147,7 @@ BEREICHE: dict[str, dict] = {
         "dateien": [
             "README.md",
             "docs/Handbuch.md",
+            "docs/Betreiberhandbuch.md",
             "docs/Export-Format.md",
             "docs/Technik.md",
             "docs/Backup-Format.md",

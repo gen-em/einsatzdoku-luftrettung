@@ -80,7 +80,7 @@ require_once __DIR__ . '/konfig_lib.php';
  * plus Zugang zum Backup-Ziel, getrennt aufbewahrt. Ohne ihn sind die
  * Zugangsdaten der Ziele verloren (neu eintragen, mehr nicht) und ein
  * versiegeltes Komplettbackup ist Müll (das ist die schwere Folge). Das
- * Runbook in `docs/Technik.md` sagt es an der Stelle noch einmal.
+ * Betreiberhandbuch sagt es an der Stelle noch einmal.
  *
  * WAS PASSIERT, WENN ER SICH ÄNDERT — EIN VORGANG.
  * Wer `server_key` von Hand ändert, macht alles Versiegelte stumm.
@@ -699,7 +699,7 @@ function konto_anteile(int $userId): array
  * Anmeldung sagt es ausdrücklich (`anteil_fehlt`), statt „Passwort falsch"
  * zu behaupten. Der Rückweg ist „Passwort vergessen" mit dem
  * Wiederherstellungsschlüssel und danach das Nachtragen vom Schlüsselblatt
- * (Runbook, `Technik.md` 13).
+ * (Betreiberhandbuch, „… die Anmeldung „Server-Anteil fehlt" sagt").
  *
  * DAS DEMO-KONTO BEKOMMT KEINEN PFEFFER. Sein Passwort ist öffentlich,
  * und es bekommt auch keinen Anteil.

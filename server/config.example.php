@@ -76,7 +76,7 @@ return [
     // Beide 64 Hexzeichen. Der Installer wuerfelt sie; eine bestehende
     // Installation legt sie ueber Betrieb -> Servereinstellungen an, Karte
     // "Schluessel des Servers". Beide gehoeren ins Wiederanlaufpaket
-    // (docs/Technik.md, Runbook) — das Schluesselblatt druckt sie.
+    // (docs/Betreiberhandbuch.md) — das Schluesselblatt druckt sie.
     //
     // server_key versiegelt, was der Server ohne Browser lesen muss: die
     // Zugangsdaten der Backup-Ziele, die Geheimnisse des Zweitfaktors (TOTP),

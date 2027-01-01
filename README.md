@@ -58,7 +58,8 @@ wird nur der Weg hinein.
 | Dokument | Inhalt |
 |---|---|
 | [`docs/Handbuch.md`](docs/Handbuch.md) | Vorstellung und Bedienung aller Funktionen (Uhr + Web) |
-| [`docs/Technik.md`](docs/Technik.md) | Architektur, Datenmodell, Abläufe, Build, Deployment, **Betrieb/Runbook** |
+| [`docs/Betreiberhandbuch.md`](docs/Betreiberhandbuch.md) | Verwaltung und Betrieb einer Installation: Konten, Backups, Updates, Notfälle |
+| [`docs/Technik.md`](docs/Technik.md) | Architektur, Datenmodell, Abläufe, Build, Deployment |
 | [`docs/Technik-Gliederung-alt-neu.md`](docs/Technik-Gliederung-alt-neu.md) | eingefroren: die Abschnittsnummern von `Technik.md` bis R17-27 und ihre neuen — für Kommentare, Konzepte und Changelog |
 | [`docs/Bedrohungsmodell.md`](docs/Bedrohungsmodell.md) | Was die Anwendung schützt, gegen wen, womit — und wo die Grenzen liegen; die Referenz für Review, S11 und die Rechtstexte |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Änderungshistorie |
@@ -93,7 +94,7 @@ Server-Domain in `properties.xml` eintragen), `.prg` per USB nach
 sie zeigt einen Code aus sechs Zeichen. Den im Web unter Einstellungen →
 Geräte eingeben; die Uhr fragt danach noch einmal nach, und erst das Ja dort
 schließt die Kopplung ab (seit Web 13.0.0 ist der Weg umgedreht; Details:
-Handbuch, Abschnitte 10 und 12; Tastenwege je Uhr in 2.0).
+Handbuch, Abschnitte 10 und 13; Tastenwege je Uhr in 2.0).
 
 **Deployment — zwei Wege:** Ein Push auf `main` geht per FTPS auf **Staging**,
 ein Tag `web-vX.Y.Z` nach Freigabe auf **Produktiv** (GitHub Actions,

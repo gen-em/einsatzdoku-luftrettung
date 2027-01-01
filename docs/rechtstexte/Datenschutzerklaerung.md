@@ -6,7 +6,7 @@
 > der Ortsumzug des Altbestands durch ist (Entscheidung der BetreiberIn
 > vom 19.10.2026). Er ersetzt die Bausteine B1 bis B13 aus P5b
 > (`Datenschutz-Ergaenzung-P5.md`, gelöscht mit diesem Entwurf; die
-> Git-Historie behält sie) und die drei Absätze in Handbuch 11.5a, die er
+> Git-Historie behält sie) und die drei Absätze im Betreiberhandbuch, die er
 > aufnimmt.
 >
 > **Einspielen:** Den Teil zwischen den beiden Linien unten in den Editor

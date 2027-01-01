@@ -800,7 +800,8 @@ $sollAusnahmen = ['betrieb_status.php', 'betrieb_sicherheit.php',
                   'admin_komplettsicherung.php', 'admin_sicherungsziele.php',
                   'zweitfaktor.php', 'zweitfaktor_notweg.php',
                   'update.php', 'wiederherstellen.php', 'jobs.php',
-                  'login.php', 'auth_salt.php', 'logout.php', 'install.php'];
+                  'login.php', 'auth_salt.php', 'logout.php', 'install.php',
+                  'betreiberhandbuch.php'];
 sort($sollAusnahmen);
 $istAusnahmen = WARTUNG_AUSNAHMEN;
 sort($istAusnahmen);
@@ -933,7 +934,7 @@ pruefe(str_contains($seite['rumpf'], 'liefern ihre Daten danach')
 /* 19a  DER RUECKWEG.
  *
  * Die Seite braucht einen Verweis zurueck, sonst bliebe nur,
- * `betrieb_updates.php` von Hand zu tippen. Das Handbuch (12.3) beschrieb
+ * `betrieb_updates.php` von Hand zu tippen. Das Handbuch beschrieb
  * den Weg trotzdem. Faellig geworden ist der Punkt erst, als die Anmeldung
  * im Wartungsmodus ging: Vorher kam man gar nicht erst so weit, weil sich
  * das Anmeldeformular nicht abschicken liess. */

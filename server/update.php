@@ -14,8 +14,8 @@ declare(strict_types=1);
  *
  * WARUM DIE DATEI TROTZDEM BLEIBT: der Notausgang `php update.php` auf der
  * Kommandozeile. Er laeuft ohne Sitzung — fuer den Fall, dass die Anmeldung
- * selbst von einer Migration abhaengt — und steht so in Runbook, Handbuch und
- * in jeder aelteren Anleitung. Der Web-Teil ist eine Weiterleitung.
+ * selbst von einer Migration abhaengt — und steht so im Betreiberhandbuch
+ * und in jeder aelteren Anleitung. Der Web-Teil ist eine Weiterleitung.
  */
 // Notausgang: Aufruf per Kommandozeile (SSH) laeuft ohne Web-Session —
 // fuer den Fall, dass der Login selbst von einer Migration abhaengt.
@@ -59,7 +59,7 @@ if (php_sapi_name() === 'cli') {
  *
  * 302 UND NICHT 301: Eine dauerhafte Weiterleitung merkt sich der Browser, und
  * wer sie einmal falsch ausgeliefert hat, bekommt sie nicht mehr aus den
- * Zwischenspeichern heraus. Die Adresse steht in Lesezeichen, im Runbook und
+ * Zwischenspeichern heraus. Die Adresse steht in Lesezeichen, im Handbuch und
  * in jeder aelteren Anleitung.
  *
  * DER NOTAUSGANG DARUEBER BLEIBT UNBERUEHRT: `php update.php` fuehrt die

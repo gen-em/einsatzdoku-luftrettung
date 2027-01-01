@@ -85,7 +85,7 @@ require_once __DIR__ . '/einwilligung_lib.php';
  * Registrierung: Eine Anlage „nur auf Einladung" setzt hier weiter kein
  * Cookie und legt keine Sitzungsdatei an. Wer die Seite einer offenen
  * Registrierung aufruft, bekommt dagegen beides, auch ein Bot; das ist der
- * Preis, und er steht im Cookie-Baustein des Handbuchs (11.5a).
+ * Preis, und er steht im Cookie-Baustein des Betreiberhandbuchs.
  *
  * OHNE JAVASCRIPT GEHT ES NICHT, und das war vorher nur fuer den ganzen Weg
  * wahr: `pw_handling.php` brauchte es schon immer, diese Seite

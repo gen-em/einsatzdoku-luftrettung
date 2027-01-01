@@ -66,7 +66,7 @@ function status_zeile(array $z): void
  * 12.09.2026: Sie fuehrt nicht weg, sondern prueft an Ort und Stelle. Fuer
  * SMTP gibt es ausserdem gar keine Seite, auf die man verweisen koennte — es
  * steht nur in der `config.php` und hat keine Oberflaeche. Der Kopf dieser
- * Datei und das Handbuch (12.1) sagen es; eine Zusage, die die Seite nicht
+ * Datei und das Betreiberhandbuch sagen es; eine Zusage, die die Seite nicht
  * mehr beschreibt, waere schlimmer als keine.
  *
  * DER ZWEIG STEHT VOR `status_karten()`. Sonst zeigt die Zeile „Letzter

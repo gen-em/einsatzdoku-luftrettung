@@ -819,7 +819,7 @@ $unterTeile[] = 'zuletzt angemeldet '
 ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
 ?>
 
-<?php ui_geruest_start(['hilfe' => 'hilfe.php#11-1-die-kontoseite', 'aktiv' => 'einstellungen', 'leiste' => 'einstellungen', 'menue' => 'admin']); ?>
+<?php ui_geruest_start(['hilfe' => 'betreiberhandbuch.php#die-kontoseite', 'aktiv' => 'einstellungen', 'leiste' => 'einstellungen', 'menue' => 'admin']); ?>
 
   <?php /* Die versteckten Formulare zuerst: Die Knöpfe in der Titelzeile, in
            den Zeilenaktionen und im Aktionsblatt verweisen über `form` auf

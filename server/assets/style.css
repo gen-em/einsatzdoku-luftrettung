@@ -2553,9 +2553,10 @@ input[type=checkbox].segment-box{position:absolute;opacity:0;width:0;height:0;mi
   letter-spacing:.12em;text-align:center;
 }
 
-/* ---- Dokumentseite: Handbuch und „Was ist NAdoku" ------------------------
+/* ---- Dokumentseite: Handbücher und „Was ist NAdoku" ----------------------
  *
- * Zwei Seiten, ein Baukasten: `hilfe.php` mit Inhaltsverzeichnis, `ueber.php` ohne.
+ * Drei Seiten, ein Baukasten: `hilfe.php` und `betreiberhandbuch.php` mit
+ * Inhaltsverzeichnis, `ueber.php` ohne.
  *
  * WARUM NICHT `.text` WIEDERVERWENDET. `.text` ist fuer Rechtstexte gemacht,
  * und `rt_html()` erzeugt dort nur h2/h3/p/ul/ol/li/a — mehr kennt es nicht.
@@ -2607,6 +2608,8 @@ input[type=checkbox].segment-box{position:absolute;opacity:0;width:0;height:0;mi
 .doku-text li{font-size:var(--groesse-4);line-height:var(--zeile-lesen);
               margin-bottom:var(--abstand-1)}
 .doku-text a{text-decoration:underline}
+/* Eine Sprungmarke, die neben der ihrer Überschrift gilt (gedruckte Adressen). */
+.doku-umzug{display:block;scroll-margin-top:calc(var(--kopf) + var(--abstand-3))}
 
 /* SCROLL-MARGIN AN JEDER UEBERSCHRIFT. Ohne sie landet ein Sprung auf
  * `#abschnitt` so, dass die Kopfleiste (`position:sticky`) die Ueberschrift

@@ -57,7 +57,7 @@
     "anker": {
       "aufruf": "bash tools/quelltext/pruefen.sh anker",
       "braucht": "nichts",
-      "bemerkung": "P5c/AP9, Anlass Nr. 188. Jeder Verweis hilfe.php#... aus server/ gegen die Marken des gerenderten Handbuchs (doku_seite, derselbe Weg wie hilfe.php) -- seit jede Karte unter Verwaltung und Betrieb auf ihre Stelle im Handbuch verweist, bricht eine umformulierte Ueberschrift sonst still."
+      "bemerkung": "P5c/AP9, Anlass Nr. 188. Jeder Verweis auf hilfe.php und betreiberhandbuch.php aus server/, jeder Querverweis in beiden Dokumenten und jede Adresse auf den gedruckten Blaettern gegen die Marken des gerenderten Textes (doku_seite, derselbe Weg wie die Seiten) -- eine umformulierte Ueberschrift bricht sonst still."
     },
     "bestand": {
       "aufruf": "bash tools/quelltext/pruefen.sh bestand",
@@ -72,7 +72,7 @@
     "handbuch": {
       "aufruf": "bash tools/quelltext/pruefen.sh handbuch",
       "braucht": "nichts",
-      "bemerkung": "Handbuch und Was-ist-NAdoku rendern, UTF-8 streng, kein Bild aus fremder Quelle (P5b/AP8). Braucht cmark-gfm aus der Ausbaustufe web; fehlt es, rc 2 -- rot, nicht still gruen. Bis BR-03 nur in Stufe 1 (F-BR-03); die strenge UTF-8-Pruefung kam mit BR-03, weil --validate-utf8 kaputte Bytes still ersetzt (F-BR-16)."
+      "bemerkung": "Handbuch, Betreiberhandbuch und Was-ist-NAdoku rendern, UTF-8 streng, kein Bild aus fremder Quelle (P5b/AP8). Braucht cmark-gfm aus der Ausbaustufe web; fehlt es, rc 2 -- rot, nicht still gruen. Bis BR-03 nur in Stufe 1 (F-BR-03); die strenge UTF-8-Pruefung kam mit BR-03, weil --validate-utf8 kaputte Bytes still ersetzt (F-BR-16)."
     },
     "installweiche": {
       "aufruf": "bash tools/quelltext/pruefen.sh installweiche",

@@ -14,6 +14,21 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.4.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-10.
+
+### Neu
+
+- **Web — das Betreiberhandbuch.** Verwaltung, Betrieb und Notfälle standen
+  bisher auf zwei Kapitel des Handbuchs und einen Teil der Technik verteilt;
+  wer nur dokumentiert, las daran vorbei, und wer im Notfall suchte, suchte an
+  drei Stellen. Jetzt ist es ein Dokument mit eigener Seite, lesbar ohne
+  Anmeldung, in der Wartung und mit leerer Datenbank, samt „Was tun, wenn …"
+  und einer Vorlage für die Betriebsakte. Das „?" der Seiten unter Verwaltung
+  und Betrieb führt dorthin. Die Adressen auf schon gedruckten Blättern kommen
+  weiter an der richtigen Stelle an.
+
 ## [Web 28.3.1 · Android 0.27.2 · Uhr 6.0.3] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-09.

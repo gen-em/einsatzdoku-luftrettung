@@ -2,11 +2,11 @@
 declare(strict_types=1);
 
 /**
- * DIE DOKUMENTSEITE — eine Fassung fuer beide.
+ * DIE DOKUMENTSEITE — eine Fassung fuer alle drei.
  *
- * `hilfe.php` und `ueber.php` sind drei Zeilen lang und setzen nur
+ * `hilfe.php`, `betreiberhandbuch.php` und `ueber.php` sind drei Zeilen lang und setzen nur
  * `$dokuName`; alles Weitere steht hier. Dasselbe Muster wie bei
- * `rechtstext_seite.php` — und aus demselben Grund: Die beiden Seiten
+ * `rechtstext_seite.php` — und aus demselben Grund: Die Seiten
  * unterscheiden sich in einem Dateinamen und darin, ob ein
  * Inhaltsverzeichnis danebensteht.
  *
@@ -16,7 +16,9 @@ declare(strict_types=1);
  *
  * Diese Seite laedt ausdruecklich NICHT `auth_guard.php`. „Was ist NAdoku"
  * ist die Seite, die jemand ansieht, BEVOR er ein Konto hat; ein Handbuch
- * hinter der Anmeldung hilft genau denen nicht, die nicht hineinkommen.
+ * hinter der Anmeldung hilft genau denen nicht, die nicht hineinkommen. Beim
+ * Betreiberhandbuch ist es noch schaerfer: Beim Wiederanlauf kann sich niemand
+ * anmelden. Es sagt deshalb nichts ueber die konkrete Anlage.
  *
  * SIE KENNT DIE SITZUNG TROTZDEM, weil der Kopf sich unterscheidet: angemeldet
  * mit Menue und Namen, sonst ohne Menue und mit „Anmelden". Die
@@ -54,10 +56,12 @@ require_once __DIR__ . '/ui.php';
 $dokuName = $dokuName ?? 'handbuch';
 if (!isset(DOKU_DATEIEN[$dokuName])) { $dokuName = 'handbuch'; }
 
-/* Das Handbuch bekommt das Inhaltsverzeichnis, „Was ist NAdoku" nicht: Es hat
- * vier Abschnitte und passt auf einen Bildschirm. */
-$mitVerzeichnis = $dokuName === 'handbuch';
-$seitenTitel    = $dokuName === 'handbuch' ? 'Handbuch' : 'Was ist NAdoku?';
+/* Die Handbuecher bekommen das Inhaltsverzeichnis, „Was ist NAdoku" nicht: Es
+ * hat vier Abschnitte und passt auf einen Bildschirm. */
+$mitVerzeichnis = $dokuName !== 'was-ist-nadoku';
+$seitenTitel    = ['handbuch'          => 'Handbuch',
+                   'betreiberhandbuch' => 'Betreiberhandbuch',
+                   'was-ist-nadoku'    => 'Was ist NAdoku?'][$dokuName];
 
 /* ---- Laeuft eine Sitzung? Nur fragen, nicht erzwingen. ------------------- */
 /* NUR FRAGEN, NICHT ERZWINGEN — und auch nicht ANLEGEN: Die Art `lesend`
@@ -93,6 +97,7 @@ if ($angemeldet) {
 ?>
 <div class="rahmen<?= $mitVerzeichnis ? '' : ' rahmen-lesespalte' ?>">
   <main class="inhalt">
+  <?= wartung_balken() ?>
   <?php ui_hinweise(); ?>
 
   <?php if ($seite === null): ?>
@@ -122,7 +127,7 @@ if ($angemeldet) {
                ohne CSS liest man erst die Gliederung und dann den Text, und
                eine Vorleserin bekommt dieselbe Reihenfolge. Die Spalten macht
                `.doku` ab 1024 px. */ ?>
-      <nav class="doku-nav" aria-label="Inhalt des Handbuchs">
+      <nav class="doku-nav" aria-label="Inhalt">
         <label class="doku-suche">
           <span class="nur-vorlesen">Im Handbuch suchen</span>
           <input type="search" id="doku-filter" placeholder="Im Handbuch suchen"

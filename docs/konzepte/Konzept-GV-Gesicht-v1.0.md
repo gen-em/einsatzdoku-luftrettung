@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-10 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3) |
+| In Arbeit | GV-11 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -101,6 +101,7 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-26 | Der Demo-Bestand enthält Einsätze mit Testzeichenketten („<img src=x …"), und die Datenbank setzt Geräteanlage und laufende Nummern mit der echten Uhr. Beides gehört nicht ins Handbuch. Der Bildlauf nimmt deshalb einen festen Diensttag ohne diese Einträge, setzt die Gerätedaten auf feste Werte und zählt die Nummern im Bild neu |
 | F-GV-27 | Die Karte der Tagesübersicht passt ihren Ausschnitt mal vor, mal nach dem Wachsen ihres Behälters ein. Sichtbar ist das nicht, die Bilder wichen aber um bis zu 3 400 Bildpunkte an den Linienkanten ab. Der Bildlauf setzt die Karte vor dem Abzug einmal neu; an der Anwendung ist nichts geändert |
 | F-GV-28 | Die Wortliste aus Nr. 409 kannte nur eine Schreibweise. Rund 270 weitere Sätze („SEIT WEB …", „nicht mehr", „seit jeher") und rund 130 kurze Kennungen wie „(E8)" oder „(S9/AP6)" fielen erst mit einer zweiten, weiteren Suche auf. Behoben in GV-09 |
+| F-GV-29 | Das „?" der Betriebsseiten, die im Wartungsmodus offen sind, führte in der Wartung auf eine 503: `hilfe.php` steht nicht in `WARTUNG_AUSNAHMEN`. Genau dann liest man die Anleitung zum Update. Behoben in GV-10 |
 
 ## 3. Entscheidungen
 
@@ -122,6 +123,7 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | E-GV-14 | Einsatztabellen in Variante B: eine Spalte „Merkmale" statt vier Hakenspalten | BetreiberIn, 2027-01-01 |
 | E-GV-15 | Kontenliste in Variante B: eigene Spalte „Status", sortierbar, mit Filtern „eingeladen" und „gesperrt" | BetreiberIn, 2027-01-01 |
 | E-GV-16 | Neues Demo-Passwort `teekanne-wanderstock-58` | BetreiberIn, 2027-01-01 |
+| E-GV-17 | `betreiberhandbuch.php` steht in `WARTUNG_AUSNAHMEN` (F-GV-29), das Handbuch für NutzerInnen nicht. Die Seite trägt den Wartungsbalken wie die Betriebsseiten | Umsetzung, 2027-01-01 |
 
 ## 4. Was „Einsatzdoku" noch tragen darf
 
@@ -479,6 +481,20 @@ Nicht gemessen: ob die 1 254 nicht entscheidbaren Texte dunkel lesbar sind. Fire
 
 Nicht geprüft: die Uhr am Gerät, weil sich nur Kommentare und Nummer ändern.
 
+### GV-10 (2027-01-01)
+
+| Prüfung | Mittel | Ergebnis |
+|---|---|---|
+| Verweise auf beide Handbücher | `anker.php` | 33 aus der Anwendung, 34 in den Dokumenten, 3 gedruckte Adressen gegen 62 und 78 Marken: 0 ohne Ziel. Selbstprobe 10 von 10 |
+| Beide Dokumente und „Was ist NAdoku" rendern | `handbuch.py` | 3 Dokumente, 0 Befunde |
+| Alte und neue Adressen der Blätter | Chromium, sechs Aufrufe und ein Markenwechsel auf offener Seite | alle am richtigen Abschnitt; `hilfe.php#das-schluesselblatt` landet im Betreiberhandbuch |
+| Schlüsselblatt auf einer Seite | Druck als PDF, dazu alter und neuer Wortlaut mit drei Werten und 62 Zeichen Adresse | 1 Seite; Höhe der geänderten Zeile unverändert (38,7 px) |
+| Wartungsmodus | `proben.sh wartung` | 83 Erwartungen, 0 nicht erfüllt, Ausnahmeliste jetzt 19 |
+| Seite am Handy | Chromium, 390 px | kein Überlauf, 0 Konsolenfehler |
+| Texte | `textprobe.py`, `dokumente.py` | 0 Treffer außerhalb der Ausnahmen, 0 Befunde |
+| Übrige Riegel | `bestand`, `linkprobe`, `vollstaendigkeit`, `csp`, `zaehlen`, `kettenaufrufe`, Selbstproben von `auswahl` und `wache` | 0 Befunde |
+| Umfang | `wc -l` | 1 136 Zeilen, Grenze 1 400 |
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -519,3 +535,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-07 | **Erledigt, Web 28.3.0.** `logos.mjs` holt die Symbole und schreibt beide Manifeste; Farben aus dem Branding-Repo (`238e561`), Name, Start und Pfade aus der Anwendung. **Entscheidungen:** Beide Manifeste haben dieselbe Startadresse, damit ein Zeichenwechsel keine zweite App ergibt. Ohne Anmeldung gilt der Standard der Installation, ab Werk der Hubschrauber, wie beim Browser-Symbol. `.htaccess` nennt den Dateityp, weil viele Hoster die Endung nicht kennen. **Probleme:** Die Probe zuerst gegen die meldende CSP gefahren belegte nichts, das Manifest lädt dort auch ohne Freigabe; sie misst jetzt unter scharfer CSP |
 | 2027-01-01 | GV-08 | **Erledigt, nur Werkzeuge.** Der Bilderlauf fährt mit `--dunkel` und misst dort den Kontrast jeder Seite; im vollen Prüfstand läuft er über drei Breiten mit (Nr. 521). Drei Erzeuger schreiben die Handbuchbilder unter festen Namen. **Entscheidungen:** Die Uhr steht auf dem Tag nach dem letzten Demo-Dienst, der Demo-Hinweis ist ausgeblendet, 256 Farben halten ein Bild bei rund 100 KB. Die Kachelablage liegt örtlich und nicht im Repositorium. **Probleme:** Gleiche Bytes verlangten mehr als Uhr und Bestand (F-GV-26, F-GV-27); eine deutsche Beschriftung am Dateifeld zeigt nur der vollständige Chromium. Im Handbuch sind die neuen Bilder erst nach GV-11 eingebunden |
 | 2027-01-01 | GV-09 | **Erledigt, Web 28.3.1, Android 0.27.2, Uhr 6.0.3.** Kommentare, Meldungen, Fassungsgeschichten; die Regel steht in `CLAUDE.md` 2. Auch F-GV-20 ist behoben. **Entscheidungen:** Die Zählung (`tools/zaehlung`) verliert die Spalte „Paket", ihre Begründungen stehen in der Gegenwart. `dokumente.py` liest `version.php` jetzt mit. **Probleme:** (1) Statt der geschätzten 500 waren es rund 1 500 Sätze (F-GV-28). (2) Beim Streichen verschwanden in zwei Python-Dateien schließende Anführungszeichen; der Codevergleich fand beide. (3) Kennungen in `HuelleVektor2.mc` sind über `referenz.py` geändert, die Vektoren blieben gleich |
+| 2027-01-01 | GV-10 | **Erledigt, Web 28.4.0.** `docs/Betreiberhandbuch.md` mit eigener Seite, zwölf Notfälle, Vorlage der Betriebsakte. Kapitel 11 und 12 des Handbuchs und die Betriebsteile des Runbooks sind entfallen; `Technik.md` 13 behält, was zu Entwicklung und Kette gehört. **Entscheidungen:** E-GV-17. Querverweise stehen in der Schreibweise von GitHub, die Anwendung rechnet sie um, damit sie an beiden Orten tragen. Die Textbausteine sind übernommen, nur „GPS-Spur" heißt wie in der Oberfläche „GPS-Daten". **Probleme:** (1) Die Adresse des Schlüsselblatts zeigt in ein anderes Dokument; eine Zusatzmarke führt von selbst weiter, ohne JavaScript steht dort ein Satz mit Link. (2) Der Ankerprüfer kannte nur Verweise aus `server/`; er misst jetzt auch die Querverweise der Dokumente und die Sollliste der Blätter. (3) Das Handbuch überspringt bis GV-11 die Kapitelnummer 12 |

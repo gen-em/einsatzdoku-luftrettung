@@ -49,8 +49,8 @@ $userId = (int)$_SESSION['user_id'];
  * KEINE UEBERNAHME ALTER SITZUNGEN, und das ist Absicht: Eine
  * aeltere Sitzung ohne Hash sieht aus wie eine gelesene Datei. Wer sie weiter
  * gelten liesse, liesse auch die Datei gelten. Nach
- * dem Ausrollen meldet sich deshalb jede Angemeldete einmal neu an (Runbook,
- * `docs/Technik.md` 13). Die Sitzung wird dabei auf dem Server BEENDET, nicht
+ * dem Ausrollen meldet sich deshalb jede Angemeldete einmal neu an.
+ * Die Sitzung wird dabei auf dem Server BEENDET, nicht
  * nur abgewiesen: Eine Kennung, zu der jemand ohne Cookie kommt, gilt als
  * gelesen. */
 if (!sitzung_bindung_ok()) {

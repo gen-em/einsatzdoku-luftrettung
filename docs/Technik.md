@@ -487,8 +487,9 @@ Daten erst nach Server-Bestätigung.
 │   │                      Markdown-Renderer rt_html() — fuer Text aus der
 │   │                      DATENBANK; die zweite Stelle, an der HTML entsteht,
 │   │                      ist doku_lib.php (Text aus dem REPOSITORIUM)
-│   ├── hilfe.php · ueber.php   Handbuch und „Was ist NAdoku" als Seiten der
-│   │                      Anwendung (P5b/AP8) — oeffentlich, ohne Anmeldung;
+│   ├── hilfe.php · betreiberhandbuch.php · ueber.php   Handbuch,
+│   │                      Betreiberhandbuch und „Was ist NAdoku" als Seiten der
+│   │                      Anwendung — oeffentlich, ohne Anmeldung;
 │   │                      drei Zeilen je Datei, der Rest in doku_seite.php
 │   ├── doku_seite.php    die gemeinsame Seite dahinter (Muster wie
 │   │                      rechtstext_seite.php)
@@ -499,10 +500,11 @@ Daten erst nach Server-Bestätigung.
 │   │                      und Bilder NUR relativ
 │   ├── doku/             leer im Repositorium (nur .gitignore). Hierher
 │   │                      kopiert die Auslieferungskette Handbuch.md,
+│   │                      Betreiberhandbuch.md,
 │   │                      Was-ist-NAdoku.md und bilder/ — der FTPS-Schritt
 │   │                      laedt nur server/ hoch
 │   ├── vendor/Parsedown.php  1.7.4, MIT — der Markdown-Parser fuer die
-│   │                      beiden Dokumentseiten (docs/Lizenzen.md 3a)
+│   │                      Dokumentseiten (docs/Lizenzen.md 3a)
 │   ├── einstieg_lib.php  WAS NACH DER ANMELDUNG FAELLIG IST (P5b/AP9):
 │   │                      Einwilligungstor, Schluesselblatt-Rueckfrage,
 │   │                      Konto-Rueckfrage, Erststart — genau EINES, in
@@ -819,8 +821,8 @@ Daten erst nach Server-Bestätigung.
 │   │                      Konzept BR — bestand, der den Werkzeugbestand
 │   │                      unter tools/ gegen Pruefablauf.md 6 hält, pysyntax
 │   │                      und handbuch (bis BR-03 eigene Tor-Schritte), dazu
-│   │                      seit P5c/AP9 anker (jeder Verweis hilfe.php#… trifft
-│   │                      eine Überschrift des Handbuchs), seit R4-06
+│   │                      seit P5c/AP9 anker (jeder Verweis auf Handbuch und
+│   │                      Betreiberhandbuch trifft eine Stelle), seit R4-06
 │   │                      kennzeichnung (jedes Schloss gegen eine
 │   │                      Sollliste), seit R17-26 fremdsummen (Kopfsumme
 │   │                      jeder Datei unter assets/vendor/), seit R17-27
@@ -1210,7 +1212,7 @@ meldet sich das Konto nicht mehr an — **auch die BetreiberIn nicht**. Die
 Anmeldung sagt „Server-Anteil fehlt" und schreibt eine Systemmeldung; der
 Versuch zählt wie ein Fehlversuch (Topf `login`), sonst flutete wiederholtes
 Anmelden den Reiter System (Anteilprobe Teil F misst beides); den
-Weg zurück beschreibt das Runbook („Der Server-Anteil fehlt", Abschnitt 13).
+Weg zurück beschreibt das Betreiberhandbuch („… die Anmeldung ‚Server-Anteil fehlt' sagt").
 
 *Warum aus der Kontonummer und nicht aus dem Salz.* Passwortwechsel und Reset
 würfeln das **neue** Salz im Browser; der Anteil dazu wäre in genau dem
@@ -4124,7 +4126,7 @@ nur ihr Hash** (`sha256:` und 64 Hexzeichen, `token_hash()` in
 `jobs_lib.php`; KA-03, F-KA-19, E-KA-10), und der Wert erscheint **einmal**,
 in der Antwort auf „Neues Token erzeugen" — ohne Umleitung, damit er in
 keiner Sitzung und keiner Blitzmeldung liegen bleibt. Danach zeigt die Karte
-nur „eingerichtet". Wer ein Token verloren hat, erzeugt ein neues (Runbook
+nur „eingerichtet". Wer ein Token verloren hat, erzeugt ein neues (Betreiberhandbuch
 7). Geprüft wird über `jobs_token_pruefen()` und `kette_token_pruefen()`
 (`hash_equals` über die Hashes); ein Klartextwert von vorher wird beim
 ersten Lesen gehasht zurückgeschrieben und gilt weiter. **Nicht** in
@@ -5077,7 +5079,7 @@ Alles darin steht in `server/komplett_lib.php`; die Oberfläche ist
 `config.php`. Sie trägt das Datenbankpasswort und den Serverschlüssel — also
 genau das, womit sich diese Datei öffnen lässt. Beides in dieselbe Datei zu
 legen hiesse, das Schloss an den Schlüssel zu binden. Sie gehört ins
-Wiederanlaufpaket (Abschnitt 13).
+Wiederanlaufpaket (`Betreiberhandbuch.md`).
 
 Ebenfalls nicht drin: die Dateiablage unter `sicherungen/`. Die Kontopakete
 sichern nichts, was nicht ohnehin in der Datenbank steht, und würden die Datei
@@ -5221,7 +5223,7 @@ dahin bekam der Browser eine leere Datei, das Protokoll sagte
 „heruntergeladen", und der Satz dazu stand nur im Reiter System (F-SR-82).
 **Stände werden beim Wechsel nicht umgehüllt** (E-SR-21): Nach dem Entfernen
 des bisherigen öffnet einen älteren Stand nur noch der Wert vom bisherigen
-Blatt (Runbook 7, „Einen Stand von vor dem Wechsel einspielen"). Ältere
+Blatt (Betreiberhandbuch, „Den Serverschlüssel wechseln"). Ältere
 Stände ohne `kennung` zeigen dieselben Plaketten; für sie entscheidet allein
 der Versuch.
 
@@ -6181,8 +6183,8 @@ Konto (Profil, Karte „Datenschutz", Handbuch 3.1a).
 > Phasenkoordinaten lasse sich der Einsatzort rekonstruieren, die
 > Verschlüsselung der Adresse verberge ihn nicht; ein Datenbankabzug ergab Ort,
 > Zeit, Klinik und Behandlung. Damals sagten `CLAUDE.md` 4, `README.md`,
-> `Handbuch.md` 5 und der Textbaustein für die Datenschutzerklärung (Handbuch
-> 11.5a) **dasselbe** und zählten beide Seiten auf, statt zu versprechen
+> `Handbuch.md` 5 und der Textbaustein für die Datenschutzerklärung (heute
+> im Betreiberhandbuch) **dasselbe** und zählten beide Seiten auf, statt zu versprechen
 > „Diagnose, Alter und Einsatzort sind Ende-zu-Ende-verschlüsselt" — richtig
 > für das Feld, irreführend für die Sache. Das hat nichts sicherer gemacht,
 > aber die Frage nach **Weg B** (Schlüssel auf die Uhr) zu einem offenen Punkt
@@ -6192,7 +6194,7 @@ Konto (Profil, Karte „Datenschutz", Handbuch 3.1a).
 > geschlossen") — für neue Daten seit Web 22.0.1, Uhr 4.0.0 und
 > Android 0.18.0, für den Altbestand seit Web 23.0.0. Die Texte sagen wieder
 > dasselbe, jetzt das Neue: `CLAUDE.md` 4 seit S11-11 (18.10.2026), der
-> Textbaustein (11.5a) und die Datenschutzerklärung mit S11, `README.md`,
+> Textbaustein und die Datenschutzerklärung mit S11, `README.md`,
 > `Was-ist-NAdoku.md`, `Handbuch.md` 4.3 und 5 und dieser Kasten erst mit
 > Web 23.1.0 (R17-18, F-R17-58) — seit S11-11 standen sie gegen die Zusage.
 > **Zwei Texte sagen es noch nicht:** die Vorlagen der AVV (A.2, Anlage II Nr. 2) und der
@@ -7358,7 +7360,7 @@ geändert** (E-S5W-08).
 | Antwort, Seiten | 503 mit einer schlichten HTML-Seite ohne `ui.php` (dessen Hülle zieht über `ui_favicon()`/`logo_stamm()` die Datenbank herein). Das Stylesheet ist verlinkt — statisch. Kein Skript |
 | Antwort, Maschinen | 503 `{"error":"maintenance","meldung":"…"}`. JSON, wenn der Pfad `/api/` enthält **oder** das Skript in `JSON_SKRIPTE_AUSSERHALB_API` steht — `ingest.php`, `pair.php`, `auth_salt.php`, `jobs.php`. Die vier liegen nicht unter `/api/` und brauchen trotzdem JSON. **Für den Wartungsmodus zählen nur die ersten beiden**, weil die anderen zwei in `WARTUNG_AUSNAHMEN` stehen und das Tor bei ihnen vorher umkehrt; die Liste ist in P5a/AP9 für die **Überlast** gewachsen, die keine Ausnahmen kennt (Abschnitt 11) |
 | Kopfzeilen | `Retry-After: 300` (E-S5W-12), `Cache-Control: no-store`. Kein `Set-Cookie`: Das Tor greift vor `session_start()` |
-| Ausnahmen | **achtzehn** Skripte (`WARTUNG_AUSNAHMEN` in `wartung_lib.php` — dort steht zu jedem der Grund), verglichen am **Dateinamen** (`basename($_SERVER['SCRIPT_NAME'])`, nicht am Pfad — `login.php` lädt `db.php` als Erstes): `betrieb_status.php`, `betrieb_sicherheit.php`, `betrieb_statistik.php`, `betrieb_updates.php`, `betrieb_jobs.php`, `betrieb_server.php`, `betrieb_schluesselblatt.php`, `admin_komplettsicherung.php`, `admin_sicherungsziele.php`, `zweitfaktor.php`, `zweitfaktor_notweg.php`, `update.php`, `wiederherstellen.php`, `jobs.php`, `login.php`, `auth_salt.php`, `logout.php`, `install.php`. **Die Betriebsseiten stehen seit S8/AP2 bzw. AP4 mit dabei** — ohne sie sperrte sich der Wartungsmodus selbst aus: Die Seite mit dem Ausschalter antwortete 503 (F-S8-P-04). `betrieb_schluesselblatt.php` kam mit S10/AP3 dazu: Die Lage, in der man das Blatt braucht, ist genau eine Wartungslage. `betrieb_sicherheit.php` mit P5a/AP8, aus demselben Grund und schärfer: Dort steht der Knopf, mit dem sich eine Sperre aufheben lässt — wer im Wartungsmodus jemanden wieder hereinlassen muss, braucht genau diese Seite. **Komplett-Backup und Backup-Ziele seit Web 21.1.0** (P5c/AP9, E-P5c-134): Schloss der Torwächter, führte der Knopf „Komplett-Backup" der Seite Updates in die Sperre, und die Vorbedingung der FTP-Migration nannte die gesperrten Backup-Ziele als Weg. **`zweitfaktor.php` seit Web 21.9.0** (Schritt 18, SR-07): die Bestätigung des frischen Codes — Schlüsselgriffe und Blatt liegen in der Wartung offen und verlangen ihn; ohne die Zeile führte ihr Umweg auf eine 503. **`zweitfaktor_notweg.php` seit Web 21.13.0** (Schritt 18, SR-04): der Notzugang der einzigen BetreiberIn — nach einem Deploy ist die Wartung an, bis `update.php` gelaufen ist, und genau dann steht sie, die den Zweitfaktor verloren hat, davor. **Das Tor fragt nie nach der Rolle** — bis Web 21.1.0 sagten Karte und Handbuch „für alle außer Verwaltung und Betrieb" (F-P5c-158); jede Seite unter Verwaltung antwortet 503. **Die Zahl stand hier bis Web 20.1.0 auf „elf“ und die Aufzählung ließ `auth_salt.php` aus** — beide hinkten seit Web 19.1.2 (Nr. 171) hinterher; maßgeblich ist immer die Konstante, nicht dieser Satz. Alles unter `assets/` läuft ohnehin nicht durch PHP; die Kommandozeile ist nie getort |
+| Ausnahmen | **neunzehn** Skripte (`WARTUNG_AUSNAHMEN` in `wartung_lib.php` — dort steht zu jedem der Grund), verglichen am **Dateinamen** (`basename($_SERVER['SCRIPT_NAME'])`, nicht am Pfad — `login.php` lädt `db.php` als Erstes): `betrieb_status.php`, `betrieb_sicherheit.php`, `betrieb_statistik.php`, `betrieb_updates.php`, `betrieb_jobs.php`, `betrieb_server.php`, `betrieb_schluesselblatt.php`, `admin_komplettsicherung.php`, `admin_sicherungsziele.php`, `zweitfaktor.php`, `zweitfaktor_notweg.php`, `update.php`, `wiederherstellen.php`, `jobs.php`, `login.php`, `auth_salt.php`, `logout.php`, `install.php`, `betreiberhandbuch.php`. **Die Betriebsseiten stehen seit S8/AP2 bzw. AP4 mit dabei** — ohne sie sperrte sich der Wartungsmodus selbst aus: Die Seite mit dem Ausschalter antwortete 503 (F-S8-P-04). `betrieb_schluesselblatt.php` kam mit S10/AP3 dazu: Die Lage, in der man das Blatt braucht, ist genau eine Wartungslage. `betrieb_sicherheit.php` mit P5a/AP8, aus demselben Grund und schärfer: Dort steht der Knopf, mit dem sich eine Sperre aufheben lässt — wer im Wartungsmodus jemanden wieder hereinlassen muss, braucht genau diese Seite. **Komplett-Backup und Backup-Ziele seit Web 21.1.0** (P5c/AP9, E-P5c-134): Schloss der Torwächter, führte der Knopf „Komplett-Backup" der Seite Updates in die Sperre, und die Vorbedingung der FTP-Migration nannte die gesperrten Backup-Ziele als Weg. **`zweitfaktor.php` seit Web 21.9.0** (Schritt 18, SR-07): die Bestätigung des frischen Codes — Schlüsselgriffe und Blatt liegen in der Wartung offen und verlangen ihn; ohne die Zeile führte ihr Umweg auf eine 503. **`zweitfaktor_notweg.php` seit Web 21.13.0** (Schritt 18, SR-04): der Notzugang der einzigen BetreiberIn — nach einem Deploy ist die Wartung an, bis `update.php` gelaufen ist, und genau dann steht sie, die den Zweitfaktor verloren hat, davor. **Das Tor fragt nie nach der Rolle** — bis Web 21.1.0 sagten Karte und Handbuch „für alle außer Verwaltung und Betrieb" (F-P5c-158); jede Seite unter Verwaltung antwortet 503. **Die Zahl stand hier bis Web 20.1.0 auf „elf“ und die Aufzählung ließ `auth_salt.php` aus** — beide hinkten seit Web 19.1.2 (Nr. 171) hinterher; maßgeblich ist immer die Konstante, nicht dieser Satz. Alles unter `assets/` läuft ohnehin nicht durch PHP; die Kommandozeile ist nie getort |
 | Schalten | `betrieb_updates.php`, Karte „Wartungsmodus", POST mit CSRF, nur BetreiberIn (S8/AP1). Idempotent: Ein zweites Einschalten überschreibt `seit` und `von` nicht. Scheitert das Schreiben oder Löschen, sagt die Seite es **mit Pfad** |
 | Sichtbarkeit | Es gibt kein automatisches Ausschalten (E-S5W-05). Ein oranger Balken auf `betrieb_updates.php` und `login.php` nennt Zeitpunkt und Konto — das sind die beiden einzigen Seiten, auf denen ein stehengebliebener Wartungsmodus überhaupt auffallen kann |
 | Jobs | laufen weiter (E-S5W-11). `jobs.php` mit Token ist Ausnahme, damit das Komplett-Backup **während** der Wartung läuft — genau dann ist es konsistent. Der Huckepack-Weg aus `auth_guard.php` läuft auf `betrieb_updates.php` mit, und zwar **vor** `require_betreiberin()` und damit vor jeder Migration desselben Aufrufs. Wer Ruhe braucht: `jobs.php --pause` |
@@ -7465,7 +7467,7 @@ schließt, nennt den Grund, gibt `ingest.php` sein JSON-503, lässt Betrieb →
 Updates offen, bietet „Wartung beenden" und öffnet wieder — dazu Nr. 54 in
 der Richtung, die weh tut (Erwartung 32 zeigt, dass der Zwischenspeicher nach
 einer Wiederherstellung *lügt*, Erwartung 33, dass das Zurücksetzen ihn
-wieder sehend macht). Betriebsablauf: Abschnitt 13.
+wieder sehend macht). Betriebsablauf: `Betreiberhandbuch.md`.
 
 
 ### 4.25 Betrieb: drei Seiten statt einer Wartungsseite (ab Web 15.1.0, S8/AP2)
@@ -8838,14 +8840,15 @@ die Wartenden über den Filter **„Wartet auf Freischaltung"** in
 als Plakette neben der Adresse (keine neunte Spalte — in 95 von 100 Zeilen wäre
 sie leer).
 
-### 4.35 Handbuch und „Was ist NAdoku" als Seiten (ab Web 20.23.0, P5b/AP8)
+### 4.35 Handbücher und „Was ist NAdoku" als Seiten (ab Web 20.23.0, P5b/AP8)
 
 *E-P5b-08, -22; Mockup M-P5b-01. Code: `server/doku_lib.php`,
-`server/doku_seite.php`, `server/hilfe.php`, `server/ueber.php`,
+`server/doku_seite.php`, `server/hilfe.php`, `server/betreiberhandbuch.php`,
+`server/ueber.php`,
 `server/assets/doku.js`, `server/vendor/Parsedown.php`.*
 
-Die Quelle bleibt Markdown im Repositorium: `docs/Handbuch.md` und
-`docs/Was-ist-NAdoku.md`. Auf GitHub editierbar, die Wortliste läuft darüber,
+Die Quelle bleibt Markdown im Repositorium: `docs/Handbuch.md`,
+`docs/Betreiberhandbuch.md` und `docs/Was-ist-NAdoku.md`. Auf GitHub editierbar, die Wortliste läuft darüber,
 das Prüftor prüft die Rendertauglichkeit — und es gibt **keine zweite Fassung
 in einer Datenbank**, die auseinanderlaufen könnte.
 
@@ -8876,7 +8879,7 @@ lesbar ist.
 #### Was der Renderer darf
 
 `Parsedown` mit **beidem**: `setMarkupEscaped(true)` (rohes HTML wird Text)
-und `setSafeMode(true)` (Zielprüfung an Links). Dazu drei eigene Regeln in
+und `setSafeMode(true)` (Zielprüfung an Links). Dazu vier eigene Regeln in
 `DokuMarkdown`:
 
 | Regel | wofür |
@@ -8884,6 +8887,7 @@ und `setSafeMode(true)` (Zielprüfung an Links). Dazu drei eigene Regeln in
 | Sprungmarken an jeder Überschrift, h2/h3 zusätzlich ins Verzeichnis | `hilfe.php#abschnitt` als Ziel für Hilfe-Verweise |
 | `rel="noopener"` an fremden Zielen | E-P5b-22; ohne `target` streng genommen überflüssig, aber dann schon da |
 | **Bilder nur relativ** | die Zusage „keine fremde Quelle zur Laufzeit" |
+| Querverweise umrechnen | `Betreiberhandbuch.md#…` wird zur Seite der Anwendung, die Marke von der GitHub-Schreibweise in die eigene; ein Link auf ein nicht ausgeliefertes Dokument wird Text |
 
 **Die dritte ist die einzige, die wirklich etwas trägt** — und sie ist
 nachgemessen, nicht vermutet. Parsedown liefert **mit** SafeMode für
@@ -8891,6 +8895,19 @@ nachgemessen, nicht vermutet. Parsedown liefert **mit** SafeMode für
 SafeMode prüft das **Schema**, nicht die **Herkunft**. Auf einer Seite, die
 jede Besucherin vor der Anmeldung sieht, steht zwischen dem Handbuch und einem
 fremden Server allein dieser Überschreiber.
+
+#### Marken, die auf Papier stehen
+
+Schlüsselblatt, Codeblatt und Notfallblatt nennen eine Adresse der Hilfe. Ein
+gedrucktes Blatt zieht niemand nach, also gilt jede gedruckte Marke dauerhaft:
+`DOKU_WEITERE_MARKEN` setzt sie neben die Überschrift oder, wenn der Abschnitt
+in das andere Dokument gewandert ist, als Satz mit Link ans Ende; `doku.js`
+folgt dem Link von selbst. Welche Adressen je gedruckt wurden, hält
+`ANKER_GEDRUCKT` in `tools/quelltext/anker.php`.
+
+**Die Anwendung öffnet das Betreiberhandbuch auch im Wartungsmodus**
+(`WARTUNG_AUSNAHMEN`): Das „?" der offenen Betriebsseiten führt dorthin, und
+wer gerade ein Update einspielt, liest genau dann nach.
 
 #### Kein Cache — entgegen dem Konzept
 
@@ -9438,7 +9455,7 @@ gesichert, die Bindung nimmt der Datei den **Wert**:
 **Alte Sitzungen werden nicht übernommen** (E-SR-04): Eine Sitzung von vor
 Web 21.7.0 trägt keinen Hash, genau wie eine gelesene Datei; wer die eine
 gelten ließe, ließe die andere gelten. Nach dem Ausrollen meldet sich jede
-Angemeldete einmal neu an (Runbook 7). **Die Sitzung endet dabei auf dem
+Angemeldete einmal neu an. **Die Sitzung endet dabei auf dem
 Server**, nicht nur für die Anfrage: Eine Kennung, zu der jemand ohne Cookie
 kommt, gilt als gelesen. Die Anmeldeseite nennt den Grund mit den zwei
 harmlosen Anlässen (Update, gelöschte Cookies).
@@ -9786,7 +9803,7 @@ Datenbank hat. Wer auf dem Webspace **schreiben** kann, kann eine PHP-Datei
 hochladen und hat damit auch die Datenbank — gegen ihn hilft kein Wert, und
 das gilt für jeden Weg, den die Anwendung selbst anbietet. **Und:** Wer auch
 den Zugang zur Datenbank verloren hat, kommt hier nicht weiter; das bleibt
-ein Wiederanlauf-Fall (Runbook 7).
+ein Wiederanlauf-Fall (Betreiberhandbuch).
 
 **Stumm nur ohne Spalten — ein Fehler ist kein Nein** (F-P5c-166, seit Web
 21.1.1). Zwischen Deploy und `update.php` gibt es die Spalten nicht, und dann
@@ -9868,8 +9885,8 @@ des Zweitfaktors (R17-26, E-R17-72, -73). **Leer heißt: Endpunkt aus.** Bis
 23.4.x stand er in `config.php` (`'betrieb' => ['health_token' => …]`), mit
 der Begründung, er stehe ohnehin in einem fremden Monitoring und wer ihn
 wechsle, wechsle ihn dort mit. Das bleibt wahr; der Dateizugang dafür war
-trotzdem eine Hürde ohne Gewinn. Der Übergang steht im Runbook (7,
-„Health-Endpunkt einrichten").
+trotzdem eine Hürde ohne Gewinn. Die Einrichtung steht im
+Betreiberhandbuch („Monitoring").
 
 **Antworten.**
 
@@ -11674,8 +11691,8 @@ Wert also nur **gesetzt**, nicht per `php_admin_value` **gesperrt**.
 
 **Sie gehört nicht ins Repositorium.** Der Pfad ist anlagenabhängig, und
 E-PP-04 sagt: Ein Hosterwechsel ändert `config.php`, keine Codezeile. Sie ist
-ein **Handgriff der BetreiberIn**, und er steht als solcher im Runbook
-(Abschnitt 13). Zwei Bedingungen: `.user.ini` wirkt nur bei CGI/FastCGI, und
+ein **Handgriff der BetreiberIn**, und er steht als solcher im
+`Betreiberhandbuch.md`, „Sitzungsablage steht rot". Zwei Bedingungen: `.user.ini` wirkt nur bei CGI/FastCGI, und
 sie greift erst nach `user_ini.cache_ttl` (Vorgabe 300 s). Gegen Abruf über
 die Adresszeile deckt sie dieselbe Punktregel wie `.sitzungen/` selbst.
 
@@ -13461,7 +13478,7 @@ Repositorium; Staging und Produktiv sind zwei Installationen. **Seit
 Web 23.1.0 ist es das Kettentoken** (`app_state.kette_token`, Betrieb →
 Hintergrundjobs → „Auslieferungskette", 4.7) und nicht mehr das Job-Token
 der Adresse — der Name blieb, damit beim Umstieg kein Geheimnis umbenannt
-werden musste. Erneuert die BetreiberIn es (Runbook 7), trägt sie den neuen
+werden musste. Erneuert die BetreiberIn es (Betreiberhandbuch, „Die drei Tokens"), trägt sie den neuen
 Wert hier ein, sonst ist die nächste Auslieferung rot — und seit Web 24.12.0
 steht der Wert nur in dem Augenblick da, in dem er erzeugt wird. Jeder Lauf liest
 es aus seiner eigenen Umgebung, deshalb kollidiert der gleiche Name nicht.
@@ -13682,8 +13699,8 @@ Abschnitt.
 
 **Seit R17-19 misst sie drei Teile** — die Dateien unter `assets/`, die
 Anmeldeseite und die Punktpfade samt Kopien der `config.php` (F-R17-18).
-Was bei Rot zu tun ist und wie die Meldung ankommt, steht im Runbook (7,
-„Die Integritätswache ist rot").
+Was bei Rot zu tun ist und wie die Meldung ankommt, steht im
+Betreiberhandbuch („Die Integritätswache ist rot").
 
 ### 12.11 Der Zeiger `produktion` — wogegen die Wache vergleicht
 
@@ -13873,6 +13890,11 @@ Dazu prüft der Prüfbericht den Baum streng (leer ist rot, F-KA-24), und
 
 ## 13. Betrieb (Runbook)
 
+Was eine **BetreiberIn** tut — Updates einspielen, sichern, wiederherstellen,
+Schlüssel wechseln, Notfälle —, steht im [Betreiberhandbuch](Betreiberhandbuch.md).
+Hier steht, was zur **Entwicklung und Auslieferung** gehört: Arbeiten am
+Repositorium, an der Kette und an den Prüfbeständen.
+
 **Vor jeder Auslieferung: die Wegwerfliste nachziehen** (seit Web 20.22.0,
 Backlog Nr. 230).
 
@@ -13905,225 +13927,6 @@ nicht. Nach dem Neukoppeln zeigt das Handy „Herkunft gesichert", die
 Uhr ebenso; ein Handy, das `huelle: 2` kennt, aber keinen Schlüssel hat,
 sendet nicht und sagt „Herkunft fehlt — neu koppeln" (E-KA-80).
 
-**Update mit Wartungsmodus (seit Web 13.2.0 der Regelweg, S5 Paket W):**
-Zwischen dem ersten und dem letzten per FTPS hochgeladenen File stehen alte
-und neue Dateien nebeneinander, und zwischen dem Hochladen und der Migration
-erwartet neuer Code Tabellen, die es noch nicht gibt. Wer in dieses Fenster
-gerät, bekommt **500**. Für eine Uhr ist das etwas anderes als ein 503: Der
-JSON-Vertrag sagt zu 5xx „später unverändert erneut versuchen" — sie puffert
-und liefert nach. Die acht Schritte:
-
-> **Und seit Web 20.6.0 nimmt der Torwächter Schritt 2 auch ohne Kette ab**
-> (P5a/AP3): Steht nach dem Hochladen eine Migration aus, schaltet die
-> Anwendung den Wartungsmodus bei der ersten angemeldeten Anfrage selbst ein
-> und sagt auf der Wartungsseite, warum. **Aus geht er nie von selbst** — das
-> bleibt Schritt 6, von Hand (R66).
-
-> **Seit Web 20.4.0 nimmt die Kette die Schritte 1, 2 und 3 ab** (P5a/AP1,
-> Abschnitt 12.6): Der Produktionslauf fährt das Komplett-Backup zu Ende,
-> schaltet die Wartung ein, lädt hoch und schaltet sie hinterher wieder aus —
-> **außer** es steht eine Migration aus, dann bleibt sie an und der Lauf sagt
-> es. Von Hand bleiben damit Schritt 4 und die Gegenproben 5 bis 8. Die
-> Schritte unten stehen weiterhin vollständig da: Sie sind der Weg **ohne**
-> Kette, und den geht jede Selbsthosterin und jede, bei der die Kette gerade
-> nicht läuft.
-
-1. **Komplett-Backup prüfen** (Zeitpunkt, Ziel erreichbar), bei Bedarf
-   „Jetzt sichern". Der Weg dorthin steht auf **Betrieb → Updates** in der
-   Karte „Ausstehende Updates": Sie nennt den jüngsten Komplett-Stand mit
-   Alter und verlinkt die Komplett-Sicherung.
-2. **Wartungsmodus einschalten** — Karte „Wartungsmodus" oben auf
-   **Betrieb → Updates** (`betrieb_updates.php`). Ab jetzt bekommt jede
-   Anfrage außer den Ausnahmen 503 mit `Retry-After: 300`.
-3. **Dateien hochladen.** Mit Kette: Tag `web-vX.Y.Z` setzen und die Freigabe
-   erteilen. Ohne Kette: `server/` per FTPS, SFTP oder rsync hochladen.
-4. **Betrieb → Updates neu laden** → ausstehende Migrationen ausführen.
-5. **Startseite in einem zweiten Reiter prüfen.** Es *muss* 503 kommen —
-   kommt eine Seite, steht der Wartungsmodus nicht.
-6. **Wartungsmodus ausschalten.** Startseite erneut: antwortet, und die
-   Fassung in der Fußzeile ist die neue.
-7. Uhr und Handy synchronisieren beim nächsten Kontakt von selbst. Nichts
-   ist verloren gegangen; die Geräte haben gepuffert.
-8. **Betrieb → Status aufrufen** (`betrieb_status.php`) — die Prüfstelle nach
-   jedem Deploy (S8/AP4). Vier Karten, je Sache eine Zeile mit Plakette;
-   erwartet wird die Meldung **„Alles läuft"**. Was hier auffällt und
-   anderswo nicht: ein Job, der seit dem Update scheitert, eine
-   Schlüsselableitung, mit der sich Konten nicht mehr anmelden können, ein
-   Serverschlüssel, den der Deploy nicht mitgebracht hat, eine Ablage, die
-   nicht beschreibbar ist. Die Seite **ändert nichts** — jede Zeile führt
-   dorthin, wo sich etwas ändern lässt. Blau heißt in Ordnung, orange
-   „arbeitet, braucht Aufmerksamkeit", rot „arbeitet nicht". Steht dort eine
-   Zahl, ist der Deploy noch nicht fertig.
-
-**Nach dem Ausrollen sind alle abgemeldet — einmal, und mit Ansage**
-(seit Web 20.26.0, Schritt 16, E-SA-08). Die Anwendung legt ihre
-Sitzungsdateien seither selbst ab (`server/.sitzungen/` statt des Pfads, auf
-den der Hoster zeigt). Beim ersten Aufruf nach dem Ausrollen sucht sie im
-neuen Verzeichnis, und dort liegt noch nichts: **Jede offene Sitzung endet,
-jede Angemeldete meldet sich einmal neu an.** Es geht dabei nichts verloren —
-keine Eingabe, kein Schlüssel, kein Einsatz; die Betroffene sieht die
-Anmeldeseite statt der Seite, die sie erwartet hat.
-
-Das ist der Gegensatz zu Schritt 7: **Uhr und Handy puffern, die
-Browsersitzungen nicht.** Dasselbe passiert ein zweites Mal, falls sich der
-Ort noch einmal ändert — etwa wenn die Probe nach einer Stunde ein anderes
-Ergebnis liefert (E-SA-02). Ein Mischbetrieb zweier Ablagen wäre das
-Schlimmere; ein sauberer Schnitt ist deshalb gewollt.
-
-**Und noch einmal mit Web 21.7.0** (Schritt 18, SR-01, E-SR-04): Jede Sitzung
-braucht seither das Cookie `EDBIND`, und keine ältere trägt es. Beim ersten
-Aufruf nach dem Ausrollen endet jede offene Sitzung mit dem Grund `bindung`;
-die Anmeldeseite sagt, dass das nach einem Update einmal geschieht. **Vorher
-eine Ankündigung setzen** (Betrieb → Servereinstellungen, Karte
-„Ankündigung": „Nach dem Update einmal neu anmelden."). Geräte sind nicht
-betroffen — sie haben keine Sitzung, sondern Kennung und Schlüssel.
-
-**Danach: Betrieb → Status, Zeile „Sitzungsablage" ansehen** (seit Web
-20.26.1). Steht sie **blau**, liegt alles richtig. Steht sie **rot**, sagt der
-Satz daneben, was zu tun ist — er rät nicht mehr:
-
-| Satz in der Kleinzeile | Handgriff |
-|---|---|
-| „Das eigene Verzeichnis ließ sich nicht anlegen" | Schreibrecht der Anwendungswurzel prüfen |
-| „Das eigene Verzeichnis ist nicht beschreibbar" | Rechte von `server/.sitzungen/` prüfen |
-| **„die Anlage übernimmt den gesetzten Pfad aber nicht"** | **`.user.ini` anlegen, siehe unten** |
-| „lief bereits eine Sitzung" | `session.auto_start` oder `auto_prepend_file` der Anlage; dann tragen die Sitzungscookies auch **kein** `secure`/`SameSite` — beim Hoster abstellen lassen |
-
-**Der Handgriff `.user.ini`** (gemessen auf Staging am 20.09.2026, 7.3).
-Eine Datei neben `index.php`, eine Zeile, der absolute Pfad der Anlage:
-
-    session.save_path = "/home/webpages/…/nadoku-staging/.sitzungen"
-
-Dann rund fünf Minuten warten (`user_ini.cache_ttl`, Vorgabe 300 s) und die
-Statusseite neu laden. **Auf Staging hat das gereicht** — der Hoster hatte
-`session.save_path` nur gesetzt, nicht gesperrt.
-
-Sie liegt **nur auf dem Server** und gehört nicht ins Repositorium: Der Pfad
-ist anlagenabhängig (E-PP-04). Sie beginnt mit einem Punkt und fällt damit
-unter dieselbe `.htaccess`-Sperre wie `.sitzungen/`. **Sie steht allerdings
-NICHT in der Ausnahmeliste des Transports** — sie muss dort nicht stehen,
-solange der Transport nur löscht, was er selbst hochgeladen hat (12.7), aber
-wer den Transport wechselt, denkt an sie.
-
-**Produktiv ist ungeprüft.** Dort ist `session.save_path` nie erhoben worden;
-ob der Handgriff auch dort fällig ist, sagt die Zeile beim ersten Ausrollen.
-
-**Sie wiederholt sich nicht bei jedem Deploy** — das ist nachgemessen und
-nicht angenommen (12.7): Der heutige Transport löscht `.sitzungen/` nicht, weil
-seine Löschliste nur aus der eigenen Zustandsdatei entsteht und der Ordner dort
-nie stand. Dass `.sitzungen/` trotzdem in die Ausnahmeliste gehört (Kette II,
-E-KH-20), hat einen anderen Grund; er steht in 12.7.
-
-**Was währenddessen erreichbar bleibt** (E-S5W-04; maßgeblich ist
-`WARTUNG_AUSNAHMEN`, achtzehn seit Web 21.13.0): die **sieben**
-Betriebsseiten `betrieb_status.php`, `betrieb_sicherheit.php`,
-`betrieb_statistik.php`, `betrieb_updates.php`, `betrieb_jobs.php`,
-`betrieb_server.php` und — seit S10 — `betrieb_schluesselblatt.php` (die
-Lage, in der man das Blatt braucht, ist genau eine Wartungslage),
-Komplett-Backup und Backup-Ziele (seit Web 21.1.0), die Bestätigung des
-frischen Codes `zweitfaktor.php` (seit Web 21.9.0 — Schlüsselgriffe und Blatt
-verlangen ihn), der Notzugang `zweitfaktor_notweg.php` (seit Web 21.13.0 —
-die einzige BetreiberIn ohne Zweitfaktor steht nach einem Deploy genau hier
-davor), dazu `update.php` und
-`wiederherstellen.php` (die Arbeit selbst und der Rückweg), `jobs.php` mit
-Token — das Komplett-Backup der Kette läuft **während** der Wartung, genau
-dann ist es konsistent —, `login.php` mit `auth_salt.php` (ohne den
-Nebenaufruf holt der Browser weder Salz noch Rundenzahl und leitet kein Token
-ab, Backlog Nr. 171), `logout.php` und `install.php`. Alles
-unter `assets/` läuft ohnehin nicht durch PHP. Der CLI-Notausgang
-`php update.php` ist nie getort.
-
-**Wer sich während der Wartung anmeldet und nicht verwaltet**, wird nach der
-gelungenen Anmeldung **sofort wieder abgemeldet** und sieht die Wartungsseite
-(E-S5W-09). Das ist Absicht: Während des Umbaus soll keine Sitzung mit
-entsperrtem Inhaltsschlüssel herumliegen, und keine Anmeldung soll
-`last_login` schreiben, während das Schema geändert wird.
-
-**Der Wartungsmodus lässt sich nicht vergessen — theoretisch.** Es gibt kein
-automatisches Ausschalten und keine Zeitsteuerung (E-S5W-05). Auffallen kann
-ein stehengebliebener Wartungsmodus nur dort, wo `wartung_balken()` steht: auf
-den **fünf Betriebsseiten** und auf `login.php`. Dort steht dann oben ein
-oranger Balken mit Zeitpunkt und Konto. Alles andere antwortet mit 503, und
-ein 503 sagt nicht, dass es seit drei Tagen kommt.
-
-> **Bis Web 15.5.1 fehlte der Balken auf `betrieb_statistik.php`** — der
-> einzigen der fünf Ausnahmeseiten ohne ihn, und ausgerechnet der, auf der
-> man am längsten liest. Gefunden beim Nachrechnen für das Handbuch (S8/AP8),
-> nicht von einem Prüfmittel. Die Regel lautet seither ohne Ausnahme: **Wer
-> in `WARTUNG_AUSNAHMEN` steht, zeigt den Balken.** Gemessen bei
-> eingeschaltetem Wartungsmodus: fünf Seiten mit 200 und Balken, neun weitere
-> Seiten mit 503.
-
-**Der Schalter ist eine Datei.** `server/.zustand/wartung.lock` (bis Web
-23.3.0 `server/wartung.lock`), JSON mit `seit` und `von`. Wer keinen
-Browserzugang mehr hat, legt sie per SSH an oder löscht sie — das ist der
-ganze Mechanismus:
-
-```bash
-mkdir -p server/.zustand                                                           # einmal
-echo '{"seit":"2026-09-03T14:12:00Z","von":"SSH"}' > server/.zustand/wartung.lock  # ein
-rm -f server/.zustand/wartung.lock server/wartung.lock                             # aus
-```
-
-Das `rm` nennt beide Orte: Eine Datei am alten Ort gilt als Übergang noch
-als Wartung (E-R17-59).
-
-**Die Datei ist der Schalter, nicht ihr Inhalt.** Ist sie da, aber unlesbar
-oder kein gültiges JSON, gilt die Wartung trotzdem; der Balken sagt dann
-„seit unbekannt". Andersherum wäre es falsch — ein Tippfehler im Inhalt darf
-keine Installation öffnen, die jemand ausdrücklich geschlossen hat.
-
-**Sie steht in `.gitignore` und in der Ausnahmeliste des Deploys.** Beides
-muss so bleiben: Ohne den ersten Eintrag schlösse ein Checkout jede
-Installation, ohne den zweiten löschte der Push die Datei — mitten im Update,
-für das sie da ist.
-
-**Der Wartungsmodus greift nicht:** Prüfen in dieser Reihenfolge —
-(1) Liegt die Datei wirklich dort, wo `WARTUNG_DATEI` hinzeigt
-(`server/.zustand/`, seit Web 23.3.1; bis dahin neben `db.php`)? (2) Ist die aufgerufene Seite eine der Ausnahmen (`WARTUNG_AUSNAHMEN`, seit Web 21.13.0 achtzehn, von 21.9.0 an siebzehn, von 21.1.0 an sechzehn; hier stand bis dahin „dreizehn", es waren vierzehn)?
-(3) Steht die Zeile `wartung_tor();` in `db.php` noch **vor** jedem
-`db()`-Aufruf? Nachweis für alle drei:
-`php tools/proben/wartung/probe.php` (**70 Erwartungen**, gezählt 04.10.2026; seit Web 15.5.2 misst
-ihr Teil 6 zusaetzlich die Zaehlweise der Migrationen, Backlog Nr. 149, seit
-15.6.0 mit 12a, dass die Integritaetswache im Wartungsmodus nicht rot wird,
-Nr. 140, seit S10 mit 6a, dass das **Schluesselblatt** erreichbar bleibt —
-die Lage, in der man es braucht, ist eine Wartungslage —, und seit Web 21.1.0
-mit 6b Komplett-Backup und Backup-Ziele samt Balken).
-
-**Der Server-Anteil fehlt** (seit Web 23.2.0, E-R17-44). *Woran man es
-sieht:* Die Anmeldung sagt „Dieser Installation fehlt der Server-Anteil …"
-statt „Passwort falsch", für jedes Konto, das sich seit Web 23.2.0
-angemeldet hat, und im Reiter System steht „Anmeldung ohne Server-Anteil"
-(je Versuch eine Zeile, nach zehn Versuchen je Konto und Anschluss greift
-die Sperre). Im Sandbox-Ernstfall nachgefahren am 26.10.2026: Reset, Nachtragen,
-beide Konten wieder drin, die Hülle des zurückgesetzten Kontos bei der ersten
-Seite mit Schlüsselbedarf auf den Anteil gehoben.
-*Warum:* Der Anmelde-Hash trägt seither einen Pfeffer aus `kdf_anteil`
-(Abschnitt 3); fehlt in `config.php` der Anteil mit der Kennung, die der
-Hash nennt, lässt sich das Passwort nicht prüfen. Das trifft **auch die
-BetreiberIn** — der Weg über „anmelden und vom Blatt nachtragen", den es bis
-Web 23.1.0 gab, ist damit zu. *Was zu tun ist:*
-
-1. Prüfen, ob `config.php` überhaupt die richtige ist (Wiederanlaufpaket,
-   Abschnitt 12.5). Ist sie es, und nur `kdf_anteil` fehlt oder ist falsch:
-2. Die BetreiberIn setzt ihr Passwort über **„Passwort vergessen"** neu —
-   Mail an die eigene Adresse, im Browser der Wiederherstellungsschlüssel.
-   Der neue Hash entsteht ohne Pfeffer, weil kein Anteil ausgeliefert wird;
-   die neue Hülle ohne Anteil (`edk2:`).
-3. Anmelden, **Betrieb → Server → Schlüssel → „Nachtragen vom Blatt"**: den
-   Anteil vom Schlüsselblatt eintragen. Er wird gegen die Kennung in
-   `app_state` geprüft, bevor etwas geschrieben wird.
-4. Danach melden sich alle übrigen Konten **ohne Reset** wieder an — ihr Hash
-   und ihre Hülle nennen genau diesen Anteil. Das Konto der BetreiberIn
-   stellt bei der nächsten Anmeldung von selbst auf den Anteil um.
-5. Ohne Schlüsselblatt bleibt nur „Anteil neu anfangen": Dann braucht
-   **jedes** Konto „Passwort vergessen" und seinen Wiederherstellungsschlüssel
-   — kein Datenverlust, aber ein Passwort-Reset für alle (`CLAUDE.md` 4).
-
-Geht die Mail nicht hinaus (SMTP-Zugang stand in derselben verlorenen
-`config.php`), ist es kein Anteil-Fall, sondern ein Wiederanlauf mit dem
-Wiederanlaufpaket.
-
 **Umgebung `produktion` und Tag-Rulesets — einrichten und prüfen** (seit
 dem 10.11.2026, KA-M1; aufgeschrieben mit KA-01). Wer die Anlage neu
 aufsetzt (Schritt 14), stellt diese drei Dinge her. **Der Name einer Regel ist
@@ -14154,57 +13957,6 @@ lässt sich aus der Arbeitsumgebung nicht lesen (der Proxy sperrt den Pfad).
 **Nach KA-M2 dazu:** Settings → Actions → General → „Require actions to be
 pinned to a full-length commit SHA" an.
 
-**Die Integritätswache ist rot.** *(Bis R17-19 stand hier ein Verweis auf
-den Abschnitt „Wenn sie rot wird" in `tools/integritaetswache/LIESMICH.md`,
-den es nie gab, und die Frage „Steht `main` weiter als die Auslieferung?" —
-die Wache vergleicht seit AP2 gegen den Zeiger `produktion`, nicht gegen
-`main`, F-R17-15.)*
-
-**Wie die Meldung ankommt — der Alarmweg.** Ein roter Lauf meldet sich
-**nur** über GitHub: beim geplanten Lauf (täglich 04:17 UTC) an das Konto,
-das die `cron`-Zeile in `integritaet.yml` zuletzt geändert hat, beim Lauf
-nach einer Auslieferung an das Konto, das den Auslieferungslauf ausgelöst
-hat. In diesem Projekt ist das beide Male das Konto der BetreiberIn (Commits
-und Tags laufen unter ihrer Identität). Ankommen tut sie nur, wenn unter
-**GitHub → Settings → Notifications → Actions** die Benachrichtigung für
-fehlgeschlagene Läufe an ist (E-Mail oder App). Ist sie aus, bleibt Rot
-unbemerkt — das ist der eine Weg, auf dem die Wache still wird.
-
-**Was rot ist, steht oben im Protokoll; in dieser Reihenfolge lesen:**
-
-1. **„ANLAGE NICHT ERREICHBAR"** (kein einziger Abruf kam durch, eine Zeile
-   mit Zahl und Fehlerart) **oder „NICHT ERREICHBAR"** mit einzelnen Dateien
-   — die Anlage oder das Netz hat nicht geantwortet. Die Zeile
-   „Läuferadresse" ganz oben sagt, von welcher Adresse der Lauf kam; sammelt
-   sich das Rot bei denselben Adressen, sperrt der Hoster Läufer (F-R17-74).
-   Nach einer Stunde von Hand neu starten (Actions → „Integritaetswache" →
-   *Run workflow*). Bleibt es, liegt es beim Hoster; eine Manipulation zeigt
-   sich so nicht. Die Adresse kommt von `api.ipify.org`, 5 s Grenze; geht
-   das nicht, steht „unbekannt" da, und die Wache misst trotzdem.
-2. **Teil 3 (Punktpfade)** — seit R17-19. Ein Punktpfad mit 404 statt 403
-   heißt: Der Server liest `.htaccess` nicht mehr, oder sie ist verändert —
-   dann ist die Sperre der Zustandsdatei, der Sitzungen und der übrigen
-   Regeln fort. `.well-known/` mit 403 heißt: Die Zertifikatserneuerung
-   scheitert, sofort handeln. **Eine Kopie der `config.php` mit 200 ist ein
-   Ernstfall:** die Datei per FTPS löschen und alles darin als offen
-   behandeln — Datenbankpasswort beim Hoster wechseln, den Serverschlüssel
-   über **Betrieb → Servereinstellungen**, Karte „Schlüssel des Servers"
-   (4.10, „Der Wechsel des Serverschlüssels"), das SMTP-Passwort beim
-   Mailanbieter.
-3. **Teil 1 oder 2 (Dateien, Anmeldeseite)** — zuerst die zwei harmlosen
-   Ursachen ausschließen: **Wurde gerade ausgeliefert, und ist der Lauf
-   grün?** Ein halber Abgleich lässt einen gemischten Stand oben; dann
-   denselben Tag noch einmal ausliefern (12.1, „Wenn etwas schiefging").
-   **Nennt die Zeile „Vergleichsstand" den ausgelieferten Tag?** Der Zeiger
-   `produktion` folgt nur einem erfolgreichen Job `produktion` (12.11).
-4. **Passt beides nicht, ist es eine Manipulation**, und dann gilt:
-   **nichts überschreiben**, bevor die abweichende Datei per FTPS
-   heruntergeladen und beiseitegelegt ist — sie ist der Beleg. Danach
-   FTPS-Zugangsdaten und das Passwort des Hoster-Panels wechseln, denselben
-   Tag neu ausliefern, und jedes Passwort, das seit der Abweichung
-   eingegeben wurde, als möglicherweise mitgelesen behandeln
-   (`docs/Bedrohungsmodell.md`, Lage C1).
-
 **Demo-Konto einrichten (einmalig):** Fixture erzeugen —
 `php tools/referenzdatensatz/fixture/erzeugen.php` auf der Maschine, auf der
 der Referenzbestand liegt — dann `server/demo/fixture.json.gz` mit ausrollen
@@ -14213,13 +13965,6 @@ die Bestandszahlen; sie müssen 21 Diensttage, 106 Einsätze, 118 Ruhesegmente
 und 2 Geräte nennen, darunter im Papierkorb 5 Einsätze, 1 Diensttag und
 5 Ruhesegmente (gemessen nach einem Reset, Schritt 24, RD-05; bis dahin 104
 Einsätze). Mechanik: Abschnitt 4.21.
-
-**Demo-Konto sieht falsch aus / hängt:** Adminbereich → **Demo-Konto → Auf
-Standard zurücksetzen**. Der Vorgang ist transaktional und dauert wenige
-Sekunden. Er läuft ohnehin von selbst, 30 Minuten nach der ersten Änderung
-und sonst einmal am Tag — ausgelöst von der nächsten Anfrage, nicht von
-einem Zeitdienst. Bleibt die Seite leer, fehlt
-die Fixture; das sagt sie dann auch.
 
 **Demo-Konto nach einem Datensatz-Update auffrischen:** Erst den
 Referenzbestand neu einspielen (der nächste Absatz), dann die Fixture
@@ -14267,229 +14012,6 @@ Präfix `messstand` und verlangt für eine fremde Adresse ein ausdrückliches
 `MESSSTAND_FREMDE_INSTALLATION=ja`. Einzelheiten und die Grenzen des
 Prüfmittels: `tools/messstand/LIESMICH.md`.
 
-**Hintergrundjobs einrichten (empfohlen, seit Web 10.1.0):** Nichts tun ist
-erlaubt — dann läuft die Wartung huckepack auf den Anfragen mit, höchstens 3 s
-je Anfrage und frühestens alle 5 Minuten je Job. Ab einigen hunderttausend
-Spurpunkten sollte trotzdem ein echter Zeitgeber her.
-**Betrieb → Hintergrundjobs** → Karte **„Auslöser"**; dort stehen Befehl
-und Adresse je in einem Wertekasten mit Knopf „kopieren":
-
-1. **Kommandozeile** (bevorzugt): `* * * * * php /pfad/zur/installation/jobs.php`
-   — den Pfad dieser Installation nennt der Wertekasten, **nicht** `server/`,
-   das es auf dem Server nicht gibt (Nr. 150). Jede
-   Minute ist unbedenklich — ein Lauf ohne Arbeit kostet zwei Abfragen. Die
-   tägliche Aufräumarbeit läuft trotzdem nur einmal am Tag; das entscheidet der
-   Job, nicht der Zeitplan. Einzelne Jobs: `php jobs.php waisen`, Hilfe:
-   `php jobs.php --hilfe`.
-   **Plesk:** Eine geplante Aufgabe vom Typ „Befehl ausführen" findet `php`
-   nicht („php: command not found" — gesehen auf Produktiv am 02.11.2026).
-   Entweder den Typ **„PHP-Skript ausführen"** wählen, als Skript `jobs.php`
-   im Pfad der Installation, dieselbe PHP-Fassung wie die Website, Zeitplan
-   `* * * * *`; oder bei „Befehl ausführen" den vollen Pfad
-   `/opt/plesk/php/<Fassung>/bin/php` voranstellen. Ob es läuft, zeigt
-   Betrieb → Hintergrundjobs (letzter Lauf frisch, nicht „huckepack") und
-   das Feld `jobs_alter_s` des Health-Endpunkts.
-2. **Abruf über die Adresse**, wo es keinen CLI-Cron gibt:
-   `https://…/jobs.php?token=…`. **Die Adresse enthält ein Geheimnis** — nicht
-   in eine Mail, nicht in ein Ticket. Ein neues Token macht das alte ungültig;
-   ein bestehender Zeitplan-Eintrag läuft danach ins Leere. Dieses
-   **Job-Token** startet seit Web 23.1.0 nur noch den Job-Lauf; es steht im
-   Zugriffsprotokoll des Hosters, und mehr soll man damit nicht können.
-
-**Ein Token verloren — oder die Tokens erneuern** (seit Web 24.12.0 der
-einzige Weg zu einem Wert: Gespeichert ist nur der Hash, die Seite zeigt den
-Wert einmal, direkt nach dem Erzeugen, E-KA-10). Den Wert sofort dorthin
-kopieren, wo er gebraucht wird; wer die Seite verlässt, ohne ihn kopiert zu
-haben, erzeugt einen neuen. Je Anlage, Staging zuerst:
-
-1. **Betrieb → Hintergrundjobs → „Auslieferungskette" → Neues Kettentoken
-   erzeugen**, den Wert kopieren und in GitHub als Geheimnis `JOBS_TOKEN` der
-   Umgebung dieser Anlage eintragen (`staging` bzw. `produktion`). Für
-   Staging zusätzlich den Umgebungswert `NADOKU_STAGING_JOBS_TOKEN` der
-   Cloud-Umgebung „NAdoku" (`docs/Sandbox-Setup.md`). **Bis der Eintrag
-   steht, ist jede Auslieferung dorthin rot** — das Backup-Tor sagt `403 token`.
-   *(Bis Web 24.12.0 stand hier „einmal, nach Web 23.1.0": Damals übernahm
-   das neue Kettentoken den alten Wert des Job-Tokens, und erst das Erneuern
-   trennte sie.)*
-2. **Karte „Auslöser" → Neues Token erzeugen** (das Job-Token). Steht beim
-   Hoster ein „Cronjob per URL", die Adresse dort austauschen; ohne einen
-   solchen Eintrag ist nichts nachzuziehen.
-3. **Karte „Monitoring" → Neues Token erzeugen** (das Health-Token), nur
-   wenn ein Monitoring es braucht; den Wert dort eintragen (Uptime Kuma:
-   Kopfzeile `X-Health-Token`).
-4. Nachweis: Ein Handlauf der Auslieferung auf Staging (Actions →
-   „Auslieferung" → *Run workflow*) ist grün; auf Produktiv der nächste Tag.
-
-**GPS-Daten werden nicht verdichtet:** Seit Web 22.6.0 packt und dünnt der
-Browser, nicht ein Job (4.40, „Der Wartungslauf im Browser"). Was fällig ist, zeigt **Einstellungen →
-Backup** → Karte **„GPS-Daten verdichten"** dem Konto selbst; die Verwaltung
-sieht es nicht, weil sie die Aufzeichnungen nicht öffnen kann. Eine Aufzeichnung,
-deren Hülle nicht aufgeht, steht im **Reiter System** (Meldung des Browsers)
-und bleibt, wie sie ist. (Klartextspuren aus der Zeit vor S11 gibt es seit
-Web 23 nicht mehr; bis dahin hob sie das Einmalwerkzeug, S11-10.)
-
-**Die Jobs vorübergehend pausieren** (vor einer großen Wiederherstellung, vor
-einer Messung): `php jobs.php --pause 1800`, aufheben mit `--pause 0`. Die
-Pause gilt für alle drei Auslöser, läuft nach höchstens zwei Stunden von selbst
-ab, und Betrieb → Hintergrundjobs zeigt sie an. **Sie ist kein Ersatz für ein
-Backup:** Was einmal ausgedünnt ist, ist weg — bis Web 22.5 durch den Job,
-seither durch den Wartungslauf im Browser, den die Pause nicht anhält.
-
-**Zeitplan-Eintrag antwortet `429` (`zu_viele_versuche`):** Das Token stimmt
-nicht, und zehn Fehlversuche haben die IP für zehn Minuten gesperrt. Adresse
-aus **Betrieb → Hintergrundjobs** neu kopieren, dann **zehn Minuten warten** — vorher wird auch
-der richtige Aufruf abgewiesen.
-
-**Läuft die Wartung noch?** **Betrieb → Hintergrundjobs** → Karte
-**„Zustand"**: je Job
-letzter Lauf, Auslöser, Rückstand und letzter Fehler. Plakette „scheitert" =
-mindestens ein Job wirft dauerhaft; der Text steht darunter. Plakette
-„Migration ausstehend" = die Tabelle `jobs` fehlt, also lief der Migrationslauf
-nach dem Ausrollen von Web 10.1.0 nie. Ein wachsender **Rückstand** beim
-Job `waisen` heißt nicht „kaputt", sondern „kommt am Huckepack-Weg nicht
-hinterher" — dann Punkt 1 oder 2 oben einrichten.
-
-**Gerät verloren / Schlüssel kompromittiert:** Web → „Geräte" (oder Verwaltung)
-→ **Deaktivieren**. Wirkt sofort (Ingest antwortet `403`); Daten bleiben. Neue
-Uhr = neu koppeln (seit Web 23.3.0 der einzige Weg, ein Gerät anzulegen).
-Eine Uhr ab Uhr 4.1.0, die die Abmeldung erfährt, verwirft ihre
-ungesendeten Pakete 30 Tage danach (E-R17-22). **Nicht entkoppeln, wenn noch etwas
-wartet:** Seit Web 23.7.3 nennt die Rückfrage vor dem Entkoppeln den letzten
-Kontakt, wenn er älter als ein Tag ist, und rät zum Deaktivieren
-(`geraet_entkoppeln_frage()` in `geraete_lib.php`, Nr. 440); was nach dem
-Entkoppeln noch auf dem Gerät liegt, kommt erst nach einer neuen Kopplung an
-dasselbe Konto an (E-BE-08).
-
-**Die Kopplung klappt nicht (seit Web 13.0.0 anders zu suchen als davor):**
-Der Ablauf hat drei Schritte — das Gerät holt sich einen Code, ein Mensch
-gibt ihn im Web ein, das Gerät bestätigt —, und jeder kann für sich scheitern.
-Die Meldung, die eine Person sieht, sagt selten, an welchem. Deshalb der Reihe
-nach, von der billigsten Prüfung zur teuersten. Alle SQL-Beispiele laufen auf
-der Anwendungsdatenbank; `10` ist `PAIR_TTL_MIN` aus `db.php`.
-
-1. **Ist die Migration gelaufen?** Ohne sie gibt es die Tabelle nicht, und
-   `start` antwortet mit `500`. **Betrieb → Updates** → Karte „Ausgeführt":
-   die Zeile
-   `2026_09_03_kopplungssitzungen` muss „erledigt" tragen — auf einer frisch
-   installierten Anlage „übersprungen", weil `schema.sql` die Tabelle schon
-   mitbringt. Von der Kommandozeile:
-
-   ```sql
-   SHOW TABLES LIKE 'pair_sessions';
-   SELECT id, status, applied_at FROM schema_migrations
-    WHERE id = '2026_09_03_kopplungssitzungen';
-   ```
-
-   Fehlt beides, lief der Migrationslauf nach dem Ausrollen nie. Das ist
-   der häufigste Fall und der einzige, bei dem gar nichts geht.
-
-2. **Kommt der Code überhaupt beim Server an?** Wenn das Gerät einen Code
-   zeigt, steht er in der Tabelle — sonst zeigt es einen Fehler, nicht einen
-   Code.
-
-   ```sql
-   SELECT id, code, device_id, user_id, erstellt_am,
-          TIMESTAMPDIFF(SECOND, NOW(),
-                        DATE_ADD(erstellt_am, INTERVAL 10 MINUTE)) AS rest_s
-     FROM pair_sessions ORDER BY id DESC LIMIT 5;
-   ```
-
-   Keine Zeile aus der letzten Viertelstunde heißt: Die Anfrage `start` hat
-   den Server nie erreicht (Adresse, TLS, Telefon außer Reichweite) oder sie
-   wurde abgewiesen — dann weiter bei Punkt 4 und 5.
-
-3. **Ist die Frist abgelaufen?** `rest_s` aus der Abfrage oben. Es gibt
-   **eine** Frist von zehn Minuten ab `erstellt_am`, für alles: Eingeben im
-   Web und Bestätigen am Gerät müssen beide hineinfallen, und das Beanspruchen
-   verlängert nichts (E-S5-12). Ein Code aus Minute elf ist kein Fehler,
-   sondern Ablauf; das Gerät holt einen neuen. Zeilen mit `rest_s <= 0` bleiben
-   liegen, bis der Job `aufraeumen` sie entfernt — sie zählen aber nirgends
-   mehr mit.
-
-4. **Greift eine Sperre?** Drei Töpfe zählen an drei verschiedenen Stellen;
-   `merkmal` ist `ip:<adresse>` oder `id:<kontokennung>`.
-
-   ```sql
-   SELECT topf, merkmal, versuche, fenster_start, gesperrt_bis
-     FROM rate_limits
-    WHERE topf IN ('pair','pair_start','pair_code')
-      AND (gesperrt_bis > NOW() OR versuche > 0)
-    ORDER BY gesperrt_bis DESC;
-   ```
-
-   `pair_start` (20 je 10 min, je Adresse) sperrt das Holen eines Codes — das
-   Gerät meldet „Zu viele Versuche". `pair_code` (10 je 10 min, je Konto
-   **und** Adresse) sperrt die Eingabe im Web; die Seite nennt dann die
-   Uhrzeit, bis zu der sie nichts annimmt. `pair` (10 je 10 min, je Adresse)
-   sperrt die ausgewiesenen Anliegen — und, das ist beim Suchen zu wissen,
-   **auch das Token von `jobs.php` und den GPX-Abruf**: Ein gesperrter Topf
-   `pair` kann von einem falsch eingetragenen Zeitplan stammen und nicht von
-   der Kopplung. Eine Sperre läuft von selbst ab; wer nicht warten will,
-   löscht die betreffende Zeile.
-
-5. **Ist der Server an der Obergrenze?** Dann antwortet `start` mit `429` und
-   `zu_viele_sitzungen`, und das Gerät sagt „Server ausgelastet".
-
-   ```sql
-   SELECT COUNT(*) FROM pair_sessions
-    WHERE erstellt_am > DATE_SUB(NOW(), INTERVAL 10 MINUTE);
-   ```
-
-   Gegen `PAIR_SITZUNGEN_MAX` = 1000 (`db.php`) halten. Gezählt werden nur
-   unverfallene Zeilen; ein großer Bestand alter Zeilen ist also nicht die
-   Ursache, sondern nur unaufgeräumt. Erreicht diese Zahl im Betrieb die
-   Grenze, ist es kein Betriebsfall, sondern ein Angriff — Punkt 4 zeigt, von
-   welchen Adressen.
-
-6. **Ist das Konto voll?** Höchstens `MAX_GERAETE` (5) echte Geräte, aktive
-   wie deaktivierte.
-
-   ```sql
-   SELECT COUNT(*) FROM devices
-    WHERE user_id = <konto> AND device_id NOT LIKE 'manual-%';
-   ```
-
-   Ist die Grenze erreicht, nimmt die Geräteseite den Code gar nicht erst an
-   und sagt es. Kommt die Meldung dagegen **am Gerät** („Zu viele Geräte /
-   Erst eines im Web löschen"), ist zwischen Eingabe und Ja ein Gerät
-   dazugekommen; die Sitzung ist dann gelöscht, und der Weg zurück ist ein
-   Gerät löschen und von vorn beginnen (E-S5-18).
-
-7. **Trägt das Gerät noch einen bcrypt-Schlüssel?** Seit Web 13.0.0 liegen
-   Geräteschlüssel als SHA-256; ein Hash aus der Zeit davor passt **nie mehr**
-   (E-S5-42, kein Umhash-Pfad — Absicht).
-
-   ```sql
-   SELECT id, user_id, device_id, label, last_seen
-     FROM devices WHERE api_key_hash LIKE '$2y$%';
-   ```
-
-   Jede Zeile hier ist ein Gerät, das mit `401` abgewiesen wird — beim Upload
-   wie bei jedem Kopplungsanliegen. Abhilfe: **einmal neu koppeln**, nachdem
-   der Sync des Geräts vollständig ist. Die Demo-Geräte der Fixture stehen
-   absichtlich in dieser Liste; zu ihnen hat niemand einen Klartextschlüssel.
-
-8. **Sagt das Gerät „Uhr-App aktualisieren"?** Dann sendet es den alten
-   Rumpf `{"code": …}` ohne Feld `aktion`, und der Server antwortet `400` mit
-   `error: aktion`. Eine Übergangszeit, in der beide Wege gehen, gibt es nicht
-   (E-R49-7): Der alte Weg setzte einen im Web erzeugten Code voraus, und den
-   gibt es nicht mehr. Hilft nur die neue Client-Fassung.
-
-**Was in der Datenbank steht, wenn alles richtig läuft:** eine Zeile mit
-`user_id IS NULL`, solange niemand den Code eingegeben hat; dieselbe Zeile mit
-gesetzter `user_id` nach der Eingabe im Web; und **keine** Zeile mehr, sobald
-das Gerät Ja gesagt hat — dann steht stattdessen eine in `devices`. Anlegen
-und Löschen geschehen in einer Transaktion; einen Zwischenzustand, in dem
-beides oder keines von beidem existiert, gibt es nicht.
-
-**Die Geräteliste sagt bei einem Gerät „Gerät unbekannt":** Kein Fehler.
-Angaben über das Gerät entstehen **ausschließlich beim Koppeln** (seit Web
-12.9.0) — bei einem Gerät, das vorher gekoppelt wurde, von Hand angelegt ist
-oder eine ältere Client-Fassung trägt, gibt es nichts, was der Server wissen
-könnte. Abhilfe ist **Neukopplung**, nicht Nachtragen: Es gibt keinen Weg,
-die Angabe von Hand zu setzen, und das ist Absicht — sie soll eine Auskunft
-des Geräts bleiben und keine Eingabe.
-
 **Ein Uhrmodell erscheint als Teilenummer statt als Name** („Uhr ·
 006-B4261-00"): Die Modelltabelle kennt diese Teilenummer nicht — entweder ist
 das Gerät neuer als die Tabelle, oder sie wurde nie gefüllt. Zwei Schritte:
@@ -14517,150 +14039,6 @@ das Gerät neuer als die Tabelle, oder sie wurde nie gefüllt. Zwei Schritte:
 Solange die Tabelle die Teilenummer nicht kennt, steht in `geraet_art` die
 **ungeprüfte Selbstauskunft** des Geräts, und die Garmin-App sendet dort fest
 `"uhr"` — ein Radcomputer wäre bis zum Nachauflösen als Uhr gezählt.
-
-**CSP scharf schalten (nach Web 20.7.0, einmalig je Installation):** Nach dem
-Ausrollen läuft die Content-Security-Policy als **Report-Only** — der Browser
-meldet, was er blockiert *hätte*, und führt es trotzdem aus. So gehört es
-sich: Eine Richtlinie, die man am ersten Tag scharf schaltet, schaltet man am
-zweiten wieder ab.
-
-1. **Zwei Wochen laufen lassen**, im normalen Betrieb.
-2. **Betrieb → Servereinstellungen** → Karte **„Sicherheitskopfzeilen"**.
-   Darunter stehen die letzten 20 Meldungen mit Richtlinie, Quelle, Seite und
-   Zähler. **Leer ist das Ziel.** Steht dort etwas, ist es *vor* dem
-   Umschalten zu klären: Jede Zeile ist etwas, das nach dem Scharfschalten
-   nicht mehr funktioniert — und zwar ohne Fehlermeldung. *Bis Web 23.0.3
-   wurde sie nie leer:* Jede Sicherung schrieb `wasm-eval` und
-   `connect-src data:` (harmlos), jede Adresssuche im Einsatzformular
-   `connect-src` des Geocoders (nach dem Scharfschalten: Suche ohne
-   Ergebnis). Wer vor 23.0.3 scharf geschaltet hat, prüft die Adresssuche
-   im Einsatzformular nach dem Update noch einmal.
-3. Schalter **„CSP scharf schalten"** umlegen.
-4. **Danach durchklicken**, nicht nur die Startseite: Karte in allen vier
-   Anbietern, Einsatzformular mit Adresssuche, Import (zip.js), Export,
-   Druckansicht. Was hier bricht, bricht still.
-
-Zurückschalten geht jederzeit über denselben Schalter. Die Meldungen bleiben
-stehen; der Job `aufraeumen` löscht sie nach 30 Tagen.
-
-**HSTS-Bindung einstellen (nach Web 20.7.0):** Dieselbe Karte, Segment
-**„HSTS"** — aus / 1 Tag / 7 Tage / 1 Jahr. **Nach dem Update auf 20.7.0
-steht sie auf 1 Tag**, auch auf einer Installation, die vorher über
-`.htaccess` ein Jahr band: Die HSTS-Zeile ist dort entfallen, weil
-`Header always set` überschrieben hätte, was PHP schickt (E-P5a-31, siehe
-8.4). **Wer produktiv läuft und bei seiner Domain bleibt, stellt hier wieder
-auf 1 Jahr.** Wer gerade erst aufsetzt, lässt es auf 1 Tag, bis die Adresse
-endgültig ist.
-
-**Hinter einem Reverse Proxy (nach Web 20.7.0):** Steht die Anwendung hinter
-einem Reverse Proxy, Loadbalancer oder DDoS-Schutz, ist `REMOTE_ADDR` die
-Adresse *des Proxys* — der Ratenschutz zählt dann alle NutzerInnen als eine
-und sperrt sie **gemeinsam** aus. Abhilfe: in `config.php` den Block `netz`
-füllen.
-
-```php
-'netz' => [
-    'vertrauenswuerdige_proxys' => ['10.0.0.8', '192.168.1.0/24', '2001:db8::/32'],
-],
-```
-
-Nur wer hier steht, darf `X-Forwarded-For` **und** `X-Forwarded-Proto` setzen.
-Leer lassen, wenn die Anwendung direkt am Netz hängt — ein zu weiter Eintrag
-lässt jeden seine eigene Adresse behaupten und hebelt den Ratenschutz aus.
-
-**Eine Testanlage kennzeichnen (seit Web 20.38.0, einmalig je Anlage,
-E-P5c-05):** In der `config.php` **der Testanlage** — nie auf Produktiv —
-unter `app` das Etikett, und daneben den Betreff-Vorsatz der Mails:
-
-```php
-'app'  => [ /* … */ 'umgebung' => ['name' => 'Staging', 'farbe' => 'orange'] ],
-'mail' => ['betreff_praefix' => '[Staging]'],
-```
-
-Danach trägt jede Seite „[Staging]" im Titel, eine orange Kopfleiste (orange 800,
-bis Web 23.9.0 rot) und den
-Streifen „Staging — Testdaten, kein Echtbetrieb"; die Wartungs- und die
-Überlastseite nur den Titel. Notfall-, Schlüssel- und Codeblatt tragen den
-Titel und — seit Web 21.1.0 bzw. beim Codeblatt seit 20.42.0 — eine rot
-umrandete Umgebungszeile unter dem Blattkopf (E-P5c-50). `farbe` ist eine geschlossene Liste
-(`UMGEBUNG_FARBEN` in `server/umgebung_lib.php`, heute nur `orange`; ein
-`'rot'` aus der Zeit davor gilt still als `orange`, `UMGEBUNG_FARBEN_FRUEHER`). **Nie
-abgeleitet** — kein Blick auf Domain oder Zweig; ohne Eintrag verhält sich
-die Anlage wie die Produktivanlage. **Prüfen:** Betrieb → Status, Karte
-„Server", Zeile „Umgebung" — blau mit „Staging" bzw. „Produktiv"; orange,
-wenn der Vorsatz ohne Etikett steht oder die Farbe unbekannt ist. Beide
-Schlüssel stehen auskommentiert in `config.example.php`. `config.php` wird
-zur Laufzeit nicht geschrieben; die Zeile kommt per FTP hinauf, und bis der
-OPcache des Hosters die Datei neu liest, können einige Sekunden vergehen.
-
-**Health-Endpunkt einrichten (seit Web 20.46.0, einmalig je Anlage, P5c/AP6;
-seit Web 23.5.0 im Panel, R17-26):**
-
-1. **Betrieb → Hintergrundjobs**, Karte **Monitoring**, *Health-Token
-   erzeugen* (fragt nach dem frischen Code des Zweitfaktors, E-R17-73). Das
-   Token steht **einmal** da, mit „Kopieren" — sofort übernehmen; seit
-   Web 24.12.0 liegt in `app_state` (`health_token`) nur sein Hash, und ein
-   verlorenes wird neu erzeugt (KA-03, E-KA-10).
-2. Im Monitoring `https://<anlage>/api/health.php` mit der Kopfzeile
-   `X-Health-Token: <Wert>` eintragen — **die Kopfzeile ist der empfohlene
-   Weg** (seit Web 23.1.0, F-R17-22): Sie steht in keinem Zugriffsprotokoll.
-   Kann das Monitoring keine Kopfzeile setzen, geht
-   `https://<anlage>/api/health.php?token=<Wert>`; dann steht das Token im
-   Protokoll des Hosters, und es öffnet nur diese karge Auskunft. Abruf
-   **einmal je Minute** (mehr als 60 je Minute sperrt die Adresse eine Minute
-   lang).
-   Auswerten: HTTP 200 = in Ordnung, 503 = nicht in Ordnung — der Rumpf sagt,
-   was (`db`, `migration_ausstehend`, oder `error: maintenance`).
-3. Probe: `curl -s -H 'X-Health-Token: <Wert>' https://<anlage>/api/health.php`
-   → `"ok":true`. Ohne Token oder mit falschem → 403 `token`; stehen
-   Kopfzeile und Adresse beide da, gilt die Kopfzeile.
-
-**Je Feld ein Monitor (Beispiel Uptime Kuma 2.x).** Ein Monitor auf den
-Code allein meldet „nicht in Ordnung", aber nicht, was. Wer es genauer will,
-legt je Feld einen Monitor vom Typ *HTTP(s) – Json Query* an, mit derselben
-Adresse und Kopfzeile, Ausdruck und erwartetem Wert so:
-`db` → `true`; `migration_ausstehend` → `false`; `jobs_alter_s < 900` →
-`true` (nur mit echtem Zeitgeber, sonst nachts rot); `system_24h < 5` →
-`true`; `protokoll_fehler` → `0`; `speicher_pct = null or speicher_pct < 85`
-→ `true`. Diese Monitore nehmen **auch 503** als Antwort an, sonst wird bei
-fehlender Datenbank jeder rot statt nur der zuständige; den Code und das
-Zertifikat überwacht ein eigener Monitor *HTTP(s) – Keyword* auf `"ok":true`.
-In der Wartung fehlen die Felder, und alle sind rot — bei einer längeren
-Wartung die Monitore pausieren. Sieben Abrufe je Minute bleiben unter der
-Grenze von 60. So eingerichtet für Produktiv am 02.11.2026; die Anleitung
-dazu steht im Repositorium `gen-em/server-infrastruktur` (Monitoring, E-150).
-
-Ausschalten: in derselben Karte *Abfrage abschalten* — der Eintrag wird
-leer, nicht gelöscht. Der Endpunkt antwortet dann jedem mit 403, wie einem
-falschen Token.
-
-**Übergang von `config.php` (Web 23.5.0).** Bis Web 23.4.x stand das Token
-als `betrieb.health_token` in `config.php`. Fehlt der Eintrag in `app_state`
-ganz, übernimmt der erste Abruf den Wert aus der Datei — ein laufendes
-Monitoring merkt das Update nicht. Danach liest niemand die Zeile mehr; sie
-kann aus `config.php` gelöscht werden. Ein **leerer** Eintrag (abgeschaltet)
-wird nicht wieder aus der Datei gefüllt. **Preis:** Ein Datenbankabzug
-enthält das Token (Bedrohungsmodell); es öffnet nur die Zustandsauskunft.
-
-**Code-Update mit DB-Änderung ausrollen:** pushen (Deploy läuft automatisch)
-→ als BetreiberIn **Betrieb → Updates** aufrufen → nach dem Lauf muss die
-Karte „Ausstehende Updates" leer sein („Alles aktuell"), und in der Karte
-„Ausgeführt" muss jede Zeile die Plakette **„erledigt"** tragen. (Bis Web 9.11.1 stand dort ein ✔; seit P3/O11 sagt der
-Status ein Wort — `erledigt` blau, `steht aus` orange, **`nicht nötig`
-neutral** (seit Web 15.5.2), `blockiert` rot, `Fehler` rot —, weil
-Schriftzeichen als Symbol ausgeschlossen sind, E-P3-18.)
-Fehlgeschlagene Migrationen werden nicht verbucht und beim nächsten Aufruf
-erneut versucht; Folge-Migrationen stoppen bis dahin. **Version in `version.php`
-erhöhen** nicht vergessen, sonst sieht der Browser alte Dateien.
-
-**Eine Zeile „nicht nötig" ist kein Fehler und keine Ausnahme** (seit Web
-15.5.2, Backlog Nr. 149). Sie heißt: Das Schema stimmt schon, es fehlt nur der
-Vermerk im Register — der Fall, den ein Eingriff von Hand hinterlässt (siehe
-den Notweg unten). Sie steht unter **Ausstehend**, zählt in dieselbe Zahl wie
-Status und Menüzähler, und der Knopf „Ausstehende ausführen" trägt den Vermerk
-nach, ohne etwas auszuführen. Der Anzeigestatus heißt `skip` und ist etwas
-anderes als der Registerwert `skipped`: Der eine sagt „noch nicht verbucht",
-der andere „verbucht, ausgeführt wurde nichts".
 
 **Notweg: Betrieb → Updates verweigert den Zugang, weil eine Migration die
 Rolle erst vergibt.** Eingetreten am 06.09.2026 mit
@@ -14713,101 +14091,6 @@ gibt es auf einfachem Webspace nicht. **So kommt man heraus:**
 > Deploy ist die Wartung an, bis jemand `update.php` gefahren hat. Die
 > BetreiberIn kommt also ohne Zweitfaktor an Betrieb → Updates.
 
-**Notweg: Die einzige BetreiberIn hat Handy und Codes verloren** (seit Web
-20.42.0, E-P5c-42; neu geordnet mit Web 21.13.0, Schritt 18, SR-04). Vier
-Wege, **in dieser Reihenfolge** — der erste, der geht, ist der richtige:
-
-1. **Der Rückweg** (seit Web 20.45.0, Konzept RW, E-RW-08): Mit Passwort und
-   Notfallblatt setzt sie den Zweitfaktor am Code-Schritt selbst zurück
-   („Gerät und Codes verloren?") und landet im Einrichtungstor — mit
-   Protokoll und Mail. Das geht, wenn Betrieb → Status „Rückweg-Prüfung"
-   blau zeigt und das Konto ein Paar hat (die Karte „Zweitfaktor" im Profil
-   sagt „eingerichtet").
-2. **Eine zweite BetreiberIn** setzt auf der Kontoseite zurück (E-P5c-42).
-3. **Der Notzugang** `zweitfaktor_notweg.php` (seit Web 21.13.0, 4.38) —
-   nur, wenn es **genau eine** BetreiberIn gibt. Er verlangt drei Dinge:
-   (a) die Seite aufrufen und den Dateinamen ablesen, der dort steht
-   (`zweitfaktor-notweg-<32 Hexzeichen>.txt`; er gehört zu diesem
-   Browserfenster), und per FTP eine Datei dieses Namens ins
-   Anwendungsverzeichnis legen — neben `config.php`, eine leere genügt;
-   (b) im Datenbankwerkzeug des Hosters den Wert lesen:
-
-   ```sql
-   SELECT v FROM app_state WHERE k = 'notzugang_geheim';
-   ```
-
-   (c) Adresse, Wert und Passwort auf der Seite eingeben. Danach ist der
-   Zweitfaktor aus, Datei und Wert sind verbraucht (der Wert wird neu
-   gewürfelt), eine Mail geht an die Adresse, und der Eintrag steht im
-   Protokoll (`totp_zurueckgesetzt`, `weg = notweg`, Urheber `job`). Mit dem
-   Passwort anmelden; das Einrichtungstor verlangt sofort einen neuen
-   Zweitfaktor. Gibt die Seite nur „Der Notzugang steht für dieses Konto
-   nicht bereit." zurück, ist eines der drei falsch, oder es gibt eine zweite
-   BetreiberIn — die Seite sagt bewusst nicht, welches. Fehlt der Wert in
-   `app_state` (eine sehr alte Anlage ohne die Migration von SR-02), legt
-   ihn der erste Aufruf der Seite an. Liegt die Datei danach noch da (die
-   Anwendung durfte sie nicht löschen), von Hand entfernen; sie gilt ohnehin
-   nicht mehr.
-   **Was der Wert schützt und was nicht (E-SR-24):** Er schützt gegen den,
-   der Dateien nur **lesen** kann, und gegen den, der nur die Datenbank hat.
-   Wer auf dem Webspace **schreiben** kann, kann eine PHP-Datei hochladen und
-   hat damit auch die Datenbank — gegen ihn hilft kein Wert auf dem Server,
-   und das gilt für jeden Weg, den die Anwendung selbst anbietet.
-4. **SQL im Datenbankwerkzeug** — an der Anwendung vorbei, als letzter Weg.
-   Mit der Kennung des Kontos:
-
-   ```sql
-   UPDATE users SET totp_geheimnis = NULL, totp_seit = NULL, totp_schritt = NULL
-    WHERE id = <Kennung>;
-   DELETE FROM totp_codes WHERE user_id = <Kennung>;
-   DELETE FROM vertraute_geraete WHERE user_id = <Kennung>;
-   DELETE FROM passkeys WHERE user_id = <Kennung>;
-   ```
-
-   Die letzten zwei Zeilen stehen hier seit Web 21.11.0 (F-SR-38): Ohne sie
-   galten gemerkte Geräte und Passkeys nach der Neueinrichtung weiter —
-   genau das, was `totp_abschalten()` auf jedem anderen Weg verhindert. Auf
-   einer Anlage vor Web 21.8.0 bzw. 21.10.0 fehlt die Tabelle, und die Zeile
-   meldet einen Fehler, der nichts ändert. Danach mit dem Passwort anmelden;
-   das Einrichtungstor verlangt sofort einen neuen Zweitfaktor. **Im
-   Protokoll steht dieser Weg nicht** — er geht an der Anwendung vorbei. Wer
-   ihn benutzt, trägt es in die **Betriebsakte** ein.
-
-**Wer auch den Zugang zur Datenbank verloren hat**, kommt über keinen der
-vier Wege hinein — Weg 3 verlangt den Wert aus der Datenbank, Weg 4 das
-Werkzeug. Das ist ein Wiederanlauf-Fall beim Hoster, so entschieden
-(E-SR-24). *Bis Web 21.13.0 stand hier, dieser Fall sei Backlog Nr. 249 —
-Nr. 249 ist mit dem Notzugang erledigt, und der verlangt den Datenbankwert
-gerade.* Die Bus-Faktor-Zeile auf Betrieb → Status bleibt orange, bis es eine
-zweite BetreiberIn gibt: Der Notzugang ersetzt sie nicht, er ist der Weg,
-wenn sie fehlt.
-
-**Notweg: Nach einem Wiederanlauf mit anderem Serverschlüssel** lässt sich
-kein Zweitfaktor-Geheimnis mehr öffnen (es ist mit dem alten versiegelt). Die
-Anmeldung nimmt dann Wiederherstellungscodes und — seit Web 21.10.0 — Passkeys;
-beide hängen nicht am Schlüssel (E-P5c-42, E-SR-49). **Ausschalten und neu
-einrichten löscht die Passkeys** (F-SR-38): danach zuerst den Zweitfaktor neu
-einrichten, dann die Passkeys neu anlegen. Wer keine mehr hat, nimmt den Rückweg mit dem
-Notfallblatt — er hängt ebenfalls nicht am Serverschlüssel —, sonst setzt
-eine BetreiberIn zurück, die einzige BetreiberIn über den SQL-Weg oben.
-
-**Die Zeile „Rückweg-Prüfung" auf Betrieb → Status steht orange** (seit Web
-20.43.0, Konzept RW): Der Selbsttest hat den festen Vektor nicht bestanden,
-und der Rückweg mit dem Wiederherstellungsschlüssel ist abgeschaltet — die
-Anmeldung bietet ihn nicht an; Codes und Verwaltung gehen weiter. Die
-Meldung im Reiter System nennt den Weg (`openssl` oder `php`). **Erst neu
-testen lassen:** Das Ergebnis steht in `app_state` unter `rw_selbsttest` und
-gilt je Fassung und Plattform; wer es löscht, lässt beim nächsten Aufruf
-der Statusseite neu testen:
-
-```sql
-DELETE FROM app_state WHERE k = 'rw_selbsttest';
-```
-
-Bleibt es orange, ist phpseclib unter `server/vendor/phpseclib3/` beschädigt
-oder unvollständig ausgeliefert — `sha256sum -c phpseclib3.sha256` im Ordner
-`server/vendor` (`docs/Lizenzen.md` 3a) sagt, welche Datei.
-
 **Neue Zusatzfelder für Einsätze:** 1) Migration in `migration_lib.php`
 (`migrationen_katalog()`) ergänzen
 (`ALTER TABLE missions ADD COLUMN …`) und die ID zusätzlich in die
@@ -14832,268 +14115,6 @@ das **Streichen zweier Schlüssel** wieder abbestellt, Kopf, Zeilen, Sortierung
 und `SELECT` zogen von selbst nach. Spaltenbreiten nach Position
 (`:nth-child`) gibt es im Stylesheet deshalb nicht mehr — sie zählen Spalten ab
 und rutschen beim Streichen einer Spalte still auf die falsche.
-
-**Backup (seit Web 12.2.0 aus der Anwendung heraus):** Adminbereich →
-**Komplett-Backup** → *Jetzt sichern*, oder einen Zeitplan setzen
-(täglich/wöchentlich/monatlich). Der Lauf schreibt jede Tabelle als
-versiegelten SQL-Dump nach `server/sicherungen/komplett/`; der Versand aufs
-Backup-Ziel nimmt ihn wie jedes andere Paket mit. Ein Hoster-Backup oder
-ein `mysqldump` von aussen bleibt daneben zulässig und ist nicht überflüssig
-— es läuft auf einem anderen Weg und fällt deshalb nicht mit demselben Fehler
-aus. `config.php` ist in **keinem** dieser Backups enthalten; sie gehört
-ins Wiederanlaufpaket (gleich darunter). Mechanik: Abschnitt 4.10.
-
-Die Uhr sendet nach einer Wiederherstellung fehlende jüngste Daten idempotent
-nach, sofern lokal noch vorhanden.
-
-**Wiederanlauf nach einem Totalausfall (seit Web 12.2.0).** In dieser
-Reihenfolge; jeder Schritt setzt den vorigen voraus:
-
-1. **Datenbank anlegen** — leer, aber vorhanden, utf8mb4.
-2. **Anwendungsdateien hochladen** (der Deploy tut das, oder von Hand).
-3. **`config.php` aus dem Wiederanlaufpaket** daneben legen. Datenbankzugang
-   darin auf die neue Datenbank anpassen, den **`server_key` unverändert
-   lassen** — er ist es, der das Backup öffnet. **Genauer, seit Web
-   21.12.0:** der Schlüssel, unter dem der **Stand** versiegelt ist. Sein
-   Kopf nennt die Kennung (4.10); stammt er aus der Zeit vor einem Wechsel
-   des Serverschlüssels, ist es der Wert vom **bisherigen** Blatt — als
-   `server_key`, denn auch die Zeilen im Dump und die Marke in `app_state`
-   gehören zu ihm. Das gilt für die **leere** Anlage dieses Runbooks: Auf
-   ihr liegt noch nichts unter einem neueren Schlüssel. (Auf einer
-   **laufenden** Anlage, die Konto-Backups und Archive schon unter dem neuen
-   trägt, ist es der andere Weg — „Einen Stand von vor dem Wechsel
-   einspielen" weiter unten.) Stammt der Stand aus der Zeit **während**
-   eines Wechsels, gehören beide Werte vom Blatt dieser Zeit hinein —
-   `server_key` der neue, `server_key_alt` der bisherige. Seit Web 21.12.1
-   beginnt der Nachweis dann auf dieser Anlage von vorn
-   (`sw_nach_einspielen()`, 4.9); der Beginn bleibt der des Dumps.
-4. **Die Backup-Datei** nach `server/sicherungen/eingang/` legen — per
-   FTP, SFTP oder Dateimanager des Hosters. Vom Backup-Ziel holt man sie
-   sich dorthin. Erkannt werden `.edk` (versiegelt), `.sql.gz` und `.sql`.
-   **Die `.edk` ist der Regelfall**; ein unverschlüsselter Dump des Hosters
-   (`.sql.gz`, `.sql`) ist der Notweg, wenn es keine gibt. Den Ordner sperrt
-   die Seite beim ersten Aufruf selbst (`sicherungen/.htaccess`, seit Web
-   23.3.2, F-R17-19) — bis dahin entstand die Sperre erst beim ersten
-   Sichern, und auf einem frischen Webspace lag ein Klartext-Dump in
-   `eingang/` offen im Netz. Lässt sie sich nicht anlegen, spielt die Seite
-   nichts ein.
-5. **`wiederherstellen.php` aufrufen.** Die Seite nennt eine Nachweisdatei im
-   Anwendungsverzeichnis; deren Kennung eintragen, *Auspacken und prüfen*,
-   dann *Einspielen* — so oft, bis 100 % erreicht sind. Jeder Durchgang macht
-   dort weiter, wo der vorige aufhörte.
-6. **Anmelden** — mit einem verwaltenden Konto aus dem Backup; die
-   Passwörter sind dieselben wie vorher.
-7. **Betrieb → Updates aufrufen** und den Migrationslauf ausführen.
-   Nicht optional, wenn das Backup aus einer älteren Fassung stammt — die
-   Seite sagt es dann auch. Der Lauf passiert dort und nicht in Schritt 5,
-   weil Migrationen Spalten löschen können und dazwischen eine angemeldete
-   Person und ein Knopf gehören (M6-01).
-8. **Aufräumen** — auf `wiederherstellen.php` der gleichnamige Knopf. Er
-   entfernt den ausgepackten Klartext-Dump, die Nachweisdatei **und die
-   Backup-Datei in `eingang/`, aus der eingespielt wurde** (seit Web 23.3.2,
-   F-R17-19; bis dahin blieb sie liegen). Alles drei hat danach auf dem
-   Server nichts mehr verloren; die Vorlage liegt am Backup-Ziel oder beim
-   Hoster. Liegt in `eingang/` noch eine Datei, die keinem Lauf zuzuordnen
-   ist, sagt die Meldung es — sie wird von Hand gelöscht.
-
-**Was dabei schiefgehen kann, und woran man es erkennt:**
-
-| Meldung | Ursache | Behebung |
-|---|---|---|
-| „Diese Installation ist noch nicht eingerichtet" | keine `config.php` | Schritt 3 nachholen |
-| „Die Datenbank antwortet nicht" | Zugangsdaten in `config.php` passen nicht, oder die Datenbank existiert nicht | Schritt 1 und 3 prüfen |
-| „Diese Installation ist in Betrieb" | in der Datenbank stehen schon Konten | Datenbank leeren (bewusste Handlung beim Hoster) oder einzelne Konten über *Backups* zurückholen |
-| „falscher Schlüssel, falsche Passphrase — oder der Dateikopf ist verändert" | der `server_key` in `config.php` ist nicht der, mit dem versiegelt wurde | den richtigen aus dem Wiederanlaufpaket eintragen — nach einem Wechsel des Serverschlüssels den vom Blatt, dessen Kennung der Kopf des Stands nennt (die `config.php` im Paket kann noch die bisherige tragen, wenn sie danach nicht erneuert wurde) |
-| „Dieses Backup ist unvollständig — die Endmarke fehlt" | der Lauf ist beim Erzeugen abgebrochen | einen älteren Stand nehmen |
-| „gescheitert an Anweisung *n*" | halb eingespielt; es wurde **nichts** zurückgenommen | Datenbank leeren und von vorn |
-| „Der Server-Anteil der Verschlüsselung fehlt oder ist nicht der, mit dem die Hüllen gebaut wurden" (seit Web 19.7.0) | **der Regelfall nach Schritt 5**, siehe unten | den `kdf_anteil` aus dem Wiederanlaufpaket eintragen |
-
-**Nach Schritt 5 steht der Server-Anteil fast immer auf „abweichend" — und
-das ist richtig so (seit Web 19.7.0, S10).** Das Komplettbackup enthält
-**jede** Tabelle, also auch `app_state` mit der Kennung des Anteils, mit dem
-die Hüllen gebaut wurden. Es enthält **nicht** `config.php`; die hat Schritt 3
-frisch angelegt, und `install.php` hat darin einen **neuen**, zufälligen
-`kdf_anteil` gewürfelt. Wert und Marke gehen damit auseinander.
-
-Genau dafür gibt es die Marke. Ohne sie würde die Installation den neuen
-Anteil für den richtigen halten, und jede NutzerIn bekäme beim Anmelden
-„Passwort falsch" — für Daten, die vollständig da sind. Mit ihr sagt die
-Anwendung, was Sache ist, und nennt die **erwartete Kennung**. Der Griff
-danach: den `kdf_anteil` aus dem Wiederanlaufpaket über die Karte *Nachtragen
-vom Blatt* eintragen (die Kennung wird vor dem Schreiben verglichen). Ist er
-unwiederbringlich weg, bleibt der Neuanfang — dann setzt jede NutzerIn ihr
-Passwort über den Wiederherstellungsschlüssel neu; **die Daten selbst sind
-davon nicht betroffen**.
-
-**Das Wiederanlaufpaket (seit Web 12.1.0, E-S2-21; seit Web 19.7.0 mit einem
-vierten Stück).** Getrennt von der Anwendung aufbewahren — auf einem anderen
-Rechner, nicht im selben Backup:
-
-1. **`server/config.php`.** Sie steht in `.gitignore` **und** in der
-   Ausnahmeliste des Deploys; es gibt sie also nur auf dem Server. **Nach
-   jedem Wechsel des Serverschlüssels eine frische hineinlegen** und die alte
-   als „bisherig" kennzeichnen — die alte trägt den bisherigen Schlüssel
-   (seit Web 21.12.1 sagt es auch die Abschluss-Mail, F-SR-82).
-2. **Der Serverschlüssel** darin (`'server_key' => '…'`, 64 Hexzeichen).
-   Er versiegelt die Zugangsdaten der Backup-Ziele und — ab AP8 — das
-   Komplettbackup. **Ohne ihn** sind die Zugangsdaten der Ziele neu
-   einzutragen (verschmerzbar) und ein versiegeltes Komplettbackup **nicht
-   mehr zu öffnen** (nicht verschmerzbar).
-3. **Der Server-Anteil** darin (`'kdf_anteil' => '…'`, 64 Hexzeichen; seit
-   Web 19.7.0, S10). Er geht in den Datenschlüssel **jedes Kontos** ein.
-   **Ohne ihn** lässt sich keine `edka2:`-Hülle mehr öffnen — und zwar für
-   alle gleichzeitig. **Es ist trotzdem kein Datenverlust:** `pat_wrap_rc`
-   hängt nicht am Anteil, jede NutzerIn kommt über den
-   Wiederherstellungsschlüssel wieder herein und setzt dabei ihr Passwort
-   neu. Aus dem Verlust wird damit ein Vorgang für alle statt einer
-   Katastrophe — aber ein Vorgang, den niemand will.
-4. **Der Zugang zum Backup-Ziel** — Rechnername, Nutzer, Passwort bzw.
-   privater Schlüssel. Er steht in der Datenbank, aber versiegelt; wer nur
-   den Dump hat und den Serverschlüssel nicht, kommt an die Backups
-   dort nicht heran. Das ist der Sinn der Sache und zugleich der Grund,
-   ihn zusätzlich von Hand zu notieren.
-
-> **`config.php` ist seit S10 Schlüsselträger der ganzen Installation.** Bis
-> Web 19.6.0 kostete ihr Verlust die Betriebsgeheimnisse; seither kostet er
-> zusätzlich jeder NutzerIn einen Passwort-Reset. Das Schlüsselblatt
-> (Betrieb → Servereinstellungen; kommt mit S10/AP3) druckt beide Geheimnisse
-> mit Kennung — **zwei Ausdrucke, zwei Orte**. Es ist Pflicht, nicht
-> Empfehlung.
-
-**Probe-Wiederherstellung** ist ein Prüfpunkt und keine Formalie: einmal je
-Halbjahr ein Paket vom Ziel holen und in ein Wegwerfkonto einspielen. Ein
-Backup, das nie zurückgespielt wurde, ist eine Vermutung.
-
-**Serverschlüssel anlegen oder nachtragen (bestehende Installation):**
-Betrieb → **Servereinstellungen**, Karte „Schlüssel des Servers". Fehlt er,
-legt *Serverschlüssel anlegen* ihn an; weicht er ab (Lage *abweichend*, etwa
-nach einem Wiederanlauf), trägt *Nachtragen vom Blatt* den richtigen Wert ein
-und vergleicht vorher die Kennung. Beides schreibt `config.php`; ist sie
-nicht beschreibbar, sagt die Meldung es, und nichts ändert sich. Danach das
-Schlüsselblatt drucken. *Bis Web 21.12.0 stand hier „Adminbereich →
-Backup-Ziele" mit einer fertigen Zeile zum Einfügen — der Ort und der Weg bis
-S10 (F-SR-03).*
-
-**Serverschlüssel wechseln (seit Web 21.12.0, SR-03, Nr. 247).** *Auslöser:*
-der Verdacht, dass das Blatt oder `config.php` in falsche Hände kam — nicht
-der Kalender. *Ablauf:*
-
-1. Betrieb → Servereinstellungen, Karte „Schlüssel des Servers", Abschnitt
-   *Serverschlüssel wechseln*. Den Haken setzen („Kopien auf dem Backup-Ziel
-   bleiben unter dem bisherigen") und die Rückfrage bestätigen. Geht nicht
-   während einer Rotation des Anteils (und umgekehrt, E-SR-60).
-2. **Sofort das Blatt neu drucken** — es trägt jetzt drei Kacheln (zwei
-   ohne Server-Anteil), den bisherigen mit dem Satz „Dieses Blatt nach dem
-   Wechsel NICHT vernichten". Die Rückfrage zum Blatt ist ab jetzt fällig und
-   kommt bei der nächsten Anmeldung jeder BetreiberIn; jede bekommt außerdem
-   eine Mail.
-3. Die Karte zeigt „Umhüllung: noch n von m". Der Job arbeitet über den
-   eingerichteten Auslöser; *Jetzt weiterarbeiten* fährt ein Häppchen mit
-   20 s. **Ohne Cron oder Token gehen Konto-Backups und Archive nur mit
-   diesem Knopf voran** — am Huckepack-Weg fängt der Job keine Datei an
-   (F-SR-82). Auf einer kleinen Anlage ist nach dem ersten Häppchen alles
-   umgehüllt — örtlich gemessen: 13 Stücke im Häppchen von acht Sekunden,
-   das der Wechsel selbst fährt. **Der Nachweis beginnt zehn Minuten nach
-   dem Wechsel** (E-SR-73); bis dahin zeigt die Karte „Nachweis ab HH:MM".
-   Steht eine Zeile „Ließen sich nicht umhüllen" da, nennt sie Stück und
-   Grund; der Job versucht es mit jedem Häppchen neu, und der bisherige
-   bleibt, bis es umgehüllt oder fort ist (ein kaputtes Konto-Backup darf
-   man löschen und neu erzeugen).
-4. **Der Komplett-Stand unter dem neuen.** Ist alles nachgewiesen, merkt
-   der Job selbst einen Auftrag vor (Q-SR-03); er läuft mit dem nächsten
-   Joblauf an. Ohne eingerichteten Auslöser: Komplett-Backup → *Jetzt
-   sichern* — erst nach der Umhüllung, damit er nur Zeilen unter dem neuen
-   trägt.
-5. Die Rückfrage zum Blatt beantworten (Startseite, gleich nach dem
-   Anmelden).
-6. Stehen alle drei („Bevor der bisherige gehen darf: 3 von 3"), *Alten
-   Schlüssel entfernen*. Danach steht `server_key_alt` nicht mehr in
-   `config.php`.
-7. **Das Wiederanlaufpaket erneuern:** eine frische `config.php` hinein, die
-   alte als „bisherig" kennzeichnen (F-SR-82). Bis Web 21.12.1 stand dieser
-   Schritt nirgends.
-
-*Die Blatt-Regel (E-SR-10):* Das Blatt mit dem bisherigen Wert **bleibt in
-der Betriebsakte**, solange auf dem Backup-Ziel oder in der Liste der
-Komplett-Stände etwas liegt, das nur er öffnet — die Liste zeigt es mit
-„anderer Schlüssel".
-
-*Einen Stand von vor dem Wechsel einspielen* (auf der laufenden Anlage; für
-die leere gilt Wiederanlauf Schritt 3): den bisherigen Wert als
-`server_key_alt` von Hand in `config.php` eintragen — `server_key` bleibt
-der neue —, einspielen, und dann **den Wechsel über die Karte zu Ende
-bringen, nicht von Hand austragen**. Der eingespielte Dump bringt die Zeilen
-unter dem bisherigen zurück (Zugänge der Ziele, Zweitfaktor-Geheimnisse)
-und die Marke dazu; die Lage ist *Wechsel*, und der Job hüllt diese Zeilen
-um. Er beginnt den Wechsel wie einen über die Karte — Protokoll „von Hand
-eingetragen", Mail, Rückfrage zum Blatt (E-SR-74) — und merkt nach dem
-Nachweis einen Komplett-Stand vor. Abgeschlossen wird mit *Alten Schlüssel
-entfernen*: Der Knopf hat die drei Riegel, die Hand nicht. **Bis Web 21.12.1
-stand hier „wieder austragen — der Job findet nichts umzuhüllen". Das war
-falsch:** Wer vor dem nächsten Häppchen austrug, machte jedes
-Zweitfaktor-Geheimnis und jeden Zugang eines Ziels aus dem Dump stumm
-(F-SR-80). *Was
-„mit keinem der beiden zu öffnen" meldet,* war vorher schon stumm (E-SR-61):
-ein Ziel neu erfassen, ein Zweitfaktor neu einrichten (Notweg oben), ein
-Konto-Backup neu erzeugen.
-
-**Backup-Ziel einrichten:** Adminbereich → **Backup-Ziele** → *Ziel
-anlegen*. **SFTP wählen, wenn das Ziel es anbietet** — es ist von den
-beiden das einzige, das den Server am Hostschlüssel wiedererkennt (`ftp` ist
-seit Web 20.2.0 abgeschafft, 4.9). Danach
-**Verbindung prüfen**: Der Lauf schreibt eine Probedatei, liest sie zurück,
-vergleicht sie und löscht sie wieder; er beantwortet damit auch die Frage nach
-den Schreibrechten. Beim ersten Mal wird der Hostschlüssel übernommen.
-Zuletzt den Schalter *Backups automatisch versenden* setzen — **wie oft**
-das geschieht, entscheidet der eingerichtete Job-Auslöser (Abschnitt 4.7).
-
-**„Der Server meldet sich mit einem ANDEREN Hostschlüssel":** Erst klären, ob
-die Gegenstelle ihren Schlüssel tatsächlich gewechselt hat (beim Hoster
-nachfragen, den Abdruck aus einer zweiten Quelle vergleichen —
-`ssh-keyscan <host> | ssh-keygen -lf -` liefert dieselbe Schreibweise). Erst
-dann **Hostschlüssel vergessen**; die nächste Prüfung übernimmt den neuen. Es
-wurde nichts übertragen und kein Passwort gesendet.
-
-**„Die Zugangsdaten dieses Ziels lassen sich nicht entschlüsseln":** In
-`config.php` steht ein anderer Serverschlüssel als der, mit dem sie gespeichert
-wurden. Entweder den alten wieder eintragen (Wiederanlaufpaket) oder die
-Zugangsdaten am Ziel neu erfassen.
-
-**„Der Server-Anteil der Verschlüsselung fehlt oder ist nicht der, mit dem die
-Hüllen gebaut wurden" (seit Web 19.7.0, S10).** Das ist die Lage *abweichend*:
-`config.php` trägt einen anderen `kdf_anteil` als den, dessen Kennung in
-`app_state.kdf_anteil_kennung` steht — oder gar keinen. Die Anwendung läuft
-weiter, **es ist kein Wartungsmodus**; nur der Anteil wird nicht ausgeliefert,
-und Konten mit `edka2:`-Hülle kommen nicht an ihre geschützten Angaben.
-
-*Reihenfolge:*
-1. Betrieb → **Status**, Zeile „Server-Anteil". Sie nennt die **erwartete**
-   Kennung. Betrieb → Servereinstellungen zeigt daneben die vorhandene.
-2. Den richtigen Wert aus dem **Schlüsselblatt** oder dem Wiederanlaufpaket
-   nachtragen (Karte „Schlüssel des Servers", *Nachtragen vom Blatt*). Der
-   Server rechnet die Kennung des eingegebenen Werts und schreibt **nur bei
-   Übereinstimmung**; bei Abweichung nennt die Meldung beide Kennungen und
-   ändert nichts.
-3. Ist der Wert **unwiederbringlich** weg, bleibt der Neuanfang: einen
-   frischen Anteil erzeugen. Danach setzt jede NutzerIn ihr Passwort über den
-   **Wiederherstellungsschlüssel** neu — kein Datenverlust, aber ein Vorgang
-   für alle.
-
-*Was ausdrücklich **nicht** passiert:* „Passwort falsch". Die Meldung
-unterscheidet gegenüber der NutzerIn nicht zwischen „fehlt" und „anderer
-Wert" (dieselbe Linie wie `sk_oeffnen()`); den Unterschied sieht die
-BetreiberIn auf Status und Karte. Konten mit `edk2:`-Hülle ohne Anteil — darunter das
-Demo-Konto — sind von alledem nicht betroffen und melden sich weiter an.
-
-**Zeile „Schlüsselableitung" auf Betrieb → Status (seit Web 5.0.1; bis
-Web 15.0.0 auf der Wartungsseite, in 15.1.0 und 15.2.0 vorübergehend nicht
-sichtbar):** Erscheint
-**nur, wenn es etwas zu melden gibt** — Konten, deren `kdf_iter` nicht in
-`KDF_ITER_LISTE` steht. Sie können sich nicht
-anmelden, und an der Anmeldemaske ist die Ursache nicht zu erkennen — der
-Browser leitet nur für die gelisteten Werte ab, das entstehende Token passt zu
-keinem gespeicherten Hash. Behebung: den fehlenden Wert wieder in die Liste
-aufnehmen.
 
 **Externe Abhängigkeiten zur Laufzeit: keine (seit Web 5.2.0).** Bis dahin
 holte jede Seite zwei Dinge aus dem Netz — die Schriften Bricolage Grotesque
@@ -15239,19 +14260,6 @@ Rat „eine leere Datenbank verwenden" steht nur noch dort, wo er stimmt.
 **Deploy schlägt fehl:** Actions-Log lesen. `ENOTFOUND` = `FTP_SERVER`-Secret
 prüfen (nur Hostname, kein Schema/Pfad). Auth-Fehler = Zugangsdaten;
 SFTP-only-Hoster brauchen einen anderen Workflow.
-
-**„Der Fix wirkt nicht":** Zuerst prüfen, ob auf dem Server wirklich der
-aktuelle Code liegt — den Quelltext der betroffenen Seite ansehen (Version in
-der Fußzeile, `?v=`-Anhang an den Assets). Mehrfach lag die Ursache an
-veralteten Dateien, nicht am Code.
-
-**Karte zeigt „Access blocked":** Referrer-Policy prüfen
-(muss `strict-origin-when-cross-origin` sein), Hard-Reload.
-
-**Diagnose Uhr lädt nicht hoch:** Web „Geräte" → „Zuletzt gesehen"; Gerät
-aktiv? Einstellungen der Uhr-App (Server-Domain, ID, Schlüssel) gesetzt?
-Uhr online (Handy-Kopplung/WLAN)? Anzeige „Sync ausstehend" verschwindet nach
-erfolgreichem Upload. *Bei Garmin liegen diese Einstellungen in Garmin Connect.*
 
 ## 14. Konto-Backups (A8, seit Web 5.9.0; Name seit Web 15.2.0, E-S8-06)
 

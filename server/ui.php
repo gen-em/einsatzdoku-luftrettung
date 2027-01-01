@@ -567,9 +567,9 @@ function ui_artzeichen(?string $kind, string $klassen = '', ?string $typ = null)
  * Die Handbuchmarke eines Menüpunkts der Einstellungen.
  *
  * DAS „?" DER KOPFLEISTE ÖFFNET DAS KAPITEL DER SEITE, nicht das ganze
- * Handbuch — und deshalb steht in den Seiten kein „Handbuch: …" mehr. Die
- * Marken stehen hier als ganzer Verweis `hilfe.php#…`, damit der Riegel
- * `anker` sie findet und jedes Ziel hält. Die Schlüssel sind die des Menüs
+ * Handbuch; in den Seiten steht deshalb kein „Handbuch: …". Seiten unter
+ * Verwaltung und Betrieb führen ins Betreiberhandbuch. Die Marken stehen hier
+ * als ganzer Verweis, damit der Riegel `anker` jedes Ziel hält. Die Schlüssel sind die des Menüs
  * (`ui_einstellungen_punkte()`); eine Seite mit eigenem Kapitel
  * (Kontoseite, Sicherheit) gibt ihre Marke selbst an `ui_geruest_start()`.
  * Ohne Marke führt das „?" auf das ganze Handbuch.
@@ -583,17 +583,17 @@ function ui_hilfe_marke(string $menue): ?string
         'standorte'               => 'hilfe.php#9-stammdaten-standorte-und-rettungsmittel',
         'backup'                  => 'hilfe.php#6-backup',
         'import'                  => 'hilfe.php#7-import-und-export',
-        'admin'                   => 'hilfe.php#11-2-die-liste-der-nutzerinnen',
-        'admin_sicherungen'       => 'hilfe.php#11-4-konto-backups',
-        'admin_installation'      => 'hilfe.php#11-5-installation',
-        'admin_rechtstexte'       => 'hilfe.php#11-5a-rechtstexte',
-        'admin_protokoll'         => 'hilfe.php#11-7-protokoll',
-        'betrieb_status'          => 'hilfe.php#12-1-status',
-        'betrieb_statistik'       => 'hilfe.php#12-2-statistik',
-        'betrieb_updates'         => 'hilfe.php#12-3-updates',
-        'betrieb_jobs'            => 'hilfe.php#12-4-hintergrundjobs',
-        'betrieb_server'          => 'hilfe.php#12-5-servereinstellungen',
-        'admin_komplettsicherung' => 'hilfe.php#12-6-komplett-backup',
+        'admin'                   => 'betreiberhandbuch.php#die-liste-der-nutzerinnen',
+        'admin_sicherungen'       => 'betreiberhandbuch.php#konto-backups',
+        'admin_installation'      => 'betreiberhandbuch.php#die-installation-nach-aussen',
+        'admin_rechtstexte'       => 'betreiberhandbuch.php#rechtstexte',
+        'admin_protokoll'         => 'betreiberhandbuch.php#protokoll',
+        'betrieb_status'          => 'betreiberhandbuch.php#status',
+        'betrieb_statistik'       => 'betreiberhandbuch.php#statistik',
+        'betrieb_updates'         => 'betreiberhandbuch.php#updates-und-wartungsmodus',
+        'betrieb_jobs'            => 'betreiberhandbuch.php#hintergrundjobs',
+        'betrieb_server'          => 'betreiberhandbuch.php#servereinstellungen',
+        'admin_komplettsicherung' => 'betreiberhandbuch.php#komplett-backup',
     ];
     return $marken[$menue] ?? null;
 }

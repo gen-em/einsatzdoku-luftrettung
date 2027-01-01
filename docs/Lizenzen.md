@@ -405,7 +405,7 @@ Koordinaten, ruht die Adresssuche ganz.
 Wert wird. Das war beim Klick auf die Lupe so und ist es beim Tippen.
 
 **Wer den Dienst nennen muss, bekommt den Satz dazu.** Die Anwendung liefert
-keinen Rechtstext mit (Handbuch 11.5); für den Datenschutztext liegt unter
+keinen Rechtstext mit (Betreiberhandbuch, „Rechtstexte"); für den Datenschutztext liegt unter
 Verwaltung → Installation ein Textbaustein zum Kopieren bereit, in dem die
 tatsächlich eingetragene Dienstadresse schon steht. Dieselbe Adresse nennen
 die Kleinzeile unter dem Ortsfeld und die Karte „Datenschutz" im Profil.

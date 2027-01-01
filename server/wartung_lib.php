@@ -50,7 +50,7 @@ require_once __DIR__ . '/instanz_lib.php';   // nur fuer INSTANZ_KURZ_VORGABE �
  * Der Torwaechter — Wartung automatisch bei ausstehender Migration —
  * setzt denselben Zustand (`migration_lib.php`).
  *
- * Betriebsablauf: `docs/Technik.md`, Abschnitt 13 (Runbook).
+ * Betriebsablauf: `docs/Betreiberhandbuch.md`, „Updates und Wartungsmodus".
  */
 
 /* DER ZUSTAND DIESER INSTALLATION LIEGT IN `.zustand/`.
@@ -170,7 +170,7 @@ const WARTUNG_RETRY_S = 300;
  *                        `login.php` las daraus „Anmeldung derzeit nicht
  *                        möglich" und blieb stehen. Damit war der
  *                        Rueckweg, den diese Liste oeffnen soll, in
- *                        Wahrheit zu; das Handbuch (12.3) versprach ihn
+ *                        Wahrheit zu; das Handbuch versprach ihn
  *                        trotzdem. Das Risiko ist kein neues: `login.php`
  *                        liest dieselbe Tabelle und steht hier.
  *   logout.php           wer drin ist, muss auch wieder hinaus.
@@ -215,6 +215,11 @@ const WARTUNG_AUSNAHMEN = [
      * Faktor ab, und die Anmeldung danach laesst in der Wartung ohnehin nur
      * Verwaltungsrollen herein. */
     'zweitfaktor_notweg.php',
+    /* Das Betreiberhandbuch. Auf jeder Betriebsseite fuehrt das „?" dorthin,
+     * und „Update fehlgeschlagen" liest man mitten in der Wartung. Die Seite
+     * zeigt eine Datei aus der Auslieferung und fragt die Datenbank nur nach
+     * dem Kopf. */
+    'betreiberhandbuch.php',
     'update.php',
     'wiederherstellen.php',
     'jobs.php',
@@ -624,7 +629,7 @@ function wartung_seite_html(bool $rueckweg = true): string
        * Sitzung eines Kontos OHNE Verwaltungsrecht und zeigt diese
        * Seite. Sonst steht der Verweis fuer jeden da — das ist
        * verkraftbar, weil hinter der Adresse `require_betreiberin()`
-       * steht und sie ohnehin im Handbuch 12.3 genannt wird. */
+       * steht und sie ohnehin im Betreiberhandbuch genannt wird. */
       . ($rueckweg
           ? '      <p><a class="knopf knopf-neutral" href="betrieb_updates.php">'
             . '<span>Zur Verwaltung</span></a></p>' . "\n"

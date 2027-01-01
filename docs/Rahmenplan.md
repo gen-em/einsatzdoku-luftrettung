@@ -156,7 +156,7 @@ genannten Lücken).
 
 Eine Zeile je Posten, in drei Gruppen; Bedienweg und Erwartung stehen in
 `docs/konzepte/Pruefliste.md` (nach Bereich, seit PU-08, E-PU-09) oder im
-Runbook (`docs/Technik.md` 13), der Werdegang in
+Betreiberhandbuch (`docs/Betreiberhandbuch.md`), der Werdegang in
 `Rahmenplan-Archiv-2.md` 6. Erledigt heißt gelöscht, mit Verlaufszeile. **Durchgesehen von der
 Betreiberin am 26.09.2026** (SD-M1, E-SD-34): 27 Zeilen als erledigt
 gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
@@ -171,7 +171,7 @@ gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
 | **P-KA-05 — vor dem Tag von KA-03:** auf Produktiv jedes SFTP-Backup-Ziel mit gespeichertem Hostschlüssel (sonst „Verbindung prüfen"), denn ab Web 24.12.0 sendet der Job ohne Abdruck nicht | 28 (KA) | 10.11.2026 | `Pruefliste.md` 6, P-KA-05 |
 | **P-PK-37:** `STAGING_PASS` einmal falsch, einmal leer setzen — Stufe 2 rot mit Grund im ersten Messschritt; P-PK-18 (zwei Merges in einer Minute) bei Gelegenheit. P-PK-19, -21, -38 und PK-M2 sind seit Lauf 101 erledigt | PK | 29.09.2026 | `Pruefliste.md` 1, 5s |
 | **Prüfliste PK ohne Merge:** Z12 — „Schema gegen MySQL 8.4.0" und „Schema gegen MariaDB 10.6" als Pflichtprüfung (P-PK-36) | PK | 23.09.2026 | `Pruefliste.md` 1 |
-| **Health-Endpunkt auf Staging** — Token unter Betrieb → Hintergrundjobs, Karte „Monitoring“ (seit Web 23.5.0), als Kopfzeile; Produktiv überwacht Uptime Kuma seit dem 02.11.2026 | 10c AP6 | 20.09.2026 | Runbook „Health-Endpunkt einrichten"; P-P5c-29 bis -31 |
+| **Health-Endpunkt auf Staging** — Token unter Betrieb → Hintergrundjobs, Karte „Monitoring“ (seit Web 23.5.0), als Kopfzeile; Produktiv überwacht Uptime Kuma seit dem 02.11.2026 | 10c AP6 | 20.09.2026 | Betreiberhandbuch „Monitoring"; P-P5c-29 bis -31 |
 | **Vorhandene Komplett-Backups auf Produktiv öffnen** (`gzip -t`) — ein Stand, der sich nicht öffnen lässt, ist kein Rückfallstand (Nr. 328). War vor dem Merge fällig; der Merge ist gelaufen, der Punkt steht aus | 10c AP11 | 25.09.2026 | P-P5c-45 |
 | **Prüfliste P5c/AP1:** Produktiv blau nach dem Tag, Ankündigung am Handy | 10c AP1 | 23.09.2026 | P-P5c-01 bis -04 |
 | **Prüfliste P5c/AP2:** die Archivseite am Handy; Archive und Versand auf Staging geprüft (Nr. 453) | 10c AP2 | 24.09.2026 | P-P5c-05, -08 |
@@ -220,7 +220,7 @@ gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
 | **Demo-Video des Vordergrunddienstes auf echtem Gerät** für die Standort-Deklaration — falls der interne Track sie verlangt (beim Einrichten prüfen) | 6 Teil C | 03.09.2026 | `Vorbereitung-Play-Console.md` |
 | **Datensicherheitsformular der Play Console** — setzt die Datenschutzerklärung voraus (6.3) | 6 Teil C | 03.09.2026 | `Vorbereitung-Play-Console.md` |
 | **Wear-OS-Uhr für den Gerätetest**, die Wear-OS-Prüfrunde und den Installationstest aus dem Track | 6 Teil C; Prüfliste AR | 31.08.2026 | `Pruefliste.md` |
-| **Impressums- und Datenschutztext der Installation** über den Editor eintragen (R32); für das Datensicherheitsformular der Play Console schon vor dem ersten Track-Release | vor 13 | 30.08.2026 | Handbuch 11.5 |
+| **Impressums- und Datenschutztext der Installation** über den Editor eintragen (R32); für das Datensicherheitsformular der Play Console schon vor dem ersten Track-Release | vor 13 | 30.08.2026 | Betreiberhandbuch „Rechtstexte" |
 | **Produktiv-Tag nach 13 mit Backup-Folge** (GV-M2): eigenes Backup vor dem Tag, neues direkt danach, „Alle sichern“, Demo zurücksetzen, Einspielprobe. Alte Backups sind ab dem Tag nicht mehr lesbar | vor 14 | 01.01.2027 | Konzept GV 5 |
 | **GitHub: `gen-em/nadoku` anlegen** (öffentlich, AGPL-3.0), Umgebungen `staging` und `produktion` mit Pflichtfreigabe, Zweigschutz; dieses Repositorium nach der Frist aus Konzept MB (Q-MB-09) privat schalten | mit dem Umzug in 14 (R68) | 03.09.2026 | Fahrplan, Schritt 14 |
 
