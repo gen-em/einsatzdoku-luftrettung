@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-03 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0) |
+| In Arbeit | GV-04 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -90,6 +90,9 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-15 | Prüfmittel lesen Inhalte aus den Dokumenten: die Rollenmatrix aus `Technik.md` 4.37 (`proben/rollen`), das Jobregister aus 4.7 (`jobregister.php`), Gliederung und Abschnittsverweise (`dokumente.py`), 26 Ausnahmen der Textprobe für `Technik.md` |
 | F-GV-16 | Das Formular unter Verwaltung → Installation zeigt den geltenden Namen und speicherte ihn mit. Wer dort je gespeichert hat, hat die **alte** Vorgabe als eigenen Namen abgelegt, und E-GV-01 greift auf dieser Anlage nicht. Gefunden in GV-01; künftig wird die Vorgabe leer abgelegt, ein Altwert braucht einen Handgriff (Abschnitt 5) |
 | F-GV-17 | Die Mailtexte setzten einen weiblichen Artikel vor den einstellbaren Namen („Willkommen bei der …"). Mit „Gen-EM NAdoku" wäre das falsches Deutsch geworden. Gefunden in GV-01 |
+| F-GV-18 | **Drei Regeln des Vertrags halten die eigenen Clients nicht ein:** Das Handy kennt `kept_ort` nicht (Nr. 600), die Uhr wertet `rejected` und `kept_*` nicht aus (Nr. 601), die Uhr halbiert bei 413 nicht (Nr. 602). Kein Datenverlust. Gemeldet, nicht behoben; der Vertrag nennt sie in Abschnitt 0 |
+| F-GV-19 | Der alte Vertrag war an neun Stellen falsch: Einsatzhülle innen noch Fassung 1, Mindestgröße 130 statt 138 Byte, „vier" statt fünf Anliegen an `pair.php`, der Block `schluessel` fehlte in `start`, 202 und drei 409 fehlten in `bestaetigen`, `klartext` verlangte ein Parken, das kein Client tut, Firmware der Uhr als Zahl statt als Liste, der Fall `id: 0` fehlte, ebenso der Fall `uhr_gesperrt` bei `kept_phases` |
+| F-GV-20 | Elf Kommentare unter `server/` verweisen auf „JSON-Vertrag 4.4", vier unter `server/` und `watch/` auf eine „Fassung 1.3". Beides gibt es nicht; gemeint sind 2.1 und 5. Gehört zu GV-09 |
 
 ## 3. Entscheidungen
 
@@ -340,11 +343,48 @@ Gemessen an der örtlichen Anlage (MariaDB 10.11.14, PHP 8.3.6), Chromium 156, w
 | Suche nach altem Passwort und alten Kennungen | `git grep` über den ganzen Baum | nur Changelog, Archive, Konzepte, der alte Aufbau in `Backup-Format.md` (Fassung 1) und die Probe der Abweisung |
 | Riegel | wie GV-01 | alle 0 Befunde |
 
+### GV-03 (2027-01-01)
+
+Jede Regel des Vertrags und die Stelle, die sie hält:
+
+| Vertrag | Server | Uhr (`watch/source/`) | Handy (`android/handy/…`) |
+|---|---|---|---|
+| 1 Kopfzeilen, 401 | `ingest.php` (Geräteabfrage, `GERAET_VERGLEICHSWERT`), `pair.php` `abweisen()` | `Uploader.credentials()` | `Sender.sendeLauf()` |
+| 1a Anliegen, 400, 405, 429 | `pair.php` Kopf; Töpfe `pair`, `pair_start` in `ratelimit_lib.php` | `Pair.onStart()` | `Kopplungsdienst.artAus()` |
+| 1a.1 `start` | `pair.php` Zweig `start`, `pair_sitzung_anlegen()`, `PAIR_*` in `db.php` | `Pair.sitzungStarten()` | `Kopplungsdienst` |
+| 1a.2 `status` | `pair.php`, `email_maskieren()` | `Const.PAIR_TAKT_MS` | `ABFRAGETAKT_MS` |
+| 1a.3 `bestaetigen` | `pair_abschliessen()`, `MAX_GERAETE` | `Pair.onBestaetigt()` | `Kopplungsdienst` |
+| 1a.3a Kontoschlüssel | `kp_fuer_geraet()` | `Pair.schluesselHolen()` | `Sender` (`schluesselHolen`) |
+| 1a.4, 1a.5 Block `geraet` | `geraet_block_lesen()` | `Pair._geraeteInfo()` | `Geraeteangabe.alsJson()` |
+| 1a.7 Vergleichswert, `huelle` | `pair_schluessel_lesen()`, `pair_offenlegen()`, `pair_huelle_feld()` | `Huelle2`, `Uploader.herkunftFehlt()` | `Geraeteschluessel`, `Sender` (`herkunftFehlt`) |
+| 1b Trennen | `pair.php` letzter Zweig | `Pair.start()`, `lokalTrennen()` | `Kopplungsdienst`, `Rueckstandsbindung` |
+| 2 Reihenfolge, `null` lässt stehen | `ingest.php` Upsert (`COALESCE`, `GREATEST`) | – | – |
+| 2.1 `day_ref` | `dt_zu_dayref()`, `dt_rueckfall()` | `Model.dayRef` | `Dienstklammer` |
+| 3, 3.1 Listen | `ingest.php` Phasenblock | `Uploader` Nutzlast | `Sendekoerper.baue()` |
+| 3.2 Grenzen | `validate_lib.php` (`LIMIT_*`, `GH_*`, `PHASE_*`, `pruef_*`) | – | `Kennungen.HOECHSTLAENGE` |
+| 3.3 neun Arten | `RESUS_LABELS`, `einsatz_form.php` | `Const.RESUS_LABELS` | keine |
+| 3.4 Hülle | `pruef_huelle()`, `pruef_huelle_absender()`, `pruef_spurstueck()` | `Huelle2` | `Geraetehuelle` |
+| 4 Ruhesegment | `ingest.php` Zweig `rest_segment` | `REST_SYNC_INTERVAL_S` | `Sendekoerper` |
+| 5 Erfolg, `kept_*`, Ersetzfenster | `ingest.php`, `INGEST_ERSETZFENSTER_H`, `pruef_zeit_zum_tag()` | `Uploader.onResponse()` | `Sendeantwort.lese()` |
+| 5 Fehler, Wartezeiten, 30 Tage | `ingest.php`, `wartung_lib.php`, `konto_anlegen_pruefen()` | `Const.WARTEN_*`, `PARK_FRIST_S` | `WARTEN_*`, `Raeumung.FRIST_TAGE`, `Abmeldefrist` |
+| 6 Stückgrößen | `app.max_body_bytes`, `LIMIT_TRACKPUNKTE_ANFRAGE` | `UPLOAD_CHUNK_POINTS` | `CHUNK_PUNKTE` |
+| 7 Phasen | `PHASE_LABELS`, `PHASE_MIN`, `PHASE_MAX` | `PHASE_LABELS` | `Phasen.kt` |
+| 8 Kennung, Herkunft | `herkunft_ableiten()`, `trash_lib.php` | `Util.newRef()` | `Kennungen.neu()` |
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Jeder Antwortcode steht im Vertrag | Skript: alle `error`-Werte, HTTP-Codes und Antwortfelder aus `ingest.php`, `pair.php`, `wartung_lib.php` gegen den Text | 20 Fehlerwerte, 12 Codes (dazu 503), 7 Anlassfelder, keiner fehlt |
+| Abschnittsnummern blieben | alle Verweise „Vertrag N" in Server, Apps, Werkzeugen und Dokumenten gegen die Überschriften | aufgelöst bis auf die 15 aus F-GV-20, die es vorher schon nicht waren |
+| Beispiele sind gültiges JSON | geparst | 9 von 9 |
+| Der Server verhält sich wie beschrieben | `proben.sh kopplung`, `ingest`, `geraete` | 107 und 100 Erwartungen, 0 offen; Geräteprobe ohne Befund |
+| Riegel | `textprobe` (fünf überflüssige Ausnahmen gestrichen, drei angepasst), `linkprobe`, `dokumente`, `bestand`, `uebersicht`, `decken`, `nummern` | alle 0 Befunde |
+
+Das Verhalten der Apps ist gelesen, nicht gefahren. Ihre Prüffälle laufen im Prüfstand von GV-15.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
 - Ob sich die Zeilengrenzen halten lassen. Sie sind Setzungen; reißt eine, wird das hier begründet, nicht Inhalt weggelassen.
-- Der Vertrag Zeile für Zeile (Aufgabe von GV-03).
 - Die Mockups sind veränderte Seiten der örtlichen Anlage, kein umgesetzter Code. Gemessen wurde in Chromium.
 
 ## 10. Gegenprüfung des Entwurfs
@@ -374,3 +414,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-01 | Voraussetzung geprüft: Kein offener Pull Request, kein offener Anwendungscode in Schritt 28. Übrig sind die Gerätetests, die SHA-Pflicht und zwei Handskripte (Nr. 592, 596), die hier nichts berühren. |
 | 2027-01-01 | GV-01 | **Erledigt, Web 27.1.0.** Vorgabe des Namens, Dateinamen, Kopf des Komplett-Backups, Verbindungsprobe, Exporttitel, Kopfkommentare, Sperrliste. **Probleme:** (1) Der Artikel vor dem Namen (F-GV-17); gelöst mit artikellosen Wendungen, die jeden eingestellten Namen tragen, und einer Prüfung in der Mailprobe. (2) Die festgeschriebene Vorgabe (F-GV-16); für die Zukunft behoben, für Bestandsanlagen ein Handgriff in Abschnitt 5. Bewusst keine Sonderbehandlung des alten Wortlauts im Code. (3) Der Klickweg des Komplett-Backups verlangte noch „8 Zeichen", die Grenze liegt seit Web 24.13.0 bei 12; die Erwartung nennt jetzt keine Zahl mehr. (4) Eine übersetzte Python-Datei unter `android/werkzeuge/` lag im Repo; entfernt und in `.gitignore`. Stehen bleiben bis GV-09 die Fundstellen in der Fassungsgeschichte von `version.php`, bis GV-14 eine in der Verlaufstabelle von `Design.md` |
 | 2027-01-01 | GV-02 | **Erledigt, Web 28.0.0.** Kennungen stehen an einer Stelle (`backup_lib.php`), der Browser bekommt sie von dort. **Probleme:** (1) „Vor dem Entsiegeln" ist beim eigenen Backup nur für die Teile möglich: Auch das Manifest ist verschlüsselt, und einen offenen Träger der Kennung gibt es nicht. Geprüft wird deshalb, sobald das Manifest offen ist, vor jedem Teil und vor dem ersten Senden. (2) Für den Stand ohne Vermerk wurde kein sechstes Wort eingeführt: Das Konto gilt als überfällig, die Plakette nennt den Grund. So bleiben Kacheln, Filter und Mail unverändert. (3) Die Fixture ließ sich nicht einfach neu erzeugen, weil das Werkzeug den Bestand mit dem Demo-Passwort öffnet und nur eines kennt. Gelöst mit einem einmaligen Umhüllen: Passworthülle und Anmeldewert neu, der Bestand blieb Byte für Byte. (4) Das Passwort stand in 30 Prüfmitteln; sie lesen es jetzt aus `demo_lib.php` (`demo-zugang.mjs` und `demo_zugang.py` unter `tools/referenzdatensatz/`) |
+| 2027-01-01 | GV-03 | **Erledigt, ohne Fassung** (kein Code geändert). Der Vertrag ist als Fassung 1.0 neu geschrieben, 1 147 auf 715 Zeilen, Nr. 23 erledigt. **Probleme:** (1) Der alte Text war an mehr Stellen falsch als erwartet (F-GV-19); berichtigt nach dem Code. (2) Drei Abweichungen liegen in den Apps (F-GV-18); als Nr. 600 bis 602 aufgenommen, Ziel „nach v1.0" als Vorschlag. (3) Die Tabelle „Stand der Durchsetzung" durfte nur entfallen, wenn jede Zeile zutrifft. Das tut sie für den Server, nicht für die Apps; an ihrer Stelle stehen in Abschnitt 0 nur diese drei Zeilen |

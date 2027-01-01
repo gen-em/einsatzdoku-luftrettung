@@ -1,11 +1,12 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-02 (Web 28.0.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-03 (Web 28.0.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
 - **Der eingestellte Name auf Staging und Produktiv.** Ob dort die alte Vorgabe als eigener Name gespeichert ist (F-GV-16), zeigt nur die Anlage selbst. Das ist Punkt 1.
 - **Firefox und WebKit.** Je Paket wird in Chromium gemessen; alle drei Engines laufen im vollen Prüfstand von GV-15.
+- **Der Vertrag an echten Geräten.** Das Verhalten von Uhr und Handy ist am Code gelesen; gemessen ist die Serverseite. Ein eigener Handpunkt entsteht nicht, weil GV-03 keinen Code ändert.
 - **Die Backups auf Staging und Produktiv.** Gemessen ist mit Dateien der örtlichen Anlage. Das sind die Punkte 3 bis 6.
 
 ## 2. Grenzen der benutzten Prüfmittel

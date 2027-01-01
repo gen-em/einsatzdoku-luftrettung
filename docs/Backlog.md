@@ -59,20 +59,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 ## Offen
 
-23. **`docs/JSON-Vertrag.md` 3.3 nennt eine Reanimationsart, die kein Schreibweg annimmt.** · gehört zu: 13 · Stand: offen · seit 23.08.2026
-     Der Vertrag führt `beginn` unter den gültigen Werten
-     von `events[].type`; `ingest_tag_nachziehen()` in `ingest.php` speichert das
-     Ereignis **still nicht**, die Ereignisprüfung in `einsatz_form.php` weist
-     es ab (bei Aufnahme `ingest.php:299` und `einsatz_form.php:317`, am
-     13.09.2026 Zeilen 623 und 328). Beide begründen es gleich und
-     richtig: Der Reanimationsbeginn steckt in `started_at` der Sitzung. Der
-     Vertrag sagt von sich, eine Abweichung sei „ein Fehler in der Umsetzung,
-     nicht im Vertrag" — hier spricht die Sache für den Code. **Vorschlag:
-     Vertrag berichtigen** (3.3 nennt neun Ereignisarten, `beginn` steht als
-     Sitzungsbeginn daneben). Gefunden in P1/B3 (dort F-P1-F); bewusst nicht
-     nebenbei geändert, weil der Vertrag die führende Quelle ist und eine
-     Änderung an ihm eine Entscheidung wäre, keine Korrektur.
-
 <!-- -->
 
 37. **Wie verhält sich die Anwendung, wenn ein Konto über Jahre wächst?** · gehört zu: nach v1.0 · Stand: teilweise · seit 30.08.2026
@@ -842,3 +828,31 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      `Rotation` sieht damit im Browser niemand. *Weg:* Selektoren an die
      heutige Karte, dann den Lauf ganz fahren. *Abnahme:* alle Abschnitte
      grün, `config.php`, Hüllen und Konto byte-gleich zurück.
+<!-- -->
+
+600. **Das Handy meldet eine übergangene Einsatzhülle nicht.** · gehört zu: nach v1.0 · Stand: offen · seit 01.01.2027
+     *Aufgenommen 01.01.2027 aus GV-03.* `Sendeantwort.UEBERGANGEN` führt
+     noch `kept_resus`, das der Server nicht mehr schickt, und nicht
+     `kept_ort`. Übergeht der Server nur die Einsatzhülle, sieht das wie ein
+     voller Erfolg aus. Mit `kept_phases` daneben (der Regelfall) meldet die
+     App es schon heute. *Weg:* den Namen tauschen, die Kommentare in
+     `Sendeantwort.kt` und `Sendekoerper.kt` nachziehen. *Abnahme:*
+     Prüffall in `SendeantwortTest` mit `kept_ort` allein.
+<!-- -->
+
+601. **Die Garmin-Uhr zeigt nicht, wenn der Server etwas nicht übernommen hat.** · gehört zu: nach v1.0 · Stand: offen · seit 01.01.2027
+     *Aufgenommen 01.01.2027 aus GV-03.* `Uploader.onResponse()` liest aus
+     einem `ok: true` nur `next_seq`. `rejected` und alle `kept_*` bleiben
+     ungesehen, obwohl der Vertrag (Abschnitt 5) verlangt, dass das Gerät sie
+     anzeigt; das Handy tut es. *Weg:* eine gedämpfte Zeile auf der
+     Sync-Seite wie bei der Wartezeit, zuerst als Mockup. *Abnahme:*
+     Rundlauf mit einer Antwort, die `kept_points` und `rejected` trägt.
+<!-- -->
+
+602. **Die Garmin-Uhr halbiert ein zu großes Stück nicht.** · gehört zu: nach v1.0 · Stand: nur auf Anlass · seit 01.01.2027
+     *Aufgenommen 01.01.2027 aus GV-03.* Auf `413` meldet die Uhr „Upload
+     413“ und sendet dasselbe Stück wieder; das Handy halbiert. Erreichbar
+     ist der Fall heute nicht: 500 Punkte sind rund 9 KB, die Grenze liegt
+     bei 512 KB. Anlass wäre eine kleinere `app.max_body_bytes` oder ein
+     größeres `UPLOAD_CHUNK_POINTS`. *Abnahme:* Rundlauf mit gesenkter
+     Grenze, der Rückstand geht ganz hinaus.

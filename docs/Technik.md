@@ -171,9 +171,9 @@ Daten erst nach Server-Bestätigung.
 │   ├── nachbearbeitung.php + nachbearbeitung_lib.php  einmalige Nachträge nach der Migration
 │   ├── einsatz_loeschen.php · diensttag_loeschen.php · papierkorb.php  Löschen mit Vorschau
 │   ├── ingest.php         Uhr-/Fremdquellen-Endpunkt (Auth, Idempotenz)
-│   ├── pair.php           Gerätekopplung: VIER Anliegen an einem Endpunkt —
-│   │                      start, status, bestaetigen, trennen (JSON-Vertrag
-│   │                      1a/1b). Seit Web 13.0.0 zeigt das GERÄT den Code,
+│   ├── pair.php           Gerätekopplung: FÜNF Anliegen an einem Endpunkt —
+│   │                      start, status, offenlegen, bestaetigen, trennen
+│   │                      (JSON-Vertrag 1a/1b). Seit Web 13.0.0 zeigt das GERÄT den Code,
 │   │                      ein Mensch gibt ihn im Web ein, das Gerät bestätigt
 │   ├── geraete_lib.php    Liest den Block `geraet` einer Kopplung — die
 │   │                      EINZIGE Stelle, die ihn auslegt (Uhr- und
@@ -11331,8 +11331,8 @@ mit ihr `vektoren.json` sind seit Android 0.27.1 aus der App gestrichen
 (KA-27). **Der Ingest ist geräteneutral und bleibt es** — er sieht ein Gerät mit Kennung und
 API-Schlüssel und weiß nicht, ob dahinter Monkey C oder Kotlin steckt. Die
 Kennungspräfixe unterscheiden die Quellen (`am-`/`ar-`/`ad-` für das Handy,
-`wm-` für die Wear-OS-Uhr); sie stehen seit Vertragsfassung 1.4 im
-JSON-Vertrag, Abschnitt 8 — der Nachtrag hing an R42 und ist mit S6 erledigt.
+`wm-` für die Wear-OS-Uhr); sie stehen im
+JSON-Vertrag, Abschnitt 8.
 
 **Kopplung mit Vergleichswert und Fassung 2** (seit Android 0.24.0, Konzept
 KA, KA-06c; Vertrag 1a.7 und 3.4). Den Kern hat ein Fable-Agent gebaut

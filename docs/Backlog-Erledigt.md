@@ -11511,3 +11511,20 @@ zutreffen.
      Eintrag wählt mit einem Druck, keiner doppelt.
      Erledigt mit Uhr 6.0.2: Merker verfällt nach 5 s, Loslassen als
      Rückfall; Rundlauf grün, Abnahme am Gerät offen (P-KA-31).
+
+23. **`docs/JSON-Vertrag.md` 3.3 nennt eine Reanimationsart, die kein Schreibweg annimmt.** · gehört zu: 13 · Stand: erledigt · seit 23.08.2026
+     Der Vertrag führt `beginn` unter den gültigen Werten
+     von `events[].type`; `ingest_tag_nachziehen()` in `ingest.php` speichert das
+     Ereignis **still nicht**, die Ereignisprüfung in `einsatz_form.php` weist
+     es ab (bei Aufnahme `ingest.php:299` und `einsatz_form.php:317`, am
+     13.09.2026 Zeilen 623 und 328). Beide begründen es gleich und
+     richtig: Der Reanimationsbeginn steckt in `started_at` der Sitzung. Der
+     Vertrag sagt von sich, eine Abweichung sei „ein Fehler in der Umsetzung,
+     nicht im Vertrag" — hier spricht die Sache für den Code. **Vorschlag:
+     Vertrag berichtigen** (3.3 nennt neun Ereignisarten, `beginn` steht als
+     Sitzungsbeginn daneben). Gefunden in P1/B3 (dort F-P1-F); bewusst nicht
+     nebenbei geändert, weil der Vertrag die führende Quelle ist und eine
+     Änderung an ihm eine Entscheidung wäre, keine Korrektur.
+     Erledigt 01.01.2027 mit GV-03: Der Vertrag (Fassung 1.0) nennt in 3.3
+     neun Ereignisarten; der Beginn der Reanimation ist der Beginn der
+     Sitzung (rea[].t) und kein Ereignis.
