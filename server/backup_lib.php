@@ -1090,7 +1090,7 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
     try {
         /* Stammdaten (INSERT IGNORE ueber die Unique-Schluessel). Was nicht
          * angelegt werden kann — kein Standort, eine Pruefung schlaegt an
-         * —, wird uebersprungen und gezaehlt (Backup-Format 6.3/8). */
+         * —, wird uebersprungen und gezaehlt (Backup-Format 2). */
         $sd = $data['stammdaten'] ?? [];
         /* Vorbereitete Anweisung, nicht eingesetzter Wert.
          *

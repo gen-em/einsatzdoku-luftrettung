@@ -572,7 +572,7 @@ function sw_archiv(string $name, string $neu, bool $nurPruefen): string
      * verglich der Nachweis die neue Datei mit der alten Kennung und warf
      * ein fertiges Archiv weg, um es noch einmal zu bauen. */
     $manifest['kennung'] = $neu;
-    /* `zeilen` und `gekuerzt` sind im Format OBJEKTE (Backup-Format 7.1) —
+    /* `zeilen` und `gekuerzt` sind im Format OBJEKTE (Backup-Format 7.3) —
      * `json_decode(…, true)` macht aus einem leeren `{}` ein leeres Feld, und
      * das schriebe sich als `[]` zurück. */
     foreach (['zeilen', 'gekuerzt'] as $f) {

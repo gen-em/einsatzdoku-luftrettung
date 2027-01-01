@@ -14,6 +14,16 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.4.3] — unveröffentlicht
+
+### Geändert
+
+- **Web — die übrigen Dokumente sind neu gefasst.** Backup- und Export-Format,
+  Gestaltungsrichtlinie, Prüfablauf, README und „Was ist NAdoku?" beschreiben
+  nur noch, was gilt; was früher war, steht in der Historie.
+- **Web — das Blatt „Felder" einer Exportdatei nennt keine alten Spaltennamen
+  mehr.** Der Hinweis galt einer Fassung, die niemand mehr einsetzt.
+
 ## [Web 28.4.2] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-13.

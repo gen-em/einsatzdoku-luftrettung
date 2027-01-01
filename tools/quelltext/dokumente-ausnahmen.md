@@ -37,12 +37,9 @@ früherer Stand genannt, im Satz erkennbar. `Beispiel`: ein Platzhalter.
 | `GARMIN/(Apps\|APPS)/\|Devices/\|Fonts/\|compiler\.json\|first_stage_ramdisk/` | Fremd | Ordner auf der Uhr, im Connect-IQ-SDK und im Emulatorabbild |
 | `composer\.json\|org\.json\|dist/jsQR\.js\|LICENSE\.txt\|disposable_email_blocklist\.conf` | Fremd | Dateien in fremden Paketen, deren Herkunft `Lizenzen.md` nennt |
 | `erzeuge_favicons\.py\|Logo\.md\|Produktmarken\.md\|Farben\.md\|Typografie\.md` | Fremd | Dateien im Branding-Repo `gen-em/gen-em-branding` (`9 Technik/Werkzeuge/`, `5 Regeln/`), auf die `Design.md` 2 und 3 verweisen (Schritt 26) |
-| `gen-em_logo_(helicopter\|nef)(_weiss)?\.(svg\|png)` | Früher | die Logodateien bis Schritt 26; seither `nadoku-*` (`Design.md` 2.3), genannt im Änderungsverlauf |
-| `gpx\.php\|(server/)?gpx_lib\.php\|site_elevation_lib\.php` | Früher | bis Web 22.2.0 bzw. 22.7.0, im Satz als „bis" genannt |
 | `assets/openlocationcode\.js` | Früher | bis Web 23.5.0 dort, seither unter `vendor/` (F-R17-51) |
 | `admin_stammdaten\.php\|info\.php` | Früher | entfernte Seiten, im Satz als frühere genannt |
 | `docs/Branding\.md\|Umstellung-Backup\.md\|docs/konzepte/konzept-(p5c\|rw)/` | Früher | gelöschte Dokumente, mit Commit des letzten Stands |
 | `(docs/konzepte/)?Pruefdokument-(AR-Android-Runde\|BR-Bestandsriegel\|BV-Backlog-Vorgriff\|DM-Drei-Motoren\|Kette-Haertung\|P5c-Rollen-Sicherheit-Betriebslage\|PK-Pruefkette\|R17-Review\|R4-Backlog-Runde-4\|RW-Zweitfaktor-Rueckweg\|S11-Ortsdaten\|SD-Steuerungsdokumente\|SR-Sicherheitsrunde-II)\.md` | Früher | die dreizehn Prüfdokumente, aufgegangen in `docs/konzepte/Pruefliste.md` mit PU-08 (E-PU-09); die Erledigt-Tabelle im Rahmenplan nennt sie als Geschichte; letzter Stand `8a8144f` |
 | `(docs/konzepte/)?Review-R17\.md` | Früher | Konzept von 12 und 12b, gelöscht mit R17-30 (E-R17-02); letzter Stand `630756f0` |
-| `tools/containeraufbau/(aufbau\.sh)?\|aufbau\.sh` | Früher | bis PK-02, seither `tools/sandbox/aufbauen.sh` (`Sandbox-Setup.md` 1.2) |
 | `referenz/altformat/` | Früher | mit S11-12 entfernt (Backlog Nr. 46) |

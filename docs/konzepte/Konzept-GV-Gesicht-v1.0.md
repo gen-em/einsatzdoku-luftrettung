@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-14 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung), GV-13 (Web 28.4.2) |
+| In Arbeit | GV-15 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung), GV-13 (Web 28.4.2), GV-14 (Web 28.4.3) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -104,6 +104,8 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-29 | Das „?" der Betriebsseiten, die im Wartungsmodus offen sind, führte in der Wartung auf eine 503: `hilfe.php` steht nicht in `WARTUNG_AUSNAHMEN`. Genau dann liest man die Anleitung zum Update. Behoben in GV-10 |
 | F-GV-30 | Das alte Handbuch beschrieb eine zehnte Phase „Beendigung", eine Seite „Einsatzübersicht Zeiten" und das Einrichten der Uhr ohne Kopplung. Keines davon gibt es im Code: Es sind neun Phasen, der Abschluss ist eine bestätigte Aktion, und die Uhr kennt nur die Kopplung. Gefunden beim Neuschreiben am Quelltext (GV-11) |
 | F-GV-31 | Die Kette kennt das App-Zertifikat an zwei Stellen: als Variable `APK_ZERTIFIKAT_SHA256` und mit Anfang und Ende fest in `tools/kette/appbau.sh`. Wer selbst hostet, muss beide ändern. Ebenso setzt der Bau der Kette keine eigene Serveradresse. Beides steht so in `docs/Installation.md` 7; geändert wird es nicht, weil die Doppelung ein vertauschtes Zertifikat fangen soll (GV-12) |
+| F-GV-32 | Die alten Texte sagten an mehreren Stellen etwas Falsches: „Was ist NAdoku?" und README behaupteten, ein Gerät bekomme den Schlüssel ohne zweiten Kanal, obwohl seit Web 25 sechs Ziffern verglichen werden; das Design-Dokument nannte Farben und eine Option, die es nicht mehr gibt. Abschalten lässt sich nur die Adresssuche, nicht die Karte. Berichtigt nach dem Code (GV-14) |
+| F-GV-33 | `android/LIESMICH.md` hat 1 571 Zeilen und erzählt wie die alten Dokumente. Es steht in keiner Zeile der Tabelle „Umfang je Dokument" und bleibt deshalb; Übergabe an die Inventur in Schritt 14 (GV-14) |
 
 ## 3. Entscheidungen
 
@@ -293,6 +295,17 @@ Jedes Paket wird einzeln umgesetzt, geprüft und hier fortgeschrieben. Modell: O
 | `CLAUDE.md` | – | nur geltende Regeln, die Absätze „bis dahin" heraus |
 
 **Aus E-PV-8 abgewählt:** Design als Anhang der Technik (bleibt eigenes Dokument, Prüfmittel lesen es) und der Bildvergleich in Stufe 2 (die Bilder entstehen auf Abruf, GV-08).
+
+**Welche offenen Backlog-Punkte ins neue Repo mitgehen** (Vorschlag der Umsetzung, ausgeführt in Schritt 14):
+
+| Gruppe | Nummern | Was geschieht |
+|---|---|---|
+| gehen mit | 37, 50, 55, 80, 202, 230, 232, 261, 264, 430, 565, 592, 596, 600, 601, 602 | Nummer und Text bleiben, der Werdegang im Altrepo fällt weg |
+| entscheidet die Inventur (E-BE-04) | 234, 237, 240, 265, 290, 300, 343, 347, 353, 384, 391, 410 | gehen mit ihrem Werkzeug mit oder entfallen mit ihm |
+| erledigen sich mit dem Schnitt | 46, 187, 252, 276, 324, 400 | werden in Schritt 14 gebaut und gehen nicht mit |
+| vorher zu schließen | 213, 563 | 213: alte Zustandsdatei auf den Anlagen löschen; 563: die Gerätetests aus Schritt 28. Bleibt einer offen, geht er mit |
+
+**Für die Inventur außerdem:** `docs/bilder/s4-rest/` (neun Abzüge eines abgeschlossenen Schritts, genannt in `HandyBildTest.kt` und `Vorbereitung-Play-Console.md`) und `android/LIESMICH.md` (F-GV-33).
 
 ### GV-15 Abschluss
 - **Inhalt:** voller Prüfstand, Prüfdokument, Rahmenplan (R5, R11, R70 und R72 nachführen), Übergabe an Schritt 14: die zwei Bedingungen aus Abschnitt 5, die Dateien, die Konzept MB und die Inventur noch anfassen, und der Verweis des Schlüsselblatts auf das Altrepo. Teile der Plattformmatrix, die der Prüfstand nicht baut (Nr. 300), werden von Hand gefahren. Pull Request.
@@ -540,6 +553,16 @@ Nicht geprüft: Abschnitt 7 (eigene Kette) an einem fremden Repositorium; die We
 
 Nicht geprüft: ob jeder Satz des neuen Textes den Code richtig beschreibt. Belegt sind Namen, Tabellen und Verweise; der Sinn ist beim Schreiben am alten Text gelesen, nicht Satz für Satz am Code.
 
+### GV-14 (2027-01-01)
+
+| Prüfung | Mittel | Ergebnis |
+|---|---|---|
+| Umfang | `wc -l` | Design 1 486 (Grenze 1 500), Backup-Format 715 (900), Export-Format 435 (500) |
+| Beide Python-Beispiele des Backup-Formats | wörtlich aus dem Dokument ausgeführt | das Referenz-Backup öffnet mit allen Teilen; ein Komplett-Backup vom selben Tag öffnet, `gunzip -t` in Ordnung |
+| Alter Name | `git grep -i einsatzdoku` ohne Changelog, Archive, Konzepte | 28 Stellen, jede in einer der sieben Gruppen aus Abschnitt 4 |
+| Texte und Riegel | `pruefen.sh alle`, `decken`, `kettenaufrufe`, `zaehlen` | 0 Befunde; 56 Dokumente, 2 229 Pfadverweise, 304 Abschnittsverweise aus dem Code; 112 Ausnahmen, alle gegriffen |
+| Erzeugte Tabellen | `design.py schreiben`, `bericht.py erzeugen` | 0 geändert |
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -584,3 +607,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-11 | **Erledigt, Web 28.4.1.** Handbuch neu: 1 136 statt 4 587 Zeilen, je Aufgabe höchstens fünf Schritte, Nachschlageteil am Ende. Zuordnung alt zu neu und Streichliste in `konzept-gv/GV-11-streichliste.md`. Sechs Seiten bekamen eine eigene Hilfe-Marke. **Entscheidungen:** Nicht jede Aufgabe hat ein Bild, nur die, bei denen eines hilft; 24 unbenutzte Bilder sind gelöscht, die Erzeuger entsprechend gekürzt. `Geraete-Eingabe.md` ging nur mit der Bedienung ins Handbuch; die Messwerte sind Grundlage des Uhr-Codes und liegen jetzt als `tools/uhr-pruefstand/geraete.md` beim Messwerkzeug. Kapitel haben keine Nummern mehr, Verweise nennen den Abschnitt. **Probleme:** (1) Das alte Handbuch beschrieb Dinge, die es nicht gibt (F-GV-30). (2) Auf schon gedruckten Blättern stehen Adressen mit Kapitelnummer; Zusatzmarken halten sie am Leben |
 | 2027-01-01 | GV-12 | **Erledigt, nur Dokument.** `docs/Installation.md` mit 281 Zeilen; README, Betreiberhandbuch und `CLAUDE.md` verweisen darauf. Die Probe lief unter Apache und nginx statt unter dem Server der Arbeitsumgebung, weil nur sie die Sperren zeigen. **Entscheidungen:** Für die Garmin-Uhr genügt die Adresse in Garmin Connect, ein eigener Bau ist die Ausnahme. **Probleme:** (1) Die Regeln für nginx standen nirgends; sie sind aus der `.htaccess` übersetzt und gemessen. (2) Die Kette weist fremde App-Zertifikate ab (F-GV-31) |
 | 2027-01-01 | GV-13 | **Erledigt, Web 28.4.2.** `docs/Technik.md` neu in 17 Kapiteln, 2 294 statt 15 771 Zeilen; Zuordnung in `konzept-gv/GV-13-zuordnung.md`. **Entscheidungen:** (1) In einem Zug statt in drei Teilen: Die neue Gliederung stellt alles um, eine Zwischenfassung hätte alle Verweise zweimal bewegt. (2) Die Plattformtabelle der eigenen Anlagen entfällt, weil der Inhalt neutral werden soll und Betrieb → Status die Werte zeigt; die Zuarbeit „Plattformvergleich Staging" ist damit gegenstandslos. (3) Die Beschreibung der Jobs ist gekürzt; Namen und Zahlen, die das Prüfmittel liest, stehen wörtlich. **Probleme:** Ein Verweis auf die alte Nummer trifft oft zufällig eine neue und fiele dem Riegel nicht auf; deshalb wurden alle umgeschrieben, nicht nur die gemeldeten |
+| 2027-01-01 | GV-14 | **Erledigt, Web 28.4.3** (nur Feldbeschreibungen in `export.js`, sonst Dokumente). Zeilen vorher und nachher: Design 3 874 → 1 486, Backup-Format 2 260 → 715, Export-Format 972 → 435, Prüfablauf 1 367 → 592, Sandbox-Setup 656 → 261, `CLAUDE.md` 760 → 320; README und „Was ist NAdoku?" neu. **Entscheidungen:** (1) Prüfablauf und Sandbox-Setup sind stärker gekürzt als vorgesehen: Die Geschichte steckte in jedem Satz, und ohne sie blieb weniger als die Hälfte. Regeln und Abschnittsnummern sind unverändert, entfallen sind die Kapitel zu Stand und Herkunft. (2) `CLAUDE.md` behält alle Regeln und Zusagen; Einzelheiten der Kette stehen nur noch in `Technik.md` 16. (3) Das Changelog wird ab sofort in Stichpunkten geschrieben, die Datei beginnt erst in Schritt 14 neu. (4) `Lizenzen.md` und `Bedrohungsmodell.md` sind unberührt, ihre Verweise stimmen. **Probleme:** F-GV-32, F-GV-33; die Ausnahmelisten der Prüfmittel trugen acht Einträge für Sätze, die es nicht mehr gibt |

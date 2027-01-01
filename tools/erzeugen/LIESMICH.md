@@ -29,16 +29,11 @@ Nichts — es erzeugt:
 
 ## Was es braucht
 
-`design`, `logos`, `uhr-bilder` nur die Quellen, `geraetemodelle` und `wegwerfdomains` **Netz**, `pruefkonten` eine Installation.
-`handbuchbilder` eine Installation, `faketime` und `convert`; es **setzt das Demo-Konto der örtlichen Anlage zurück**.
-`handbuchbilder-handy` die Ausbaustufe `android`, `handbuchbilder-uhr` die Ausbaustufe `uhr` und `faketime`.
+`design`, `logos`, `uhr-bilder` nur die Quellen, `geraetemodelle` und `wegwerfdomains` **Netz**, `pruefkonten` eine Installation. `handbuchbilder` eine Installation, `faketime` und `convert`; es **setzt das Demo-Konto der örtlichen Anlage zurück**. `handbuchbilder-handy` die Ausbaustufe `android`, `handbuchbilder-uhr` die Ausbaustufe `uhr` und `faketime`.
 
 ## Erwartete Zahl
 
-Keine — ein Erzeuger meldet, was er geschrieben hat. Die Tabellen von `design` aber
-hält `bestand` (Regel `design`, seit R4-25, Nr. 209) an seine Ausgabe: Nach einer Änderung
-an `ui.php`, `style.css` oder einem Symbol erzeugt der Prüfstand sie selbst (seit PU-06, Hinweis);
-ohne ihn ist Stufe 1 rot. `handbuchbilder` liefert zweimal hintereinander dieselben Bytes; die Uhrbilder nicht, dort laufen Sekunden. `wegwerfdomains` schreibt **erst auf Zuruf**.
+Keine; ein Erzeuger meldet, was er geschrieben hat. Die Tabellen von `design` hält `bestand` an seine Ausgabe, und der Prüfstand erzeugt sie selbst. `handbuchbilder` liefert zweimal hintereinander dieselben Bytes; die Uhrbilder nicht, dort laufen Sekunden. `wegwerfdomains` schreibt **erst auf Zuruf**.
 
 ## Was es nicht kann
 

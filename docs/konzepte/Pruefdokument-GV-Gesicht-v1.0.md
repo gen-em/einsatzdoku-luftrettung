@@ -1,6 +1,6 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-13 (Web 28.4.2, Android 0.27.2, Uhr 6.0.3). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-14 (Web 28.4.3, Android 0.27.2, Uhr 6.0.3). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
@@ -14,7 +14,7 @@ Stand 2027-01-01, nach GV-13 (Web 28.4.2, Android 0.27.2, Uhr 6.0.3). Es wächst
 - **Die Anleitungen des Betreiberhandbuchs am Ernstfall.** Der Text ist aus dem bisherigen Handbuch und dem Runbook verdichtet; Wiederanlauf und Schlüsselwechsel wurden danach nicht noch einmal Schritt für Schritt gefahren.
 - **Die Bedienwege des Handbuchs am Gerät.** Beschriftungen und Tasten sind am Quelltext abgeglichen, nicht an Uhr und Handy nachgespielt. Das ist Punkt 11.
 - **Die eigene Auslieferungskette nach `docs/Installation.md` 7.** Ein zweites Repositorium mit eigenen Zugängen gibt es hier nicht. Der erste echte Lauf ist Schritt 14, wenn das neue Repositorium eingerichtet wird.
-- **Der Sinn der neuen Technik-Dokumentation, Satz für Satz.** Namen, Tabellen und Verweise sind am Code abgeglichen; die Erklärungen sind aus dem alten Text verdichtet.
+- **Der Sinn der neu gefassten Dokumente, Satz für Satz** (Technik, Formate, Gestaltung, Prüfablauf, `CLAUDE.md`). Namen, Tabellen und Verweise sind am Code abgeglichen; die Erklärungen sind aus dem alten Text verdichtet.
 
 ## 2. Grenzen der benutzten Prüfmittel
 

@@ -929,7 +929,7 @@
             { feld: 'pat_ort_adresse', typ: 'text', einheit: '', beschreibung: 'pat_blob.loc.addr', pers: true, get: function (c) { return (c.pat && c.pat.loc) ? orEmpty(c.pat.loc.addr) : ''; } },
             { feld: 'pat_ort_lat', typ: 'dec', einheit: '', beschreibung: 'pat_blob.loc.lat', pers: true, get: function (c) { return (c.pat && c.pat.loc && c.pat.loc.lat != null) ? c.pat.loc.lat : ''; } },
             { feld: 'pat_ort_lon', typ: 'dec', einheit: '', beschreibung: 'pat_blob.loc.lon', pers: true, get: function (c) { return (c.pat && c.pat.loc && c.pat.loc.lon != null) ? c.pat.loc.lon : ''; } },
-            { feld: 'pat_ort_beschreibung', typ: 'text', einheit: '', beschreibung: 'pat_blob.site_desc (bis Web 3.2.0: Spalte site_desc)', pers: true, get: function (c) { return c.pat ? orEmpty(c.pat.site_desc) : ''; } },
+            { feld: 'pat_ort_beschreibung', typ: 'text', einheit: '', beschreibung: 'pat_blob.site_desc', pers: true, get: function (c) { return c.pat ? orEmpty(c.pat.site_desc) : ''; } },
             // Manueller Abfahrtort: nur bei abfahrt_regel = manual belegt. Er
             // liegt im pat_blob und ist deshalb `pers` — anders als die REGEL
             // daneben, die keinen Ort verrät.
@@ -964,9 +964,9 @@
         { feld: 'diensttag', typ: 'date', einheit: '', beschreibung: 'days.day — Datum des Dienstbeginns, Sortier- und Anzeigewert', get: function (c) { return c.d.day; } },
         { feld: 'dienst_beginn', typ: 'ts', einheit: '', beschreibung: 'days.started_at — echter Dienstbeginn', get: function (c) { return isoOffset(c.d.started_at, APP_TZ); } },
         { feld: 'dienst_ende', typ: 'ts', einheit: '', beschreibung: 'days.ended_at — echtes Dienstende', get: function (c) { return isoOffset(c.d.ended_at, APP_TZ); } },
-        { feld: 'rettungsmittel', typ: 'text', einheit: '', beschreibung: 'Bezeichnung, eingefroren beim Anlegen (E8)', get: function (c) { return orEmpty(c.d.vehicle); } },
+        { feld: 'rettungsmittel', typ: 'text', einheit: '', beschreibung: 'Bezeichnung, eingefroren beim Anlegen', get: function (c) { return orEmpty(c.d.vehicle); } },
         { feld: 'art', typ: 'text', einheit: '', beschreibung: 'luft | boden | (leer = ohne Zuordnung)', get: function (c) { return ART_TEXT(c.d.kind); } },
-        { feld: 'standort', typ: 'text', einheit: '', beschreibung: 'Standort, eingefroren beim Anlegen (E8)', get: function (c) { return orEmpty(c.d.base); } },
+        { feld: 'standort', typ: 'text', einheit: '', beschreibung: 'Standort, eingefroren beim Anlegen', get: function (c) { return orEmpty(c.d.base); } },
         { feld: 'faehigkeiten', typ: 'text', einheit: '', beschreibung: 'eingefrorene Fähigkeiten, mit Komma getrennt: winch, bergwacht', get: function (c) { return (c.d.capabilities || []).join(', '); } }
     ]
         .concat(crewSpalten('crew_', 'Besatzung', function (c, r) {
@@ -990,8 +990,8 @@
            `rettungsmittel` bleibt der volle Name: Wer die Datei
            auswertet, kennt die Abkürzung des Hauses nicht. Die Spalte macht den
            Export vollständig, sie ersetzt nichts. */
-        { feld: 'typ', typ: 'text', einheit: '', beschreibung: 'Typ des Rettungsmittels, eingefroren beim Anlegen (E8): standard | bergwacht | veranstaltung | sonstiges; leer = ohne Rettungsmittel', get: function (c) { return orEmpty(c.d.vehicle_typ); } },
-        { feld: 'rettungsmittel_kurz', typ: 'text', einheit: '', beschreibung: 'Kurzname des Rettungsmittels, eingefroren beim Anlegen (E8); leer = keiner gesetzt. Die volle Bezeichnung steht in `rettungsmittel`', get: function (c) { return orEmpty(c.d.vehicle_kurz); } }
+        { feld: 'typ', typ: 'text', einheit: '', beschreibung: 'Typ des Rettungsmittels, eingefroren beim Anlegen: standard | bergwacht | veranstaltung | sonstiges; leer = ohne Rettungsmittel', get: function (c) { return orEmpty(c.d.vehicle_typ); } },
+        { feld: 'rettungsmittel_kurz', typ: 'text', einheit: '', beschreibung: 'Kurzname des Rettungsmittels, eingefroren beim Anlegen; leer = keiner gesetzt. Die volle Bezeichnung steht in `rettungsmittel`', get: function (c) { return orEmpty(c.d.vehicle_kurz); } }
     ]);
 
     var FIELD_DEFS_RUHEZEITEN = [

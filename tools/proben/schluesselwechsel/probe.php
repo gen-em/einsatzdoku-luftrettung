@@ -688,7 +688,7 @@ try {
     @mkdir(protokoll_archiv_wurzel(), 0770, true);
     $archivTeil = str_repeat("{\"art\":\"probe\"}\n", 300);
     /* `zeilen` und `gekuerzt` LEER UND ALS OBJEKT, wie der Archivjob
-     * sie schreibt (Backup-Format 7.1), auch nach dem Umhüllen, nicht
+     * sie schreibt (Backup-Format 7.3), auch nach dem Umhüllen, nicht
      * als `[]`. */
     $manifestA = ['format' => 'nadoku-protokollarchiv', 'fassung' => 1, 'von' => $archivVon,
                   'bis' => $archivVon, 'kennung' => $Akenn, 'teile' => ['probe.jsonl'],

@@ -190,31 +190,10 @@
       "begruendung": "Der Garmin-Zusatz in Klammern: In plattformuebergreifenden Texten heisst es „Einstellungen der Uhr-App\", und dahinter steht, wo das auf der derzeitigen Plattform zu finden ist (E-P2-15). Ohne den Zusatz waere die Anweisung nicht ausfuehrbar."
     },
     {
-      "id": "readme-schnellstart-uhr",
-      "datei": "README.md",
-      "von": "\\*\\*Uhr \\(Garmin, Connect IQ\\):",
-      "bis": "Tastenwege je Uhr in 2\\.0",
-      "klasse": "G",
-      "begruendung": "Der Bauabschnitt des Schnellstarts beschreibt das Connect-IQ-Projekt: SDK, Bauziele fenix6pro/fr945/venu3s, der Pfad GARMIN/Apps/ auf dem Geraet. Das ist plattformspezifisch und wird ausdruecklich als solches eingeleitet (E-P2-15). Der Kopplungsteil darin ist geraetefrei formuliert."
-    },
-    {
-      "id": "plattform-ersteinfuehrung",
-      "zeile": "derzeit (für )?Garmin|Forerunner 945, Venu 3s|gebaut und geprüft an Fenix 6 Pro|Garmin-Uhren — rund hundert Modelle",
-      "klasse": "G",
-      "begruendung": "Ersteinfuehrung der Plattform: „eine Uhr-App (derzeit für Garmin-Uhren: Fenix 6 Pro, Forerunner 945, Venu 3s)\" im README und im Handbuch, „Uhr-App (derzeit Garmin, Monkey C)\" im Architekturbild der Technik-Doku. Genau diese Form sieht E-P2-15 vor — sie nennt die Plattform als die derzeitige, nicht als die einzig moegliche. Seit R17-27 (F-R17-59) nennen README und Handbuch dazu, dass das Manifest rund hundert Modelle traegt und die drei die gebauten und geprueften sind — die Zeile bricht dabei anders um, daher die zwei weiteren Muster."
-    },
-    {
       "id": "fahrzeugtypen",
       "zeile": "RTH, NEF, NAW|RTW, NEF, RTH|RTH, NEF oder",
       "klasse": "F",
       "begruendung": "RTH neben NEF, NAW und RTW: Fahrzeugtypen, nebeneinander genannt (E-P2-14). RTH bezeichnet Luftfahrt und bleibt."
-    },
-    {
-      "id": "rollenkatalog-tabelle",
-      "datei": "docs/Export-Format.md",
-      "zeile": "^\\| (Pilot 1|Pilot 2|HEMS-TC|Flugretter) \\|",
-      "klasse": "F",
-      "begruendung": "Der Rollenkatalog in Abschnitt 3.8: Beschriftung (Fachrolle, F) neben Rollencode und Spaltennamen (D). Beides bleibt."
     },
     {
       "id": "excel-spaltentabelle",
@@ -242,27 +221,11 @@
       ]
     },
     {
-      "id": "umbenennungstabelle",
+      "id": "aeltere-spaltennamen",
       "datei": "docs/Export-Format.md",
-      "von": "Was seit Web 6\\.0\\.0 neu oder anders heißt",
-      "bis": "^\\*\\*Die beiden Phasenspalten",
       "klasse": "C",
-      "begruendung": "Die Tabelle sagt Zeile fuer Zeile, welcher alte Name durch welchen neuen ersetzt wurde. Ohne die alten Namen erklaert sie nichts mehr (E-P2-10)."
-    },
-    {
-      "id": "dateiname-umbenannt",
-      "datei": "docs/Export-Format.md",
-      "von": "Auch der Dateiname hat sich geändert",
-      "bis": "luftrettungsdokumentation_",
-      "klasse": "C",
-      "begruendung": "Nennt den alten Dateipraefix ausdruecklich als den alten. Wer eine Datei von 2025 vor sich hat, findet hier, warum sie anders heisst."
-    },
-    {
-      "id": "sicherung-version6",
-      "datei": "docs/Backup-Format.md",
-      "zeile": "Version 6 \\(seit Web 6\\.0\\.0\\)",
-      "klasse": "C",
-      "begruendung": "Die Versionsgeschichte des Backup-Formats: „Version 6 war der Umbau auf Diensttage: Der Flugtag ist …\". Historische Erklaerung, kein heutiger Wortlaut."
+      "begruendung": "Der Satz nennt Spaltennamen aus aelteren Dateien, die der Import weiter versteht. Ohne die alten Namen sagt er nichts.",
+      "zeile": "Ältere Namen wie `flugtag`"
     },
     {
       "id": "rollenbeschriftung-hems-tc",
@@ -374,7 +337,7 @@
     {
       "id": "design-produktmarke-streifen",
       "datei": "docs/Design.md",
-      "zeile": "Beim Hubschrauber läuft ein blauer Streifen",
+      "zeile": "Beim Hubschrauber läuft ein blauer",
       "klasse": "Homonym",
       "begruendung": "Die Produktmarke NAdoku hat zwei gleichrangige Zeichen, Hubschrauber und NEF (E-P3-20, E-MA-05). Der Satz beschreibt das BILD, nicht die Einsatzart."
     },
@@ -621,7 +584,7 @@
         "hausform-rollen-maennlich",
         "hausform-rollen-weiblich"
       ],
-      "zeile": "expectedHeaders|exportOrder|reviewColumns|columns:|'Pilot':|^\\s*'[^']+'(, *'[^']+')+\\],?\\s*$|'Pilot 1', 'Einsatznummer'|Transport, Winde, HEMS, Pilot, Einsatz-Nr|`HEMS` und `Pilot` als|auch `HEMS` und `Pilot`",
+      "zeile": "expectedHeaders|exportOrder|reviewColumns|columns:|'Pilot':|^\\s*'[^']+'(, *'[^']+')+\\],?\\s*$|'Pilot 1', 'Einsatznummer'|Transport, Winde, HEMS, Pilot, Einsatz-Nr|`HEMS` und `Pilot`",
       "begruendung": "E-PK-39: SPALTENNAMEN EINER FREMDEN DATEI. Das Importprofil „GuteSeele\" gleicht seine Spalten gegen die Kopfzeile einer Excel-Datei ab, die nicht aus diesem Haus kommt. Wird „Pilot\" hier zu „PilotIn\", findet der Import die Spalte nicht mehr -- und zwar still, weil eine fehlende Spalte leer bleibt statt zu scheitern. Dieselbe Ueberlegung wie beim `exportTitle` (Auftraggeber 23.09.2026): Was gegen etwas ausserhalb des Hauses passen muss, folgt dessen Wortlaut, nicht unserem. ERWEITERT: Die Listen sind MEHRZEILIG -- `expectedHeaders` steht in Zeile 111, der Treffer `'Pilot'` in Zeile 113. Eine Ausnahme, die nur die erste Zeile kennt, laesst die Fortsetzung durch. Deshalb faengt das Muster zusaetzlich jede Zeile, die NUR aus Zeichenketten und Kommata besteht -- die Form einer Spaltenliste. Dazu drei Stellen in `docs/Export-Format.md` (680, 684, 692), die die Spaltenfolge des GuteSeele-Layouts AUFZAEHLEN. Sie beschreiben die fremde Kopfzeile; gegendert wuerden sie etwas anderes beschreiben, als in der Datei steht."
     },
     {
@@ -632,7 +595,7 @@
         "hausform-rollen-weiblich"
       ],
       "datei": "docs/Export-Format.md",
-      "zeile": "^\\| *[0-9]+ *\\| *(Pilot|Flugretter|Fahrer|Praktikant)|^\\| *(Pilot|Flugretter|Fahrer|Praktikant)[^|]*\\| *`",
+      "zeile": "^\\|.*\\| *(Pilot|Flugretter|Fahrer|Praktikant)|^Die Kennungen sind `p1`|^\\(Praktikant\\) und `other`",
       "begruendung": "E-PK-39, zweiter Teil: DIE SPALTENUEBERSCHRIFTEN DER EIGENEN AUSGABE. Sie stehen so in jeder CSV- und Excel-Datei, die diese Anwendung erzeugt, und gehen mit ihr aus dem Haus -- an Verwaltungen, an Kooperationspartner, in Jahreslisten, die jemand fortschreibt. Der Auftraggeber hat denselben Fall beim `exportTitle` entschieden: stehen lassen. Diese Tabelle DOKUMENTIERT die Ueberschriften; sie zu gendern, ohne die Ausgabe zu aendern, waere eine falsche Dokumentation, und beides zu aendern waere die Entscheidung, die dort anders gefallen ist."
     },
     {
@@ -693,18 +656,6 @@
       ],
       "zeile": "exportTitle|Titelzeile in F1|Jahresliste \"Einsatzdokumentation",
       "begruendung": "Vom Auftraggeber entschieden am 23.09.2026: stehen lassen. Der Wert wird NIE verglichen, sondern in Zelle F1 der exportierten Excel-Datei geschrieben (`export.js` 496) -- er ist der Kopf eines Dokuments, das die Betreiberin aus dem Haus gibt, und das Profil heisst gerade deshalb so, weil es dieses eine Layout bedient. PREIS, benannt: Das oeffentliche Repositorium nennt die reale Kennung an dieser einen Stelle weiter. Der saubere Weg waere ein Wert in den Einstellungen -- das ist eine neue Funktion mit Feld, Migration und Handbuchabschnitt und gehoert in ein eigenes Paket. GILT FUER BEIDE STELLEN: den Wert in `import_profiles.js` und die Zeile in `docs/Export-Format.md`, die BESCHREIBT, was in Zelle F1 steht. Eine Doku, die einen anderen Titel nennt als die Datei traegt, ist falsch -- deshalb haengen die beiden zusammen und stehen unter derselben Ausnahme. SEIT R4-07 AUCH DER KOMMENTAR UEBER DEM PROFIL (`// Jahresliste \"Einsatzdokumentation ...\"` in `import_profiles.js`): Die Klasse `namen` liest seither Kommentare (E-R4-19), und dieser benennt dasselbe Fremdformat -- eine dritte Stelle derselben Sache, keine neue."
-    },
-    {
-      "id": "wortnennung-hausform",
-      "klasse": "Homonym",
-      "muster": [
-        "hausform-maennlich",
-        "hausform-weiblich",
-        "hausform-rollen-maennlich",
-        "hausform-rollen-weiblich"
-      ],
-      "zeile": "`Betreiber` \\+ `In`|`BetreiberIn`|`Betreiberin`|`betreiberin`|`\\$nutzer`",
-      "begruendung": "EIN WORT, DAS ALS WORT GENANNT WIRD (E-PK-37, vom Auftraggeber bestaetigt). `docs/Pruefablauf.md` 6.6 erklaert, warum `BetreiberIn` als `Betreiber`+`In` durch ein Muster ohne `gross` rutscht. Wird diese Stelle gegendert, sagt der Satz etwas anderes als das, was er beschreibt -- und die Erklaerung wird unlesbar. Dasselbe gilt ueberall, wo ein Text die GEFUNDENE Form aufzaehlt."
     },
     {
       "id": "spur-fachdokument-bedrohungsmodell",
@@ -827,17 +778,6 @@
       "begruendung": "Nutzungsbedingungen 4.4: der Satz von der Rekonstruierbarkeit, seit S11 falsch (F-R17-60). Bis zur Rechtstext-Runde vor dem v1.0-Tag (Backlog Nr. 400, E-R17-29): Die Betreiberin berichtigt AVV und Nutzungsbedingungen selbst, beide sind auf Produktiv eingespielt, und eine neue Fassung sperrt den Login bis zur Annahme. Sobald der Satz berichtigt ist, greift diese Regel nicht mehr und die Probe wird rot — dann wird sie gestrichen."
     },
     {
-      "id": "zusage-export-altbestand-weg",
-      "bereich": "c",
-      "datei": "docs/Export-Format.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "weil es den Altbestand im Klartext",
-      "klasse": "C",
-      "begruendung": "Export-Format, Tabelle der Inhalte: „seit Web 23 sind das alle, weil es den Altbestand im Klartext nicht mehr gibt“ — eine Verneinung mit Versionsangabe."
-    },
-    {
       "id": "zusage-modell-lage-m-bis-uhr4",
       "bereich": "c",
       "datei": "docs/Bedrohungsmodell.md",
@@ -899,7 +839,7 @@
       "muster": [
         "zusage-klartext"
       ],
-      "zeile": "Ein Spurteil im Klartext, seit Nutzlast 13",
+      "zeile": "Ein Eintragsteil und ein Spurteil im Klartext",
       "klasse": "Homonym",
       "begruendung": "Backup-Format: die Innenform eines Teils VOR dem Versiegeln — „im Klartext“ heißt hier „unversiegelt dargestellt“; die Datei trägt den Teil verschlüsselt."
     },
@@ -946,6 +886,13 @@
       "zeile": "lesbar sind sie nur mit dem",
       "klasse": "Homonym",
       "begruendung": "Die Abschlussmeldung des Rückwegs (`rwText`): Einsätze, deren Orte und Reanimation verschlossen mitkamen, sind „lesbar nur mit dem Schlüsselpaar des Kontos, aus dem die Sicherung stammt“ — „lesbar“ heißt hier „mit dem Schlüssel zu öffnen“, das Gegenteil von Klartext. Die Meldung ist eine verkettete JavaScript-Zeichenkette über drei Zeilen; die Sicht `satz` fügt sie seit der Gegenprüfung von R17-18 zusammen."
+    },
+    {
+      "id": "plattform-ersteinfuehrung",
+      "datei": "README.md",
+      "zeile": "Uhr-App für Garmin",
+      "klasse": "G",
+      "begruendung": "Ersteinführung: Der erste Absatz des README nennt die zwei Plattformen, für die es Uhr-Apps gibt."
     }
   ]
 }

@@ -1254,7 +1254,7 @@ im selben Behälter wie das Gesicherte ist keines.
 - **Die Speichergrenze** wird vor dem Bau geprüft und lehnt ab. Verdrängt wird nie still.
 - **Verdrängung** (`edbak_verdraengen()`) läuft nach jedem Sichern nach Anzahl, nicht nach Alter. Das jüngste und ein
   freigegebenes Paket bleiben immer.
-- **„Alle sichern"** arbeitet 20 Sekunden je Anfrage, das älteste Konto zuerst, und der Job `adminbackup` macht weiter. Der
+- **„Alle sichern"** arbeitet 20 Sekunden je Anfrage, in der Reihenfolge der Kontonummern, und der Job `adminbackup` macht weiter. Der
   Auftrag in `app_state` ist ein Zeiger, keine Liste. Der Rahmen misst auch den Speicher (`jobs_speicher_knapp()`).
 - **Das Demo-Konto ist ausgenommen.** Jede neue Abfrage über Konten mit Backups nimmt `edbak_ohne_demo_sql()`.
 - Die Liste der NutzerInnen liest den Stand mit einem Verzeichnisdurchlauf (`edbak_staende()`) und sucht, filtert und
