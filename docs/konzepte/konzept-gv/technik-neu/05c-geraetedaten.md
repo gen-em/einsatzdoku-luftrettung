@@ -49,3 +49,10 @@ eine Fassung verlangt wird, steht im Skript und kommt nicht vom Server.
 **Der Vergleichswert der Kopplung** schließt die Lücke, dass der öffentliche Schlüssel vom Server kommt. Das Gerät schickt beim
 `start` seinen Schlüssel und eine Zusage; erst danach zieht der Browser seine Zufallszahl. Beide rechnen sechs Ziffern, und
 ein Mensch vergleicht sie. Abgeschlossen wird, wenn beide Seiten zugestimmt haben; „Wert ist anders" bricht ab.
+
+- **Das Gerätebuch** führt der Browser. Er trägt ein Gerät ein, **bevor** er „Wert stimmt" an den Server meldet; erst dann
+  nimmt der Eingang dessen Hüllen an. Geht das Buch nicht auf, holt er nichts vom Server, sondern legt die eigene Fassung
+  zurück oder beginnt ein leeres und bittet, die Geräte neu zu verbinden.
+- **Eine Lücke in der Spur braucht einen Vermerk im Standbuch.** Schneiden, Löschen und Einspielen tragen ihn ein, sonst gilt die
+  Spur als beschädigt. Ein Vermerk erklärt eine Lücke, er blendet nichts aus.
+- Viele Hüllen auf einmal (Export, Backup) öffnet `EdOrtsdaten.fuerViele()`; das Standbuch schreibt dabei gesammelt.

@@ -56,3 +56,28 @@ erlaubt, auf jeder Seite einen 500er.
 
 **Ob gesperrt ist, zeigt nur ein 403.** Ein 404 heißt „gibt es nicht" und sagt über die Sperre nichts. Die
 Integritätswache fragt so täglich Produktiv, Stufe 2 Staging.
+
+### Kopfzeilen und CSP {#kopfzeilen}
+
+`kopfzeilen_lib.php` setzt sie, nicht der Webserver; so gelten sie auch ohne Apache. `.htaccess` ergänzt nur
+(`setifempty`) für Dateien, die nicht durch PHP gehen. Seiten bekommen die CSP mit Nonce, JSON-Antworten nur `nosniff`,
+`Referrer-Policy` und HSTS.
+
+Die Richtlinie beginnt bei `default-src 'none'`. Jedes eigene `<script>` in einer Seite braucht `kopf_nonce_attr()`; ohne
+ihn ist die Seite still lahm. Drei Lockerungen mit Grund:
+
+- `style-src-attr 'unsafe-inline'`: Leaflet und Zeilenvorlagen setzen Stilattribute; ein Skript führt das nicht aus.
+- `img-src data:`: Leaflet tauscht weggeräumte Kacheln gegen ein eingebautes Bild.
+- `connect-src` nennt die Adresssuche, solange sie an ist.
+
+**Scharf oder nur meldend** schaltet Betrieb → Servereinstellungen. `api/csp_bericht.php` nimmt Meldungen ohne Anmeldung an,
+denn ein Verstoß auf der Anmeldeseite zählt am meisten. Gleiche Meldungen werden eine Zeile; IP, Konto und Abfrageteil der
+Adresse werden nicht gespeichert. `report-to` steht nur mit vollständiger HTTPS-Adresse, sonst verwirft Chromium die
+Berichte.
+
+**HSTS** ist einstellbar (aus, 1 Tag, 7 Tage, 1 Jahr; Vorgabe 1 Tag). Eine zu lange Bindung an einen Namen lässt sich nicht
+zurücknehmen.
+
+**Die Adresse des Gegenübers** liefert `netz_client_ip()`. `X-Forwarded-For` gilt nur, wenn `REMOTE_ADDR` in
+`netz.vertrauenswuerdige_proxys` steht, und dann der **letzte** Eintrag, weil den ersten jeder selbst schreiben kann. Ohne
+diese Angabe zählt der Ratenschutz hinter einem Proxy alle als eine Person.

@@ -45,3 +45,43 @@
 4.40	kontopaar	gekürzt; dazu geraetehuelle, wartungslauf; Einmalwerkzeug und Aufräumauslieferung gestrichen (abgeschlossen)
 4.41	farben	gekürzt
 4.42	bindung	gekürzt; Anhebelauf, Übernahme und Stichtag gestrichen (entfallen)
+5	uhr	gekürzt: je Datei die Aufgabe, Fassungsgeschichte gestrichen
+5.1	uhr-tasten	gekürzt
+5.2	uhr-rea	gekürzt
+5.3	uhr-profile	gekürzt
+5.4	uhr-senden	gekürzt
+5.5	uhr-profile	gekürzt
+5.6	uhr-pruefstand	gekürzt
+6	android	gekürzt
+6.1	android	gekürzt
+6.2	wear	gekürzt
+6.3	ortung	gekürzt
+6.4	android-senden	gekürzt
+6.5	android-senden	gekürzt
+6.6	android-senden	gekürzt
+6.7	android-pruefen	gekürzt
+7	plattform	gekürzt
+7.1	plattform	gekürzt
+7.2	plattform	gekürzt
+7.3	sitzungsablage	gekürzt
+7.4	plattform	gekürzt
+7.5	plattform	gekürzt
+7.6	plattform	gekürzt
+7.7	plattform	gekürzt
+8	kopfzeilen	gekürzt
+8.1	kopfzeilen	gekürzt; Sitzungsstart unter sitzung
+8.2	kopfzeilen	gekürzt
+8.3	kopfzeilen	gekürzt
+8.4	kopfzeilen	gekürzt
+8.5	kopfzeilen	gekürzt
+8.6	csrf	gekürzt
+8.7	kopfzeilen	gestrichen: steht in tools/quelltext/LIESMICH.md
+9	name	gekürzt
+9.1	name	gekürzt
+9.2	name	gekürzt
+9.3	name	gekürzt
+9.4	name	gekürzt
+9.5	name	gekürzt
+9.6	name	gekürzt
+9.7	name	gekürzt
+9.8	name	gekürzt
