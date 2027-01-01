@@ -62,7 +62,7 @@
 #
 # AUFRUF   bash tools/uhr-pruefstand/rundlauf/rundlauf.sh [--nachholen|--schrumpfen|--reaktivieren|--neukoppeln|--fremdkonto] [geraet]
 #          (Vorgabe fenix6pro; braucht `pruefstand.sh aufbau` und die oertliche
-#          Anlage mit eigener CA, docs/Technik.md 5.6)
+#          Anlage mit eigener CA, docs/Technik.md 14.5)
 #
 # DER DEMO-RESET wird fuer die Dauer des Laufs aufgeschoben (Marke auf jetzt,
 # danach zurueck) — am 17.10.2026 hat er mitten im ersten Versuch das eben

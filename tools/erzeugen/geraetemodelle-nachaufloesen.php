@@ -44,7 +44,7 @@ declare(strict_types=1);
  * BRAUCHT SHELL-ZUGRIFF. Auf einem Webspace ohne SSH gibt es diesen Weg
  * nicht; dort holen die betroffenen Geräte ihre Angabe bei der nächsten
  * Kopplung nach. Das ist eine Grenze und keine Ausrede — sie steht deshalb
- * auch in `LIESMICH.md` und in `docs/Technik.md`, Abschnitt 13.
+ * auch in `LIESMICH.md` und in `docs/Technik.md`, Abschnitt 17.4.
  */
 
 if (PHP_SAPI !== 'cli') {

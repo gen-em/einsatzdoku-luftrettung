@@ -25,4 +25,4 @@ declare(strict_types=1);
  * ebenso (android/version.properties) — deshalb im Changelog die Praefixe
  * "Web", "Uhr" und "Android".
  */
-const WEB_VERSION = '28.4.1';
+const WEB_VERSION = '28.4.2';

@@ -10,7 +10,7 @@ declare(strict_types=1);
  * und keine Prüfung fragte je eine Seite mit einer ANDEREN Rolle als der
  * BetreiberIn ab.
  *
- * DIE MATRIX STEHT NICHT HIER, SONDERN IN `docs/Technik.md` 4.37, zwischen
+ * DIE MATRIX STEHT NICHT HIER, SONDERN IN `docs/Technik.md` 4.11, zwischen
  * `<!-- rollenprobe:anfang -->` und `<!-- rollenprobe:ende -->`. Die Probe
  * liest sie von dort. Zwei Listen derselben Sache — eine im Dokument, eine im
  * Werkzeug — laufen auseinander, sobald jemand eine Zeile an einer Stelle
@@ -375,7 +375,7 @@ function messen(string $aufruf, array $konto): string
 }
 
 echo "Rollenprobe gegen $basis — " . count($zeilen) . ' Handlungen × ' . count($rollen)
-   . ' Rollen aus docs/Technik.md 4.37' . "\n";
+   . ' Rollen aus docs/Technik.md 4.11' . "\n";
 foreach ($zeilen as $z) {
     foreach ($rollen as $rolle) {
         $soll = $z[$rolle];

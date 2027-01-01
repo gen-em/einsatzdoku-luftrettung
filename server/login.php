@@ -819,7 +819,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
              * `login` zaehlt NUR das Konto. Zaehlte der Topf BEIDE Merkmale,
              * sperrten zehn Fehlversuche an zehn verschiedenen Konten den
              * ganzen Anschluss, lange bevor `login_ip` mit seinen 50 je griffe.
-             * 10 je Konto, 50 je Adresse steht in Technik.md 10.2. */
+             * 10 je Konto, 50 je Adresse steht in Technik.md 12.6. */
             rate_misserfolg('login', null, rate_nur_konto($email));
             rate_misserfolg('login_ip', null);
             rate_global_misserfolg();

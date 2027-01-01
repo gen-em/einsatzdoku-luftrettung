@@ -28,7 +28,7 @@ nimmt sie unverschlüsselt gar nicht an. Ein verschlüsseltes **Backup**
 > angenommen hat; den Schlüssel, mit dem sie verschließen, bekommen sie ohne
 > zweiten Kanal vom Server; und Adresssuche und Karte fragen fremde Dienste.
 > Wer eine Installation betreibt, behandelt den Datenbankzugang entsprechend;
-> Einzelheiten in `docs/Technik.md` 4.14 und im Bedrohungsmodell
+> Einzelheiten in `docs/Technik.md` 5.5 und im Bedrohungsmodell
 > (`docs/Bedrohungsmodell.md`).
 
 Zum Ausprobieren gibt es ein **Demo-Konto** mit erfundenen Daten
@@ -36,7 +36,7 @@ Zum Ausprobieren gibt es ein **Demo-Konto** mit erfundenen Daten
 Änderung selbst zurücksetzt. Es ist die **einzige** Stelle, an der die
 Ende-zu-Ende-Verschlüsselung bewusst ausgesetzt ist — sein Schlüsselmaterial
 liegt auf dem Server, damit die Rücksetzung funktioniert. Näheres im Handbuch
-(Abschnitt 3.2) und in `docs/Technik.md` 4.21.
+(Abschnitt 3.2) und in `docs/Technik.md` 4.5.
 
 **Einen Demo-Knopf auf der Anmeldeseite gibt es bewusst nicht** — die
 Zugangsdaten stehen hier und im Handbuch, und das genügt. Eine BetreiberIn
@@ -61,7 +61,6 @@ wird nur der Weg hinein.
 | [`docs/Installation.md`](docs/Installation.md) | eine eigene Anlage aufsetzen und aktualisieren, Uhr und App dazu, eigene Auslieferung |
 | [`docs/Betreiberhandbuch.md`](docs/Betreiberhandbuch.md) | Verwaltung und Betrieb einer Installation: Konten, Backups, Updates, Notfälle |
 | [`docs/Technik.md`](docs/Technik.md) | Architektur, Datenmodell, Abläufe, Build, Deployment |
-| [`docs/Technik-Gliederung-alt-neu.md`](docs/Technik-Gliederung-alt-neu.md) | eingefroren: die Abschnittsnummern von `Technik.md` bis R17-27 und ihre neuen — für Kommentare, Konzepte und Changelog |
 | [`docs/Bedrohungsmodell.md`](docs/Bedrohungsmodell.md) | Was die Anwendung schützt, gegen wen, womit — und wo die Grenzen liegen; die Referenz für Review, S11 und die Rechtstexte |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Änderungshistorie |
 | [`docs/JSON-Vertrag.md`](docs/JSON-Vertrag.md) | Schnittstelle Uhr/Fremdquellen → Server |

@@ -14,6 +14,20 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.4.2] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-13.
+
+### Geändert
+
+- **Web — die technische Dokumentation ist neu geschrieben.** Sie war auf über
+  15 000 Zeilen gewachsen und hielt zu jeder Stelle fest, was dort früher
+  galt; wer etwas ändern wollte, fand die geltende Regel zwischen den
+  überholten. Jetzt steht in 17 Kapiteln, wie die Anwendung gebaut ist und was
+  ohne die jeweilige Stelle bräche, und alle Verweise aus Code und Werkzeugen
+  nennen die neuen Nummern. Fehlt die `config.php`, verweist die Meldung auf
+  die Installationsanleitung.
+
 ## [Web 28.4.1] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-11.

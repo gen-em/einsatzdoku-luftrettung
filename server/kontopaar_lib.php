@@ -32,7 +32,7 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * öffentlichen ab und meldet eine Abweichung (`kontopaar.js`).
  *
  * WARUM AM INHALTSSCHLÜSSEL UND NICHT AM SERVER-ANTEIL — wie `rw_privat`
- * (`docs/Technik.md` 4.38): Der Wiederherstellungsschlüssel muss das Paar
+ * (`docs/Technik.md` 4.13): Der Wiederherstellungsschlüssel muss das Paar
  * allein öffnen. Ginge der Anteil verloren, wären sonst mit dem Paar alle
  * Ortsdaten des Kontos verloren.
  *

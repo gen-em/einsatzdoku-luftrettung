@@ -983,7 +983,7 @@ function status_erhebung(): array
      *
      * MUSS-ABWEICHUNG IST ROT, EMPFOHLEN-ABWEICHUNG IST EIN HINWEIS. „Kein
      * Hinweis faerbt die Ampel" (Vorbereitung, Abschnitt 2): Die Ampel bleibt
-     * den Zustaenden vorbehalten, die Technik.md 4.26 nennt. Ein
+     * den Zustaenden vorbehalten, die Technik.md 10.5 nennt. Ein
      * abgeschalteter OPcache ist kein Betriebsproblem, und eine Zahl im
      * Menuepunkt, die davon kaeme, schickte jemanden auf die Suche nach einem
      * Fehler, den es nicht gibt. Deshalb steht bei Empfohlen `neutral`.

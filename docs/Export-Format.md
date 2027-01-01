@@ -383,7 +383,7 @@ verworfen — maßgeblich ist `typ`.
 
   > **Warum das ausdrücklich dasteht.** Seit Web 20.8.0 hängt der Name dieser
   > Anlage an einer Einstellung (`instanz_kurz()`, siehe `docs/Technik.md`
-  > 9) und lässt sich umbenennen. **Dieses Feld ist davon ausgenommen**, und
+  > 13.2) und lässt sich umbenennen. **Dieses Feld ist davon ausgenommen**, und
   > zwar nach dem Format selbst: GPX 1.1 beschreibt `creator` als *„the name
   > and URL of the software that created your GPX document"* — es benennt das
   > **erzeugende Programm**. Wer die Anwendung aufsetzt, hat sie nicht

@@ -26,7 +26,7 @@ Daneben, je mit Anleitung: `netzprobe/`, `eingabe-probe/`, `krypto-probe/`,
 
 ## Was es braucht
 
-`CIQ_GERAETE_URL` mit `devices.tar` und `fonts.tar` (`docs/Technik.md` 5.6),
+`CIQ_GERAETE_URL` mit `devices.tar` und `fonts.tar` (`docs/Technik.md` 14.5),
 geprüft gegen `geraetedateien.sha256` (neu gepackt → Summe im selben Commit;
 Pflicht mit `CIQ_SUMMEN_PFLICHT=1`); SDK nur mit `SDK_SHA256`; Stufe II `Xvfb`.
 

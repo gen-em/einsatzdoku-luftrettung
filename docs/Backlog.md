@@ -112,7 +112,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Der Ausweg ist **nicht** eine Merkliste in der Datenbank — die behauptet
      „schon versandt" auch dann noch, wenn die Datei am Ziel gelöscht oder das
      Ziel neu aufgesetzt wurde, und diese Art Lüge fällt erst auf, wenn man das
-     Backup braucht (Begründung in Technik 4.9). Denkbar ist stattdessen,
+     Backup braucht (Begründung in Technik 9.4). Denkbar ist stattdessen,
      die Liste je Ziel **einmal rekursiv** zu holen, wo das Protokoll es
      hergibt, und nur bei Zweifel nachzufragen. Erst messen, dann bauen.
 
@@ -237,7 +237,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Erledigt (Web 20.22.0, AP3): Liste (8 883 Domains) und das Werkzeug
      (seit PK-04 `tools/erzeugen/wegwerfdomains.py`), das beide Richtungen
      misst und nicht schreibt, wenn eine echte Domain getroffen wird; die
-     Zeile im Auslieferungs-Runbook (`Technik.md` 13).
+     Zeile im Auslieferungs-Runbook (`Technik.md` 17.4).
      Offen: der Stand der Liste — Datum und Zahl — in Betrieb → Status nach
      dem Vorbild der Zeile Gerätemodelle (`status_lib.php`), damit eine
      veraltete Liste sichtbar ist statt still; und die Zahl steht doppelt
@@ -285,7 +285,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      was die Betreiberin tut — Migrationen zurücksetzen oder zweite Anlage,
      anmelden, `update.php`, wieder anmelden — vor dem Kreislauftest, dessen
      Meldung („Anmeldung gescheitert: unbekannt") das Schema nicht nennt.
-     Kette II fuhr den Weg von Hand (`Technik.md` 12); das Prüfmittel
+     Kette II fuhr den Weg von Hand (`Technik.md` 16); das Prüfmittel
      fehlt, sein Platz steht seit PK-06 als Kommentar am Ende von `stufe2`.
      Werdegang bis 26.09.2026: `docs/Backlog.md@f5bddc2`, Nr. 234.
 
@@ -359,7 +359,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Speicherplatz auf einer konkreten Anlage; eine höhere Vorgabe änderte
      sie für jede Installation mit. Die Laufzusammenfassung nennt den
      Dateinamen und sagt, dass er verdrängt wird; das Runbook
-     (`Technik.md` 12.12, Schritt 2) ebenso.
+     (`Technik.md` 16.9, Schritt 2) ebenso.
      Vorschlag an die Betreiberin (Prüfpunkt 28, vor M2): Aufbewahrung auf
      Staging auf 5 setzen; wie viele Tags man rückwirkend reparieren können
      will, weiß nur sie.
@@ -605,7 +605,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Verweis „Grenze 2" in 0 (d) (die Grenze ist mit Web 23 gefallen).
      *Preis:* AVV und Nutzungsbedingungen sind auf Produktiv eingespielt;
      eine neue Fassung sperrt den Login bis zur Annahme (`Technik.md`
-     4.31) — vorher die Ankündigung setzen.
+     4.8) — vorher die Ankündigung setzen.
      *Abnahme:* die neun Ausnahmen der Klasse `Bestand` in
      `textprobe-ausnahmen.json` (`avv-…`, `nb-…`) greifen nicht mehr und
      sind gestrichen, die Textprobe ist grün; P-R17-13 auf Produktiv.

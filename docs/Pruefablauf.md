@@ -270,7 +270,7 @@ laufen je Engine einmal** (Grundsatz 8, R87); der Schritt holt alle drei
 samt Bibliotheken mit `playwright install --with-deps`, **in der Fassung
 des Prüfstands**: Sie steht einmal, in `PW_FASSUNG` von
 `tools/sandbox/aufbauen.sh`, und der Schritt liest sie dort (seit Nr. 393,
-`docs/Technik.md` 12.2). Installiert wird sie aus der Sperrdatei
+`docs/Technik.md` 16.4). Installiert wird sie aus der Sperrdatei
 `tools/kette/stufe2-npm/package-lock.json` mit `npm ci`; nennt die eine
 andere Fassung, ist der Schritt rot (R17-19, F-R17-20). Der Job läuft auf
 `ubuntu-26.04` wie alle.
@@ -318,7 +318,7 @@ jede Mail an eine erfundene Adresse stand als Störung im Reiter System.
 ### 2.5 Station E — Produktiv
 
 Beim Tag `web-vX.Y.Z`, nach der Pflichtfreigabe durch die BetreiberIn und
-nach dem Backup-Tor. Der Ablauf steht in `Technik.md` 12; PK ändert ihn
+nach dem Backup-Tor. Der Ablauf steht in `Technik.md` 16; PK ändert ihn
 nicht. Dazu gehören der Zeiger-Zweig `produktion` und die Integritätswache,
 die gegen ihn vergleicht.
 
@@ -330,7 +330,7 @@ dem die Uhr keine Zugangsdaten kennt (`CLAUDE.md` 4): Ein Schlüssel, dessen
 Verlust jede spätere Fassung zu einer anderen Anwendung macht, gehört nicht
 dorthin, wo bei jedem Bau fremder Code mitläuft. **Gebaut mit PK-08**
 (Jobs `android` und `uhr`, `tools/kette/appbau.sh` und `apkablage.py`,
-`Technik.md` 4.13). **Was die Kette dort prüft:** seit R17-19 zuerst das
+`Technik.md` 8.3). **Was die Kette dort prüft:** seit R17-19 zuerst das
 App-Tor (grüner Job `Stufe 1` auf demselben Baum, bei einem Tag der Commit
 auf `main`, F-R17-17), dann Tag gegen Fassung, den Bau in einem Job ohne
 Geheimnisse und mit Gradle-Verifikation (F-R17-03, -20), das Zertifikat
@@ -1025,7 +1025,7 @@ Auslieferung prüft die Gerätedateien der Uhr-Plattform vor dem Entpacken gegen
 Summen im Repositorium (`CIQ_SUMMEN_PFLICHT=1`, F-R17-66).
 
 **Wer das Läuferabbild wechselt** (die `runs-on`-Zeilen, `docs/Technik.md`
-12.2), misst vorher dreifach, weil kein Teil allein reicht (Nr. 236):
+16.4), misst vorher dreifach, weil kein Teil allein reicht (Nr. 236):
 Stufe 1 und die Schemaprobe per Handlauf von `pruefung.yml` auf dem
 Arbeitszweig mit dem neuen Label; die Selbstproben der Kette und den
 Uhr-Bau örtlich in einem Container der neuen Ubuntu-Fassung; Stufe 2, die
@@ -1146,7 +1146,7 @@ PK-04 hat zwei davon geändert: E-PK-16 hat der Vollständigkeit die
 Symbolzählung und ihre Schwelle genommen, E-PK-08 hat die Wortliste zur
 Textprobe erweitert.
 
-*Warum hier keine Zahl steht:* `docs/Technik.md` 12.3 trug die Zahl des
+*Warum hier keine Zahl steht:* `docs/Technik.md` 16.4 trug die Zahl des
 Bilderlaufs ein zweites Mal und stand bis Web 20.21.1 auf 366, während die
 Kette längst mit 377 lief. Eine Schwelle hat genau einen Ort, und das ist
 der Aufruf, der sie anwendet — seit PK-03 `tools/pruefstand/pruefablauf.json`.

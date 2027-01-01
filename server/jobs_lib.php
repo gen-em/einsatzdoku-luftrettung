@@ -187,7 +187,7 @@ function jobs_pause_bis(): ?string
  *   beschreibung was er tut, in EINEM kurzen Satz ohne Punkt — er steht als
  *                Kleinzeile unter dem Titel (Betrieb -> Hintergrundjobs und
  *                Statusseite, Konzept OF). Was ein Job im Einzelnen tut und
- *                warum, steht im Betreiberhandbuch und in Technik 4.7, nicht
+ *                warum, steht im Betreiberhandbuch und in Technik 10.2, nicht
  *                hier:
  *   taeglich     true  = hoechstens einmal je Kalendertag (Aufraeumarbeiten)
  *                false = laeuft, solange es Rueckstand gibt
@@ -235,7 +235,7 @@ function jobs_katalog(): array
              * die Namen aller Schritte aus `job_aufraeumen_schritte()`.
              * Dieser Satz nennt Beispiele und keine Vollstaendigkeit; er
              * kann deshalb nicht hinterherhinken. Die Schritte zaehlt das
-             * Jobregister gegen Technik 4.7. */
+             * Jobregister gegen Technik 10.2. */
             'beschreibung' => 'Abgelaufene Sitzungen, Sperren und Zähler entfernen',
             'taeglich'     => true,
             'rueckstand'   => fn(PDO $pdo, array $z): ?int => null,
@@ -754,7 +754,7 @@ function health_token_aus(): void
  * WOGEGEN. Stuende diese Liste im Rumpf von `job_aufraeumen()`, braeuchte
  * es daneben ZWEI von Hand gefuehrte Aufzaehlungen derselben Schritte: die
  * sichtbare `beschreibung` im Katalog und die Registerzeile in
- * `docs/Technik.md` 4.7. Beide hinkten. Gemessen am 20.09.2026, vor dieser Liste: 16 Schritte
+ * `docs/Technik.md` 10.2. Beide hinkten. Gemessen am 20.09.2026, vor dieser Liste: 16 Schritte
  * im Code, 15 in der sichtbaren Beschreibung („Sperrliste geloeschter
  * Kennungen" fehlte), „dreizehn" in der Registerzeile; der Jobkatalog selbst
  * fuehrt 11 Jobs, das Register nannte 9 (`mail` und `konto_verfall` fehlten).

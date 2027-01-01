@@ -42,7 +42,7 @@ android/
 
 Ein Push auf `main` mit Änderungen **unter `android/`** löst **kein Deploy**
 der App aus — ausgeliefert wird sie nur über einen Tag `android-vX.Y.Z`
-(seit PK-08; CLAUDE.md 3, `docs/Technik.md` 4.13 und 12.1). Das ist der
+(seit PK-08; CLAUDE.md 3, `docs/Technik.md` 8.3 und 16.1). Das ist der
 Grund, warum die Blöcke B und C parallel zu S2/S3 laufen können.
 
 ## 2. Bauen
@@ -1178,7 +1178,7 @@ in den Signaturjob und werden dort gegen die Prüfsummen des Baus gehalten. Bis 
 („signiert wird außerhalb der CI"); die Kommentare in beiden
 `build.gradle.kts` nennen es noch — sie ändern hieße eine Android-Stufe ohne
 eine Zeile am APK (F-PK-49). Das Werkzeug ist `tools/kette/appbau.sh`, der
-Weg steht in `docs/Technik.md` 4.13.
+Weg steht in `docs/Technik.md` 8.3.
 
 **Jede spätere Fassung muss mit demselben Schlüssel signiert sein.** Android
 erkennt eine App an Paketname **und** Signatur; ein Wechsel bedeutet für

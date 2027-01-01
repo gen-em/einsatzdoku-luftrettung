@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Gen-EM NAdoku — die Blätter des Standbuchs (Technik 4.42).
+ * Gen-EM NAdoku — die Blätter des Standbuchs (Technik 5.9).
  *
  * POST, JSON, CSRF. Drei Aktionen, wie `apiTransport()` in
  * `assets/standbuch.js` sie erwartet:

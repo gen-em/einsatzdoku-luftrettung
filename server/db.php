@@ -41,7 +41,7 @@ require_once __DIR__ . '/transaktion_lib.php';
 if (!is_file(__DIR__ . '/config.php')) {
     throw new RuntimeException(
         'server/config.php fehlt. Die Anwendung ist nicht eingerichtet — '
-      . 'install.php anlegen und aufrufen (docs/Technik.md, Runbook).');
+      . 'install.php anlegen und aufrufen (docs/Installation.md).');
 }
 
 /* ---- DAS FEHLERPROTOKOLL --------------------------
@@ -1361,7 +1361,7 @@ function ist_letzte_betreiberin(PDO $pdo, int $userId, ?string $rolle): bool
  * Wert, also Faktor 3,99. Verdeckt hat das nur die Mindestdauer von 0,35 s in
  * rate_gleiche_dauer(); auf einem langsameren Rechner kippt sie. Eine feste
  * Zahl geht beim naechsten Vorgabesprung wieder aus dem Takt, und auf einer
- * Installation mit PHP 8.1 bis 8.3 (Technik.md 7.4 verspricht >= 8.1) kehrt
+ * Installation mit PHP 8.1 bis 8.3 (Technik.md 13 verspricht >= 8.1) kehrt
  * sie das Leck sogar um: blind 231 ms gegen echt 58 ms, derselbe Abstand in
  * der anderen Richtung.
  *

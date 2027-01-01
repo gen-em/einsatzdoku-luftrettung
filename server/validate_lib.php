@@ -84,7 +84,7 @@ const WRAP_RC_RE = '#^edk2:[A-Za-z0-9+/=]{20,4000}$#';
 const WRAP_RE    = WRAP_PW_RE;
 
 /**
- * Die Form eines Chiffretexts der Fassung 2 (`edk2:`, Technik 4.42).
+ * Die Form eines Chiffretexts der Fassung 2 (`edk2:`, Technik 5.9).
  *
  * Der Server kann ihn nicht öffnen und prüft deshalb, was er sieht: die
  * Kennung, strenges Base64 (mit Füllzeichen, ohne Leerraum) und die Länge —

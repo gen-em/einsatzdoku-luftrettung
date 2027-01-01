@@ -14,7 +14,7 @@
 > Server. Geräte sind die Garmin-Uhr („Uhr") und die Android-Handy-App
 > („Handy"). Die Wear-OS-Uhr spricht nur mit dem Handy (Abschnitt 8). Die
 > JSON-Endpunkte der Weboberfläche (`server/api/*.php`) gehören nicht dazu;
-> sie stehen in `Technik.md`, Abschnitt 4.
+> sie stehen in `Technik.md`, Abschnitt 2.2.
 
 Die Abschnittsnummern sind fest: Server- und Gerätecode verweisen auf sie.
 Die Fassung des Vertrags wird nicht übertragen. Ein Client übergeht Felder,
@@ -345,7 +345,7 @@ getrennt.
   Ortsdaten im Klartext weist er **ganz** ab (`400 klartext`).
 - **Die Ablage auf dem Server geht das Gerät nichts an.** Spuren werden dort
   zusammengefasst und sechs Monate nach Einsatzende ausgedünnt (`Technik.md`
-  4.6). Das Gerät merkt es nur an `next_seq` und `dropped_points`.
+  7.1). Das Gerät merkt es nur an `next_seq` und `dropped_points`.
 
 ### 2.1 Dienstkennung `day_ref`
 
@@ -598,7 +598,7 @@ Ein `ok: true` mit `rejected` oder einem `kept_*` heißt: angekommen, aber
 > nichts, und die `kept_*`-Felder sagen es. **Neue** Datensätze werden immer
 > angenommen; den Zeitraum eines Diensttags, den der Server vor mehr als 72
 > Stunden angelegt hat, schreiben sie nicht mehr fort. Begründung:
-> `Technik.md` 4.22.
+> `Technik.md` 8.5.
 
 > **Zeiten, die nicht zum `day` passen,** schreiben den Diensttag nicht fort.
 > Geprüft wird, ob `started_at` und `ended_at` zwischen Mitternacht des

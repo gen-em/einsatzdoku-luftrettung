@@ -305,7 +305,7 @@ function sitzung_ablage_setzen(string $pfad): void
     /* ZURUECKLESEN UND NICHT DEM RUECKGABEWERT GLAUBEN. Ein blosses
      * `sitzung_ablage_merken(true, null)` waere eine Behauptung ohne
      * Messung, und damit genau das, was
-     * `docs/Technik.md` 7.1 verbietet: „Wer nichts gemessen hat, darf nichts
+     * `docs/Technik.md` 13 verbietet: „Wer nichts gemessen hat, darf nichts
      * behaupten."
      *
      * DER RUECKGABEWERT TAUGT DAFUER NICHT. Gemessen am 20.09.2026 unter PHP

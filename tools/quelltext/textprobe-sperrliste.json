@@ -76,7 +76,7 @@
       "id": "maschine",
       "regex": "\\bmaschinen?\\b",
       "ersatz": "Rettungsmittel",
-      "grund": "„Maschine“ als Rettungsmittel ist ersetzt. „Maschine“ als Rechner (Technik 7, lokal_starten.sh) bleibt; „maschinell“ und „maschinenlesbar“ faengt die Wortgrenze ab.",
+      "grund": "„Maschine“ als Rettungsmittel ist ersetzt. „Maschine“ als Rechner (Technik 13, lokal_starten.sh) bleibt; „maschinell“ und „maschinenlesbar“ faengt die Wortgrenze ab.",
       "klasse": "luft"
     },
     {

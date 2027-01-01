@@ -283,7 +283,7 @@ def sitzung_wiederverwendet(ausfuehrlich: str) -> bool | None:
     """Hat `curl` die TLS-Sitzung auf dem Datenkanal wiederverwendet?
 
     DREIWERTIG, UND DAS IST DER PUNKT (wie `plattform_pruefen()`,
-    `Technik.md` 7.1): `True` belegt, `False` belegt das Gegenteil, **`None`
+    `Technik.md` 13): `True` belegt, `False` belegt das Gegenteil, **`None`
     heisst „nicht feststellbar"** — die Fassung dieses `curl` sagt nichts
     darueber. Ein `False` an dieser Stelle waere eine Behauptung ueber etwas,
     das gar nicht gemessen wurde, und genau daran ist am 20.09.2026 die

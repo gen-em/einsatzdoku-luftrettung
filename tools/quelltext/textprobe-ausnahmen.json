@@ -48,13 +48,6 @@
       "begruendung": "`flugtage` als Feldname in Backups und Umfangsangaben aelterer Fassungen. Der Code liest ihn als Zweitnamen (`diensttage ?? flugtage`), damit alte Dateien lesbar bleiben."
     },
     {
-      "id": "besatzung-kurznamen",
-      "datei": "docs/Technik.md",
-      "zeile": "Besatzung P1, P2, HEMS, FR",
-      "klasse": "D",
-      "begruendung": "Erlaeuterung der Suchparameter `c1`…`c5`. Die Kurznamen sind Vertragsbestandteil verschickter Links (R5). Steht bewusst VOR der allgemeinen Regel zum Rollencode: Deren Muster fuer die Katalogaufzaehlung („p2, hems\") passt seit der Nacharbeit auch auf diese Zeile, und dann stuende hier die falsche Begruendung (E-P2-20)."
-    },
-    {
       "id": "rollencode-hems",
       "zeile": "(['\"`])hems\\1|crew_hems|dayCrew\\.hems|hems\\s+TINYINT|p2, hems",
       "klasse": "D",
@@ -139,9 +132,18 @@
     {
       "id": "technik-uhrkapitel",
       "datei": "docs/Technik.md",
-      "abschnitt": "^## 5\\. Uhr-App",
+      "abschnitt": "^## 14\\. Uhr-App",
       "klasse": "G",
-      "begruendung": "Kapitel 5 samt Build-Absaetzen beschreibt das Connect-IQ-Projekt, seine Tastenprofile und die Bauziele `fenix6pro`, `fr945`, `venu3s`. Plattformspezifisch, also bleibt Garmin (E-P2-15)."
+      "begruendung": "Kapitel 14 beschreibt das Connect-IQ-Projekt: Tastenprofile, Modelle, Gerätedateien. Plattformspezifisch, also bleibt Garmin."
+    },
+    {
+      "id": "technik-garmin-sache",
+      "datei": "docs/Technik.md",
+      "muster": [
+        "garmin"
+      ],
+      "klasse": "G",
+      "begruendung": "Der Satz nennt die Plattform, weil er nur für sie gilt: Teilenummern, Gerätedateien, der Rückruf ohne Kopfzeilen, Store und SDK, oder er stellt Garmin-Uhr und Handy nebeneinander. Ein geräteneutrales „Uhr“ wäre dort falsch, denn die Wear-OS-Uhr sendet nicht an den Server."
     },
     {
       "id": "uhr-tastennamen",
@@ -152,18 +154,6 @@
       ],
       "klasse": "G",
       "begruendung": "DeviceProfile.mc IST der plattformspezifische Teil der Uhr-App: Die Datei haelt je Tastenprofil die Beschriftungen, die auf dem Gehaeuse stehen — „START“ auf Fenix und Forerunner, „Action“ auf der Venu 3s (source-tasten3, deshalb dort kein Treffer). Genau diese Trennung sieht E-P2-02 vor: geraetefreier Ablauf, Garmin-Weg als benannter Zusatz. Die Oberflaechen setzen den Namen ueber Input.lSelectHold() ein und kennen ihn nicht selbst; wer ihn hier ersetzte, schriebe eine Bedienanweisung auf ein echtes Geraet, die dort nicht ausfuehrbar waere. Nur `taste-start` — DOWN und BACK stehen in dieser Datei nicht, und eine Regel auf Vorrat greift nicht und faellt als ungenutzt auf."
-    },
-    {
-      "id": "connect-iq-rueckruf",
-      "zeile": "von Connect IQ bekommt",
-      "klasse": "G",
-      "begruendung": "Die Signatur des Rueckrufs — `(code, data)` ohne Kopfzeilen — ist eine Eigenschaft der Garmin-Plattform und nicht der Uhr im Allgemeinen. Sie ist der GRUND, warum `ingest.php` seit Web 20.11.0 ein `Retry-After` schickt, das bis Android 0.19.0 kein Geraet dieses Projekts las und die Uhr bis heute nicht lesen kann (P5a/AP7, E-P5a-01; Konzept GR). Ein geraetefreies „die Uhr bekommt keine Kopfzeilen\" waere hier keine Neutralitaet, sondern eine falsche Verallgemeinerung: Ein Wear-OS-Client koennte sie lesen. Dieselbe Ueberlegung wie `garmin-zusatz-kopplung` (E-P2-02): genannt wird die Plattform dort, wo sie die Sache IST. Zwei Stellen, docs/Technik.md 10.7 und docs/JSON-Vertrag.md 5."
-    },
-    {
-      "id": "connect-iq-projekt",
-      "zeile": "Connect-IQ-Projekt|Connect-IQ-Probe",
-      "klasse": "G",
-      "begruendung": "`watch/` und `tools/uhr-pruefstand/eingabe-probe/` SIND Connect-IQ-Projekte. Der Begriff bezeichnet hier die Sache, nicht die Einstellungen der Uhr-App."
     },
     {
       "id": "geraete-nach-typ",
@@ -214,22 +204,10 @@
       "begruendung": "Ersteinfuehrung der Plattform: „eine Uhr-App (derzeit für Garmin-Uhren: Fenix 6 Pro, Forerunner 945, Venu 3s)\" im README und im Handbuch, „Uhr-App (derzeit Garmin, Monkey C)\" im Architekturbild der Technik-Doku. Genau diese Form sieht E-P2-15 vor — sie nennt die Plattform als die derzeitige, nicht als die einzig moegliche. Seit R17-27 (F-R17-59) nennen README und Handbuch dazu, dass das Manifest rund hundert Modelle traegt und die drei die gebauten und geprueften sind — die Zeile bricht dabei anders um, daher die zwei weiteren Muster."
     },
     {
-      "id": "besatzungswechsel-beispiel",
-      "zeile": "Pilotenwechsel oder Fahrerwechsel",
-      "klasse": "F",
-      "begruendung": "Der Besatzungswechsel im laufenden Dienst wird mit beiden Beispielen genannt (E-P2-14). „Pilotenwechsel\" allein setzte voraus, dass das Rettungsmittel ein Hubschrauber ist; hier steht der Fahrerwechsel daneben."
-    },
-    {
       "id": "fahrzeugtypen",
       "zeile": "RTH, NEF, NAW|RTW, NEF, RTH|RTH, NEF oder",
       "klasse": "F",
       "begruendung": "RTH neben NEF, NAW und RTW: Fahrzeugtypen, nebeneinander genannt (E-P2-14). RTH bezeichnet Luftfahrt und bleibt."
-    },
-    {
-      "id": "rolle-am-rettungsmittel",
-      "zeile": "ein Hubschrauber mit Pilot 1 und HEMS-TC|weil ein Hubschrauber eine Winde|Windenhaken Jahre später am Hubschrauber",
-      "klasse": "F",
-      "begruendung": "Saetze, in denen „Hubschrauber\" tatsaechlich das luftgebundene Rettungsmittel meint und dem NEF gegenuebergestellt wird. Winde und Windenhaken sind Faehigkeiten luftgebundener Rettungsmittel."
     },
     {
       "id": "rollenkatalog-tabelle",
@@ -314,7 +292,7 @@
       "id": "maschine-als-rechner",
       "zeile": "auf der Maschine|\\| (Antwort, )?Maschinen \\||^Kopfzeilen einer Maschine\\.",
       "klasse": "Homonym",
-      "begruendung": "„Maschine\" meint hier den Rechner (Runbook) bzw. die maschinelle Zielgruppe eines Formats — nicht das Rettungsmittel. Ausdruecklich so in der Wortliste, Abschnitt 5.2. Die Zeilenkoepfe „Antwort, Maschinen\" in Technik.md 4.24 und 11 (bis R17-27: 4.99c und 5e) stellen JSON-Antworten den Seiten gegenueber; 4.99c lag bis P5a/AP9 zufaellig im Uhr-Kapitel und war darueber erklaert, 5e liegt es nicht — die Regel nennt den Fall seither selbst. Seit R17-27 ebenso „Kopfzeilen einer Maschine\" in Technik.md 4.23 (Kopplung): Gemeint ist das Geraet, das eine Anfrage schickt, kein Rettungsmittel; bis dahin lag der Satz im alten Kapitel 5 und war darueber erklaert."
+      "begruendung": "„Maschine\" meint hier den Rechner (Runbook) bzw. die maschinelle Zielgruppe eines Formats — nicht das Rettungsmittel. Ausdruecklich so in der Wortliste, Abschnitt 5.2. Die Zeilenkoepfe „Antwort, Maschinen\" in Technik.md 10.3 und 12.8 (bis R17-27: 4.99c und 5e) stellen JSON-Antworten den Seiten gegenueber; 4.99c lag bis P5a/AP9 zufaellig im Uhr-Kapitel und war darueber erklaert, 5e liegt es nicht — die Regel nennt den Fall seither selbst. Seit R17-27 ebenso „Kopfzeilen einer Maschine\" in Technik.md 8.4 (Kopplung): Gemeint ist das Geraet, das eine Anfrage schickt, kein Rettungsmittel; bis dahin lag der Satz im alten Kapitel 5 und war darueber erklaert."
     },
     {
       "id": "symbolname-hubschrauber",
@@ -329,13 +307,6 @@
       "zeile": "symbol:\\s*'hubschrauber'",
       "klasse": "Homonym",
       "begruendung": "Rueckfallliste zu dt_art_symbole(); dieselbe Begruendung wie dort — der Wert benennt die Symboldatei, nicht die Einsatzart."
-    },
-    {
-      "id": "technik-logodateien",
-      "datei": "docs/Technik.md",
-      "zeile": "Hubschrauber und NEF, aus dem Branding-Repo",
-      "klasse": "Homonym",
-      "begruendung": "Verzeichnisbaum: Es liegen die Dateien der Produktmarke, je eine mit einem Hubschrauber und eine mit einem NEF (seit Schritt 26 aus dem Branding-Repo). Der Satz nennt beide gleichrangig und beschreibt Dateien, nicht Einsatzarten."
     },
     {
       "id": "produktmarke-datei-admin-installation",
@@ -408,13 +379,6 @@
       "begruendung": "Die Produktmarke NAdoku hat zwei gleichrangige Zeichen, Hubschrauber und NEF (E-P3-20, E-MA-05). Der Satz beschreibt das BILD, nicht die Einsatzart."
     },
     {
-      "id": "technik-wartung-zeichen",
-      "datei": "docs/Technik.md",
-      "zeile": "zeigt \\*\\*fest den Hubschrauber\\*\\*",
-      "klasse": "Homonym",
-      "begruendung": "Die Produktmarke NAdoku hat zwei gleichrangige Zeichen, Hubschrauber und NEF (E-P3-20, E-MA-05). Der Satz beschreibt das BILD, nicht die Einsatzart. Die Wartungsseite zeigt fest eines der beiden Zeichen (E-MA-22)."
-    },
-    {
       "id": "logowahl-standard",
       "datei": "server/session_lib.php",
       "zeile": "LOGO_STANDARD_VORGABE = 'hubschrauber'",
@@ -471,41 +435,6 @@
       "begruendung": "Die Logo-Wahl aus E-P3-20 bietet ausdruecklich zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Wert benennt, WELCHES BILD gewaehlt ist — beide Arten stehen gleichrangig nebeneinander, und genau das ist der Zweck der Wahl. Die Beschriftung der Wahlmoeglichkeit; die Zeile darunter nennt das Fahrzeug."
     },
     {
-      "id": "technik-logostandard-appstate",
-      "datei": "docs/Technik.md",
-      "zeile": "`logo_standard` = Logo dieser Installation",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt das BILD, nicht die Einsatzart. Die Zeile der Tabellenuebersicht nennt den WERT des Schluessels `app_state.logo_standard` und beide Moeglichkeiten nebeneinander."
-    },
-    {
-      "id": "technik-logostandard-vorgabe",
-      "datei": "docs/Technik.md",
-      "zeile": "`LOGO_STANDARD_VORGABE` in `session_lib.php`",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt das BILD, nicht die Einsatzart. Die Zeile nennt die Vorbelegung der Logo-Wahl, solange die Installation nichts gesetzt hat — ein Bildname, keine Einsatzart."
-    },
-    {
-      "id": "technik-logostandard-wahl",
-      "datei": "docs/Technik.md",
-      "zeile": "`hubschrauber`, `fahrzeug`, `wechselnd`",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt das BILD, nicht die Einsatzart. Die Zeile zaehlt die vier moeglichen Werte von `users.logo_wahl` auf; Hubschrauber und Fahrzeug stehen darin gleichrangig nebeneinander."
-    },
-    {
-      "id": "technik-logowahl-spalte",
-      "datei": "docs/Technik.md",
-      "zeile": "sonst `hubschrauber` / `fahrzeug` / `wechselnd`",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt den WERT der Wahl, nicht die Einsatzart."
-    },
-    {
-      "id": "technik-logowahl-aufloesen",
-      "datei": "docs/Technik.md",
-      "zeile": "ein `hubschrauber` oder `fahrzeug`",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt den WERT der Wahl, nicht die Einsatzart."
-    },
-    {
       "id": "design-bildmarke",
       "datei": "docs/Design.md",
       "zeile": "Hubschrauber, (farbig|wei\\u00df)|Hubschrauber, Fahrzeug|ist der Hubschrauber",
@@ -555,27 +484,6 @@
       "begruendung": "Die Beschriftung der Logo-Wahl in der App: „RTH“, mit „NEF“ als Gegenstück in derselben Datei. Sie benennt, WELCHES BILD gewählt ist; beide Arten stehen gleichrangig nebeneinander, und genau das ist der Zweck der Wahl. Dieselbe Lage wie logowahl-option in server/einstellungen.php, nur in der App. Der Ausdruck verlangt, dass die ganze Zeile aus „RTH“ besteht — ein RTH in einem Satz wäre etwas anderes und bliebe ein Treffer."
     },
     {
-      "id": "technik-nachloesejob",
-      "datei": "docs/Technik.md",
-      "abschnitt": "^#### Der Nachlöse-Job",
-      "klasse": "G",
-      "begruendung": "Derselbe Gegenstand wie `technik-geraetekennung`, nur eine Ebene weiter: Der Nachloese-Job (P5a/AP11) loest TEILENUMMERN auf, und die gibt es nur bei Garmin — eine Connect-IQ-App laeuft nirgendwo sonst. Der Absatz erklaert, warum die Selbstauskunft „uhr\" der Tabelle unterliegt, und das ist eine Aussage ueber die Garmin-Plattform, keine ueber Uhren im Allgemeinen. Plattformspezifisch wie Kapitel 5 (E-P2-15)."
-    },
-    {
-      "id": "technik-geraetekennung",
-      "datei": "docs/Technik.md",
-      "abschnitt": "^### ([0-9]+\\.[0-9]+ )?Was ein Gerät beim Koppeln über sich meldet",
-      "klasse": "G",
-      "begruendung": "Der Abschnitt beschreibt, was ein GARMIN-Geraet beim Koppeln sendet und wie der Server seine Teilenummer aufloest (R42, S6). Garmin ist hier der Gegenstand und nicht die bequeme Abkuerzung fuer „Uhr\": Die Teilenummer gibt es nur dort, die Geraetedateien gehoeren Garmin, und der Modellname („Venu 3S\") ist ein Produktname, kein Einsatzbegriff. Plattformspezifisch wie Kapitel 5 (E-P2-15)."
-    },
-    {
-      "id": "technik-garmin-als-gegenstand-r1727",
-      "datei": "docs/Technik.md",
-      "zeile": "Der Geräteschlüssel liegt auf der Garmin-Uhr im Klartext|`devices.geraet_art` ist deshalb `'uhr'` \\(Garmin|\\| `uhr` \\| Garmin — eine Uhr, die koppelt|vorhanden → Garmin\" stimmt|Garmin rechnet Schlüssel und Geheimnis",
-      "klasse": "G",
-      "begruendung": "Fuenf Saetze in Technik.md 4.22 (Ersetzfenster), 4.26 (Statistik, Hersteller je Geraeteart) und 4.40 (Geraetehuelle), die bis R17-27 nur deshalb erklaert waren, weil ihre Abschnitte zufaellig im alten Kapitel „5. Uhr-App\" standen (Regel `technik-uhrkapitel`). Mit der Neugliederung liegen sie in Kapitel 4, und die Regel nennt sie einzeln: Jeder spricht von einer Eigenschaft der Garmin-Plattform — der Schluessel liegt dort im Klartext, eine koppelnde Uhr IST eine Garmin-Uhr, Garmin rechnet in der anderen Byteordnung. Ein geraetefreies „die Uhr\" waere hier falsch, weil die Wear-OS-Uhr es anders haelt (E-S4-11). Dieselbe Ueberlegung wie `technik-geraetekennung` (E-P2-02, E-P2-15)."
-    },
-    {
       "id": "vertrag-kopplung-geraeteblock",
       "datei": "docs/JSON-Vertrag.md",
       "abschnitt": "^## 1a\\. Kopplung",
@@ -611,13 +519,6 @@
       "begruendung": "Die Zeile des Aenderungsverlaufs fasst Abschnitt 7a zusammen und nennt dieselbe Herkunft. Eigene Regel, weil der Verlauf am Dateiende und damit ausserhalb des Abschnitts steht."
     },
     {
-      "id": "technik-runbook-selbstauskunft",
-      "datei": "docs/Technik.md",
-      "zeile": "Garmin-App sendet dort fest",
-      "klasse": "G",
-      "begruendung": "Runbook-Eintrag zur unaufgeloesten Teilenummer. Der Satz sagt, dass GENAU DIESE App `art` fest auf \"uhr\" setzt und die Angabe deshalb ungeprueft ist — die Aussage haengt an der Plattform und liesse sich nicht plattformneutral treffen."
-    },
-    {
       "id": "geraetemodelle-erzeugt",
       "datei": "server/geraetemodelle.php",
       "klasse": "G",
@@ -628,13 +529,6 @@
       "zeile": "Garmin-Uhr-App",
       "klasse": "G",
       "begruendung": "Der Wertevorrat der Herkunft (R64, E-R64-02) fuehrt EINEN Wert je Client-App, und `uhr` IST die Garmin-App — daneben stehen `handy` (Android-App) und `wear` (Wear-OS-App). Genau das ist die Aussage: Eine kuenftige App eines anderen Uhrenherstellers bekommt einen EIGENEN Wert und wird nicht unter `uhr` einsortiert, weil sonst jede Auswertung, die auf `uhr` filtert, rueckwirkend mehrdeutig wuerde. Wer hier „Uhr-App\" schriebe, naehme dem Wert genau die Unterscheidung, fuer die es ihn gibt — und zwar in einem Text, der drei Uhren nebeneinander erklaeren muss. Das ist der plattformspezifische Fall aus E-P2-15, nur an einer neuen Stelle: in der Beschriftungstabelle selbst (assets/export.js, Export-Format.md 3.6 und 3.8, Handbuch 4.2). Der Wortlaut ist absichtlich ueberall derselbe, damit diese eine Regel reicht und keine zweite auf Vorrat entsteht."
-    },
-    {
-      "id": "technik-abgrenzung-beide-uhren",
-      "datei": "docs/Technik.md",
-      "zeile": "Die Garmin-Uhr hält es genauso",
-      "klasse": "G",
-      "begruendung": "Steht im Android-Kapitel (5a), nicht im Uhr-Kapitel, und dort ist der Markenname die Unterscheidung: Das Kapitel spricht ueber die Wear-OS-Uhr, der Satz vergleicht mit der Connect-IQ-Uhr (SyncView.mc gegen Track.mc). 'Uhr-App' waere hier zweideutig, und zwar genau an der Stelle, an der es auf den Unterschied ankommt. Aufgenommen 03.09.2026 mit S5 Paket E."
     },
     {
       "id": "logowahl-installation",
@@ -710,13 +604,6 @@
       "muster": "spur",
       "klasse": "F",
       "begruendung": "Aufgestellt in S9/AP3 (E-S9-03). „Spur“ ist der Fachbegriff des Projekts und bleibt dort, wo er Fachbegriff ist; CLAUDE.md 4 nennt ihn namentlich. docs/Design.md nennt Zeichenklassen und Bausteine (`.geo-schild`, Spurfarben `--spur-1..8`), also Code, nicht Anzeige. Das Handbuch dagegen ist umgestellt: `grep -c Spur docs/Handbuch.md` = 0 (vorher 41 Zeilen)."
-    },
-    {
-      "id": "technik-uhrvorgabe-garmin",
-      "datei": "docs/Technik.md",
-      "zeile": "sichtbar in Garmin Connect|die Uhr zeigt das Feld in Garmin Connect",
-      "klasse": "G",
-      "begruendung": "Technik.md 9.8 begruendet, warum die Vorgabe-Serveradresse der Uhr-App auf der Adresse der Betreiberin stehen BLEIBT (E-P5a-42, Auftraggeber 16.09.2026). Die Begruendung IST die Plattform: Das Feld steht in Garmin Connect und ist dort von jeder Betreiberin aenderbar — deshalb ist die Vorgabe eine Vorgabe und keine Festverdrahtung. Ohne den Namen waere der Satz „die Uhr zeigt das Feld irgendwo\" und begruendete gar nichts; die Wear-OS-Uhr hat dieses Feld ausdruecklich NICHT (E-S4-11, sie kennt weder Adresse noch Schluessel). Dieselbe Ueberlegung wie `statistik-hersteller-garmin` und `handbuch-geraete-verlust-garmin` (E-P2-02): genannt wird die Plattform dort, wo sie die Sache IST."
     },
     {
       "id": "mail-demo-konto",
@@ -818,13 +705,6 @@
       ],
       "zeile": "`Betreiber` \\+ `In`|`BetreiberIn`|`Betreiberin`|`betreiberin`|`\\$nutzer`",
       "begruendung": "EIN WORT, DAS ALS WORT GENANNT WIRD (E-PK-37, vom Auftraggeber bestaetigt). `docs/Pruefablauf.md` 6.6 erklaert, warum `BetreiberIn` als `Betreiber`+`In` durch ein Muster ohne `gross` rutscht. Wird diese Stelle gegendert, sagt der Satz etwas anderes als das, was er beschreibt -- und die Erklaerung wird unlesbar. Dasselbe gilt ueberall, wo ein Text die GEFUNDENE Form aufzaehlt."
-    },
-    {
-      "id": "technik-appauslieferung-garmin",
-      "datei": "docs/Technik.md",
-      "zeile": "\\*\\*Die Garmin-Uhr\\*\\* \\(Tag `uhr-vX|Store-Paket `nadoku-X\\.Y\\.Z\\.iq`, signiert mit dem Connect-IQ|in den Connect-IQ-Store lädt es die BetreiberIn|Artefakt des Laufs \\(Connect-IQ-Store von Hand\\)",
-      "klasse": "G",
-      "begruendung": "Die App-Auslieferung (PK-08, Technik.md 4.13 und 12.1) hat ZWEI Uhren mit zwei Tags: Die Wear-OS-Uhr kommt mit dem Tag android-v* als APK, die Garmin-Uhr mit uhr-v* als Connect-IQ-Paket (monkeyc -e, .iq, Store von Hand). Ein bloßes „Uhr\" wäre genau an dieser Stelle zweideutig; genannt wird die Plattform dort, wo sie die Sache IST — dieselbe Überlegung wie technik-abgrenzung-beide-uhren und E-P2-15. Aufgenommen 29.09.2026 mit PK-08."
     },
     {
       "id": "spur-fachdokument-bedrohungsmodell",
@@ -958,83 +838,6 @@
       "begruendung": "Export-Format, Tabelle der Inhalte: „seit Web 23 sind das alle, weil es den Altbestand im Klartext nicht mehr gibt“ — eine Verneinung mit Versionsangabe."
     },
     {
-      "id": "zusage-technik-resus-gefallen",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "Bis dahin die Reanimationen im Klartext",
-      "klasse": "C",
-      "begruendung": "Technik 3, Tabellenverzeichnis: die mit Web 23 gefallenen Tabellen `resus_sessions`/`resus_events` und was BIS DAHIN darin lag."
-    },
-    {
-      "id": "zusage-technik-trackpoints-gefallen",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "Bis dahin GPS-Punkte im Klartext als Zeilen",
-      "klasse": "C",
-      "begruendung": "Technik 3, Tabellenverzeichnis: die mit Web 23 gefallene Tabelle `track_points` und was BIS DAHIN darin lag."
-    },
-    {
-      "id": "zusage-technik-spurstufe-damals",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "Die Begründung damals: Die Spur lag im Klartext",
-      "klasse": "C",
-      "begruendung": "Technik 4.6: warum die Stufe einer Spur früher auf dem Server lag — „Die Begründung damals“, ausdrücklich alt."
-    },
-    {
-      "id": "zusage-technik-spur1-bis-dahin",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "bis dahin als SPUR1-Blob im Klartext",
-      "klasse": "C",
-      "begruendung": "Technik, GPX-Import: Die Spur kommt seit Web 22.3.0 verschlossen, BIS DAHIN als SPUR1-Blob im Klartext."
-    },
-    {
-      "id": "zusage-technik-zusage-geschichte",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-rekonstruierbar"
-      ],
-      "zeile": "Bis Web 21 galt hier der unbequeme Satz",
-      "klasse": "C",
-      "begruendung": "Technik 4.14, der Kasten zur Zusage: erzählt, dass der Satz von der Rekonstruierbarkeit von Web 15.6.0 bis Web 21 die ehrliche Grenze war und seit Web 22 nicht mehr gilt (R17-18)."
-    },
-    {
-      "id": "zusage-technik-formular-rea-bis-2204",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "Bis Web 22\\.0\\.4 sah das Einsatzformular die Reanimation im Klartext",
-      "klasse": "C",
-      "begruendung": "Technik 4.40: wie das Einsatzformular die Reanimation BIS Web 22.0.4 schrieb."
-    },
-    {
-      "id": "zusage-technik-altbestand-umzug",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "was vor Web 22 im Klartext angekommen war",
-      "klasse": "C",
-      "begruendung": "Technik 4.40: das Einmalwerkzeug, das den Altbestand von vor Web 22 in die Hüllen umzog (S11-12 entfernt)."
-    },
-    {
       "id": "zusage-modell-lage-m-bis-uhr4",
       "bereich": "c",
       "datei": "docs/Bedrohungsmodell.md",
@@ -1088,28 +891,6 @@
       "zeile": "Das Backup enthielt GPS-Daten im Klartext\\. Seit Web 22\\.5\\.0",
       "klasse": "C",
       "begruendung": "Die Meldung, mit der der Rückweg eine Sicherung von vor Web 22.5.0 abweist — sie sagt, dass es ein alter Stand ist."
-    },
-    {
-      "id": "zusage-technik-export-entschluesselt",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "ersetzt sie durch Klartext, öffnet die Einsatzhüllen",
-      "klasse": "Homonym",
-      "begruendung": "Technik, Export: Der BROWSER entschlüsselt für die Exportdatei — „Klartext“ ist hier der Inhalt der Datei, die die NutzerIn sich holt, nicht die Ablage auf dem Server."
-    },
-    {
-      "id": "zusage-technik-ingest-weist-ab",
-      "bereich": "c",
-      "datei": "docs/Technik.md",
-      "muster": [
-        "zusage-klartext"
-      ],
-      "zeile": "weist Ortsdaten im Klartext ab",
-      "klasse": "Homonym",
-      "begruendung": "Technik 4.40: Der Eingang WEIST Klartext ab (`400 klartext`) — die Zusage selbst, nicht ihr Gegenteil."
     },
     {
       "id": "zusage-backup-spurteil-innen",

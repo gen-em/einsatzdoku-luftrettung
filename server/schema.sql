@@ -883,7 +883,7 @@ CREATE TABLE track_stuecke (
   KEY stufe_ende (stufe, ts_bis)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Die Abschrift des Standbuchs (Technik 4.42): je Konto 16 Blaetter
+-- Die Abschrift des Standbuchs (Technik 5.9): je Konto 16 Blaetter
 -- und das Geraetebuch, verschlossen unter dem Inhaltsschluessel. Der
 -- Server kann sie nicht oeffnen; er haelt nur die Versionsregel
 -- (`standbuch_lib.php`). Faellt mit dem Konto.

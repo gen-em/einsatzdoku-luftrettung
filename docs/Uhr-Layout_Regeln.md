@@ -8,7 +8,7 @@ Simulator aufgefallen ist. Die Ursachen sind unauffällig — der Code sah in
 allen Fällen richtig aus.
 
 Zum Eingabeverhalten der Geräte siehe `tools/uhr-pruefstand/geraete.md`, zu Build und
-Geräteprofilen `Technik.md` Abschnitt 5.
+Geräteprofilen `Technik.md` Abschnitt 14.
 
 ## 0. Worauf sich die Zahlen in diesem Dokument beziehen
 

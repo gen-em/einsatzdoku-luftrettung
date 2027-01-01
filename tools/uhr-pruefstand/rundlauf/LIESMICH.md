@@ -30,7 +30,7 @@ einen anderen gültig versiegelten Schlüssel — nichts kommt an, Verwerfen nac
 
 ## Was es braucht
 
-Simulator, örtliche Anlage mit eigener CA (`Technik.md` 5.6), Demo-Konto mit Schlüsselpaar; stellt alles zurück, auch nach Abbruch.
+Simulator, örtliche Anlage mit eigener CA (`Technik.md` 14.5), Demo-Konto mit Schlüsselpaar; stellt alles zurück, auch nach Abbruch.
 
 ## Erwartete Zahl
 

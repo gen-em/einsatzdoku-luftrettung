@@ -1175,7 +1175,7 @@ function spur2_marke(int $seqFrom, int $punkte, int $nOriginal, int $stufe): int
  *
  * DER BROWSER BEKOMMT ALLES, WAS ER BRAUCHT, IN EINER ANTWORT: die Stuecke
  * mit Huellen, die Sperrzeiten, bei Einsaetzen die Phasenzeiten (Schutzpunkte
- * der Ausduennung — die Reanimation ist keiner, Technik 4.6)
+ * der Ausduennung — die Reanimation ist keiner, Technik 7.1)
  * und den `pat_blob` mit seiner Pruefsumme (Ortshoehe).
  *
  * @return list<array<string,mixed>>

@@ -11,7 +11,7 @@ UND SIE ALTERT IN EINE RICHTUNG. Neue Wegwerfanbieter kommen dazu, die Datei
 bleibt stehen. Auffallen kann das niemandem — eine durchgelassene
 Registrierung sieht aus wie eine richtige, und die Seite antwortet ohnehin auf
 jede gleich. Deshalb steht der Lauf im Auslieferungs-Runbook
-(`docs/Technik.md`, Abschnitt 13) und nicht im guten Willen.
+(`docs/Technik.md`, Abschnitt 17.4) und nicht im guten Willen.
 
     python3 tools/erzeugen/wegwerfdomains.py            # holen und pruefen
     python3 tools/erzeugen/wegwerfdomains.py --schreiben  # auch schreiben

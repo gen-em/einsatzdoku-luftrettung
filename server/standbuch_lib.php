@@ -7,7 +7,7 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * Gen-EM NAdoku — die Abschrift des Standbuchs auf dem Server.
  *
  * WOZU. Der Browser hält je Konto einen Zählerstand für jeden verschlossenen
- * Datensatz (`assets/standbuch.js`, Technik 4.42): Mit ihm erkennt er, ob
+ * Datensatz (`assets/standbuch.js`, Technik 5.9): Mit ihm erkennt er, ob
  * jemand einen alten Block zurückgelegt hat. Damit ein zweiter Browser
  * dasselbe weiß, liegt eine Abschrift hier — in 16 Blättern und einem
  * Gerätebuch je Konto, jedes verschlossen unter dem Inhaltsschlüssel

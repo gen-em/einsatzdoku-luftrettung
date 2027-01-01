@@ -672,7 +672,7 @@ function konto_anteile(int $userId): array
  * Kandidat PBKDF2 und bcrypt. Ein gefundenes Passwort führte über eine
  * Anmeldung zum Anteil und damit zu allen `pat_blob` des Kontos. Der Satz
  * „ein Abzug allein genügt nicht mehr für einen Offline-Angriff auf das
- * Passwort" (`CLAUDE.md` 4, `Technik.md` 3) war falsch.
+ * Passwort" (`CLAUDE.md` 4, `Technik.md` 5.2) war falsch.
  *
  * WAS JETZT GILT. Gespeichert wird
  *

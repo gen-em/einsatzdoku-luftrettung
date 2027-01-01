@@ -16,7 +16,7 @@ declare(strict_types=1);
  * Eine Zählung ohne Sollmaß bestätigt ihre eigene Liste.
  *
  * WAS SIE MISST. Das Sollmaß steht in `kennzeichnung-soll.md`: je
- * verschlüsseltem Feld (`CLAUDE.md` 4, `docs/Technik.md` 4.14) die Stelle im
+ * verschlüsseltem Feld (`CLAUDE.md` 4, `docs/Technik.md` 5.5) die Stelle im
  * Formular (`einsatz_form.php`) und in der Leseansicht (`einsatz.php`), an
  * der das Schloss stehen muss, in fünf Formen:
  *

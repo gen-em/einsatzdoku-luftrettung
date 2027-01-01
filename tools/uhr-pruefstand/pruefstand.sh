@@ -378,7 +378,7 @@ rueckfall_melden() {
     # Rueckfall deshalb nicht.
     [ "${CIQ_SUMMEN_PFLICHT:-0}" = "1" ] \
         && fehler "$1 fehlt unter CIQ_GERAETE_URL — ohne Archiv keine Pruefsumme, und ohne Pruefsumme kein Rueckfall auf Einzeldateien (CIQ_SUMMEN_PFLICHT=1)."
-    local text="$1 fehlt unter CIQ_GERAETE_URL — Rueckfall auf Einzeldateien (langsam). Packen: docs/Technik.md 5.6."
+    local text="$1 fehlt unter CIQ_GERAETE_URL — Rueckfall auf Einzeldateien (langsam). Packen: docs/Technik.md 14.5."
     if [ -n "${GITHUB_ACTIONS:-}" ]; then
         echo "::warning::$text"
         [ -n "${GITHUB_STEP_SUMMARY:-}" ] \

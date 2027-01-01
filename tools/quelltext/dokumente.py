@@ -36,14 +36,14 @@ stehen. Vier Regeln, je eine für diese Klassen:
    Überschrift dieser Ebenen trägt eine Nummer.
 5. `abschnitt` — im CODE (`server/`, `tools/`, `android/`, `watch/`,
    `.github/`, ohne die Markdown-Dateien dort): Ein Verweis der Form
-   „`Technik.md` 4.14", „docs/Pruefablauf.md 6.4" oder „CLAUDE.md,
+   „`Technik.md` 5.5", „docs/Pruefablauf.md 6.4" oder „CLAUDE.md,
    Abschnitt 4" nennt ein Dokument, das es gibt, und eine Nummer, die dort
    als Überschrift steht. Das ist der Wegweiser, der nach einer neuen
    Gliederung still auf den falschen Abschnitt zeigt.
 
 WELCHE DOKUMENTE. `README.md`, `CLAUDE.md`, `docs/*.md` und jede
 `LIESMICH.md` im Baum — ohne die eingefrorenen (Changelog, Archive,
-Verlauf, erledigte Backlog-Einträge, die Konkordanz der alten Gliederung)
+Verlauf, erledigte Backlog-Einträge)
 und ohne `docs/konzepte/`: Konzepte und Prüfdokumente sind Arbeitsprotokolle
 ihres Schritts und beschreiben den Stand, an dem sie geschrieben wurden.
 
@@ -65,7 +65,7 @@ WURZEL = os.path.dirname(os.path.dirname(HIER))
 AUSNAHMEN = 'tools/quelltext/dokumente-ausnahmen.md'
 TECHNIK = 'docs/Technik.md'
 CODE = ('server/', 'tools/', 'android/', 'watch/', '.github/')
-# „`Technik.md` 4.14", „docs/Pruefablauf.md 6.4", „CLAUDE.md, Abschnitt 4" —
+# „`Technik.md` 5.5", „docs/Pruefablauf.md 6.4", „CLAUDE.md, Abschnitt 4" —
 # „Abschnitt"/„Kapitel" auch nach einem Zeilenumbruch im Kommentar
 ABSCHNITT_RE = re.compile(r'(?<![\w/.-])((?:[\w.-]+/)*([A-Z][\w-]*\.md))`?'
                           r'(?:`?,?\s+(?:(?:\*|//|#|--)\s+)?(?:Abschnitt|Kapitel) |`?,? )'
@@ -74,7 +74,6 @@ UEBERSCHRIFT_RE = re.compile(r'^#+ (?:Abschnitt |Kapitel )?(\d+(?:\.\d+)*[a-z]?)
 EINGEFROREN = {
     'docs/CHANGELOG.md', 'docs/Rahmenplan-Archiv.md', 'docs/Rahmenplan-Archiv-2.md',
     'docs/Backlog-Erledigt.md', 'docs/Rahmenplan-Verlauf.md',
-    'docs/Technik-Gliederung-alt-neu.md',
 }
 ENDUNG = (r'(?:php|js|mjs|py|md|sh|json|yml|yaml|kt|kts|mc|xml|css|sql|txt|toml|'
           r'properties|html|jungle|svg|png|woff2|ini|conf)')

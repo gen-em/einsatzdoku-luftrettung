@@ -135,7 +135,7 @@ $schemaPath = __DIR__ . '/schema.sql';
  *
  * `sitzung_lib.php` laedt nichts und ist damit hier ladbar. Sie ist
  * PHP-8-Code und steht deshalb HINTER der Weiche oben — wie `ui.php` und
- * `plattform_lib.php` auch (docs/Technik.md 7.5).
+ * `plattform_lib.php` auch (docs/Technik.md 13).
  *
  * UND VOR `session_set_cookie_params()`, nicht dazwischen: `tools/quelltext/sitzungshaertung.php`
  * misst, dass `use_strict_mode` hoechstens zwoelf Zeilen vor dem

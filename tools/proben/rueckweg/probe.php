@@ -39,7 +39,7 @@ declare(strict_types=1);
  *         `totp`; weiter bis zur Sperre, danach auch die echte abgewiesen
  *     B5. die alte Fassung: `pat_key_check` statt einer Signatur → abgewiesen
  *     B6. nicht angeboten (kein Paar; Selbsttest gescheitert) → abgewiesen
- *     B7. die Abzug-Gegenprobe (die Konstruktion dazu: Technik.md 4.38, „Was ein Abzug enthält“): jeder Wert der Kontozeile,
+ *     B7. die Abzug-Gegenprobe (die Konstruktion dazu: Technik.md 4.13, „Was ein Abzug enthält“): jeder Wert der Kontozeile,
  *         jeder aus `app_state`, `server_key`, `kdf_anteil` und der Anteil
  *         des Kontos — als Hex und als Rohbytes — als Schlüssel für
  *         `rw_privat`: 0 Erfolge. Der richtige Inhaltsschlüssel öffnet ihn

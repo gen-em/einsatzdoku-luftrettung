@@ -98,7 +98,7 @@ Bedienprobe ihre Wege auswählt (`paket:`, `punkt:`).
 ## 3. Deployment — Vorsicht
 
 **Seit Web 20.4.0 gibt es zwei Wege** (P5a/AP1, R67; Einzelheiten in
-`docs/Technik.md` 12). **Die Kette liegt seit Kette II/AP5 in zwei Dateien:**
+`docs/Technik.md` 16). **Die Kette liegt seit Kette II/AP5 in zwei Dateien:**
 `.github/workflows/auslieferung.yml` sagt, **wann** ausgeliefert wird (die
 Auslöser, die Jobs, die Freigabe), und
 `.github/workflows/ausliefern-lauf.yml` sagt, **was dabei geschieht** — die
@@ -116,12 +116,12 @@ ihn dort und damit für beide; das ist der Zweck (E-KH-14, -17).
   beide APKs nach `server/apk/` auf Produktiv; dort bleibt je Gerät nur die
   neueste Fassung. **Tag `uhr-vX.Y.Z`** → nach demselben Tor das Garmin-Paket
   als Artefakt des Laufs. Der Tag muss zur Fassung in der Datei passen (seit
-  PK-08, E-PK-53, -59, -60; `docs/Technik.md` 4.13).
+  PK-08, E-PK-53, -59, -60; `docs/Technik.md` 8.3).
 
 **Staging liegt seit dem 20.09.2026 bei einem anderen Hoster als Produktiv**
 (lima-city, `staging-nadoku.gen-em.org`; E-KH-04). Vorher lag es im selben
 Webspace wie Produktiv, und das war der Fehler: Staging-PHP konnte Produktivs
-`config.php` lesen. Der Preis des Umzugs steht in `docs/Technik.md` 12.5 —
+`config.php` lesen. Der Preis des Umzugs steht in `docs/Technik.md` 16.5 —
 **Staging belegt kein Plattformverhalten von Produktiv mehr.** Eine Zahl, die
 Stufe 2 auf Staging misst (Zeitgrenzen, Speicher, `max_user_connections`),
 gilt für Staging und sonst nirgends. Wer eine ältere Quelle liest, findet
@@ -209,7 +209,7 @@ Protokoll oder einen alten Kommentar liest, liest das noch.
   `grep -rhoE 'uses: [^ ]+@[0-9a-f]{40}' .github/workflows/ | wc -l` gegen
   `grep -rh 'uses:' .github/workflows/ | grep -vc 'uses: \./'`.
 - **Seit KA-01 hält derselbe Riegel vier Dinge mehr** (Audit KA,
-  `docs/Technik.md` 12.14): **kein Eingang im Skript** — `${{ inputs.* }}`,
+  `docs/Technik.md` 16.7): **kein Eingang im Skript** — `${{ inputs.* }}`,
   `github.event.*` und `github.head_ref` stehen nie im Text eines `run:`,
   sondern kommen über `env:` (F-KA-14); **jedes `image:` am Digest**
   (F-KA-39); **kein Geheimnis auf der Befehlszeile** — FTP-Passwort,
@@ -286,14 +286,14 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
   Einsatzorts, dessen Beschreibung, der **manuelle Abfahrtort** (Adresse und
   Koordinate, seit Web 6.2.0) und — seit Web 19.0.0 — die **Notizen des
   Einsatzes** werden im Browser ver- und entschlüsselt (der Katalog steht in
-  `docs/Technik.md` 4.14). *(Der Abfahrtort fehlte in diesem Satz bis zum
+  `docs/Technik.md` 5.5). *(Der Abfahrtort fehlte in diesem Satz bis zum
   25.09.2026, obwohl er seit Web 6.2.0 im Block liegt — gefunden von der
   Gegenprüfung in Konzept BV, F-BV-13.)* Klartext dieser Felder geht nie an den Server, in
   ein Log oder in eine API-Antwort. **An Dritte aber schon, und das gehört
   zur Zusage:** Die Adresssuche (Photon, `photon.komoot.io`, Vorgabe an)
   bekommt getippte Adresse und gewählte Koordinate von Einsatz- und
   Abfahrtort, die Kartendienste den Ausschnitt um den Einsatzort;
-  abschaltbar für die Installation und je Konto (`docs/Technik.md` 4.14,
+  abschaltbar für die Installation und je Konto (`docs/Technik.md` 5.5,
   Bedrohungsmodell Lage G, F-R17-09). „Keine fremde Quelle zur Laufzeit"
   weiter unten meint Skripte, nicht Verbindungen.
   **Seit S11 (Web 22, Uhr 4.0.0, Android 0.18.0) ebenso verschlossen:** die
@@ -304,12 +304,12 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
   Teil unter dem Inhaltsschlüssel; der Server nimmt Klartext nicht mehr an
   (`400 klartext`). **Transportziel samt Koordinate und Ortshöhe** liegen im
   `pat_blob` (Feldkatalog, `'store' => 'pat'`). Format und Katalog:
-  `docs/Technik.md` 4.14 und 4.40.
+  `docs/Technik.md` 5.5 und 5.8.
   **Im Klartext liegen dagegen:** die **Notizen des Diensttags**
   (`days.notes` — Betriebsnotizen, nicht die des Einsatzes), **Zeiten** und
   **Nummern der Phasen**, der **Umriss der Spurstücke** (Nummern,
   Punktzahl, Zeitraum, Stufe), Strecke, Anstieg und Besatzungsnamen —
-  vollständig steht die Liste in `docs/Technik.md` 4.14, samt den
+  vollständig steht die Liste in `docs/Technik.md` 5.5, samt den
   Klartext-Freitexten wie „Namen / Infos" der Bergwacht (F-R17-25). Über
   die Zeiten findet einen Einsatz, wer weiß, wann er war — Ort, Spur,
   Klinik und Reanimation findet er nicht mehr.
@@ -322,7 +322,7 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
   bekommen, bis es neu koppelt. **Seit Web 25.0.0 sind die Blöcke außerdem
   gebunden und belegt:** `edk2:` an Konto, Datensatz und Zweck, mit Zähler
   gegen Zurücklegen im Standbuch des Browsers, Gerätedaten mit
-  Herkunftsnachweis des Geräts (Konzept KA, `docs/Technik.md` 4.42). Wer
+  Herkunftsnachweis des Geräts (Konzept KA, `docs/Technik.md` 5.9). Wer
   die Zusage zitiert, zitiert diesen Absatz vollständig oder gar nicht. *(Bis S11-11 stand
   hier, Spur, Phasenkoordinaten, Reanimation und Transportziel lägen im
   Klartext — das war der Stand bis Web 21. Bis Web 22.7.0 standen hier
@@ -334,7 +334,7 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
   `mission_fields.php`), nicht über handgeschriebenes Markup: `mf_ist_spalte()`
   nimmt ein solches Feld dann von selbst aus jedem `SELECT`, `INSERT` und
   `UPDATE` auf `missions`. Wer ein weiteres Feld verschlüsselt, ergänzt den
-  Katalogeintrag, diesen Absatz **und** `docs/Technik.md` 4.14 — und schreibt
+  Katalogeintrag, diesen Absatz **und** `docs/Technik.md` 5.5 — und schreibt
   einen Anhebelauf für den Altbestand (`api/pat_anheben.php` ist das Muster;
   der Server kann nicht verschlüsseln, nur der Browser kann es).
   **Seit S10 hängt der Datenschlüssel zusätzlich am Server-Anteil**
@@ -362,7 +362,7 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
   gilt für `rw_privat`**, den privaten Teil des Rückwegs beim Zweitfaktor:
   Er liegt als `edk2:` unter dem Inhaltsschlüssel und muss mit dem
   Wiederherstellungsschlüssel allein aufgehen (`RW_PRIVAT_RE = WRAP_RC_RE`,
-  `docs/Technik.md` 4.38).
+  `docs/Technik.md` 4.13).
   **Zwei Zeichen tragen die Zusage in die Oberfläche:** ein Schloss an jedem
   verschlüsselten Feld, die Kleinzeile „Klartext — keine Patientendaten" an
   jedem Klartext-Freitextfeld. Sie schließen einander aus; die Wahl steht an
@@ -405,7 +405,7 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
 - **Feldkatalog statt Sonderfall.** Zusatzfelder werden in
   `mission_fields.php` beschrieben; Formular, Speichern, API und Anzeige ziehen
   von selbst nach. Ein neues Feld, das an fünf Stellen von Hand eingebaut wird,
-  ist ein Fehler. Vorgehen: `docs/Technik.md`, Abschnitt 13 (Runbook).
+  ist ein Fehler. Vorgehen: `docs/Technik.md`, Abschnitt 17.1 (Runbook).
 - **Die Uhr kennt keine Zugangsdaten.** Die Wear-OS-App (`android/uhr/`) hat
   weder Serveradresse noch API-Schlüssel; sie schickt ihre Ereignisse an das
   Handy, und das Handy sendet (E-S4-11). Eine verlorene Uhr gibt keinen Zugang
@@ -435,7 +435,7 @@ davon aufweicht, wird nicht nebenbei gemacht, sondern angesprochen:
   `spur_zahlen()`, `spur_stand()`, `spur_naechste_seq()`,
   `spur_loeschen()`, `spur_zeit_verschieben()`. Ein neuer Verbraucher, der
   daran vorbeigeht, ist ein Fehler. Format und Begründung:
-  `docs/Technik.md`, Abschnitt 4.6; Nachweis: `php tools/proben/spur/probe.php`.
+  `docs/Technik.md`, Abschnitt 7; Nachweis: `php tools/proben/spur/probe.php`.
 
 - **Eine Stelle je Sache — und ein Register, das es nachzählt** (R83,
   Schritt 15). Diese Wege haben seither genau einen Eingang, und wer daneben
@@ -739,7 +739,7 @@ nicht später, nicht „in P6":
 - **Fremdbestandteile** (Bibliotheken, Schriften, Symbole, Dienste):
   `docs/Lizenzen.md`.
 - **Android-App** (`android/`): `android/LIESMICH.md` (Bauanleitung,
-  Entscheidungen, Prüfstand), `docs/Technik.md` 6 (wie es zusammenhängt),
+  Entscheidungen, Prüfstand), `docs/Technik.md` 15 (wie es zusammenhängt),
   `docs/Lizenzen.md` 6a (Fremdbestandteile — die Liste selbst steht in
   `android/gradle/libs.versions.toml`), `tools/uhr-pruefstand/geraete.md` (Wear-Teil).
 - **Steuerungsdokumente** (`docs/Rahmenplan.md`, `Rahmenplan-Verlauf.md`,

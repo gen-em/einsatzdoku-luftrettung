@@ -1,7 +1,7 @@
 # Kennzeichnung — das Sollmaß
 
 Jedes Feld, dessen Inhalt Ende-zu-Ende-verschlüsselt ist (`CLAUDE.md` 4,
-`docs/Technik.md` 4.98), trägt ein Schloss — im Formular
+`docs/Technik.md` 5.5), trägt ein Schloss — im Formular
 (`server/einsatz_form.php`) **und** in der Leseansicht (`server/einsatz.php`).
 Diese Tabelle sagt je Feld, **wo**; `kennzeichnung.php` hält den Quelltext
 dagegen (Backlog Nr. 170). Eine Zeile, die hier fehlt, misst niemand — wer ein

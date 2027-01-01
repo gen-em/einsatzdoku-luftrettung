@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-13 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung) |
+| In Arbeit | GV-14 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung), GV-13 (Web 28.4.2) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -525,6 +525,21 @@ Gegangen wurde nur nach dem Text, mit einem frischen Auszug des Zweigs und einer
 
 Nicht geprüft: Abschnitt 7 (eigene Kette) an einem fremden Repositorium; die Werte sind gegen die Arbeitsläufe abgeglichen.
 
+### GV-13 (2027-01-01)
+
+| Prüfung | Mittel | Ergebnis |
+|---|---|---|
+| Jeder alte Abschnitt zugeordnet | `GV-13-zuordnung.md`, gegen die Überschriften gezählt | 124 von 124 |
+| Gliederung und Abschnittsverweise | `dokumente` | 128 Überschriften lückenlos; 305 Verweise aus 1 324 Code-Dateien, 0 Befunde |
+| Verweise alt nach neu | eigener Lauf mit der Zuordnung, jede Fundstelle gelesen | rund 110 in Code, Werkzeugen und Dokumenten; 14 mit eigener Wahl, weil der alte Abschnitt auf mehrere neue verteilt ist |
+| Rollenmatrix und Jobregister | `rollen`-Probe, `jobregister.php` | 645 Erwartungen, 0 nicht erfüllt; 0 Befunde |
+| Bezeichner im Text gegen den Code | eigener Abgleich aller Code-Zitate | 1 Name und mit ihm eine überholte Angabe (Größe des Patientenblocks) aus dem alten Text berichtigt, sonst alle vorhanden |
+| Zahlen im Text gegen die Konstanten | Fristen, Grenzen, Blockgrößen, gelesen gegen `server/`, Uhr und Handy | rund 60 verglichen, 0 Abweichungen |
+| Texte und Riegel | `textprobe`, `kennzeichnung`, `anker`, `linkprobe`, `bestand`, `handbuch`, `vollstaendigkeit` | 0 Befunde; 28 Ausnahmen entfallen, die nur dem alten Text galten |
+| Umfang | `wc -l` | 2 294 Zeilen, Grenze 4 500 |
+
+Nicht geprüft: ob jeder Satz des neuen Textes den Code richtig beschreibt. Belegt sind Namen, Tabellen und Verweise; der Sinn ist beim Schreiben am alten Text gelesen, nicht Satz für Satz am Code.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -568,3 +583,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-10 | **Erledigt, Web 28.4.0.** `docs/Betreiberhandbuch.md` mit eigener Seite, zwölf Notfälle, Vorlage der Betriebsakte. Kapitel 11 und 12 des Handbuchs und die Betriebsteile des Runbooks sind entfallen; `Technik.md` 13 behält, was zu Entwicklung und Kette gehört. **Entscheidungen:** E-GV-17. Querverweise stehen in der Schreibweise von GitHub, die Anwendung rechnet sie um, damit sie an beiden Orten tragen. Die Textbausteine sind übernommen, nur „GPS-Spur" heißt wie in der Oberfläche „GPS-Daten". **Probleme:** (1) Die Adresse des Schlüsselblatts zeigt in ein anderes Dokument; eine Zusatzmarke führt von selbst weiter, ohne JavaScript steht dort ein Satz mit Link. (2) Der Ankerprüfer kannte nur Verweise aus `server/`; er misst jetzt auch die Querverweise der Dokumente und die Sollliste der Blätter. (3) Das Handbuch überspringt bis GV-11 die Kapitelnummer 12 |
 | 2027-01-01 | GV-11 | **Erledigt, Web 28.4.1.** Handbuch neu: 1 136 statt 4 587 Zeilen, je Aufgabe höchstens fünf Schritte, Nachschlageteil am Ende. Zuordnung alt zu neu und Streichliste in `konzept-gv/GV-11-streichliste.md`. Sechs Seiten bekamen eine eigene Hilfe-Marke. **Entscheidungen:** Nicht jede Aufgabe hat ein Bild, nur die, bei denen eines hilft; 24 unbenutzte Bilder sind gelöscht, die Erzeuger entsprechend gekürzt. `Geraete-Eingabe.md` ging nur mit der Bedienung ins Handbuch; die Messwerte sind Grundlage des Uhr-Codes und liegen jetzt als `tools/uhr-pruefstand/geraete.md` beim Messwerkzeug. Kapitel haben keine Nummern mehr, Verweise nennen den Abschnitt. **Probleme:** (1) Das alte Handbuch beschrieb Dinge, die es nicht gibt (F-GV-30). (2) Auf schon gedruckten Blättern stehen Adressen mit Kapitelnummer; Zusatzmarken halten sie am Leben |
 | 2027-01-01 | GV-12 | **Erledigt, nur Dokument.** `docs/Installation.md` mit 281 Zeilen; README, Betreiberhandbuch und `CLAUDE.md` verweisen darauf. Die Probe lief unter Apache und nginx statt unter dem Server der Arbeitsumgebung, weil nur sie die Sperren zeigen. **Entscheidungen:** Für die Garmin-Uhr genügt die Adresse in Garmin Connect, ein eigener Bau ist die Ausnahme. **Probleme:** (1) Die Regeln für nginx standen nirgends; sie sind aus der `.htaccess` übersetzt und gemessen. (2) Die Kette weist fremde App-Zertifikate ab (F-GV-31) |
+| 2027-01-01 | GV-13 | **Erledigt, Web 28.4.2.** `docs/Technik.md` neu in 17 Kapiteln, 2 294 statt 15 771 Zeilen; Zuordnung in `konzept-gv/GV-13-zuordnung.md`. **Entscheidungen:** (1) In einem Zug statt in drei Teilen: Die neue Gliederung stellt alles um, eine Zwischenfassung hätte alle Verweise zweimal bewegt. (2) Die Plattformtabelle der eigenen Anlagen entfällt, weil der Inhalt neutral werden soll und Betrieb → Status die Werte zeigt; die Zuarbeit „Plattformvergleich Staging" ist damit gegenstandslos. (3) Die Beschreibung der Jobs ist gekürzt; Namen und Zahlen, die das Prüfmittel liest, stehen wörtlich. **Probleme:** Ein Verweis auf die alte Nummer trifft oft zufällig eine neue und fiele dem Riegel nicht auf; deshalb wurden alle umgeschrieben, nicht nur die gemeldeten |

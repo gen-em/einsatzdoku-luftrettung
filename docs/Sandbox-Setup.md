@@ -9,7 +9,7 @@ was nicht im Repositorium liegt, muss er sich jedes Mal neu holen. Dieses
 Dokument sagt, **was er mitbringt**, **wie das Fehlende beschafft wird** und
 **was auch danach nicht geht**. Es ist die eine Stelle dafür.
 
-Aufgestellt mit **Konzept PK** (PK-01). Es löst `Technik.md` 2.1 ab; dort
+Aufgestellt mit **Konzept PK** (PK-01). Es löst `Technik.md` 2.4 ab; dort
 steht seither ein Verweis hierher.
 
 > **Der letzte Abschnitt ist der wichtigste.** Eine Umgebung, von der man
@@ -47,7 +47,7 @@ werden (Komplettprobe, Nr. 393).
 **Im Abbild vorhanden:** PHP **8.3.6**, und nur diese Fassung
 (`/usr/bin/php8.3`; die Anwendung verlangt mindestens 8.2,
 `PLATTFORM_PHP_MIN`; Produktiv läuft 8.3.33, Staging 8.4.27, `docs/Technik.md`
-12.5) — mit `pdo_mysql`, `mysqli`,
+16.5) — mit `pdo_mysql`, `mysqli`,
 `openssl`, `gd`, `zip`, `mbstring`; Node **22.22** samt einem Playwright des
 Abbilds und dessen Chromium unter `/opt/pw-browsers/`. **Das Playwright des
 Abbilds benutzt seit Nr. 393 kein Prüfmittel mehr:** `aufbauen.sh` hebt auf

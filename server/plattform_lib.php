@@ -243,7 +243,7 @@ function plattform_db_variable(PDO $pdo, string $name): ?string
  * `opcache_get_status` in `disable_functions`; die Statusseite zeigte dort
  * „OPcache: aus", waehrend die `phpinfo()` derselben Anlage „Up and Running"
  * meldete. Die Anwendung behauptete etwas, das sie nicht messen konnte —
- * das verbietet `docs/Technik.md` 7.1.
+ * das verbietet `docs/Technik.md` 13.
  */
 function plattform_funktion(string $name): ?bool
 {

@@ -9,6 +9,7 @@ Verlauf bis zum Schnitt). Die Fassungszählung läuft fortlaufend weiter.
 
 | Fassung | Datum | Anlass | Was |
 |---|---|---|---|
+| 257 | 01.01.2027 | 13 | Zuarbeit „Plattformvergleich Staging" gestrichen: Die Tabelle dazu steht nach GV-13 nicht mehr in `Technik.md`, die Werte zeigt Betrieb → Status. |
 | 256 | 01.01.2027 | 13 | Umsetzung von Konzept GV begonnen. Kopf: Stand `7aed710` (PR #201). |
 | 255 | 01.01.2027 | 13 | Konzept GV freigegeben (E-GV-01 bis -13); R5, R11, R70, R72 geändert, Zuarbeit GV-M2 neu. R11 nannte noch die 7.x-Sicherung. Kopf: Stand `f35c39f`, KA-07 war längst gemergt und getaggt. |
 | 254 | 30.12.2026 | R93 | Konzept MB freigegeben: Logos und Farben verlassen zu v1.0 das öffentliche Repo. R68 geändert: Altrepositorium wird privat statt öffentlich archiviert. |

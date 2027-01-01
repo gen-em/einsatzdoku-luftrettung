@@ -18,8 +18,8 @@ require_once __DIR__ . '/mission_fields_lib.php';   // mf_optionen()
  *
  * Der vollstaendige Filterzustand steht im URL-Fragment (#...), nie im
  * Query-String — Fragmente werden nicht an den Server gesendet und landen
- * daher nicht im Zugriffsprotokoll. Die Parameternamen sind in Technik.md
- * dokumentiert.
+ * daher nicht im Zugriffsprotokoll. Die Parameternamen stehen in der Liste
+ * FILTER weiter unten.
  */
 ui_seite_start(['titel' => 'Suche']);
 ?>
@@ -498,8 +498,7 @@ const esc = EdHtml.escape;
  *
  * 'kurz' ist der Parametername im Fragment. Diese Namen sind Teil der
  * geteilten Links und duerfen nicht nachtraeglich umbenannt werden —
- * sonst brechen bereits verschickte Links. Sie sind in Technik.md
- * dokumentiert.
+ * sonst brechen bereits verschickte Links.
  * ================================================================== */
 const FILTER = [
   { kurz: 'q', el: 'f-q', art: 'text', gruppe: null },
