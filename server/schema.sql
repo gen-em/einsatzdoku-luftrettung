@@ -1,4 +1,4 @@
--- Einsatzdokumentation Notarzt — Schema v2.0 (MySQL >= 8.0.13 / MariaDB >= 10.6)
+-- Gen-EM NAdoku — Schema v2.0 (MySQL >= 8.0.13 / MariaDB >= 10.6)
 --
 -- DIE UNTERGRENZE STAND HIER BIS WEB 20.24.2 AUF "MySQL >= 5.7 / MariaDB >=
 -- 10.2" und war damit doppelt falsch: Sie widersprach `plattform_lib.php`

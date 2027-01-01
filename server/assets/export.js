@@ -1402,16 +1402,14 @@
     }
 
     /** Dateiname nach dem Muster
-     *  einsatzdokumentation_export_TT-MM-JJJJ_<profil>_<inhalt>_<schutz>_<konto>.<endung>
+     *  nadoku_export_TT-MM-JJJJ_<profil>_<inhalt>_<schutz>_<konto>.<endung>
      *  Das Datum ist der Tag der Erstellung, nicht der Zeitraum — der steht in
      *  der Datei selbst (Titelzeile bzw. LIESMICH.txt).
      *
-     *  'einsatzdokumentation', nicht 'luftrettungsdokumentation': Ein Archiv
-     *  mit bodengebundenen Notarzteinsaetzen hiesse sonst nach einer
-     *  Rettungsart, die darin gar nicht vorkommt — und der
+     *  'nadoku' benennt die SOFTWARE, wie `creator` in der GPX-Datei: Der
      *  Dateiname ist die Angabe, die man noch sieht, wenn die Datei laengst in
-     *  einem fremden Ordner liegt. Aeltere Dateien behalten ihren Namen; der
-     *  Import erkennt Dateien an der Kopfzeile, nicht am Namen. */
+     *  einem fremden Ordner liegt. Der Import erkennt Dateien an der
+     *  Kopfzeile, nicht am Namen. */
     var PROFIL_KUERZEL = { a: 'standard', c: 'guteseele', b: 'csv' };
 
     /** Freitext -> dateisystemsicheres Segment. Umlaute werden nach deutscher
@@ -1461,7 +1459,7 @@
     function dateiName(fmt, endung, patient, verschluesselt) {
         var j = new Date();
         var datum = pad2(j.getDate()) + '-' + pad2(j.getMonth() + 1) + '-' + j.getFullYear();
-        return 'einsatzdokumentation_export_' + datum + '_'
+        return 'nadoku_export_' + datum + '_'
             + (PROFIL_KUERZEL[fmt] || 'export') + '_'
             + (patient ? 'mit-pers' : 'ohne-pers') + '_'
             + (verschluesselt ? 'verschl' : 'unverschl') + '_'
@@ -1617,8 +1615,8 @@
             }
 
             var titel = alles
-                ? 'Einsatzdokumentation – gesamter Zeitraum'
-                : 'Einsatzdokumentation ' + dmyDE(von) + ' – ' + dmyDE(bis);
+                ? 'Gen-EM NAdoku – Einsätze, gesamter Zeitraum'
+                : 'Gen-EM NAdoku – Einsätze ' + dmyDE(von) + ' – ' + dmyDE(bis);
 
             var built;
             /* Der Name der Datei, die WIRKLICH im Download landet.

@@ -2984,7 +2984,7 @@ die Teile mit („Einträge werden übertragen (Teil 2 von 5) …"), und die
 Abschlussmeldung nennt Einträge, Aufzeichnungen und Punkte.
 
 **Die Abschlussmeldung nennt außerdem den Dateinamen** (seit Web 12.2.1) —
-etwa `einsatzdoku-backup-2026-09-01.edbak`. Das Herunterladen läuft ohne
+etwa `nadoku-backup-2026-09-01.edbak`. Das Herunterladen läuft ohne
 Rückfrage und ohne Ton durch; wer nicht gerade auf die Download-Leiste des
 Browsers sieht, bekommt davon nichts mit. **Wo** die Datei landet, sagt die
 Meldung nicht: Das entscheidet die Einstellung deines Browsers — meist der
@@ -3500,7 +3500,7 @@ mit „Dies ist kein Backup“; das steht jetzt in der Einleitung der Exportkart
 **Der Dateiname sagt, was drin ist.** Er ist so aufgebaut:
 
 ```
-einsatzdokumentation_export_06-08-2026_standard_mit-pers_verschl_philipp-mueller.zip
+nadoku_export_06-08-2026_standard_mit-pers_verschl_philipp-mueller.zip
 ```
 
 Der Reihe nach: der Tag der Erstellung, das gewählte Format (`standard`,
@@ -5138,7 +5138,7 @@ Browsertab, Kopfleiste, Anmeldeseite, Wartungsseite, Schlüsselblatt — und
 **jede E-Mail**, die diese Anlage verschickt. Zwei Felder:
 
 - **Name** — der lange. Er steht im Betreff jeder Mail und unter der
-  Grußformel. Vorgabe: *Gen-EM Einsatzdokumentation Notarzt*.
+  Grußformel. Vorgabe: *Gen-EM NAdoku*.
 - **Kurzname** — der kurze. Er steht dort, wo wenig Platz ist: im
   Browsertab, oben in der Kopfleiste neben dem Zeichen und auf der
   Anmeldeseite. Vorgabe: *Gen-EM NAdoku*.

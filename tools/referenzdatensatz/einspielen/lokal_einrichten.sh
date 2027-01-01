@@ -82,7 +82,7 @@ ANTWORT=$(curl -s --noproxy '*' -b "$JAR" -c "$JAR" -X POST "http://$ADRESSE/ins
   --data-urlencode "smtp_host=127.0.0.1" --data-urlencode "smtp_port=2525" \
   --data-urlencode "smtp_user=noreply@example.invalid" --data-urlencode "smtp_pass=x" \
   --data-urlencode "smtp_from=noreply@example.invalid" \
-  --data-urlencode "smtp_from_name=Einsatzdoku")
+  --data-urlencode "smtp_from_name=Gen-EM NAdoku")
 LINK=$(printf '%s' "$ANTWORT" \
        | grep -o 'https\{0,1\}://[^"<[:space:]]*pw_handling.php[^"<[:space:]]*' | head -1)
 if [ -z "$LINK" ]; then

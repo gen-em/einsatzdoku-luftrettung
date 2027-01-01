@@ -866,7 +866,7 @@ function komp_kopfzeilen(PDO $pdo, array $tabellen, array $z): array
     try { $server = (string)$pdo->getAttribute(PDO::ATTR_SERVER_VERSION); } catch (Throwable) {}
 
     $raus = [
-        '-- Einsatzdokumentation Notarzt — Komplett-Backup der Installation',
+        '-- Gen-EM NAdoku — Komplett-Backup der Installation',
         '-- Erzeugt am:        ' . iso_utc() . ' (UTC)',
         '-- Web-Version:       ' . (defined('WEB_VERSION') ? WEB_VERSION : 'unbekannt'),
         '-- Migrationsstand:   ' . ($stand !== '' ? $stand : 'keiner') . ' (' . $zahl . ' Einträge)',

@@ -14,6 +14,29 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 27.1.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-01.
+
+### Geändert
+
+- **Web — E-Mails und Dateien heißen jetzt überall NAdoku.** Die Kopfleiste
+  sagte „Gen-EM NAdoku", die Post kam von der „Gen-EM Einsatzdokumentation
+  Notarzt", und Backups und Exporte trugen einen dritten Namen. Jetzt gilt
+  eine Vorgabe für alle Stellen; einen selbst eingestellten Namen lässt die
+  Umstellung stehen. Dateien mit altem Namen lassen sich weiter einlesen,
+  denn erkannt werden sie am Inhalt. Die Unterzeile „Einsatzdokumentation
+  Notarzt" auf den Anmeldeseiten bleibt, sie beschreibt die Sache.
+
+### Behoben
+
+- **Web — wer die Vorgabe des Namens speicherte, legte sie fest.** Das
+  Formular unter Installation zeigt den geltenden Namen und schickte ihn beim
+  Speichern mit, sodass die Anlage danach bei diesem Wortlaut blieb, auch
+  wenn eine neue Fassung eine andere Vorgabe mitbringt. Jetzt bleibt das Feld
+  in diesem Fall leer abgelegt. Wer früher gespeichert hat, leert das Feld
+  „Name" einmal von Hand.
+
 ## [Web 27.0.1] — unveröffentlicht
 
 ### Behoben

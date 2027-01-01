@@ -678,11 +678,20 @@ komp_bau_weg((string)$z2['bau']);
  * ging ohne Endmarke durch. Drei Faelle, und der zweite ist der Befund.
  * ====================================================================== */
 kopf('Teil 8a — Welcher Dump ist ein eigener? (F-R17-33)');
-$kopfNeu = "-- Einsatzdokumentation Notarzt — Komplett-Backup der Installation\n-- Erzeugt am: …\n";
+$kopfNeu = "-- Gen-EM NAdoku — Komplett-Backup der Installation\n-- Erzeugt am: …\n";
+$kopfEd  = "-- Einsatzdokumentation Notarzt — Komplett-Backup der Installation\n-- Erzeugt am: …\n";
 $kopfAlt = "-- Einsatzdokumentation Notarzt — Komplettsicherung der Installation\n-- Erzeugt am: …\n";
 $kopfFremd = "-- MySQL dump 10.13  Distrib 8.0.36, for Linux (x86_64)\n--\n-- Host: localhost\n";
 pruef('Ein Dump mit heutigem Kopf ist ein eigener', function_exists('komp_dump_eigen')
       && komp_dump_eigen($kopfNeu), 'Komplett-Backup der Installation');
+/* DER PRODUKTNAME IM KOPF GEHOERT NICHT ZUR KENNUNG. Er darf wechseln, ohne
+ * dass ein Stand von davor als fremd gilt und ohne Endmarke durchgeht. */
+pruef('Ein Dump mit dem frueheren Produktnamen im Kopf ist ein eigener',
+      function_exists('komp_dump_eigen') && komp_dump_eigen($kopfEd),
+      'Einsatzdokumentation Notarzt');
+pruef('Der Erzeuger schreibt den heutigen Kopf',
+      (komp_kopfzeilen($pdo, [], [])[0] ?? '') === strtok($kopfNeu, "\n"),
+      (string)strtok($kopfNeu, "\n"));
 pruef('Ein Dump mit dem Kopf von vor S7 ist ein eigener — er braucht die Endmarke',
       function_exists('komp_dump_eigen') && komp_dump_eigen($kopfAlt),
       'Komplettsicherung der Installation');

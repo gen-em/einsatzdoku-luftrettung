@@ -4461,7 +4461,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         /* DER DATEINAME STEHT IN EINER VARIABLEN, weil ihn zwei Stellen
          * brauchen: der Download und die Meldung darunter. Zwei Ausdrücke
          * nebeneinander liefen mit dem nächsten Tageswechsel auseinander. */
-        const dateiname = 'einsatzdoku-backup-'
+        const dateiname = 'nadoku-backup-'
           + new Date().toISOString().slice(0, 10) + '.edbak';
         a.download = dateiname;
         a.click();

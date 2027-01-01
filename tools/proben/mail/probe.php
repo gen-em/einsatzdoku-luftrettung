@@ -232,6 +232,21 @@ foreach ($katalog as $k => $e) {
 pruef('Kein Eintrag erzeugt leeren Betreff oder Text', $leer === [],
       count($katalog) . ' Eintraege gerendert');
 
+/* DER NAME, IN JEDER VORLAGE. Betreff oder Rumpf traegt ihn, und nie steht
+ * ein Artikel davor: Er ist einstellbar, und „bei der NAdoku" waere die
+ * Folge eines Katalogs, der das Geschlecht des Namens zu kennen glaubt. */
+$ohneName = []; $mitArtikel = [];
+foreach ($katalog as $k => $e) {
+    $alles = ($e['betreff'])($beispiel) . "\n" . ($e['text'])($beispiel);
+    if (!str_contains($alles, instanz_name())) { $ohneName[] = $k; }
+    if (preg_match('/\b(der|die|das|dem|den|zur|zum|beim|im)\s+' . preg_quote(instanz_name(), '/') . '/u',
+                   $alles)) { $mitArtikel[] = $k; }
+}
+pruef('Jede Vorlage traegt den Namen der Installation', $ohneName === [],
+      $ohneName === [] ? instanz_name() : implode(', ', $ohneName));
+pruef('Vor dem Namen steht nirgends ein Artikel', $mitArtikel === [],
+      $mitArtikel === [] ? count($katalog) . ' Eintraege' : implode(', ', $mitArtikel));
+
 /* Die Mail `totp_zurueckgesetzt` hat drei Fassungen
  * — Verwaltung, Wiederherstellungsschluessel, Notzugang. Der Notzugang steht
  * nur offen, wenn es genau eine BetreiberIn gibt; ein Verweis „melde dich
@@ -283,6 +298,15 @@ pruef('In keinem der beiden steht ein fest eingebauter Markenname',
 shell_exec('php -r ' . escapeshellarg(
     'require "' . $wurzel . '/server/db.php";'
     . 'app_state_setzen("instanz_name", "");app_state_setzen("instanz_kontakt", "");') . ' 2>&1');
+
+/* WER DIE VORGABE SPEICHERT, LEGT NICHTS FEST. Das Formular zeigt den
+ * geltenden Namen und schickt ihn mit; als Wert abgelegt, hielte er die
+ * Installation bei einer Vorgabe fest, die eine spaetere Fassung aendert. */
+$gespeichert = (string)shell_exec('php -r ' . escapeshellarg(
+    'require "' . $wurzel . '/server/mail_lib.php";'
+    . '[$ok] = instanz_namen_setzen(INSTANZ_NAME_VORGABE, " " . INSTANZ_KURZ_VORGABE);'
+    . 'echo json_encode([$ok, app_state_lesen("instanz_name"), app_state_lesen("instanz_kurz")]);') . ' 2>&1');
+pruef('Die gespeicherte Vorgabe liegt als leer ab', $gespeichert === '[true,"",""]', $gespeichert);
 
 /* ======================================================================== */
 abschnitt('3  Zustellung gegen einen antwortenden Server');

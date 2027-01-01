@@ -156,7 +156,7 @@ try {
                      seite.locator('button', { hasText: 'Versiegelt herunterladen' }).first().click()]);
   const fehlermeldung = (await seite.locator('.meldung-fehler').first().innerText().catch(() => ''))
                         .replace(/\s+/g, ' ');
-  pruef('Eine zu kurze Passphrase wird abgewiesen', fehlermeldung.includes('8 Zeichen'),
+  pruef('Eine zu kurze Passphrase wird abgewiesen', /mindestens \d+ Zeichen/.test(fehlermeldung),
         fehlermeldung.slice(0, 90));
 
   // 5. Zeitplan speichern und wieder zurückstellen

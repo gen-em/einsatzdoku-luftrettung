@@ -21,11 +21,9 @@ require_once __DIR__ . '/konfig_lib.php';
  * 2. DIE TEXTE STANDEN AN ACHT STELLEN. 82 Zeilen Mailtext, verteilt ueber
  *    `admin_users.php`, `admin_user.php`, `email_lib.php`, `pair.php`,
  *    `reset_request.php`, `speicher_lib.php`, `adminbackup_lib.php` und
- *    `betrieb_status.php`. Dass das driftet, ist keine Vermutung: Neun
- *    Betreffzeilen hiessen „… — Gen-EM Einsatzdokumentation Notarzt", eine
- *    hiess „Testmail — Einsatzdokumentation Notarzt" — ohne „Gen-EM".
- *    Niemandem aufgefallen, weil man dafuer acht Dateien nebeneinanderlegen
- *    muesste.
+ *    `betrieb_status.php`. Dass das driftet, ist keine Vermutung: Der Name
+ *    im Betreff stand dort in zwei Schreibweisen, und niemandem fiel es auf,
+ *    weil man dafuer acht Dateien nebeneinanderlegen muesste.
  *
  *    Das Haus arbeitet ueberall sonst mit Katalogen (`mission_fields.php`,
  *    `RATE_GRENZEN`, `migrationen_katalog()`, `jobs_katalog()`), und
@@ -185,6 +183,10 @@ const MAIL_JE_LAUF = 10;
  * DER NAME KOMMT AUS `instanz_name()`, nicht aus einer Zeichenkette. Sonst
  * haette der Katalog den Fehler, den er beseitigen soll — nur an einer
  * Stelle statt an acht.
+ *
+ * KEIN ARTIKEL VOR DEM NAMEN. Er ist einstellbar, und sein Geschlecht kennt
+ * der Katalog nicht: „bei …", „zu …", „von …" tragen jeden Namen, „bei der …"
+ * nur einen weiblichen.
  */
 function mail_katalog(): array
 {
@@ -193,9 +195,9 @@ function mail_katalog(): array
     return [
         'einladung' => [
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link'],
-            'betreff' => fn(array $d): string => 'Willkommen bei der ' . $n,
+            'betreff' => fn(array $d): string => 'Willkommen bei ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "für dich wurde ein Zugang zur " . $n . " angelegt.\n"
+                "für dich wurde ein Zugang zu " . $n . " angelegt.\n"
                 . "Über den folgenden Link legst du dein persönliches Passwort fest — der Link ist\n"
                 . "24 Stunden gültig:\n\n"
                 . $d['link'],
@@ -216,7 +218,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 3600, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Neues Passwort — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "für deinen Zugang zur " . $n . " wurde ein neues\n"
+                "für deinen Zugang zu " . $n . " wurde ein neues\n"
                 . "Passwort angefordert. Über den folgenden Link kannst du es setzen — der Link ist\n"
                 . "eine Stunde gültig:\n\n"
                 . $d['link'],
@@ -229,7 +231,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 3600, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Neues Passwort — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "für deinen Zugang zur " . $n . " wurde ein neues\n"
+                "für deinen Zugang zu " . $n . " wurde ein neues\n"
                 . "Passwort angefordert. Über den folgenden Link kannst du es setzen — der Link ist\n"
                 . "eine Stunde gültig:\n\n"
                 . $d['link'],
@@ -245,7 +247,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => null, 'pflicht' => ['alt', 'neu', 'durch'],
             'betreff' => fn(array $d): string => 'Anmeldeadresse geändert — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "die Anmeldeadresse deines Zugangs zur " . $n . "\n"
+                "die Anmeldeadresse deines Zugangs zu " . $n . "\n"
                 . "wurde geändert:\n\n"
                 . "  bisher: " . $d['alt'] . "\n"
                 . "  jetzt:  " . $d['neu'] . "\n\n"
@@ -262,7 +264,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link', 'alt'],
             'betreff' => fn(array $d): string => 'Neue Anmeldeadresse bestätigen — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "für deinen Zugang zur " . $n . " soll diese Adresse die neue\n"
+                "für deinen Zugang zu " . $n . " soll diese Adresse die neue\n"
                 . "Anmeldeadresse werden. Bisher ist es " . $d['alt'] . ".\n\n"
                 . "Bestätige den Wechsel hier:\n\n"
                 . "  " . $d['link'] . "\n\n"
@@ -276,7 +278,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => null, 'pflicht' => ['termin', 'link'],
             'betreff' => fn(array $d): string => 'Löschung deines Zugangs — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "du hast die Löschung deines Zugangs zur " . $n . " beantragt.\n\n"
+                "du hast die Löschung deines Zugangs zu " . $n . " beantragt.\n\n"
                 . "  Endgültig gelöscht wird am: " . $d['termin'] . "\n\n"
                 . "Bis dahin ist der Zugang gesperrt, aber nichts ist fort. **Melde dich\n"
                 . "einfach an, und die Löschung ist zurückgenommen** — ein eigener Knopf\n"
@@ -294,7 +296,7 @@ function mail_katalog(): array
             'betreff' => fn(array $d): string => 'Dein Konto ist zu ' . $d['prozent']
                                                . ' % voll — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "dein Zugang zur " . $n . " nähert sich seiner Grenze:\n\n"
+                "dein Zugang zu " . $n . " nähert sich seiner Grenze:\n\n"
                 . "  Einsätze: " . $d['einsaetze'] . "\n"
                 . "  Speicher: " . $d['speicher'] . "\n\n"
                 . "Ist eine der beiden Grenzen erreicht, nimmt der Server keine\n"
@@ -313,7 +315,7 @@ function mail_katalog(): array
             'pflicht' => ['geraet', 'geraet_id', 'zeitpunkt'],
             'betreff' => fn(array $d): string => 'Neues Gerät gekoppelt — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "mit deinem Konto der " . $n . " wurde soeben ein\n"
+                "mit deinem Konto bei " . $n . " wurde soeben ein\n"
                 . "neues Gerät gekoppelt. Das Gerät hat den Code gezeigt, du hast ihn im Web\n"
                 . "eingegeben und am Gerät mit Ja bestätigt:\n\n"
                 . "  Gerät:     " . $d['geraet'] . "\n"
@@ -329,7 +331,7 @@ function mail_katalog(): array
             'art' => 'geraet', 'frist' => null, 'pflicht' => ['geraet_id', 'zeitpunkt'],
             'betreff' => fn(array $d): string => 'Gerät getrennt — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "ein Gerät hat seine Verbindung zu deinem Konto der\n"
+                "ein Gerät hat seine Verbindung zu deinem Konto bei\n"
                 . $n . " soeben selbst getrennt:\n\n"
                 . "  Geräte-ID: " . $d['geraet_id'] . "\n"
                 . "  Zeitpunkt: " . $d['zeitpunkt'] . " Uhr",
@@ -388,12 +390,12 @@ function mail_katalog(): array
                 : 'Serverschlüssel gewechselt — ') . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
                 (($d['weg'] ?? 'oberflaeche') === 'hand'
-                    ? "in der Konfiguration der " . $n . " steht ein Wechsel des Serverschlüssels,\n"
+                    ? "in der Konfiguration von " . $n . " steht ein Wechsel des Serverschlüssels,\n"
                       . "dessen Beginn nicht über die Karte vermerkt ist: neu Kennung " . $d['neu'] . ",\n"
                       . "bisher " . $d['alt'] . ". Entweder hat ihn jemand von Hand in config.php\n"
                       . "eingetragen, oder der Beginn über die Karte ist gescheitert — dann steht es\n"
                       . "im Reiter System.\n"
-                    : "der Serverschlüssel der " . $n . " ist gewechselt worden: neu Kennung\n"
+                    : "der Serverschlüssel von " . $n . " ist gewechselt worden: neu Kennung\n"
                       . $d['neu'] . ", bisher " . $d['alt'] . ".\n")
                 . "Die Anlage hüllt jetzt in Häppchen um, was sie erreicht, und weist jedes\n"
                 . "Stück mit dem neuen nach.\n\n"
@@ -408,7 +410,7 @@ function mail_katalog(): array
             'art' => 'betrieb', 'frist' => 86400, 'pflicht' => ['neu', 'alt', 'link'],
             'betreff' => fn(array $d): string => 'Serverschlüssel-Wechsel abgeschlossen — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "der Wechsel des Serverschlüssels der " . $n . " ist abgeschlossen: Der\n"
+                "der Wechsel des Serverschlüssels von " . $n . " ist abgeschlossen: Der\n"
                 . "bisherige (Kennung " . $d['alt'] . ") steht nicht mehr in der Konfiguration, alles\n"
                 . "auf dem Server liegt unter dem neuen (Kennung " . $d['neu'] . ").\n\n"
                 . "Was auf dem Backup-Ziel liegt, öffnet weiterhin nur der bisherige. Das\n"
@@ -475,7 +477,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 172800, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Adresse bestätigen — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "mit dieser Adresse wurde ein Zugang zur " . $n . " angefordert.\n"
+                "mit dieser Adresse wurde ein Zugang zu " . $n . " angefordert.\n"
                 . "Über den folgenden Link bestätigst du die Adresse und legst dein Passwort fest —\n"
                 . "der Link ist 48 Stunden gültig:\n\n"
                 . $d['link'],
@@ -495,7 +497,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 172800, 'pflicht' => [],
             'betreff' => fn(array $d): string => 'Du hast hier schon ein Konto — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "mit dieser Adresse wurde gerade ein Zugang zur " . $n . "\n"
+                "mit dieser Adresse wurde gerade ein Zugang zu " . $n . "\n"
                 . "angefordert — es gibt hier aber schon ein Konto dafür.\n\n"
                 . "Es wurde deshalb nichts angelegt und nichts geändert. Melde dich wie gewohnt an;\n"
                 . "wenn du dein Passwort nicht mehr weißt, nimm auf der Anmeldeseite\n"
@@ -508,7 +510,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Dein Zugang ist frei — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "dein Zugang zur " . $n . " ist jetzt freigeschaltet.\n"
+                "dein Zugang zu " . $n . " ist jetzt freigeschaltet.\n"
                 . "Du kannst dich ab sofort anmelden:\n\n"
                 . $d['link']),
         ],
@@ -528,7 +530,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 172800, 'pflicht' => ['link', 'zeitpunkt'],
             'betreff' => fn(array $d): string => 'Adresse bestätigen — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "hier ist noch einmal der Link, mit dem du deine Adresse bei der " . $n . "\n"
+                "hier ist noch einmal der Link, mit dem du deine Adresse bei " . $n . "\n"
                 . "bestätigst und dein Passwort festlegst. Er gilt bis " . $d['zeitpunkt'] . ";\n"
                 . "ein früher verschickter Link gilt nicht mehr:\n\n"
                 . $d['link'],
@@ -557,14 +559,14 @@ function mail_katalog(): array
              * Webspace, Datenbank UND Passwort hatte. */
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
                 match ($d['weg'] ?? '') {
-                    'schluessel' => "der Zweitfaktor deines Kontos bei der " . $n . " ist mit dem\n"
+                    'schluessel' => "der Zweitfaktor deines Kontos bei " . $n . " ist mit dem\n"
                         . "Wiederherstellungsschlüssel vom Notfallblatt zurückgesetzt worden. Die Anmeldung\n"
                         . "fragt ab jetzt nur nach dem Passwort; deine\n",
-                    'notweg'     => "der Zweitfaktor deines Kontos bei der " . $n . " ist über den\n"
+                    'notweg'     => "der Zweitfaktor deines Kontos bei " . $n . " ist über den\n"
                         . "Notzugang zurückgesetzt worden — mit einer Datei im Anwendungsverzeichnis,\n"
                         . "dem Wert aus der Datenbank und deinem Passwort. Die Anmeldung fragt ab\n"
                         . "jetzt nur nach dem Passwort; deine\n",
-                    default      => "die Verwaltung der " . $n . " hat den Zweitfaktor deines Kontos\n"
+                    default      => "die Verwaltung von " . $n . " hat den Zweitfaktor deines Kontos\n"
                         . "zurückgesetzt. Die Anmeldung fragt ab jetzt nur nach dem Passwort; deine\n",
                 }
                 . "Wiederherstellungscodes, ein gedrucktes Codeblatt und deine Passkeys gelten\n"
@@ -598,7 +600,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Rückweg beim Zweitfaktor erneuert — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "an deinem Konto bei der " . $n . " ist der Rückweg mit dem\n"
+                "an deinem Konto bei " . $n . " ist der Rückweg mit dem\n"
                 . "Wiederherstellungsschlüssel erneuert worden — dafür wurde dein Passwort\n"
                 . "eingegeben. Dein Notfallblatt bleibt gültig.\n\n"
                 . $d['link'],
@@ -616,7 +618,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['alt', 'neu', 'link', 'bis'],
             'betreff' => fn(array $d): string => 'Deine Anmeldeadresse wurde geändert — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "die Verwaltung der " . $n . " hat die Anmeldeadresse deines Kontos\n"
+                "die Verwaltung von " . $n . " hat die Anmeldeadresse deines Kontos\n"
                 . "geändert:\n\n"
                 . "  bisher: " . $d['alt'] . "\n"
                 . "  neu:    " . $d['neu'] . "\n\n"
@@ -638,7 +640,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Neue Wiederherstellungscodes — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "an deinem Konto bei der " . $n . " sind neue Wiederherstellungscodes für den\n"
+                "an deinem Konto bei " . $n . " sind neue Wiederherstellungscodes für den\n"
                 . "Zweitfaktor erzeugt worden. Die bisherigen Codes und ein gedrucktes Codeblatt\n"
                 . "gelten ab jetzt nicht mehr.\n\n"
                 . $d['link'],
@@ -654,7 +656,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Wiederherstellungsschlüssel erneuert — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "an deinem Konto bei der " . $n . " ist der Wiederherstellungsschlüssel\n"
+                "an deinem Konto bei " . $n . " ist der Wiederherstellungsschlüssel\n"
                 . "erneuert worden — dafür wurde dein Passwort eingegeben. Der bisherige\n"
                 . "Schlüssel auf deinem Notfallblatt gilt ab jetzt nicht mehr.\n\n"
                 . $d['link'],
@@ -670,7 +672,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link', 'ziel'],
             'betreff' => fn(array $d): string => 'Konto-Backup zum Einspielen freigegeben — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "die Verwaltung der " . $n . " hat ein Konto-Backup zum Einspielen\n"
+                "die Verwaltung von " . $n . " hat ein Konto-Backup zum Einspielen\n"
                 . "freigegeben, und zwar für das Konto " . $d['ziel'] . ". Eingespielt wird es\n"
                 . "dort unter Einstellungen → Backup, mit dem Wiederherstellungsschlüssel.\n\n"
                 . $d['link'],
@@ -687,7 +689,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link', 'bezeichnung'],
             'betreff' => fn(array $d): string => 'Passkey hinzugefügt — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "an deinem Konto bei der " . $n . " ist ein Passkey hinzugefügt worden:\n"
+                "an deinem Konto bei " . $n . " ist ein Passkey hinzugefügt worden:\n"
                 . "„" . $d['bezeichnung'] . "“. Er ersetzt bei der Anmeldung den Code aus der App.\n\n"
                 . $d['link'],
                 "Falls du das nicht warst, entferne ihn dort, ändere umgehend dein Passwort\n"
@@ -698,7 +700,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link', 'bezeichnung'],
             'betreff' => fn(array $d): string => 'Passkey entfernt — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "an deinem Konto bei der " . $n . " ist ein Passkey entfernt worden:\n"
+                "an deinem Konto bei " . $n . " ist ein Passkey entfernt worden:\n"
                 . "„" . $d['bezeichnung'] . "“. Die Anmeldung fragt dort wieder nach dem Code.\n\n"
                 . $d['link'],
                 "Falls du das nicht warst, ändere bitte umgehend dein Passwort und melde dich\n"
@@ -715,7 +717,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link', 'bezeichnung'],
             'betreff' => fn(array $d): string => 'Passkey abgewiesen — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "an deinem Konto bei der " . $n . " ist eine Anmeldung mit dem Passkey\n"
+                "an deinem Konto bei " . $n . " ist eine Anmeldung mit dem Passkey\n"
                 . "„" . $d['bezeichnung'] . "“ abgewiesen worden: Sein Zähler lag nicht über dem\n"
                 . "zuletzt gesehenen. Das heißt, dieser Passkey wurde zuletzt auf einem anderen\n"
                 . "Gerät benutzt — es gibt eine Kopie, oder ein Gerät wurde aus einer Sicherung\n"
@@ -731,7 +733,7 @@ function mail_katalog(): array
             'art' => 'konto', 'frist' => 86400, 'pflicht' => ['link'],
             'betreff' => fn(array $d): string => 'Registrierung verfallen — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
-                "deine Registrierung bei der " . $n . " ist verfallen —\n"
+                "deine Registrierung bei " . $n . " ist verfallen —\n"
                 . "sie wurde nicht innerhalb der Frist freigeschaltet und deshalb gelöscht.\n\n"
                 . "Es liegt nicht an dir, und es ist nichts verloren: Du kannst dich jederzeit\n"
                 . "neu registrieren.\n\n"
@@ -766,7 +768,7 @@ function mail_katalog(): array
             'betreff' => fn(array $d): string => 'Ankündigung — ' . $n,
             'text' => fn(array $d): string => mail_rahmen('Hallo,',
                 wordwrap((string)$d['text'], 78),
-                "Diese Nachricht ging an alle Konten der " . $n . ",\n"
+                "Diese Nachricht ging an alle Konten von " . $n . ",\n"
                 . "die sich anmelden können. Dieselbe Ankündigung steht bis zu ihrem Ablauf\n"
                 . "über jeder Seite der Anwendung."),
         ],

@@ -106,6 +106,7 @@ tools/wortliste/__pycache__/
 # gewachsen, und tools/vollstaendigkeit/ und tools/screenshots/ fehlten —
 # beide erzeugen inzwischen ebenfalls Bytecode (O10).
 tools/**/__pycache__/
+android/werkzeuge/__pycache__/
 
 # Erzeugnisse des Referenzdatensatz-Generators. Rund 25 MB, vollstaendig aus
 # den Quelldaten ableitbar (ein Lauf dauert zwei Sekunden) und deterministisch

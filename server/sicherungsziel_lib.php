@@ -932,7 +932,7 @@ function sz_verbindung_pruefen(array $ziel): array
 {
     $schritte = [];
     $name = 'edverbindungsprobe-' . bin2hex(random_bytes(6)) . '.txt';
-    $inhalt = "Verbindungsprobe der Einsatzdokumentation.\n"
+    $inhalt = "Verbindungsprobe von Gen-EM NAdoku.\n"
             . "Diese Datei darf gelöscht werden.\n";
     $tmp = tempnam(sys_get_temp_dir(), 'sz');
     if ($tmp === false) {

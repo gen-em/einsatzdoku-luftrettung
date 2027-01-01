@@ -1,4 +1,4 @@
-/* Einsatzdoku — der Kopplungsrundlauf im Browser.
+/* Gen-EM NAdoku — der Kopplungsrundlauf im Browser.
  *
  * WOFUER, UND WARUM NEBEN probe.php. Die Kopplungsprobe daneben fragt den
  * Endpunkt: Antwortet `pair.php` richtig? Diese Datei fragt den WEG: Kann ein

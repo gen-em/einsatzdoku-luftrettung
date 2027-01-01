@@ -665,7 +665,7 @@ async function kachelAntwort(route) {
   const url = route.request().url();
   try {
     if (!kachelLager.has(url)) {
-      const a = await fetch(url, { headers: { 'User-Agent': 'einsatzdoku-pruefwerkzeug/1.0' } });
+      const a = await fetch(url, { headers: { 'User-Agent': 'nadoku-pruefwerkzeug/1.0' } });
       kachelLager.set(url, {
         status: a.status,
         ct: a.headers.get('content-type') || 'image/png',

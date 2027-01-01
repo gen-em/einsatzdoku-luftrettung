@@ -1,13 +1,13 @@
 # Rahmenplan — Programm „Gen-EM NAdoku" bis v1.0
 
-**Fassung 255 (01.01.2027)** · Steuerung: Reihenfolge, Status, programmweite
+**Fassung 256 (01.01.2027)** · Steuerung: Reihenfolge, Status, programmweite
 Entscheidungen. Verlauf: `Rahmenplan-Verlauf.md`. Fassungen 1–15:
 `Rahmenplan-Archiv.md`; Fassungen 16–124: `Rahmenplan-Archiv-2.md`.
 
-**Stand `origin/main`** (Commit `f35c39f`, PR #200, gemessen 01.01.2027): Web 27.0.1 ·
+**Stand `origin/main`** (Commit `7aed710`, PR #201, gemessen 01.01.2027): Web 27.0.1 ·
 Uhr 6.0.2 · Android 0.27.1; Tags `web-v27.0.1`, `android-v0.27.1` (20.11.2026), `uhr-v6.0.2` (21.11.2026).
-**Läuft:** 13 — Konzept GV freigegeben, Umsetzung noch nicht begonnen. 28 — offen nur der Garmin-Teil KG (Gerätetests).
-**Als Nächstes:** GV-01 (13), danach 14 mit Konzept MB.
+**Läuft:** 13 — Konzept GV in Umsetzung, Stand je Paket im Statusblock des Konzepts. 28 — offen nur der Garmin-Teil KG (Gerätetests).
+**Als Nächstes:** nach 13 folgt 14 mit Konzept MB.
 **Offene PRs:** keine.
 **Fällig bei der Betreiberin:** 46 Posten (Abschnitt 6.1). **`update.php`:** auf Staging nichts offen (Betreiberin, 12.11.2026, nach KA-06b-2); auf Produktiv seit dem Tag `web-v24.11.0` fällig, falls noch nicht aufgerufen (Migration `2026_11_07_darstellung`).
 
@@ -119,7 +119,7 @@ weil das Altbestand-Werkzeug ein einziges Konto voraussetzte.
 |---|---|---|---|---|---|
 | 6 | **S4 — Rest, Teil C** | Play Console nach R65: interner Test-Track für Handy und Uhr unter einem Eintrag, Versionscode-Versatz, Signaturweg; Android 1.0.0 (E-R45-7). Die Vorbereitung ohne D-U-N-S und Schlüssel ist gebaut (Android 0.13.0), die Gerätetests sind erfolgt (24.09.2026) | D-U-N-S, Organisationskonto und Play App Signing — erledigt 26.09.2026 (SD-M1); offen in 6.2: Wear-OS-Uhr, Demo-Video, Datensicherheitsformular | `docs/konzepte/Konzept-S4-Handy-Uhr-Client.md` 13; `Vorbereitung-Play-Console.md` | offen — Teile A bis C gemergt 04.09.2026 (PR #33, Abschnitt 8); Android 1.0.0 und der interne Test-Track können beginnen |
 | 11 | **Planung v1.0** | Festlegungen vor dem Schnitt (R65 bis R73, entschieden 03.09.2026); Ergebnis sind die Konzepte der Phasen P6 bis P8 mit je eigenem Paketschnitt (P6 nach der Freigaberunde des Reviews) | keine | `docs/konzepte/Konzept-Planung-v1.0.md` | gemergt 03.09.2026 — Festlegungen entschieden (R65–R73); offen nur die Paketschnitte, je mit dem Konzept zu 12b, 13 und 14 |
-| 13 | **P7 — Gesicht v1.0** | Namen und Kennungen auf „nadoku“, Demo-Passwort (R25); Vertrag 1.0 (R12, Nr. 23); Plaketten, Kontenliste, Einsatztabellen (Nr. 342, 594); Manifest (R70); Kommentare (Nr. 409); Doku-Neufassung mit Betreiberhandbuch (R16, R72) | 26 | `docs/konzepte/Konzept-GV-Gesicht-v1.0.md` | Konzept freigegeben 01.01.2027, 15 Pakete; Umsetzung offen. Endet mit dem Produktiv-Tag (GV-M2) |
+| 13 | **P7 — Gesicht v1.0** | Namen und Kennungen auf „nadoku“, Demo-Passwort (R25); Vertrag 1.0 (R12, Nr. 23); Plaketten, Kontenliste, Einsatztabellen (Nr. 342, 594); Manifest (R70); Kommentare (Nr. 409); Doku-Neufassung mit Betreiberhandbuch (R16, R72) | 26 | `docs/konzepte/Konzept-GV-Gesicht-v1.0.md` | Umsetzung seit 01.01.2027, 15 Pakete, ein Pull Request am Ende. Endet mit dem Produktiv-Tag (GV-M2) |
 | 14 | **P8 — Schnitt** | Neuaufsetzen mit Übernahme per edbak (R40 (3), R60, Nr. 324); Migrationsregister neu (R66); Repo-Umzug und Inventur mit Begründung je Weglassung (R68); Kette im neuen Repositorium (R67, R40 (4)); Rechts- und Betreiberunterlagen (R41); Abnahme nach R11; Tags `web-v1.0.0`, `uhr-v…`, `android-v1.0.0` | 13 | eigenes Konzept nach K1 | offen — nach 13; die Inventur (R68) entscheidet die zwölf Werkzeug-Punkte mit `gehört zu: 14` (E-BE-04) |
 | 28 | **KA — Sicherheitspaket** | Alle 43 Befunde des Audits beheben, hoch bis Hinweis (E-KA-04): Kette (FTPS-Zertifikat), Notfallblatt im Browser, Schranken der Verwaltung, Kontobindung der Geräte, Mengen und Fremdbestandteile, Bindung und Herkunft der Chiffretexte (Formatwechsel, E-KA-05), Modell und Texte | keine | Konzept KA und Audit-Bericht gelöscht (`ef2a12ad`); Garmin-Teil `docs/konzepte/Konzept-KG-Garmin-Sicherheit.md` | Umsetzung — KA abgeschlossen (KA-01 bis KA-07, Abschnitt 8); offen nur KG, die Gerätetests der Betreiberin. Von KA-M2 bleibt die SHA-Pflicht |
 | — | **Betriebsübergang** | Öffnung in Wellen über die Betriebsarten (R41); Produktionsfreigabe in den Stores mit Welle 1 (R65; nach MDR-Abgrenzung und Rechtsunterlagen); mit Welle 1 entfällt die Seitenladung (`apk.php`, Handbuch 10.1); Garmin-Uhr über den Connect-IQ-Store; halbjährliche Probe-Wiederherstellung | v1.0 | — | offen — beginnt mit v1.0 (nach den Schritten 13 und 14); Wellen nach R41 |

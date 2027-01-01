@@ -1,7 +1,7 @@
 # Arbeitsanweisung für Claude Code
 
-Dieses Repositorium ist die **Einsatzdokumentation Notarzt**: eine
-Garmin-Uhr-App (Monkey C) und seit S4 eine Android-App mit Wear-OS-Gegenstück
+Dieses Repositorium ist **Gen-EM NAdoku**, die Dokumentation von
+Notarzteinsätzen: eine Garmin-Uhr-App (Monkey C) und seit S4 eine Android-App mit Wear-OS-Gegenstück
 (Kotlin/Compose, `android/`) erfassen Dienste, GPS und Reanimations-Ereignisse,
 eine PHP/MySQL-Weboberfläche zeigt und bearbeitet sie. Patientendaten sind
 Ende-zu-Ende-verschlüsselt.

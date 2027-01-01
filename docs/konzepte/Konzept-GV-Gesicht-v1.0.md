@@ -1,7 +1,7 @@
 ---
 kuerzel: GV
 titel: Gesicht v1.0 (Namen, Oberfläche, Manifest, Vertrag, Dokumentation)
-stand: freigegeben
+stand: in Umsetzung
 freigegeben_am: 2027-01-01
 datum: 2026-12-31
 gelesen_gegen:
@@ -21,11 +21,11 @@ offene_fragen: []
 
 | | |
 |---|---|
-| Stand | **Freigegeben** von der BetreiberIn am 2027-01-01, beide Mockups in Variante B. Umsetzung noch nicht begonnen |
-| In Arbeit | nichts |
-| Erledigt | nichts |
+| Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
+| In Arbeit | GV-02 |
+| Erledigt | GV-01 (Web 27.1.0) |
 | Hakt | nichts |
-| Prüfdokument | entsteht mit GV-15 |
+| Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
 Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 
@@ -87,6 +87,8 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-12 | Nach einer Aktualisierung gilt auf einer bestehenden Anlage weiter das alte Demo-Passwort, bis das Demo-Konto zurückgesetzt wird. Den Reset löst nur ein angemeldetes Demo-Konto, ein Demo-Gerät oder die Verwaltung aus |
 | F-GV-13 | Ein Backup mit fremder Kennung bekommt heute keinen verständlichen Satz: Das eigene Backup endet mit „abgelehnt (format)", und das erst nach dem Hochladen; das Konto-Backup gilt als beschädigt |
 | F-GV-14 | Drei gedruckte Blätter tragen Adressen in die Hilfe, deren Marken die Neufassung bräche: Schlüsselblatt, Codeblatt, Notfallblatt. Sie liegen schon auf Papier vor. Das Schlüsselblatt nennt zusätzlich das Altrepo |
+| F-GV-16 | Das Formular unter Verwaltung → Installation zeigt den geltenden Namen und speicherte ihn mit. Wer dort je gespeichert hat, hat die **alte** Vorgabe als eigenen Namen abgelegt, und E-GV-01 greift auf dieser Anlage nicht. Gefunden in GV-01; künftig wird die Vorgabe leer abgelegt, ein Altwert braucht einen Handgriff (Abschnitt 5) |
+| F-GV-17 | Die Mailtexte setzten einen weiblichen Artikel vor den einstellbaren Namen („Willkommen bei der …"). Mit „Gen-EM NAdoku" wäre das falsches Deutsch geworden. Gefunden in GV-01 |
 | F-GV-15 | Prüfmittel lesen Inhalte aus den Dokumenten: die Rollenmatrix aus `Technik.md` 4.37 (`proben/rollen`), das Jobregister aus 4.7 (`jobregister.php`), Gliederung und Abschnittsverweise (`dokumente.py`), 26 Ausnahmen der Textprobe für `Technik.md` |
 
 ## 3. Entscheidungen
@@ -140,14 +142,15 @@ Nur diese Stellen, jede andere ist ein Fehler:
 2. **Tag setzen und freigeben.** Die Kette verlangt davor ein frisches Komplett-Backup.
 3. **Direkt danach:** neues eigenes Backup herunterladen, dann Verwaltung → Konto-Backups → „Alle sichern". Bis dahin meldet der Status zu Recht fehlende Backups, womöglich auch per Mail.
 4. **Direkt danach:** Demo-Konto zurücksetzen (F-GV-12). Dasselbe gilt für Staging nach dem Merge.
-5. **Prüfen:** das neue eigene Backup in ein zweites, leeres Konto **auf Produktiv** einspielen, danach dieses Konto löschen. Nicht auf Staging: Das liegt bei einem anderen Hoster, und Zeiten, Besatzung und Diensttag-Notizen stehen im Klartext.
-6. **Aufheben:** Alte Backups erst löschen, wenn v1.0 abgenommen ist.
+5. **Direkt danach:** Verwaltung → Installation ansehen. Steht im Feld „Name" noch „Gen-EM Einsatzdokumentation Notarzt", das Feld leeren und speichern (F-GV-16). Dasselbe gilt für Staging.
+6. **Prüfen:** das neue eigene Backup in ein zweites, leeres Konto **auf Produktiv** einspielen, danach dieses Konto löschen. Nicht auf Staging: Das liegt bei einem anderen Hoster, und Zeiten, Besatzung und Diensttag-Notizen stehen im Klartext.
+7. **Aufheben:** Alte Backups erst löschen, wenn v1.0 abgenommen ist.
 
 **Zurück auf die alte Fassung:** Ein nach T erzeugtes Backup liest die alte Fassung nicht. Der Rückweg ist der alte Tag mit dem Komplett-Backup aus Punkt 2.
 
 **Übernahme in Schritt 14:** Die Quelle ist **nicht** das Backup aus Punkt 3, sondern ein frisches eigenes Backup unmittelbar vor dem Umzug, aus der dann laufenden Fassung. Backups von vor T kommen in keinem Fall in die v1.0. Daraus folgen zwei **Bedingungen an Schritt 14**:
 
-1. Der Umzug beginnt erst, wenn Produktiv die Fassung aus diesem Konzept fährt und Punkt 5 bestanden ist.
+1. Der Umzug beginnt erst, wenn Produktiv die Fassung aus diesem Konzept fährt und Punkt 6 bestanden ist.
 2. Die Altersprüfung hängt an der Kennung (E-GV-11). Sonst weist v1.0 das Backup und danach auch jedes eigene ab.
 
 Hat sich das Format bis dahin nicht geändert, genügt der gewöhnliche Import, und das Einmal-Skript aus Nr. 324 entfällt. Das entscheidet das Konzept zu Schritt 14.
@@ -302,7 +305,25 @@ Jedes Paket wird einzeln umgesetzt, geprüft und hier fortgeschrieben. Modell: O
 | Lange Laufzeit neben anderen Zweigen | Reihenfolge Code vor Doku; `main` vor jedem Prüfstand aufnehmen |
 | Doppelte Arbeit mit Konzept MB | Abgrenzung in Abschnitt 1; Bilder und Symbole lassen sich ohne Handarbeit austauschen |
 
-## 9. Nicht geprüft
+## 9. Prüfprotokoll
+
+Gemessen an der örtlichen Anlage (MariaDB 10.11.14, PHP 8.3.6), Chromium 156, wo nichts anderes steht. Der volle Prüfstand in drei Engines läuft in GV-15.
+
+### GV-01 (2027-01-01)
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Testmail und jede Mailvorlage tragen den neuen Namen | `proben.sh mail`, zwei neue Prüfungen | 35 Vorlagen: alle mit „Gen-EM NAdoku", keine mit Artikel davor |
+| Gespeicherte Vorgabe legt nichts fest (F-GV-16) | `proben.sh mail`, neue Prüfung | beide Werte liegen leer ab |
+| Export mit **altem** Dateinamen importierbar | `kreislauf.py --art csv`, Referenz `einsatzdokumentation_export_…` | 106 Einsätze, 11 424 Einzelvergleiche, 0 unerklärte Abweichungen |
+| Export mit **neuem** Dateinamen importierbar | derselbe Lauf mit der eben erzeugten `nadoku_export_…` als Quelle | 106 Einsätze, 0 unerklärte Abweichungen |
+| Komplett-Backup von vorher wird erkannt | mit Web 27.0.1 erzeugter Dump gegen `komp_dump_eigen()` der neuen Fassung; `proben.sh komplett` mit altem und neuem Kopf | erkannt; Probe ohne Befund |
+| Backup heißt `nadoku-backup-…` | `kreislauf.py --art edbak` | 234 Einträge, 0 unerklärte Abweichungen |
+| Excel-Titel | Export im Browser, mit Zeitraum und über den ganzen Bestand | beide beginnen mit „Gen-EM NAdoku – Einsätze" |
+| Verbindungsprobe | `proben.sh versand` | ohne Befund |
+| Riegel | `textprobe`, `vollstaendigkeit`, `linkprobe`, `dokumente`, `anker`, `bestand`, `handbuch`, `kennzeichnung`, `csp`, `schranken`, `zaehlung` | alle 0 Befunde |
+
+## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
 - Ob sich die Zeilengrenzen halten lassen. Sie sind Setzungen; reißt eine, wird das hier begründet, nicht Inhalt weggelassen.
@@ -333,3 +354,5 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 |---|---|---|
 | 2026-12-31 | – | Bestand gemessen, sechs Fragen beantwortet, Mockups an der örtlichen Anlage erzeugt, Entwurf geschrieben, zweifach gegengeprüft und berichtigt |
 | 2027-01-01 | – | Freigabe über die Entscheidungskarte. E-GV-14 bis -16 ergänzt, Rahmenplan nachgeführt (Fassung 255) |
+| 2027-01-01 | GV-01 | Voraussetzung geprüft: Kein offener Pull Request, kein offener Anwendungscode in Schritt 28. Übrig sind die Gerätetests, die SHA-Pflicht und zwei Handskripte (Nr. 592, 596), die hier nichts berühren. |
+| 2027-01-01 | GV-01 | **Erledigt, Web 27.1.0.** Vorgabe des Namens, Dateinamen, Kopf des Komplett-Backups, Verbindungsprobe, Exporttitel, Kopfkommentare, Sperrliste. **Probleme:** (1) Der Artikel vor dem Namen (F-GV-17); gelöst mit artikellosen Wendungen, die jeden eingestellten Namen tragen, und einer Prüfung in der Mailprobe. (2) Die festgeschriebene Vorgabe (F-GV-16); für die Zukunft behoben, für Bestandsanlagen ein Handgriff in Abschnitt 5. Bewusst keine Sonderbehandlung des alten Wortlauts im Code. (3) Der Klickweg des Komplett-Backups verlangte noch „8 Zeichen", die Grenze liegt seit Web 24.13.0 bei 12; die Erwartung nennt jetzt keine Zahl mehr. (4) Eine übersetzte Python-Datei unter `android/werkzeuge/` lag im Repo; entfernt und in `.gitignore`. Stehen bleiben bis GV-09 die Fundstellen in der Fassungsgeschichte von `version.php`, bis GV-14 eine in der Verlaufstabelle von `Design.md` |

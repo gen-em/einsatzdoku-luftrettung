@@ -263,7 +263,7 @@ def main():
     for teil in ('ftp', 'ftps', 'sftp'):
         os.makedirs(os.path.join(wurzel, teil), exist_ok=True)
         # Ein Grundpfad, der NICHT die Wurzel ist. Im Betrieb heisst er
-        # `/backups/einsatzdoku`; mit `/` allein bleibt die Zusammensetzung
+        # `/backups/nadoku`; mit `/` allein bleibt die Zusammensetzung
         # in sz_pfad() ungeprueft.
         os.makedirs(os.path.join(wurzel, teil, 'tief', 'darunter'), exist_ok=True)
 

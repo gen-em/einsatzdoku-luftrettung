@@ -1,4 +1,4 @@
-# Design — Gestaltungsrichtlinie der Einsatzdokumentation
+# Design — Gestaltungsrichtlinie von Gen-EM NAdoku
 
 Verbindliche Quelle für alles Sichtbare der Weboberfläche: Farben, Schriften,
 Maße, Bausteine, Symbole, Seitentypen. Sie löst `docs/Branding.md` ab

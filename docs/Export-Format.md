@@ -86,7 +86,7 @@ Benennung und Reihenfolge sind dieselben wie im Auswahlfeld des Imports.
 Dateiname durchgängig:
 
 ```
-einsatzdokumentation_export_TT-MM-JJJJ_<profil>_<inhalt>_<schutz>_<konto>.<endung>
+nadoku_export_TT-MM-JJJJ_<profil>_<inhalt>_<schutz>_<konto>.<endung>
 ```
 
 | Segment | Werte | Bedeutung |
@@ -100,8 +100,8 @@ einsatzdokumentation_export_TT-MM-JJJJ_<profil>_<inhalt>_<schutz>_<konto>.<endun
 Beispiele:
 
 ```
-einsatzdokumentation_export_06-08-2026_standard_ohne-pers_unverschl_philipp-mueller.xlsx
-einsatzdokumentation_export_06-08-2026_csv_mit-pers_verschl_philipp-mueller.zip
+nadoku_export_06-08-2026_standard_ohne-pers_unverschl_philipp-mueller.xlsx
+nadoku_export_06-08-2026_csv_mit-pers_verschl_philipp-mueller.zip
 ```
 
 Mit Passwortschutz entsteht in allen Fällen ein `.zip`.
@@ -160,7 +160,8 @@ mit heraus.
 
 Ein Blatt namens `Einsätze`.
 
-- Zeile 1: Titel `Einsatzdokumentation <von> – <bis>`
+- Zeile 1: Titel `Gen-EM NAdoku – Einsätze <von> – <bis>` (beim ganzen Bestand
+  `Gen-EM NAdoku – Einsätze, gesamter Zeitraum`)
 - Zeile 2: leer
 - Zeile 3: Kopfzeile mit deutschen Beschriftungen, Autofilter
 - ab Zeile 4: eine Zeile je Einsatz, sortiert nach Datum, dann Alarmzeit
@@ -648,8 +649,9 @@ Auswertung auf `phase_03_abflug` gebaut hat, findet die Spalte nicht mehr. Der
 (Abschnitt 5.1) — eine alte Exportdatei verliert ihre Alarm- und Klinikzeit
 also nicht.
 
-**Auch der Dateiname hat sich geändert:** `einsatzdokumentation_…` statt
-`luftrettungsdokumentation_…`.
+**Auch der Dateiname hat sich geändert:** Er beginnt mit `nadoku_export_…`.
+Dateien mit einem früheren Anfang lassen sich unverändert importieren; der
+Import erkennt sie an der Kopfzeile, nicht am Namen.
 
 #### `diensttage.csv`
 

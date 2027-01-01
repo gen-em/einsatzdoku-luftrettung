@@ -40,7 +40,7 @@
     {
       "id": "luftrettung",
       "regex": "luftrettung",
-      "ersatz": "Einsatzdokumentation Notarzt (als Produktname); sonst Kontext pruefen",
+      "ersatz": "NAdoku (als Produktname); sonst Kontext pruefen",
       "grund": "Als Produktbezeichnung ersetzt; als Einsatzart und als Name des Reiters in der Zeitraumuebersicht bleibt der Begriff (Klasse F).",
       "klasse": "luft"
     },
@@ -54,7 +54,7 @@
     {
       "id": "hems",
       "regex": "hems",
-      "ersatz": "Einsatzdoku (als Produktname)",
+      "ersatz": "NAdoku (als Produktname)",
       "grund": "Als Produktname ersetzt. Die Rolle HEMS-TC, der Rollencode `hems`, die Spalte crew_hems und die Einstiegsklasse HemsApp bleiben (Klassen D, E, F).",
       "klasse": "luft"
     },

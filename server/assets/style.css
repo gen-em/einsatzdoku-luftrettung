@@ -1,4 +1,4 @@
-/* Einsatzdoku — Stylesheet
+/* Gen-EM NAdoku — Stylesheet
    ===========================================================================
 
    Mobil-first und mit einer Stelle je Wert. Die Vorgängerin war über
@@ -4448,11 +4448,11 @@ input[type=radio].wahl-box{position:absolute;opacity:0;width:0;height:0;min-heig
 @media (max-width:479px){
   .wahl-zeile{flex-wrap:wrap}
   .wahl-zusatz{flex:1 0 100%;padding-left:calc(var(--symbol) + var(--abstand-3))}
-  /* DAS WORTZEICHEN EINE STUFE KLEINER (F-N1-D). „Gen-EM Einsatzdoku" braucht
-     bei 19 px genau 193 px; bei 360 px Fenster bleiben neben Menüknopf, Logo
-     und Zahnrad 187 übrig — sechs zu wenig, und die Marke endete auf einer
-     Ellipse. Bei 16 px sind es 163 px und damit Luft. Die Stufe steht in der
-     Skala; eine Zwischengröße gäbe es dafür nicht. */
+  /* DER NAME IN DER KOPFLEISTE EINE STUFE KLEINER (F-N1-D). Bei 360 px
+     Fenster bleiben neben Menüknopf, Zeichen und Zahnrad 187 px, und ein
+     etwas längerer eingestellter Kurzname endete bei 19 px auf einer
+     Ellipse. Die Stufe steht in der Skala; eine Zwischengröße gäbe es dafür
+     nicht. */
   .kopf-name{font-size:var(--groesse-4)}
 }
 

@@ -578,7 +578,7 @@ $wegA->trennen();
 @unlink($zurueck);
 
 /* --- 11c: Ein Grundpfad, der nicht die Wurzel ist -----------------------
- * Im Betrieb heisst der Pfad `/backups/einsatzdoku` und nicht `/`. Damit
+ * Im Betrieb heisst der Pfad `/backups/nadoku` und nicht `/`. Damit
  * laeuft jeder Aufruf durch `sz_pfad()` mit zwei Bestandteilen statt einem —
  * und ein Fehler dort faellt bei `/` nicht auf. */
 $tiefFtp = rtrim(PFAD_FTP, '/') . '/tief/darunter';

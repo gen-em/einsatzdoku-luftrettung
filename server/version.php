@@ -9027,4 +9027,11 @@ declare(strict_types=1);
  *   einspielen — auf Staging (MySQL 8.4) jeder Stand bis hierher, bemerkt
  *   erst, als einer gebraucht wurde. Produktiv laeuft auf MariaDB und war
  *   nicht betroffen. Die Abfragen tragen jetzt feste Namen. KEIN SCHEMA. */
-const WEB_VERSION = '27.0.1';
+/* 27.1.0 NENNT DIE ANWENDUNG UEBERALL GLEICH (Schritt 13, Konzept GV, GV-01,
+ *   E-GV-01, -02). Die Vorgabe des langen Namens heisst „Gen-EM NAdoku", die
+ *   Mailtexte stellen keinen Artikel mehr davor, und die Dateinamen von
+ *   Backup, Komplett-Backup und Export beginnen mit `nadoku`. Ein
+ *   eingestellter Name bleibt; wer die Vorgabe speichert, legt sie nicht
+ *   mehr fest. Aeltere Dateien bleiben lesbar — die Erkennung haengt an
+ *   keinem der geaenderten Namen. NEBEN; KEIN SCHEMA. */
+const WEB_VERSION = '27.1.0';

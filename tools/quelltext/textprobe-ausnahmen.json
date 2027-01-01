@@ -800,7 +800,7 @@
         "hausform-rollen-maennlich"
       ],
       "zeile": "Einsatzdokumentation Notarzt",
-      "begruendung": "EIGENNAME, kein Rollenwort. „Einsatzdokumentation Notarzt\" ist der Name dieses Projekts -- er steht in der Fusszeile der Anmeldeseite, im Kopf jedes Komplett-Backups und als Vorgabe des Instanznamens. Ein Eigenname wird nicht gegendert; „Einsatzdokumentation NotärztIn\" waere ein anderes Produkt. E-PK-38."
+      "begruendung": "EIGENNAME, kein Rollenwort. „Einsatzdokumentation Notarzt\" steht als Unterzeile auf den Anmeldeseiten (E-GV-01) und im Kopf von Komplett-Backups aus frueheren Fassungen. Ein Eigenname wird nicht gegendert; „Einsatzdokumentation NotärztIn\" waere ein anderes Produkt. E-PK-38."
     },
     {
       "id": "rollenbeschriftungen-export",

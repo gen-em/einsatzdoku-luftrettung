@@ -96,8 +96,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
         @set_time_limit(0);
         while (ob_get_level() > 0) { ob_end_clean(); }
         $name = $art === 'pw'
-            ? 'einsatzdoku-komplett-' . substr($datei, 0, 19) . '.edk'
-            : 'einsatzdoku-komplett-' . substr($datei, 0, 19) . '.sql.gz';
+            ? 'nadoku-komplett-' . substr($datei, 0, 19) . '.edk'
+            : 'nadoku-komplett-' . substr($datei, 0, 19) . '.sql.gz';
         header('Content-Type: application/octet-stream');
         header('Content-Disposition: attachment; filename="' . $name . '"');
         header('Cache-Control: no-store');

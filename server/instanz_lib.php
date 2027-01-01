@@ -9,19 +9,11 @@ require_once __DIR__ . '/konfig_lib.php';
 /**
  * DER NAME DIESER INSTALLATION — an einer Stelle.
  *
- * WOGEGEN. Von Hand stand der Name **38-mal** im Quelltext, und
- * zwar in DREI Schreibweisen fuer dieselbe Sache:
- *
- *   „Gen-EM NAdoku"                        Tab-Titel, Kopfleiste, Anmeldeseite,
- *                                          Wartungsseite, Schluesselblatt,
- *                                          Installer, GPX-Datei, `from_name`
- *   „Gen-EM Einsatzdokumentation Notarzt"  alle acht Mailtexte
- *   „Einsatzdokumentation Notarzt"         die Testmail — ohne „Gen-EM"
- *
- * Die dritte ist kein Sonderfall, sondern der Beweis: Niemandem faellt eine
- * abweichende Schreibweise auf, solange man acht Dateien nebeneinanderlegen
- * muesste, um sie zu sehen. Dieselbe Klasse Fehler wie bei den Zusatzfeldern,
- * und dieselbe Antwort — ein Katalog statt Sonderfaelle (`CLAUDE.md` 4).
+ * WOGEGEN. Von Hand geschrieben stuende der Name an Dutzenden Stellen, und
+ * zwar bald in mehreren Schreibweisen: Niemandem faellt eine abweichende auf,
+ * solange man acht Dateien nebeneinanderlegen muesste, um sie zu sehen.
+ * Dieselbe Klasse Fehler wie bei den Zusatzfeldern, und dieselbe Antwort —
+ * ein Katalog statt Sonderfaelle (`CLAUDE.md` 4).
  *
  * DER ZWEITE GRUND WIEGT SCHWERER: „Gen-EM" IST EINE MARKE, KEINE FUNKTION.
  * Diese Anwendung ist dafuer gebaut, dass sie jemand anders aufsetzt — Logo,
@@ -39,13 +31,17 @@ require_once __DIR__ . '/konfig_lib.php';
  *                     23.9.2 bis 23.10.1 stand in der Kopfleiste fest
  *                     „NAdoku"; zurueckgenommen, E-MA-28.)
  *   `instanz_name()`  Wo der Name einmal steht und tragen muss: Mailbetreff,
- *                     Grussformel, Schluesselblatt. Vorgabe „Gen-EM
- *                     Einsatzdokumentation Notarzt".
+ *                     Grussformel. Vorgabe ebenfalls „Gen-EM NAdoku".
  *
- * DIE VORGABEN SIND DIE HEUTIGEN ZEICHENKETTEN. Wer nichts einstellt, sieht
- * nach dem Update genau das, was vorher dastand — mit einer Ausnahme, und die
- * ist gewollt: Die Testmail heisst kuenftig ebenfalls nach `instanz_name()`
- * und bekommt damit das fehlende „Gen-EM" zurueck.
+ * ZWEI WERTE BLEIBEN ES, auch bei gleicher Vorgabe: Wer diese Anwendung fuer
+ * einen eigenen Dienst aufsetzt, hat im Betreff Platz fuer den vollen Namen
+ * und in der Kopfleiste nicht.
+ *
+ * WER DIE VORGABE SPEICHERT, LEGT NICHTS FEST. Das Formular zeigt den
+ * geltenden Namen, und „Speichern" schickt ihn mit. Stuende die Vorgabe
+ * danach als eingestellter Wert in `app_state`, bliebe die Installation bei
+ * diesem Wortlaut, auch wenn eine spaetere Fassung die Vorgabe aendert.
+ * `instanz_namen_setzen()` legt deshalb leer ab, was der Vorgabe gleicht.
  *
  * ---------------------------------------------------------------------------
  * DREI SEITEN DUERFEN HIER NICHT ANKLOPFEN — und das ist keine Feinheit
@@ -100,7 +96,7 @@ require_once __DIR__ . '/konfig_lib.php';
 const INSTANZ_KURZ_VORGABE = 'Gen-EM NAdoku';
 
 /** Langname, wenn nichts eingestellt ist. */
-const INSTANZ_NAME_VORGABE = 'Gen-EM Einsatzdokumentation Notarzt';
+const INSTANZ_NAME_VORGABE = 'Gen-EM NAdoku';
 
 /** Beide Namen zusammen hoechstens so lang — `app_state.v` fasst 190. */
 const INSTANZ_MAX = 80;
@@ -165,8 +161,10 @@ function instanz_namen_setzen(string $name, string $kurz): array
     if (!function_exists('app_state_setzen')) {
         return [false, 'Ohne Datenbank laesst sich der Name nicht speichern.'];
     }
-    if (!instanz_beide_setzen(['instanz_name' => trim($name),
-                               'instanz_kurz' => trim($kurz)])) {
+    /* Was der Vorgabe gleicht, ist nicht eingestellt (Kopf dieser Datei). */
+    $name = trim($name) === INSTANZ_NAME_VORGABE ? '' : trim($name);
+    $kurz = trim($kurz) === INSTANZ_KURZ_VORGABE ? '' : trim($kurz);
+    if (!instanz_beide_setzen(['instanz_name' => $name, 'instanz_kurz' => $kurz])) {
         return [false, 'Der Name ließ sich nicht speichern; es wurde nichts '
                      . 'geändert. Die Einzelheiten stehen im Protokoll unter System.'];
     }

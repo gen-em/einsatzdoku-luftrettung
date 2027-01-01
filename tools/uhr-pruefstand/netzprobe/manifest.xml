@@ -3,7 +3,7 @@
      Zweck: Eingabeverhalten eines Zielgeraets im Simulator ausmessen,
      bevor es in watch/manifest.xml aufgenommen wird. Ergebnisse gehoeren
      nach docs/Geraete-Eingabe.md. Anleitung: LIESMICH.md.
-     Eigene UUID, damit die App-Einstellungen der echten Einsatzdoku
+     Eigene UUID, damit die App-Einstellungen der echten NAdoku
      unberuehrt bleiben. -->
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
     <iq:application id="b7c2d9e4f1a3456789ab0cde12345678" type="watch-app"
