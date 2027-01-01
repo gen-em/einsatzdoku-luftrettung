@@ -706,49 +706,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-523. **Der Klassenname `.knopf-leise-orange` stimmt nicht mehr.** · gehört zu: 13 · Stand: offen · seit 07.11.2026
-     *Aufgenommen 07.11.2026 mit MA-01 (F-MA-07).* Die Variante des leisen
-     Knopfs („Als Vorbelegung") trägt seit Web 23.9.0 die Linkfarbe, kein
-     Orange; ebenso heißt `.karte-aktion-orange` noch nach der alten Farbe,
-     und `.zaehler-orange` meint jetzt die Warnung. Die Namen stehen in
-     `ui_knopf()` (`'leise-orange'`), in den Aufrufen, in der Streichliste
-     und in der Tonprüfung. *Weg:* in `leise-hervor` bzw. `karte-aktion-anlegen`
-     umbenennen, Aufrufer und `vollstaendigkeit-streichliste.md` nachziehen.
-     *Abnahme:* `vollstaendigkeit.py` keine Befunde, `grep -rn "orange"`
-     findet in Klassennamen nur noch Töne der Plakette und Kennzahl.
-
-<!-- -->
-
-541. **Zwei Plaketten tragen den falschen Ton: Konto-Backup „aktuell" blau, „räumt dort auf" orange.** · gehört zu: 13 · Stand: offen · seit 08.11.2026
-     *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-14).*
-     Seit E-MA-08 heißt Grün „Zustand", Blau „Eigenschaft". Der Stand eines
-     Konto-Backups ist ein Zustand: Die Statusseite zeigt „aktuell" grün,
-     NutzerInnen-Liste und Kontoseite zeigen dasselbe Wort blau, weil
-     `edbak_stand_plakette()` noch `blau` liefert. Umgekehrt steht an einem
-     Backup-Ziel „räumt dort auf" orange, obwohl es eine Eigenschaft der
-     Regel ist und keine Aufmerksamkeit verlangt (Ziele-Liste,
-     `admin_sicherungsziele.php`). *Weg:* `aktuell` → `gruen`, „räumt dort
-     auf" → `blau`; nach weiteren Aufrufern von `ui_plakette()` mit
-     Zustandswörtern in `blau` suchen. *Abnahme:* dieselbe Plakette trägt
-     auf jeder Seite denselben Ton; Liste, Kontoseite, Statusseite gleich.
-
-<!-- -->
-
-542. **Orange Plaketten auf der Statusseite tragen kein Warnsymbol.** · gehört zu: 13 · Stand: offen · seit 08.11.2026
-     *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-03).*
-     Die Marke verlangt: Warnungen immer mit Symbol. Auf Betrieb → Status
-     steht „4 offen" (Konto-Backups) als orange Plakette ohne Symbol; die
-     Meldung darüber trägt eines. Gezählt am 08.11.2026 über alle Plaketten
-     der Seite: 1 orange, 2 rot, keine mit Symbol. *Weg:* `ui_plakette()`
-     setzt bei `ton` `orange` das Symbol `warnung` und bei `rot` ein
-     Fehlersymbol von selbst, statt dass jeder Aufrufer daran denkt
-     (Design.md, „Ein Zustand an der Gruppe ist eine Plakette"). Zu klären:
-     ob Extremwerte (orange, aber keine Warnung) davon ausgenommen sind.
-     *Abnahme:* auf Status, Sicherungen, Zielen und NutzerInnen jede orange
-     und rote Plakette mit Symbol.
-
-<!-- -->
-
 563. **Chiffretexte und Gerätedaten sind an nichts gebunden — Formatwechsel KA-06.** · gehört zu: 28 · Stand: teilweise · seit 11.11.2026
      *Aufgenommen 11.11.2026 als Anlass der Referenz `tools/proben/huelle/referenz_inhalt.py`.*
      Wer die Datenbank beschreibt, vertauscht Patientenblöcke zwischen

@@ -40,14 +40,9 @@
   var uhr = null;
   var nummer = 0;
 
-  /* Die Plakette neu setzen. `ui_plakette()` baut `.plakette.plakette-<ton>`;
-   * hier dieselbe Klasse, damit sie aussieht wie die vom Server. */
+  /* Die Plakette neu setzen. */
   function plakette(text, ton) {
-    zustand.textContent = '';
-    var p = document.createElement('span');
-    p.className = 'plakette plakette-' + ton;
-    p.textContent = text;
-    zustand.appendChild(p);
+    zustand.innerHTML = EdHtml.plakette(text, ton);
   }
 
   function meldung(text) {

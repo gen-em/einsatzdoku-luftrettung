@@ -9045,4 +9045,9 @@ declare(strict_types=1);
  *   zu den schwachen Woertern. Hauptnummer, weil ein Dateiformat endet. KEIN
  *   SCHEMA; nach dem Tag neue Backups anlegen und das Demo-Konto
  *   zuruecksetzen. */
-const WEB_VERSION = '28.0.0';
+/* 28.0.1 GIBT JEDER WARNUNG IHR ZEICHEN (Schritt 13, Konzept GV, GV-04;
+ *   Nr. 541, 542, 523). Orange und rote Plaketten tragen das Warndreieck von
+ *   selbst, auch die im Browser gebauten; was nur faerbt und nicht warnt,
+ *   sagt das mit `schlicht`. „aktuell", „laeuft" und „an" sind ueberall gruen,
+ *   „raeumt dort auf" ist blau. KORREKTUR; KEIN SCHEMA. */
+const WEB_VERSION = '28.0.1';

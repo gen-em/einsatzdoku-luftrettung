@@ -315,7 +315,7 @@ ui_seite_start(['titel' => 'Zuordnung nachtragen']);
         <?php foreach ($sdGesamt as $tab => $n): ?>
           <?php ui_zeile([
               'text' => NB_STAMMDATEN[$tab] ?? (string)$tab,
-              'plaketten' => ui_plakette((string)(int)$n, ['ton' => 'orange']),
+              'plaketten' => ui_plakette((string)(int)$n, ['ton' => 'orange', 'schlicht' => true]),
           ]); ?>
         <?php endforeach; ?>
         <p class="feld-hinweis">Solange davon etwas offen ist, bleibt die Spalte

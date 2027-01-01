@@ -975,7 +975,7 @@ def pruefung_toene(bericht):
     praefixe = {n: p for n, _, p in TON_BAUSTEINE}
     for datei, zeile, name, schluessel, wert in ton['stellen']:
         # `(?![\w-])` UND NICHT `\b`: `\b` greift auch vor einem
-        # Bindestrich, und `.knopf-leise-orange` galt dann als Regel fuer
+        # Bindestrich, und `.knopf-leise-hervor` galt dann als Regel fuer
         # `knopf-leise` -- verschwand die, meldete es niemand.
         if re.search(r'\.%s-%s(?![\w-])' % (praefixe[name], wert), css):
             continue

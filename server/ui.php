@@ -1849,17 +1849,27 @@ function ui_codeblock_lang(string $wert, string $titel = ''): string
  * sind KEINE Bedienelemente — wer eine anklickbar braucht, nimmt einen Knopf.
  * 
  *
- * Töne (seit Schritt 26 fünf, E-MA-08): neutral (Zahl ohne Wertung) ·
- * gruen (Zustand in Ordnung: Vollzug, freigegeben, gesichert, an) · blau
- * (Eigenschaft: Sekundär, Rettungsmittel, aktuell, verschlüsselt) · orange
- * (Aufmerksamkeit: Winde, Bergwacht, überfällig) · rot (arbeitet nicht:
- * Fehleinsatz, kein Ende, nie gesichert, leer).
+ * Töne: neutral (Zahl ohne Wertung) · gruen (Zustand in Ordnung: aktuell,
+ * freigegeben, an, läuft) · blau (Eigenschaft: Sekundär, verschlüsselt,
+ * Fassung) · orange (Aufmerksamkeit: überfällig) · rot (arbeitet nicht: nie
+ * gesichert, leer).
+ *
+ * ORANGE UND ROT TRAGEN DAS WARNZEICHEN VON SELBST. Die Marke verlangt es an
+ * jeder Warnung, und wer es an der Aufrufstelle setzt, vergisst es.
+ * `'schlicht' => true` lässt es weg, wo die Farbe NICHT warnt: Merkmale eines
+ * Einsatzes (Winde, Bergwacht, Fehleinsatz), der Umfang eines Vorgangs
+ * (Zählwerte einer Vorschau) und „neu". Im Browser baut dieselbe Plakette
+ * `EdHtml.plakette()` (assets/html.js); wer hier etwas ändert, ändert es dort.
  * ------------------------------------------------------------------------ */
 function ui_plakette(string $text, array $o = []): string
 {
-    $k = 'plakette plakette-' . ui_e((string)($o['ton'] ?? 'neutral'));
-    $p = '<span class="' . $k . '">';
-    if (!empty($o['symbol'])) { $p .= ui_symbol((string)$o['symbol']); }
+    $ton = (string)($o['ton'] ?? 'neutral');
+    $p = '<span class="plakette plakette-' . ui_e($ton) . '">';
+    $symbol = (string)($o['symbol'] ?? '');
+    if ($symbol === '' && empty($o['schlicht']) && in_array($ton, ['orange', 'rot'], true)) {
+        $symbol = 'warnung';
+    }
+    if ($symbol !== '') { $p .= ui_symbol($symbol); }
     $p .= ui_e($text);
     if (!empty($o['entfernen'])) {
         $p .= '<button type="button" class="plakette-weg" '
@@ -3153,7 +3163,7 @@ function ui_wahlliste(array $o): void
  * Formular einmal versteckt aus, beide Knöpfe zeigen darauf.
  *
  * $o: titel (für das Blatt), eintraege [ ['text','symbol','art','href'|'form','attr'] ]
- *     art: 'neutral' (Vorgabe) | 'gefahr' | 'leise' | 'leise-orange'
+ *     art: 'neutral' (Vorgabe) | 'gefahr' | 'leise' | 'leise-hervor'
  * ------------------------------------------------------------------------ */
 function ui_zeilenaktionen(array $o): string
 {
@@ -3185,7 +3195,7 @@ function ui_zeilenaktionen(array $o): string
         $k   = $klasse . ' ' . match ($art) {
             'gefahr'       => $blatt ? 'blatt-gefahr' : 'knopf-gefahr',
             'leise'        => $blatt ? '' : 'knopf-leise',
-            'leise-orange' => $blatt ? 'blatt-anlegen' : 'knopf-leise knopf-leise-orange',
+            'leise-hervor' => $blatt ? 'blatt-anlegen' : 'knopf-leise knopf-leise-hervor',
             default        => $blatt ? '' : 'knopf-neutral',
         };
         $k = rtrim($k);

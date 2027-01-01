@@ -38,9 +38,7 @@ gegen die sie schützt.
 | `rea-zeit` | [bleibt] Anker, keine Gestaltung. Das Feld für die Uhrzeit eines Ereignisses in der Reanimationskarte des Formulars (`einsatz_form.php`, S11-05b) hat keinen `name` mehr — die Reanimation geht nicht als Formularfeld an den Server, sondern in die Einsatzhülle —, und `reaEinsammeln()` findet es über diese Klasse. Das Aussehen kommt von `.phasen-eingabe` und `.zeitfeld`. |
 | `k` | [bleibt] Dasselbe: `geo.js:49` und `missiontable.js:160` bauen `'<span class="' + k + '">'`. |
 | `klasse` | [bleibt] Dasselbe: `import_ui.js:359` und `:459` setzen `class="' + klasse + '"`. |
-| `ton` | [bleibt] Dasselbe: `'meldung meldung-' + ton` (import_ui.js:48, missiontable.js:188, einstellungen.php:1776). Die Regeln heißen `.meldung-info`, `.meldung-ok`, `.meldung-warn`, `.meldung-fehler` und sind alle da. |
 | `kennzahl-raster-` | [bleibt] Bruchstück von `'kennzahl-raster-' + SPALTEN_JE_SATZ[ansicht]` (zeitraum.php:368). Die vollständigen Namen `.kennzahl-raster-2` bis `-4` haben Regeln. |
-| `plakette-` | [bleibt] Bruchstück von `` `plakette plakette-${ton}` `` (einsatz.php:417). |
 | `pwq-` | [bleibt] Bruchstück von `'pwstaerke pwq-' + ergebnis.staerke` (pwquality.js:206). |
 | `nb-veh` | [bleibt] Skriptanker am Rettungsmittel-Auswahlfeld der Nachbearbeitung; das Aussehen kommt aus `.feld-eingabe`, das am selben Element steht. Im Quelltext ausdrücklich als solcher vermerkt (`nachbearbeitung.php:259`). |
 | `parentcheck` | [bleibt] Skriptanker am Elternkästchen einer Feldgruppe; das Aussehen kommt aus `.schalter-box` am selben Element. |

@@ -98,7 +98,7 @@ function sd_zeile(array $o): void
            . '<input type="hidden" name="base_id" value="' . (int)$o['base_id'] . '">'
            . "</form>\n";
         $eintraege[] = ['text' => 'Als Vorbelegung', 'symbol' => 'stern',
-                        'art' => 'leise-orange', 'form' => 'f-' . $pre . '-def'];
+                        'art' => 'leise-hervor', 'form' => 'f-' . $pre . '-def'];
     }
     /* „Bearbeiten" ist kein Verweis, sondern ein
        Dialog-Oeffner: `attr` traegt `data-dialog` und die `data-w-`-Kette

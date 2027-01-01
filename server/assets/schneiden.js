@@ -507,9 +507,8 @@ const EdSchnitt = (() => {
     const schnitte = (seg.schnitte || []).filter(sn => sn.mission_id != null);
     let plaketten = '';
     schnitte.forEach(sn => {
-      plaketten += '<span class="plakette plakette-orange">'
-                 + esc('geschnitten ' + sn.von_hhmm + ' – ' + sn.bis_hhmm)
-                 + '</span> ';
+      plaketten += EdHtml.plakette('geschnitten ' + sn.von_hhmm + ' – ' + sn.bis_hhmm,
+                                   'orange', true) + ' ';
     });
 
     /* DIE HANDLUNGEN EINMAL, IN ZWEI FORMEN (Design 9.3, wie

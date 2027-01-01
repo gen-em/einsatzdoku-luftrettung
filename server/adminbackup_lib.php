@@ -2346,7 +2346,7 @@ function edbak_stand_plakette(array $stand): array
      * MELDUNG. Zwei Vorraete, zwei Bausteine. */
     if (!empty($stand['alte_kennung'])) { return ['überfällig · altes Format', 'orange']; }
     return match ((string)$stand['stand']) {
-        'aktuell'      => ['aktuell', 'blau'],
+        'aktuell'      => ['aktuell', 'gruen'],
         'ueberfaellig' => ['überfällig · ' . (int)$stand['tage'] . ' Tage', 'orange'],
         'nie'          => ['nie gesichert', 'rot'],
         'unbekannt'    => ['Stand unbekannt', 'orange'],

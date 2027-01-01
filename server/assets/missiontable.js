@@ -160,7 +160,7 @@ const EdMissionTable = (() => {
   /** Dauer-Zelle: „kein Ende" ist eine rote Plakette, keine Zahl. */
   function zelleDauer(s) {
     return s == null
-      ? '<span class="plakette plakette-rot">kein Ende</span>'
+      ? EdHtml.plakette('kein Ende', 'rot')
       : fmtDur(s);
   }
 
@@ -220,14 +220,13 @@ const EdMissionTable = (() => {
     if (m.duration_s != null) { fuss.push(esc(fmtDur(m.duration_s))); }
     if (m._age != null && m._age !== '' && !m._patFehler) { fuss.push(esc(m._age) + ' J.'); }
     var plaketten = [];
-    function pl(ton, text) {
-      plaketten.push('<span class="plakette plakette-' + ton + '">' + text + '</span>');
-    }
-    if (m.winch)          { pl('orange', 'Winde'); }
-    if (m.bergwacht)      { pl('orange', 'Bergwacht'); }
-    if (m.secondary)      { pl('blau',   'Sekundär'); }
-    if (m.false_alarm)    { pl('rot',    'Fehleinsatz'); }
-    if (m.duration_s == null) { pl('rot', 'kein Ende'); }
+    /* Merkmale sind schlicht: Sie sagen, was für ein Einsatz es war, und
+       warnen nicht. „kein Ende" warnt. */
+    if (m.winch)       { plaketten.push(EdHtml.plakette('Winde', 'orange', true)); }
+    if (m.bergwacht)   { plaketten.push(EdHtml.plakette('Bergwacht', 'orange', true)); }
+    if (m.secondary)   { plaketten.push(EdHtml.plakette('Sekundär', 'blau')); }
+    if (m.false_alarm) { plaketten.push(EdHtml.plakette('Fehleinsatz', 'rot', true)); }
+    if (m.duration_s == null) { plaketten.push(EdHtml.plakette('kein Ende', 'rot')); }
     h += '<span class="kachel-fuss">'
        + fuss.join(' · ')
        + (fuss.length && plaketten.length ? ' ' : '')

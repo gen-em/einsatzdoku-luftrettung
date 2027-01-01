@@ -1,6 +1,6 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-03 (Web 28.0.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-04 (Web 28.0.1). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 

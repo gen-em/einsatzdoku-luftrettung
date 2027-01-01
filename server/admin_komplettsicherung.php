@@ -315,7 +315,7 @@ ui_seite_start(['titel' => 'Komplett-Backup']);
        Die Plakette sagt den Zustand in einem Wort. */ ?>
   <?php
   $standPlakette = $laeuft
-      ? ui_plakette('läuft', ['ton' => 'blau'])
+      ? ui_plakette('läuft', ['ton' => 'gruen'])
       : ($staende === []
           ? ui_plakette('keiner', ['ton' => 'orange'])
           : ($rueck !== null

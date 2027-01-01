@@ -144,8 +144,8 @@ function sicherungsziele_karte(string $zurueck, ?array $meldung = null): void
         $plakette = $gescheitert > 0
             ? ui_plakette($gescheitert . ' gescheitert', ['ton' => 'rot'])
             : ($aktive === 0
-                ? ui_plakette('keines', ['ton' => 'orange'])
-                : ui_plakette($aktive . ' aktiv', ['ton' => 'blau']));
+                ? ui_plakette('keines', ['ton' => 'neutral'])
+                : ui_plakette($aktive . ' aktiv', ['ton' => 'gruen']));
     }
 
     ui_karte_start(['titel' => 'Backup-Ziele', 'id' => SZ_KARTE_ID, 'zu' => true,
@@ -301,7 +301,7 @@ function sicherungsziele_karte(string $zurueck, ?array $meldung = null): void
                     ? 'keines — die Backups bleiben auf diesem Server'
                     : $aktive . ($aktive === 1 ? ' Ziel' : ' Ziele') . ' von ' . count($ziele),
                 'plaketten' => $aktive === 0
-                    ? ui_plakette('keines', ['ton' => 'orange'])
+                    ? ui_plakette('keines', ['ton' => 'neutral'])
                     : ui_plakette((string)$aktive, ['ton' => 'blau'])]);
 
       foreach ($ziele as $z) {
@@ -329,7 +329,7 @@ function sicherungsziele_karte(string $zurueck, ?array $meldung = null): void
           $bk = $z['behalten_konto'] === null ? null : (int)$z['behalten_konto'];
           $bm = $z['behalten_komplett'] === null ? null : (int)$z['behalten_komplett'];
           if ($bk !== null || $bm !== null) {
-              $plaketten .= ui_plakette('räumt dort auf', ['ton' => 'orange']);
+              $plaketten .= ui_plakette('räumt dort auf', ['ton' => 'blau']);
               $klein .= ' · behält dort ' . ($bk ?? '—') . ' je Konto und '
                       . ($bm ?? '—') . ' Komplett-Stände';
           } else {

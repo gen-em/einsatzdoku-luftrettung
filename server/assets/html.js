@@ -134,6 +134,22 @@ const EdHtml = (() => {
   }
 
   /**
+   * Die Plakette, zeichengleich mit `ui_plakette()` in server/ui.php: Orange
+   * und Rot tragen das Warnzeichen von selbst, `schlicht` lässt es weg, wo
+   * die Farbe nicht warnt (Merkmale eines Einsatzes, „geschnitten").
+   *
+   * @param {string} text       wird maskiert
+   * @param {string} [ton]      'neutral' | 'gruen' | 'blau' | 'orange' | 'rot'
+   * @param {boolean} [schlicht]
+   */
+  function plakette(text, ton, schlicht) {
+    const t = ton || 'neutral';
+    const warnt = !schlicht && (t === 'orange' || t === 'rot');
+    return '<span class="plakette plakette-' + escape(t) + '">'
+      + (warnt ? edSymbol('warnung') : '') + escape(text) + '</span>';
+  }
+
+  /**
    * Der Ladeplatz einer Stelle (`ui_ladeplatz()`): `zeige(text, still)`
    * merkt sich den Zustand und zeigt ihn erst nach 300 ms, `weg()` nimmt
    * ihn — und einen noch nicht abgelaufenen Zeitgeber — wieder fort.
@@ -178,5 +194,5 @@ const EdHtml = (() => {
     });
   }
 
-  return { escape, meldung, ladeplatz, naechstesBild };
+  return { escape, meldung, plakette, ladeplatz, naechstesBild };
 })();

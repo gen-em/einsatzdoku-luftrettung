@@ -114,7 +114,7 @@ ui_seite_start(['titel' => 'Zustimmung nötig']);
         ?>
         <?php ui_karte_start(['titel' => RT_TEXTE[$schluessel],
             'plakette' => $alt !== null
-                ? ui_plakette('neue Fassung', ['ton' => 'orange'])
+                ? ui_plakette('neue Fassung', ['ton' => 'orange', 'schlicht' => true])
                 : ui_plakette('neu', ['ton' => 'blau'])]); ?>
           <?php /* DER STAND DER NEUEN FASSUNG STEHT NICHT MEHR HIER, sondern
                    im Satz am Haekchen (`rt_haken_satz()`). Er stand bis Web

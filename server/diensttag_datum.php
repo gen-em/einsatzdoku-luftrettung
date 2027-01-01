@@ -96,7 +96,7 @@ ui_seite_start(['titel' => 'Datum des Diensttags ändern']);
               ? ($einsPk === 1 ? '1 weiterer im Papierkorb wandert mit'
                                : $einsPk . ' weitere im Papierkorb wandern mit')
               : '',
-          'plaketten' => ui_plakette((string)(int)$umfang['einsaetze'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$umfang['einsaetze'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
       ui_zeile([
           'text'  => 'Ruhesegmente',
@@ -104,12 +104,12 @@ ui_seite_start(['titel' => 'Datum des Diensttags ändern']);
               ? ($segPk === 1 ? '1 weiteres im Papierkorb wandert mit'
                               : $segPk . ' weitere im Papierkorb wandern mit')
               : '',
-          'plaketten' => ui_plakette((string)(int)$umfang['segmente'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$umfang['segmente'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
       ui_zeile([
           'text' => 'GPS-Trackpunkte',
           'plaketten' => ui_plakette(zahl_text((int)$umfang['punkte']),
-                                     ['ton' => 'orange']),
+                                     ['ton' => 'orange', 'schlicht' => true]),
       ]);
       ui_zeile([
           'text'  => 'Phasenzeiten und Reanimations-Protokolle',

@@ -768,7 +768,7 @@ ui_seite_start(['titel' => 'Statistik']);
                       'klein' => stat_klein(prozent_text($deaktiviert, $geraeteZahl),
                                             'Ingest gesperrt, Daten bleiben'),
                       'plaketten' => ui_plakette((string)$deaktiviert,
-                          ['ton' => $deaktiviert > 0 ? 'orange' : 'neutral'])]); ?>
+                          ['ton' => $deaktiviert > 0 ? 'orange' : 'neutral', 'schlicht' => true])]); ?>
 
       <?php /* DER SATZ STATT EINER ZEILE. Siehe Kopfkommentar. */ ?>
       <p class="feld-klein"><strong>Wear-OS-Uhren erscheinen hier nicht</strong>, weil

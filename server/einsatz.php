@@ -567,9 +567,6 @@ function markiere(rang, id){
     .forEach(el => { el.dataset.zeile = id; });
 }
 
-function plakette(ton, text){
-  return `<span class="plakette plakette-${ton}">${esc(text)}</span>`;
-}
 /* Beschriftung eines Feldes, das im pat_blob liegt (F-N1-B). Dort stehen
  * sie zwischen Klartextfeldern, und ohne Kennzeichen sieht man ihnen nicht
  * an, dass sie den Server nie im Klartext erreichen.
@@ -678,9 +675,9 @@ async function init(){
      Plakette fuer Stufe 3 las sich wie eine Warnung, und es war keine: Die
      Spur ist vollstaendig in der Form, die bleibt. Die Auskunft steht in der
      GPX-Datei (Stufentext, `GPX_TOL`) und im Handbuch 4. */
-  const spurPlakette = SPUR.hat ? ' ' + plakette('neutral', 'GPS-Daten') : '';
-  const kennzeichen = plakette('neutral', ORIGIN_LABEL[m.origin] || m.origin || 'Uhr')
-    + (m.edited ? ' ' + plakette('neutral', 'editiert') : '')
+  const spurPlakette = SPUR.hat ? ' ' + EdHtml.plakette('GPS-Daten') : '';
+  const kennzeichen = EdHtml.plakette(ORIGIN_LABEL[m.origin] || m.origin || 'Uhr')
+    + (m.edited ? ' ' + EdHtml.plakette('editiert') : '')
     + spurPlakette;
   const rest = [];
   if (m.day_vehicle_name) { rest.push(m.day_vehicle_name); }
@@ -717,7 +714,7 @@ async function init(){
     if (wert.winch_cycles) { t += ' · ' + wert.winch_cycles + ' Cycles'; }
     if (wert.winch_cycles_pat) { t += ', ' + wert.winch_cycles_pat + ' mit PatientIn'; }
     if (wert.winch_airload) { t += ' · Luftverladung'; }
-    plaketten.push(plakette('orange', t));
+    plaketten.push(EdHtml.plakette(t, 'orange', true));
   }
   if (wert.bergwacht) {
     /* Traegt der Einheitsname das Wort schon („Bergwacht Sonnenau"), wird
@@ -725,10 +722,10 @@ async function init(){
     const bw = wert.bw_unit
       ? (/^bergwacht/i.test(wert.bw_unit) ? wert.bw_unit : 'Bergwacht ' + wert.bw_unit)
       : 'Bergwacht';
-    plaketten.push(plakette('orange', bw));
+    plaketten.push(EdHtml.plakette(bw, 'orange', true));
   }
-  if (wert.secondary) { plaketten.push(plakette('blau', 'Sekundär')); }
-  if (wert.false_alarm) { plaketten.push(plakette('rot', 'Fehleinsatz')); }
+  if (wert.secondary) { plaketten.push(EdHtml.plakette('Sekundär', 'blau')); }
+  if (wert.false_alarm) { plaketten.push(EdHtml.plakette('Fehleinsatz', 'rot', true)); }
   if (plaketten.length) {
     const box = document.getElementById('plaketten');
     box.innerHTML = plaketten.join('');

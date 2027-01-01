@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-04 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung) |
+| In Arbeit | GV-05 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -93,6 +93,8 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-18 | **Drei Regeln des Vertrags halten die eigenen Clients nicht ein:** Das Handy kennt `kept_ort` nicht (Nr. 600), die Uhr wertet `rejected` und `kept_*` nicht aus (Nr. 601), die Uhr halbiert bei 413 nicht (Nr. 602). Kein Datenverlust. Gemeldet, nicht behoben; der Vertrag nennt sie in Abschnitt 0 |
 | F-GV-19 | Der alte Vertrag war an neun Stellen falsch: Einsatzhülle innen noch Fassung 1, Mindestgröße 130 statt 138 Byte, „vier" statt fünf Anliegen an `pair.php`, der Block `schluessel` fehlte in `start`, 202 und drei 409 fehlten in `bestaetigen`, `klartext` verlangte ein Parken, das kein Client tut, Firmware der Uhr als Zahl statt als Liste, der Fall `id: 0` fehlte, ebenso der Fall `uhr_gesperrt` bei `kept_phases` |
 | F-GV-20 | Elf Kommentare unter `server/` verweisen auf „JSON-Vertrag 4.4", vier unter `server/` und `watch/` auf eine „Fassung 1.3". Beides gibt es nicht; gemeint sind 2.1 und 5. Gehört zu GV-09 |
+| F-GV-21 | Mehr Plaketten als in Nr. 541 genannt trugen den falschen Ton: „läuft" am Komplett-Backup, „Gerät merken an", „Adresssuche an", „N aktiv" und „nachgewiesen" waren blau statt grün; „keines" bei den Backup-Zielen war orange, auf der Statusseite neutral. Behoben in GV-04 |
+| F-GV-22 | Auf 360 px ragt ein langer Name ohne Leerzeichen in der Kontenliste unter die Plakette (gesehen an `umlauf-edbak@example.invalid`); das Warnzeichen macht es deutlicher. Gehört zu GV-05 |
 
 ## 3. Entscheidungen
 
@@ -381,6 +383,35 @@ Jede Regel des Vertrags und die Stelle, die sie hält:
 
 Das Verhalten der Apps ist gelesen, nicht gefahren. Ihre Prüffälle laufen im Prüfstand von GV-15.
 
+### GV-04 (2027-01-01)
+
+**Die Liste der Plaketten.** Gelesen sind alle 209 Aufrufe von `ui_plakette()` in 25 Dateien und alle im Browser gebauten. Soll für Ton und Zeichen:
+
+| Gruppe | Soll-Ton | Zeichen | Plaketten |
+|---|---|---|---|
+| Zustand in Ordnung | grün | keins | aktuell, alles aktuell, läuft, laufen, an, aktiv, N aktiv, bereit, beschreibbar, in Ordnung, ruhig, vollständig, vorhanden, erledigt, nachgewiesen, freigegeben, öffentlich, auf dem Ziel, zuletzt in Ordnung, Hostschlüssel bekannt, Gerät merken an, Adresssuche an, CSP scharf, Übergang läuft |
+| Eigenschaft | blau | keins | Sekundär, verschlüsselt, Fassung, jüngster, bisheriger Schlüssel, räumt dort auf, gespeicherter Stand, neu (Ziel, Vertrag), Datum und Art eines Ergebnisses, Zwischenstand des Schlüsselwechsels |
+| Zahl ohne Wertung, nicht eingerichtet | neutral | keins | aus, keine, keines, nichts, unbekannt, deaktiviert, abgeschaltet, Größen, Zahlen, Herkunft des Einsatzes, „wird aktualisiert" |
+| Warnung | orange | Warndreieck | überfällig, ohne Kennung, altes Format, fällig, keiner, wartet, pausiert, huckepack, Rückstand, steht aus, Hinweis, nie geprüft, anderer Schlüssel, nur lokal, abgewiesen, Stufe N, Kontingent ab Warnschwelle, fremde Dateien, abweichende Crew, ungespeichert, nicht aktuell |
+| Arbeitet nicht, geht verloren | rot | Warndreieck | nie gesichert, leer, gesperrt (Konto), Fehler, nie gelaufen, nicht lesbar, abweichend, unvollständig, blockiert, gescheitert, Kontingent voll, kein Ende, nicht zuordenbar, verschwindet danach, wird mitgelöscht |
+| Merkmal eines Einsatzes | orange, rot | keins (`schlicht`) | Winde, Bergwacht, Fehleinsatz, geschnitten |
+| Umfang eines Vorgangs | orange, rot | keins (`schlicht`) | Zahlen auf den Seiten Diensttag löschen, umdatieren, zusammenführen, Einsatz löschen, Zuordnung nachtragen; Fortschritt der Wiederherstellung; deaktivierte Geräte in der Statistik |
+| Neu | orange | keins (`schlicht`) | „neu" am Gerät, „neue Fassung" |
+| Nicht passende Art | rot | keins (`schlicht`) | Art eines Diensttags, der sich nicht zusammenführen lässt |
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Jede Plakette entspricht ihrem Soll | Skript im Browser über 29 Aufrufe von Verwaltung, Betrieb, Tagesübersicht, Suche und Einsatz | 560 Plaketten; 57 orange oder rote mit Zeichen, 52 ohne: 34-mal Bergwacht, 14-mal Winde, 4-mal Fehleinsatz; keine andere Farbe mit Zeichen |
+| Dasselbe Wort, derselbe Ton | dasselbe Skript | abweichend waren „keines" (behoben, F-GV-21), „0" und „leer" (verschiedene Sachen: leere Warteschlange gegen leerer Rechtstext) |
+| Darstellung | Bilderlauf, 21 Seiten in drei Breiten, Chromium | 63 Bilder, Überlauf 0, Konsolenfehler 0, Knöpfe falscher Höhe 0, 81 Karten, Seitenregeln 0 Befunde |
+| Kontrast | `kontrast.py` | 70 Paare je Modus, 0 verfehlt |
+| Klassennamen (Nr. 523) | `vollstaendigkeit` | 0 Befunde; zwei überflüssige Ausnahmen gestrichen |
+| Klickwege | `bedienprobe --nur admin-rechtstexte`, `ap4a` | 3 von 3, 2 von 2 |
+| Stand des Konto-Backups | `proben.sh wiederherstellung` | 147 Erwartungen, 0 offen |
+| Riegel | `dokumente`, `textprobe`, `bestand`, `linkprobe`, `zaehlen.php`, Tabellen in `Design.md` neu erzeugt | 0 Befunde, 51 Zeilen im Maß |
+
+Die im Browser gebauten Plaketten der Vorschau beim Import und die Seiten mit seltenen Zuständen (gesperrtes Ziel, blockierte Migration) sind am Code gelesen, nicht gesehen.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -415,3 +446,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-01 | **Erledigt, Web 27.1.0.** Vorgabe des Namens, Dateinamen, Kopf des Komplett-Backups, Verbindungsprobe, Exporttitel, Kopfkommentare, Sperrliste. **Probleme:** (1) Der Artikel vor dem Namen (F-GV-17); gelöst mit artikellosen Wendungen, die jeden eingestellten Namen tragen, und einer Prüfung in der Mailprobe. (2) Die festgeschriebene Vorgabe (F-GV-16); für die Zukunft behoben, für Bestandsanlagen ein Handgriff in Abschnitt 5. Bewusst keine Sonderbehandlung des alten Wortlauts im Code. (3) Der Klickweg des Komplett-Backups verlangte noch „8 Zeichen", die Grenze liegt seit Web 24.13.0 bei 12; die Erwartung nennt jetzt keine Zahl mehr. (4) Eine übersetzte Python-Datei unter `android/werkzeuge/` lag im Repo; entfernt und in `.gitignore`. Stehen bleiben bis GV-09 die Fundstellen in der Fassungsgeschichte von `version.php`, bis GV-14 eine in der Verlaufstabelle von `Design.md` |
 | 2027-01-01 | GV-02 | **Erledigt, Web 28.0.0.** Kennungen stehen an einer Stelle (`backup_lib.php`), der Browser bekommt sie von dort. **Probleme:** (1) „Vor dem Entsiegeln" ist beim eigenen Backup nur für die Teile möglich: Auch das Manifest ist verschlüsselt, und einen offenen Träger der Kennung gibt es nicht. Geprüft wird deshalb, sobald das Manifest offen ist, vor jedem Teil und vor dem ersten Senden. (2) Für den Stand ohne Vermerk wurde kein sechstes Wort eingeführt: Das Konto gilt als überfällig, die Plakette nennt den Grund. So bleiben Kacheln, Filter und Mail unverändert. (3) Die Fixture ließ sich nicht einfach neu erzeugen, weil das Werkzeug den Bestand mit dem Demo-Passwort öffnet und nur eines kennt. Gelöst mit einem einmaligen Umhüllen: Passworthülle und Anmeldewert neu, der Bestand blieb Byte für Byte. (4) Das Passwort stand in 30 Prüfmitteln; sie lesen es jetzt aus `demo_lib.php` (`demo-zugang.mjs` und `demo_zugang.py` unter `tools/referenzdatensatz/`) |
 | 2027-01-01 | GV-03 | **Erledigt, ohne Fassung** (kein Code geändert). Der Vertrag ist als Fassung 1.0 neu geschrieben, 1 147 auf 715 Zeilen, Nr. 23 erledigt. **Probleme:** (1) Der alte Text war an mehr Stellen falsch als erwartet (F-GV-19); berichtigt nach dem Code. (2) Drei Abweichungen liegen in den Apps (F-GV-18); als Nr. 600 bis 602 aufgenommen, Ziel „nach v1.0" als Vorschlag. (3) Die Tabelle „Stand der Durchsetzung" durfte nur entfallen, wenn jede Zeile zutrifft. Das tut sie für den Server, nicht für die Apps; an ihrer Stelle stehen in Abschnitt 0 nur diese drei Zeilen |
+| 2027-01-01 | GV-04 | **Erledigt, Web 28.0.1.** Orange und Rot tragen das Warndreieck von selbst, in `ui_plakette()` und neu in `EdHtml.plakette()`, die fünf Nachbauten im Browser ersetzt. **Entscheidungen:** Rot bekommt dasselbe Zeichen wie Orange, weil auch die Fehlermeldung es trägt; ein neues Symbol wäre eine neue Darstellung. Die Ausnahme heißt `schlicht` und gilt für vier benannte Gruppen. „kein Ende" warnt und behält das Zeichen. `.zaehler-orange` bleibt, weil der Zähler dieselben Tonnamen nutzt wie die Plakette. **Probleme:** Mehr falsche Töne als gemeldet (F-GV-21). Die Mockups der Kontenliste zeigen Plaketten noch ohne Zeichen; es gilt Nr. 542, die die Seite NutzerInnen ausdrücklich nennt |

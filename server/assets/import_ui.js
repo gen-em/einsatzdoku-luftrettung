@@ -359,17 +359,6 @@
                '<div class="imp-kopfzeile">' + inhalt + '</div></td></tr>';
     }
 
-    /* Der Baustein aus Design.md 9.6, hier als Zeichenkette. edSymbol() steht
-     * zur Verfuegung: symbol.js laedt zwar erst am Seitenende, aber gezeichnet
-     * wird erst, nachdem jemand eine Datei gewaehlt hat. */
-    function plakette(ton, text) {
-        return '<span class="plakette plakette-' + ton + '">' +
-               edSymbol('warnung') + esc(text) + '</span>';
-        /* OHNE ZUSATZKLASSE: `symbol-klein` ist ein TOKEN, keine Klasse — als
-         * Klasse bewirkte es nichts. Die Groesse kommt aus
-         * `.plakette .symbol` (14 px), und die gilt fuer jede Plakette. */
-    }
-
     /* DATUM WIE UEBERALL SONST. `t.day` ist ISO, weil die Datei es
      * so liefert und der Server es so speichert — in der Oberflaeche steht
      * es deutsch. EdPat.datumDe() ist dieselbe Funktion, die jede andere
@@ -435,8 +424,8 @@
         if (ohneTag.length) {
             koerper += kopfzeile(spaltenZahl,
                 '<span class="imp-tag">Nicht zuordenbar</span>' +
-                plakette('rot', ohneTag.length
-                    + (ohneTag.length === 1 ? ' Zeile' : ' Zeilen')));
+                EdHtml.plakette(ohneTag.length
+                    + (ohneTag.length === 1 ? ' Zeile' : ' Zeilen'), 'rot'));
             ohneTag.forEach(function (z) {
                 if (!zeileSichtbar(z, null)) { return; }
                 koerper += zeileHtml(z, null);
@@ -459,7 +448,7 @@
                 (b ? 'Diensttag vorhanden' : 'Diensttag wird angelegt') + '</span>';
             if (konflikt) {
                 var w = S.wahlTag[t.day] || 'keep';
-                kopfZelle += plakette('orange', 'abweichende Crew: ' + konflikt) +
+                kopfZelle += EdHtml.plakette('abweichende Crew: ' + konflikt, 'orange') +
                     '<select class="imp-daymode" data-day="' + esc(t.day) + '">' +
                     '<option value="keep"' + (w === 'keep' ? ' selected' : '') + '>gespeicherte Crew behalten</option>' +
                     '<option value="update"' + (w === 'update' ? ' selected' : '') + '>Crew aus der Datei übernehmen</option>' +

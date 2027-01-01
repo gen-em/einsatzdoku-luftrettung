@@ -1716,7 +1716,7 @@ details[open] > .akkordeon-zeile > .akkordeon-winkel{transform:none}
   font-family:var(--schrift-kopf);font-weight:500;
 }
 .karte-aktion-blau{color:var(--text-link)}
-.karte-aktion-orange{color:var(--text-link)}
+.karte-aktion-anlegen{color:var(--text-link)}
 .karte-inhalt{padding:var(--abstand-4)}
 /* DER STAND EINER KLAPPKARTE (bis Web 24.2 `.karte-vorschau`): leise
  * rechts im Kopf, dahinter die Plakette (Konzept OF, E-OF-42). Bricht der
@@ -4552,12 +4552,11 @@ h1 + .seiten-erklaerung{margin-top:0}
   .zeile-knoepfe{display:flex;flex-wrap:wrap;gap:var(--abstand-2);justify-content:flex-end}
 }
 
-/* „Als Vorbelegung" ist leise und in der Linkfarbe (der Klassenname stammt
- * aus der Zeit, als sie orange war): Sie ist eine
+/* „Als Vorbelegung" ist leise und in der Linkfarbe: Sie ist eine
  * Auszeichnung, kein Hauptweg — ein voller Primärknopf neben „Bearbeiten"
  * und „Löschen" behauptete, sie sei die zu erwartende Handlung. */
-.knopf-leise-orange{color:var(--text-link)}
-.knopf-leise-orange .symbol{color:var(--text-link)}
+.knopf-leise-hervor{color:var(--text-link)}
+.knopf-leise-hervor .symbol{color:var(--text-link)}
 
 /* Die Listen innerhalb einer Standort-Karte (Rettungsmittel, Besatzung,
  * Zielkliniken, weitere Rettungsmittel, Bergwacht). Sie sind Abschnitte,

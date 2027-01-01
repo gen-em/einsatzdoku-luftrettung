@@ -190,7 +190,7 @@ ui_seite_start(['titel' => 'Diensttag aufnehmen']);
                 'text'  => dt_lesbar($k, true),
                 'klein' => $wer($k) . ' — dieser Diensttag ist ' . $kSym['text']
                          . ', der geöffnete ist ' . $zielSym['text'] . '.',
-                'plaketten' => ui_plakette($kSym['text'], ['ton' => 'rot']),
+                'plaketten' => ui_plakette($kSym['text'], ['ton' => 'rot', 'schlicht' => true]),
             ]);
       endforeach; ?>
     <?php ui_karte_ende(true); ?>
@@ -222,19 +222,19 @@ ui_seite_start(['titel' => 'Diensttag aufnehmen']);
       ui_zeile([
           'text'  => 'Einsätze',
           'klein' => $mit((int)$vorschau['einsaetze_papierkorb']),
-          'plaketten' => ui_plakette((string)(int)$vorschau['einsaetze'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$vorschau['einsaetze'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
       ui_zeile([
           'text'  => 'Ruhesegmente',
           'klein' => $mit((int)$vorschau['segmente_papierkorb']),
-          'plaketten' => ui_plakette((string)(int)$vorschau['segmente'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$vorschau['segmente'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
       ui_zeile([
           'text'  => 'Uhr-Kennungen',
           'klein' => $vorschau['kennungen']
               ? 'Spätere Uploads dieses Dienstes landen dadurch von selbst im '
               . 'aufnehmenden Diensttag.' : '',
-          'plaketten' => ui_plakette((string)(int)$vorschau['kennungen'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$vorschau['kennungen'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
     ?>
   <?php ui_karte_ende(); ?>

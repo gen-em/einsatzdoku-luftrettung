@@ -508,7 +508,7 @@ ui_seite_start(['titel' => 'Tagesübersicht', 'karte' => true,
                 data-blatt="sortblatt" aria-expanded="false" aria-controls="sortblatt">
           <?= ui_symbol('sortieren') ?>
         </button>
-        <a class="karte-aktion karte-aktion-orange" id="addmission" href="einsatz_form.php">
+        <a class="karte-aktion karte-aktion-anlegen" id="addmission" href="einsatz_form.php">
           <?= ui_symbol('plus') ?><span>Nachtragen</span>
         </a>
       </div>

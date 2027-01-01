@@ -14,6 +14,26 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.0.1] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-04.
+
+### Geändert
+
+- **Web — orange und rote Plaketten tragen ein Warnzeichen.** Bisher warnte
+  auf Status, Sicherungen und NutzerInnen allein die Farbe, und die Marke
+  verlangt an jeder Warnung ein Symbol. Merkmale wie „Winde" oder
+  „Bergwacht" und der Umfang einer Löschung bleiben ohne, weil sie nichts
+  melden, was zu tun wäre.
+
+### Behoben
+
+- **Web — dasselbe Wort hatte auf verschiedenen Seiten verschiedene Farben.**
+  „aktuell" am Konto-Backup war in der NutzerInnen-Liste blau und auf der
+  Statusseite grün; jetzt ist es überall grün, ebenso „läuft" und „an".
+  „räumt dort auf" an einem Backup-Ziel ist blau statt orange, weil es eine
+  Regel beschreibt und keine Aufmerksamkeit verlangt.
+
 ## [Web 28.0.0] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-02. Nach dem Update: neues eigenes Backup, unter

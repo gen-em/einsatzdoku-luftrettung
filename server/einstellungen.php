@@ -1629,7 +1629,7 @@ ui_seite_start(['titel' => 'Einstellungen',
             $geoKonto = geocoder_konto_an($userId); ?>
       <?php ui_karte_start(['titel' => 'Datenschutz', 'id' => 'k-datenschutz',
           'plakette' => ($geoInst && $geoKonto)
-              ? ui_plakette('Adresssuche an', ['ton' => 'blau'])
+              ? ui_plakette('Adresssuche an', ['ton' => 'gruen'])
               : ui_plakette('Adresssuche aus', ['ton' => 'neutral'])]); ?>
         <p class="feld-hinweis">Beim Tippen in einem Ortsfeld geht der getippte
           Text an <strong><?= e(geocoder_host()) ?></strong>, nach einer Wahl auf der
@@ -2818,7 +2818,7 @@ ui_seite_start(['titel' => 'Einstellungen',
       $sAkt   = [];
       if (!$sDef) {
           $sAkt[] = ['text' => 'Als Vorbelegung', 'symbol' => 'stern',
-                     'art' => 'leise-orange', 'form' => 'f-bdef-' . $sBid];
+                     'art' => 'leise-hervor', 'form' => 'f-bdef-' . $sBid];
       }
       $sAkt[] = ['text' => 'Bearbeiten', 'symbol' => 'stift',
                  'href' => 'einstellungen.php?t=standorte&eb=' . $sBid . '#standorte'];
@@ -5742,7 +5742,7 @@ ui_seite_start(['titel' => 'Einstellungen',
 
                KEINE GEKUERZTE KENNUNG: Zwei gleich benannte Geraete haelt die
                Kleinzeile mit Modell, Art und Kopplungsdatum auseinander. */
-            'plaketten' => ((int)$d['ist_neu'] ? ui_plakette('neu', ['ton' => 'orange']) : '')
+            'plaketten' => ((int)$d['ist_neu'] ? ui_plakette('neu', ['ton' => 'orange', 'schlicht' => true]) : '')
                 . ($abgewiesen > 0 ? ui_plakette('abgewiesen', ['ton' => 'orange']) : '')
                 . ($aktiv ? '' : ui_plakette('deaktiviert', ['ton' => 'neutral'])),
             'aktionen' => ui_zeilenaktionen([

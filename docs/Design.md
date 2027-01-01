@@ -1187,7 +1187,7 @@ AGPL-3.0; siehe `docs/Lizenzen.md`.
 | `uhrzeit.svg` | Tabler Icons „clock" (MIT) | 4 |
 | `veranstaltung.svg` | Tabler Icons „ticket" (MIT) | 11 |
 | `vollbild.svg` | Tabler Icons „maximize" (MIT) | 1 |
-| `warnung.svg` | Tabler Icons „alert-triangle" (MIT) | 30 |
+| `warnung.svg` | Tabler Icons „alert-triangle" (MIT) | 31 |
 | `werkzeug.svg` | Tabler Icons „tool" (MIT) | 0 |
 | `wiederherstellen.svg` | Tabler Icons „restore" (MIT) | 4 |
 | `winkel.svg` | Tabler Icons „chevron-down" (MIT) | 18 |
@@ -1292,39 +1292,39 @@ für eine Rückfrage — nicht für ein neues Element.
 | `ui_meldung_markup()` | `.meldung` | ja (+19 Unterklassen) | 1732 |
 | `ui_knopf()` | `.knopf` | ja (+19 Unterklassen) | 1778 |
 | `ui_codeblock_lang()` | `.codeblock-lang` | ja | 1830 |
-| `ui_plakette()` | `.plakette` | ja (+6 Unterklassen) | 1858 |
-| `ui_ladeplatz()` | `.ladeplatz` | ja (+3 Unterklassen) | 1885 |
-| `ui_karte_start()` | `.karte` | ja (+44 Unterklassen) | 1932 |
-| `ui_karte_ende()` | `.karte` | ja (+44 Unterklassen) | 2027 |
-| `ui_nach_oben()` | `.nach-oben` | ja | 2062 |
-| `ui_sprungliste()` | `.sprungliste` | ja | 2104 |
-| `ui_kartenfilter()` | `.kartenfilter` | ja (+4 Unterklassen) | 2152 |
-| `ui_zeile()` | `.zeile` | ja (+40 Unterklassen) | 2214 |
-| `ui_zeile_mehr()` | `.zeile-mehr` | ja | 2269 |
-| `ui_reiter()` | `.reiter` | ja (+18 Unterklassen) | 2326 |
-| `ui_listenkopf()` | `.listenkopf` | ja | 2430 |
-| `ui_listenfuss()` | `.listenfuss` | ja | 2542 |
-| `ui_zeitraumwahl()` | `.zeitraumwahl` | ja (+5 Unterklassen) | 2600 |
-| `ui_diagramm_skala()` | `.diagramm-skala` | **keine** | 2648 |
-| `ui_diagramm_saeulen()` | `.diagramm-saeulen` | ja | 2682 |
-| `ui_diagramm_balken()` | `.diagramm-balken` | ja | 2754 |
-| `ui_titelzeile()` | `.titelzeile` | ja (+7 Unterklassen) | 2778 |
-| `ui_aktionen()` | `.aktionen` | ja (+2 Unterklassen) | 2820 |
-| `ui_datum_eingabe()` | `.datum-eingabe` | **keine** | 2906 |
-| `ui_feld()` | `.feld` | ja (+31 Unterklassen) | 2929 |
-| `ui_schalter()` | `.schalter` | ja (+27 Unterklassen) | 3000 |
-| `ui_segment_markup()` | `.segment` | ja (+23 Unterklassen) | 3044 |
-| `ui_wahlliste()` | `.wahlliste` | ja | 3114 |
-| `ui_zeilenaktionen()` | `.zeile-aktionen` | ja | 3158 |
-| `ui_speichern_leiste()` | `.speichern` | ja (+4 Unterklassen) | 3257 |
-| `ui_kennzahl()` | `.kennzahl` | ja (+20 Unterklassen) | 3329 |
-| `ui_abbruch()` | `.rahmen` | ja (+3 Unterklassen) | 3370 |
-| `ui_csrf_bootstrap()` | `.csrf-bootstrap` | **keine** | 3462 |
-| `ui_geocoder_bootstrap()` | `.geocoder-bootstrap` | **keine** | 3500 |
-| `ui_geocoder_hinweis()` | `.geocoder-hinweis` | **keine** | 3531 |
-| `ui_ortsfeld()` | `.ortsfeld-zeile` | ja | 3560 |
-| `ui_tabellen_bootstrap()` | `.tabellen-bootstrap` | **keine** | 3704 |
-| `ui_krypto_bootstrap()` | — | Hüllenfunktion, kein eigenes Element | 3785 |
+| `ui_plakette()` | `.plakette` | ja (+6 Unterklassen) | 1864 |
+| `ui_ladeplatz()` | `.ladeplatz` | ja (+3 Unterklassen) | 1895 |
+| `ui_karte_start()` | `.karte` | ja (+44 Unterklassen) | 1942 |
+| `ui_karte_ende()` | `.karte` | ja (+44 Unterklassen) | 2037 |
+| `ui_nach_oben()` | `.nach-oben` | ja | 2072 |
+| `ui_sprungliste()` | `.sprungliste` | ja | 2114 |
+| `ui_kartenfilter()` | `.kartenfilter` | ja (+4 Unterklassen) | 2162 |
+| `ui_zeile()` | `.zeile` | ja (+40 Unterklassen) | 2224 |
+| `ui_zeile_mehr()` | `.zeile-mehr` | ja | 2279 |
+| `ui_reiter()` | `.reiter` | ja (+18 Unterklassen) | 2336 |
+| `ui_listenkopf()` | `.listenkopf` | ja | 2440 |
+| `ui_listenfuss()` | `.listenfuss` | ja | 2552 |
+| `ui_zeitraumwahl()` | `.zeitraumwahl` | ja (+5 Unterklassen) | 2610 |
+| `ui_diagramm_skala()` | `.diagramm-skala` | **keine** | 2658 |
+| `ui_diagramm_saeulen()` | `.diagramm-saeulen` | ja | 2692 |
+| `ui_diagramm_balken()` | `.diagramm-balken` | ja | 2764 |
+| `ui_titelzeile()` | `.titelzeile` | ja (+7 Unterklassen) | 2788 |
+| `ui_aktionen()` | `.aktionen` | ja (+2 Unterklassen) | 2830 |
+| `ui_datum_eingabe()` | `.datum-eingabe` | **keine** | 2916 |
+| `ui_feld()` | `.feld` | ja (+31 Unterklassen) | 2939 |
+| `ui_schalter()` | `.schalter` | ja (+27 Unterklassen) | 3010 |
+| `ui_segment_markup()` | `.segment` | ja (+23 Unterklassen) | 3054 |
+| `ui_wahlliste()` | `.wahlliste` | ja | 3124 |
+| `ui_zeilenaktionen()` | `.zeile-aktionen` | ja | 3168 |
+| `ui_speichern_leiste()` | `.speichern` | ja (+4 Unterklassen) | 3267 |
+| `ui_kennzahl()` | `.kennzahl` | ja (+20 Unterklassen) | 3339 |
+| `ui_abbruch()` | `.rahmen` | ja (+3 Unterklassen) | 3380 |
+| `ui_csrf_bootstrap()` | `.csrf-bootstrap` | **keine** | 3472 |
+| `ui_geocoder_bootstrap()` | `.geocoder-bootstrap` | **keine** | 3510 |
+| `ui_geocoder_hinweis()` | `.geocoder-hinweis` | **keine** | 3541 |
+| `ui_ortsfeld()` | `.ortsfeld-zeile` | ja | 3570 |
+| `ui_tabellen_bootstrap()` | `.tabellen-bootstrap` | **keine** | 3714 |
+| `ui_krypto_bootstrap()` | — | Hüllenfunktion, kein eigenes Element | 3795 |
 
 55 Funktionen mit Markup in `server/ui.php`, davon 4 Hüllenfunktionen ohne eigenes Element.
 **Ohne Regel im Stylesheet:** `ui_logo_masse()`, `ui_datenschutz_hinweis()`, `ui_diagramm_skala()`, `ui_datum_eingabe()`, `ui_csrf_bootstrap()`, `ui_geocoder_bootstrap()`, `ui_geocoder_hinweis()`, `ui_tabellen_bootstrap()` — jede davon ist zu prüfen: entweder ein Behälter, der zu Recht keine Gestaltung braucht, oder eine Lücke.
@@ -1623,8 +1623,8 @@ quetscht ein breiter Knopf den Text auf ein Wort je Zeile (Fund aus O3).
 | Ton | heißt | Beispiele |
 |---|---|---|
 | `neutral` | eine Zahl ohne Wertung, nicht eingerichtet | „0", „aus" |
-| `gruen` | ein **Zustand** ist in Ordnung | freigegeben, aktiv, erledigt, an, in Ordnung |
-| `blau` | eine **Eigenschaft** | Sekundär, verschlüsselt, aktuell, Fassung, „N Einträge" |
+| `gruen` | ein **Zustand** ist in Ordnung | aktuell, freigegeben, aktiv, läuft, erledigt, an |
+| `blau` | eine **Eigenschaft** | Sekundär, verschlüsselt, Fassung, „räumt dort auf", „N Einträge" |
 | `orange` | braucht Aufmerksamkeit, arbeitet aber | Winde, Bergwacht, überfällig |
 | `rot` | arbeitet nicht | Fehleinsatz, kein Ende, nie gesichert, leer |
 
@@ -1632,8 +1632,22 @@ quetscht ein breiter Knopf den Text auf ein Wort je Zeile (Fund aus O3).
 <span class="plakette plakette-gruen">freigegeben</span>
 ```
 
-Bis Schritt 26 trug `blau` beides, Zustand und Eigenschaft; rund achtzig
-Übergaben, die einen Zustand meinten, sind dabei auf `gruen` gewechselt.
+**Dasselbe Wort trägt auf jeder Seite denselben Ton**, solange es dieselbe
+Sache meint.
+
+**Orange und Rot tragen das Warnzeichen von selbst.** `ui_plakette()` und im
+Browser `EdHtml.plakette()` setzen es; eine Aufrufstelle denkt nicht daran.
+Mit `'schlicht' => true` (im Browser das dritte Argument) entfällt es dort,
+wo die Farbe nicht warnt, und nur dort:
+
+- **Merkmale eines Einsatzes:** Winde, Bergwacht, Fehleinsatz, „geschnitten".
+- **Der Umfang eines Vorgangs** in einer Vorschau oder Statistik: was
+  gelöscht, verschoben oder nachzutragen ist, Fortschritt in Prozent.
+- **„neu"** und „neue Fassung".
+- **Die Art eines Diensttags**, der sich nicht zusammenführen lässt.
+
+Ein neues Zeichen für Rot gibt es nicht: Auch die Fehlermeldung trägt das
+Warndreieck (9.5).
 
 **Plaketten tragen kein Häkchen: Ihr Vorhandensein ist das Häkchen.** Und sie
 sind **kein Bedienelement** — wer eine anklickbar braucht, nimmt einen Knopf

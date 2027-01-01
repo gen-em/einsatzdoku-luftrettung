@@ -1246,7 +1246,7 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
                                             . fmt_local(gmdate('Y-m-d H:i:s', $swWartet))
                                        : (sw_gezaehlt($swZ) ? 'noch ' . (int)$swRest . ' von ' . $swGesamt
                                                                 : 'wird gezählt'))),
-                ['ton' => 'blau']),
+                ['ton' => $swPhase === 'fertig' ? 'gruen' : 'blau']),
           ]);
           $swErfuellt = (int)$swB['inventar'] + (int)$swB['komplett'] + (int)$swB['blatt'];
           ui_zeile([
@@ -1762,7 +1762,7 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
           ? ui_plakette('update.php fehlt', ['ton' => 'orange'])
           : ($zfTageU === 0 && $zfTageV === 0
               ? ui_plakette('Gerät merken aus', ['ton' => 'neutral'])
-              : ui_plakette('Gerät merken an', ['ton' => 'blau']))]); ?>
+              : ui_plakette('Gerät merken an', ['ton' => 'gruen']))]); ?>
   <?= $kartenMeldung('k-anmeldung') ?>
     <p class="feld-hinweis">Ein gemerkter Browser fragt so lange keinen Code
        aus der App; kürzer stellen wirkt sofort, „aus" meldet alle Geräte ab.</p>

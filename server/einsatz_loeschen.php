@@ -57,13 +57,13 @@ ui_seite_start(['titel' => 'Einsatz löschen']);
           ui_zeile([
               'text' => $was,
               'plaketten' => ui_plakette(zahl_text($zahl),
-                                         ['ton' => $zahl > 0 ? 'rot' : 'neutral']),
+                                         ['ton' => $zahl > 0 ? 'rot' : 'neutral', 'schlicht' => true]),
           ]);
       }
       ui_zeile([
           'text'  => 'Alle erfassten Angaben',
           'klein' => 'einschließlich der verschlüsselten Felder',
-          'plaketten' => ui_plakette('vollständig', ['ton' => 'rot']),
+          'plaketten' => ui_plakette('vollständig', ['ton' => 'rot', 'schlicht' => true]),
       ]);
     ?>
 
