@@ -35,10 +35,16 @@ const CONFIG = WURZEL + '/server/config.php';
 const SICHER = CONFIG + '.betriebslauf';
 const BASIS = 'https://127.0.0.1:8443';
 const ADMIN = 'admin@example.invalid', ADMIN_PW = 'pruefstandzugang2026';
-/* Das Konto mit Einsatzbestand aus dem Referenzdatensatz — dasselbe, das der
- * Umstellungslauf benutzt. Nicht das Admin-Konto: Es hat keine Einsätze, und
- * Abschnitt 8b will nach dem Reset etwas zu LESEN haben. */
-const UMLAUF = 'umlauf-csv@example.invalid', UMLAUF_PW = 'umlaufpruefung2026';
+/* Das Wegwerfkonto, dessen Anmeldung in Abschnitt 6b die Zahl wandern lässt.
+ * Der Lauf legt es selbst an und löscht es am Ende: Ein Konto aus dem
+ * Kreislauf gibt es auf einer frisch hochgefahrenen Anlage nicht. Einsätze
+ * braucht es nicht, gemessen wird seine Hülle. */
+const UMLAUF = 'umlauf-betriebslauf@example.invalid', UMLAUF_PW = 'umlaufpruefung2026-betriebslauf';
+function pruefkonto(befehl) {
+  const r = spawnSync('python3', [WURZEL + '/tools/referenzdatensatz/vergleich/pruefkonto.py',
+    befehl, UMLAUF, '--passwort', UMLAUF_PW, '--basis', BASIS], { encoding: 'utf8' });
+  if (r.status !== 0) { throw new Error(`Prüfkonto ${befehl}: ` + (r.stderr || r.stdout).slice(-300)); }
+}
 /* Der Wiederherstellungsschlüssel des Admin-Kontos. Er entsteht beim
  * Einrichten der Testinstallation (`lokal_einrichten.sh`) und liegt
  * danach in dieser Datei. OHNE IHN entfällt Abschnitt 8b — als
@@ -117,10 +123,15 @@ const browser = await starten(pw, motor, {});
 const ctx = await browser.newContext({ ignoreHTTPSErrors: istOertlich(BASIS) });
 const fehler = [];
 ctx.on('pageerror', e => fehler.push('JS: ' + e.message));
+/* Playwright setzt für ein Bild in WebKit ein Inline-Stylesheet, und WebKit
+ * meldet es an der CSP (Kopf von `motor.mjs`). Übergangen wird die Meldung
+ * nur, solange das Bild entsteht — sonst bliebe ein echter Verstoß liegen. */
+let aufnahme = false;
 ctx.on('console', m => {
   const t = m.text();
   if (m.type() !== 'error') { return; }
   if (/openstreetmap|ERR_ABORTED|Load request cancelled|NS_BINDING_ABORTED|status=2152398850|Failed to load resource/.test(t)) { return; }
+  if (aufnahme && motor === 'webkit' && /^\[Report Only\] Refused to apply a stylesheet/.test(t)) { return; }
   fehler.push('KONSOLE: ' + t.slice(0, 160));
 });
 const p = await ctx.newPage();
@@ -141,6 +152,19 @@ async function oeffne(pfad) {
     await p.goto(BASIS + pfad, { waitUntil: 'domcontentloaded' });
   }
   await p.waitForTimeout(350);
+}
+/** Eine zugeklappte Karte öffnen, wie eine Betreiberin es tut: am Kopf.
+ *
+ * Servereinstellungen und Status stehen in Klappkarten (`ui_karte_start()`
+ * mit `zu`). `innerText` liest den zugeklappten Inhalt nicht, und ein Feld
+ * darin lässt sich nicht ausfüllen. Gefunden wird die Karte über eine Zeile,
+ * die in ihr steht, nicht über ihren Platz auf der Seite. */
+async function karteAuf(zeile) {
+  const k = p.locator('details.karte-klappbar')
+    .filter({ has: p.locator('.zeile', { hasText: zeile }) }).first();
+  if (!await k.count()) { throw new Error(`keine Karte mit der Zeile „${zeile}" auf ${p.url()}`); }
+  if (!await k.evaluate(d => d.open)) { await k.locator(':scope > summary').click(); }
+  await k.locator('.karte-inhalt').first().waitFor({ state: 'visible', timeout: 10000 });
 }
 const text = () => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
 
@@ -204,6 +228,22 @@ async function tabAnmelden(konto, passwort) {
   return tab;
 }
 
+/** Ein Fingerabdruck des Inhaltsschlüssels, in der Seite gerechnet.
+ *
+ * Der Schlüssel ist ein nicht extrahierbarer `CryptoKey`; aus der Seite
+ * herausgereicht wird daraus `{}`, und zwei `{}` sind immer gleich. AES-GCM
+ * über festen Text mit festem Zufallswert ergibt dagegen nur unter demselben
+ * Schlüssel dieselben Bytes. Der feste Zufallswert ist hier zulässig, weil
+ * das Ergebnis die Probe nicht verlässt und der Text nichts verrät. */
+const ckAbdruck = (tab) => tab.evaluate(async () => {
+  const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
+  if (!ck) { return null; }
+  const T = EdCrypto.teile;
+  const key = await T.aesSchluessel(ck, ['encrypt']);
+  return T.toHex(new Uint8Array(await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: new Uint8Array(12) }, key, new TextEncoder().encode('betriebslauf'))));
+});
+
 async function handlung(aktion, rueckfrage) {
   await p.evaluate((a) => {
     const f = [...document.querySelectorAll('form')]
@@ -220,6 +260,9 @@ async function handlung(aktion, rueckfrage) {
     throw new Error(`Griff ${aktion}: der Code ist nicht mehr frisch — der Lauf dauerte länger als 15 Minuten`);
   }
 }
+
+/* VOR dem Schnappschuss der Hüllen: Das Konto gehört dazu. */
+pruefkonto('anlegen');
 
 copyFileSync(CONFIG, SICHER);
 const cfgVorher = readFileSync(CONFIG);
@@ -240,7 +283,12 @@ const adminHuelle = () => php(`$s=db()->prepare("SELECT LEFT(pat_wrap_pw,15) FRO
 const adminFeld = (f) => php(`$s=db()->prepare("SELECT ${f} FROM users WHERE id=?");`
   + `$s->execute([${adminId}]); echo (string)$s->fetchColumn();`).trim();
 
-/* DIE HÜLLEN ALLER KONTEN, bevor irgendetwas geschieht.
+/* DIE HÜLLEN UND ANMELDE-HASHES ALLER KONTEN, bevor irgendetwas geschieht.
+ *
+ * BEIDE SPALTEN: Auch der Anmelde-Hash hängt am Anteil (`pf1:<Kennung>:`),
+ * und die Umstellung baut ihn mit neu. Wer nur die Hülle zurücklegt, lässt
+ * einen Hash stehen, dessen Anteil fort ist — das Konto käme nicht mehr
+ * herein.
  *
  * WARUM AM ANFANG UND NICHT IN ABSCHNITT 7. Abschnitt 6b meldet ein Konto an
  * und lässt die stille Umstellung laufen — die packt den Inhaltsschlüssel mit
@@ -250,15 +298,18 @@ const adminFeld = (f) => php(`$s=db()->prepare("SELECT ${f} FROM users WHERE id=
  * seine geschützten Angaben NIE WIEDER heran — außer über seinen
  * Wiederherstellungsschlüssel.
  *
- * GENAU DAS IST PASSIERT: Der Schnappschuss stand in
- * Abschnitt 7, also NACH 6b; zurückgelegt wurde auf einen Stand, der schon
- * umgestellt war, und das `finally` nahm den zugehörigen Anteil danach aus
- * `config.php`. `umlauf-csv@example.invalid` war anschließend ausgesperrt und
- * musste neu eingerichtet werden. Der Schnappschuss gehört an den Anfang, und
- * die alte Hülle ist der einzige Rückweg, weil sie mit dem Anteil aufgeht,
- * den dasselbe `finally` wiederherstellt. */
-const huellenVorher = JSON.parse(php(`$r=db()->query("SELECT id,pat_wrap_pw FROM users `
-  + `WHERE pat_wrap_pw IS NOT NULL"); echo json_encode($r->fetchAll(PDO::FETCH_ASSOC));`));
+ * Stünde der Schnappschuss in Abschnitt 7, also NACH 6b, legte das `finally`
+ * auf einen schon umgestellten Stand zurück und nähme den zugehörigen Anteil
+ * danach aus `config.php` — das Konto wäre ausgesperrt. Er gehört an den
+ * Anfang, und die alte Hülle ist der einzige Rückweg, weil sie mit dem Anteil
+ * aufgeht, den dasselbe `finally` wiederherstellt. */
+const huellenLesen = () => JSON.parse(php(`$r=db()->query("SELECT id,pat_wrap_pw,password_hash `
+  + `FROM users WHERE pat_wrap_pw IS NOT NULL ORDER BY id"); `
+  + `echo json_encode($r->fetchAll(PDO::FETCH_ASSOC));`));
+const huellenLegen = (zeilen) => php(`$d=json_decode(${phpStr(JSON.stringify(zeilen))}, true);`
+  + `$s=db()->prepare("UPDATE users SET pat_wrap_pw=?, password_hash=? WHERE id=?");`
+  + `foreach($d as $z){ $s->execute([$z["pat_wrap_pw"], $z["password_hash"], $z["id"]]); }`);
+const huellenVorher = huellenLesen();
 const markeAnVorher = marke('kdf_anteil_kennung');
 const markeSkVorher = marke('server_key_kennung');
 const anteilEcht = cfgLesen('kdf_anteil');
@@ -276,6 +327,7 @@ try {
   /* ---- 1. Der Regelfall: bereit ---------------------------------------- */
   teil('1. Zustand „bereit" — Karte, Status und Blatt nennen DIESELBE Kennung');
   await oeffne('/betrieb_server.php');
+  await karteAuf('Server-Anteil');
   const kennung = marke('kdf_anteil_kennung');
   const karte = await text();
   pruefe('die Karte steht auf der Seite', /Schlüssel des Servers/.test(karte), true);
@@ -285,6 +337,7 @@ try {
          karte.includes(anteilEcht) || karte.includes(anteilEcht.toUpperCase()), false);
 
   await oeffne('/betrieb_status.php');
+  await karteAuf('Server-Anteil');
   const status = await text();
   pruefe('die Statuszeile „Server-Anteil" steht da', /Server-Anteil/.test(status), true);
   pruefe('und nennt dieselbe Kennung',
@@ -356,8 +409,11 @@ try {
   pruefe('kein waagerechter Überlauf', druck.ueberlauf, 0);
   pruefe('die Bildschirmknöpfe werden nicht mitgedruckt', druck.knoepfe, 0);
   console.log(`  gemessen: ${druck.zeilen} Kachel(n) bei 718 px Papierbreite`);
+  aufnahme = true;
   await p.screenshot({ path: WURZEL + '/tools/proben/anteil/ausgabe-blatt-druck.png',
                        fullPage: true });
+  await p.waitForTimeout(300);
+  aufnahme = false;
   await p.emulateMedia({ media: 'screen' });
   await p.setViewportSize({ width: 1280, height: 900 });
 
@@ -365,10 +421,12 @@ try {
   teil('3. Zustand „abweichend" — die Marke wird verstellt');
   markeSetzen('kdf_anteil_kennung', 'deadbeef');
   await oeffne('/betrieb_status.php');
+  await karteAuf('Server-Anteil');
   const st2 = await text();
   pruefe('Status nennt die ERWARTETE Kennung',
          /gebaut wurden die Hüllen mit deadbeef/.test(st2), true);
   await oeffne('/betrieb_server.php');
+  await karteAuf('Server-Anteil');
   const ka2 = await text();
   pruefe('die Karte bietet „Nachtragen vom Blatt" an',
          /Nachtragen vom Blatt/.test(ka2), true);
@@ -397,6 +455,7 @@ try {
   markeSetzen('kdf_anteil_kennung', markeAnVorher);
   await cfg('kdf_anteil', 'a'.repeat(64));
   await oeffne('/betrieb_server.php');
+  await karteAuf('Server-Anteil');
   await p.fill('input[name="wert"]', (anteilEcht.match(/..../g) || []).join(' '));
   await p.evaluate(() => {
     const f = [...document.querySelectorAll('form')]
@@ -414,6 +473,7 @@ try {
   /* ---- 6. Rotation ------------------------------------------------------ */
   teil('6. Rotation — zwei Einträge, drei Zahlen, und der alte geht erst am Ende');
   await oeffne('/betrieb_server.php');
+  await karteAuf('Server-Anteil');
   await handlung('schluessel_anteil_wechseln', true);
   const neu = cfgLesen('kdf_anteil'), alt = cfgLesen('kdf_anteil_alt');
   pruefe('config.php trägt jetzt BEIDE Einträge',
@@ -428,6 +488,7 @@ try {
          /Alten Anteil entfernen/.test(ka5), false);
 
   await oeffne('/betrieb_status.php');
+  await karteAuf('Server-Anteil');
   const st3 = await text();
   pruefe('Status zählt neu und alt getrennt',
          /auf dem aktuellen Anteil.*noch auf dem alten/.test(st3), true);
@@ -462,6 +523,7 @@ try {
   await tabU.close(); await tabU.context().close();
 
   await oeffne('/betrieb_server.php');
+  await karteAuf('Server-Anteil');
   const nachZahl = zahlen(await text());
   console.log(`  gemessen: ${JSON.stringify(vorZahl)} → ${JSON.stringify(nachZahl)}`
     + `  (Hülle des Kontos: ${huelleNachher}, nach ${gewartet} ms)`);
@@ -471,26 +533,38 @@ try {
          nachZahl && vorZahl
            && nachZahl[0] === vorZahl[0] + 1 && nachZahl[1] === vorZahl[1] - 1, true);
 
+  /* DAS ADMIN-KONTO GEHT DENSELBEN WEG, und zwar echt. Abschnitt 7 entfernt
+   * den alten Anteil; danach kommt nur noch herein, wessen Hülle und
+   * Anmelde-Hash am neuen hängen. Abschnitt 8 meldet sich als Admin an. */
+  const tabA = await tabAnmelden(ADMIN, ADMIN_PW);
+  for (let w = 0; adminHuelle() !== 'edka2:' + neuKennung + ':' && w < 30000; w += 500) {
+    await tabA.waitForTimeout(500);
+  }
+  await tabA.close(); await tabA.context().close();
+  pruefe('das Admin-Konto steht mit Hülle UND Anmelde-Hash auf dem neuen Anteil',
+         [adminHuelle(), adminFeld('password_hash').slice(0, 13)],
+         ['edka2:' + neuKennung + ':', 'pf1:' + neuKennung + ':']);
+
   /* ---- 7. Der alte Anteil geht, sobald niemand mehr auf ihm steht -------- */
   teil('7. „Alten Anteil entfernen" — erst bei null');
-  /* Hergestellt, indem alle Hüllen auf die neue Kennung gesetzt werden. Das
-   * ist dasselbe, was die stille Umstellung tut; hier von Hand, damit der
-   * Lauf nicht auf vier Anmeldungen warten muss. */
-  const neuK = neuKennung;
-  const wrapsVorher = php(`$r=db()->query("SELECT id,pat_wrap_pw FROM users `
-    + `WHERE pat_wrap_pw IS NOT NULL"); echo json_encode($r->fetchAll(PDO::FETCH_ASSOC));`);
-  php(`db()->exec("UPDATE users SET pat_wrap_pw = CONCAT('edka2:${neuK}:', `
-    + `SUBSTRING(pat_wrap_pw, 16)) WHERE pat_wrap_pw LIKE 'edka2:%'");`);
+  /* Hergestellt, indem Hüllen und Anmelde-Hashes der übrigen Konten die neue
+   * Kennung bekommen — nur die Kennung, der Inhalt geht damit nicht auf. Die
+   * Zählung liest beide Spalten (`anteil_zaehlung()`): Ein Konto mit neuer
+   * Hülle und altem Hash zählt als alt. */
+  const huellenSieben = huellenLesen();
+  php(`db()->exec("UPDATE users SET pat_wrap_pw = CONCAT('edka2:${neuKennung}:', `
+    + `SUBSTRING(pat_wrap_pw, 16)) WHERE pat_wrap_pw LIKE 'edka2:%'");`
+    + `db()->exec("UPDATE users SET password_hash = CONCAT('pf1:${neuKennung}:', `
+    + `SUBSTRING(password_hash, 14)) WHERE password_hash LIKE 'pf1:%'");`);
   await oeffne('/betrieb_server.php');
+  await karteAuf('Server-Anteil');
   const ka6 = await text();
   pruefe('jetzt wird „Alten Anteil entfernen" angeboten',
          /Alten Anteil entfernen/.test(ka6), true);
   await handlung('schluessel_anteil_alt_entfernen', true);
   pruefe('kdf_anteil_alt ist aus config.php entfernt', cfgLesen('kdf_anteil_alt'), null);
-  /* Die Hüllen zurücklegen — sie gehören dem Referenzbestand. */
-  php(`$d=json_decode(${phpStr(JSON.stringify(JSON.parse(wrapsVorher)))}, true);`
-    + `$s=db()->prepare("UPDATE users SET pat_wrap_pw=? WHERE id=?");`
-    + `foreach($d as $z){ $s->execute([$z["pat_wrap_pw"], $z["id"]]); }`);
+  /* Die erfundenen Kennungen zurücknehmen. */
+  huellenLegen(huellenSieben);
 
   /* ---- 8. Der Neuanfang lässt sich nicht versehentlich wiederholen ------- */
   teil('8. Neuanfang — nur aus der Lage „abweichend", und nur einmal');
@@ -500,25 +574,26 @@ try {
    * Konto, dessen Hülle am JETZIGEN Anteil hängt, ist vom Neuanfang
    * betroffen. Das Admin-Konto steht nach `endpunkt.py` auf `edk2:` — und
    * eine `edk2:`-Hülle hängt an keinem Anteil und merkt vom Neuanfang
-   * nichts. Gemessen wird an ihm und nicht an `umlauf-csv@`, weil nur von
+   * nichts. Gemessen wird an ihm und nicht am Wegwerfkonto, weil nur von
    * ihm der Wiederherstellungsschlüssel bekannt ist. */
   const rcDa = existsSync(RC_DATEI);
-  let ckVorher = null, probe = null;
+  let ckVorher = null, probe = null, tabV = null;
   const PROBETEXT = 'Probeblock des Betriebslaufs';
   if (rcDa) {
     spawnSync('python3', [WURZEL + '/tools/proben/anteil/huelle_stellen.py',
                           ADMIN, ADMIN_PW, 'edka2'], { encoding: 'utf8' });
-    const tabV = await tabAnmelden(ADMIN, ADMIN_PW);
+    tabV = await tabAnmelden(ADMIN, ADMIN_PW);
     /* EIN ECHTER CHIFFRETEXT, gebaut mit demselben `EdInhalt.schreiben()`, das
      * jeden `pat_blob` baut. Nach dem Reset wird er wieder geöffnet — das ist
      * die Zusage „kein Datenverlust", als Zahl statt als Satz. */
     const v = await tabV.evaluate(async (txt) => {
       const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
       if (!ck) { return null; }
-      return { ck, chiffre: await EdInhalt.schreiben(ck, 'pat', 'betriebslauf', txt, 1) };
+      return { chiffre: await EdInhalt.schreiben(ck, 'pat', 'betriebslauf', txt, 1) };
     }, PROBETEXT);
-    await tabV.close(); await tabV.context().close();
-    if (v) { ckVorher = v.ck; probe = v.chiffre; }
+    if (v) { ckVorher = await ckAbdruck(tabV); probe = v.chiffre; }
+    /* Der Tab bleibt offen: Abschnitt 8b braucht eine Sitzung von VOR dem
+     * Neuanfang. */
     pruefe('Vorbereitung 8b: Hülle des Admin-Kontos auf edka2: gestellt',
            adminHuelle().slice(0, 6), 'edka2:');
     pruefe('Vorbereitung 8b: Inhaltsschlüssel und Probeblock geholt',
@@ -530,6 +605,7 @@ try {
 
   markeSetzen('kdf_anteil_kennung', 'deadbeef');
   await oeffne('/betrieb_server.php');
+  await karteAuf('Server-Anteil');
   await handlung('schluessel_anteil_neuanfang', true);
   const ka7 = await text();
   pruefe('der Neuanfang gelingt', /Ein neuer Server-Anteil ist eingetragen/.test(ka7), true);
@@ -560,10 +636,11 @@ try {
    * der Rückfrage vor dem Knopf. Ungemessen wäre sie ein Versprechen.
    *
    * Drei Schritte, und der dritte ist der eigentliche:
-   *   1. Das Konto kommt noch HINEIN — das Passwort stimmt ja —, aber der
-   *      Entsperrdialog sagt, der Anteil sei erneuert. NICHT „Passwort
-   *      falsch": Diese Auskunft schickt die NutzerIn auf die falsche Fährte
-   *      und die Verwaltung hinterher.
+   *   1. Die Anmeldung wird abgewiesen und nennt den Server-Anteil — der
+   *      Anmelde-Hash hängt am alten (`pf1:`). Wer noch angemeldet IST und
+   *      entsperren muss, liest dasselbe im Entsperrdialog. Beide sagen NICHT
+   *      „Passwort falsch": Diese Auskunft schickt die NutzerIn auf die
+   *      falsche Fährte und die Verwaltung hinterher.
    *   2. Der Reset über den Wiederherstellungsschlüssel gelingt.
    *   3. Der Inhaltsschlüssel danach ist DERSELBE, und ein vorher gebauter
    *      Chiffretext geht wieder auf. Ein Reset, der die Daten verliert,
@@ -573,12 +650,33 @@ try {
      * Schlusszeile „40 von 40 erfüllt, 0 offen" melden — eine Zahl, die
      * grün aussieht und zehn Erwartungen verschweigt. Der Zähler trägt sie
      * jetzt bis in die Schlusszeile, wie es `umstellungslauf.mjs` tut. */
-    nichtGemessen += 10;
-    console.log('  übersprungen (siehe Abschnitt 8) — 10 Erwartungen NICHT gemessen');
+    nichtGemessen += 12;
+    console.log('  übersprungen (siehe Abschnitt 8) — 12 Erwartungen NICHT gemessen');
   } else {
-    const tabN = await tabAnmelden(ADMIN, ADMIN_PW);
-    pruefe('das Konto kommt hinein (die Anmeldung gelingt)',
-           !tabN.url().includes('login.php'), true);
+    const ctxN = await browser.newContext({ ignoreHTTPSErrors: istOertlich(BASIS) });
+    nebenkontexte.push(ctxN);
+    const tabL = await ctxN.newPage();
+    await tabL.goto(BASIS + '/login.php', { waitUntil: 'domcontentloaded' });
+    await tabL.fill('input[name="email"]', ADMIN);
+    await tabL.fill('input[name="password"]', ADMIN_PW);
+    await tabL.click('#loginform button[type="submit"]');
+    await tabL.waitForSelector('.meldung-fehler', { timeout: 30000 });
+    const anm = (await tabL.locator('.meldung-fehler').first().innerText()).replace(/\s+/g, ' ');
+    console.log('  Anmeldung: ' + anm.slice(0, 200));
+    pruefe('die Anmeldung nennt den fehlenden Server-Anteil', /Server-Anteil/.test(anm), true);
+    pruefe('und verweist auf den Wiederherstellungsschlüssel',
+           /Wiederherstellungsschlüssel/.test(anm), true);
+    pruefe('und sagt NICHT „E-Mail oder Passwort prüfen"',
+           /Passwort prüfen|[Pp]asswort .{0,20}(falsch|stimmt nicht)/.test(anm), false);
+    await ctxN.close();
+
+    /* Die Sitzung von vor dem Neuanfang, deren Schlüssel abgelaufen ist. */
+    const tabN = tabV;
+    await tabN.goto(BASIS + '/suche.php', { waitUntil: 'domcontentloaded' });
+    await tabN.waitForFunction(
+      () => typeof EdCrypto !== 'undefined' && typeof EdUnlock !== 'undefined', { timeout: 60000 });
+    await tabN.waitForTimeout(1500);
+    await tabN.evaluate(async () => { await EdCrypto.clearSession(); });
     /* DER DIALOG WIRD ABSICHTLICH GERUFEN. Das Admin-Konto hat keine
      * geschützten Angaben — also fragt keine Seite von selbst danach, und
      * ein Lauf, der auf den Dialog wartet, wartet vergebens und nennt es
@@ -656,11 +754,12 @@ try {
     const tabD = await tabAnmelden(ADMIN, NEU_PW);
     const nach = await tabD.evaluate(async (c) => {
       const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
-      if (!ck) { return { ck: null }; }
+      if (!ck) { return { klar: null }; }
       let klar = null;
       try { klar = (await EdInhalt.lesen(ck, c, 'pat', 'betriebslauf')).text; } catch (e) { klar = 'FEHLER: ' + (e.grund || e.message); }
-      return { ck, klar, dialoge: document.querySelectorAll('dialog[open]').length };
+      return { klar, dialoge: document.querySelectorAll('dialog[open]').length };
     }, probe);
+    nach.ck = await ckAbdruck(tabD);
     await tabD.close(); await tabD.context().close();
     pruefe('die Anmeldung mit dem NEUEN Passwort gelingt', nach.ck !== null, true);
     pruefe('kein Entsperrdialog mehr', nach.dialoge, 0);
@@ -677,19 +776,23 @@ try {
 } finally {
   copyFileSync(SICHER, CONFIG);
   try { unlinkSync(SICHER); } catch (e) { /* egal */ }
+  /* ERST RUHE, DANN DIE DATENBANK. Solange der OPcache die alte config.php
+   * ausliefert, baut jede Anmeldung den Hash mit dem Anteil um, der gerade
+   * verschwunden ist, und die Anlage setzt die Marke auf dessen Kennung —
+   * nach dem Zurücklegen. Das Konto käme danach nicht mehr herein. */
+  await browser.close();
+  await new Promise(w => setTimeout(w, OPCACHE_RUHE));
   if (markeAnVorher) { markeSetzen('kdf_anteil_kennung', markeAnVorher); } else { markeWeg('kdf_anteil_kennung'); }
   if (markeSkVorher) { markeSetzen('server_key_kennung', markeSkVorher); } else { markeWeg('server_key_kennung'); }
   php(`$w = json_decode(${phpStr(JSON.stringify(
         U_FELDER.map(f => adminVorher[f]).concat([Number(adminId)])))}, true);`
     + `$s=db()->prepare("UPDATE users SET ${U_FELDER.map(f => f + '=?').join(',')} `
     + `WHERE id=?"); $s->execute($w);`);
-  php(`$d=json_decode(${phpStr(JSON.stringify(huellenVorher))}, true);`
-    + `$s=db()->prepare("UPDATE users SET pat_wrap_pw=? WHERE id=?");`
-    + `foreach($d as $z){ $s->execute([$z["pat_wrap_pw"], $z["id"]]); }`);
-  const huellenJetzt = JSON.parse(php(`$r=db()->query("SELECT id,pat_wrap_pw FROM users `
-    + `WHERE pat_wrap_pw IS NOT NULL"); echo json_encode($r->fetchAll(PDO::FETCH_ASSOC));`));
-  const huellenGleich = JSON.stringify(huellenJetzt) === JSON.stringify(huellenVorher);
-  console.log(`Schlüsselhüllen zurückgelegt: `
+  huellenLegen(huellenVorher);
+  /* Ein misslungenes Zurücklegen zählt mit — sonst endete der Lauf grün und
+   * hinterließe eine Anlage, in die niemand mehr hineinkommt. */
+  const huellenGleich = JSON.stringify(huellenLesen()) === JSON.stringify(huellenVorher);
+  console.log(`Schlüsselhüllen und Anmelde-Hashes zurückgelegt: `
     + (huellenGleich ? `alle ${huellenVorher.length} byte-gleich` : 'ABWEICHUNG'));
 
   /* NACHGEZÄHLT, NICHT ANGENOMMEN: alle sechs Felder gegen den Stand vom
@@ -702,9 +805,14 @@ try {
        ? `alle ${U_FELDER.length} Felder gleich`
        : `ABWEICHUNG in ${JSON.stringify(abweichend)}`));
   const gleich = readFileSync(CONFIG).equals(cfgVorher);
+  offen += [!huellenGleich, abweichend.length > 0, !gleich].filter(Boolean).length;
   console.log(`\nconfig.php zurückgelegt: ${gleich ? 'byte-gleich' : 'ABWEICHUNG'}`);
   console.log(`app_state zurückgestellt auf: ${markeAnVorher || '(nicht gesetzt)'}`);
-  await browser.close();
+  /* Zuletzt, wenn Hüllen und `config.php` wieder zusammenpassen: Gelöscht
+   * wird über die Verwaltung, also mit einer Anmeldung. Kein Wurf — er verdeckte den Fehler,
+   * der den Lauf beendet hat. */
+  try { pruefkonto('loeschen'); console.log(`Wegwerfkonto ${UMLAUF} gelöscht`); }
+  catch (e) { offen++; console.log('FEHL ' + e.message); }
 }
 
 console.log(`\nErgebnis (${motor}): ${ok} von ${ok + offen} erfüllt, ${offen} offen`

@@ -9,14 +9,17 @@
  *
  * DIE PROBE IST DAS GERAET. Sie holt sich ihre Kopplungssitzung ueber
  * `pair.php` mit `aktion=start` — genau so, wie eine Uhr es tut, ueber echtes
- * HTTP aus dem Seitenkontext. Danach tippt sie den Code ins Formular, klickt
- * sich durch die drei Zustaende der Karte, sagt am „Geraet" Ja und sieht zu,
- * ob die Seite von selbst nachlaedt. Es gibt keine Attrappe und keinen
+ * HTTP aus dem Seitenkontext, mit eigenem Schluessel und der Zusage auf ihre
+ * Zufallszahl. Danach tippt sie den Code ins Formular, klickt sich durch die
+ * Zustaende der Karte, legt die Zufallszahl offen, vergleicht die Zahl der
+ * Seite mit ihrer eigenen, klickt „Wert stimmt", sagt am „Geraet" Ja und sieht
+ * zu, ob die Seite von selbst nachlaedt. Es gibt keine Attrappe und keinen
  * SQL-Handgriff: Was hier gemessen wird, ist der Weg, den die Notaerztin geht.
  *
- * WAS SIE HINTERLAESST: nichts. Das Pruefgeraet wird am Ende ueber
- * `aktion=trennen` wieder abgemeldet, und die Zahl der Geraete vorher und
- * nachher steht im Bericht. Sie laeuft im DEMO-Konto — dort ist Ausprobieren
+ * WAS SIE HINTERLAESST: kein Geraet, nur einen ausgetragenen Eintrag im
+ * Geraetebuch des Kontos, wie nach jedem getrennten Geraet. Das Pruefgeraet
+ * wird am Ende ueber `aktion=trennen` wieder abgemeldet, und die Zahl der
+ * Geraete vorher und nachher steht im Bericht. Sie laeuft im DEMO-Konto — dort ist Ausprobieren
  * ausdruecklich erwuenscht, und der naechste Reset faengt auf, was ein
  * Abbruch liegenlaesst.
  *
@@ -96,7 +99,7 @@ const pruefe = (ok, was, wert = '') => {
  *                 fremden Fundstelle. Alles andere zaehlt -- auch ein
  *                 Statuscode, auch auf der eigenen Basis.
  *   requestfailed Die Adresse ist immer dabei, ein Statuscode nie. Rauschen
- *                 ist eine fremde Quelle -- und ERR_ABORTED auf JEDER
+ *                 ist eine fremde Quelle -- und ein Abbruch auf JEDER
  *                 Herkunft: Dieser Rundlauf navigiert mehrfach, und eine
  *                 laufende Anfrage, die von der naechsten Navigation
  *                 ueberholt wird, meldet genau das (gemessen: 14 solche
@@ -110,13 +113,17 @@ const pruefe = (ok, was, wert = '') => {
  * 404 oder 409 antwortet.
  *
  * SELBSTPROBE: `node tools/proben/kopplung/rundlauf.mjs --selbstprobe` haelt
- * die Regeln gegen dreizehn gebaute Faelle, ohne Browser und ohne Server. Jeder
+ * die Regeln gegen fuenfzehn gebaute Faelle, ohne Browser und ohne Server. Jeder
  * Fall traegt eine Regel -- wer eine Zeile loescht, muss die Probe rot sehen
  * (Rezept in der LIESMICH). */
 const FREMDE_QUELLEN =
   /tile\.|openstreetmap|opentopomap|arcgisonline|photon\.komoot/i;
 const VERBINDUNGSCODES =
   /ERR_TUNNEL_CONNECTION_FAILED|ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_RESET|ERR_CONNECTION_CLOSED|ERR_ABORTED/i;
+
+/* Ein Abruf, den die naechste Navigation ueberholt: Chromium, Firefox und
+ * WebKit nennen dasselbe verschieden. */
+const ABBRUCH = /ERR_ABORTED|NS_BINDING_ABORTED|Load request cancelled/i;
 
 /* Drei Antworten, nicht zwei — eine Fundstelle, die sich nicht zuordnen
  * laesst, ist keine fremde und wird gezaehlt (dieselbe Entscheidung wie in
@@ -137,7 +144,7 @@ function konsolenrauschen(text, ort) {
 }
 function abrufrauschen(url, code) {
   if (FREMDE_QUELLEN.test(url)) return true;
-  if (/ERR_ABORTED/i.test(code)) return true;
+  if (ABBRUCH.test(code)) return true;
   return false;
 }
 
@@ -148,7 +155,7 @@ const bild = async (seite, name) => {
 
 /* ---- Selbstprobe der Rauschregeln ---------------------------------------
  *
- * Dreizehn Faelle, je mit Sollwert; jeder traegt EINE Regel. Die Faelle 5 und 6
+ * Fuenfzehn Faelle, je mit Sollwert; jeder traegt EINE Regel. Die Faelle 5 und 6
  * sind der Grund fuer die Selbstprobe: ein 500er und ein 404 auf der eigenen Basis,
  * beide vorher verschluckt. Fall 8 haelt die Gegenrichtung fest -- ein
  * abgeraeumter Abruf bleibt Rauschen, sonst faerbt jede Navigation den Lauf
@@ -188,6 +195,10 @@ const SELBSTPROBE = [
     a: 'Failed to load resource: net::ERR_CONNECTION_RESET', b: '<anonymous>' },
   { nr: 13, kanal: 'console', soll: 'fehler',   grund: 'undurchsichtige Herkunft (data:) — URL.origin sagt "null"',
     a: 'Failed to load resource: net::ERR_CONNECTION_CLOSED', b: 'data:text/html,<p>x' },
+  { nr: 14, kanal: 'abruf',   soll: 'rauschen', grund: 'von der Navigation ueberholt, Firefox',
+    a: 'EIGEN/api/standbuch.php', b: 'NS_BINDING_ABORTED' },
+  { nr: 15, kanal: 'abruf',   soll: 'rauschen', grund: 'von der Navigation ueberholt, WebKit',
+    a: 'EIGEN/api/standbuch.php', b: 'Load request cancelled' },
 ];
 
 if (argv.includes('--selbstprobe')) {
@@ -249,6 +260,35 @@ await seite.click('#loginform button[type="submit"]');
 await seite.waitForURL(u => !u.pathname.endsWith('/login.php'), { timeout: 90000 });
 pruefe(!seite.url().includes('login.php'), 'Anmeldung am Demo-Konto', seite.url().replace(BASIS, ''));
 
+/* ---- Das Gerät -----------------------------------------------------------
+ * Es rechnet selbst, in Node und nicht mit `huelle2.js` der Seite: Rechnete
+ * die Probe mit demselben Code, den sie prüft, wären beide Zahlen auch dann
+ * gleich, wenn beide falsch sind. Die Formeln stehen in
+ * `tools/proben/huelle/referenz.py` („DER VERGLEICHSWERT DER KOPPLUNG"). */
+const text = (s) => new TextEncoder().encode(s);
+const b64 = (u) => Buffer.from(u).toString('base64');
+const ausB64 = (s) => new Uint8Array(Buffer.from(s || '', 'base64'));
+const sha256 = async (...teile) =>
+  new Uint8Array(await crypto.subtle.digest('SHA-256', Buffer.concat(teile)));
+async function geraetBauen() {
+  const paar = await crypto.subtle.generateKey(
+    { name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const spk = new Uint8Array(await crypto.subtle.exportKey('raw', paar.publicKey));
+  const nG = crypto.getRandomValues(new Uint8Array(16));
+  return { spk, nG, zusage: await sha256(text('nadoku-kopplung-zusage-1'), nG, spk) };
+}
+async function vergleichswert(kontoPub, spk, nG, nB) {
+  const h = await sha256(text('nadoku-kopplung-wert-1'), kontoPub, spk, nG, nB);
+  return String(new DataView(h.buffer).getUint32(0) % 1000000).padStart(6, '0');
+}
+/** Eine Anfrage des Geräts an `pair.php`, aus dem Seitenkontext. */
+const pair = (rumpf, g = null) => seite.evaluate(async ([koerper, id, key]) => {
+  const kopf = { 'Content-Type': 'application/json' };
+  if (id) { kopf['X-Device-Id'] = id; kopf['X-Api-Key'] = key; }
+  const a = await fetch('pair.php', { method: 'POST', headers: kopf, body: JSON.stringify(koerper) });
+  return { status: a.status, daten: await a.json().catch(() => ({})) };
+}, [rumpf, g?.device_id ?? null, g?.api_key ?? null]);
+
 const geh = async () => {
   await seite.goto(`${BASIS}/einstellungen.php?t=geraete`, { waitUntil: 'networkidle', timeout: 60000 });
 };
@@ -298,23 +338,12 @@ pruefe((await seite.locator('.meldung-fehler').first().innerText()).includes('ke
 
 /* ---- Ein Gerät meldet sich an ------------------------------------------- */
 console.log('\n  Das Gerät holt sich eine Sitzung (pair.php, aktion=start)');
-const geraet = await seite.evaluate(async () => {
-  const a = await fetch('pair.php', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ aktion: 'start', geraet: { art: 'uhr', teil: '006-B4261-00' },
-                               schluessel: await (async () => {
-                                 /* `start` verlangt den Geräteschlüssel (SPK und Zusage); ohne
-                                    ihn 400 `schluessel`. Ein frisches Paar — das Gerät sagt in
-                                    diesem Lauf nie Ja. */
-                                 const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
-                                 const b64 = (u) => btoa(String.fromCharCode(...u));
-                                 return { spk: b64(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))),
-                                          zusage: b64(crypto.getRandomValues(new Uint8Array(32))) };
-                               })() }) });
-  return a.json();
-});
+const schluesselpaar = await geraetBauen();
+const geraet = { ...schluesselpaar, ...(await pair({
+  aktion: 'start', geraet: { art: 'uhr', teil: '006-B4261-00' },
+  schluessel: { spk: b64(schluesselpaar.spk), zusage: b64(schluesselpaar.zusage) } })).daten };
 pruefe(!!geraet.code && !!geraet.device_id && !!geraet.api_key,
-       'Code, Kennung und Schlüssel sind da', geraet.code || JSON.stringify(geraet));
+       'Code, Kennung und Schlüssel sind da', geraet.code || 'error: ' + geraet.error);
 
 /* ---- Zustand 2 — die Rückfrage ------------------------------------------
  * Eingetippt wird MIT Leerzeichen und KLEIN — so, wie ein Mensch abliest, was
@@ -335,32 +364,56 @@ pruefe(await seite.locator('#koppeln .knopf-leise').count() === 1,
        'Daneben steht „Abbrechen" leise');
 await bild(seite, 'rundlauf-2-rueckfrage');
 
-/* ---- Zustand 3 — warten -------------------------------------------------- */
-console.log('\n  Zustand 3 — beansprucht, das Gerät ist am Zug');
+/* ---- Zustand 3 — der Vergleichswert ---------------------------------------
+ * Vier Schritte in einer Karte, das Skript der Seite schaltet um: warten auf
+ * das Gerät, die Zahl, und nach „Wert stimmt" das Warten auf das Ja. */
+console.log('\n  Zustand 3 — beansprucht, die Seite wartet auf das Gerät');
+const karte = seite.locator('#koppeln');
+const schritt = (name) => seite.locator(`#koppeln [data-kopplung-schritt="${name}"]`);
 await weiter();
 pruefe(seite.url().endsWith('t=geraete#koppeln'),
        'Nach dem Beanspruchen wird umgeleitet (GET, kein POST-Ergebnis)',
        seite.url().replace(BASIS, ''));
-pruefe((await seite.locator('#koppeln').innerText()).includes('Am Gerät bestätigen'),
-       'Die Karte wartet');
-pruefe((await seite.locator('.meldung-info').innerText()).includes('Bestätige jetzt am Gerät'),
+pruefe((await karte.innerText()).includes('Vergleichswert prüfen')
+       && await schritt('warten').isVisible(), 'Die Karte wartet auf das Gerät');
+pruefe((await seite.locator('.meldung-info').innerText()).includes('dieselbe Zahl'),
        'Der Hinweis steht oben auf der Seite');
 pruefe(await seite.locator('#kopplung-warten').count() === 1,
        'Der Nachlade-Kasten steht (assets/kopplung.js findet ihn)');
 await bild(seite, 'rundlauf-3-warten');
 
 await geh();
-pruefe((await seite.locator('#koppeln').innerText()).includes('Am Gerät bestätigen'),
-       'Ein Neuladen zeigt denselben Zustand, ohne erneut zu beanspruchen');
+pruefe(await schritt('warten').isVisible() && !await schritt('wert').isVisible(),
+       'Ein Neuladen zeigt denselben Zustand, noch ohne Zahl');
+
+/* ---- Das Gerät legt offen, beide zeigen die Zahl ------------------------- */
+console.log('\n  Das Gerät legt N_g offen — beide Seiten zeigen den Vergleichswert');
+const stand = await pair({ aktion: 'status' }, geraet);
+pruefe(stand.status === 200 && !!stand.daten.kontoschluessel && !!stand.daten.n_b,
+       'Das Gerät bekommt Kontoschlüssel und N_b', 'HTTP ' + stand.status);
+const offen1 = await pair({ aktion: 'offenlegen', n_g: b64(geraet.nG) }, geraet);
+pruefe(offen1.status === 200, 'Das Offenlegen wird angenommen', 'HTTP ' + offen1.status);
+const wertGeraet = await vergleichswert(ausB64(stand.daten.kontoschluessel), geraet.spk,
+                                        geraet.nG, ausB64(stand.daten.n_b));
+await schritt('wert').or(schritt('fehler')).filter({ visible: true }).first()
+  .waitFor({ timeout: 20000 });
+const wertSeite = (await seite.locator('[data-kopplung-zahl]').innerText()).replace(/\s/g, '');
+pruefe(/^\d{6}$/.test(wertSeite) && wertSeite === wertGeraet,
+       'Seite und Gerät zeigen dieselben sechs Ziffern', `${wertSeite} / ${wertGeraet}`);
+await bild(seite, 'rundlauf-4-wert');
+
+await seite.click('[data-kopplung-antwort="ja"]');
+await schritt('geraet').or(schritt('fehler')).filter({ visible: true }).first()
+  .waitFor({ timeout: 20000 });
+pruefe(await schritt('geraet').isVisible()
+       && (await karte.innerText()).includes('Am Gerät bestätigen'),
+       'Nach „Wert stimmt" ist das Gerät am Zug');
+await bild(seite, 'rundlauf-5-geraet-am-zug');
 
 /* ---- Das Gerät sagt Ja -------------------------------------------------- */
 console.log('\n  Das Gerät sagt Ja — die Seite muss es von selbst merken');
-await seite.evaluate(async (g) => {
-  await fetch('pair.php', { method: 'POST',
-    headers: { 'Content-Type': 'application/json',
-               'X-Device-Id': g.device_id, 'X-Api-Key': g.api_key },
-    body: JSON.stringify({ aktion: 'bestaetigen', antwort: 'ja' }) });
-}, geraet);
+const ja = await pair({ aktion: 'bestaetigen', antwort: 'ja' }, geraet);
+pruefe(ja.status === 200, 'Das Ja schließt die Kopplung ab (200, nicht 202)', 'HTTP ' + ja.status);
 const t0 = Date.now();
 /* Gewartet wird auf die Vollzugsmeldung, nicht auf die Adresse: Das Ziel des
  * Nachladens ist dieselbe Adresse ohne Fragment — sie ändert sich womöglich
@@ -377,7 +430,7 @@ pruefe((await seite.locator('#k-garmin').innerText()).includes('Venu 3S'),
        'mit Art und Modell');
 pruefe((await seite.locator('#koppeln').innerText()).includes('Code vom Gerät'),
        'Die Karte steht wieder auf Zustand 1');
-await bild(seite, 'rundlauf-4-gekoppelt');
+await bild(seite, 'rundlauf-6-gekoppelt');
 
 /* ---- Was der Bilderlauf sonst misst, hier gleich mit ----------------------
  *
@@ -403,12 +456,8 @@ pruefe(mass.knoepfe.length > 0 && mass.knoepfe.every(h => h === KNOPF_SOLL),
        mass.knoepfe.length + ' Knöpfe, ' + [...new Set(mass.knoepfe)].join('/') + ' px');
 
 /* ---- Aufräumen ----------------------------------------------------------- */
-await seite.evaluate(async (g) => {
-  await fetch('pair.php', { method: 'POST',
-    headers: { 'Content-Type': 'application/json',
-               'X-Device-Id': g.device_id, 'X-Api-Key': g.api_key },
-    body: JSON.stringify({ aktion: 'trennen' }) });
-}, geraet);
+const ab = await pair({ aktion: 'trennen' }, geraet);
+pruefe(ab.status === 200, 'Das Gerät trennt sich selbst', 'HTTP ' + ab.status);
 await geh();
 pruefe(await geraeteZahl() === vorher, 'Das Prüfgerät ist wieder abgemeldet',
        (await geraeteZahl()) + ' Geräte wie vorher');
