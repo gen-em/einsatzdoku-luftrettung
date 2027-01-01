@@ -45,6 +45,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { downloadMitFortschritt } from './download_lib.mjs';
 import { motorWahl, starten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -57,7 +58,7 @@ const quelle  = process.argv[3] || 'umlauf-edbak@example.invalid';
 const ziel    = process.argv[4] || 'umlauf-misch@example.invalid';
 const kontoPw = process.env.UMLAUF_PASSWORT || 'umlaufpruefung2026';
 const zielPw  = process.env.ZIEL_PASSWORT || kontoPw;
-const bpw     = process.env.BACKUP_PASSWORT || 'nadokudemo0815';
+const bpw     = process.env.BACKUP_PASSWORT || DEMO_PASSWORT;
 const ordner  = process.env.AUSGABE || '/tmp/papierkorb-misch';
 
 for (const k of [quelle, ziel]) {

@@ -34,6 +34,8 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parent
 sys.path.insert(0, str(HIER))
 sys.path.insert(0, str(WURZEL / "generator"))
@@ -54,7 +56,6 @@ TZ = ZoneInfo("Europe/Berlin")
 # Rettungsmittel zur Auswahl hat. Ohne diesen Schalter muesste sie das Konto
 # nachbauen -- und damit einen zweiten Weg pflegen.
 DEMO_EMAIL = "demo@gen-em.org"
-DEMO_PASSWORT = "nadokudemo0815"
 
 ALLE_STUFEN = ["konto", "stammdaten", "geraet", "ingest", "zuordnen",
                "nachtragen", "manuell", "papierkorb", "sperrliste", "schneiden",

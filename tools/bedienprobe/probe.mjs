@@ -69,6 +69,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as attrappe from './attrappe.mjs';
 import { aufklappen } from './neuladen.mjs';
+import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
 
 /* Hinter einem HTTPS_PROXY braucht Nodes fetch die Variable
  * NODE_USE_ENV_PROXY, und sie wird nur beim Prozessstart gelesen — dieselbe
@@ -94,7 +95,7 @@ const flag = (n) => argv.includes(n);
 const wert = (n, s) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : s; };
 
 const BASIS  = wert('--basis', 'https://127.0.0.1:8443');
-const DEMO   = { email: wert('--demo',  'demo@gen-em.org'),  pw: wert('--demo-pw',  'nadokudemo0815') };
+const DEMO   = { email: wert('--demo',  'demo@gen-em.org'),  pw: wert('--demo-pw',  DEMO_PASSWORT) };
 const ADMIN  = { email: wert('--admin', 'admin@example.invalid'), pw: wert('--admin-pw', 'pruefstandzugang2026') };
 const FILTER = (wert('--nur', '') || '').split(',').filter(Boolean);
 const MOTOR  = motorWahl(argv);

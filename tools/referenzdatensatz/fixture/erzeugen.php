@@ -255,7 +255,7 @@ $quelle = 'tools/referenzdatensatz @ ' . ($commit !== '' ? $commit : 'unbekannt'
 
 /* ---- Der Rohbestand ------------------------------------------------------ */
 $roh = [
-    'format'      => 'einsatzdoku-demo-rohbestand',
+    'format'      => 'nadoku-demo-rohbestand',
     'version'     => 1,
     'erzeugt_am'  => gmdate('c'),
     'web_version' => WEB_VERSION,

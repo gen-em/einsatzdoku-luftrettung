@@ -562,6 +562,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Zielkonto nicht gefunden.';
         } elseif (!$paket) {
             $error = 'Das Paket liess sich nicht lesen.';
+        } elseif (($zuAlt = edbak_paket_zu_alt($paket)) !== null) {
+            $error = $zuAlt;
         } elseif (!edbak_bestaetigung_passt(post_text('confirm_email'), (string)$ziel['email'])) {
             $error = 'Die eingegebene E-Mail-Adresse stimmt nicht mit der des '
                    . 'Kontos überein — es wurde nichts eingespielt.';
@@ -775,7 +777,7 @@ if ($freigabe && (int)($freigabe['ziel_user'] ?? 0) > 0) {
     $freigabeZiel = $fz->fetchColumn() ?: null;
 }
 
-/** Ist das Paket formal lesbar?
+/** Was hindert am Einspielen — „nicht lesbar", „altes Format" oder nichts (null)?
  *
  *  Nur der KOPF: Bei Fassung 2 ist das das Manifest im ZIP,
  *  ein paar Kilobyte. Die ganze Datei je Paket zu lesen und zu dekodieren
@@ -784,9 +786,18 @@ if ($freigabe && (int)($freigabe['ziel_user'] ?? 0) > 0) {
  *
  *  Fassung 1 muss weiterhin ganz gelesen werden; ihr Format hat keinen
  *  getrennten Kopf. Solche Pakete verschwinden mit dem ersten neuen Lauf. */
-function paket_lesbar(string $kennung, string $datei): bool
+function paket_befund(string $kennung, string $datei): ?string
 {
-    return edbak_paket_kopf_lesen($kennung, $datei) !== null;
+    $kopf = edbak_paket_kopf_lesen($kennung, $datei);
+    if ($kopf === null) { return 'nicht lesbar'; }
+    return edbak_paket_zu_alt($kopf) !== null ? 'altes Format' : null;
+}
+/* Einmal je Paket; die Liste, das Menü und der Dialog „Freigeben" lesen es. */
+$befunde = $freigebbar = [];
+foreach ($pakete as $p) {
+    $d = (string)$p['datei'];
+    $befunde[$d] = paket_befund((string)($u['account_key'] ?? ''), $d);
+    if ($befunde[$d] === null) { $freigebbar[$d] = edbak_zeitpunkt_text($p['erzeugt']); }
 }
 
 $kennung = (string)($u['account_key'] ?? '');
@@ -895,7 +906,7 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
                           'form' => 'f-verifikation'];
       }
   } elseif (!$istDemoKopf) {
-      if ($pakete && $zielkonten) {
+      if ($freigebbar && $zielkonten) {
           $eintraege[] = ['text' => 'Für Zielkonto freigeben', 'symbol' => 'tausch',
                           'href' => '#', 'attr' => 'data-dialog="dlg-freigeben"'];
       }
@@ -1396,14 +1407,16 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
       <?php endif; ?>
       <?php foreach ($pakete as $i => $p):
         $istFreigabe = $freigabe && ($freigabe['datei'] ?? '') === $p['datei'];
-        $lesbar = paket_lesbar($kennung, (string)$p['datei']);
+        $befund = $befunde[(string)$p['datei']];
         $zeit = edbak_zeitpunkt_text($p['erzeugt']);
         /* NUR DER BEFUND TRAEGT EINE PLAKETTE. „lesbar" stand
            bisher an JEDER Zeile — bei drei Paketen dreimal dasselbe Wort,
            das nie etwas anderes sagt. Dieselbe Ueberlegung wie bei den
            Statuskacheln der NutzerInnen-Liste: Null ist kein Befund. */
         $plaketten = $istFreigabe ? ui_plakette('freigegeben', ['ton' => 'gruen']) : '';
-        if (!$lesbar) { $plaketten .= ui_plakette('nicht lesbar', ['ton' => 'rot']); }
+        if ($befund !== null) {
+            $plaketten .= ui_plakette($befund, ['ton' => $befund === 'altes Format' ? 'orange' : 'rot']);
+        }
         /* HART BESTÄTIGEN, WENN ES DIE LETZTE IST. Bleibt ein weiteres
            Paket dieses Kontos stehen, genügt die übliche Rückfrage. */
         $hart = count($pakete) === 1;
@@ -1418,8 +1431,9 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
              720 px als Knopfreihe — die unumkehrbare Handlung stuende damit
              gleichrangig neben der harmlosen. */
           'aktionen' =>
-              ui_knopf(['text' => 'Einspielen', 'art' => 'leise', 'typ' => 'button',
-                        'attr' => ' data-dialog="dlg-einspielen"' . $wPaket])
+              ($befund === 'altes Format' ? '' : ui_knopf(['text' => 'Einspielen',
+                        'art' => 'leise', 'typ' => 'button',
+                        'attr' => ' data-dialog="dlg-einspielen"' . $wPaket]))
             . ui_aktionen(['titel' => $zeit, 'id' => 'pa-' . $i, 'eintraege' => [
                   ['text' => 'Paket löschen', 'gefahr' => true, 'href' => '#',
                    'symbol' => 'korb',
@@ -1435,7 +1449,7 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
       <p class="feld-hinweis">Aufbewahrt werden die letzten
          <?= edbak_aufbewahrung_konto($kennung) ?> Pakete, das jüngste und ein
          freigegebenes immer.</p>
-      <?php if ($pakete && $zielkonten): ?>
+      <?php if ($freigebbar && $zielkonten): ?>
         <div class="listen-form-fuss">
           <?= ui_knopf(['text' => 'Für Zielkonto freigeben', 'symbol' => 'tausch',
                         'art' => 'neutral', 'typ' => 'button',
@@ -1552,10 +1566,8 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
            Eingespielt wird es dort von der NutzerIn selbst, mit ihrem
            Wiederherstellungsschlüssel — die Verwaltung sieht keinen Klartext.</p>
         <?php
-        $paketwahl = [];
-        foreach ($pakete as $p) { $paketwahl[(string)$p['datei']] = edbak_zeitpunkt_text($p['erzeugt']); }
         ui_feld(['name' => 'datei', 'label' => 'Paket', 'art' => 'select',
-                 'optionen' => $paketwahl]);
+                 'optionen' => $freigebbar]);
         $zielwahl = ['' => '— Konto wählen —'];
         foreach ($zielkonten as $z) { $zielwahl[(string)$z['id']] = (string)$z['email']; }
         ui_feld(['name' => 'ziel_user', 'label' => 'Zielkonto', 'art' => 'select',

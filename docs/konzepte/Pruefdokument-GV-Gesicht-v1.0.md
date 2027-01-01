@@ -1,11 +1,12 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-01 (Web 27.1.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-02 (Web 28.0.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
 - **Der eingestellte Name auf Staging und Produktiv.** Ob dort die alte Vorgabe als eigener Name gespeichert ist (F-GV-16), zeigt nur die Anlage selbst. Das ist Punkt 1.
 - **Firefox und WebKit.** Je Paket wird in Chromium gemessen; alle drei Engines laufen im vollen Prüfstand von GV-15.
+- **Die Backups auf Staging und Produktiv.** Gemessen ist mit Dateien der örtlichen Anlage. Das sind die Punkte 3 bis 6.
 
 ## 2. Grenzen der benutzten Prüfmittel
 
@@ -17,3 +18,7 @@ Stand 2027-01-01, nach GV-01 (Web 27.1.0). Es wächst mit jedem Paket und wird m
 |---|---|---|---|---|---|
 | P-GV-01 | beide (Claude Staging, BetreiberIn Produktiv) | Verwaltung → Installation, Karte „Name" | Im Feld „Name" steht „Gen-EM NAdoku" oder ein selbst gewählter Name | dort „Gen-EM Einsatzdokumentation Notarzt" steht. Dann Feld leeren und speichern | GV-01 |
 | P-GV-02 | beide | Betrieb → Status, „Testmail an mich", Post öffnen | Betreff „Testmail — Gen-EM NAdoku", derselbe Name unter dem Gruß und als Absender | irgendwo der alte Name steht. Beim Absender ist es `from_name` in `config.php` oder der Mailanbieter | GV-01 |
+| P-GV-03 | beide | Nach dem Update Verwaltung → NutzerInnen, dann ein Konto öffnen | Konten mit alten Paketen stehen als „überfällig · altes Format", das Paket trägt „altes Format" und hat keinen Knopf „Einspielen". Nach „Alle sichern" steht dort „aktuell" | ein Konto vor „Alle sichern" als „aktuell" gilt oder danach nicht | GV-02 |
+| P-GV-04 | BetreiberIn | Einstellungen → Backup, ein altes eigenes Backup mit richtigem Passwort einspielen | „Dieses Backup stammt aus einer älteren Fassung …", nichts geändert | eine andere Meldung erscheint oder Daten dazukommen | GV-02 |
+| P-GV-05 | BetreiberIn | Produktiv: neues eigenes Backup in ein zweites, leeres Konto einspielen, danach das Konto löschen (Konzept, Abschnitt 5 Punkt 6) | Alle Einsätze mit Spuren und Patientenangaben | Zahlen weichen ab oder Angaben unlesbar sind | GV-02 |
+| P-GV-06 | beide | Demo-Konto zurücksetzen, dann an- und abmelden | `teekanne-wanderstock-58` gilt, das alte Passwort nicht mehr | das alte noch gilt | GV-02 |

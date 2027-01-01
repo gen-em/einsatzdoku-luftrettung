@@ -1982,7 +1982,7 @@ try {
     $datei18 = '2026-07-11T06-00-00Z_' . bin2hex(random_bytes(4)) . '.zip';
     $z18 = new ZipArchive();
     $z18->open($ord18 . '/' . $datei18, ZipArchive::CREATE);
-    $z18->addFromString('manifest.json', json_encode(['format' => 'einsatzdoku-adminsicherung',
+    $z18->addFromString('manifest.json', json_encode(['format' => EDBAK_PAKET_KENNUNG,
                                                        'version' => 2, 'teile' => []]));
     $z18->close();
     file_put_contents($ord18 . '/konto.json', json_encode(['email' => 'fremd@example.invalid']));
@@ -2015,6 +2015,78 @@ $sag('(4) Arbeitsordner des Protokollarchivs unter der Ablage, Rechte 0700, nich
        && (fileperms($arb18) & 0777) === 0700 && !str_starts_with($arb18, sys_get_temp_dir()),
      $arb18 . ' ' . decoct(fileperms($arb18) & 0777));
 protokoll_archiv_arbeit_weg($arb18);
+
+echo "\n  Teil 19 — Die Kennung entscheidet, nicht die Fassungsnummer (GV-02, E-GV-11)\n";
+/* EIN ECHTES PAKET, DESSEN MANIFEST UMGESCHRIEBEN WIRD — neu versiegelt, wie
+ * der Erzeuger es tut. So unterscheidet sich ein altes Paket hier von einem
+ * beschaedigten nur in der Kennung, und genau das soll die Anwendung sagen. */
+$uid19 = $konto('probe-kennung19@example.invalid');
+$ziel19 = $konto('probe-kennungziel19@example.invalid');
+try {
+    $kenn19 = bin2hex(random_bytes(8));
+    $pdo->prepare('UPDATE users SET account_key = ? WHERE id = ?')->execute([$kenn19, $uid19]);
+    $pdo->prepare('INSERT INTO days (user_id, day) VALUES (?, ?)')->execute([$uid19, '2026-07-12']);
+    [$ok19, $grund19, $info19] = edbak_sicherung_erzeugen($uid19);
+    $datei19 = $ok19 ? (string)$info19['datei'] : '';
+    $pfad19 = edbak_ordner($kenn19) . '/' . $datei19;
+    $umschreiben = static function (array $neu) use ($kenn19, $datei19, $pfad19): void {
+        $z = new ZipArchive();
+        $z->open($pfad19);
+        $m = json_decode((string)edbak_teil_oeffnen((string)$z->getFromName('manifest.json'),
+                                                    $kenn19, $datei19, 'manifest.json'), true);
+        $z->addFromString('manifest.json', edbak_teil_siegeln(
+            (string)json_encode($neu + $m), $kenn19, $datei19, 'manifest.json'));
+        $z->close();
+    };
+    $konto19 = ['account_key' => $kenn19];
+    $karte19 = static fn(): array => edbak_stand_aus_karte($kenn19, edbak_staende());
+    $sag('(1) Ein frisches Paket zaehlt als aktuell, Kontoseite und Liste',
+         edbak_konto_stand($konto19)['stand'] === 'aktuell' && $karte19()['stand'] === 'aktuell',
+         edbak_konto_stand($konto19)['stand'] . ' / ' . $karte19()['stand']);
+
+    $umschreiben(['web_version' => '1.0.0']);
+    [$okA, $grundA] = edbak_paket_zurueckspielen($kenn19, $datei19, $ziel19);
+    $tage19 = static fn(): int => (int)$pdo->query("SELECT COUNT(*) FROM days WHERE user_id = $ziel19")->fetchColumn();
+    $sag('(2) Neue Kennung mit Fassung 1.0.0 im Kopf laesst sich einspielen (F-GV-11)',
+         $okA === true && $tage19() === 1, $okA ? $tage19() . ' Diensttag' : (string)$grundA);
+    $pdo->exec("DELETE FROM days WHERE user_id = $ziel19");
+
+    $umschreiben(['format' => 'einsatzdoku-adminsicherung', 'web_version' => '27.1.0']);
+    $kopf19 = edbak_paket_kopf_lesen($kenn19, $datei19);
+    $sag('(3) Ein Paket mit alter Kennung ist lesbar, aber zu alt — nicht beschaedigt (F-GV-13)',
+         is_array($kopf19) && edbak_paket_zu_alt($kopf19) === EDBAK_ALT_SATZ,
+         is_array($kopf19) ? (string)$kopf19['format'] : 'unlesbar');
+    [$okB, $grundB] = edbak_paket_zurueckspielen($kenn19, $datei19, $ziel19);
+    $sag('(4) Einspielen weist es mit demselben Satz ab und legt nichts an',
+         $okB === false && $grundB === EDBAK_ALT_SATZ && $tage19() === 0, (string)$grundB);
+    [$okC, $grundC] = edbak_freigabe_erteilen($kenn19, $datei19, $uid19, 'probe-kennung19@example.invalid');
+    $sag('(5) Freigeben ebenso, ohne eine Freigabe zu hinterlassen',
+         $okC === false && $grundC === EDBAK_ALT_SATZ
+           && empty(edbak_begleit_lesen($kenn19)['freigabe']), (string)$grundC);
+    $umschreiben(['format' => 'irgendetwas']);
+    $sag('(6) Eine fremde Kennung bleibt unlesbar',
+         edbak_paket_kopf_lesen($kenn19, $datei19) === null, 'Kopf null');
+
+    /* Der Vermerk in konto.json: Ohne ihn ist das Paket aus der Zeit davor. */
+    $b19 = edbak_begleit_lesen($kenn19);
+    foreach ($b19['sicherungen'] as &$e19) { unset($e19['kennung']); }
+    unset($e19);
+    edbak_begleit_schreiben($kenn19, $b19);
+    $s19 = edbak_konto_stand($konto19);
+    $sag('(7) Ohne Vermerk ist der Stand ueberfaellig, auf beiden Wegen (F-GV-05)',
+         $s19['stand'] === 'ueberfaellig' && $karte19()['stand'] === 'ueberfaellig',
+         edbak_stand_plakette($s19)[0] . ' / ' . edbak_stand_plakette($karte19())[0]);
+    $f19 = array_values(array_filter(edbak_faellige_konten(), static fn($k) => $k['id'] === $uid19));
+    $sag('(8) Und die Erinnerungsmail nennt das Konto mit dem Grund',
+         count($f19) === 1 && str_contains(edbak_erinnerung_text($f19), 'nur Backups im alten Format'),
+         count($f19) . ' Zeile');
+    $sag('(9) Geloescht wurde dabei kein Paket', is_file($pfad19), $datei19);
+} finally {
+    foreach (glob(edbak_ordner($kenn19) . '/*') ?: [] as $f) { @unlink($f); }
+    @rmdir(edbak_ordner($kenn19));
+    $weg($uid19);
+    $weg($ziel19);
+}
 
 printf("\n  -> %d Erwartungen, %d nicht erfuellt\n", $gesamt, $fehler);
 exit($fehler === 0 ? 0 : 1);

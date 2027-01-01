@@ -19,7 +19,7 @@
 # DIE VORGABEN SIND NICHT BELIEBIG. Sie sind die, die die Pruefmittel ohne
 # Schalter erwarten:
 #   admin@example.invalid / pruefstandzugang2026   kreislauf.py, aufnehmen.mjs
-#   demo@gen-em.org  / nadokudemo0815   Handbuch, aufnehmen.mjs, spurprobe
+#   demo@gen-em.org  / DEMO_PASSWORT (server/demo_lib.php)   Handbuch, aufnehmen.mjs, spurprobe
 #   bilderlauf-admin@probe.invalid, bilderlauf-support@probe.invalid
 #                    (pruefkonten.sh)       aufnehmen.mjs
 # Wer sie aendert, gibt sie jedem Werkzeug einzeln mit.
@@ -40,6 +40,8 @@ ADMIN=${ADMIN:-admin@example.invalid}
 ADMINPW=${ADMINPW:-pruefstandzugang2026}
 ADRESSE=${ADRESSE:-127.0.0.1:8080}
 TLS_PORT=${TLS_PORT:-8443}
+# Das Demo-Passwort steht einmal, in server/demo_lib.php.
+DEMOPW=$(sed -n "s/^const DEMO_PASSWORT = '\(.*\)';.*/\1/p" "$SERVER/demo_lib.php")
 JAR=$(mktemp)
 
 echo "== 1. Alte Installation abraeumen ($DB)"
@@ -158,5 +160,5 @@ php -r 'require_once "server/db.php"; require_once "server/demo_lib.php";
 
 echo "== fertig"
 echo "   https://127.0.0.1:$TLS_PORT/"
-echo "   $ADMIN / $ADMINPW   ·   demo@gen-em.org / nadokudemo0815"
+echo "   $ADMIN / $ADMINPW   ·   demo@gen-em.org / $DEMOPW"
 echo "   Admin- und Support-Pruefkonto: siehe pruefkonten.sh"

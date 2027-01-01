@@ -36,6 +36,7 @@
  */
 import { writeFileSync, statSync, mkdirSync } from 'node:fs';
 import { cpus, totalmem } from 'node:os';
+import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -46,7 +47,7 @@ const ausgabe = process.argv[3] || '/tmp/messstand/browserprobe.json';
 const drossel = Number(process.argv[4] || 6);
 const konto   = process.env.MESSSTAND_KONTO || 'messstand@example.invalid';
 const kontoPw = process.env.MESSSTAND_PASSWORT || 'messstandpruefung2026';
-const bpw     = process.env.MESSSTAND_BACKUP_PASSWORT || 'nadokudemo0815';
+const bpw     = process.env.MESSSTAND_BACKUP_PASSWORT || DEMO_PASSWORT;
 /* NUR EINZELNE SCHRITTE (Anlass: Nr. 569). `MESSSTAND_NUR` nennt Teile von
  * Schrittnamen, mit Komma getrennt („Backup,GPX"); alles andere wird
  * AUSGELASSEN UND SO GENANNT — in der Ausgabe und im Protokoll (`nur`,

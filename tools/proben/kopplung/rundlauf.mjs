@@ -31,6 +31,7 @@
  */
 import { mkdirSync } from 'node:fs';
 import { motorWahl, starten, istOertlich } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../../referenzdatensatz/demo-zugang.mjs';
 
 /* Denselben Neustart wie der Bilderlauf: Nodes fetch liest NODE_USE_ENV_PROXY
  * nur beim Prozessstart. Ohne Proxy geschieht hier nichts. */
@@ -51,7 +52,7 @@ const MOTOR = motorWahl(process.argv);
 const argv = process.argv.slice(2);
 const wert = (n, s) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : s; };
 const BASIS  = wert('--basis', 'https://127.0.0.1:8443');
-const DEMO   = { email: wert('--demo', 'demo@gen-em.org'), pw: wert('--demo-pw', 'nadokudemo0815') };
+const DEMO   = { email: wert('--demo', 'demo@gen-em.org'), pw: wert('--demo-pw', DEMO_PASSWORT) };
 const BILDER = wert('--bilder', '');
 const FINGER = argv.includes('--finger');
 const BREITE = Number(wert('--breite', '1280'));

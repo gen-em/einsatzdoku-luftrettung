@@ -83,16 +83,10 @@ const EdPwQuality = (() => {
        "wache", "koeln", "sonne" und "blume" fehlen; ob sie aufgenommen
        werden, ist eine offene Entscheidung, keine dieser Datei.
 
-       KEIN "nadoku". Der kuenftige Produktname war vorgesehen, ist aber
-       wieder herausgenommen: Der Vergleich ist ein Teilstring-Vergleich, und
-       das Demo-Passwort dieser Anwendung lautet `nadokudemo0815`. Mit
-       "nadoku" in der Liste laesst es sich nicht mehr setzen (pw_handling)
-       und nicht mehr als Backup- oder Exportpasswort verwenden
-       (einstellungen.php, import.php pruefen `guete.erlaubt`) — gemessen: der
-       Kreislauftest scheiterte daran, weil das erneute Backup gar nicht
-       erst erzeugt wurde. Das Passwort steht im README, im Handbuch 3.2 und
-       in saemtlichen Pruefmitteln. Wenn der Produktname kommt (P6), gehoert
-       "nadoku" hierher — zusammen mit einem neuen Demo-Passwort.
+       "nadoku" steht seit Web 28.0.0 hier. Der Vergleich ist ein
+       Teilstring-Vergleich; das fruehere Demo-Passwort enthielt den Namen und
+       haette sich damit nicht mehr setzen lassen. Das heutige
+       (`DEMO_PASSWORT` in `demo_lib.php`) besteht die Pruefung als "stark".
 
        "rettungswagen", "rettungsdienst", "notarztwagen",
        "notfallsanitaeter" und "einsatzdoku" enthalten kuerzere Eintraege
@@ -104,7 +98,7 @@ const EdPwQuality = (() => {
        der Nachbesserung: "Rettungswagen-Notarztwagen" ging mit Rest
        "swagenwagen" durch, Stufe "stark". */
     'notarztwagen', 'rettungswagen', 'notfallsanitaeter', 'rettungsdienst',
-    'einsatzdoku',
+    'einsatzdoku', 'nadoku',
     /* Zwei Gruppen, beide aus der Umgebung dieser Anwendung:
 
        DIENSTLICHE WOERTER, die auf einer Rettungswache naheliegen und in der

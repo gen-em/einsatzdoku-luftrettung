@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-02 |
-| Erledigt | GV-01 (Web 27.1.0) |
+| In Arbeit | GV-03 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -87,9 +87,9 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-12 | Nach einer Aktualisierung gilt auf einer bestehenden Anlage weiter das alte Demo-Passwort, bis das Demo-Konto zurückgesetzt wird. Den Reset löst nur ein angemeldetes Demo-Konto, ein Demo-Gerät oder die Verwaltung aus |
 | F-GV-13 | Ein Backup mit fremder Kennung bekommt heute keinen verständlichen Satz: Das eigene Backup endet mit „abgelehnt (format)", und das erst nach dem Hochladen; das Konto-Backup gilt als beschädigt |
 | F-GV-14 | Drei gedruckte Blätter tragen Adressen in die Hilfe, deren Marken die Neufassung bräche: Schlüsselblatt, Codeblatt, Notfallblatt. Sie liegen schon auf Papier vor. Das Schlüsselblatt nennt zusätzlich das Altrepo |
+| F-GV-15 | Prüfmittel lesen Inhalte aus den Dokumenten: die Rollenmatrix aus `Technik.md` 4.37 (`proben/rollen`), das Jobregister aus 4.7 (`jobregister.php`), Gliederung und Abschnittsverweise (`dokumente.py`), 26 Ausnahmen der Textprobe für `Technik.md` |
 | F-GV-16 | Das Formular unter Verwaltung → Installation zeigt den geltenden Namen und speicherte ihn mit. Wer dort je gespeichert hat, hat die **alte** Vorgabe als eigenen Namen abgelegt, und E-GV-01 greift auf dieser Anlage nicht. Gefunden in GV-01; künftig wird die Vorgabe leer abgelegt, ein Altwert braucht einen Handgriff (Abschnitt 5) |
 | F-GV-17 | Die Mailtexte setzten einen weiblichen Artikel vor den einstellbaren Namen („Willkommen bei der …"). Mit „Gen-EM NAdoku" wäre das falsches Deutsch geworden. Gefunden in GV-01 |
-| F-GV-15 | Prüfmittel lesen Inhalte aus den Dokumenten: die Rollenmatrix aus `Technik.md` 4.37 (`proben/rollen`), das Jobregister aus 4.7 (`jobregister.php`), Gliederung und Abschnittsverweise (`dokumente.py`), 26 Ausnahmen der Textprobe für `Technik.md` |
 
 ## 3. Entscheidungen
 
@@ -323,6 +323,23 @@ Gemessen an der örtlichen Anlage (MariaDB 10.11.14, PHP 8.3.6), Chromium 156, w
 | Verbindungsprobe | `proben.sh versand` | ohne Befund |
 | Riegel | `textprobe`, `vollstaendigkeit`, `linkprobe`, `dokumente`, `anker`, `bestand`, `handbuch`, `kennzeichnung`, `csp`, `schranken`, `zaehlung` | alle 0 Befunde |
 
+### GV-02 (2027-01-01)
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Kreislauf `csv` und `edbak` mit neuer Referenz | `kreislauf.py --frisch` | 11 424 und 345 356 Einzelvergleiche, je 0 unerklärte Abweichungen |
+| Altes `.edbak` wird mit dem Satz abgewiesen | Referenz aus Web 27 im Browser eingespielt, dazu einmal mit falschem Passwort | Satz erscheint, 0 Anfragen an die Einspielwege; falsches Passwort bekommt eine andere Meldung |
+| Derselbe Satz am Server | Anfrage mit alter und mit fremder Kennung an `api/backup_restore.php` | `409 kennung_alt` mit Satz, `400 format` |
+| Altes Konto-Backup: einspielen, freigeben, Anzeige | `proben.sh wiederherstellung`, neuer Teil 19; dazu ein echtes Paket aus Web 27 auf der Kontoseite | 147 Erwartungen, 0 offen; Plakette „altes Format", kein Knopf „Einspielen" |
+| Neue Kennung mit Fassung 1.0.0 im Kopf einspielbar | Konto-Backup: Teil 19. Eigenes Backup: Browser, Fassung auf 1.0.0 gestellt | beide eingespielt |
+| Stand ohne Vermerk nicht „aktuell" | Teil 19: Kontoseite, Liste, Mail | „überfällig · altes Format" auf allen drei |
+| Nach dem Reset gilt nur das neue Demo-Passwort | aktualisierte Anlage: Anmeldewert gegen den gespeicherten Hash, vor und nach dem Reset | vorher nur das alte, nachher nur das neue |
+| Fixture und Referenz tragen denselben Bestand | `abgleich.py --tief` | gleich, 223 Spuren, 67 016 Punkte |
+| Übrige Proben | `container`, `spur`, `schluesselwechsel`, `freigabe` | 31, 20, 66, 27 Prüfungen, 0 offen |
+| Fixture bleibt erzeugbar | `erzeugen.php` nach `/tmp`, Gegenlesung, `abgleich.py`; `demo_fassung2.mjs` | Rückgabe 0, „Gleich."; ohne Befund |
+| Suche nach altem Passwort und alten Kennungen | `git grep` über den ganzen Baum | nur Changelog, Archive, Konzepte, der alte Aufbau in `Backup-Format.md` (Fassung 1) und die Probe der Abweisung |
+| Riegel | wie GV-01 | alle 0 Befunde |
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -356,3 +373,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | – | Freigabe über die Entscheidungskarte. E-GV-14 bis -16 ergänzt, Rahmenplan nachgeführt (Fassung 255) |
 | 2027-01-01 | GV-01 | Voraussetzung geprüft: Kein offener Pull Request, kein offener Anwendungscode in Schritt 28. Übrig sind die Gerätetests, die SHA-Pflicht und zwei Handskripte (Nr. 592, 596), die hier nichts berühren. |
 | 2027-01-01 | GV-01 | **Erledigt, Web 27.1.0.** Vorgabe des Namens, Dateinamen, Kopf des Komplett-Backups, Verbindungsprobe, Exporttitel, Kopfkommentare, Sperrliste. **Probleme:** (1) Der Artikel vor dem Namen (F-GV-17); gelöst mit artikellosen Wendungen, die jeden eingestellten Namen tragen, und einer Prüfung in der Mailprobe. (2) Die festgeschriebene Vorgabe (F-GV-16); für die Zukunft behoben, für Bestandsanlagen ein Handgriff in Abschnitt 5. Bewusst keine Sonderbehandlung des alten Wortlauts im Code. (3) Der Klickweg des Komplett-Backups verlangte noch „8 Zeichen", die Grenze liegt seit Web 24.13.0 bei 12; die Erwartung nennt jetzt keine Zahl mehr. (4) Eine übersetzte Python-Datei unter `android/werkzeuge/` lag im Repo; entfernt und in `.gitignore`. Stehen bleiben bis GV-09 die Fundstellen in der Fassungsgeschichte von `version.php`, bis GV-14 eine in der Verlaufstabelle von `Design.md` |
+| 2027-01-01 | GV-02 | **Erledigt, Web 28.0.0.** Kennungen stehen an einer Stelle (`backup_lib.php`), der Browser bekommt sie von dort. **Probleme:** (1) „Vor dem Entsiegeln" ist beim eigenen Backup nur für die Teile möglich: Auch das Manifest ist verschlüsselt, und einen offenen Träger der Kennung gibt es nicht. Geprüft wird deshalb, sobald das Manifest offen ist, vor jedem Teil und vor dem ersten Senden. (2) Für den Stand ohne Vermerk wurde kein sechstes Wort eingeführt: Das Konto gilt als überfällig, die Plakette nennt den Grund. So bleiben Kacheln, Filter und Mail unverändert. (3) Die Fixture ließ sich nicht einfach neu erzeugen, weil das Werkzeug den Bestand mit dem Demo-Passwort öffnet und nur eines kennt. Gelöst mit einem einmaligen Umhüllen: Passworthülle und Anmeldewert neu, der Bestand blieb Byte für Byte. (4) Das Passwort stand in 30 Prüfmitteln; sie lesen es jetzt aus `demo_lib.php` (`demo-zugang.mjs` und `demo_zugang.py` unter `tools/referenzdatensatz/`) |

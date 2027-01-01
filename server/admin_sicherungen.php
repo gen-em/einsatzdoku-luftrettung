@@ -200,6 +200,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                    . 'es wurde nichts eingespielt.';
         } elseif (!$paket) {
             $error = 'Das Paket liess sich nicht lesen.';
+        } elseif (($zuAlt = edbak_paket_zu_alt($paket)) !== null) {
+            $error = $zuAlt;
         } elseif (!edbak_bestaetigung_passt(post_text('confirm_email'), (string)$ziel['email'])) {
             $error = 'Die eingegebene E-Mail-Adresse stimmt nicht mit der des '
                    . 'Zielkontos überein — es wurde nichts eingespielt.';

@@ -476,6 +476,19 @@ function edbak_begleit_schreiben(string $kennung, array $daten): bool
 }
 
 /**
+ * Trägt der Eintrag in `konto.json` die heutige Kennung?
+ *
+ * Der Stand „aktuell" öffnet kein Paket, weder in der Liste noch auf der
+ * Kontoseite. Nach einem Wechsel der Kennung meldeten beide deshalb einen
+ * Bestand als gesichert, den niemand mehr einspielen kann (F-GV-05). Der
+ * Erzeuger vermerkt die Kennung; ein Eintrag ohne Vermerk ist älter.
+ */
+function edbak_eintrag_verwendbar(mixed $eintrag): bool
+{
+    return is_array($eintrag) && ($eintrag['kennung'] ?? null) === EDBAK_PAKET_KENNUNG;
+}
+
+/**
  * Pakete eines Ordners, neueste zuerst.
  *
  * Grundlage ist das VERZEICHNIS, nicht die Begleitdatei: Eine Begleitdatei,
@@ -504,6 +517,7 @@ function edbak_pakete(string $kennung): array
             'umfang'  => $e['umfang'] ?? null,
             'groesse' => (int)@filesize($pfad),
             'im_verzeichnis' => isset($bekannt[$name]),
+            'verwendbar' => edbak_eintrag_verwendbar($e),
         ];
     }
     usort($liste, static fn($a, $b) => strcmp($b['datei'], $a['datei']));
@@ -820,7 +834,7 @@ function edbak_sicherung_erzeugen(int $userId): array
     /* ---- Das Manifest zuletzt: es kennt dann alle Zahlen --------------- */
     $erzeugt = iso_utc();
     $manifest = [
-        'format'      => 'einsatzdoku-adminsicherung',
+        'format'      => EDBAK_PAKET_KENNUNG,
         'version'     => EDBAK_FASSUNG,
         'erzeugt'     => $erzeugt,
         'web_version' => WEB_VERSION,
@@ -908,6 +922,8 @@ function edbak_sicherung_erzeugen(int $userId): array
         'datei'   => $name,
         'erzeugt' => $erzeugt,
         'umfang'  => $umfang,
+        /* Ohne diesen Vermerk zählt ein Paket nicht als „aktuell" (F-GV-05). */
+        'kennung' => EDBAK_PAKET_KENNUNG,
     ];
     if (!edbak_begleit_schreiben($kennung, $begleit)) {
         /* KEIN STILLES WEITERGEHEN. Der Rueckgabewert wurde hier
@@ -1085,8 +1101,19 @@ function edbak_baureste_aufraeumen(string $kennung): int
     return $weg;
 }
 
+/** Ist das die Kennung eines Konto-Backups — der heutigen ODER der alten Art? */
+function edbak_paket_format_bekannt(mixed $format): bool
+{
+    return $format === EDBAK_PAKET_KENNUNG || edbak_kennung_alt($format);
+}
+
 /**
  * Der KOPF eines Pakets — ohne den Bestand zu laden.
+ *
+ * Auch der Kopf eines Pakets mit ALTER Kennung kommt zurück: Es ist nicht
+ * beschädigt, nur nicht mehr verwendbar, und das soll jede Seite sagen können
+ * (F-GV-13). Wer den Kopf für etwas anderes als die Anzeige braucht, fragt
+ * danach `edbak_paket_zu_alt()`.
  *
  * Fassung 2 (ZIP): das Manifest, ein paar Kilobyte.
  * Fassung 1 (JSON): die Datei muss geöffnet werden, weil der Umschlag und der
@@ -1114,14 +1141,13 @@ function edbak_paket_kopf_lesen(string $kennung, string $datei): ?array
         $klar = edbak_teil_oeffnen($roh, $kennung, $datei, 'manifest.json');
         if ($klar === null) { return null; }
         $d = json_decode($klar, true);
-        if (!is_array($d) || ($d['format'] ?? '') !== 'einsatzdoku-adminsicherung') { return null; }
-        return $d;
+        return is_array($d) && edbak_paket_format_bekannt($d['format'] ?? null) ? $d : null;
     }
 
     $roh = @file_get_contents($pfad);
     if ($roh === false) { return null; }
     $d = json_decode($roh, true);
-    if (!is_array($d) || ($d['format'] ?? '') !== 'einsatzdoku-adminsicherung') { return null; }
+    if (!is_array($d) || !edbak_paket_format_bekannt($d['format'] ?? null)) { return null; }
     /* Fassung 1 trägt den Bestand im selben Feld. Er wird hier entfernt: Wer
      * den Kopf liest, will den Bestand nicht — und ihn zurückzugeben hiesse,
      * 94 MB durch jede aufrufende Stelle zu tragen. */
@@ -1295,6 +1321,8 @@ function edbak_freigabe_erteilen(string $kennung, string $datei, int $zielId,
     if (!$paket) {
         return [false, 'Das Paket liess sich nicht lesen.'];
     }
+    $zuAlt = edbak_paket_zu_alt($paket);
+    if ($zuAlt !== null) { return [false, $zuAlt]; }
     if (!edbak_freigabe_erlaubt($kennung, $ziel)) {
         return [false, 'Freigeben lässt sich ein Paket nur an das Konto, von dem es stammt, '
                      . 'oder an ein Konto mit derselben E-Mail-Adresse — es wurde nichts '
@@ -1603,8 +1631,9 @@ function edbak_konto_stand(array $konto): array
      * 'letzte_sicherung' der Begleitdatei: Wird ein Paket von Hand aus dem
      * Ordner entfernt, bliebe die Marke stehen und meldete einen Stand, den
      * es nicht mehr gibt. edbak_pakete() zählt Dateien. */
-    $letzte = (string)($pakete[0]['erzeugt'] ?? '');
-    return edbak_stand_werten($letzte !== '' ? $letzte : null)
+    $gut    = array_values(array_filter($pakete, static fn(array $p): bool => $p['verwendbar']));
+    $letzte = (string)(($gut ?: $pakete)[0]['erzeugt'] ?? '');
+    return edbak_stand_werten($letzte !== '' ? $letzte : null, null, !$gut)
          + ['pakete' => $pakete, 'freigabe' => $begleit['freigabe'] ?? null];
 }
 
@@ -1616,8 +1645,13 @@ function edbak_konto_stand(array $konto): array
  * Begleitdateien. Die REGEL, ab wann etwas überfällig ist, darf deshalb nur
  * an einer Stelle stehen — sonst driften Kachel und Kontoseite auseinander,
  * und niemandem fällt auf, welche von beiden recht hat.
+ *
+ * `$nurAlte`: Es gibt Pakete, aber keines mit der heutigen Kennung. Der Stand
+ * ist dann „überfällig", gleich wie jung sie sind — kein sechstes Wort, denn
+ * die Antwort ist dieselbe: dieses Konto jetzt sichern. Das Feld
+ * `alte_kennung` sagt der Anzeige, warum.
  */
-function edbak_stand_werten(?string $letzte, ?int $intervall = null): array
+function edbak_stand_werten(?string $letzte, ?int $intervall = null, bool $nurAlte = false): array
 {
     if ($letzte === null || $letzte === '') {
         return ['stand' => 'nie', 'letzte' => null, 'tage' => null];
@@ -1632,8 +1666,8 @@ function edbak_stand_werten(?string $letzte, ?int $intervall = null): array
     }
     $tage = (int)floor((time() - $stempel) / 86400);
     $grenze = $intervall ?? edbak_intervall();
-    return ['stand' => $tage >= $grenze ? 'ueberfaellig' : 'aktuell',
-            'letzte' => $letzte, 'tage' => $tage];
+    return ['stand' => $nurAlte || $tage >= $grenze ? 'ueberfaellig' : 'aktuell',
+            'letzte' => $letzte, 'tage' => $tage, 'alte_kennung' => $nurAlte];
 }
 
 /* ---- Stand ALLER Konten mit EINEM Verzeichnisdurchlauf --------------
@@ -1686,10 +1720,15 @@ function edbak_staende(): array
          * und EIN kaputtes konto.json legte die ganze NutzerInnen-Liste lahm.
          * Was kein String ist, gilt als „nicht bekannt". */
         $letzte = $b['letzte_sicherung'] ?? null;
+        /* Der Stand zählt nur Pakete mit der heutigen Kennung (F-GV-05);
+         * liegt daneben ein jüngeres ohne sie, bestimmt es den Stand nicht. */
+        $gut = array_filter((array)($b['sicherungen'] ?? []), 'edbak_eintrag_verwendbar');
+        if ($gut) { $letzte = end($gut)['erzeugt'] ?? null; }
         $karte[$n] = [
             'lesbar'   => (bool)$b['lesbar'],
             'letzte'   => is_string($letzte) && $letzte !== '' ? $letzte : null,
             'pakete'   => count((array)($b['sicherungen'] ?? [])),
+            'nur_alte' => !$gut,
             'freigabe' => ($b['freigabe']['datei'] ?? null) !== null,
         ];
         if (!$b['lesbar']) {
@@ -1732,7 +1771,7 @@ function edbak_stand_aus_karte(?string $kennung, array $karte, ?int $intervall =
             ? ['stand' => 'nie', 'letzte' => null, 'tage' => null]
             : ['stand' => 'unbekannt', 'letzte' => null, 'tage' => null];
     }
-    return edbak_stand_werten($e['letzte'], $intervall);
+    return edbak_stand_werten($e['letzte'], $intervall, $e['nur_alte']);
 }
 
 /* ---- Zwei Zeilen für die Anzeige ------------------------------------
@@ -2145,7 +2184,8 @@ function edbak_faellige_konten(): array
         if (!in_array($stand['stand'], ['ueberfaellig', 'nie'], true)) { continue; }
         $liste[] = ['id' => (int)$k['id'], 'email' => (string)$k['email'],
                     'name' => $k['name'], 'stand' => $stand['stand'],
-                    'tage' => $stand['tage']];
+                    'tage' => $stand['tage'],
+                    'alte_kennung' => !empty($stand['alte_kennung'])];
     }
     usort($liste, static function (array $a, array $b): int {
         if ($a['stand'] !== $b['stand']) { return $a['stand'] === 'nie' ? -1 : 1; }
@@ -2279,7 +2319,9 @@ function edbak_erinnerung_text(array $faellig): string
     $zeilen = [];
     foreach ($nie as $k) { $zeilen[] = '  ' . $k['email'] . ' — nie gesichert'; }
     foreach ($alt as $k) {
-        $zeilen[] = '  ' . $k['email'] . ' — letztes Backup vor ' . (int)$k['tage'] . ' Tagen';
+        $zeilen[] = '  ' . $k['email'] . (!empty($k['alte_kennung'])
+            ? ' — nur Backups im alten Format'
+            : ' — letztes Backup vor ' . (int)$k['tage'] . ' Tagen');
     }
     $basis = app_url();
 
@@ -2302,6 +2344,7 @@ function edbak_stand_plakette(array $stand): array
     /* Die Toene der PLAKETTE heissen neutral/gruen/blau/orange/rot (Stylesheet,
      * Abschnitt 8) — nicht info/warn/ok/gefahr; das sind die Toene der
      * MELDUNG. Zwei Vorraete, zwei Bausteine. */
+    if (!empty($stand['alte_kennung'])) { return ['überfällig · altes Format', 'orange']; }
     return match ((string)$stand['stand']) {
         'aktuell'      => ['aktuell', 'blau'],
         'ueberfaellig' => ['überfällig · ' . (int)$stand['tage'] . ' Tage', 'orange'],
@@ -2331,24 +2374,20 @@ function edbak_erinnerung(): array
 }
 
 /**
- * NUR PAKETE AB WEB 27.0.0 (KA-07, E-KA-107, F-KA-136) — fuer das Einspielen
- * durch die Verwaltung UND den Freigabeweg. Ein Paket traegt, was die Anlage
- * gespeichert hatte, unveraendert. Bis Web 26.x konnte das Geraetehuellen der
- * Fassung 1 und Bloecke im alten Format (`edk1:`) enthalten — von Konten, die
- * sich noch nicht angemeldet hatten. Beides nimmt die Pruefschicht nicht mehr
- * an, und der Browser oeffnet es nicht mehr; Wert fuer Wert verworfen kaeme
+ * NUR PAKETE MIT DER HEUTIGEN KENNUNG — für das Einspielen durch die
+ * Verwaltung, das Freigeben UND den Freigabeweg. Liefert die Meldung oder null.
+ *
+ * Gefragt wird die Kennung, nicht die Fassung, die das Paket geschrieben hat
+ * (E-GV-11): Bis Web 27 stand hier „Hauptnummer ab 27", und mit der neuen
+ * Zählung ab 1.0 hätte das jedes eigene Paket abgewiesen. Der Grund gilt
+ * weiter — ein altes Paket kann Gerätehüllen der Fassung 1 und Blöcke im
+ * Format `edk1:` tragen, die niemand mehr öffnet; Wert für Wert verworfen käme
  * ein halbes Konto heraus. Abgewiesen wird deshalb das Paket, ganz, bevor
- * etwas geschrieben ist. Gefragt wird die Fassung, die es geschrieben hat; ein
- * Paket ohne Angabe ist aelter. Liefert die Meldung oder null.
+ * etwas geschrieben ist.
  */
 function edbak_paket_zu_alt(array $manifest): ?string
 {
-    $geschrieben = (string)($manifest['web_version'] ?? '');
-    if ((int)explode('.', $geschrieben)[0] >= 27) { return null; }
-    return 'Dieses Konto-Backup stammt aus Web ' . ($geschrieben !== '' ? $geschrieben : 'einer alten Fassung')
-         . '. Seit Web 27.0.0 lassen sich nur Pakete verwenden, die mit Web 27 oder später '
-         . 'angelegt wurden — ältere können Daten im alten Format tragen. Ein neues Paket '
-         . 'legt der nächste Lauf an (Verwaltung → Konto-Backups).';
+    return ($manifest['format'] ?? null) === EDBAK_PAKET_KENNUNG ? null : EDBAK_ALT_SATZ;
 }
 
 /**
@@ -2417,7 +2456,7 @@ function edbak_paket_einspielen(string $kennung, string $datei, int $zielUserId)
         return [false, EDBAK_SIEGEL_FEHLER, null];
     }
     $manifest = json_decode($mKlar, true);
-    if (!is_array($manifest) || ($manifest['format'] ?? '') !== 'einsatzdoku-adminsicherung') {
+    if (!is_array($manifest) || !edbak_paket_format_bekannt($manifest['format'] ?? null)) {
         $zip->close();
         return [false, 'Dem Backup fehlt ein lesbares Manifest.', null];
     }
@@ -2570,9 +2609,7 @@ function edbak_paket_zurueckspielen(string $kennung, string $datei, int $zielUse
      * angenommen; ein Paket der Fassung 2
      * bringt Huellen und Stuecke mit, und der Server verschliesst nichts. */
     if (edbak_paket_fassung($datei) !== 2) {
-        return [false, 'Dieses Backup hat das einteilige Format einer Fassung vor Web 11 '
-                     . 'und lässt sich seit Web 23 nicht mehr einspielen. Es wurde nichts '
-                     . 'geändert.', null];
+        return [false, EDBAK_ALT_SATZ, null];
     }
     return edbak_paket_einspielen($kennung, $datei, $zielUserId);
 }

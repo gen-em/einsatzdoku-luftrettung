@@ -46,11 +46,13 @@ import pathlib
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parents[2]
 REFERENZ = HIER.parent / "referenz"
 UMRISS = REFERENZ / "umriss.json"
 FIXTURE = WURZEL / "server" / "demo" / "fixture.json.gz"
-EDBAK_PASSWORT = "nadokudemo0815"      # wie referenz_export.mjs und kreislauf.py
+EDBAK_PASSWORT = DEMO_PASSWORT      # wie referenz_export.mjs und kreislauf.py
 
 
 def umriss_aus(daten: dict, n_von) -> dict:

@@ -838,6 +838,8 @@ Daten erst nach Server-Bestätigung.
 │   │   │                  Sperrwörter in den Gerätenamen, keine realen Namen)
 │   │   ├── generator/     erzeugt Ingest-Payloads, Formulardaten, CSV, GPX;
 │   │   │                  fester Zufallssamen, zwei Läufe gleiches Ergebnis
+│   │   ├── demo-zugang.mjs, demo_zugang.py   lesen das Demo-Passwort aus
+│   │   │                  server/demo_lib.php; kein Werkzeug trägt es selbst
 │   │   ├── einspielen/    spielt alles über die REGULÄREN Wege ein, kein SQL;
 │   │   │                  lokal_einrichten.sh baut eine Installation von Null
 │   │   │                  auf (install.php über HTTP, Passwort im Browser,
@@ -10327,8 +10329,9 @@ Entfallen sind der Anhebelauf samt `api/format_anheben.php`, die Übernahme
 der Zweig `'server'` von `edbak_restore()` und der Demo-Reset aus einer
 Klartext-Fixture (nur noch Format 4); `geraetehuelle_lib.php` liegt nur noch
 unter `tools/proben/huelle/`. Ein Paket der Verwaltung lässt sich nur noch
-einspielen oder freigeben, wenn Web 27 oder später es angelegt hat
-(`edbak_paket_zu_alt()`, F-KA-136). Das Kennzeichen „Vom Browser übernommen“
+einspielen oder freigeben, wenn es die heutige Kennung trägt
+(`edbak_paket_zu_alt()`, F-KA-136; seit Web 28.0.0 die Kennung statt der
+Fassungsnummer, E-GV-11, `docs/Backup-Format.md` 1). Das Kennzeichen „Vom Browser übernommen“
 (`uebernommen`) bleibt lesbar, entsteht aber nicht mehr neu. Vor dem
 Rückbau lag auf Produktiv kein Datensatz mehr im alten Format (E-KA-104,
 SQL-Nachweis vom 19.11.2026; Staging zählt nicht, 12.5). Die folgenden drei
@@ -14223,7 +14226,7 @@ Notweg, sondern der reguläre (Anleitung: `tools/referenzdatensatz/einspielen/`)
 sh      tools/referenzdatensatz/einspielen/lokal_starten.sh
 python3 tools/referenzdatensatz/einspielen/einspielen.py --stufen konto
 php     tools/referenzdatensatz/einspielen/demo_kennzeichnen.php
-node    tools/referenzdatensatz/einspielen/passwort_setzen.mjs '<Einrichtungslink>' nadokudemo0815 rc.json
+node    tools/referenzdatensatz/einspielen/passwort_setzen.mjs '<Einrichtungslink>' '<DEMO_PASSWORT>' rc.json
 python3 tools/referenzdatensatz/generator/erzeugen.py
 python3 tools/referenzdatensatz/einspielen/einspielen.py --stufen stammdaten,geraet,ingest,zuordnen,nachtragen,manuell,papierkorb,sperrliste,schneiden
 node    tools/referenzdatensatz/browser/csv_import.mjs

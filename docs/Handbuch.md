@@ -1210,7 +1210,7 @@ Es gibt ein Konto, in dem sich alles gefahrlos ausprobieren lässt:
 | | |
 |---|---|
 | Adresse | `demo@gen-em.org` |
-| Passwort | `nadokudemo0815` |
+| Passwort | `teekanne-wanderstock-58` |
 
 **Alle Daten darin sind frei erfunden.** Die Orte, Kliniken, Rettungsmittel
 und Besatzungsnamen gibt es nicht; die Diagnosen gehören zu niemandem. Der
@@ -2991,11 +2991,11 @@ Meldung nicht: Das entscheidet die Einstellung deines Browsers — meist der
 Download-Ordner, bei entsprechender Einstellung fragt er nach. Dasselbe gilt
 für den Datenexport unter **Einstellungen → „Export"**.
 
-**Welche Backups sich einspielen lassen:** **seit Web 26.0.0 nur noch eines,
-das mit Web 26 oder später angelegt wurde** — ältere tragen Daten im alten
-Format, das die Anwendung nicht mehr annimmt; die Seite sagt das, und es
-wird nichts geändert. Lege deshalb **gleich nach dem Update eine neue
-Sicherung** an. (Von Web 23 bis 25 galt: ab Web 22.5.0, siehe unten.) Umgekehrt lässt
+**Welche Backups sich einspielen lassen:** **seit Web 28.0.0 nur noch
+eines, das mit Web 28 oder später angelegt wurde.** Ältere Dateien erkennt die
+Anwendung am Inhalt, nicht am Dateinamen; die Seite sagt es, und es wird
+nichts geändert. Lege deshalb **gleich nach dem Update ein neues Backup**
+an. Umgekehrt lässt
 sich eine neuere Datei in einer älteren Installation nicht öffnen — sie sagt
 das aber deutlich, statt „Passwort falsch" zu melden.
 Wählst du versehentlich ein *einzelnes Teil* aus (etwa weil du die Datei
@@ -4542,20 +4542,20 @@ Person neu registrieren muss. Beides — Setz-Link und Bestätigung — steht im
 Protokoll (11.7), ohne den Link.
 
 **Die Konto-Backups dieses Kontos.** Im Kartenkopf steht der Zustand als
-Plakette — *aktuell*, *überfällig · n Tage* oder *nie gesichert* — und rechts
+Plakette — *aktuell*, *überfällig · n Tage*, *überfällig · altes Format* (es gibt
+nur Pakete von vor Web 28.0.0) oder *nie gesichert* — und rechts
 **„Jetzt sichern"**. Jede Zeile nennt Zeitpunkt, Umfang (wie viele Diensttage,
 Einsätze und Ruhezeiten, wie viel davon im Papierkorb liegt) und Größe. Eine
-Plakette bekommt nur, was etwas zu sagen hat: *freigegeben*, oder *nicht
-lesbar*. Seit Web 15.2.0 steht dort **kein** *lesbar* mehr an jeder Zeile — ein
+Plakette bekommt nur, was etwas zu sagen hat: *freigegeben*, *altes Format*
+oder *nicht lesbar*. Seit Web 15.2.0 steht dort **kein** *lesbar* mehr an jeder Zeile — ein
 Wort, das immer dasselbe sagt, sagt nichts.
 
 - **Einspielen** bringt ein Paket zurück in **dieses** Konto. Zur Bestätigung
   ist die E-Mail-Adresse des Kontos abzutippen. Eingespielt wird
   **ergänzend**: Vorhandenes bleibt stehen, es wird nichts überschrieben.
-  **Seit Web 27.0.0 nur ein Paket, das mit Web 27 oder später angelegt
-  wurde** — ältere können Daten im alten Format tragen, die die Anwendung
-  nicht mehr liest; die Seite sagt das, und es wird nichts geändert. Ein
-  neues Paket legt der nächste Lauf an. Dasselbe gilt für die Freigabe.
+  Ein Paket von vor Web 28.0.0 trägt die Plakette *altes Format*; es lässt
+  sich weder einspielen noch freigeben, nur löschen. Ein neues legt „Jetzt
+  sichern" an, für alle Konten „Alle sichern".
 - **Paket löschen** steht im **„⋯"** der Zeile — es ist endgültig, und
   endgültige Handlungen liegen eine Ebene tiefer. Ist es das **letzte** Paket
   des Kontos, ist zusätzlich die E-Mail-Adresse abzutippen.
@@ -4707,6 +4707,8 @@ Die Spalte **Konto-Backup** sagt je Konto eines von fünf Worten: *aktuell*,
 vor den Konto-Backups — es lässt sich erst sichern, wenn der Migrationslauf
 unter Betrieb → Updates durch ist) oder *Stand unbekannt* (die Begleitdatei des
 Kontos ist nicht lesbar; die Kontoseite sagt dann, was wirklich da ist).
+*Überfällig · altes Format* heißt: Es gibt nur Pakete von vor Web 28.0.0, und die
+lassen sich nicht mehr einspielen.
 
 **Mehrere Konten auf einmal sichern.** Vor jeder Zeile steht ein Kästchen.
 Sobald eines gesetzt ist, erscheint unten eine Leiste: „n ausgewählt · Auswahl

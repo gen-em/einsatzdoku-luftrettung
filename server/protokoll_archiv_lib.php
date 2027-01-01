@@ -461,7 +461,7 @@ function protokoll_archiv_abschliessen(array $z): void
     }
     ksort($teile);
     $manifest = [
-        'format'   => 'einsatzdoku-protokollarchiv',
+        'format'   => 'nadoku-protokollarchiv',
         'fassung'  => 1,
         'von'      => $z['von'], 'bis' => $z['bis'],
         'kennung'  => $z['kennung'],

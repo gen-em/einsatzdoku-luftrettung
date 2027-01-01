@@ -3622,6 +3622,10 @@ ui_seite_start(['titel' => 'Einstellungen',
        Datei in zwei Jahren wiederfindet, soll ihr ansehen, womit sie
        entstanden ist. */
     const WEB_VERSION = <?= json_js(WEB_VERSION) ?>;
+    <?php require_once __DIR__ . '/backup_lib.php';   // Kennungen und Satz stehen dort, einmal ?>
+    const MANIFEST_KENNUNG = <?= json_js(EDBAK_MANIFEST_KENNUNG) ?>;
+    const KENNUNG_ALT = <?= json_js(EDBAK_KENNUNG_ALT) ?>;
+    const ALT_SATZ = <?= json_js(EDBAK_ALT_SATZ) ?>;
 
     /* EINE WACHE, wie sie import_ui.js seit je hat: Ein vergessener
        Skriptverweis ergibt sonst „zip is not defined" genau in dem Augenblick,
@@ -4424,7 +4428,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         /* DAS MANIFEST ZULETZT — es kennt dann alle Prüfsummen. */
         expState.textContent = 'Manifest wird geschrieben…';
         const manifest = {
-          format: 'einsatzdoku-backup-manifest',
+          format: MANIFEST_KENNUNG,
           fassung: 4,
           kennung: kennung,
           erzeugt_am: new Date().toISOString(),
@@ -4725,6 +4729,19 @@ ui_seite_start(['titel' => 'Einstellungen',
       const manifest = await EdCrypto.openTeilJson(vorgang, mBytes,
         EdCrypto.aadManifest(), 'Das Manifest des Backups');
 
+      /* DIE KENNUNG, BEVOR EIN TEIL ENTSIEGELT ODER HOCHGELADEN WIRD
+         (E-GV-11, F-GV-13). Früher kann sie nicht gefragt werden: Auch das
+         Manifest ist verschlüsselt, und der Dateiname ist kein Beleg. Eine
+         alte Datei bekommt den Satz, den jeder Weg sagt; alles andere ist
+         keine Datei dieser Anwendung. */
+      const kennung = String(manifest.format || '');
+      if (kennung !== MANIFEST_KENNUNG) {
+        await leser.close();
+        throw new Error(kennung.startsWith(KENNUNG_ALT) ? ALT_SATZ
+          : 'Das Manifest nennt eine unbekannte Kennung. Die Datei stammt nicht aus '
+            + 'dieser Anwendung oder aus einer neueren Fassung. Es wurde nichts geändert.');
+      }
+
       const teile = manifest.teile || [];
       if (!teile.length || teile[0].art !== 'kopf') {
         await leser.close();
@@ -4799,26 +4816,11 @@ ui_seite_start(['titel' => 'Einstellungen',
            Weg sie hier. Ältere Sicherungen gibt es nicht mehr. Der Server
            fragt dieselbe Zahl noch einmal (`api/backup_restore.php`). */
         if (art !== 'zip') {
-          melde(impState, 'Diese Backup-Datei hat das einteilige Format einer Fassung vor '
-                        + 'Web 11 und lässt sich seit Web 23 nicht mehr einspielen.', 'fehler');
+          melde(impState, ALT_SATZ, 'fehler');
           return;
         }
         impState.textContent = 'Datei wird geöffnet…';
         const fassung4 = await fassung4Oeffnen(pw, bytes);
-        /* NUR SICHERUNGEN AB WEB 26.0.0 (06e, KA-19, E-KA-60, -100). Davor
-           trugen sie Gerätedaten ohne Herkunftsnachweis (Fassung 1) und
-           Blöcke im alten Format; beides nimmt der Server nicht mehr an, und
-           ein halbes Einspielen wäre schlimmer als keines. Gefragt wird die
-           Fassung, die die Datei geschrieben hat. */
-        const geschrieben = String(fassung4.manifest.web_version || '');
-        if (!(Number(geschrieben.split('.')[0]) >= 26)) {
-          await fassung4.schliessen();
-          melde(impState, `Dieses Backup stammt aus Web ${geschrieben || 'unbekannt'}. Seit Web 26.0.0 `
-                        + 'lassen sich nur noch Sicherungen einspielen, die mit Web 26 oder später '
-                        + 'angelegt wurden — ältere tragen Daten im alten Format. Lege nach dem Update '
-                        + 'eine neue Sicherung an. Es wurde nichts geändert.', 'fehler');
-          return;
-        }
         impState.textContent = `Backup vom ${(fassung4.manifest.erzeugt_am || '')
           .slice(0, 10)} mit ${fassung4.eintragsteile.length} Eintrags- und `
           + `${fassung4.spurteile.length} Spurteilen — Kopf wird geöffnet…`;

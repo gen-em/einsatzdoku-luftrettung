@@ -58,6 +58,30 @@ const EDBAK_FENSTER = 500;
  */
 const EDBAK_NUTZLAST = 13;
 
+/* ---- Die Kennungen der Backup-Dateien ----------------------------------
+ *
+ * Woran eine Datei erkannt wird, steht hier und sonst nirgends; der Browser
+ * bekommt dieselben Werte von `einstellungen.php`. Die Kennung trägt auch die
+ * Altersprüfung (E-GV-11): Was `nadoku-…` heißt, ist jung genug, gleich welche
+ * Fassungsnummer daneben steht.
+ *
+ * DIE ALTE KENNUNG WIRD ERKANNT, NICHT GELESEN (E-GV-02). Ohne sie hieße eine
+ * alte Datei „beschädigt", und wer sie vor sich hat, suchte den Fehler am
+ * falschen Ort (F-GV-13). Jeder Weg sagt deshalb denselben Satz. */
+const EDBAK_KENNUNG          = 'nadoku-backup';
+const EDBAK_MANIFEST_KENNUNG = 'nadoku-backup-manifest';
+const EDBAK_PAKET_KENNUNG    = 'nadoku-adminsicherung';
+const EDBAK_KENNUNG_ALT      = 'einsatzdoku-';
+const EDBAK_ALT_SATZ =
+    'Dieses Backup stammt aus einer älteren Fassung und hat ein Format, das sich nicht mehr '
+    . 'einspielen lässt. Lege ein neues Backup an. Es wurde nichts geändert.';
+
+/** Trägt die Datei eine Kennung aus der Zeit vor „nadoku"? */
+function edbak_kennung_alt(mixed $format): bool
+{
+    return is_string($format) && str_starts_with($format, EDBAK_KENNUNG_ALT);
+}
+
 /**
  * Inneres Backup-JSON aufbauen.
  *
@@ -606,7 +630,7 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
     }
 
     $data = [
-        'format' => 'einsatzdoku-backup',
+        'format' => EDBAK_KENNUNG,
         /* Nutzlastversion 7: Die Datei fuehrt jetzt den Papierkorb.
          * Der Container bleibt 3 und die Signatur `EDBAK2` unveraendert — nur
          * der INHALT hat sich geaendert.
@@ -693,7 +717,7 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
          * Geschichte. */
         'version' => EDBAK_NUTZLAST,
         'created_at' => gmdate('c'),
-        'app' => 'einsatzdoku-notarzt',
+        'app' => 'nadoku-notarzt',
         'user' => ['email' => $u['email'], 'name' => $u['name']],
         /* Pruefsumme des Inhaltsschluessels dieses Kontos.
          *

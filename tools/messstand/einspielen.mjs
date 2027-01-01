@@ -19,6 +19,7 @@
  *   MESSSTAND_FREMDE_INSTALLATION=ja   Riegel für andere Adressen lösen
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -29,7 +30,7 @@ const ordner  = process.argv[3] || '/tmp/messstand/bestand';
 const ausgabe = process.argv[4] || `${ordner}/einspielprotokoll.json`;
 const konto   = process.env.MESSSTAND_KONTO || 'messstand@example.invalid';
 const kontoPw = process.env.MESSSTAND_PASSWORT || 'messstandpruefung2026';
-const bpw     = process.env.MESSSTAND_BACKUP_PASSWORT || 'nadokudemo0815';
+const bpw     = process.env.MESSSTAND_BACKUP_PASSWORT || DEMO_PASSWORT;
 
 /* ---- RIEGEL ------------------------------------------------------------
  *

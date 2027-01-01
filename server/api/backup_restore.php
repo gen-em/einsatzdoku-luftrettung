@@ -22,7 +22,10 @@ if (($voll = konto_anlegen_pruefen($userId)) !== null) {
 }
 
 $data = api_rumpf();
-if (($data['format'] ?? '') !== 'einsatzdoku-backup') {
+if (edbak_kennung_alt($data['format'] ?? null)) {
+    json_out(['error' => 'kennung_alt', 'meldung' => EDBAK_ALT_SATZ], 409);
+}
+if (($data['format'] ?? '') !== EDBAK_KENNUNG) {
     json_out(['error' => 'format'], 400);
 }
 

@@ -78,6 +78,8 @@ import sys
 from datetime import datetime, timezone
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parents[2]
 sys.path.insert(0, str(WURZEL / "tools" / "proben" / "huelle"))
 import referenz as gh            # noqa: E402  (Gerätehülle — eine Stelle)
@@ -86,7 +88,6 @@ import referenz_inhalt as inh    # noqa: E402  (edk2, Standbuch, Ableitung — e
 from cryptography.hazmat.primitives import serialization  # noqa: E402
 
 ZIEL = WURZEL / "server" / "demo" / "fixture.json.gz"
-DEMO_PASSWORT = "nadokudemo0815"          # wie `DEMO_PASSWORT` in server/demo_lib.php
 ABLEITUNG2_AB = 1_200_000                 # wie `ABLEITUNG2_AB` (crypto.js), `KDF_ABLEITUNG2_AB`
 STUECK_GERAET = 500                       # so stückelt die Uhr (`Uploader.mc`, Chunking ≤ 500)
 STUECK_KONTO = 2000                       # `EdOrtsdaten.stueckeBauen()`
@@ -340,7 +341,7 @@ def roh_oeffnen(roh: dict) -> dict:
                       for r in innen.get("rea") or []]
     for r in daten["rest_segments"]:
         spur(r, "rest", "ruhe")
-    return {"format": "einsatzdoku-demo-fixture", "version": 3, "erzeugt_am": roh["erzeugt_am"],
+    return {"format": "nadoku-demo-fixture", "version": 3, "erzeugt_am": roh["erzeugt_am"],
             "web_version": roh.get("web_version"), "quelle": roh.get("quelle"),
             "konto": k, "geraete": [{f: g.get(f) for f in ("device_id", "api_key_hash", "label",
                                                             "geraet_art", "geraet_modell")}
@@ -447,7 +448,7 @@ def einsatz_bauen(m: dict, konto_pub: bytes, kp, geraete: dict) -> tuple[bytes |
 
 def bauen(fx3: dict, runden: int) -> tuple[dict, dict]:
     """Format 3 → Format 4, dazu die Zahlen des Laufs."""
-    if fx3.get("format") != "einsatzdoku-demo-fixture" or int(fx3.get("version") or 0) != 3:
+    if fx3.get("format") != "nadoku-demo-fixture" or int(fx3.get("version") or 0) != 3:
         raise Abbruch(f"Die Eingabe ist kein Fixture-Format 3 (version {fx3.get('version')!r}).")
     ck, kp = inhaltsschluessel(), kontopaar()
     konto_pub = gh.sec1(kp.public_key())
@@ -562,7 +563,7 @@ def bauen(fx3: dict, runden: int) -> tuple[dict, dict]:
                       "text": edk2(ck, "geraete", "", inh._json({"fassung": 1, "geraete": buch}), 1)})
 
     fx4 = {
-        "format": "einsatzdoku-demo-fixture", "version": 4,
+        "format": "nadoku-demo-fixture", "version": 4,
         "erzeugt_am": fx3["erzeugt_am"], "web_version": fx3.get("web_version"),
         "quelle": fx3.get("quelle"),
         "konto": konto_bauen(fx3["konto"], ck, kp, runden),
@@ -767,7 +768,7 @@ def main() -> int:
         ziel = pathlib.Path(args[1]) if len(args) > 1 else ZIEL
         roh = eingabe.read_bytes()
         fx3 = json.loads(gzip.decompress(roh) if roh[:2] == b"\x1f\x8b" else roh)
-        if fx3.get("format") == "einsatzdoku-demo-rohbestand":
+        if fx3.get("format") == "nadoku-demo-rohbestand":
             fx3 = roh_oeffnen(fx3)
         runden = runden if runden is not None else runden_ziel()
         if probe:

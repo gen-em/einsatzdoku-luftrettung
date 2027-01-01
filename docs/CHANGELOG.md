@@ -14,6 +14,33 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.0.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-02. Nach dem Update: neues eigenes Backup, unter
+Konto-Backups „Alle sichern", Demo-Konto zurücksetzen.
+
+### Geändert
+
+- **Web — Backups von vor dieser Fassung lassen sich nicht mehr einspielen.**
+  Backup-Dateien tragen im Inneren jetzt die Kennung „nadoku", und danach
+  richtet sich, ob eine Datei jung genug ist. Bisher entschied die
+  Fassungsnummer; mit dem Neubeginn der Zählung bei 1.0 hätte die Anwendung
+  ihre eigenen Backups abgewiesen. Eine Übergangslösung gibt es bewusst
+  nicht, das Komplett-Backup bleibt einspielbar.
+- **Web — das Demo-Konto hat ein neues Passwort.** Es lautet
+  `teekanne-wanderstock-58`, weil „nadoku" jetzt zu den schwachen Wörtern
+  zählt und das alte Passwort damit durchfiele. Auf einer bestehenden Anlage
+  gilt es, sobald das Demo-Konto einmal zurückgesetzt ist.
+
+### Behoben
+
+- **Web — ein altes Backup galt als beschädigt oder scheiterte erst nach dem
+  Hochladen.** Jetzt sagen alle Wege denselben Satz, bevor etwas gesendet oder
+  geändert ist, und die Kontoseite zeigt die Plakette „altes Format".
+- **Web — der Stand „aktuell" zählte Pakete, die niemand einspielen kann.**
+  Ein Konto, das nur alte Pakete hat, steht jetzt als überfällig in Liste,
+  Kontoseite, Status und Erinnerungsmail. Gelöscht wird deshalb kein Paket.
+
 ## [Web 27.1.0] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-01.

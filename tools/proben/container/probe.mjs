@@ -115,7 +115,7 @@ try {
 
     /* Der Kopf: die Nutzlast OHNE Eintraege und ohne Punktlisten. */
     const kopf = {
-      format: 'einsatzdoku-backup', version: 9, app: 'einsatzdoku-notarzt',
+      format: 'nadoku-backup', version: 9, app: 'nadoku-notarzt',
       created_at: '2026-08-31T12:00:00+00:00',
       user: { email: 'probe@example.invalid', name: 'Containerprobe' },
     };
@@ -183,7 +183,7 @@ try {
     }
 
     const manifest = {
-      format: 'einsatzdoku-backup-manifest', fassung: 4, kennung,
+      format: 'nadoku-backup-manifest', fassung: 4, kennung,
       erzeugt_am: '2026-08-31T12:00:00+00:00', web_version: '11.1.0',
       teile, eintragsteile: eintragsteile.length,
       spurteile: spurteile.length, pat_key_check: null, unlesbar: 0,

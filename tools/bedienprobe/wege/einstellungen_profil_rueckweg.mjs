@@ -36,6 +36,7 @@
 import { execFileSync } from 'node:child_process';
 import { php, probekontoRaeumen, eigenerKontext, passwortSchicken, passwortSetzen, WURZEL }
   from '../probekonto.mjs';
+import { DEMO_PASSWORT } from '../../referenzdatensatz/demo-zugang.mjs';
 
 const ADRESSE  = 'bedienprobe-rueckweg@probe.pruefung';
 /* Das Passwort des Demo-Kontos ist öffentlich; der Läufer nimmt es aus
@@ -45,7 +46,7 @@ const ADRESSE  = 'bedienprobe-rueckweg@probe.pruefung';
    ungeprüft da. */
 const DEMO_PW  = (() => {
   const i = process.argv.indexOf('--demo-pw');
-  return i > 0 ? process.argv[i + 1] : 'nadokudemo0815';
+  return i > 0 ? process.argv[i + 1] : DEMO_PASSWORT;
 })();
 const PASSWORT = 'Bedienprobe-Rueckweg-Flint-Stern-7';
 

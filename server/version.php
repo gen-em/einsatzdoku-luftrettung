@@ -9034,4 +9034,15 @@ declare(strict_types=1);
  *   eingestellter Name bleibt; wer die Vorgabe speichert, legt sie nicht
  *   mehr fest. Aeltere Dateien bleiben lesbar — die Erkennung haengt an
  *   keinem der geaenderten Namen. NEBEN; KEIN SCHEMA. */
-const WEB_VERSION = '27.1.0';
+/* 28.0.0 IST DIE HAUPTNUMMER DER NEUEN KENNUNG (Schritt 13, Konzept GV, GV-02,
+ *   E-GV-02, -11, -16). Backups, Konto-Backups, Protokollarchiv und
+ *   Demo-Fixture tragen `nadoku-…` statt `einsatzdoku-…`, und daran haengt
+ *   auch die Alterspruefung: Bis hierher verglich sie die Hauptnummer der
+ *   Fassung und haette nach dem Neubeginn bei 1.0 jedes eigene Backup
+ *   abgewiesen. Aeltere Dateien werden erkannt und mit einem Satz abgewiesen,
+ *   auf jedem Weg demselben; ein Konto, das nur solche hat, gilt als
+ *   ueberfaellig. Das Demo-Konto bekommt ein neues Passwort, „nadoku" zaehlt
+ *   zu den schwachen Woertern. Hauptnummer, weil ein Dateiformat endet. KEIN
+ *   SCHEMA; nach dem Tag neue Backups anlegen und das Demo-Konto
+ *   zuruecksetzen. */
+const WEB_VERSION = '28.0.0';

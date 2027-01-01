@@ -15,28 +15,26 @@ mit Grund ab (E-S11-85, Backlog Nr. 46). Die Entscheidung vom 31.08.2026
 hatte das für NaDoku 1.0 vorgesehen; S11-12 hat es vorgezogen, weil es keine
 alten Sicherungen mehr gibt.
 
-**Seit Web 26.0.0 (06e, E-KA-60, -100) nur noch Dateien, die Web 26 oder
-später geschrieben hat** — gefragt wird `web_version` im Manifest. Davor
-trugen die Dateien Gerätedaten ohne Herkunftsnachweis (Gerätehülle Fassung 1)
-und Blöcke `edk1:`, die kein Schreibweg mehr annimmt; der Browser weist die
-Datei mit Grund ab, bevor er etwas sendet, und der Server weist dieselben
-Inhalte an jedem Schreibweg ab (`pruef_huelle()`, `pruef_pat_blob()`). Die
-Nutzlast bleibt 13; geändert hat sich nur, was darin stehen darf.
+**Seit Web 28.0.0 (GV-02, E-GV-02, -11) entscheidet die Kennung, nicht die
+Fassungsnummer.** Dateien tragen `nadoku-…` in `format`; eine Datei mit der
+alten Kennung `einsatzdoku-…` wird erkannt und abgewiesen, auf jedem Weg mit
+demselben Satz (`EDBAK_ALT_SATZ` in `backup_lib.php`). `web_version` steht
+weiter im Manifest, geprüft wird sie nicht: Bis Web 27 verlangte das eigene
+Backup Hauptnummer 26, das Konto-Backup 27, und mit der Zählung ab 1.0 hätte
+die Anwendung danach ihre eigenen Dateien abgewiesen. Der Grund der Grenze
+gilt weiter — ältere Dateien können Gerätehüllen der Fassung 1 und Blöcke
+`edk1:` tragen, die niemand mehr liest. Die Nutzlast bleibt 13.
 
-**Ein Adminpaket** (Konto-Sicherung der Verwaltung) reicht gespeicherte
-Chiffretexte unverändert durch. Bis Web 26 durfte es deshalb Fassung 1
-tragen (E-KA-99). **Seit Web 27.0.0 (KA-07, E-KA-107, F-KA-136) lassen sich
-nur Pakete einspielen oder freigeben, die Web 27 oder später angelegt hat**
-(`edbak_paket_zu_alt()`, gefragt wird `web_version` im Manifest): Ein Paket
-von Web 26 kann noch Gerätehüllen der Fassung 1 und `edk1:`-Blöcke von
-Konten tragen, die sich damals nicht angemeldet hatten, und die liest seit
-Web 27 niemand mehr. Abgewiesen wird das Paket ganz (Freigabe `409
-fassung_alt`), bevor etwas geschrieben ist; ein neues Paket legt der nächste
-Lauf an.
+| Weg | Wo geprüft | Antwort auf eine alte Datei |
+|---|---|---|
+| eigenes Backup, Browser | `fassung4Oeffnen()`, sobald das Manifest offen ist, vor jedem Teil und vor dem ersten Senden | der Satz; ein falsches Passwort meldet sich vorher, denn auch das Manifest ist verschlüsselt |
+| eigenes Backup, Server | `api/backup_restore.php` | `409 kennung_alt` mit dem Satz; eine fremde Kennung `400 format` |
+| Konto-Backup einspielen und freigeben | `edbak_paket_zu_alt()` | der Satz, ehe etwas geschrieben ist; eine fremde Kennung gilt als nicht lesbar |
+| freigegebenes Paket abholen | `api/adminbackup_freigabe.php` | `409 fassung_alt` mit dem Satz |
 
 | Fassung | Gestalt | geschrieben | gelesen |
 |---|---|---|---|
-| **4** | ZIP mit versiegelten Teilen (`PK`-Magie) | seit Web 11.0.0 | ja, seit Web 23 nur Nutzlast 13, seit Web 26 nur aus Web 26 und später (Adminpakete seit Web 27 nur aus Web 27 und später) |
+| **4** | ZIP mit versiegelten Teilen (`PK`-Magie) | seit Web 11.0.0 | ja, seit Web 23 nur Nutzlast 13, seit Web 28 nur mit Kennung `nadoku-…` |
 | 3 | eine versiegelte Datei (`EDBAK2`, Kopf mit Rundenzahl) | Web 5.0.0 – 10.3.0 | bis Web 22.7.0 |
 | 2 | eine versiegelte Datei ohne Rundenzahl im Kopf | bis Web 4.7.0 | bis Web 22.7.0 |
 
@@ -133,7 +131,7 @@ Das Manifest im Klartext:
 
 ```jsonc
 {
-  "format": "einsatzdoku-backup-manifest",
+  "format": "nadoku-backup-manifest",
   "fassung": 4,
   "kennung": "9f3c…",              // 16 Byte Zufall, hex — bindet die Teile
   "erzeugt_am": "2026-08-31T12:00:00.000Z",
@@ -628,9 +626,9 @@ seit Web 4.1.2 auch:
 
 ```jsonc
 {
-  "format": "einsatzdoku-backup",       // Kennung, immer dieser Wert
+  "format": "nadoku-backup",       // Kennung, immer dieser Wert
   "version": 13,                        // seit Web 22.5.0; einspielbar seit Web 23 nur 13
-  "app": "einsatzdoku-notarzt",         // Kennung der Anwendung
+  "app": "nadoku-notarzt",         // Kennung der Anwendung
   "created_at": "2026-07-20T18:00:00+00:00",   // Export-Zeitpunkt (UTC)
   "user": { "email": "...", "name": "..." },   // Herkunftskonto, wird beim
                                                // Einspielen angezeigt
@@ -1640,7 +1638,7 @@ Ruhesegmente).
 ```jsonc
 // manifest.json
 {
-  "format":      "einsatzdoku-adminsicherung",
+  "format":      "nadoku-adminsicherung",
   "version":     3,
   "erzeugt":     "2026-09-01T04:53:17Z",
   "web_version": "12.0.0",
@@ -1821,7 +1819,8 @@ Sie haben dann auch keine geschützten Angaben.
   "email":            "…",
   "name":             "…",
   "letzte_sicherung": "2026-08-16T18:22:31Z",
-  "sicherungen":      [ { "datei": "…", "erzeugt": "…", "umfang": { … } } ],
+  "sicherungen":      [ { "datei": "…", "erzeugt": "…", "umfang": { … },
+                          "kennung": "nadoku-adminsicherung" } ],
   "freigabe":         { "datei": "…", "ziel_user": 7,
                         "erstellt": "…", "eingeloest": null }
 }
@@ -1832,7 +1831,10 @@ Sie hält Name und Adresse fest, **damit die Zuordnung eine Kontolöschung
 Übersicht. Die Liste der Pakete entsteht bei der Anzeige trotzdem aus dem
 Verzeichnis und nicht aus dieser Datei: Ein Eintrag ohne Datei darf kein
 Backup vortäuschen, und eine vorhandene Datei darf nicht unsichtbar bleiben,
-weil sie hier fehlt. Ist `konto.json` unlesbar, wird der Ordner mit Hinweis
+weil sie hier fehlt. **`kennung`** (seit Web 28.0.0) sagt, ob ein Paket für den
+Stand „aktuell" zählt, ohne es zu öffnen (`edbak_eintrag_verwendbar()`); ein
+Eintrag ohne sie ist älter, und ein Konto, das nur solche hat, gilt als
+überfällig. Ist `konto.json` unlesbar, wird der Ordner mit Hinweis
 aufgeführt statt übergangen.
 
 ---
@@ -2205,7 +2207,7 @@ Ein umbenanntes Archiv oder ein vertauschter Teil lässt sich deshalb nicht
 
 ```json
 {
-  "format": "einsatzdoku-protokollarchiv",
+  "format": "nadoku-protokollarchiv",
   "fassung": 1,
   "von": "2026-09-13 22:00:00",
   "bis": "2026-09-20 22:00:00",

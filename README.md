@@ -32,7 +32,7 @@ nimmt sie unverschlüsselt gar nicht an. Ein verschlüsseltes **Backup**
 > (`docs/Bedrohungsmodell.md`).
 
 Zum Ausprobieren gibt es ein **Demo-Konto** mit erfundenen Daten
-(`demo@gen-em.org` / `nadokudemo0815`), das sich 30 Minuten nach der ersten
+(`demo@gen-em.org` / `teekanne-wanderstock-58`), das sich 30 Minuten nach der ersten
 Änderung selbst zurücksetzt. Es ist die **einzige** Stelle, an der die
 Ende-zu-Ende-Verschlüsselung bewusst ausgesetzt ist — sein Schlüsselmaterial
 liegt auf dem Server, damit die Rücksetzung funktioniert. Näheres im Handbuch

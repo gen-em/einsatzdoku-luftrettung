@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL || '/opt/node22/lib/node_modules/playwright/index.mjs';
 const PW = await import(MODUL.startsWith('/') ? 'file://' + MODUL : MODUL);
@@ -44,7 +45,7 @@ if (ist !== AXE_SHA256) {
 }
 
 const KONTEN = {
-  demo:  ['demo@gen-em.org', 'nadokudemo0815'],
+  demo:  ['demo@gen-em.org', DEMO_PASSWORT],
   admin: ['admin@example.invalid', 'pruefstandzugang2026'],
 };
 /* Die Seiten. TAG, EINSATZ und FORMULAR löst die Probe aus dem Bestand des

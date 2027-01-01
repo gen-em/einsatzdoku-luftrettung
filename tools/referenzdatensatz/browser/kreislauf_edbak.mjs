@@ -24,10 +24,11 @@
 import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { downloadMitFortschritt } from './download_lib.mjs';
 import { motorWahl, starten, paarAbwarten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 /* Die Referenzdatei NICHT mit Namen fest verdrahten.
  *
- * Hier stand `einsatzdoku-backup-2026-08-23.edbak`. Der Name trägt das
+ * Hier stand ein fester Dateiname. Er trägt das
  * Erzeugungsdatum, und der Referenzordner wird bei jedem Neuaufbau des
  * Referenzstands neu befüllt — die Vorgabe zeigte danach ins Leere, ohne dass
  * es jemandem auffiel (kreislauf.py übergibt den Pfad selbst und deckte das
@@ -51,7 +52,7 @@ const MOTOR = motorWahl(process.argv);
 const basis   = process.argv[2] || 'https://127.0.0.1:8443';
 const quelle  = process.argv[3]
   || referenzDatei(new URL('../referenz', import.meta.url).pathname);
-const bpw     = process.argv[4] || 'nadokudemo0815';
+const bpw     = process.argv[4] || DEMO_PASSWORT;
 const ordner  = process.argv[5] || '/tmp/kreislauf-edbak';
 const konto   = process.env.UMLAUF_KONTO || 'umlauf-edbak@example.invalid';
 const kontoPw = process.env.UMLAUF_PASSWORT || 'umlaufpruefung2026';

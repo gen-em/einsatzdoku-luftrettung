@@ -652,7 +652,7 @@ try {
     $begleitKlar = ['email' => 'probe@probe.invalid', 'name' => 'Schluesselwechselprobe', 'sicherungen' => []];
     edbak_begleit_schreiben($kennung, $begleitKlar);
     $paket = edbak_paketname();
-    $teilKlar = ['manifest.json' => (string)json_encode(['format' => 'einsatzdoku-adminsicherung',
+    $teilKlar = ['manifest.json' => (string)json_encode(['format' => EDBAK_PAKET_KENNUNG,
                     'version' => 3, 'teile' => ['kern.json']]),
                  'kern.json' => str_repeat('{"probe":1}', 5000)];
     $bau = sys_get_temp_dir() . '/swp-' . bin2hex(random_bytes(4));
@@ -666,7 +666,7 @@ try {
     clearstatcache();
     $paketGroesse = (int)filesize(edbak_ordner($kennung) . '/' . $paket);
     $paket2 = substr($paket, 0, 20) . '_' . bin2hex(random_bytes(4)) . '.zip';
-    file_put_contents("$bau/m2", (string)json_encode(['format' => 'einsatzdoku-adminsicherung', 'version' => 2]));
+    file_put_contents("$bau/m2", (string)json_encode(['format' => EDBAK_PAKET_KENNUNG, 'version' => 2]));
     zip_bauen(edbak_ordner($kennung) . '/' . $paket2, ['manifest.json' => "$bau/m2"]);
     array_map('unlink', glob("$bau/*") ?: []); @rmdir($bau);
     $paket2Summe = hash_file('sha256', edbak_ordner($kennung) . '/' . $paket2);
@@ -691,7 +691,7 @@ try {
     /* `zeilen` und `gekuerzt` LEER UND ALS OBJEKT, wie der Archivjob sie
      * schreibt (Backup-Format 7.1) — das Umhüllen machte daraus bis Web
      * 21.12.0 `[]`. */
-    $manifestA = ['format' => 'einsatzdoku-protokollarchiv', 'fassung' => 1, 'von' => $archivVon,
+    $manifestA = ['format' => 'nadoku-protokollarchiv', 'fassung' => 1, 'von' => $archivVon,
                   'bis' => $archivVon, 'kennung' => $Akenn, 'teile' => ['probe.jsonl'],
                   'zeilen' => new stdClass(), 'gekuerzt' => new stdClass()];
     $bau = sys_get_temp_dir() . '/swp-' . bin2hex(random_bytes(4));

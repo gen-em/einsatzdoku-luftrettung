@@ -37,6 +37,8 @@ import pathlib
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 sys.path.insert(0, str(HIER))
 
 import lesen          # noqa: E402
@@ -577,7 +579,7 @@ def main() -> int:
     p.add_argument("referenz")
     p.add_argument("aktuell")
     p.add_argument("--art", choices=["csv", "edbak"], required=True)
-    p.add_argument("--passwort", default="nadokudemo0815",
+    p.add_argument("--passwort", default=DEMO_PASSWORT,
                    help="Backup-Passwort der Referenzdatei")
     p.add_argument("--passwort-aktuell", default=None,
                    help="abweichendes Passwort der Vergleichsdatei")

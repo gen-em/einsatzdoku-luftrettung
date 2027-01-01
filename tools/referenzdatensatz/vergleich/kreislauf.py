@@ -62,6 +62,8 @@ import subprocess
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parent
 sys.path.insert(0, str(WURZEL / "einspielen"))
 sys.path.insert(0, str(HIER))
@@ -388,7 +390,7 @@ def main() -> int:
     p.add_argument("--ausgabe", default="/tmp/kreislauf")
     p.add_argument("--konto", default=None)
     p.add_argument("--konto-passwort", default=UMLAUF_PASSWORT)
-    p.add_argument("--backup-passwort", default="nadokudemo0815")
+    p.add_argument("--backup-passwort", default=DEMO_PASSWORT)
     p.add_argument("--admin-email", default=ADMIN_VORGABE[0])
     p.add_argument("--admin-passwort", default=ADMIN_VORGABE[1])
     # DAS GEHEIMNIS DES ZWEITFAKTORS. Das

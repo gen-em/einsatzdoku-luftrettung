@@ -65,6 +65,8 @@ import sys
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 sys.path.insert(0, str(HIER))
 sys.path.insert(0, str(HIER.parent / "generator"))
 
@@ -80,7 +82,7 @@ def konto(name: str, vorgabe: str) -> tuple[str, str]:
     return email, passwort
 
 
-ALT = konto("SITZUNGSPROBE_ALT", "demo@gen-em.org:nadokudemo0815")
+ALT = konto("SITZUNGSPROBE_ALT", "demo@gen-em.org:" + DEMO_PASSWORT)
 NEU = konto("SITZUNGSPROBE_NEU", "admin@example.invalid:pruefstandzugang2026")
 
 gesamt = 0

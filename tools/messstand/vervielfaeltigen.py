@@ -91,6 +91,8 @@ import re
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0] / "referenzdatensatz"))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 sys.path.insert(0, str(HIER))
 from edbak import lesen_edbak, schreiben_edbak_v4, rundlauf_pruefen_v4  # noqa: E402
 
@@ -237,7 +239,7 @@ def main() -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--quelle", default=None,
                    help="Referenz-.edbak (Vorgabe: die eine in referenzdatensatz/referenz/)")
-    p.add_argument("--passwort", default="nadokudemo0815")
+    p.add_argument("--passwort", default=DEMO_PASSWORT)
     p.add_argument("--einsaetze", type=int, default=5000,
                    help="Zielzahl der Einsätze (Vorgabe 5000, Zielmaß Z1)")
     p.add_argument("--runden-je-datei", type=int, default=3,

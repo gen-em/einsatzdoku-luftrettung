@@ -90,7 +90,7 @@ const DEMO_NAME = 'Demo NutzerIn';
  * hinterlassen. SEIT FIXTURE-FORMAT 4 (KA-13) ist es dieselbe eine Stelle
  * mit anderer Arbeit: Der Bestand kommt verschlossen, und der Reset legt
  * ihn unter einen frischen Inhaltsschluessel (`demo_frischer_schluessel()`). */
-const DEMO_PASSWORT = 'nadokudemo0815';
+const DEMO_PASSWORT = 'teekanne-wanderstock-58';
 
 function demo_fixture_pfad(): string { return __DIR__ . '/demo/fixture.json.gz'; }
 
@@ -123,7 +123,7 @@ function demo_fixture_laden(): array
         $roh = $entpackt;
     }
     $fx = json_decode((string)$roh, true);
-    if (!is_array($fx) || ($fx['format'] ?? '') !== 'einsatzdoku-demo-fixture') {
+    if (!is_array($fx) || ($fx['format'] ?? '') !== 'nadoku-demo-fixture') {
         throw new RuntimeException('server/demo/fixture.json hat nicht das erwartete Format.');
     }
     /* NUR FORMAT 4 (seit Web 27.0.0, KA-07). Format 4 (Konzept KA, KA-13,

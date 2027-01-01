@@ -38,6 +38,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 /* Der Code-Schritt des Zweitfaktors steht EINMAL, in motor.mjs. */
 import { codeSchritt, motorWahl, starten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -51,7 +52,7 @@ const ordner  = process.env.AUSGABE || '/tmp/b6-demo';
 const admin   = process.env.ADMIN_EMAIL || 'admin@example.invalid';
 const adminPw = process.env.ADMIN_PASSWORT || 'pruefstandzugang2026';
 const demo    = process.env.DEMO_EMAIL || 'demo@gen-em.org';
-const demoPw  = process.env.DEMO_PASSWORT || 'nadokudemo0815';
+const demoPw  = process.env.DEMO_PASSWORT || DEMO_PASSWORT;
 mkdirSync(ordner, { recursive: true });
 
 /* DER SOLLSTAND AUS DER FIXTURE — dieselbe Datei, die der Reset einspielt. */

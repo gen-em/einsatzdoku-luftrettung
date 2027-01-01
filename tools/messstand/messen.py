@@ -44,6 +44,8 @@ import sys
 import time
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0] / "referenzdatensatz"))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WERKZEUGE = HIER.parent
 sys.path.insert(0, str(WERKZEUGE / "referenzdatensatz" / "vergleich"))
 sys.path.insert(0, str(WERKZEUGE / "referenzdatensatz" / "einspielen"))
@@ -53,7 +55,7 @@ PLAYWRIGHT = os.environ.get(
 
 KONTO = os.environ.get("MESSSTAND_KONTO", "messstand@example.invalid")
 KONTO_PW = os.environ.get("MESSSTAND_PASSWORT", "messstandpruefung2026")
-BACKUP_PW = os.environ.get("MESSSTAND_BACKUP_PASSWORT", "nadokudemo0815")
+BACKUP_PW = os.environ.get("MESSSTAND_BACKUP_PASSWORT", DEMO_PASSWORT)
 PRAEFIX = "messstand"
 
 ALLE_SCHRITTE = ["konto", "bestand", "einspielen", "browser", "server", "statistik",

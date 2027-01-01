@@ -115,8 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         /* Fassung 1 (einteilig) trug Orte und Spur im Klartext und wird
          * nicht ausgeliefert. */
         json_out(['error' => 'fassung_alt',
-                  'meldung' => 'Dieses Backup hat das einteilige Format einer Fassung vor '
-                             . 'Web 11 und lässt sich seit Web 23 nicht mehr einspielen.'], 409);
+                  'meldung' => EDBAK_ALT_SATZ], 409);
     }
     json_out($antwort);
 }

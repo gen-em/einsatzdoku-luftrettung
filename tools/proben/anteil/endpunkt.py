@@ -47,6 +47,8 @@ import subprocess
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[1] / "referenzdatensatz"))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parent.parent.parent
 sys.path.insert(0, str(WURZEL / "tools" / "referenzdatensatz" / "einspielen"))
 sys.path.insert(0, str(WURZEL / "tools" / "referenzdatensatz" / "generator"))
@@ -56,7 +58,7 @@ from sitzung import Sitzung                     # noqa: E402
 
 BASIS = sys.argv[1] if len(sys.argv) > 1 else "https://127.0.0.1:8443"
 ADMIN, ADMIN_PW = "admin@example.invalid", "pruefstandzugang2026"
-DEMO, DEMO_PW = "demo@gen-em.org", "nadokudemo0815"
+DEMO, DEMO_PW = "demo@gen-em.org", DEMO_PASSWORT
 DB = str(WURZEL / "server" / "db.php")
 
 zahl = {"ok": 0, "offen": 0}

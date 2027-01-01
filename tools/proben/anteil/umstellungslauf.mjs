@@ -30,6 +30,7 @@
  * Rückgabewert: 0 = alle Erwartungen erfüllt, 1 = mindestens eine nicht.
  */
 import { spawnSync } from 'node:child_process';
+import { DEMO_PASSWORT } from '../../referenzdatensatz/demo-zugang.mjs';
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
 const PW = await import('file://' + MODUL);
@@ -326,7 +327,7 @@ await ohneAblage.close();
 /* ---- 6. Demo-Konto bleibt auf edk2: ------------------------------------ */
 console.log('\n6. Demo-Konto');
 upgrades = [];
-const demoFehler = await anmelden('demo@gen-em.org', 'nadokudemo0815');
+const demoFehler = await anmelden('demo@gen-em.org', DEMO_PASSWORT);
 if (demoFehler) {
   /* NICHT GEMESSEN, UND WARUM — statt eines roten Hakens für etwas, das
    * die Anwendung richtig macht. Die Mengenbremse des Demo-Kontos

@@ -11,6 +11,7 @@
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { motorWahl, starten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -20,7 +21,7 @@ const MOTOR = motorWahl(process.argv);
 
 const basis = process.argv[2] || 'https://127.0.0.1:8443';
 const email = process.argv[3] || 'demo@gen-em.org';
-const passwort = process.argv[4] || 'nadokudemo0815';
+const passwort = process.argv[4] || DEMO_PASSWORT;
 const ordner = process.argv[5] || '/tmp/sichtpruefung';
 mkdirSync(ordner, { recursive: true });
 
