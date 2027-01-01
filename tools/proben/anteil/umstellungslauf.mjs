@@ -14,11 +14,12 @@
  * (`huelle_stellen.py`) — sonst misst der zweite Aufruf etwas anderes als der
  * erste, und das Prüfmittel bestätigte sich selbst.
  *
- * GEMESSEN WIRD AN `umlauf-csv@example.invalid`, nicht am Admin-Konto: Der
- * Referenzbestand liegt dort (83 Einsätze), und die Frage dieses Pakets ist
- * nicht „läuft es durch", sondern „sind die geschützten Angaben danach noch
- * lesbar". Das Admin-Konto hat 0 Einsätze und könnte diese Frage nicht
- * beantworten.
+ * GEMESSEN WIRD AN EINEM EIGENEN WEGWERFKONTO MIT EIGENEN EINSÄTZEN. Der
+ * Lauf legt es an und löscht es am Ende, auch bei einem Abbruch; ein Konto
+ * aus dem Kreislauf gibt es auf einer frisch hochgefahrenen Anlage nicht.
+ * Einsätze braucht es, weil die Frage nicht „läuft es durch" heißt, sondern
+ * „sind die geschützten Angaben danach noch lesbar": Der Lauf kennt ihren
+ * Klartext und vergleicht ihn.
  *
  * **Gegen eine Testinstallation fahren, nicht gegen den Produktivserver.**
  *
@@ -27,9 +28,15 @@
  *   node tools/proben/anteil/umstellungslauf.mjs --motor firefox
  *   node tools/proben/anteil/umstellungslauf.mjs --motor webkit
  *
- * Rückgabewert: 0 = alle Erwartungen erfüllt, 1 = mindestens eine nicht.
+ * DIE ENGINES NACHEINANDER, NICHT NEBENEINANDER. Anlegen und Löschen des
+ * Kontos melden sich als Admin an, und dessen Code gilt nur einmal; zwei
+ * Läufe zugleich weisen einander ab.
+ *
+ * Rückgabewert: 0 = alle Erwartungen erfüllt, 1 = mindestens eine nicht,
+ * 2 = die Voraussetzung ließ sich nicht herstellen.
  */
 import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { DEMO_PASSWORT } from '../../referenzdatensatz/demo-zugang.mjs';
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -41,12 +48,8 @@ const { motorWahl, starten, nachDemPasswort, istOertlich } = await import(
 const WURZEL = decodeURIComponent(new URL('../../../', import.meta.url).pathname).replace(/\/$/, '');
 
 const BASIS = 'https://127.0.0.1:8443';
-/* Das ADMIN-Konto hat 0 Einsätze (der Referenzbestand liegt im Demo- und in
- * den beiden Umlauf-Konten). Gemessen wird deshalb an `umlauf-csv@…`: Es
- * trägt 83 Einsätze, steht auf `edk2:` und ist damit der einzige Bestand, an
- * dem sich „vorher lesbar / nachher lesbar" überhaupt zeigen lässt. */
-const KONTO = 'umlauf-csv@example.invalid', KONTO_PW = 'umlaufpruefung2026';
 const motor = motorWahl(process.argv.slice(2));
+const KONTO = 'umlauf-umstellung@example.invalid', KONTO_PW = 'umlaufpruefung2026-umstellung';
 
 let ok = 0, offen = 0, nichtGemessen = 0;
 const pruefe = (was, ist, soll) => {
@@ -55,6 +58,33 @@ const pruefe = (was, ist, soll) => {
   console.log(`  ${gleich ? 'ok  ' : 'FEHL'} ${was.padEnd(56)} ${JSON.stringify(ist)}`
     + (gleich ? '' : `  erwartet: ${JSON.stringify(soll)}`));
 };
+
+function pruefkonto(befehl) {
+  const r = spawnSync('python3', [WURZEL + '/tools/referenzdatensatz/vergleich/pruefkonto.py',
+    befehl, KONTO, '--passwort', KONTO_PW, '--basis', BASIS], { encoding: 'utf8' });
+  if (r.status !== 0) { throw new Error(`Prüfkonto ${befehl}: ` + (r.stderr || r.stdout).slice(-300)); }
+}
+/** Ein Stück PHP gegen dieselbe Installation. Werte gehen als Argumente
+ * hinein, nicht in den Quelltext: PHP ersetzte darin sonst jedes `$`. */
+function php(code, ...werte) {
+  const r = spawnSync('php', ['-r', 'require $argv[1];' + code, '--', WURZEL + '/server/db.php', ...werte],
+                      { encoding: 'utf8' });
+  if (r.status !== 0) { throw new Error('php: ' + (r.stderr || r.stdout || '').slice(0, 300)); }
+  return r.stdout.trim();
+}
+
+/* Aufgeräumt wird beim Ende des Prozesses, nicht in einem `finally`: Der
+ * Lauf hat mehrere Ausgänge, und jeder soll das Konto mitnehmen. Ein
+ * Abbruch von außen löst `exit` nur über `process.exit()` aus. */
+let angelegt = false;
+process.on('exit', () => {
+  if (!angelegt) { return; }
+  try { pruefkonto('loeschen'); } catch (e) {
+    console.error(`Das Konto ${KONTO} blieb stehen — ${e.message}`);
+    process.exitCode = 1;
+  }
+});
+for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) { process.on(s, () => process.exit(2)); }
 
 const browser = await starten(pw, motor, {});
 const ctx = await browser.newContext({ ignoreHTTPSErrors: istOertlich(BASIS) });
@@ -118,7 +148,8 @@ ctx.on('requestfailed', r => {
 });
 ctx.on('pageerror', e => konsole.push('pageerror: ' + e.message));
 
-const seite = await ctx.newPage();
+const hauptseite = await ctx.newPage();
+const seite = hauptseite;
 
 /* NICHT `waitUntil: 'networkidle'`. Die Kartenkacheln liegen bei
  * `tile.openstreetmap.org` und werden vom Egress-Filter des Containers
@@ -149,7 +180,7 @@ async function oeffne(p, pfad) {
  * Seite eine Meldung trägt, und gibt sie zurück — der Aufrufer entscheidet
  * dann, ob das ein Fehlschlag ist oder ein „nicht gemessen, und warum".
  */
-async function anmelden(mail, pass) {
+async function anmelden(mail, pass, seite = hauptseite) {
   await seite.goto(BASIS + '/logout.php', { waitUntil: 'domcontentloaded' });
   await seite.goto(BASIS + '/login.php', { waitUntil: 'domcontentloaded' });
   await seite.fill('input[name="email"]', mail);
@@ -159,7 +190,7 @@ async function anmelden(mail, pass) {
    * dem Passwort WIEDER unter `login.php` und wird nach dem Code gefragt;
    * `nachDemPasswort()` (motor.mjs) geht diesen Schritt und meldet das
    * Einrichtungstor als Scheitern. Die beiden Konten dieses Laufs
-   * (`umlauf-csv@…`, Demo) haben keinen Zweitfaktor — der Schritt steht
+   * (das Wegwerfkonto, Demo) haben keinen Zweitfaktor — der Schritt steht
    * hier, damit ein anderes Konto nicht 120 Sekunden ins Leere wartet.
    *
    * Auf `'load'` wartet auch dieser Weg nicht: Er sieht auf das Dokument,
@@ -178,8 +209,42 @@ async function anmelden(mail, pass) {
 
 console.log(`Umstellungslauf — Motor ${motor}`);
 
-/* ---- Voraussetzung herstellen: die Hülle zurück auf `edk2:` ------------- */
+/* ---- Voraussetzung herstellen: Konto, Einsätze, Hülle ------------------- */
+/* DIE EINSÄTZE VERSCHLÜSSELT DIE ANWENDUNG SELBST. Der Server kann es nicht,
+ * und ein hier nachgebauter Block bewiese nur, dass die Probe ihr eigenes
+ * Format liest. Eine Notiz im Klartext hebt `unlock.js` bei der Anmeldung in
+ * den `pat_blob`; gewartet wird, bis keine mehr im Klartext steht. Das
+ * geschieht in einem EIGENEN Kontext, damit Abschnitt 1 ohne
+ * Schlüsselablage beginnt. */
+const NOTIZEN = Object.fromEntries([1, 2, 3].map(
+  (n) => [`umstellungslauf-${n}`, `Prüfnotiz ${n}: $ „äöü" ${randomBytes(6).toString('hex')}`]));
 {
+  angelegt = true;
+  pruefkonto('anlegen');
+  for (const [ref, notiz] of Object.entries(NOTIZEN)) {
+    php('$u=db()->prepare("SELECT id FROM users WHERE email=?");$u->execute([$argv[2]]);'
+      + 'db()->prepare("INSERT INTO missions (user_id,client_ref,started_at,notes) '
+      + 'VALUES (?,?,UTC_TIMESTAMP(),?)")->execute([(int)$u->fetchColumn(),$argv[3],$argv[4]]);',
+      KONTO, ref, notiz);
+  }
+  const vorCtx = await browser.newContext({ ignoreHTTPSErrors: istOertlich(BASIS) });
+  const vor = await vorCtx.newPage();
+  const fehler = await anmelden(KONTO, KONTO_PW, vor);
+  if (fehler) { console.error('  Anmeldung abgewiesen: ' + fehler); await browser.close(); process.exit(2); }
+  await oeffne(vor, '/suche.php');
+  const stand = () => php('$s=db()->prepare("SELECT COUNT(*) FROM missions m JOIN users u ON u.id=m.user_id '
+    + 'WHERE u.email=? AND m.notes IS NULL AND m.pat_blob LIKE \'edk2:%\'");'
+    + '$s->execute([$argv[2]]); echo $s->fetchColumn();', KONTO);
+  const soll = String(Object.keys(NOTIZEN).length);
+  for (let i = 0; i < 30 && stand() !== soll; i++) { await vor.waitForTimeout(500); }
+  const verschlossen = stand();
+  await vorCtx.close();
+  console.log(`  ${verschlossen} von ${soll} Einsätzen im Browser verschlüsselt`);
+  if (verschlossen !== soll) {
+    console.error('Die Einsätze liessen sich nicht verschlüsseln — Abbruch.');
+    await browser.close();
+    process.exit(2);
+  }
   const r = spawnSync('python3',
     ['tools/proben/anteil/huelle_stellen.py', KONTO, KONTO_PW, 'edk2'],
     { cwd: WURZEL, encoding: 'utf8' });
@@ -207,6 +272,18 @@ const umgestellt = seite.waitForResponse((r) => r.url().includes('kdf_upgrade.ph
   if (fehler) { console.error('  Anmeldung abgewiesen: ' + fehler); await browser.close(); process.exit(2); }
 }
 await umgestellt;
+/* DIE ANTWORT IST NICHT DAS ENDE. Erst danach bindet der Browser den
+ * Inhaltsschlüssel an die neue Hülle und legt ihn ab; wer vorher weitergeht,
+ * bekommt den Entsperrdialog. Gewartet wird auf beide Bindungen, die der alten
+ * und die der neuen Hülle. Bleiben sie aus, sagt es die Zeile „kein
+ * Entsperrdialog". Eine eigene Schleife, weil `waitForFunction` das Promise
+ * eines `async`-Prädikats sofort für wahr hält. */
+for (let i = 0; i < 100; i++) {
+  const bindungen = await seite.evaluate(async () =>
+    ((await EdCrypto.inhaltLesen()) || { bindungen: [] }).bindungen.length).catch(() => 0);
+  if (bindungen >= 2) { break; }
+  await seite.waitForTimeout(100);
+}
 // Eine Seite, die den Inhaltsschlüssel braucht.
 await oeffne(seite, '/suche.php');
 await seite.waitForTimeout(1500);
@@ -238,7 +315,7 @@ pruefe('kein Entsperrdialog', await seite.locator('dialog.dialog').count(), 0);
 console.log('\n3. Geschützte Angaben nach der Umstellung');
 await oeffne(seite, '/suche.php');
 await seite.waitForTimeout(1500);
-const lesbar = await seite.evaluate(async () => {
+const lesbar = await seite.evaluate(async (notizen) => {
   const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
   if (!ck) { return { ck: false }; }
   /* Über das Standbuch, wie jeder Leseweg der Anwendung: Der
@@ -248,22 +325,28 @@ const lesbar = await seite.evaluate(async () => {
   const r = await fetch('api/suchindex.php', { credentials: 'same-origin' });
   const j = await r.json().catch(() => null);
   const liste = (j && (j.missions || j.eintraege || j.items)) || [];
-  let mitBlob = 0, geoeffnet = 0;
+  let mitBlob = 0, geoeffnet = 0, gleich = 0;
   for (const m of liste) {
     const blob = m.pat_blob || m.blob;
     if (!blob) { continue; }
     mitBlob++;
-    try { JSON.parse(await EdStandbuch.patOeffnen(schluessel, blob, m.client_ref)); geoeffnet++; } catch (e) {}
+    try {
+      const o = JSON.parse(await EdStandbuch.patOeffnen(schluessel, blob, m.client_ref));
+      geoeffnet++;
+      if (o.notes === notizen[m.client_ref]) { gleich++; }
+    } catch (e) {}
   }
   return { ck: true, schluessel: Object.keys(j || {}), gesamt: liste.length,
-           mitBlob, geoeffnet };
-});
+           mitBlob, geoeffnet, gleich };
+}, NOTIZEN);
 pruefe('der Inhaltsschlüssel liegt vor', lesbar.ck, true);
 console.log(`  gemessen: ${lesbar.gesamt} Einträge, davon ${lesbar.mitBlob} mit `
   + `verschlüsseltem Block, davon ${lesbar.geoeffnet} geöffnet `
   + `(Antwortfelder: ${JSON.stringify(lesbar.schluessel)})`);
-pruefe('jeder verschlüsselte Block lässt sich öffnen',
-       lesbar.mitBlob > 0 && lesbar.geoeffnet === lesbar.mitBlob, true);
+const ANZAHL = Object.keys(NOTIZEN).length;
+pruefe('alle Einsätze tragen einen verschlüsselten Block', lesbar.mitBlob, ANZAHL);
+pruefe('jeder verschlüsselte Block lässt sich öffnen', lesbar.geoeffnet, ANZAHL);
+pruefe('und enthält die Notiz von vorher', lesbar.gleich, ANZAHL);
 
 /* ---- 4. Die HKDF-Dauer messen (die Zahl aus dem Konzept) --------------- */
 console.log('\n4. Dauer der zusätzlichen HKDF-Ableitung');
