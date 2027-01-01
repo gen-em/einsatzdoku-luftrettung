@@ -9055,4 +9055,8 @@ declare(strict_types=1);
  *   hat eine Spalte „Status" mit „eingeladen" fuer Konten ohne Passwort und
  *   zwei Filter dazu. Das Demo-Konto bekommt kein Konto-Backup mehr und
  *   zaehlt in keiner Zahl, Mail und keinem Auftrag mit. NEBEN; KEIN SCHEMA. */
-const WEB_VERSION = '28.1.0';
+/* 28.2.0 FASST DIE HAKENSPALTEN ZUSAMMEN (Schritt 13, Konzept GV, GV-06,
+ *   E-GV-14; Nr. 342). Die drei Einsatztabellen zeigen Winde, Bergwacht,
+ *   Sekundaer und Fehleinsatz als Plaketten in einer Spalte „Merkmale" und
+ *   rollen ab 1280 px nicht mehr. NEBEN; KEIN SCHEMA. */
+const WEB_VERSION = '28.2.0';

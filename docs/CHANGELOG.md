@@ -14,6 +14,25 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.2.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-06.
+
+### Geändert
+
+- **Web — die Einsatztabellen zeigen Winde, Bergwacht, Sekundär und
+  Fehleinsatz in einer Spalte „Merkmale".** Vier fast leere Hakenspalten
+  schoben am Schreibtisch die Kilometer aus dem Bild. Jetzt stehen dort
+  dieselben Plaketten wie auf der Handykachel, in Suche,
+  Zeitraum-Übersicht und Tagesübersicht, und die Tabelle passt ab 1280 px
+  ganz hinein. Nach „Winde" allein lässt sich nicht mehr sortieren, dafür gibt
+  es den Filter der Suche.
+
+### Behoben
+
+- **Web — ein langer Text im Feld Alter machte die ganze Tabelle breit.** Er
+  bricht jetzt um.
+
 ## [Web 28.1.0] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-05.

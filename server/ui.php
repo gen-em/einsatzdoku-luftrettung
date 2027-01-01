@@ -3700,7 +3700,7 @@ function ui_ortsfeld(array $o): void
  * genau die Bauform, die die eine Stelle je Sache abschafft.
  *
  * `KATALOG_SPALTEN` ist `mf_tagesspalten()`, also die Felder mit 'day_col'
- * aus `mission_fields.php`. Das Modul gleicht seine Hakenspalten dagegen ab:
+ * aus `mission_fields.php`. Das Modul gleicht seine Merkmale dagegen ab:
  * Der Katalog bestimmt, WELCHE es gibt, das Modul, wie sie aussehen und in
  * welcher Reihenfolge sie stehen. `label` darf Auszeichnung
  * tragen und geht deshalb unmaskiert hinaus — der Wert stammt aus einer

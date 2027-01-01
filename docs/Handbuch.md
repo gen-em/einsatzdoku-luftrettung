@@ -1444,31 +1444,16 @@ Pro Tag:
 
   Ab 720 px steht die **Tabelle**: Nr., Beginn, Dauer, **Einsatzort**
   (Ortschaft aus der verschlüsselten Adresse), **Alter**, **Diagnose**,
-  Winde, Bergwacht, Sekundärtransport, Kilometer. **Winde und Bergwacht
-  stehen nur an einem luftgebundenen Diensttag, dessen Rettungsmittel sie
-  führt** (seit Web 20.35.0). An einem bodengebundenen Dienst fehlen beide
-  Spalten, auch wenn das Rettungsmittel die Fähigkeit hat — die Haken
-  bleiben im Einsatz selbst eintragbar und dort sichtbar, und unter 720 px
-  stehen sie weiterhin als Plakette auf der Kachel. Davor stand die
-  Windenspalte an **jedem** Diensttag, auch an einem NEF-Dienst ohne Winde:
-  Die Regel war im Feldkatalog hinterlegt, aber in dieser Tabelle nie
-  ausgewertet worden. Den
-  **Fehleinsatz** führt diese Tabelle bewusst nicht — er steht im Einsatz
-  selbst und auf der Kachel; auswerten lässt er sich in der
-  Zeitraum-Übersicht und der Suche. Zahlenspalten stehen rechtsbündig,
-  Haken zentriert; ein Klick auf eine Zeile öffnet den Einsatz, ein Klick
-  auf einen Spaltenkopf sortiert.
-
-  **Seit Web 20.37.0 ist es dieselbe Tabelle wie in Suche und
-  Zeitraum-Übersicht** — vorher baute die Tagesübersicht sie ein zweites Mal
-  von Hand. Drei Kleinigkeiten sehen dadurch anders aus: Der Kopf
-  „Sekundärtransport" steht als *ein* Wort und trennt nur, wenn der Platz es
-  verlangt (vorher stand „Sekundär" und „Transport" ohne Bindestrich
-  untereinander); das **Alter** steht rechtsbündig wie die übrigen Zahlen;
-  und Winde und Bergwacht stehen **vor** dem Sekundärtransport. Die
-  Reihenfolge der Spalten oben in diesem Absatz stimmte schon vorher — das
-  Handbuch beschrieb die gemeinsame Tabelle, die Tagesübersicht wich davon
-  ab.
+  **Merkmale**, Kilometer. Unter „Merkmale" stehen dieselben Plaketten wie
+  auf der Kachel: Winde, Bergwacht, Sekundär und Fehleinsatz, jede nur, wenn
+  sie zutrifft. Ein Klick auf den Kopf sammelt die Einsätze mit Merkmalen.
+  **Winde und Bergwacht stehen dort nur an einem luftgebundenen Diensttag,
+  dessen Rettungsmittel sie führt.** An einem bodengebundenen Dienst fehlen
+  beide, auch wenn das Rettungsmittel die Fähigkeit hat; die Haken bleiben im
+  Einsatz selbst eintragbar und dort sichtbar, und unter 720 px stehen sie
+  auf der Kachel. Zahlenspalten stehen rechtsbündig; ein Klick auf eine Zeile
+  öffnet den Einsatz, ein Klick auf einen Spaltenkopf sortiert. Suche und
+  Zeitraum-Übersicht zeigen dieselbe Tabelle.
 
   **Beim Sortieren nach „Beginn" steht jetzt auch ein Nachtdienst richtig**
   (seit Web 20.37.0). Bei einem Dienst über Mitternacht stand in der
@@ -2181,7 +2166,7 @@ bodengebunden ist. Wird ein Haken dort später abgewählt, verlieren bereits
 dokumentierte Einsätze nichts: Ihr Diensttag hat die Fähigkeit beim Anlegen
 eingefroren.
 Das gilt **hier im Formular**. In der Tages- und der Zeitraumübersicht
-erscheinen die beiden Spalten seit Web 20.35.0 nur an einem luftgebundenen
+erscheinen beide unter „Merkmale" nur an einem luftgebundenen
 Dienst (Abschnitte 4.1 und 4.4); erfassen lässt sich beides trotzdem.
 
 **Abweichende Besatzung.** Normalerweise gilt für jeden Einsatz die Besatzung
@@ -3816,13 +3801,13 @@ oder „bei diesem Typ auch bodengebunden".
 bodengebundener Bergwacht-Diensttag zeigt die Windenfelder im
 **Einsatzformular** genauso wie ein luftgebundener — dort entscheidet die
 Fähigkeit allein. Ausgewertet werden sie in **Tages- und Zeitraumübersicht**
-nicht: Dort erscheinen die Spalten „Winde" und „Bergwacht" und die beiden
+nicht: Dort erscheinen die Merkmale „Winde" und „Bergwacht" und die beiden
 Windenkacheln nur an einem **luftgebundenen** Dienst mit der Fähigkeit. Die
 Haken bleiben eintragbar, sie stehen im Einsatz und auf seiner Kachel — nur
 in den beiden Tabellen sind sie nicht zu sehen.
 
 **Die Suche macht es anders**, und das ist gewollt: Sie zeigt die beiden
-Spalten, sobald **irgendein** Diensttag die Fähigkeit führt — luft- wie
+Merkmale, sobald **irgendein** Diensttag die Fähigkeit führt — luft- wie
 bodengebunden. Sie durchsucht den ganzen Bestand und nicht einen Dienst.
 
 **„Keine Rollen-Vorlagen"** heißt: Ein Diensttag mit einem solchen

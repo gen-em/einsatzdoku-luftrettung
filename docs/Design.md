@@ -508,7 +508,7 @@ auseinanderlaufen kann.
 | Token | Wert | benutzt | |
 |---|---|--:|---|
 | `--text` | `var(--genem-text-standard)` | 21 |  |
-| `--text-titel` | `var(--genem-text-alternativ)` | 37 |  |
+| `--text-titel` | `var(--genem-text-alternativ)` | 36 |  |
 | `--gedaempft` | `var(--genem-text-sekundaer)` | 69 |  |
 | `--text-link` | `var(--genem-text-blau)` | 18 |  |
 | `--text-link-hover` | `var(--genem-text-blau)` | 4 |  |
@@ -625,7 +625,7 @@ auseinanderlaufen kann.
 
 | Token | Wert | benutzt | |
 |---|---|--:|---|
-| `--abstand-1` | `4px` | 90 |  |
+| `--abstand-1` | `4px` | 91 |  |
 | `--abstand-2` | `8px` | 137 |  |
 | `--abstand-3` | `12px` | 172 |  |
 | `--abstand-4` | `16px` | 77 |  |
@@ -1133,7 +1133,7 @@ AGPL-3.0; siehe `docs/Lizenzen.md`.
 | `abmelden.svg` | Tabler Icons „logout" (MIT) | 1 |
 | `aktualisieren.svg` | Tabler Icons „refresh" (MIT) | 1 |
 | `balken.svg` | Tabler Icons „chart-bar" (MIT) | 4 |
-| `bergwacht.svg` | Tabler Icons „mountain" (MIT) | 32 |
+| `bergwacht.svg` | Tabler Icons „mountain" (MIT) | 33 |
 | `datenbank.svg` | Tabler Icons „database" (MIT) | 10 |
 | `drucken.svg` | Tabler Icons „printer" (MIT) | 3 |
 | `einsatzort.svg` | Tabler Icons „map-pin-plus" (MIT) | 1 |
@@ -1141,7 +1141,7 @@ AGPL-3.0; siehe `docs/Lizenzen.md`.
 | `filter.svg` | Tabler Icons „filter" (MIT) | 12 |
 | `geraet-entkoppeln.svg` | Tabler Icons „link-off" (MIT) | 1 |
 | `gruppe.svg` | Tabler Icons „users" (MIT) | 22 |
-| `haken.svg` | Tabler Icons „check" (MIT) | 42 |
+| `haken.svg` | Tabler Icons „check" (MIT) | 41 |
 | `haus.svg` | Tabler Icons „home" (MIT) | 4 |
 | `herunterladen.svg` | Tabler Icons „download" (MIT) | 7 |
 | `hilfe.svg` | Tabler Icons „help-circle" (MIT) | 18 |

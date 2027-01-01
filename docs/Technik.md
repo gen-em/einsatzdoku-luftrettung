@@ -2439,10 +2439,7 @@ jeden Einsatz.
 dasselbe flache Objekt über `VEHICLE_CAPABILITIES` wie in `api/range.php`,
 aber **ohne Artfilter**: Es sagt, welche Fähigkeiten im Bestand überhaupt
 eingerichtet sind, luft- wie bodengebunden. Die Suchtabelle entscheidet
-daran über die Spalten „Winde" und „Bergwacht", statt sie aus der Treffer- oder
-Bestandsliste zu erschließen. Der Unterschied ist genau der Fall, den man
-sucht: „null Windeneinsätze" ist etwas anderes als „Winde nicht
-eingerichtet", und wer nachtragen will, muss die Spalte sehen.
+daran, ob „Winde" und „Bergwacht" unter „Merkmale" stehen.
 
 Mengengerüst: erwartet werden 50–80 Einsätze pro Jahr, nach zwei Jahrzehnten
 also unter etwa 1 600 Datensätze — für einen einmaligen Abruf je Sitzung
@@ -2734,7 +2731,7 @@ Eintrag je Block, die es seit S3 nicht mehr gibt.
 Dieselbe Überlegung eine Ebene tiefer: Eine Spalte, die im ganzen Bestand leer
 bleibt, kostet auf schmalen Geräten Platz und sagt nichts. `nurWenn` bekommt den
 Bestand und entscheidet, ob die Spalte überhaupt erscheint — heute `art` (mehr
-als eine Art vorhanden), `col` und `fehl`. Welche Liste der Bestand ist,
+als eine Art vorhanden) und `col`. Welche Liste der Bestand ist,
 sagt die Seite mit `setSpaltenBestand()`: `suche.php` setzt ihn **einmal** auf
 den Gesamtbestand (sonst käme und ginge die Spalte beim Tippen),
 `zeitraum.php` bei jedem Tabwechsel auf die Einsätze des Tabs. Ohne den Aufruf
@@ -2748,19 +2745,24 @@ und ein eigenes Sortierblatt. Gezählt: Zeilenerzeugung `tr.innerHTML`
 
 Der Vorspann steht in **`ui_tabellen_bootstrap()`** (`ui.php`) und setzt
 `ART_SYMBOLE`, `TYP_SYMBOLE` und `KATALOG_SPALTEN`; er muss **vor**
-`assets/missiontable.js` stehen. Die drei Hakenspalten gleicht das Modul
-gegen `KATALOG_SPALTEN` ab: **Der Katalog bestimmt, welche es gibt
-(`day_col`), das Modul, wie sie aussehen und in welcher Reihenfolge**
-(E-ZE-34). Damit heißt `day_col` ab jetzt „Spalte in **jeder**
-Einsatztabelle" und nicht mehr „Spalte in der Tagesübersicht" — wer den
-Schlüssel entfernt, nimmt die Spalte auch aus Suche und Zeitraumübersicht.
-Ohne `KATALOG_SPALTEN` bleiben die drei Spalten unverändert; das ist ein
-benannter Rückfall, damit eine Seite ohne Vorspann nicht still Spalten
-verliert.
+`assets/missiontable.js` stehen. Der Katalog bestimmt, welche Felder es gibt
+(`day_col`), das Modul, wie sie aussehen und in welcher Reihenfolge
+(E-ZE-34): Ein Haken wird eine Plakette in der Spalte „Merkmale", ein
+Textfeld eine eigene Spalte. `day_col` gilt damit in **jeder**
+Einsatztabelle — wer den Schlüssel entfernt, nimmt das Feld auch aus Suche
+und Zeitraumübersicht. Ohne `KATALOG_SPALTEN` bleiben die bekannten Merkmale
+unverändert; das ist ein benannter Rückfall, damit eine Seite ohne Vorspann
+nicht still etwas verliert.
+
+**Die Spalte „Merkmale" (E-GV-14).** Winde, Bergwacht, Sekundär und
+Fehleinsatz stehen als Plaketten in einer Spalte, weil vier Hakenspalten die
+Tabelle am Schreibtisch rollen ließen. Kachel und Tabelle lesen dieselbe Liste
+(`MERKMALE`, `merkmalSatz()` in `assets/missiontable.js`). Sortiert wird nach
+der Reihenfolge der Liste. Ein geteilter Suchlink, der noch nach einer der
+alten Spalten sortiert, fällt auf das Datum zurück.
 
 `opts.ohne` nennt die Spalten, die eine Seite **nicht** führt —
-`index.php` gibt `['fehl', 'day']` an. Beides ist ausdrücklich, nicht
-geraten: `day` stand in einem Zwischenstand als `nurWenn` („nur bei mehreren
+`index.php` gibt `['day']` an. Das ist ausdrücklich, nicht geraten: `day` stand in einem Zwischenstand als `nurWenn` („nur bei mehreren
 Tagen") im Modul, und das nahm der **Zeitraumübersicht** ihre Datumsspalte,
 sobald alle Treffer eines Monats auf einen Tag fielen — während sie weiter
 nach ihr sortierte. Gefunden hat das der Bildvergleich.
@@ -2775,14 +2777,13 @@ der **Diensttag**, für beide Einsätze derselbe. Bei Gleichstand entscheidet
 Modul (`opts.sortblatt`, `opts.sortlabel`); bis Web 20.37.0 stellte es auf
 Suche und Zeitraumübersicht um, **ohne neu zu zeichnen**.
 
-**`winch` und `bw` folgen seit Web 20.35.0 nicht mehr dem Bestand, sondern der
-Fähigkeit** (E-ZE-31). `nurWenn` bekommt dafür ein **zweites** Argument, das
+**Winde und Bergwacht folgen der Fähigkeit** (E-ZE-31), die
 die Seite mit `setFaehigkeiten()` setzt: `zeitraum.php` reicht die
 Luft-Fähigkeiten des Zeitraums durch und im Bodentab ausdrücklich `{false,
 false}`, `suche.php` die Fähigkeiten des ganzen Bestands ohne Artfilter.
-**Ohne den Aufruf gilt weiter der Bestand** — das ist ein benannter Rückfall
+**Ohne den Aufruf zählt allein der Einsatz** — das ist ein benannter Rückfall
 und kein Vergessen: Eine Seite, die das Modul einbindet und die Fähigkeiten
-nicht kennt, soll ihre Spalten nicht stillschweigend verlieren. **Sortiert** wird weiterhin über alle Spalten,
+nicht kennt, soll Merkmale nicht stillschweigend verlieren. **Sortiert** wird weiterhin über alle Spalten,
 auch über verborgene: Ein geteilter Link kann nach einer Spalte sortieren, die
 der eigene Bestand nicht zeigt — die Reihenfolge stimmt dann trotzdem, nur der
 Pfeil hat keinen Kopf.
@@ -14816,8 +14817,8 @@ Leseansicht (`einsatz.php`) ordnen `RANG` und `KARTE_ZIEL` die Zeilen; ein
 Feld, das dort fehlt, fällt in die Karte „Einsatz“.
 Seit Web 5.4.0 gilt das auch für `day_col`: Der Schlüssel wird an genau einer
 Stelle ausgewertet — `mf_tagesspalten()` in `mission_fields_lib.php` —, und
-`api/day.php` liefert die Spalte daraufhin von selbst mit, `index.php` zeigt
-und sortiert sie (Backlog Nr. 10). Optional bleibt eine Spaltenbreite in
+`api/day.php` liefert das Feld daraufhin von selbst mit, die Einsatztabellen
+zeigen es, einen Haken als Merkmal, einen Text als eigene Spalte (Backlog Nr. 10). Optional bleibt eine Spaltenbreite in
 `style.css` unter der Klasse `c-dc-<spalte>`; ohne sie greift die Vorgabe von
 `.c-dc`. Die Gegenprobe lief in Web 5.10.0: Die Spalte „abw. Crew" wurde durch
 das **Streichen zweier Schlüssel** wieder abbestellt, Kopf, Zeilen, Sortierung

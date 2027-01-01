@@ -42,7 +42,9 @@ declare(strict_types=1);
  *                                   stillschweigend verworfen
  *
  * Weitere Schluessel:
- *   'day_col'   => true|'check'     Spalte in der Tagestabelle (Text bzw. ✓).
+ *   'day_col'   => true|'check'     In den Einsatztabellen zeigen: 'check' als
+ *                                   Plakette in der Spalte „Merkmale", true als
+ *                                   eigene Textspalte.
  *                                   Generisch ausgewertet:
  *                                   mf_tagesspalten() in mission_fields_lib.php
  *                                   ist die EINZIGE Stelle, die diesen
@@ -346,26 +348,16 @@ return [
     'secondary' => [
         'label' => 'Sekundärtransport', 'type' => 'checkbox',
         'gruppe' => 'einsatz', 'nebeneinander' => true,
-        // Harter Umbruch statt weichem Trennstrich: Die Zeitraum- und die
-        // Suchtabelle (assets/missiontable.js) beschriften diese Spalte
-        // ebenso. Solange 'day_col' wirkungslos war, fiel der Unterschied
-        // nicht auf.
-        'day_col' => 'check', 'day_label' => 'Sekundär<br>Transport',
+        'day_col' => 'check', 'day_label' => 'Sekundär',
     ],
     /* FEHLEINSATZ. EIN Haken ohne Unterauswahl — ausdruecklich so
      * entschieden (Abschnitt 7): Ob storniert, abgebrochen oder von vornherein
      * gegenstandslos, ist eine Unterscheidung, die im Nachhinein selten
      * verlaesslich zu treffen ist. */
-    /* KEINE Spalte in der Tagestabelle. Der Haken steht im Einsatz selbst und
-     * sonst nirgends: Er ist selten gesetzt, und eine Spalte voller leerer
-     * Zellen kostet auf der Tagesuebersicht Breite, ohne etwas zu sagen.
-     * Auswerten laesst er sich weiterhin — die Zeitraumuebersicht zaehlt ihn in
-     * der Kachel "Fehleinsaetze", und die Suche filtert danach. Beide fuehren
-     * ihre Spalte datengetrieben (missiontable.js, `nurWenn`), zeigen sie also
-     * nur, wenn im Bestand tatsaechlich Fehleinsaetze liegen. */
     'false_alarm' => [
         'label' => 'Fehleinsatz / Storno / Abbruch', 'type' => 'checkbox',
         'gruppe' => 'einsatz', 'nebeneinander' => true,
+        'day_col' => 'check', 'day_label' => 'Fehleinsatz',
     ],
 
     /* ---- Transportart (Gruppe „Einsatz") ------------------------------------

@@ -36,8 +36,8 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  *            Der Wert stammt aus dem Katalog, nie aus einer Eingabe.
  *   'klasse' CSS-Klasse der Spalte, `c-dc-<spalte>` — der Anker fuer eine
  *            Breiten- oder Sonderregel in style.css, wenn eine Spalte eine
- *            braucht. Die Ausrichtung kommt nicht von hier: Hakenspalten
- *            (`art` = 'check') erhalten im Markup zusaetzlich `haken-spalte`.
+ *            braucht. Sie gilt fuer Textfelder; ein Haken ('check') wird eine
+ *            Plakette in der Spalte „Merkmale" und hat keine eigene Spalte.
  *   'cap'    Faehigkeit aus 'cap_gate', sonst ''.
  *
  * WOZU 'cap' DA IST -- und wozu nicht. Diese Funktion FILTERT NICHT. Sie

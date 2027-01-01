@@ -11605,3 +11605,22 @@ zutreffen.
      Erledigt 01.01.2027 mit GV-05 (Web 28.1.0): Das Demo-Konto ist aus
      Zahlen, Erinnerungsmail, Auftrag und Einzel-Backup ausgenommen und
      zeigt „Demo, ohne Backup“.
+
+342. **Die Einsatztabellen von Suche und Zeitraum rollen noch am Schreibtisch.** · gehört zu: 13 · Stand: erledigt · seit 26.09.2026
+     *Aufgenommen 26.09.2026 mit R4-08 (F-R4-30),* gemessen vom Bilderlauf,
+     der rollende Behälter seither nennt (Nr. 297). Die Tabelle in
+     `.tabelle-scroll` rollt auf `suche.php` bei 1440 px noch um 176 px und
+     bei 1600 px um 16, auf `zeitraum.php` bei 1440 px um 136 (Tagesliste)
+     bzw. bei 1200 px um 52 (Monatsliste). Die Kontenliste (bei 1024 px
+     81 px) ist mit Web 24.6 erledigt: Spalte „Öffnen" fort, Titel und
+     Adresse brechen um (Konzept OF, OF-05). Unter 720 px zeigen beide
+     Seiten Karten; betroffen ist genau die Schreibtischbreite.
+     *Weg:* je Seite messen, welche Spalten die Breite treiben, und
+     entscheiden: Spalten erst ab einer Breite zeigen, die Kartenansicht bis
+     zu einer höheren Schwelle, oder umbrechen lassen. Eine Gestaltungsfrage
+     mit Mockup (`CLAUDE.md` 5), keine Korrektur.
+     *Abnahme:* Bilderlauf, Spalte „Rollt bei" für beide Seiten ab
+     1280 px leer.
+     Erledigt 01.01.2027 mit GV-06 (Web 28.2.0): Die vier Hakenspalten sind
+     eine Spalte „Merkmale“; der Bilderlauf nennt für Suche und Zeitraum ab
+     1280 px keinen rollenden Behälter mehr.

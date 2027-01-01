@@ -831,13 +831,9 @@ function schneidenAuf(aufklappen = true){
  * (E-ZE-32), den Gleichstand nach der Einsatznummer und ein Sortierblatt,
  * das nach dem Umstellen auch neu zeichnet.
  *
- * `ohne` nennt die zwei Spalten, die diese Seite nicht fuehrt:
- *
- *   'fehl'  Den Fehleinsatz zeigt die Tagesuebersicht bewusst nicht -- er
- *           steht im Einsatz selbst und auf der Kachel (Handbuch 4.1).
- *   'day'   Das Datum steht im Seitentitel; eine Spalte, die in jeder Zeile
- *           denselben Tag wiederholt, ist die breiteste Auskunft ohne
- *           Inhalt.
+ * `ohne` nennt die Spalte, die diese Seite nicht fuehrt: Das Datum steht im
+ * Seitentitel; eine Spalte, die in jeder Zeile denselben Tag wiederholt, ist
+ * die breiteste Auskunft ohne Inhalt.
  *
  * DASS 'day' HIER STEHT UND NICHT ALS `nurWenn` IM MODUL, ist eine
  * Korrektur aus dem Bildvergleich: „nur zeigen, wenn es mehrere Tage gibt"
@@ -856,7 +852,7 @@ function tabelleAnlegen(){
     kacheln: document.getElementById('missionskacheln'),
     sortKey: 'start',
     sortAsc: true,
-    ohne:    ['fehl', 'day'],
+    ohne:    ['day'],
     /* Das mobile Sortierblatt baut seit Schritt 15 AP9b das Modul — unter
        720 px zeigt diese Seite Kacheln, und die haben keine Spaltenkoepfe.
        Ein `sortlabel` hat sie nicht: Die Kartenzeile traegt bereits Zahl und
@@ -877,9 +873,9 @@ function tabelleAnlegen(){
 
 /* WELCHE FAEHIGKEITEN DIESER DIENSTTAG AUSWERTEN LAESST (E-ZE-31).
  *
- * Winde und Bergwacht erscheinen in der Tagesuebersicht nur, wenn der Tag
- * LUFTGEBUNDEN ist UND die Faehigkeit traegt. Bodengebunden steht keine der
- * beiden Spalten, auch mit Faehigkeit -- so entschieden am 22.09.2026 nach
+ * Winde und Bergwacht stehen unter „Merkmale" nur, wenn der Tag
+ * LUFTGEBUNDEN ist UND die Faehigkeit traegt. Bodengebunden steht keines der
+ * beiden, auch mit Faehigkeit -- so entschieden am 22.09.2026 nach
  * Vorlage der Zahlen. Der Haken bleibt eintragbar und in der
  * Einsatzbearbeitung sichtbar; nur die Auswertung folgt der Betriebsart.
  *

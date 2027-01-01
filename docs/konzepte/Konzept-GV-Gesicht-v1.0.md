@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-06 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0) |
+| In Arbeit | GV-07 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -97,6 +97,7 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-22 | Auf 360 px ragt ein langer Name ohne Leerzeichen in der Kontenliste unter die Plakette (gesehen an `umlauf-edbak@example.invalid`); das Warnzeichen macht es deutlicher. Gehört zu GV-05 |
 | F-GV-23 | Mit der Spalte „Status" blieben dem Namen in der Kontenliste bei 1 024 px noch rund 50 px. Das Mockup zeigte nur 1 280 px. Behoben in GV-05: „Seit" erscheint erst ab 1 200 px |
 | F-GV-24 | Konto-Backups des Demo-Kontos aus der Zeit vor GV-05 bleiben auf der Platte liegen und sind in der Oberfläche nicht erreichbar, weil die Kontoseite die Karte beim Demo-Konto ausblendet. Sie schaden nicht und werden nicht von selbst gelöscht. Wer sie loswerden will, löscht den Kontoordner unter `server/sicherungen/` von Hand |
+| F-GV-25 | Die Tageskachel zeigte einen Fehleinsatz nie, obwohl das Handbuch es beschrieb: `api/day.php` lieferte das Feld nicht, weil es kein `day_col` trug. Behoben in GV-06 |
 
 ## 3. Entscheidungen
 
@@ -425,6 +426,16 @@ Die im Browser gebauten Plaketten der Vorschau beim Import und die Seiten mit se
 
 Firefox und WebKit laufen in GV-15.
 
+### GV-06 (2027-01-01)
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| „Rollt bei" ab 1 280 px leer | Bilderlauf, Suche, drei Zeitraumseiten und Tagesübersicht × 10 Breiten, Chromium | 50 Bilder, Überlauf 0, Konsolenfehler 0; ab 1 280 px rollt nichts. Bei 1 200 px 70 px (Suche) und 30 px (Jahr), bei 1 024 px 206 und 166 |
+| Merkmale, Sortierung, Fähigkeit | Browserskript am Demo-Konto | Suche 106 Zeilen, absteigend Winde und Bergwacht, Winde, Bergwacht, Sekundär, Fehleinsatz, ohne; Bodenansicht 65 Zeilen ohne Winde und Bergwacht; alter Link fällt auf Datum zurück; Tag mit Fehleinsatz zeigt ihn in Tabelle und Kachel |
+| Nachladen, Nachtdienst | `bedienprobe --nur zeitraum`, `--nur nachtdienst` | je 1 von 1 |
+
+Firefox und WebKit laufen in GV-15.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -461,3 +472,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-03 | **Erledigt, ohne Fassung** (kein Code geändert). Der Vertrag ist als Fassung 1.0 neu geschrieben, 1 147 auf 715 Zeilen, Nr. 23 erledigt. **Probleme:** (1) Der alte Text war an mehr Stellen falsch als erwartet (F-GV-19); berichtigt nach dem Code. (2) Drei Abweichungen liegen in den Apps (F-GV-18); als Nr. 600 bis 602 aufgenommen, Ziel „nach v1.0" als Vorschlag. (3) Die Tabelle „Stand der Durchsetzung" durfte nur entfallen, wenn jede Zeile zutrifft. Das tut sie für den Server, nicht für die Apps; an ihrer Stelle stehen in Abschnitt 0 nur diese drei Zeilen |
 | 2027-01-01 | GV-04 | **Erledigt, Web 28.0.1.** Orange und Rot tragen das Warndreieck von selbst, in `ui_plakette()` und neu in `EdHtml.plakette()`, die fünf Nachbauten im Browser ersetzt. **Entscheidungen:** Rot bekommt dasselbe Zeichen wie Orange, weil auch die Fehlermeldung es trägt; ein neues Symbol wäre eine neue Darstellung. Die Ausnahme heißt `schlicht` und gilt für vier benannte Gruppen. „kein Ende" warnt und behält das Zeichen. `.zaehler-orange` bleibt, weil der Zähler dieselben Tonnamen nutzt wie die Plakette. **Probleme:** Mehr falsche Töne als gemeldet (F-GV-21). Die Mockups der Kontenliste zeigen Plaketten noch ohne Zeichen; es gilt Nr. 542, die die Seite NutzerInnen ausdrücklich nennt |
 | 2027-01-01 | GV-05 | **Erledigt, Web 28.1.0.** Spalte „Status" nach Variante B, Worte und Töne einmal in `KONTO_STATUS_ANZEIGE`, auch für die Kontoseite. Das Demo-Konto ist über `edbak_ohne_demo_sql()` aus Zahlen, Mail und Auftrag genommen und wird auch einzeln abgelehnt. **Entscheidungen:** „aktiv" steht als bloßes Wort, damit die Spalte nie leer ist; auf dem Handy entfällt es. Die Kachel „Konten" auf der Seite Konto-Backups heißt „Konten, ohne Demo", solange es ein Demo-Konto gibt. Der Bilderlauf bekommt vier feste Prüfkonten (`pruefkonten.sh`). **Probleme:** F-GV-23, F-GV-24; F-GV-22 behoben |
+| 2027-01-01 | GV-06 | **Erledigt, Web 28.2.0.** Eine Spalte „Merkmale" in Suche, Zeitraum und Tagesübersicht; Tabelle und Kachel lesen dieselbe Liste. Ein Haken im Feldkatalog wird von selbst ein Merkmal. **Entscheidungen:** Der Fehleinsatz steht jetzt auch in der Tagesübersicht; er fehlte dort nur, weil eine eigene Spalte fast immer leer war. Winde und Bergwacht folgen in der Tabelle weiter der Fähigkeit (E-ZE-31). Sortiert wird nach der Reihenfolge Winde, Bergwacht, Sekundär, Fehleinsatz; ein alter Suchlink mit einer der vier Spalten fällt auf das Datum zurück. Zwischen 720 und 1 279 px rollen Suche und Zeitraum weiter, wie in Q-GV-07 genannt. **Probleme:** F-GV-25 |

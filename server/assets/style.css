@@ -2812,10 +2812,6 @@ input[type=checkbox].segment-box{position:absolute;opacity:0;width:0;height:0;mi
   border-bottom:var(--strich-stark) solid var(--linie);
   white-space:nowrap;
 }
-/* Die Hakenspalten tragen zusammengesetzte Wörter („Sekundärtransport") mit
- * weichem Trennzeichen. Sie dürfen umbrechen — sonst wäre die Spalte so
- * breit wie ihr Titel, obwohl in ihr nur ein Haken steht. */
-.tabelle th.haken-spalte{white-space:normal}
 .tabelle td{
   padding:var(--abstand-3) var(--abstand-2);
   border-bottom:var(--strich) solid var(--linie);
@@ -3315,14 +3311,13 @@ pre{overflow-x:auto;background:var(--flaeche-abgesetzt);padding:var(--abstand-3)
  * Der Baustein .tabelle steht in Abschnitt 14; hier kommt dazu, was die
  * EINSATZtabelle braucht: display:table (der Überlauf gehört dem Behälter
  * .tabelle-scroll), Farbstreifen, blauer
- * Sortierpfeil, dunkelblaue Haken, die klickbare Zeile. */
+ * Sortierpfeil, die klickbare Zeile. */
 .tabelle{display:table}
 .tabelle-scroll{overflow-x:auto;position:relative}
 .tabelle th.sortable{cursor:pointer;white-space:nowrap}
 .tabelle th.sortable:hover{color:var(--text-link-hover)}
 .tabelle .arrow{color:var(--text-link);vertical-align:middle}
 .tabelle .arrow .symbol{width:var(--groesse-2);height:var(--groesse-2)}
-.tabelle .tabelle-haken{color:var(--text-titel)}
 .tabelle .streifen{
   display:inline-block;width:var(--abstand-1);height:var(--abstand-5);
   border-radius:var(--radius-rund);vertical-align:middle;
@@ -3357,7 +3352,11 @@ pre{overflow-x:auto;background:var(--flaeche-abgesetzt);padding:var(--abstand-3)
  * `scope="row"`. */
 .tabelle th[scope="row"]{text-align:left;font-weight:700}
 .tabelle td.zahl-spalte{text-align:right}
-.tabelle td.haken-spalte{text-align:center}
+/* Ein Wert, der laenger ist als gedacht (ein Satz im Feld Alter), bricht um,
+ * statt der ganzen Tabelle die Breite zu nehmen. */
+.tabelle td.umbruch-spalte{overflow-wrap:anywhere}
+/* Die Plaketten der Spalte „Merkmale": nebeneinander, wenn Platz ist. */
+.merkmale{display:flex;flex-wrap:wrap;gap:var(--abstand-1)}
 /* Eine Dauer wie „1h 06min" ist EINE Angabe und wird nicht getrennt. */
 .tabelle td.zeit-spalte{white-space:nowrap}
 /* MITTIG — die dritte Zellenausrichtung neben links (Text) und rechts (Zahl).

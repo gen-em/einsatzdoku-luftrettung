@@ -494,24 +494,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-342. **Die Einsatztabellen von Suche und Zeitraum rollen noch am Schreibtisch.** · gehört zu: 13 · Stand: offen · seit 26.09.2026
-     *Aufgenommen 26.09.2026 mit R4-08 (F-R4-30),* gemessen vom Bilderlauf,
-     der rollende Behälter seither nennt (Nr. 297). Die Tabelle in
-     `.tabelle-scroll` rollt auf `suche.php` bei 1440 px noch um 176 px und
-     bei 1600 px um 16, auf `zeitraum.php` bei 1440 px um 136 (Tagesliste)
-     bzw. bei 1200 px um 52 (Monatsliste). Die Kontenliste (bei 1024 px
-     81 px) ist mit Web 24.6 erledigt: Spalte „Öffnen" fort, Titel und
-     Adresse brechen um (Konzept OF, OF-05). Unter 720 px zeigen beide
-     Seiten Karten; betroffen ist genau die Schreibtischbreite.
-     *Weg:* je Seite messen, welche Spalten die Breite treiben, und
-     entscheiden: Spalten erst ab einer Breite zeigen, die Kartenansicht bis
-     zu einer höheren Schwelle, oder umbrechen lassen. Eine Gestaltungsfrage
-     mit Mockup (`CLAUDE.md` 5), keine Korrektur.
-     *Abnahme:* Bilderlauf, Spalte „Rollt bei" für beide Seiten ab
-     1280 px leer.
-
-<!-- -->
-
 343. **`plattform.sh` scheitert an gedrosseltem Docker Hub, obwohl ein Spiegel geht.** · gehört zu: 14 · Stand: offen · seit 26.09.2026
      *Aufgenommen 26.09.2026 mit R4-09 (F-R4-31).* Der erste Lauf von
      `plattform.sh alles` in dieser Sitzung holte `mariadb:10.6` und

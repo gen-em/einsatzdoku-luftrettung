@@ -65,6 +65,8 @@ im selben Paket hier ein, nicht später.
 | `c-fehl` | Breitenklasse der Fehleinsatz-Spalte → `.haken-spalte`. | O3 |
 | `checkcol` | Zentrierung der Hakenspalten → `.haken-spalte`; der Haken selbst ist `edSymbol('haken', 'tabelle-haken')` statt Text-✓. | O3 |
 | `c-dc` | Sammelklasse „Katalogspalte" — ersatzlos: Die Ausrichtung sagt jetzt `haken-spalte` (bzw. nichts für Text), die feldeigene Klasse `c-dc-<spalte>` aus `mission_fields_lib.php` bleibt als Anker des Feldkatalogs bestehen. | O3 |
+| `haken-spalte` | Zentrierung der Hakenspalten in den Einsatztabellen → Plaketten in der Spalte „Merkmale" (`.merkmale`, E-GV-14). | GV-06 |
+| `tabelle-haken` | Haken in den Einsatztabellen → `EdHtml.plakette()` in der Spalte „Merkmale" (E-GV-14). | GV-06 |
 | `pagehead` | Titelzeile der Einsatzansicht (und vormals der Startseite) → Baustein `.titelzeile` mit `.rueckweg`, `.titelzeile-haupt/-text/-unter/-aktionen`. | O4 |
 | `pagehead-text` | Textteil der alten Titelzeile → `.titelzeile-text`. | O4 |
 | `pagehead-actions` | Knopfbereich der alten Titelzeile → `.titelzeile-aktionen` (Primärknopf „Bearbeiten" + Aktionsblatt). | O4 |

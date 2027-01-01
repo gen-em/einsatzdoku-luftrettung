@@ -1,12 +1,11 @@
 # Klickprobe — Bericht
 
 Lauf gegen `https://127.0.0.1:8443` — 1280 px als Zeigergerät (Sollhöhe 36 px).
-**2 von 2 Wegen erfüllt**, 0 verfehlt.
+**1 von 1 Wegen erfüllt**, 0 verfehlt.
 
 | Weg | Paket | Prüfpunkt | Breite | Soll | Ist | |
 |---|---|---|--:|---|---|---|
-| `ap4a-kurzname-im-band` | AP4a | M-S9-08 V2 | 1280 px (36) | je Breite: <1024 alle · 1024–1199 nur der Kurzname (4 px) · ≥1200 alle (12 px); die freie Breite wird gemeldet, nicht verlangt | **21 von 21 Nebentexten sichtbar, davon 4 von 4 mit Kurznamen („BW Hoch", „BW-NA", „VEF", „BW-NA"), Datum 109 px, frei 55 px für 55 nötige (0 Ellipsen), 0 Kurznamen an einem mehrfachen Tag, Einrückung 12px** | erfüllt |
-| `ap4a-typ-beim-zusammenfuehren` | AP4a | M-S9-09 Vc | 1280 px (36) | Zeile „Typ" nennt BEIDE Typen und die Kleinzeile · Zusatz der Quelle nennt „Bergwacht" und „BW Hoch" | **Zeile „Typ" = „Standard oder Bergwacht" (Kleinzeile: „Folgt dem Rettungsmittel, das du unten wählst."), Zeile „Art" = „luftgebunden", 4 Wahlzeilen, 1 nennen den Typ, 1 den Kurznamen** | erfüllt |
+| `nachtdienst-sortierung-beginn` | R4-16 | Nr. 275 | 1280 px (36) | Am Nachtdienst sortiert „Beginn" chronologisch: aufsteigend in der Folge von start_sort (die Abendeinsätze vor denen nach Mitternacht), absteigend umgekehrt — nicht nach der Uhrzeit als Zeichenkette | **aufsteigend 19:09 · 22:20 · 00:20 · 01:40; absteigend 01:40 · 00:20 · 22:20 · 19:09; start_sort in day/range/suche: 4/4/4 Einsätze, gleich, zwei Ortsdaten** | erfüllt |
 
 ## Grenzen dieses Laufs
 
