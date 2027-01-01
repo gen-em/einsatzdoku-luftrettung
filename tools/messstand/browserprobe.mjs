@@ -582,10 +582,14 @@ messungen.push(suche);
  * zeichnet in Stuecken: Sie ist dadurch eher zu sehen (Median 3,7 statt 5,8
  * s), aber rund 0,7 s spaeter fertig. */
 await seite.goto(`${basis}/index.php`, { waitUntil: 'domcontentloaded', timeout: 180000 });
-const zeitraumZiel = await seite.locator('aside a[href*="?d="]').first()
-                                .getAttribute('href').catch(() => null);
-const zeitraumJahr = (zeitraumZiel && /d=(\d{4})-/.exec(zeitraumZiel)?.[1])
-  || String(new Date().getUTCFullYear());
+/* Aus den Jahreslinks der Seitenleiste (`zeitraum.php?y=…`), nicht aus den
+ * Tageslinks: `?d=` traegt eine Kennung, kein Datum. OHNE JAHR BRICHT DIE
+ * PROBE AB: Das Jahr der Uhr als Ersatz ist im Januar leer. */
+const zeitraumJahre = (await seite.locator('a.akkordeon-uebersicht[href*="y="]')
+    .evaluateAll((l) => l.map((a) => /[?&]y=(\d{4})/.exec(a.getAttribute('href'))?.[1])))
+  .filter(Boolean).sort();
+if (!zeitraumJahre.length) { throw new Error('Kein Jahreslink in der Seitenleiste — das Messjahr ist unbekannt'); }
+const zeitraumJahr = zeitraumJahre[zeitraumJahre.length - 1];
 /* EINE FUNKTION FUER JAHR UND MONAT — derselbe Weg, dieselben
  * zwei Zahlen (sichtbar, fertig); der Monat kommt in den Messungen der
  * Geraetehuellen dazu. */

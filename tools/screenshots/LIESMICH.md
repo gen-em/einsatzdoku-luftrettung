@@ -29,14 +29,11 @@ Wartungsseiten `--jobs-token`. **Ohne Token bricht der Lauf ab.**
 
 ## Erwartete Zahl
 
-Voller Lauf: **860 Einzelbilder, 86 Kontaktbögen, Überlauf 0, Knöpfe
-falscher Höhe 0, 208 Karten / 0 außerhalb, 80 Bilder mit rollendem Behälter**, 1 474 s (04.10.2026, Prüfstand zu SR-04; am 28.09.2026 205 Karten, 66 rollend — die neue Seite rollt nicht; seit R4-08 zehn Breiten, sechs Seiten für Admin und Support). `kontrast.py` **58 Paare je Modus (hell und dunkel), 0 verfehlt, 36 abgeleitet, 0 ohne Eintrag** (07.11.2026, Schritt 26: Paare nach Rollen statt Farben, zwei Modi; bis dahin 36 Paare nur hell). Seitenregeln: **0 Befunde**, die Zahl der Ausnahmen sinkt je Paket von OF bis auf 0 (OF-09). Dunkler Lauf: **258 Bilder, 49 055 Texte, 0 unter dem Sollwert, 1 254 nicht entscheidbar** (01.01.2027; Text über einem Bild oder Verlauf). Selbstproben:
-`aufnehmen.mjs` **33 von 33** (08.11.2026, Nr. 530: Fälle 25 bis 33 an einer nachgebauten Seite im Browser — seither braucht die Selbstprobe Chromium), davor **24 von 24** (21.10.2026, Nr. 393: Fälle 18 bis 24 für den abgebrochenen Abruf in WebKit; hier stand bis dahin 15, seit Konzept DM waren es 17), `vergleichen.py` **14 von 14**, `kontrast.py` **4 von 4**.
+Voller Lauf: **870 Einzelbilder, 87 Kontaktbögen, Überlauf 0, Knöpfe falscher Höhe 0, Karten außerhalb 0**, Seitenregeln **0 Befunde**. Rollende Behälter nennt der Bericht.
+Dunkler Lauf: **258 Bilder, 49 055 Texte, 0 unter dem Sollwert, 1 254 nicht entscheidbar** (Text über einem Bild oder Verlauf). `kontrast.py` **58 Paare je Modus, 0 verfehlt, 0 ohne Eintrag**.
+Selbstproben: `aufnehmen.mjs` **33 von 33** (braucht Chromium), `vergleichen.py` **14 von 14**, `kontrast.py` **4 von 4**.
 
 ## Was es nicht kann
 
-Es bedient nichts (dafür `tools/bedienprobe/`), sieht nur die Bedienzustände
-aus `seiten.json`, und ein Bild sagt nicht, ob es **richtig** ist. **Jeder
-Lauf löscht den vorigen** — wer vergleichen will, sichert `ausgabe/` vor der
-Änderung weg. Über eine Versionsstufe hinweg wird der Bildvergleich nie
-null (die Fassung steht in jeder Fußzeile); dann gilt `--nur-text`.
+Es bedient nichts (dafür `tools/bedienprobe/`), sieht nur die Bedienzustände aus `seiten.json`, und ein Bild sagt nicht, ob es **richtig** ist.
+**Jeder Lauf löscht den vorigen**; wer vergleichen will, sichert `ausgabe/` vorher. Über eine Fassung hinweg gilt `--nur-text`, denn sie steht in jeder Fußzeile.
