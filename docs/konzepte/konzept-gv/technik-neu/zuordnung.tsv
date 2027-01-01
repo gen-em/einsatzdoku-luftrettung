@@ -2,3 +2,18 @@
 2	verzeichnis	gekürzt: Dateibeschreibungen stehen im Kopf jeder Datei, Werkzeuge in ihrer LIESMICH
 2.1	werkzeuge	gestrichen: Motoren und Zahlen stehen in Pruefablauf 1 und 6, tools/motor.mjs und tools/pruefstand/motoren.md
 3	datenmodell	gekürzt: Spaltengeschichte weg, gefallene Tabellen weg
+4	schluessel	verteilt auf schluessel, anteil, entsperren, kdf, passwortvergabe, adresswechsel, besatzung, umhaengen, auswertung, geruest, karten, ortsfeld, konto-backup; Werdegang gestrichen
+4.1	antwortzeit	gekürzt
+4.2	mail	gekürzt: Werdegang, Zahlen des Katalogs und Probennachweise gestrichen
+4.3	geraeteangaben	gekürzt
+4.4	geraetegrenze	gekürzt; Sitzung, JSON-Kopf und Prüfsumme nach sitzung, json-eingang
+4.5	json-eingang	gekürzt; Sitzungsende nach sitzung, Kennungen stehen in JSON-Vertrag 8
+4.6	spuren	gekürzt: SPUR1, Zeilen und Blob gestrichen (gibt es nicht mehr), Messreihen gestrichen
+4.7	jobs	gekürzt: Werdegang der Tabelle, Messreihen, Nachlöse-Job nach geraeteangaben; Katalog und Schrittnamen unverändert
+4.8	gpx	gekürzt: Umzug vom Server gestrichen
+4.9	ziele	gekürzt; Serverschlüssel und Wechsel nach serverschluessel
+4.10	komplett	gekürzt: Messreihen, Format steht in Backup-Format
+4.11	schneiden	gekürzt: Weg bis Web 22.1 und Nachweise gestrichen
+4.12	gpx	gekürzt
+4.13	apk	gekürzt; Auslieferung nach app-auslieferung, Sperren nach htaccess
+4.14	katalog	übernommen, Werdegang gestrichen
