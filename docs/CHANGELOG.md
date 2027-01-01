@@ -29,6 +29,13 @@ Schritt 13 (GV), Paket GV-11.
   Stelle statt des Anfangs. Die Messwerte der Uhrentasten liegen jetzt beim
   Werkzeug, das sie misst.
 
+### Neu
+
+- **Anleitung zum Selbsthosting** (`docs/Installation.md`). Wer eine eigene
+  Anlage aufsetzen wollte, musste sich den Weg aus dem Technikdokument und
+  dem Bauskript der App zusammensuchen. Jetzt steht er an einer Stelle, vom
+  Hochladen bis zur eigenen App, auch für nginx.
+
 ## [Web 28.4.0] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-10.

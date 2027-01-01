@@ -50,6 +50,7 @@ Diese fünf Punkte sind kein Nachklapp, sondern Teil der Änderung:
    nach.
 3. **Dokumentation nachziehen** — `docs/Handbuch.md` (Bedienung),
    `docs/Betreiberhandbuch.md` (Verwaltung, Betrieb, Notfälle),
+   `docs/Installation.md` (Anlage aufsetzen, eigene App, eigene Kette),
    `docs/Technik.md` (Architektur, Verzeichnisstruktur, Runbook), bei
    Schnittstellenänderungen `docs/JSON-Vertrag.md`, `docs/Export-Format.md`,
    `docs/Backup-Format.md`. **Entfernte Funktionen werden ausgetragen**, nicht

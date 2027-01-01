@@ -58,6 +58,7 @@ wird nur der Weg hinein.
 | Dokument | Inhalt |
 |---|---|
 | [`docs/Handbuch.md`](docs/Handbuch.md) | Vorstellung und Bedienung aller Funktionen (Uhr + Web) |
+| [`docs/Installation.md`](docs/Installation.md) | eine eigene Anlage aufsetzen und aktualisieren, Uhr und App dazu, eigene Auslieferung |
 | [`docs/Betreiberhandbuch.md`](docs/Betreiberhandbuch.md) | Verwaltung und Betrieb einer Installation: Konten, Backups, Updates, Notfälle |
 | [`docs/Technik.md`](docs/Technik.md) | Architektur, Datenmodell, Abläufe, Build, Deployment |
 | [`docs/Technik-Gliederung-alt-neu.md`](docs/Technik-Gliederung-alt-neu.md) | eingefroren: die Abschnittsnummern von `Technik.md` bis R17-27 und ihre neuen — für Kommentare, Konzepte und Changelog |
@@ -83,9 +84,9 @@ wird nur der Weg hinein.
 
 ## Schnellstart
 
-**Server:** `server/` auf den Webspace, leere MySQL-DB bereitstellen,
-`index.php` aufrufen → der Installer führt durch die Einrichtung
-(Details: Technik-Doku, Abschnitt Betrieb).
+**Server:** PHP ab 8.2 und eine leere MySQL- oder MariaDB-Datenbank bereitstellen, den
+Inhalt von `server/` hochladen, `install.php` aufrufen. Schritt für Schritt, samt eigener
+App und Auslieferung über GitHub: [`docs/Installation.md`](docs/Installation.md).
 
 **Uhr (Garmin, Connect IQ):** `watch/` mit VS Code + Monkey-C-Erweiterung +
 Connect-IQ-SDK bauen (Ziele `fenix6pro`, `fr945`, `venu3s`; vorher die
@@ -104,4 +105,4 @@ Wartungsmodus an und sagt es.
 
 **Selbst hosten geht ohne das alles:** Dateien hochladen, `update.php`
 aufrufen — fertig. Die Kette ist der bequeme Weg des Projekts, nicht die
-Voraussetzung (Details: Technik-Doku, Abschnitt 12).
+Voraussetzung.

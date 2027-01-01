@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-12 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1) |
+| In Arbeit | GV-13 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -103,6 +103,7 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-28 | Die Wortliste aus Nr. 409 kannte nur eine Schreibweise. Rund 270 weitere Sätze („SEIT WEB …", „nicht mehr", „seit jeher") und rund 130 kurze Kennungen wie „(E8)" oder „(S9/AP6)" fielen erst mit einer zweiten, weiteren Suche auf. Behoben in GV-09 |
 | F-GV-29 | Das „?" der Betriebsseiten, die im Wartungsmodus offen sind, führte in der Wartung auf eine 503: `hilfe.php` steht nicht in `WARTUNG_AUSNAHMEN`. Genau dann liest man die Anleitung zum Update. Behoben in GV-10 |
 | F-GV-30 | Das alte Handbuch beschrieb eine zehnte Phase „Beendigung", eine Seite „Einsatzübersicht Zeiten" und das Einrichten der Uhr ohne Kopplung. Keines davon gibt es im Code: Es sind neun Phasen, der Abschluss ist eine bestätigte Aktion, und die Uhr kennt nur die Kopplung. Gefunden beim Neuschreiben am Quelltext (GV-11) |
+| F-GV-31 | Die Kette kennt das App-Zertifikat an zwei Stellen: als Variable `APK_ZERTIFIKAT_SHA256` und mit Anfang und Ende fest in `tools/kette/appbau.sh`. Wer selbst hostet, muss beide ändern. Ebenso setzt der Bau der Kette keine eigene Serveradresse. Beides steht so in `docs/Installation.md` 7; geändert wird es nicht, weil die Doppelung ein vertauschtes Zertifikat fangen soll (GV-12) |
 
 ## 3. Entscheidungen
 
@@ -509,6 +510,21 @@ Nicht geprüft: die Uhr am Gerät, weil sich nur Kommentare und Nummer ändern.
 | Texte und Riegel | `textprobe`, `dokumente`, `handbuch`, `bestand`, `linkprobe`, `vollstaendigkeit`, `csp`, `zaehlen`, `decken`, 16 Selbstproben | 0 Befunde, 144 Ausnahmen, alle gegriffen |
 | Umfang | `wc -l` | 1 136 Zeilen, Grenze 1 500 |
 
+### GV-12 (2027-01-01)
+
+Gegangen wurde nur nach dem Text, mit einem frischen Auszug des Zweigs und einer leeren Datenbank.
+
+| Prüfung | Mittel | Ergebnis |
+|---|---|---|
+| Hochladen, Einrichter, Passwort, erste Anmeldung | Apache 2.4 mit PHP-FPM 8.3, MariaDB 10.11, Chromium | eingerichtet im ersten Anlauf, Anmeldung führt zur Pflicht des Zweitfaktors |
+| Sperren der `.htaccess` | 15 Abrufe an Apache | 12 gesperrte Adressen mit 403 oder 404, drei Seiten mit 200 |
+| nginx-Vorlage des Dokuments | dieselbe Anlage, Vorlage wörtlich übernommen bis auf Adresse und Pfade | dieselben Abrufe, 0 Abweichung bei den Sperren; Manifest mit richtigem Dateityp |
+| Aktualisieren mit dem rsync-Befehl | Anlage mit Altdatei, App und Sicherung | Altdatei weg; `config.php`, `apk/`, `sicherungen/`, `install.lock` unverändert; `install.php` kam nicht zurück; `update.php` und `jobs.php` laufen |
+| Eigene Android-App | Wegwerfschlüssel, `assembleRelease` mit eigener Adresse | zwei APKs, mit diesem Schlüssel signiert, Adresse im Programm enthalten |
+| Umfang und Riegel | `wc -l`, `textprobe`, `dokumente`, `anker`, `handbuch`, `bestand` | 281 Zeilen, Grenze 400; 0 Befunde |
+
+Nicht geprüft: Abschnitt 7 (eigene Kette) an einem fremden Repositorium; die Werte sind gegen die Arbeitsläufe abgeglichen.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -551,3 +567,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-09 | **Erledigt, Web 28.3.1, Android 0.27.2, Uhr 6.0.3.** Kommentare, Meldungen, Fassungsgeschichten; die Regel steht in `CLAUDE.md` 2. Auch F-GV-20 ist behoben. **Entscheidungen:** Die Zählung (`tools/zaehlung`) verliert die Spalte „Paket", ihre Begründungen stehen in der Gegenwart. `dokumente.py` liest `version.php` jetzt mit. **Probleme:** (1) Statt der geschätzten 500 waren es rund 1 500 Sätze (F-GV-28). (2) Beim Streichen verschwanden in zwei Python-Dateien schließende Anführungszeichen; der Codevergleich fand beide. (3) Kennungen in `HuelleVektor2.mc` sind über `referenz.py` geändert, die Vektoren blieben gleich |
 | 2027-01-01 | GV-10 | **Erledigt, Web 28.4.0.** `docs/Betreiberhandbuch.md` mit eigener Seite, zwölf Notfälle, Vorlage der Betriebsakte. Kapitel 11 und 12 des Handbuchs und die Betriebsteile des Runbooks sind entfallen; `Technik.md` 13 behält, was zu Entwicklung und Kette gehört. **Entscheidungen:** E-GV-17. Querverweise stehen in der Schreibweise von GitHub, die Anwendung rechnet sie um, damit sie an beiden Orten tragen. Die Textbausteine sind übernommen, nur „GPS-Spur" heißt wie in der Oberfläche „GPS-Daten". **Probleme:** (1) Die Adresse des Schlüsselblatts zeigt in ein anderes Dokument; eine Zusatzmarke führt von selbst weiter, ohne JavaScript steht dort ein Satz mit Link. (2) Der Ankerprüfer kannte nur Verweise aus `server/`; er misst jetzt auch die Querverweise der Dokumente und die Sollliste der Blätter. (3) Das Handbuch überspringt bis GV-11 die Kapitelnummer 12 |
 | 2027-01-01 | GV-11 | **Erledigt, Web 28.4.1.** Handbuch neu: 1 136 statt 4 587 Zeilen, je Aufgabe höchstens fünf Schritte, Nachschlageteil am Ende. Zuordnung alt zu neu und Streichliste in `konzept-gv/GV-11-streichliste.md`. Sechs Seiten bekamen eine eigene Hilfe-Marke. **Entscheidungen:** Nicht jede Aufgabe hat ein Bild, nur die, bei denen eines hilft; 24 unbenutzte Bilder sind gelöscht, die Erzeuger entsprechend gekürzt. `Geraete-Eingabe.md` ging nur mit der Bedienung ins Handbuch; die Messwerte sind Grundlage des Uhr-Codes und liegen jetzt als `tools/uhr-pruefstand/geraete.md` beim Messwerkzeug. Kapitel haben keine Nummern mehr, Verweise nennen den Abschnitt. **Probleme:** (1) Das alte Handbuch beschrieb Dinge, die es nicht gibt (F-GV-30). (2) Auf schon gedruckten Blättern stehen Adressen mit Kapitelnummer; Zusatzmarken halten sie am Leben |
+| 2027-01-01 | GV-12 | **Erledigt, nur Dokument.** `docs/Installation.md` mit 281 Zeilen; README, Betreiberhandbuch und `CLAUDE.md` verweisen darauf. Die Probe lief unter Apache und nginx statt unter dem Server der Arbeitsumgebung, weil nur sie die Sperren zeigen. **Entscheidungen:** Für die Garmin-Uhr genügt die Adresse in Garmin Connect, ein eigener Bau ist die Ausnahme. **Probleme:** (1) Die Regeln für nginx standen nirgends; sie sind aus der `.htaccess` übersetzt und gemessen. (2) Die Kette weist fremde App-Zertifikate ab (F-GV-31) |

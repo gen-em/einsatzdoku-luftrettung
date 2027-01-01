@@ -10,7 +10,8 @@ Für alle, die eine Installation von Gen-EM NAdoku verwalten oder betreiben: **S
   nichts über eine bestimmte Anlage. Solche Angaben gehören in deine
   [Betriebsakte](#vorlage-für-die-betriebsakte).
 
-Wie man eine Anlage aufsetzt und wie sie innen gebaut ist, steht in `docs/Technik.md`.
+Wie man eine Anlage aufsetzt, steht im Repositorium in `docs/Installation.md`, wie sie innen gebaut ist, in
+`docs/Technik.md`.
 
 ## Nach der Einrichtung
 
@@ -495,7 +496,7 @@ aufzuheben ist. Nach 30 Tagen löscht der Aufräumjob sie. In ein Komplett-Backu
 1. **Vorher sichern:** Betrieb → Komplett-Backup, „Jetzt sichern". Es soll den Stand vor dem Update festhalten.
 2. **„Wartungsmodus einschalten".** Alle sehen die Wartungsseite; Uhr und Handy behalten ihre Daten und liefern nach.
 3. **Dateien einspielen:** mit der Auslieferungskette durch Tag und Freigabe, ohne sie `server/` per FTPS, SFTP oder
-   rsync hochladen.
+   rsync hochladen. Was dabei nicht gelöscht werden darf, steht in `docs/Installation.md`, Abschnitt 3.
 4. **Betrieb → Updates neu laden** und **„Ausstehende ausführen"**. Danach muss „Alles aktuell" dastehen.
 5. **Die Startseite in einem zweiten Reiter aufrufen:** Es muss die Wartungsseite kommen. Kommt die normale Seite,
    stand der Wartungsmodus nicht.

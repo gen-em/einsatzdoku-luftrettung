@@ -130,6 +130,13 @@
       "begruendung": "Erklaert, wie die Artzeichen aussehen. Beide Arten stehen gleichrangig in derselben Zeile (E-P2-14); das Wort bezeichnet die Zeichnung, nicht den Einsatz."
     },
     {
+      "id": "installation-garmin",
+      "datei": "docs/Installation.md",
+      "zeile": "Garmin|Connect.IQ",
+      "klasse": "F",
+      "begruendung": "Der Abschnitt gilt nur der Garmin-Uhr; Store und Begleit-App heißen so."
+    },
+    {
       "id": "technik-uhrkapitel",
       "datei": "docs/Technik.md",
       "abschnitt": "^## 5\\. Uhr-App",
