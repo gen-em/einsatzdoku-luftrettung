@@ -622,7 +622,8 @@ Daten erst nach Server-Bestätigung.
 │   │                      je Subset latin und latin-ext (@fontsource, OFL-1.1)
 │   │   └── images/        Produktmarke NAdoku als SVG (farbig, farbig-negativ, weiss) je
 │   │       │                Hubschrauber und NEF, aus dem Branding-Repo (seit Schritt 26);
-│   │       │                Favicons aus dem Set des Repos, 500-px-PNG daraus (tools/erzeugen/ (logos))
+│   │       │                Favicons, Startbildschirm-Symbole und je Zeichen ein Manifest
+│   │       │                aus dem Set des Repos, 500-px-PNG (tools/erzeugen/ (logos))
 │   │       └── symbole/    je Zeichen eine SVG-Datei (Tabler Icons, MIT;
 │   │                       ein eigener Entwurf), 24 x 24, currentColor, Anker
 │   │                       <g id="i">; dazu LICENSE-tabler-icons.txt und
@@ -1981,7 +1982,13 @@ Umstellung und ein Deploy, bei dem die Zustandsdatei auf dem Server fehlt.
 
 `favicon_tags()`
 erzeugt zentral die Symbol-Verweise (PNG mit Version, ICO im Wurzelverzeichnis,
-apple-touch-icon), wurzelbezogen über `SCRIPT_NAME`. `logo_src()` liefert das
+apple-touch-icon) und den Verweis auf das Web-App-Manifest, wurzelbezogen über
+`SCRIPT_NAME`. Das Manifest gibt es je Zeichen einmal; `logo_stamm()` wählt
+auch hier, ohne Anmeldung gilt der Standard der Installation. Beide haben
+dieselbe Startadresse und damit dieselbe Kennung, eine installierte App bleibt
+beim Zeichenwechsel also eine. **Einen Service Worker gibt es nicht**: Die
+Anwendung arbeitet nur mit Netz, und ein Zwischenspeicher hielte alte Skripte
+und geschützte Seiten fest. `logo_src()` liefert das
 Login-/Einrichtungslogo und prüft dabei, ob die in der Konfiguration angegebene
 Datei existiert, sonst die mitgelieferte SVG-Bildmarke.
 
@@ -11845,7 +11852,7 @@ API-Antwort die Kopfzeilen — gleich auf welchem Webserver.
     script-src 'self' 'nonce-<16 Zufallsbytes je Anfrage>';
     style-src 'self'; style-src-attr 'unsafe-inline';
     img-src 'self' data: <vier Kacheldomains>;
-    font-src 'self'; connect-src 'self' <Geocoder, wenn eingeschaltet>;
+    font-src 'self'; manifest-src 'self'; connect-src 'self' <Geocoder, wenn eingeschaltet>;
     worker-src 'self' blob:;
     frame-ancestors 'none'; base-uri 'none'; form-action 'self';
     object-src 'none';

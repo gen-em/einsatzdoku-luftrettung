@@ -9059,4 +9059,8 @@ declare(strict_types=1);
  *   E-GV-14; Nr. 342). Die drei Einsatztabellen zeigen Winde, Bergwacht,
  *   Sekundaer und Fehleinsatz als Plaketten in einer Spalte „Merkmale" und
  *   rollen ab 1280 px nicht mehr. NEBEN; KEIN SCHEMA. */
-const WEB_VERSION = '28.2.0';
+/* 28.3.0 LEGT „NADOKU WEB" AUF DEN STARTBILDSCHIRM (Schritt 13, Konzept GV,
+ *   GV-07, E-GV-05, -12). Je Zeichen ein Web-App-Manifest mit Symbolen aus dem
+ *   Branding-Repo, `manifest-src 'self'` in der CSP, kein Service Worker.
+ *   NEBEN; KEIN SCHEMA. */
+const WEB_VERSION = '28.3.0';

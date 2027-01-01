@@ -253,7 +253,8 @@ function ui_favicon(): string
     return '<link rel="icon" type="image/svg+xml" href="assets/images/favicon-nadoku-hubschrauber.svg">' . "\n"
          . '<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-nadoku-hubschrauber-32.png">' . "\n"
          . '<link rel="icon" href="favicon.ico">'
-         . '<link rel="apple-touch-icon" href="assets/images/apple-touch-nadoku-hubschrauber.png">';
+         . '<link rel="apple-touch-icon" href="assets/images/apple-touch-nadoku-hubschrauber.png">' . "\n"
+         . '<link rel="manifest" href="assets/images/nadoku-hubschrauber.webmanifest">';
 }
 
 /**

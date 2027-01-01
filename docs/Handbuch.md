@@ -794,6 +794,23 @@ darüber. Hat die **Installation** die Adresssuche abgeschaltet, steht der
 Schalter ausgegraut da und sagt es — dann ändert er nichts, und wer ihn
 braucht, wendet sich an die BetreiberIn.
 
+### 3.1g NAdoku Web auf den Startbildschirm legen
+
+Die Webseite lässt sich wie eine App ablegen. Sie heißt dort **„NAdoku Web"**,
+öffnet sich ohne Adressleiste und beginnt auf der Startseite.
+
+- **Android (Chrome):** Menü mit den drei Punkten → **„Zum Startbildschirm
+  hinzufügen"** → **„Installieren"**.
+- **iPhone und iPad (Safari):** Teilen → **„Zum Home-Bildschirm"**. Dort
+  meldest du dich einmal neu an, weil sie getrennt vom Browser läuft.
+- **Rechner (Chrome, Edge):** das Installationszeichen rechts in der
+  Adresszeile.
+
+Das Symbol folgt dem Zeichen, das du im Profil gewählt hast; wechselst du es
+später, zieht das Gerät manchmal erst nach erneutem Ablegen nach. **Es ist
+dieselbe Webseite**: Ohne Netz zeigt sie nichts, und im Dienst erfassen die
+Uhr und die Handy-App „NAdoku", nicht sie.
+
 ### 3.1d Selbst ein Konto anlegen (seit Web 20.22.0)
 
 **Ob das geht, entscheidet die BetreiberIn.** Drei Betriebsarten:

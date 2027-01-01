@@ -120,6 +120,12 @@ RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
   Require all denied
 </FilesMatch>
 
+# Das Web-App-Manifest mit seinem eigenen Typ; viele Hoster kennen die Endung
+# nicht. `AddType` braucht dieselbe Freigabe (FileInfo) wie mod_rewrite oben.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 # Security-Header -- NUR FUER DAS, WAS NICHT DURCH PHP LAEUFT.
 #
 # `kopfzeilen_lib.php` setzt die Kopfzeilen selbst, und zwar auf JEDEM

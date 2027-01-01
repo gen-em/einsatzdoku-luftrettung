@@ -14,6 +14,18 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.3.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-07.
+
+### Neu
+
+- **Web — NAdoku lässt sich auf den Startbildschirm legen.** Dort heißt es
+  „NAdoku Web", damit es nicht mit der Handy-App verwechselt wird, und öffnet
+  sich ohne Adressleiste. Das Symbol folgt dem gewählten Zeichen. Ohne Netz
+  geht es weiterhin nicht, denn ein Zwischenspeicher hielte geschützte Seiten
+  auf dem Gerät fest.
+
 ## [Web 28.2.0] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-06.

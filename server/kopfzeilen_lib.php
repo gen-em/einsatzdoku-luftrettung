@@ -320,6 +320,7 @@ function kopf_csp(bool $mitNonce = true): string
         "style-src-attr 'unsafe-inline'",
         'img-src ' . implode(' ', array_merge(["'self'", 'data:'], KOPF_KACHELN)),
         "font-src 'self'",
+        "manifest-src 'self'",   // NAdoku Web auf dem Startbildschirm
         'connect-src ' . implode(' ', $verbinde),
         "worker-src 'self' blob:",
         "base-uri 'none'",

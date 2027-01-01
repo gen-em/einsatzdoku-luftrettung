@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-07 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0) |
+| In Arbeit | GV-08 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -436,6 +436,16 @@ Firefox und WebKit laufen in GV-15.
 
 Firefox und WebKit laufen in GV-15.
 
+### GV-07 (2027-01-01)
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Chromium bietet beide Manifeste zur Installation an | `csp-browser`, unter scharfer CSP, `Page.getAppManifest` und `Page.getInstallabilityErrors` | beide gelesen, 0 Fehler, 0 Hinderungsgründe; 40 von 40 Erwartungen |
+| Gegenprobe ohne `manifest-src` | dasselbe | 3 Fehlschläge, beide Manifeste nicht geladen |
+| Kein neuer CSP-Verstoß | dasselbe | 4 Meldungen, alle vier absichtlich ausgelöst |
+
+Nicht geprüft: Ablegen auf echten Geräten und der Dateityp auf dem Apache der Anlagen (P-GV-09).
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -473,3 +483,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-04 | **Erledigt, Web 28.0.1.** Orange und Rot tragen das Warndreieck von selbst, in `ui_plakette()` und neu in `EdHtml.plakette()`, die fünf Nachbauten im Browser ersetzt. **Entscheidungen:** Rot bekommt dasselbe Zeichen wie Orange, weil auch die Fehlermeldung es trägt; ein neues Symbol wäre eine neue Darstellung. Die Ausnahme heißt `schlicht` und gilt für vier benannte Gruppen. „kein Ende" warnt und behält das Zeichen. `.zaehler-orange` bleibt, weil der Zähler dieselben Tonnamen nutzt wie die Plakette. **Probleme:** Mehr falsche Töne als gemeldet (F-GV-21). Die Mockups der Kontenliste zeigen Plaketten noch ohne Zeichen; es gilt Nr. 542, die die Seite NutzerInnen ausdrücklich nennt |
 | 2027-01-01 | GV-05 | **Erledigt, Web 28.1.0.** Spalte „Status" nach Variante B, Worte und Töne einmal in `KONTO_STATUS_ANZEIGE`, auch für die Kontoseite. Das Demo-Konto ist über `edbak_ohne_demo_sql()` aus Zahlen, Mail und Auftrag genommen und wird auch einzeln abgelehnt. **Entscheidungen:** „aktiv" steht als bloßes Wort, damit die Spalte nie leer ist; auf dem Handy entfällt es. Die Kachel „Konten" auf der Seite Konto-Backups heißt „Konten, ohne Demo", solange es ein Demo-Konto gibt. Der Bilderlauf bekommt vier feste Prüfkonten (`pruefkonten.sh`). **Probleme:** F-GV-23, F-GV-24; F-GV-22 behoben |
 | 2027-01-01 | GV-06 | **Erledigt, Web 28.2.0.** Eine Spalte „Merkmale" in Suche, Zeitraum und Tagesübersicht; Tabelle und Kachel lesen dieselbe Liste. Ein Haken im Feldkatalog wird von selbst ein Merkmal. **Entscheidungen:** Der Fehleinsatz steht jetzt auch in der Tagesübersicht; er fehlte dort nur, weil eine eigene Spalte fast immer leer war. Winde und Bergwacht folgen in der Tabelle weiter der Fähigkeit (E-ZE-31). Sortiert wird nach der Reihenfolge Winde, Bergwacht, Sekundär, Fehleinsatz; ein alter Suchlink mit einer der vier Spalten fällt auf das Datum zurück. Zwischen 720 und 1 279 px rollen Suche und Zeitraum weiter, wie in Q-GV-07 genannt. **Probleme:** F-GV-25 |
+| 2027-01-01 | GV-07 | **Erledigt, Web 28.3.0.** `logos.mjs` holt die Symbole und schreibt beide Manifeste; Farben aus dem Branding-Repo (`238e561`), Name, Start und Pfade aus der Anwendung. **Entscheidungen:** Beide Manifeste haben dieselbe Startadresse, damit ein Zeichenwechsel keine zweite App ergibt. Ohne Anmeldung gilt der Standard der Installation, ab Werk der Hubschrauber, wie beim Browser-Symbol. `.htaccess` nennt den Dateityp, weil viele Hoster die Endung nicht kennen. **Probleme:** Die Probe zuerst gegen die meldende CSP gefahren belegte nichts, das Manifest lädt dort auch ohne Freigabe; sie misst jetzt unter scharfer CSP |

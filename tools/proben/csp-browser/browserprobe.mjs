@@ -95,6 +95,8 @@ ok('Kein HSTS ueber Klartext-HTTP hinter dem TLS-Weiterleiter',
    !('strict-transport-security' in kopf),
    'socat reicht plain an PHP weiter — $_SERVER[HTTPS] ist leer, also richtig');
 
+ok("manifest-src 'self'", csp.includes("manifest-src 'self'"));
+
 /* Nonce je Anfrage verschieden? */
 const a2 = await seite.goto(`${BASIS}/login.php`, { waitUntil: 'domcontentloaded' });
 const csp2 = a2.headers()['content-security-policy-report-only'] || '';
@@ -230,6 +232,30 @@ const h2 = r2.headers();
 ok('Scharf: Kopfzeile heisst jetzt Content-Security-Policy',
    'content-security-policy' in h2 && !('content-security-policy-report-only' in h2));
 ok('Scharf: frame-ancestors none', (h2['content-security-policy'] || '').includes("frame-ancestors 'none'"));
+
+/* ---- Das Web-App-Manifest, unter SCHARFER Richtlinie  ---------------------------
+ * Ohne `manifest-src` faellt es auf `default-src 'none'` zurueck, und der
+ * Browser bietet die Installation still nicht an. Ob er sie anbietet, sagt nur
+ * Chromium (CDP); beide Zeichen werden gefragt, das zweite ueber denselben
+ * Verweis. „in-incognito" meldet jeder Kontext eines Pruefbrowsers. */
+if (MOTOR === 'chromium') {
+  const cdp = await kontext.newCDPSession(seite);
+  for (const stamm of ['nadoku-hubschrauber', 'nadoku-nef']) {
+    await seite.evaluate((s) => {
+      const l = document.querySelector('link[rel=manifest]');
+      l.href = l.href.replace(/nadoku-[a-z]+\.webmanifest/, s + '.webmanifest');
+    }, stamm);
+    const m = await cdp.send('Page.getAppManifest');
+    const i = await cdp.send('Page.getInstallabilityErrors');
+    const grund = i.installabilityErrors.map(x => x.errorId).filter(x => x !== 'in-incognito');
+    const name = m.data ? JSON.parse(m.data).name : '(nicht geladen)';
+    ok(`Manifest ${stamm}: gelesen, installierbar`,
+       m.url.includes(stamm) && name === 'NAdoku Web' && !m.errors.length && !grund.length,
+       `${name}; Fehler ${m.errors.length}; ${grund.join(', ') || 'keine Hinderung'}`);
+  }
+  await cdp.detach();
+}
+
 
 /* Ein eingeschleustes fremdes Skript — wird es blockiert? */
 const geladen = await seite.evaluate(() => new Promise(aufl => {

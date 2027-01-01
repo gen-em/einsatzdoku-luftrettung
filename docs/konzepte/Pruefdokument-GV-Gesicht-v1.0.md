@@ -1,6 +1,6 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-06 (Web 28.2.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-07 (Web 28.3.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
@@ -8,6 +8,7 @@ Stand 2027-01-01, nach GV-06 (Web 28.2.0). Es wächst mit jedem Paket und wird m
 - **Firefox und WebKit.** Je Paket wird in Chromium gemessen; alle drei Engines laufen im vollen Prüfstand von GV-15.
 - **Der Vertrag an echten Geräten.** Das Verhalten von Uhr und Handy ist am Code gelesen; gemessen ist die Serverseite. Ein eigener Handpunkt entsteht nicht, weil GV-03 keinen Code ändert.
 - **Die Backups auf Staging und Produktiv.** Gemessen ist mit Dateien der örtlichen Anlage. Das sind die Punkte 3 bis 6.
+- **Der Startbildschirm echter Geräte.** Chromium bestätigt die Manifeste; wie S24 und iPhone Symbol und Namen zeigen, sieht nur das Gerät. Das ist Punkt 9.
 
 ## 2. Grenzen der benutzten Prüfmittel
 
@@ -25,3 +26,4 @@ Stand 2027-01-01, nach GV-06 (Web 28.2.0). Es wächst mit jedem Paket und wird m
 | P-GV-06 | beide | Demo-Konto zurücksetzen, dann an- und abmelden | `teekanne-wanderstock-58` gilt, das alte Passwort nicht mehr | das alte noch gilt | GV-02 |
 | P-GV-07 | beide | Verwaltung → NutzerInnen, Kopf „Status" anklicken; danach Betrieb → Status | Gesperrte und eingeladene Konten oben, das Demo-Konto mit „Demo, ohne Backup" und ohne Kästchen; keine Zahl zählt es mit | das Demo-Konto als „nie gesichert" oder „überfällig" erscheint | GV-05 |
 | P-GV-08 | BetreiberIn | Eigener Rechner: Suche und Jahresübersicht 2026 öffnen, auf „Merkmale" klicken | Alle Spalten bis „km" im Bild, Plaketten lesbar, Einsätze mit Merkmalen beieinander | die Tabelle sich am Schreibtisch quer rollen lässt | GV-06 |
+| P-GV-09 | BetreiberIn | S24 (Chrome) und iPhone (Safari): Seite nach Handbuch 3.1g ablegen und öffnen | „NAdoku Web" mit dem gewählten Zeichen, ohne Adressleiste, Startseite oder Anmeldung | Name oder Symbol fehlt oder die Adressleiste sichtbar ist | GV-07 |

@@ -43,8 +43,8 @@ unter der AGPL (E-MB-01, Q-MB-06 des Konzepts MB). Alle Rechte daran bleiben
 vorbehalten; wer die Anwendung verändert oder unter eigenem Namen anbietet,
 ersetzt sie durch eigene. Gemeint sind:
 
-- `server/assets/images/nadoku-*`, `favicon-nadoku-*`, `apple-touch-nadoku-*`
-  und `server/favicon.ico`;
+- `server/assets/images/nadoku-*`, `favicon-nadoku-*`, `apple-touch-nadoku-*`,
+  `symbol-nadoku-*` und `server/favicon.ico`;
 - `android/gemeinsam/res/drawable-nodpi/marke_*.png`;
 - `launcher_icon.png`, `logo_luft.png` und `logo_boden.png` unter
   `watch/resources*/drawables/`;

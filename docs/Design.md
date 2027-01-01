@@ -156,6 +156,7 @@ die drei Federfarben stehen je einmal als Fläche.
 | `nadoku-hubschrauber-weiss.svg` | ganz weiß — Flächen in Gründerfarben | 400,16 × 249,81 |
 | `nadoku-nef-farbig.svg`, `…-farbig-negativ.svg`, `…-weiss.svg` | Fahrzeug (NEF), dieselben drei | 420 × 335 |
 | `favicon-nadoku-<zeichen>.svg`, `…-32.png`, `apple-touch-nadoku-<zeichen>.png`; `server/favicon.ico` | Browser-Symbol je Wahl, aus dem Favicon-Set des Repos (Zeichen 92 % breit); ICO mit 16, 32, 48 px | — |
+| `<stamm>.webmanifest` (`nadoku-hubschrauber`, `nadoku-nef`); `symbol-<stamm>-192.png`, `…-512.png`, `…-maskierbar-512.png` | „NAdoku Web" auf dem Startbildschirm: Symbole und Farben aus dem Repo, Name und Pfade aus der Anwendung | — |
 | `nadoku-<zeichen>-farbig.png`, `…-farbig-negativ.png` | 500 px breit, Quelle der Bildmarken der Android-App | — |
 
 Alles außer den Zeichen-SVG kommt aus **einem Lauf**: `node
@@ -163,8 +164,8 @@ tools/erzeugen/logos.mjs` holt die Favicons aus dem Set des Repos
 (`1 Logos/Produktmarken/NAdoku/Favicon/`, seit Commit `e7bf4fc`; farbig auch
 bei 16 px) und rastert die PNG für Android. Bis Web 23.11.0 zeichnete das
 Skript die Favicons selbst nach dem Rezept des Repos; zwei Erzeuger für
-dieselben Dateien laufen auseinander (E-MA-35). Die Symbole in 192 und
-512 px und das Manifest bleiben im Repo, bis R70 (Schritt 13) sie braucht. Bis
+dieselben Dateien laufen auseinander (E-MA-35). Derselbe Lauf holt die
+Symbole für den Startbildschirm und schreibt die beiden Manifeste. Bis
 Schritt 26 hießen die Dateien `gen-em_logo_*`, die dunkle Fassung war ganz
 weiß, und Favicons gab es als ein PNG in 64 px. Eine bestehende
 `config.php` mit `logo_path => …gen-em_logo_helicopter.svg` gilt weiter als
@@ -1273,58 +1274,58 @@ für eine Rückfrage — nicht für ein neues Element.
 | `ui_seite_start()` | — | Hüllenfunktion, kein eigenes Element | 53 |
 | `ui_seite_ende()` | — | Hüllenfunktion, kein eigenes Element | 181 |
 | `ui_favicon()` | — | Hüllenfunktion, kein eigenes Element | 248 |
-| `ui_symbol()` | `.symbol` | ja (+14 Unterklassen) | 309 |
-| `ui_logo_masse()` | `.logo-masse` | **keine** | 504 |
-| `ui_kopf()` | `.kopf` | ja (+30 Unterklassen) | 600 |
-| `ui_geruest_start()` | `.inhalt` | ja | 711 |
-| `ui_leiste_ende()` | `.leiste` | ja (+28 Unterklassen) | 810 |
-| `ui_geruest_ende()` | `.inhalt` | ja | 835 |
-| `ui_leiste_diensttage()` | `.leiste-liste` | ja | 889 |
-| `ui_zaehler()` | `.zaehler` | ja (+2 Unterklassen) | 1138 |
-| `ui_leiste_einstellungen()` | `.leiste-liste` | ja | 1298 |
-| `ui_einstellungen_uebersicht()` | `.uebersicht-raster` | ja | 1374 |
-| `ui_fuss_seite()` | `.fuss-seite` | ja | 1450 |
-| `ui_hinweise()` | `.hinweise` | ja | 1498 |
-| `ui_umgebung_hinweis()` | `.hinweis-umgebung` | ja | 1526 |
-| `ui_ankuendigung()` | `.meldung-ankuendigung` | ja | 1561 |
-| `ui_demo_hinweis()` | `.demo-hinweis` | ja | 1614 |
-| `ui_datenschutz_hinweis()` | `.datenschutz-hinweis` | **keine** | 1667 |
-| `ui_meldung_markup()` | `.meldung` | ja (+19 Unterklassen) | 1732 |
-| `ui_knopf()` | `.knopf` | ja (+19 Unterklassen) | 1778 |
-| `ui_codeblock_lang()` | `.codeblock-lang` | ja | 1830 |
-| `ui_plakette()` | `.plakette` | ja (+6 Unterklassen) | 1864 |
-| `ui_ladeplatz()` | `.ladeplatz` | ja (+3 Unterklassen) | 1895 |
-| `ui_karte_start()` | `.karte` | ja (+44 Unterklassen) | 1942 |
-| `ui_karte_ende()` | `.karte` | ja (+44 Unterklassen) | 2037 |
-| `ui_nach_oben()` | `.nach-oben` | ja | 2072 |
-| `ui_sprungliste()` | `.sprungliste` | ja | 2114 |
-| `ui_kartenfilter()` | `.kartenfilter` | ja (+4 Unterklassen) | 2162 |
-| `ui_zeile()` | `.zeile` | ja (+40 Unterklassen) | 2224 |
-| `ui_zeile_mehr()` | `.zeile-mehr` | ja | 2279 |
-| `ui_reiter()` | `.reiter` | ja (+18 Unterklassen) | 2336 |
-| `ui_listenkopf()` | `.listenkopf` | ja | 2440 |
-| `ui_listenfuss()` | `.listenfuss` | ja | 2552 |
-| `ui_zeitraumwahl()` | `.zeitraumwahl` | ja (+5 Unterklassen) | 2610 |
-| `ui_diagramm_skala()` | `.diagramm-skala` | **keine** | 2658 |
-| `ui_diagramm_saeulen()` | `.diagramm-saeulen` | ja | 2692 |
-| `ui_diagramm_balken()` | `.diagramm-balken` | ja | 2764 |
-| `ui_titelzeile()` | `.titelzeile` | ja (+7 Unterklassen) | 2788 |
-| `ui_aktionen()` | `.aktionen` | ja (+2 Unterklassen) | 2830 |
-| `ui_datum_eingabe()` | `.datum-eingabe` | **keine** | 2916 |
-| `ui_feld()` | `.feld` | ja (+31 Unterklassen) | 2939 |
-| `ui_schalter()` | `.schalter` | ja (+27 Unterklassen) | 3010 |
-| `ui_segment_markup()` | `.segment` | ja (+23 Unterklassen) | 3054 |
-| `ui_wahlliste()` | `.wahlliste` | ja | 3124 |
-| `ui_zeilenaktionen()` | `.zeile-aktionen` | ja | 3168 |
-| `ui_speichern_leiste()` | `.speichern` | ja (+4 Unterklassen) | 3267 |
-| `ui_kennzahl()` | `.kennzahl` | ja (+20 Unterklassen) | 3339 |
-| `ui_abbruch()` | `.rahmen` | ja (+3 Unterklassen) | 3380 |
-| `ui_csrf_bootstrap()` | `.csrf-bootstrap` | **keine** | 3472 |
-| `ui_geocoder_bootstrap()` | `.geocoder-bootstrap` | **keine** | 3510 |
-| `ui_geocoder_hinweis()` | `.geocoder-hinweis` | **keine** | 3541 |
-| `ui_ortsfeld()` | `.ortsfeld-zeile` | ja | 3570 |
-| `ui_tabellen_bootstrap()` | `.tabellen-bootstrap` | **keine** | 3714 |
-| `ui_krypto_bootstrap()` | — | Hüllenfunktion, kein eigenes Element | 3795 |
+| `ui_symbol()` | `.symbol` | ja (+14 Unterklassen) | 310 |
+| `ui_logo_masse()` | `.logo-masse` | **keine** | 505 |
+| `ui_kopf()` | `.kopf` | ja (+30 Unterklassen) | 601 |
+| `ui_geruest_start()` | `.inhalt` | ja | 712 |
+| `ui_leiste_ende()` | `.leiste` | ja (+28 Unterklassen) | 811 |
+| `ui_geruest_ende()` | `.inhalt` | ja | 836 |
+| `ui_leiste_diensttage()` | `.leiste-liste` | ja | 890 |
+| `ui_zaehler()` | `.zaehler` | ja (+2 Unterklassen) | 1139 |
+| `ui_leiste_einstellungen()` | `.leiste-liste` | ja | 1299 |
+| `ui_einstellungen_uebersicht()` | `.uebersicht-raster` | ja | 1375 |
+| `ui_fuss_seite()` | `.fuss-seite` | ja | 1451 |
+| `ui_hinweise()` | `.hinweise` | ja | 1499 |
+| `ui_umgebung_hinweis()` | `.hinweis-umgebung` | ja | 1527 |
+| `ui_ankuendigung()` | `.meldung-ankuendigung` | ja | 1562 |
+| `ui_demo_hinweis()` | `.demo-hinweis` | ja | 1615 |
+| `ui_datenschutz_hinweis()` | `.datenschutz-hinweis` | **keine** | 1668 |
+| `ui_meldung_markup()` | `.meldung` | ja (+19 Unterklassen) | 1733 |
+| `ui_knopf()` | `.knopf` | ja (+19 Unterklassen) | 1779 |
+| `ui_codeblock_lang()` | `.codeblock-lang` | ja | 1831 |
+| `ui_plakette()` | `.plakette` | ja (+6 Unterklassen) | 1865 |
+| `ui_ladeplatz()` | `.ladeplatz` | ja (+3 Unterklassen) | 1896 |
+| `ui_karte_start()` | `.karte` | ja (+44 Unterklassen) | 1943 |
+| `ui_karte_ende()` | `.karte` | ja (+44 Unterklassen) | 2038 |
+| `ui_nach_oben()` | `.nach-oben` | ja | 2073 |
+| `ui_sprungliste()` | `.sprungliste` | ja | 2115 |
+| `ui_kartenfilter()` | `.kartenfilter` | ja (+4 Unterklassen) | 2163 |
+| `ui_zeile()` | `.zeile` | ja (+40 Unterklassen) | 2225 |
+| `ui_zeile_mehr()` | `.zeile-mehr` | ja | 2280 |
+| `ui_reiter()` | `.reiter` | ja (+18 Unterklassen) | 2337 |
+| `ui_listenkopf()` | `.listenkopf` | ja | 2441 |
+| `ui_listenfuss()` | `.listenfuss` | ja | 2553 |
+| `ui_zeitraumwahl()` | `.zeitraumwahl` | ja (+5 Unterklassen) | 2611 |
+| `ui_diagramm_skala()` | `.diagramm-skala` | **keine** | 2659 |
+| `ui_diagramm_saeulen()` | `.diagramm-saeulen` | ja | 2693 |
+| `ui_diagramm_balken()` | `.diagramm-balken` | ja | 2765 |
+| `ui_titelzeile()` | `.titelzeile` | ja (+7 Unterklassen) | 2789 |
+| `ui_aktionen()` | `.aktionen` | ja (+2 Unterklassen) | 2831 |
+| `ui_datum_eingabe()` | `.datum-eingabe` | **keine** | 2917 |
+| `ui_feld()` | `.feld` | ja (+31 Unterklassen) | 2940 |
+| `ui_schalter()` | `.schalter` | ja (+27 Unterklassen) | 3011 |
+| `ui_segment_markup()` | `.segment` | ja (+23 Unterklassen) | 3055 |
+| `ui_wahlliste()` | `.wahlliste` | ja | 3125 |
+| `ui_zeilenaktionen()` | `.zeile-aktionen` | ja | 3169 |
+| `ui_speichern_leiste()` | `.speichern` | ja (+4 Unterklassen) | 3268 |
+| `ui_kennzahl()` | `.kennzahl` | ja (+20 Unterklassen) | 3340 |
+| `ui_abbruch()` | `.rahmen` | ja (+3 Unterklassen) | 3381 |
+| `ui_csrf_bootstrap()` | `.csrf-bootstrap` | **keine** | 3473 |
+| `ui_geocoder_bootstrap()` | `.geocoder-bootstrap` | **keine** | 3511 |
+| `ui_geocoder_hinweis()` | `.geocoder-hinweis` | **keine** | 3542 |
+| `ui_ortsfeld()` | `.ortsfeld-zeile` | ja | 3571 |
+| `ui_tabellen_bootstrap()` | `.tabellen-bootstrap` | **keine** | 3715 |
+| `ui_krypto_bootstrap()` | — | Hüllenfunktion, kein eigenes Element | 3796 |
 
 55 Funktionen mit Markup in `server/ui.php`, davon 4 Hüllenfunktionen ohne eigenes Element.
 **Ohne Regel im Stylesheet:** `ui_logo_masse()`, `ui_datenschutz_hinweis()`, `ui_diagramm_skala()`, `ui_datum_eingabe()`, `ui_csrf_bootstrap()`, `ui_geocoder_bootstrap()`, `ui_geocoder_hinweis()`, `ui_tabellen_bootstrap()` — jede davon ist zu prüfen: entweder ein Behälter, der zu Recht keine Gestaltung braucht, oder eine Lücke.

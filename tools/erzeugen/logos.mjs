@@ -21,8 +21,11 @@
  * 32, 48 px, der Standard der Installation). Bis dahin zeichnete dieses
  * Skript die Favicons selbst nach dem Rezept des Repos; zwei Erzeuger fuer
  * dieselben Dateien laufen frueher oder spaeter auseinander (E-MA-35).
- * Nicht geholt: `icon-192/512`, `icon-maskable-512` und `site.webmanifest`
- * — sie gehoeren zum Manifest, und das kommt mit R70 in Schritt 13.
+ *   icon-192.png, icon-512.png, icon-maskable-512.png
+ *                        -> symbol-<stamm>-192.png, -512.png, -maskierbar-512.png
+ *   site.webmanifest     -> <stamm>.webmanifest; Farben und Symbolliste aus
+ *                           dem Repo, Name, Start und Pfade von hier (sie
+ *                           gehoeren zur Anwendung, nicht zur Marke)
  *
  * WAS ENTSTEHT, je Zeichen:
  *   <stamm>-farbig.png,        500 px breit — die Quelle der Bildmarken der
@@ -64,11 +67,37 @@ function hole(quelle, ziel) {
   copyFileSync(quelle, ziel);
   console.log(`${ziel.replace(SERVER + '/', 'server/')}  (${statSync(ziel).size} Bytes, aus dem Repo)`);
 }
+/* DAS MANIFEST. Alle Pfade sind relativ zur Datei selbst, damit eine Anlage
+ * in einem Unterverzeichnis genauso geht. Beide Zeichen haben dieselbe
+ * Startadresse und damit dieselbe Kennung: Wer das Zeichen wechselt, behaelt
+ * EINE installierte App. Ein Symbol, das diese Tabelle nicht kennt, bricht ab,
+ * statt auf eine Datei zu zeigen, die niemand geholt hat. */
+function manifest(vorlage, symbole, stamm) {
+  const icons = vorlage.icons.map((i) => {
+    if (!symbole[i.src]) { throw new Error(`site.webmanifest nennt ${i.src}, das hier niemand holt`); }
+    return { ...i, src: symbole[i.src] };
+  });
+  const inhalt = {
+    name: 'NAdoku Web', short_name: 'NAdoku Web', lang: 'de',
+    start_url: '../../index.php', scope: '../../',
+    display: 'standalone',
+    theme_color: vorlage.theme_color, background_color: vorlage.background_color,
+    icons,
+  };
+  schreibe(join(BILDER, `${stamm}.webmanifest`), JSON.stringify(inhalt, null, 2) + '\n');
+}
 for (const stamm of STAEMME) {
   const set = join(FAVICON, stamm === 'nadoku-nef' ? 'nef' : 'hubschrauber');
   hole(join(set, 'favicon.svg'), join(BILDER, `favicon-${stamm}.svg`));
   hole(join(set, 'favicon-32.png'), join(BILDER, `favicon-${stamm}-32.png`));
   hole(join(set, 'apple-touch-icon.png'), join(BILDER, `apple-touch-${stamm}.png`));
+  const symbole = {
+    '/icon-192.png':          `symbol-${stamm}-192.png`,
+    '/icon-512.png':          `symbol-${stamm}-512.png`,
+    '/icon-maskable-512.png': `symbol-${stamm}-maskierbar-512.png`,
+  };
+  for (const [quelle, ziel] of Object.entries(symbole)) { hole(join(set, quelle), join(BILDER, ziel)); }
+  manifest(JSON.parse(readFileSync(join(set, 'site.webmanifest'), 'utf8')), symbole, stamm);
 }
 hole(join(FAVICON, 'hubschrauber', 'favicon.ico'), join(SERVER, 'favicon.ico'));
 

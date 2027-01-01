@@ -354,15 +354,17 @@ function favicon_tags(): string {
      * in 32 px fuer die uebrigen, und das Apple-Symbol in 180 px auf Schnee.
      * Alle drei stammen seit Web 23.11.1 unveraendert aus dem Favicon-Set
      * des Repos (`tools/erzeugen/logos.mjs` holt sie) — farbig auch bei
-     * 16 px (Entscheidung der Betreiberin). Kein Manifest-Verweis: das
-     * Manifest kommt mit R70 (Schritt 13).
+     * 16 px (Entscheidung der Betreiberin).
+     * Das Manifest macht „NAdoku Web" auf dem Startbildschirm daraus; es gibt
+     * eines je Zeichen, damit das Symbol dort zur Wahl passt.
      * Die .ico ohne sizes-Angabe hinterher — mit sizes="any" wuerden manche
      * Browser sie bevorzugen und bei ihrem Fehlen gar kein Symbol zeigen. */
     $b = $basis . '/assets/images/';
     return '<link rel="icon" type="image/svg+xml" href="' . e($basis . '/' . asset('assets/images/favicon-' . $stamm . '.svg')) . '">' . "\n"
          . '<link rel="icon" type="image/png" sizes="32x32" href="' . e($basis . '/' . asset('assets/images/favicon-' . $stamm . '-32.png')) . '">' . "\n"
          . '<link rel="icon" href="' . e($basis . '/favicon.ico') . '">'
-         . '<link rel="apple-touch-icon" href="' . e($basis . '/' . asset('assets/images/apple-touch-' . $stamm . '.png')) . '">';
+         . '<link rel="apple-touch-icon" href="' . e($basis . '/' . asset('assets/images/apple-touch-' . $stamm . '.png')) . '">' . "\n"
+         . '<link rel="manifest" href="' . e($basis . '/' . asset('assets/images/' . $stamm . '.webmanifest')) . '">';
 }
 
 /**
