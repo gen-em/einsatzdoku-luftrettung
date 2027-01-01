@@ -15409,8 +15409,8 @@ vorhandene Datei löscht: Eine Freigabe und die Datei dazu gehören zusammen.
 
 ### 14.3 Die NutzerInnen-Liste (E-P3-41, seit Web 9.9.0)
 
-`admin_users.php` zeigt vier Statuskacheln, eine Suche, fünf Filter, sechs
-sortierbare Spalten und **50 Konten je Seite**. Zwei Kacheln, zwei Filter und
+`admin_users.php` zeigt vier Statuskacheln, eine Suche, acht Filter,
+sieben sortierbare Spalten und **50 Konten je Seite**. Zwei Kacheln, zwei Filter und
 eine Spalte hängen am **Backup-Stand**, und der steht im Dateisystem.
 
 Deshalb genau zwei Zugriffe je Seitenaufruf, beide unabhängig von der Zahl der
@@ -15420,6 +15420,17 @@ Konten je Zeile:
 |---|---|
 | eine Abfrage | alle Konten mit `LEFT JOIN devices` und `COUNT`; die `GROUP BY`-Liste nennt alle nicht aggregierten Spalten ausdrücklich, weil MySQL mit `ONLY_FULL_GROUP_BY` sonst abbricht, wo MariaDB durchlässt |
 | ein Verzeichnisdurchlauf | `edbak_staende()`: ein `scandir` der Ablagewurzel plus je Ordner eine kleine `konto.json` |
+
+Der angezeigte Status kommt aus `konto_anzeigestatus()` in `konto_lib.php`,
+auch auf der Kontoseite: „eingeladen" ist kein Wert in `users.status`, sondern
+`aktiv` ohne `password_hash`. Wort, Ton und Sortierfolge stehen in
+`KONTO_STATUS_ANZEIGE`.
+
+**Das Demo-Konto ist von den Konto-Backups ausgenommen.** Jede Abfrage, die
+Konten dafür zählt, meldet oder abarbeitet, trägt die Bedingung aus
+`edbak_ohne_demo_sql()`, und `edbak_sicherung_erzeugen()` lehnt es ab. Wer eine
+weitere solche Abfrage schreibt, nimmt dieselbe Bedingung. Pakete aus der Zeit
+davor bleiben auf der Platte liegen.
 
 Konten, die nie gesichert wurden, haben gar keinen Ordner und kosten nichts.
 Gemessen an **304 Konten**: 3,2 ms Ablage, 3,3 ms Abfrage, 3,2 ms Werten, 103 ms

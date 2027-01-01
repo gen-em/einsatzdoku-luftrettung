@@ -1078,8 +1078,9 @@ foreach (['probe-auftrag-1@example.invalid', 'probe-auftrag-2@example.invalid'] 
 
 $a10 = edbak_auftrag_starten();
 $kontenMitKennung = (int)$pdo->query("SELECT COUNT(*) FROM users
-    WHERE account_key IS NOT NULL AND account_key <> ''")->fetchColumn();
-$sag('Der Auftrag umfasst alle Konten mit Kontokennung',
+    WHERE account_key IS NOT NULL AND account_key <> ''
+      AND " . edbak_ohne_demo_sql())->fetchColumn();
+$sag('Der Auftrag umfasst alle Konten mit Kontokennung ausser dem Demo-Konto',
      (int)$a10['ges'] === $kontenMitKennung,
      $a10['ges'] . ' von ' . $kontenMitKennung);
 
@@ -2086,6 +2087,42 @@ try {
     @rmdir(edbak_ordner($kenn19));
     $weg($uid19);
     $weg($ziel19);
+}
+
+/* ---- 20. Das Demo-Konto wird nicht gesichert (Anlass: Nr. 595) ------------
+ *
+ * Gemessen wird der Fall „nur das Demo-Konto hat kein Backup": Alle anderen
+ * Konten verlieren fuer die Dauer einer Transaktion ihre Kennung und fallen
+ * damit aus jeder Zaehlung. Was dann noch gemeldet wird, ist das Demo-Konto. */
+echo "\n20. Das Demo-Konto wird nicht gesichert\n";
+$demo20 = demo_id();
+if ($demo20 === null) {
+    $sag('Das Demo-Konto ist da', false, 'demo_id() ist null — die Messung braucht es');
+} else {
+    $kenn20 = (string)$pdo->query("SELECT account_key FROM users WHERE id = $demo20")->fetchColumn();
+    $pakete20 = count(edbak_pakete($kenn20));
+    $pdo->beginTransaction();
+    try {
+        $pdo->exec("UPDATE users SET account_key = NULL WHERE id <> $demo20");
+        $z20 = edbak_stand_zaehlen();
+        $sag('(1) Kacheln und Status: nichts ueberfaellig, nichts „nie"',
+             $z20['ueberfaellig'] === 0 && $z20['nie'] === 0 && $z20['aktuell'] === 0
+               && $z20['demo'] === true,
+             $z20['ueberfaellig'] . ' ueberfaellig, ' . $z20['nie'] . ' nie, von ' . $z20['konten']);
+        $sag('(2) Die Erinnerung nennt niemanden und plant keine Mail',
+             edbak_faellige_konten() === [] && edbak_erinnerung_planen() === 0, '0 Konten');
+        $a20 = edbak_auftrag_starten();
+        $e20 = edbak_auftrag_schub(static fn(): float => 99.0, 0.2);
+        $sag('(3) „Alle sichern" nimmt es nicht auf',
+             $a20['ges'] === 0 && $e20['erledigt'] === 0 && $e20['offen'] === 0,
+             $a20['ges'] . ' im Auftrag, ' . $e20['erledigt'] . ' erledigt');
+    } finally {
+        $pdo->rollBack();
+    }
+    [$ok20, $grund20] = edbak_sicherung_erzeugen($demo20);
+    $sag('(4) Auch einzeln entsteht kein Paket',
+         $ok20 === false && str_contains((string)$grund20, 'Demo-Konto')
+           && count(edbak_pakete($kenn20)) === $pakete20, (string)$grund20);
 }
 
 printf("\n  -> %d Erwartungen, %d nicht erfuellt\n", $gesamt, $fehler);

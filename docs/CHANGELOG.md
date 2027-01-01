@@ -14,6 +14,31 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.1.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-05.
+
+### Neu
+
+- **Web — die NutzerInnen-Liste hat eine Spalte „Status".** Ein gesperrtes
+  Konto trug bisher nur eine kleine Plakette neben der Adresse, ein
+  eingeladenes gar kein Zeichen. Jetzt steht bei jedem Konto, ob es aktiv,
+  eingeladen, unbestätigt, wartend oder gesperrt ist, und die Spalte lässt
+  sich sortieren. Dazu gibt es die Filter „Eingeladen" und „Gesperrt".
+
+### Geändert
+
+- **Web — das Demo-Konto wird nicht mehr gesichert.** Es setzt sich selbst
+  zurück, ein Backup davon ist wertlos und die Warnung darüber war Rauschen.
+  Es zählt in keiner Zahl, keiner Erinnerungsmail und keinem „Alle sichern"
+  mehr mit und zeigt „Demo, ohne Backup". Schon vorhandene Pakete bleiben
+  liegen, weil die Anwendung nie von selbst Backups löscht.
+
+### Behoben
+
+- **Web — lange Adressen liefen auf schmalen Handys unter die Plakette.** Sie
+  brechen jetzt um.
+
 ## [Web 28.0.1] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-04.

@@ -4621,13 +4621,14 @@ selbst oder niemand.
 #### Status: sperren, entsperren, freischalten (seit Web 20.17.0)
 
 Ein Konto hat vier Zustände, und die Karte „Status" auf der Kontoseite zeigt
-und ändert sie.
+und ändert sie. Die Liste der NutzerInnen (11.2) zeigt dieselben Worte.
 
 | Zustand | heißt |
 |---|---|
 | **aktiv** | Der Normalfall. Alle Konten, die es vor Web 20.17.0 gab, sind das |
+| **eingeladen** | Aktiv, aber die Person hat ihr Passwort noch nicht gesetzt. Kein eigener Zustand, sondern ein Hinweis |
 | **unbestätigt** | Registriert, Adresse noch nicht bestätigt. Verfällt nach 48 Stunden |
-| **wartet auf Freischaltung** | Adresse bestätigt, wartet auf dich. Hier steht dann ein Knopf „Freischalten" |
+| **wartet** | Auf die Freischaltung: Adresse bestätigt, wartet auf dich. Hier steht dann ein Knopf „Freischalten" |
 | **gesperrt** | Von dir gesperrt — oder die Person hat ihr Konto selbst zur Löschung angemeldet |
 
 **Was eine Sperre bewirkt, und was sie nicht bewirkt.** Laufende Sitzungen
@@ -4693,7 +4694,8 @@ Darunter die Liste selbst.
   zweite Zeile. Gesucht wird über alle Konten, nicht nur über die angezeigte
   Seite.
 - **Filtern** über die Plaketten darunter: Alle, Admins, Konto-Backup
-  überfällig, nie Konto-Backup, Ohne Gerät. Die Zahl an einer Plakette sagt, was der Filter
+  überfällig, nie Konto-Backup, Ohne Gerät, Wartet auf Freischaltung,
+  Eingeladen, Gesperrt. Die Zahl an einer Plakette sagt, was der Filter
   **bei der laufenden Suche** ergäbe — deshalb ändert sie sich, wenn im Suchfeld
   etwas steht, während die Zahlen oben stehen bleiben.
 - **Sortieren** durch Klick auf einen Spaltenkopf; ein zweiter Klick dreht die
@@ -4701,6 +4703,18 @@ Darunter die Liste selbst.
 - **Blättern**: 50 Konten je Seite. Unten links steht, welche gerade zu sehen
   sind („Konten 1–50 von 304"), unten rechts die Seitenzahlen.
 - **Ein Klick auf eine Zeile** öffnet die Kontoseite (11.1).
+
+Die Spalte **Status** sagt, was mit dem Konto ist: *aktiv* als schlichtes Wort,
+*gesperrt*, *wartet*, *unbestätigt* und *eingeladen* als farbige Plakette. Ein
+Klick auf den Spaltenkopf stellt die auffälligen nach oben. Auf dem Handy steht
+die Plakette rechts in der Zeile, und ein aktives Konto hat dort keine. Unter
+1200 px Fensterbreite entfällt die Spalte „Seit"; der Tag steht auf der
+Kontoseite.
+
+**Das Demo-Konto wird nicht gesichert.** Es setzt sich selbst zurück, ein
+Backup davon wäre wertlos. In der Liste steht „Demo, ohne Backup", es hat kein
+Kästchen, und keine Zahl, keine Erinnerungsmail und kein „Alle sichern" zählt es
+mit.
 
 Die Spalte **Konto-Backup** sagt je Konto eines von fünf Worten: *aktuell*,
 *überfällig · n Tage*, *nie gesichert*, *ohne Kennung* (ein Konto aus der Zeit

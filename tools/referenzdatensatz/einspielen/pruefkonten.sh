@@ -73,3 +73,22 @@ konto() {   # konto <rolle> <adresse> <passwort>
 
 konto admin "$ROLLE_ADMIN" "$ROLLE_ADMIN_PW"
 konto support "$ROLLE_SUPPORT" "$ROLLE_SUPPORT_PW"
+
+# JE EIN KONTO IN DEN VIER ZUSTAENDEN, die Kontenliste und Kontoseite zeigen
+# (Anlass: Nr. 594). Ohne Passwort und ohne Bestand; der Aufraeumjob loescht
+# unbestaetigte und wartende nach ihrer Frist, der naechste Start legt sie neu an.
+(cd "$WURZEL/server" && php -r '
+  require "db.php"; require_once "konto_lib.php";
+  foreach (["eingeladen" => ["Robin Winter", "aktiv"], "wartet" => ["Toni Berg", "wartet"],
+            "unbestaetigt" => ["Alex Lang", "unbestaetigt"],
+            "gesperrt" => ["Kim Sommer", "gesperrt"]] as $art => [$name, $status]) {
+      $adresse = "zustand-" . $art . "@probe.invalid";
+      $st = db()->prepare("SELECT 1 FROM users WHERE email = ?");
+      $st->execute([$adresse]);
+      if ($st->fetchColumn()) { echo "   $adresse: steht\n"; continue; }
+      $id = konto_anlegen($adresse, $name, "user",
+                          $status === "aktiv" || $status === "gesperrt" ? "einladung" : "registrierung",
+                          $status === "gesperrt" ? "aktiv" : $status)["id"];
+      if ($status === "gesperrt") { konto_status_setzen($id, "gesperrt", "Prüfkonto"); }
+      echo "   $adresse: angelegt\n";
+  }')

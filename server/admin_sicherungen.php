@@ -450,7 +450,8 @@ ui_seite_start(['titel' => 'Konto-Backups']);
                      'label' => ($ablage['pakete'] === 1 ? 'Paket · ' : 'Pakete · ')
                               . groesse_text($ablage['pakete_bytes'])]) ?>
     <?= ui_kennzahl(['wert' => zahl_text($zahlen['konten'], 0),
-                     'label' => 'Konten', 'href' => 'admin_users.php']) ?>
+                     'label' => $zahlen['demo'] ? 'Konten, ohne Demo' : 'Konten',
+                     'href' => 'admin_users.php']) ?>
     <?= ui_kennzahl(['wert' => (string)$zahlen['ueberfaellig'],
                      'label' => 'Konto-Backup überfällig',
                      'ton' => $zahlen['ueberfaellig'] > 0 ? 'orange' : '',

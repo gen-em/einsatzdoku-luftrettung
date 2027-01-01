@@ -1760,7 +1760,9 @@ a.zeile:hover .zeile-weiter{color:var(--text-link-hover)}
 .zeile:last-child{border-bottom:0;padding-bottom:0}
 .zeile:first-child{padding-top:0}
 .zeile-text{flex:1 1 auto;min-width:0}
-.zeile-haupt{font-weight:700;color:var(--text)}
+/* Ein Name ohne Leerzeichen (eine Adresse) bricht um, statt unter die
+ * Plakette daneben zu laufen. */
+.zeile-haupt{font-weight:700;color:var(--text);overflow-wrap:break-word}
 .zeile-text a{color:inherit}
 .zeile-klein{display:block;color:var(--gedaempft);font-size:var(--groesse-2)}
 /* PLAKETTE UND KNOPF AUF EINER LINIE (OF-P-08): beide Gruppen mittig
@@ -4954,6 +4956,14 @@ a.konto-name:hover{color:var(--text-link)}
    umbrechen, die Adresse an jeder Stelle (Konzept OF, OF-05). */
 .tabelle-konten th.sortable{white-space:normal}
 .tabelle-konten .konto-name,.tabelle-konten .konto-mail{overflow-wrap:anywhere}
+/* „SEIT" ERST AB 1200 px: Mit der Spalte „Status" blieben dem Namen bei
+   1024 px noch rund 50 px, und er brach nach fuenf Zeichen um. Der Tag der
+   Anlage ist die Angabe, die am seltensten gebraucht wird; er steht auf der
+   Kontoseite. */
+.tabelle-konten .seit-spalte{display:none}
+@media (min-width:1200px){
+  .tabelle-konten .seit-spalte{display:table-cell}
+}
 .tabelle-konten th.sortable a{
   display:inline-flex;align-items:center;gap:var(--abstand-1);
   color:inherit;text-decoration:none;

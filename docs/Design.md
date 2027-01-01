@@ -1038,7 +1038,7 @@ zählt nur Breiten.
 | Abfrage | Regelblöcke |
 |---|--:|
 | `@media (min-width:1600px)` | 2 |
-| `@media (min-width:1200px)` | 5 |
+| `@media (min-width:1200px)` | 6 |
 | `@media (hover: hover) and (pointer: fine) and (min-width:1024px)` | 1 |
 | `@media (min-width:1024px) and (max-height:949px)` | 1 |
 | `@media (min-width:1024px)` | 4 |
@@ -1048,7 +1048,7 @@ zählt nur Breiten.
 | `@media (max-width:479px)` | 3 |
 | `@media screen and (max-width:479px)` | 1 |
 
-Zusammen 37 Medienblöcke über 6 verschiedene Breiten: 479 px, 719 px, 720 px, 1024 px, 1200 px, 1600 px.
+Zusammen 38 Medienblöcke über 6 verschiedene Breiten: 479 px, 719 px, 720 px, 1024 px, 1200 px, 1600 px.
 
 ### Verhalten je Baustein
 
@@ -1179,7 +1179,7 @@ AGPL-3.0; siehe `docs/Lizenzen.md`.
 | `sonstiges.svg` | Tabler Icons „dots-circle-horizontal" (MIT) | 78 |
 | `sortieren.svg` | Tabler Icons „arrows-sort" (MIT) | 4 |
 | `standort.svg` | Tabler Icons „map-pin" (MIT) | 26 |
-| `status.svg` | Tabler Icons „activity" (MIT) | 49 |
+| `status.svg` | Tabler Icons „activity" (MIT) | 54 |
 | `stern.svg` | Tabler Icons „star" (MIT) | 7 |
 | `stift.svg` | Tabler Icons „pencil" (MIT) | 9 |
 | `tausch.svg` | Tabler Icons „arrows-exchange" (MIT) | 16 |
@@ -2335,7 +2335,7 @@ Pillen mit Kreuz (`.filtergesetzt`, Verweis `weg`), daneben die Trefferzahl
 ihre eigene Filterleiste.
 
 **Bis Web 15.4.0 rückten beide ab 1024 px nebeneinander**, das Suchfeld auf
-`flex:0 1 26rem`. Gemessen an der NutzerInnen-Liste mit fünf Filtern (zusammen
+`flex:0 1 26rem`. Gemessen an der NutzerInnen-Liste mit damals fünf Filtern (zusammen
 789 px): Bei 1440, 1280 und 1024 px fiel der letzte Filter allein in eine
 zweite Zeile, während die erste halb leer blieb — ein Umbruch, der wie ein
 Unfall aussah. Genau das war Backlog Nr. 73.

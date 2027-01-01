@@ -45,6 +45,7 @@ require_once __DIR__ . '/backup_lib.php';
 require_once __DIR__ . '/mail_lib.php';
 require_once __DIR__ . '/serverkrypto_lib.php';   // Siegel der Fassung 3
 require_once __DIR__ . '/zip_lib.php';            // Archive bauen und öffnen
+require_once __DIR__ . '/demo_lib.php';           // demo_id(): das Demo-Konto wird nicht gesichert
 require_once __DIR__ . '/format_lib.php';   // groesse_text(), zahl_text(), iso_utc(),
                                             // datum_zeit_text(), prozent_wert()
 
@@ -549,6 +550,9 @@ function edbak_zeit_aus_name(string $name): ?string
  */
 function edbak_sicherung_erzeugen(int $userId): array
 {
+    if (demo_ist_demo($userId)) {
+        return [false, 'Das Demo-Konto wird nicht gesichert: Es setzt sich selbst zurück.', null];
+    }
     /* OHNE SERVERSCHLÜSSEL ENTSTEHT KEIN PAKET.
      *
      * Derselbe Riegel wie beim Komplett-Backup (`komp_auftrag_starten()`),
@@ -2143,26 +2147,41 @@ function edbak_schwellen_melden(): array
     return $aus;
 }
 
+/**
+ * SQL-Bedingung auf `users`: alle Konten ausser dem Demo-Konto.
+ *
+ * DAS DEMO-KONTO WIRD NICHT GESICHERT. Es setzt sich aus der Fixture zurueck,
+ * ein Backup davon waere wertlos und eine Warnung darueber Rauschen. Jede
+ * Stelle, die Konten fuer Backups zaehlt, meldet oder abarbeitet, fragt hier.
+ */
+function edbak_ohne_demo_sql(): string
+{
+    $demo = demo_id();
+    return $demo === null ? '1 = 1' : 'id <> ' . $demo;
+}
+
 /* ---- Die Zaehler ueber alle Konten ----------------------------------
  *
  * Dieselbe Frage wie die Statuskacheln der NutzerInnen-Liste, aber ohne deren
  * Zeilendaten: eine schmale Abfrage (Kennung und Rolle) plus die Karte aus
  * edbak_staende(). Die Liste rechnet die Zahlen aus ihren eigenen Zeilen —
  * beide benutzen dieselbe Regel (edbak_stand_aus_karte), damit sie nicht
- * auseinanderlaufen koennen.
+ * auseinanderlaufen koennen. Das Demo-Konto zaehlt nicht mit; `demo` sagt, ob
+ * es eines gibt, damit eine Anzeige „Konten" den Unterschied nennen kann.
  */
 function edbak_stand_zaehlen(): array
 {
-    $konten = db()->query('SELECT id, email, name, role, account_key FROM users')->fetchAll();
+    $konten = db()->query('SELECT id, email, name, role, account_key FROM users WHERE '
+                          . edbak_ohne_demo_sql())->fetchAll();
     $karte  = edbak_staende();
-    $z = ['konten' => count($konten), 'admins' => 0, 'aktuell' => 0,
+    $z = ['konten' => count($konten), 'demo' => demo_id() !== null, 'admins' => 0, 'aktuell' => 0,
           'ueberfaellig' => 0, 'nie' => 0, 'ohne_kennung' => 0, 'unbekannt' => 0];
     foreach ($konten as $k) {
         /* Wie in admin_users.php: „Admins" zaehlt jedes Konto mit
          * Verwaltungsrechten, BetreiberInnen eingeschlossen. */
         if (rolle_darf_verwalten($k['role'])) { $z['admins']++; }
         $stand = edbak_stand_aus_karte($k['account_key'], $karte)['stand'];
-        if (isset($z[$stand])) { $z[$stand]++; }
+        if (isset($z[$stand]) && is_int($z[$stand])) { $z[$stand]++; }
     }
     return $z;
 }
@@ -2176,7 +2195,8 @@ function edbak_stand_zaehlen(): array
  */
 function edbak_faellige_konten(): array
 {
-    $konten = db()->query('SELECT id, email, name, account_key FROM users ORDER BY email')->fetchAll();
+    $konten = db()->query('SELECT id, email, name, account_key FROM users WHERE '
+                          . edbak_ohne_demo_sql() . ' ORDER BY email')->fetchAll();
     $karte  = edbak_staende();
     $liste = [];
     foreach ($konten as $k) {
@@ -2350,6 +2370,7 @@ function edbak_stand_plakette(array $stand): array
         'ueberfaellig' => ['überfällig · ' . (int)$stand['tage'] . ' Tage', 'orange'],
         'nie'          => ['nie gesichert', 'rot'],
         'unbekannt'    => ['Stand unbekannt', 'orange'],
+        'demo'         => ['Demo, ohne Backup', 'neutral'],
         default        => ['ohne Kennung', 'orange'],
     };
 }
@@ -2718,7 +2739,8 @@ function edbak_auftrag_schreiben(?array $a): bool
 function edbak_auftrag_offen(array $a): int
 {
     $st = db()->prepare("SELECT COUNT(*) FROM users
-                          WHERE id > ? AND account_key IS NOT NULL AND account_key <> ''");
+                          WHERE id > ? AND account_key IS NOT NULL AND account_key <> ''
+                            AND " . edbak_ohne_demo_sql());
     $st->execute([(int)$a['cur']]);
     return (int)$st->fetchColumn();
 }
@@ -2726,7 +2748,7 @@ function edbak_auftrag_offen(array $a): int
 /**
  * Einen Auftrag anlegen.
  *
- * Er umfasst alle Konten mit Kontokennung. Die Reihenfolge ist die der
+ * Er umfasst alle Konten mit Kontokennung ausser dem Demo-Konto. Die Reihenfolge ist die der
  * Kennung — stabil, lueckenlos und mit einem Zeiger fortsetzbar. Ein Konto,
  * das WAEHREND des Auftrags angelegt wird, bekommt eine hoehere Kennung und
  * faehrt deshalb mit; eines, das geloescht wird, faellt einfach heraus.
@@ -2734,7 +2756,8 @@ function edbak_auftrag_offen(array $a): int
 function edbak_auftrag_starten(): array
 {
     $ges = (int)db()->query("SELECT COUNT(*) FROM users
-                              WHERE account_key IS NOT NULL AND account_key <> ''")
+                              WHERE account_key IS NOT NULL AND account_key <> ''
+                                AND " . edbak_ohne_demo_sql())
                     ->fetchColumn();
     $a = ['cur' => 0, 'ges' => $ges, 'gut' => 0, 'feh' => 0,
           'seit' => iso_utc()];
@@ -2759,6 +2782,7 @@ function edbak_auftrag_schub(callable $zeitLinks, float $reserve): array
     $naechstes = $pdo->prepare("SELECT id FROM users
                                  WHERE id > ? AND account_key IS NOT NULL
                                    AND account_key <> ''
+                                   AND " . edbak_ohne_demo_sql() . "
                                  ORDER BY id LIMIT 1");
     $n = 0;
     /* DIE MELDUNGEN DIESES SCHUBS, entdoppelt: Bei erreichter Speichergrenze

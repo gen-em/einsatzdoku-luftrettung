@@ -102,6 +102,29 @@ const KONTO_STATUS = [
 ];
 
 /**
+ * Was Kontenliste und Kontoseite zeigen: Schluessel => [Wort, Ton].
+ *
+ * EIN ZUSTAND MEHR ALS OBEN. „eingeladen" steht nicht in der Datenbank: Das
+ * Konto ist `aktiv`, nur hat noch niemand sein Passwort gesetzt. Die
+ * Reihenfolge ist die der Sortierung — was Aufmerksamkeit braucht, zuerst.
+ */
+const KONTO_STATUS_ANZEIGE = [
+    'gesperrt'     => ['gesperrt', 'rot'],
+    'wartet'       => ['wartet', 'orange'],
+    'unbestaetigt' => ['unbestätigt', 'neutral'],
+    'eingeladen'   => ['eingeladen', 'blau'],
+    'aktiv'        => ['aktiv', 'gruen'],
+];
+
+/** Der angezeigte Zustand eines Kontos, ein Schluessel von KONTO_STATUS_ANZEIGE. */
+function konto_anzeigestatus(?string $status, bool $passwortGesetzt): string
+{
+    $s = $status ?? 'aktiv';
+    if (!isset(KONTO_STATUS_ANZEIGE[$s])) { return 'aktiv'; }
+    return $s === 'aktiv' && !$passwortGesetzt ? 'eingeladen' : $s;
+}
+
+/**
  * Erlaubte Uebergaenge: von => [nach, ...].
  *
  * WARUM EINE TABELLE UND NICHT EINE REIHE VON `if`. Ein Uebergang, der

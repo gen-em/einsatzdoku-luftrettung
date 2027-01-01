@@ -22,8 +22,8 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-05 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1) |
+| In Arbeit | GV-06 |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
 
@@ -95,6 +95,8 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-20 | Elf Kommentare unter `server/` verweisen auf „JSON-Vertrag 4.4", vier unter `server/` und `watch/` auf eine „Fassung 1.3". Beides gibt es nicht; gemeint sind 2.1 und 5. Gehört zu GV-09 |
 | F-GV-21 | Mehr Plaketten als in Nr. 541 genannt trugen den falschen Ton: „läuft" am Komplett-Backup, „Gerät merken an", „Adresssuche an", „N aktiv" und „nachgewiesen" waren blau statt grün; „keines" bei den Backup-Zielen war orange, auf der Statusseite neutral. Behoben in GV-04 |
 | F-GV-22 | Auf 360 px ragt ein langer Name ohne Leerzeichen in der Kontenliste unter die Plakette (gesehen an `umlauf-edbak@example.invalid`); das Warnzeichen macht es deutlicher. Gehört zu GV-05 |
+| F-GV-23 | Mit der Spalte „Status" blieben dem Namen in der Kontenliste bei 1 024 px noch rund 50 px. Das Mockup zeigte nur 1 280 px. Behoben in GV-05: „Seit" erscheint erst ab 1 200 px |
+| F-GV-24 | Konto-Backups des Demo-Kontos aus der Zeit vor GV-05 bleiben auf der Platte liegen und sind in der Oberfläche nicht erreichbar, weil die Kontoseite die Karte beim Demo-Konto ausblendet. Sie schaden nicht und werden nicht von selbst gelöscht. Wer sie loswerden will, löscht den Kontoordner unter `server/sicherungen/` von Hand |
 
 ## 3. Entscheidungen
 
@@ -412,6 +414,17 @@ Das Verhalten der Apps ist gelesen, nicht gefahren. Ihre Prüffälle laufen im P
 
 Die im Browser gebauten Plaketten der Vorschau beim Import und die Seiten mit seltenen Zuständen (gesperrtes Ziel, blockierte Migration) sind am Code gelesen, nicht gesehen.
 
+### GV-05 (2027-01-01)
+
+| Abnahme | Mittel | Ergebnis |
+|---|---|---|
+| Je ein gesperrtes, eingeladenes, wartendes, unbestätigtes Konto im Bild | Bilderlauf, 9 Seiten × 5 Breiten, Chromium, Rollen BetreiberIn, Admin, Support | 45 Bilder, Überlauf 0, Konsolenfehler 0, Knopfhöhen 0, Seitenregeln 0 |
+| Nur das Demo-Konto ohne Backup: null überfällig, keine Mail, kein Paket | `proben.sh wiederherstellung`, neuer Abschnitt 20 | 151 Erwartungen, 0 nicht erfüllt |
+| Filter, Sortierung, Kontoseite | Browserskript an 11 Konten | eingeladen 2, gesperrt 1, wartet 1; Sortierung gesperrt, wartet, unbestätigt, eingeladen, aktiv; vier Kontoseiten mit dem Ton der Liste; am Demo-Konto 0 Knöpfe „Jetzt sichern" |
+| Name läuft nicht unter die Plakette | dasselbe Skript, 360 px | 0 Überlappungen |
+
+Firefox und WebKit laufen in GV-15.
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
@@ -447,3 +460,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-02 | **Erledigt, Web 28.0.0.** Kennungen stehen an einer Stelle (`backup_lib.php`), der Browser bekommt sie von dort. **Probleme:** (1) „Vor dem Entsiegeln" ist beim eigenen Backup nur für die Teile möglich: Auch das Manifest ist verschlüsselt, und einen offenen Träger der Kennung gibt es nicht. Geprüft wird deshalb, sobald das Manifest offen ist, vor jedem Teil und vor dem ersten Senden. (2) Für den Stand ohne Vermerk wurde kein sechstes Wort eingeführt: Das Konto gilt als überfällig, die Plakette nennt den Grund. So bleiben Kacheln, Filter und Mail unverändert. (3) Die Fixture ließ sich nicht einfach neu erzeugen, weil das Werkzeug den Bestand mit dem Demo-Passwort öffnet und nur eines kennt. Gelöst mit einem einmaligen Umhüllen: Passworthülle und Anmeldewert neu, der Bestand blieb Byte für Byte. (4) Das Passwort stand in 30 Prüfmitteln; sie lesen es jetzt aus `demo_lib.php` (`demo-zugang.mjs` und `demo_zugang.py` unter `tools/referenzdatensatz/`) |
 | 2027-01-01 | GV-03 | **Erledigt, ohne Fassung** (kein Code geändert). Der Vertrag ist als Fassung 1.0 neu geschrieben, 1 147 auf 715 Zeilen, Nr. 23 erledigt. **Probleme:** (1) Der alte Text war an mehr Stellen falsch als erwartet (F-GV-19); berichtigt nach dem Code. (2) Drei Abweichungen liegen in den Apps (F-GV-18); als Nr. 600 bis 602 aufgenommen, Ziel „nach v1.0" als Vorschlag. (3) Die Tabelle „Stand der Durchsetzung" durfte nur entfallen, wenn jede Zeile zutrifft. Das tut sie für den Server, nicht für die Apps; an ihrer Stelle stehen in Abschnitt 0 nur diese drei Zeilen |
 | 2027-01-01 | GV-04 | **Erledigt, Web 28.0.1.** Orange und Rot tragen das Warndreieck von selbst, in `ui_plakette()` und neu in `EdHtml.plakette()`, die fünf Nachbauten im Browser ersetzt. **Entscheidungen:** Rot bekommt dasselbe Zeichen wie Orange, weil auch die Fehlermeldung es trägt; ein neues Symbol wäre eine neue Darstellung. Die Ausnahme heißt `schlicht` und gilt für vier benannte Gruppen. „kein Ende" warnt und behält das Zeichen. `.zaehler-orange` bleibt, weil der Zähler dieselben Tonnamen nutzt wie die Plakette. **Probleme:** Mehr falsche Töne als gemeldet (F-GV-21). Die Mockups der Kontenliste zeigen Plaketten noch ohne Zeichen; es gilt Nr. 542, die die Seite NutzerInnen ausdrücklich nennt |
+| 2027-01-01 | GV-05 | **Erledigt, Web 28.1.0.** Spalte „Status" nach Variante B, Worte und Töne einmal in `KONTO_STATUS_ANZEIGE`, auch für die Kontoseite. Das Demo-Konto ist über `edbak_ohne_demo_sql()` aus Zahlen, Mail und Auftrag genommen und wird auch einzeln abgelehnt. **Entscheidungen:** „aktiv" steht als bloßes Wort, damit die Spalte nie leer ist; auf dem Handy entfällt es. Die Kachel „Konten" auf der Seite Konto-Backups heißt „Konten, ohne Demo", solange es ein Demo-Konto gibt. Der Bilderlauf bekommt vier feste Prüfkonten (`pruefkonten.sh`). **Probleme:** F-GV-23, F-GV-24; F-GV-22 behoben |

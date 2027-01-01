@@ -7,7 +7,7 @@ Spielt den erzeugten Datensatz über die **regulären Wege** ein — kein SQL (R
 ```bash
 sh lokal_einrichten.sh     # von Null: Datenbank, install.php, Admin, Demo-Konto aus der Fixture (vor `--stufen konto` entfernen)
 sh lokal_starten.sh        # nur hochfahren: MariaDB, PHP-Server, TLS davor
-sh pruefkonten.sh          # Prüfkonten admin und support für den Bilderlauf (R4-08, wiederholbar)
+sh pruefkonten.sh          # Prüfkonten admin und support, dazu je ein eingeladenes, wartendes, unbestätigtes und gesperrtes Konto (wiederholbar)
 python3 einspielen.py --stufen konto
 php  demo_kennzeichnen.php                     # zwingend vor der ersten Anmeldung
 node passwort_setzen.mjs '<Einrichtungslink>' "$DEMOPW" rc.json   # DEMO_PASSWORT aus server/demo_lib.php

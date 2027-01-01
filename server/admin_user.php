@@ -1104,6 +1104,7 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
              Jener ist der Text, den die NutzerIn beim Anmelden
              liest — „Sieh in deinem Postfach nach", „Du bekommst eine
              Nachricht" —, und gehoert nicht auf die Seite der Verwaltung. */
+          $anzeige = konto_anzeigestatus($kStatus, ($u['password_hash'] ?? null) !== null);
           $statusSatz = match ($kStatus) {
               'unbestaetigt' => 'Die Adresse ist noch nicht bestätigt; ohne Bestätigung '
                               . 'verfällt die Registrierung nach '
@@ -1113,12 +1114,8 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
               default        => '',
           }; ?>
     <?php ui_karte_start(['titel' => 'Status', 'id' => 'karte-status',
-        'plakette' => ui_plakette(KONTO_STATUS[$kStatus] ?? $kStatus,
-            ['ton' => match ($kStatus) {
-                'aktiv'    => 'gruen',
-                'gesperrt' => 'rot',
-                default    => 'orange',
-            }])]); ?>
+        'plakette' => ui_plakette(KONTO_STATUS_ANZEIGE[$anzeige][0],
+                                  ['ton' => KONTO_STATUS_ANZEIGE[$anzeige][1]])]); ?>
       <?php if ($kStatus === 'gesperrt' && ($u['gesperrt_grund'] ?? '') !== ''): ?>
         <?php ui_zeile([
             'text'  => ($u['gesperrt_grund'] === 'selbstloeschung')

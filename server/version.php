@@ -9050,4 +9050,9 @@ declare(strict_types=1);
  *   selbst, auch die im Browser gebauten; was nur faerbt und nicht warnt,
  *   sagt das mit `schlicht`. „aktuell", „laeuft" und „an" sind ueberall gruen,
  *   „raeumt dort auf" ist blau. KORREKTUR; KEIN SCHEMA. */
-const WEB_VERSION = '28.0.1';
+/* 28.1.0 ZEIGT DEN STATUS JEDES KONTOS UND LAESST DAS DEMO-KONTO IN RUHE
+ *   (Schritt 13, Konzept GV, GV-05, E-GV-15; Nr. 594, 595). Die Kontenliste
+ *   hat eine Spalte „Status" mit „eingeladen" fuer Konten ohne Passwort und
+ *   zwei Filter dazu. Das Demo-Konto bekommt kein Konto-Backup mehr und
+ *   zaehlt in keiner Zahl, Mail und keinem Auftrag mit. NEBEN; KEIN SCHEMA. */
+const WEB_VERSION = '28.1.0';

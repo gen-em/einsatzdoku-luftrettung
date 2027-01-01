@@ -11573,3 +11573,35 @@ zutreffen.
      findet in Klassennamen nur noch Töne der Plakette und Kennzahl.
      Erledigt 01.01.2027 mit GV-04 (Web 28.0.1): `knopf-leise-hervor` und
      `karte-aktion-anlegen`; `.zaehler-orange` bleibt als Tonname.
+
+594. **Die Kontenliste zeigt nicht auf einen Blick, welche Konten gesperrt oder nur eingeladen sind.** · gehört zu: 13 · Stand: erledigt · seit 19.11.2026
+     *Aufgenommen 19.11.2026 von der BetreiberIn* (Verwaltung →
+     NutzerInnen, Bild mit drei Konten). Ein eingeladenes, noch nicht
+     eingerichtetes Konto (`status` aktiv, nie angemeldet) trägt kein
+     Zeichen; erkennbar ist es nur am Strich unter „Zuletzt angemeldet“.
+     Ein gesperrtes trägt eine kleine rote Plakette neben dem Namen
+     (`konto_status_plakette()` in `admin_users.php`), die in der Zeile
+     untergeht. *Weg:* eigene Plakette „eingeladen“ und eine Zeile, die
+     Sperre und Einladung schon von Weitem zeigt; dazu je ein Filter.
+     Neue Darstellung, also erst Mockup und Freigabe (`docs/Design.md`).
+     *Abnahme:* Bilderlauf mit je einem gesperrten, eingeladenen und
+     wartenden Konto; Kontrast der neuen Töne.
+     Erledigt 01.01.2027 mit GV-05 (Web 28.1.0): Spalte „Status“ in der
+     NutzerInnen-Liste, „eingeladen“ für Konten ohne Passwort, Filter
+     „Eingeladen“ und „Gesperrt“.
+
+595. **Das Demo-Konto zählt bei den Konto-Backups mit und erzeugt Warnungen.** · gehört zu: 13 · Stand: erledigt · seit 19.11.2026
+     *Aufgenommen 19.11.2026 von der BetreiberIn.* Das Demo-Konto setzt
+     sich alle 30 Minuten aus der Fixture zurück; eine Sicherung davon ist
+     wertlos, eine Warnung über sie Rauschen. Ausgenommen ist es heute an
+     keiner Stelle: der automatische Lauf (`edbak_auftrag_starten()`), die
+     Zahlen „überfällig“ und „nie“ (`edbak_stand_zaehlen()`: Kacheln,
+     Reiterzahl, Status), die Erinnerungsmail (`edbak_faellige_konten()`)
+     und die Plakette in Kontenliste und Kontoseite. *Weg (BetreiberIn,
+     19.11.2026: ganz heraus):* über `demo_id()` an allen vier Stellen
+     ausnehmen; statt der Plakette ein neutrales „Demo — wird nicht
+     gesichert“, kein Knopf „Konto-Backup erzeugen“. *Abnahme:* Probe mit
+     Demo-Konto ohne Backup — Zahlen 0, keine Mail, kein Paket.
+     Erledigt 01.01.2027 mit GV-05 (Web 28.1.0): Das Demo-Konto ist aus
+     Zahlen, Erinnerungsmail, Auftrag und Einzel-Backup ausgenommen und
+     zeigt „Demo, ohne Backup“.

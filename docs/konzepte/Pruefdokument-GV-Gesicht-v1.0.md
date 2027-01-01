@@ -1,6 +1,6 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-04 (Web 28.0.1). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-05 (Web 28.1.0). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
@@ -23,3 +23,4 @@ Stand 2027-01-01, nach GV-04 (Web 28.0.1). Es wächst mit jedem Paket und wird m
 | P-GV-04 | BetreiberIn | Einstellungen → Backup, ein altes eigenes Backup mit richtigem Passwort einspielen | „Dieses Backup stammt aus einer älteren Fassung …", nichts geändert | eine andere Meldung erscheint oder Daten dazukommen | GV-02 |
 | P-GV-05 | BetreiberIn | Produktiv: neues eigenes Backup in ein zweites, leeres Konto einspielen, danach das Konto löschen (Konzept, Abschnitt 5 Punkt 6) | Alle Einsätze mit Spuren und Patientenangaben | Zahlen weichen ab oder Angaben unlesbar sind | GV-02 |
 | P-GV-06 | beide | Demo-Konto zurücksetzen, dann an- und abmelden | `teekanne-wanderstock-58` gilt, das alte Passwort nicht mehr | das alte noch gilt | GV-02 |
+| P-GV-07 | beide | Verwaltung → NutzerInnen, Kopf „Status" anklicken; danach Betrieb → Status | Gesperrte und eingeladene Konten oben, das Demo-Konto mit „Demo, ohne Backup" und ohne Kästchen; keine Zahl zählt es mit | das Demo-Konto als „nie gesichert" oder „überfällig" erscheint | GV-05 |
