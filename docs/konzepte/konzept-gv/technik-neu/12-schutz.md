@@ -81,3 +81,81 @@ zurücknehmen.
 **Die Adresse des Gegenübers** liefert `netz_client_ip()`. `X-Forwarded-For` gilt nur, wenn `REMOTE_ADDR` in
 `netz.vertrauenswuerdige_proxys` steht, und dann der **letzte** Eintrag, weil den ersten jeder selbst schreiben kann. Ohne
 diese Angabe zählt der Ratenschutz hinter einem Proxy alle als eine Person.
+
+### Ratenschutz {#raten}
+
+`ratelimit_lib.php` zählt je **Topf** und **Merkmal** (Konto oder Adresse) in `rate_limits`. Grenze, Fenster, Dauer und die
+Frage, ob ein Topf eine Leiter hat, stehen in `RATE_GRENZEN` mit Begründung; maßgeblich ist diese Tabelle im Code.
+
+**Die Leiter:** Jede weitere Sperre dauert länger, in der Vorgabe 15, 20, 30 und 60 Minuten. Nach 24 Stunden ohne
+Fehlversuch beginnt sie von vorn. Einstellbar unter Betrieb → Servereinstellungen.
+
+| Töpfe | Leiter | Grund |
+|---|---|---|
+| `login`, `login_ip`, `salt`, `blatt`, `totp`, `notweg`, `notweg_ip`, `ingest`, `ingest_ip` | ja | jemand rät; eine längere Sperre kostet den ehrlichen Fall nur Zeit |
+| `reset` | nein | sperrt ohnehin eine Stunde, und still: Die Antwort ist dieselbe wie sonst |
+| `pair`, `pair_start`, `pair_code` | nein | eine lange Sperre beendete eine Kopplung, die gerade läuft |
+| `demo`, `demog`, `testmail`, `csp`, `kontopaar`, `health`, `rt_vorschau`, `reg`, `regg`, `regz` | nein | zählen Menge, nicht Fehlversuche |
+
+- **Konto und Adresse sind zwei Töpfe** (`login` 10, `login_ip` 50), sonst sperrte hinter einem Kliniknetz die zehnte
+  Vertipperin alle anderen aus. Wer einen Konto-Topf ruft, gibt `rate_nur_konto()` mit: `rate_merkmale()` hängt die Adresse
+  immer an. Nach einer gelungenen Anmeldung leert `login.php` beide.
+- **Eine laufende Sperre endet nicht mit dem Zählfenster.** Sonst befreite sich ein Gesperrter durch weiteres Klopfen.
+- **Aufheben:** Ein neues Passwort gibt das Konto frei (`rate_konto_freigeben()`), nicht die Adresse. Der Knopf der
+  Verwaltung ruft `rate_sperre_aufheben()`. `rate_erfolg()` taugt dafür nicht, es nimmt die Merkmale des **Aufrufers**.
+- Fehlen die Spalten der Leiter vor einem Update, zählt der Grundschutz weiter; die Leiter ist eine eigene Anweisung.
+
+**Die Verlangsamung:** Ab 200 Fehlversuchen in 15 Minuten über alle Konten wartet jede gescheiterte Anmeldung 1, 2, 4 oder
+8 Sekunden. Das geht durch `rate_gleiche_dauer_gebremst()`, denn ein zweites Warten daneben zerstörte die gleiche Dauer
+(§antwortzeit). **Wer gesperrt ist, wartet nicht:** Jede wartende Anfrage hält einen PHP-Prozess, und die Bremse wäre sonst
+selbst die Überlast.
+
+**Die Sicherheitsseite** (`betrieb_sicherheit.php`) zeigt Sperren, Verlangsamung, abgewiesene Geräte und die Ereignisse der
+letzten 30 Tage; aufheben ist ihre einzige Handlung. Sperrereignisse schreiben nur Töpfe mit Leiter, und die Karte sagt
+das, sonst läse sich eine kurze Liste als Entwarnung. Die Mail dazu lässt sich abschalten, das Protokoll nicht.
+
+### Mengenbremse der Geräte {#mengenbremse}
+
+`ingest.php` zählt nur Fehlversuche, 30 in 15 Minuten, in zwei Töpfen: `ingest` bei bekannter Kennung mit falschem Schlüssel,
+`ingest_ip` bei unbekannter. 30 lässt einen Schlüsselwechsel zu, bei dem die Pakete eines ganzen Dienstes nacheinander in
+die Abweisung laufen.
+
+- **Geprüft wird vor der Geräteabfrage,** gezählt nur dort, wo `401` herauskommt. Eine Bremse hinter der Arbeit bremst
+  nichts.
+- **Beide Schwellen sind gleich,** weil verschiedene verrieten, ob es die Kennung gibt. Ein Rest bleibt: Wer erst die
+  fragliche und dann eine erfundene Kennung schickt, sieht den Unterschied. Die Kennung ist Zufall und kein Geheimnis.
+- Antwort: `429` mit `Retry-After`. Das Handy liest die Zeile, die Garmin-Uhr bekommt keine Kopfzeilen und wartet feste
+  Zeiten.
+- `devices.abgewiesen_seit` und `abgewiesen_anzahl` tragen den Vermerk in Einstellungen → Geräte und auf die Statusseite; der
+  nächste gelungene Upload leert sie, sonst nach 30 Tagen der Aufräumjob.
+
+### Ausgelastet {#ueberlast}
+
+Weist die Datenbank eine **Verbindung** ab (`UEBERLAST_CODES`: 1040, 1203, 1226), antwortet `db()` mit 503 und
+`Retry-After: 5` statt mit einem Fehler. Seiten bekommen einen Satz, Endpunkte `{"error":"ausgelastet"}`. Geräte warten und
+liefern nach.
+
+- **Gezählt wird in einer Datei** (`server/.zustand/ueberlast.json`), denn die Datenbank antwortet gerade nicht. Die
+  Statusseite färbt sich ab zehn Vorfällen in einer Stunde.
+- Diese Antwort lädt `kopfzeilen_seite()` nicht, und ein Riegel verhindert, dass sie selbst wieder eine Verbindung sucht;
+  sonst liefe sie im Kreis.
+- Auf der Kommandozeile wird gezählt, aber nicht geantwortet: Ein Job soll seinen Fehler sehen.
+- Dauerhafte Verbindungen (`ATTR_PERSISTENT`) bleiben aus, sie belegen genau diesen Platz.
+
+**Gedrängel** ist dasselbe eine Ebene tiefer: 1213 (Deadlock) und 1205 (Sperre nicht bekommen) antworten ebenfalls mit 503.
+`ingest.php` wiederholt seinen Rumpf bis zu dreimal mit Zufallsabstand und schreibt Tageszeitraum und `last_seen` erst
+**nach** dem Commit. Diese Zeilen teilen alle Pakete eines Diensttags; in der Transaktion warteten zwei Uploads
+aufeinander. Was der Rumpf ergänzt und die Antwort liest, geht am Anfang jedes Anlaufs auf Anfang.
+
+### Rechtstexte ausgeben {#rechtstexte}
+
+`rt_html()` in `rechtstexte_lib.php` ist die einzige Stelle, an der aus einer Eingabe HTML wird: erst säubern (auch
+Steuerzeichen für die Schreibrichtung, mit denen ein Link etwas anderes zeigt als sein Ziel), dann den **ganzen** Text
+maskieren, erst danach Struktur erkennen. Heraus kommen nur `h2 h3 p br ul ol li a` mit `href`, und Ziele nur von einer
+Positivliste; ein abgelehntes bleibt als Text stehen. Nachweis: `tools/proben/rechtstexte/`.
+
+- **Die Vorschau rendert auf dem Server** (`api/rechtstext_vorschau.php`). Ein zweiter Renderer im Browser läse eines
+  Tages anders als der öffentliche.
+- **Die öffentlichen Seiten laden `auth_guard.php` nicht,** der leitete auf die Anmeldung um. Sie nehmen eine vorhandene
+  Sitzung an (`sitzung_starten('lesend')`), legen keine an und lesen die Rolle aus der Datenbank.
+- Eine Historie der Texte gibt es nicht; mitgeliefert wird keiner.

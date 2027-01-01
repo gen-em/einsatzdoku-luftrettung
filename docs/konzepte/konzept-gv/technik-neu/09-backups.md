@@ -58,3 +58,42 @@ ist leer, eine Nachweisdatei im Webroot belegt den Zugriff, und die Datei kommt 
 Formular. Die Seite verrät nichts: Fehler nennt sie nur mit Kennung. Erst entsteht ein Klartext-Dump, dann wird er
 zeilenweise eingespielt und danach gelöscht. Migrationen laufen dort nicht; eine Seite ohne Anmeldung soll keine Spalten
 löschen können.
+
+### Konto-Backups der Verwaltung {#serverbestand}
+
+Ein Konto-Backup entsteht auf dem Server, ohne dass die Verwaltung die geschützten Angaben lesen kann: `edbak_build()` lässt
+sie unter dem Inhaltsschlüssel. Es liegt in `server/sicherungen/<kontokennung>/`, daneben `konto.json` als Verzeichnis und
+Begleitdatei. In die Datenbank gehört es nicht: Auf geteiltem Webspace ist `max_allowed_packet` oft 16 MB, und ein Backup
+im selben Behälter wie das Gesicherte ist keines.
+
+- **Gegen den Abruf** schützen eine `.htaccess`, die jeder Schreibzugriff nachlegt, und der nicht erratbare Ordnername. Die
+  Kennung (`users.account_key`) erscheint deshalb nie in einer Seite; Formulare tragen `edbak_handgriff()`. Adresse und
+  Kontonummer taugen nicht als Name: Die eine ändert sich, die andere kann nach einem Neustart wieder vergeben werden.
+- **Gebaut wird in Fenstern zu 250 Einträgen** in einem Bauordner; das Archiv nimmt die Dateien mit `addFile()` auf.
+  `addFromString()` hielte alles bis zum Schluss im Speicher.
+- **Die Speichergrenze** wird vor dem Bau geprüft und lehnt ab. Verdrängt wird nie still.
+- **Verdrängung** (`edbak_verdraengen()`) läuft nach jedem Sichern nach Anzahl, nicht nach Alter. Das jüngste und ein
+  freigegebenes Paket bleiben immer.
+- **„Alle sichern"** arbeitet 20 Sekunden je Anfrage, das älteste Konto zuerst, und der Job `adminbackup` macht weiter. Der
+  Auftrag in `app_state` ist ein Zeiger, keine Liste. Der Rahmen misst auch den Speicher (`jobs_speicher_knapp()`).
+- **Das Demo-Konto ist ausgenommen.** Jede neue Abfrage über Konten mit Backups nimmt `edbak_ohne_demo_sql()`.
+- Die Liste der NutzerInnen liest den Stand mit einem Verzeichnisdurchlauf (`edbak_staende()`) und sucht, filtert und
+  sortiert danach im Speicher; zwei Filter kennen kein SQL.
+
+**Zurückspielen** entscheidet `edbak_weg()` an der Kennung:
+
+| Fall | Weg |
+|---|---|
+| Paket und Ziel tragen dieselbe Kennung | direkt einspielen |
+| verschiedene Kennung, mit geschützten Angaben | nur als Freigabe an die NutzerIn |
+| verschiedene Kennung, ohne geschützte Angaben | direkt einspielen |
+| geschützte Angaben, aber `pat_wrap_rc` fehlt | gesperrt; den Inhaltsschlüssel öffnet niemand mehr |
+
+**Eine Freigabe** bekommt nur das Herkunftskonto oder ein Konto mit derselben Adresse wie in der Begleitdatei, und nicht,
+solange dessen Adresswechsel unbestätigt ist (`edbak_freigabe_erlaubt()`, geprüft beim Erteilen und beim Einlösen). Sie
+verlangt einen frischen Code, steht im Protokoll und geht als Mail an beide Adressen. Einlösen läuft im Browser: Der
+Wiederherstellungsschlüssel öffnet `pat_wrap_rc`, der Browser schlüsselt jeden Einsatz auf das eigene Konto um und spielt
+über denselben Weg ein wie ein eigenes Backup.
+
+**Die Erinnerung** an überfällige Backups plant der Aufräumjob höchstens einmal je Woche. Sie nennt Adressen und Alter,
+sonst nichts. Ihre Marke wird vor dem Versand gesetzt: Eine ausgefallene Mail ist billiger als eine doppelte.

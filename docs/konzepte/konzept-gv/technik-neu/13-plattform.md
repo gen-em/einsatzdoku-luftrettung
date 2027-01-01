@@ -39,3 +39,10 @@ HTTPS-Tor ohne Datenbank auskommen. Die Wartungsseite bekommt den Namen beim Ein
 - **`app_url()`** baut jede Adresse; einen doppelten Schrägstrich gibt es so nicht.
 - In den Apps ist `nadoku.gen-em.org` die Vorgabe der Serveradresse. Wer eine eigene Installation betreibt, baut eigene Apps.
   Der Paketname `org.genem.nadoku` bleibt, sonst bräche jede installierte App.
+
+### Logo der Installation {#logo}
+
+Drei Ebenen: `LOGO_STANDARD_VORGABE` im Code, `app_state.logo_standard` für die Installation, `users.logo_wahl` für ein Konto.
+In der Sitzung steht die **Wahl**, nicht ihr Ergebnis; so wirkt ein neuer Standard sofort bei allen, die ihm folgen. Nur
+„wechselnd" wird bei der Anmeldung ausgewürfelt. `logo_src()` bedient die Seiten ohne Sitzung; `app.logo_path` gewinnt nur
+mit einer fremden Datei.
