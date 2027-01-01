@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['confirm'] ?? '') === 'ja')
 require_once __DIR__ . '/ui.php';   // auth_guard.php laedt sie bereits
 ui_seite_start(['titel' => 'Einsatz löschen']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $m['day_id'] !== null ? (int)$m['day_id'] : null]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#loeschen-und-papierkorb', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $m['day_id'] !== null ? (int)$m['day_id'] : null]); ?>
 
   <?php ui_titelzeile([
       'titel'   => 'Einsatz löschen?',

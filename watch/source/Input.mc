@@ -27,7 +27,7 @@
 // angefangene Kopplung.
 // Deshalb merkt onKeyPressed jede gedrueckte Taste, auch die, die es dem
 // System ueberlaesst (_fremdKey). Am Geraet gemeldet am 03.09.2026; im
-// Simulator NICHT nachstellbar (Geraete-Eingabe.md 6: Tastensperren bildet er
+// Simulator NICHT nachstellbar (tools/uhr-pruefstand/geraete.md 6: Tastensperren bildet er
 // nicht ab), der Beleg ist die Uhr.
 //
 // Warum SELECT_LONG auf der Venu doppelt liegt: Das Handbuch der Venu 3 nennt
@@ -36,7 +36,7 @@
 // langen Action-Druck ab, bleibt die App ueber den langen Zurueck-Druck
 // bedienbar. Beide Wege sind gegeneinander entprellt.
 //
-// Gemessene Grundlage aller Zuordnungen: docs/Geraete-Eingabe.md
+// Gemessene Grundlage aller Zuordnungen: tools/uhr-pruefstand/geraete.md
 using Toybox.WatchUi;
 using Toybox.System;
 using Toybox.Timer;
@@ -63,7 +63,7 @@ module Input {
      * WOHER EIN BEHAVIOR KOMMT, SAGT CONNECT IQ NICHT. `onNextPage` entsteht
      * aus DOWN und aus dem Wischen, `onSelect` aus START und aus dem Tippen,
      * und das Roh-Ereignis einer belegten Geste wird gar nicht zugestellt
-     * (Geraete-Eingabe.md 4.2) -- abfangen laesst es sich also nicht. Was
+     * (tools/uhr-pruefstand/geraete.md 4.2) -- abfangen laesst es sich also nicht. Was
      * sich sehen laesst, ist die Taste: Jeder Delegate der App meldet jedes
      * Druecken und Loslassen hierher (`tasteGesehen`). Ein Behavior, vor dem
      * keine Taste unten war und keine in den letzten TASTE_FENSTER_MS
@@ -106,7 +106,7 @@ module Input {
 //
 // Lang-Druecke erkennt die App selbst: onKeyPressed startet einen Timer ueber
 // Const.LONG_PRESS_MS, der noch waehrend des Haltens feuert. Das ist auf allen
-// drei Geraeten gemessen und funktioniert (docs/Geraete-Eingabe.md).
+// drei Geraeten gemessen und funktioniert (tools/uhr-pruefstand/geraete.md).
 //
 // onKeyPressed gibt fuer verarbeitete Tasten TRUE zurueck und schluckt das
 // Ereignis damit. Wichtig auf Touchgeraeten: Sonst erzeugte das System
@@ -197,7 +197,7 @@ class ActionDelegate extends WatchUi.BehaviorDelegate {
      * Halte-Uhr laeuft ab, als sei es ein langer Druck. Auf der
      * Reanimationsseite buchte so jeder kurze UP/DOWN-Druck etwa 1 s nach
      * dem Wechsel Adrenalin bzw. Rhythmuskontrolle (Fenix 6 Pro; im
-     * Simulator nicht nachstellbar, Geraete-Eingabe.md 6). */
+     * Simulator nicht nachstellbar, tools/uhr-pruefstand/geraete.md 6). */
     function halteAbbrechen() as Void {
         if (_timer != null) { _timer.stop(); }
         _heldKey = null;
@@ -333,7 +333,7 @@ class TastenDelegate extends WatchUi.BehaviorDelegate {
     /* EIN DRUCK AUF START WAEHLT -- AUCH OHNE onSelect. Auf einer Fenix 6
      * tat START im Schnellmenue gar nichts mehr (21.11.2026), waehrend es
      * auf den Hauptseiten wirkte; die Reihenfolge von `onSelect` und den
-     * Tastenereignissen ist am Geraet nie gemessen (Geraete-Eingabe.md 6).
+     * Tastenereignissen ist am Geraet nie gemessen (tools/uhr-pruefstand/geraete.md 6).
      * Gewaehlt wird weiter ueber das `onSelect` des Systems. Zwei
      * Rueckfallwege kommen dazu:
      *

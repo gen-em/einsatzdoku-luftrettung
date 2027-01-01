@@ -81,18 +81,53 @@
       "begruendung": "Kopfzeilen und Spaltenschluessel der Import-Profile sowie die Spaltenbeschriftungen des Fremdformats. Sie muessen alte und fremde Dateien WIEDERERKENNEN — die Beschriftung einer Excel-Spalte ist ein Formatfeld (E-P2-11)."
     },
     {
-      "id": "handbuch-uhrkapitel",
+      "id": "handbuch-geraete-koppeln",
       "datei": "docs/Handbuch.md",
-      "abschnitt": "^## 2\\. Die Uhr-App",
+      "abschnitt": "^## Geräte koppeln",
       "klasse": "G",
-      "begruendung": "Kapitel 2 beschreibt die Garmin-App als Gegenstand: unterstuetzte Modelle, Tastenwege je Uhr, Oberflaechen. Dort ist Garmin nicht eine von mehreren Plattformen, sondern die beschriebene Sache (E-P2-15). Abschnitt 2.0 ist zugleich die Tabelle, auf die die geraetefreien Texte verweisen (E-P2-02)."
+      "begruendung": "Koppeln, Verlust und Weitergabe unterscheiden sich je Plattform: Die Garmin-Uhr hat einen eigenen Zugang zum Server, und ihre Karte heisst in der Anwendung „Garmin-Uhr\"; die Wear-OS-Uhr sendet ueber das Handy. Ein geraetefreies „Uhr\" waere hier eine Anleitung, der niemand folgen kann (E-P2-02, E-OF-25)."
     },
     {
-      "id": "handbuch-luftreiter",
+      "id": "handbuch-uhrkapitel",
       "datei": "docs/Handbuch.md",
-      "abschnitt": "^### 4\\.4",
+      "abschnitt": "^## Mit der Garmin-Uhr dokumentieren",
+      "klasse": "G",
+      "begruendung": "Das Kapitel beschreibt die Garmin-App als Gegenstand. Die Tastennamen gelten fuer Fenix und Forerunner; fuer die Venu verweist es auf „Tasten je Uhr\" (E-P2-02, E-P2-15)."
+    },
+    {
+      "id": "handbuch-uhr-nachschlagen",
+      "datei": "docs/Handbuch.md",
+      "abschnitt": "^### (Tasten je Uhr|Seiten der Uhr-App|Tasten in der Reanimation|Meldungen der Uhr)",
+      "klasse": "G",
+      "begruendung": "Nachschlageteil der Garmin-App: dieselbe Handlung je Uhrmodell, und zu jeder Meldung die Taste, die das Display anbietet (E-P2-02)."
+    },
+    {
+      "id": "handbuch-rea-nur-garmin",
+      "datei": "docs/Handbuch.md",
+      "zeile": "Eine Reanimation hält nur die Garmin-Uhr fest",
+      "klasse": "G",
+      "begruendung": "Die Wear-OS-App und das Handy erfassen keine Reanimation. Ohne den Namen der Plattform waere der Satz fuer einen Teil der Uhren falsch."
+    },
+    {
+      "id": "handbuch-logowahl",
+      "datei": "docs/Handbuch.md",
+      "zeile": "Hubschrauber, Fahrzeug, wechselnd je Anmeldung",
+      "klasse": "Homonym",
+      "begruendung": "Die Logo-Wahl bietet zwei Zeichen an. Der Satz nennt beide gleichrangig und beschreibt das BILD, nicht die Einsatzart (E-P3-20)."
+    },
+    {
+      "id": "handbuch-luftkacheln",
+      "datei": "docs/Handbuch.md",
+      "zeile": "^\\| \\*\\*Luft\\*\\* \\| dazu Flugkilometer",
       "klasse": "F",
-      "begruendung": "Beschreibt den Luftrettungs-Reiter und begruendet dessen Wortwahl. Bleibt unveraendert (E-P2-04); ohne diesen Abschnitt waere nicht erklaert, warum eine Kachel „Flugtage\" heisst und die daneben „Diensttage\"."
+      "begruendung": "Die Kacheln der Ansicht „Luft\" heissen in der Anwendung so; die Zeile nennt sie mit ihrem Namen (E-P2-04)."
+    },
+    {
+      "id": "handbuch-artzeichen",
+      "datei": "docs/Handbuch.md",
+      "zeile": "\\| Hubschrauber, Rettungswagen \\|",
+      "klasse": "Homonym",
+      "begruendung": "Erklaert, wie die Artzeichen aussehen. Beide Arten stehen gleichrangig in derselben Zeile (E-P2-14); das Wort bezeichnet die Zeichnung, nicht den Einsatz."
     },
     {
       "id": "technik-uhrkapitel",
@@ -130,21 +165,6 @@
       "bis": "assets/dialog\\.js",
       "klasse": "G",
       "begruendung": "Seit Web 24.5 (Konzept OF, E-OF-25) stehen die Geraete nach TYP in zwei Karten, „Garmin-Uhr\" und „Android-Handy und Wear-OS-Uhr\", und der Koppel-Dialog fuehrt je Typ: App aus dem Connect IQ Store bzw. Play Store, der Tastenweg der Kopplung (Fenix, Forerunner: DOWN, dann START halten — die Venu 3s hat beides nicht). Genannt wird die Plattform dort, wo sie die Sache IST; ein geraetefreies „Store\" waere eine Anleitung, der niemand folgen kann. Vorgaenger: `garmin-zusatz-kopplung` (E-P2-02) und `app-installieren-plattformen` (S8/AP6), beide hier aufgegangen."
-    },
-    {
-      "id": "handbuch-geraete-nach-typ",
-      "datei": "docs/Handbuch.md",
-      "von": "\\*\\*Die Geräte stehen nach Typ in zwei Karten\\*\\*",
-      "bis": "Meldung sagt es\\.",
-      "klasse": "G",
-      "begruendung": "Das Handbuch beschreibt die Karten so, wie sie heissen (Konzept OF, E-OF-25): „Garmin-Uhr\" und der Connect IQ Store gehoeren zur Sache, wie in `geraete-nach-typ`."
-    },
-    {
-      "id": "handbuch-app-installieren",
-      "datei": "docs/Handbuch.md",
-      "abschnitt": "^### 10\\.1 Die App installieren",
-      "klasse": "G",
-      "begruendung": "Der Handbuch-Abschnitt „Die App installieren\" nennt die Plattformen, WEIL der Weg zur App je Plattform ein anderer ist: Connect-IQ-Store fuer die Uhr, Play Store fuer Handy und Wear OS, APK als Rueckfall. Ein geraetefreies „Store\" waere hier keine Neutralitaet, sondern eine Anleitung, der niemand folgen kann. Gegenstueck zu `app-installieren-plattformen` fuer den Code."
     },
     {
       "id": "statistik-hersteller-garmin",
@@ -304,13 +324,6 @@
       "begruendung": "Rueckfallliste zu dt_art_symbole(); dieselbe Begruendung wie dort — der Wert benennt die Symboldatei, nicht die Einsatzart."
     },
     {
-      "id": "handbuch-artzeichen",
-      "datei": "docs/Handbuch.md",
-      "zeile": "ein Hubschrauber",
-      "klasse": "Homonym",
-      "begruendung": "Das Handbuch beschreibt, WIE das Artzeichen aussieht: ein Hubschrauber steht fuer luftgebunden, ein Rettungswagen fuer bodengebunden. Beide Arten sind in derselben Zeile gleichrangig genannt (E-P2-14); das Wort bezeichnet die Zeichnung, nicht den Einsatz."
-    },
-    {
       "id": "technik-logodateien",
       "datei": "docs/Technik.md",
       "zeile": "Hubschrauber und NEF, aus dem Branding-Repo",
@@ -388,13 +401,6 @@
       "begruendung": "Die Produktmarke NAdoku hat zwei gleichrangige Zeichen, Hubschrauber und NEF (E-P3-20, E-MA-05). Der Satz beschreibt das BILD, nicht die Einsatzart."
     },
     {
-      "id": "handbuch-wartung-zeichen",
-      "datei": "docs/Handbuch.md",
-      "zeile": "immer den Hubschrauber; sie kommt ohne Datenbank aus",
-      "klasse": "Homonym",
-      "begruendung": "Die Produktmarke NAdoku hat zwei gleichrangige Zeichen, Hubschrauber und NEF (E-P3-20, E-MA-05). Der Satz beschreibt das BILD, nicht die Einsatzart. Die Wartungsseite zeigt fest eines der beiden Zeichen, weil sie den Standard ohne Datenbank nicht kennt (E-MA-22)."
-    },
-    {
       "id": "technik-wartung-zeichen",
       "datei": "docs/Technik.md",
       "zeile": "zeigt \\*\\*fest den Hubschrauber\\*\\*",
@@ -456,27 +462,6 @@
       "zeile": "'hubschrauber' => \\['text' => 'Hubschrauber \\(RTH\\)'\\]",
       "klasse": "Homonym",
       "begruendung": "Die Logo-Wahl aus E-P3-20 bietet ausdruecklich zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Wert benennt, WELCHES BILD gewaehlt ist — beide Arten stehen gleichrangig nebeneinander, und genau das ist der Zweck der Wahl. Die Beschriftung der Wahlmoeglichkeit; die Zeile darunter nennt das Fahrzeug."
-    },
-    {
-      "id": "handbuch-logowahl-zwei",
-      "datei": "docs/Handbuch.md",
-      "zeile": "bringt zwei Zeichen mit — einen Hubschrauber und ein Fahrzeug",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet ausdruecklich zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt das BILD, nicht die Einsatzart."
-    },
-    {
-      "id": "handbuch-logowahl-zeile",
-      "datei": "docs/Handbuch.md",
-      "zeile": "\\*\\*Hubschrauber \\(RTH\\)\\*\\* \\| immer der Hubschrauber",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet ausdruecklich zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt das BILD, nicht die Einsatzart. Die Zeile darunter nennt das Fahrzeug."
-    },
-    {
-      "id": "handbuch-logostandard-vorher",
-      "datei": "docs/Handbuch.md",
-      "zeile": "stattdessen immer den Hubschrauber, gleich wie der Standard",
-      "klasse": "Homonym",
-      "begruendung": "Die Logo-Wahl aus E-P3-20 bietet zwei Logos an: Hubschrauber (RTH) und Fahrzeug (NEF). Der Satz nennt beide gleichrangig und beschreibt das BILD, nicht die Einsatzart. Der Halbsatz erklaert den Fund F-P3-AN: Bis Web 9.9.0 zeigte die Anmeldeseite immer dasselbe BILD, statt dem eingestellten Standard zu folgen. Ohne die Nennung waere nicht gesagt, was falsch war."
     },
     {
       "id": "technik-logostandard-appstate",
@@ -720,23 +705,6 @@
       "begruendung": "Aufgestellt in S9/AP3 (E-S9-03). „Spur“ ist der Fachbegriff des Projekts und bleibt dort, wo er Fachbegriff ist; CLAUDE.md 4 nennt ihn namentlich. docs/Design.md nennt Zeichenklassen und Bausteine (`.geo-schild`, Spurfarben `--spur-1..8`), also Code, nicht Anzeige. Das Handbuch dagegen ist umgestellt: `grep -c Spur docs/Handbuch.md` = 0 (vorher 41 Zeilen)."
     },
     {
-      "id": "spur-handbuch-zitat-alt",
-      "bereich": "c",
-      "datei": "docs/Handbuch.md",
-      "muster": "spur",
-      "klasse": "C",
-      "zeile": "Bis dahin hie|„Spur · 852 Punkte",
-      "begruendung": "Ein ZITAT des alten Wortlauts, mit Versionsangabe: „Seit Web 15.9.0 steht keine Zahl mehr darin. Bis dahin hiess sie „Spur · 852 Punkte“ bzw. „Spur ausgeduennt · 113 von 443 Punkten“.“ Dieselbe Klasse wie bei `abflug` („Saetze mit Versionsangabe bleiben“): Wer nachliest, warum die Plakette heute anders heisst, braucht den alten Namen — sonst findet er die Stelle nicht wieder. Ohne dieses eine Zitat ist das Handbuch frei von „Spur“."
-    },
-    {
-      "id": "handbuch-geraete-verlust-garmin",
-      "datei": "docs/Handbuch.md",
-      "von": "\\*\\*Uhr verloren\\? Sofort trennen\\.\\*\\*",
-      "bis": "^\\*\\*„Entkoppeln\\\" hiess",
-      "klasse": "G",
-      "begruendung": "Der Kasten zum Geraeteverlust (Abschnitt 10, Backlog Nr. 134) sagt, dass der Zugangsschluessel auf der GARMIN-Uhr im Klartext liegt. Das ist keine Plattformnennung aus Bequemlichkeit, sondern die Sache selbst: Genau dieser Satz gilt fuer die Garmin-Uhr und NICHT fuer die Wear-OS-Uhr, die weder Serveradresse noch Schluessel kennt (E-S4-11) -- der Kasten sagt das im letzten Absatz ausdruecklich. Ein geraetefreies „Uhr“ waere hier keine Neutralitaet, sondern eine falsche Warnung an alle, die eine Wear-OS-Uhr tragen. Dieselbe Ueberlegung wie `statistik-hersteller-garmin` und `garmin-zusatz-kopplung` (E-P2-02): genannt wird die Plattform dort, wo sie die Sache IST."
-    },
-    {
       "id": "technik-uhrvorgabe-garmin",
       "datei": "docs/Technik.md",
       "zeile": "sichtbar in Garmin Connect|die Uhr zeigt das Feld in Garmin Connect",
@@ -831,15 +799,6 @@
       ],
       "zeile": "exportTitle|Titelzeile in F1|Jahresliste \"Einsatzdokumentation",
       "begruendung": "Vom Auftraggeber entschieden am 23.09.2026: stehen lassen. Der Wert wird NIE verglichen, sondern in Zelle F1 der exportierten Excel-Datei geschrieben (`export.js` 496) -- er ist der Kopf eines Dokuments, das die Betreiberin aus dem Haus gibt, und das Profil heisst gerade deshalb so, weil es dieses eine Layout bedient. PREIS, benannt: Das oeffentliche Repositorium nennt die reale Kennung an dieser einen Stelle weiter. Der saubere Weg waere ein Wert in den Einstellungen -- das ist eine neue Funktion mit Feld, Migration und Handbuchabschnitt und gehoert in ein eigenes Paket. GILT FUER BEIDE STELLEN: den Wert in `import_profiles.js` und die Zeile in `docs/Export-Format.md`, die BESCHREIBT, was in Zelle F1 steht. Eine Doku, die einen anderen Titel nennt als die Datei traegt, ist falsch -- deshalb haengen die beiden zusammen und stehen unter derselben Ausnahme. SEIT R4-07 AUCH DER KOMMENTAR UEBER DEM PROFIL (`// Jahresliste \"Einsatzdokumentation ...\"` in `import_profiles.js`): Die Klasse `namen` liest seither Kommentare (E-R4-19), und dieser benennt dasselbe Fremdformat -- eine dritte Stelle derselben Sache, keine neue."
-    },
-    {
-      "id": "notarzt-als-name",
-      "klasse": "Homonym",
-      "muster": [
-        "hausform-rollen-maennlich"
-      ],
-      "zeile": "Notarzt-Erweiterung|Konzept-Notarzt|„Notarzt\\\"|'Notarzt'|Notarzt\\\" in der Testmail",
-      "begruendung": "NAME, NICHT ROLLE. Drei Sorten: (1) „Notarzt-Erweiterung\" ist der Name eines Arbeitspakets aus Web 6.0.0 und steht so in der Historie -- ein Paketname wird nicht gegendert. (2) `„Notarzt\"` in Anfuehrungszeichen im Handbuch nennt das WORT, das jemand als Passwort waehlen koennte; die Sperrliste schwacher Passwoerter enthaelt es, und der Satz zaehlt auf, was dort steht (E-PK-37: ein Wort, das ALS WORT genannt wird). (3) „Einsatzdokumentation Notarzt\" in der Testmail ist der Instanzname, ein Eigenname."
     },
     {
       "id": "wortnennung-hausform",

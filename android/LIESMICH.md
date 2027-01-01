@@ -837,7 +837,7 @@ auch das APK austauschen kann.
 reist nur über HTTPS (E-S4-14, Nr. 142), folgt keiner Umleitung (Android
 0.13.0), und der Server kennt ihn nur als SHA-256 (E-S5-42). Wer die
 Verbindung trotz allem mitliest, hat ein Gerät in der Hand — und dann trennt
-die Kontoinhaberin es im Web (Handbuch 10), was den Schlüssel ungültig macht.
+die Kontoinhaberin es im Web (Handbuch, „Uhr oder Handy verloren"), was den Schlüssel ungültig macht.
 
 **Wann das neu zu entscheiden wäre:** wenn die App mit Installationen
 spricht, deren Betreiber die App nicht selbst bauen, oder wenn der Betreiber
@@ -1533,7 +1533,7 @@ so, wie `tools/uhr-pruefstand/` Stufe II für die Garmin-Uhr ist. Werkzeug:
   und die Zustellung klemmt, liegt es an der Kopplung.
 - **Die Uhr-App ist blind gebaut.** Rundung, Schriftgrößen, Berührziele,
   Haltedauer und Sperrfrist sind gewählt und am Gerät nachzumessen; sie
-  gehören danach in den Wear-Teil von `docs/Geraete-Eingabe.md`. Geprüft ist
+  gehören danach in den Wear-Teil von `tools/uhr-pruefstand/geraete.md`. Geprüft ist
   seit C1 die Schicht darunter: `Uhrbedienung` ist eine reine
   Zustandsmaschine ohne Compose-Bezug, und ihre 21 Fälle schreiben das
   Bedienbild fest, bevor es jemand gesehen hat. Ungeprüft bleibt alles

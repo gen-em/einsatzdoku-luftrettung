@@ -41,7 +41,7 @@ declare(strict_types=1);
  */
 
 /* Die Modelltabelle der Probe. Drei echte Teilenummern aus
- * `docs/Geraete-Eingabe.md` — sie stehen dort mit gemessenen Displaymaßen und
+ * `tools/uhr-pruefstand/geraete.md` — sie stehen dort mit gemessenen Displaymaßen und
  * sind damit belegt, nicht erfunden. Der vierte Eintrag ist ein ERFUNDENER
  * Radcomputer: Er prüft den einen Fall, in dem die Tabelle die Selbstauskunft
  * schlägt (die Uhr-App sendet `art` fest als "uhr" und kann Uhr und Edge nicht

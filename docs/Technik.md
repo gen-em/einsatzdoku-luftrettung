@@ -37,7 +37,6 @@ Daten erst nach Server-Bestätigung.
 │                          Symbole, Bausteine, Seitentypen — verbindlich),
 │                          Lizenzen (Fremdbestandteile mit Version und Lizenz),
 │                          Backup-Format, Export-Format,
-│                          Geraete-Eingabe (gemessenes Eingabeverhalten je Uhr),
 │                          Uhr-Layout (Layoutregeln der Uhr-Oberflächen),
 │                          Rahmenplan (Steuerung) und Rahmenplan-Archiv (Werdegang),
 │                          konzepte/ (laufende Konzepte und Prüfdokumente; darin
@@ -2953,7 +2952,7 @@ mehr verändert, auch nicht durch einen erneuten Import. Ob ein Einsatz nach
 dem Anlegen verändert wurde, steht separat in `edited`. Ein von der Uhr
 aufgezeichneter, später bearbeiteter Einsatz bleibt also `origin='watch'`
 und bekommt `edited=1` — er wird in der Einsatzansicht als „Uhr" +
-„editiert" angezeigt, nicht als „manuell" (Abschnitt Handbuch 4.2).
+„editiert" angezeigt, nicht als „manuell" (Handbuch, „Woher ein Einsatz stammt").
 
 **Zeitbehandlung:** Speicherung UTC (`DATETIME`), Anzeige über `fmt_local()`
 (Europe/Berlin). Das Formular rechnet lokale Eingaben nach UTC um; Zeiten
@@ -6174,8 +6173,8 @@ gewählte Koordinate von Einsatzort und Abfahrtort — beides geschützte Felder
 —, die Kartendienste (OSM, openmaps.fr, OpenTopoMap, Esri) den Ausschnitt um
 den Einsatzort. Der Server sieht davon nichts; der Dienst sieht Ort,
 Zeitpunkt und die IP-Adresse. Abschalten lässt sich die Adresssuche für die
-ganze Installation (Betrieb → Servereinstellungen, Handbuch 12.5) und je
-Konto (Profil, Karte „Datenschutz", Handbuch 3.1a).
+ganze Installation (Betrieb → Servereinstellungen, Betreiberhandbuch, „Servereinstellungen") und je
+Konto (Profil, Karte „Datenschutz", Handbuch, „Hell, dunkel und Adresssuche").
 
 > **Dieser Abschnitt ist seit Web 15.6.0 die Zusage, nicht mehr nur eine
 > Einräumung** (Backlog Nr. 138, Weg C aus `docs/konzepte/Konzept-V1-Ortsdaten.md`,
@@ -7229,7 +7228,7 @@ Und ein
 innerhalb des Fensters auf den neu bestimmten Tag (bis dahin entstand ein
 leerer Tag, und der Datensatz blieb am gelöschten hängen — Backlog Nr. 33
 im offenen Fenster; außerhalb wird gar kein Tag bestimmt). Der Weg gegen
-eine verlorene Uhr bleibt das **Trennen** des Geräts (Handbuch 10); das
+eine verlorene Uhr bleibt das **Trennen** des Geräts (Handbuch, „Uhr oder Handy verloren"); das
 Fenster begrenzt nur, was bis dahin geschehen kann.
 
 Nachweis: `tools/proben/ingest/` Teil 9 — **1 Paket angenommen, 1 abgewiesen**,
@@ -7713,7 +7712,7 @@ Name „Bestand" für die eine Zählweise neben der anderen (Nr. 192). **Preis:*
 Ein Einsatz nach Mitternacht gehört hier zum Tag seines Beginns, in der
 Statistik der NutzerIn zum Dienst des Vortags — die Summen können um
 einzelne Einsätze auseinanderliegen. Der Satz unter der Einsatzkarte sagt,
-wie gezählt wird; das Handbuch (12.2) sagt, warum die Zahlen abweichen.
+wie gezählt wird; das Betreiberhandbuch sagt, warum die Zahlen abweichen.
 
 **„6 Monate" sind 180 Tage, „1 Jahr" 365.** Ein Monat ist keine feste Länge;
 verschieden lange Monate in einer Spalte wären eine stille Ungenauigkeit.
@@ -8912,7 +8911,7 @@ wer gerade ein Update einspielt, liest genau dann nach.
 #### Kein Cache — entgegen dem Konzept
 
 E-P5b-22 verlangt einen Cache in `app_state`. Er ist **unmöglich**
-(`app_state.v` ist `VARCHAR(190)`, das gerenderte Handbuch 303 KB) und
+(`app_state.v` ist `VARCHAR(190)`, ein gerendertes Dokument 60 KB und mehr) und
 **unnötig**: 266 KB Markdown rendern in **11 bis 12 ms**. Die Begründung steht
 im Kopf von `doku_lib.php`. Wäre er je nötig, gehörte er in eine **Datei**
 neben der Quelle.
@@ -9916,7 +9915,7 @@ Mengen, nichts über den Hoster.
 
 **Ein Feld `wartung` gibt es nicht** — in der Wartung antwortet das Tor, es
 wäre nie `true` gewesen (F-P5c-25). Was `error: maintenance` heißt, sagt das
-Handbuch (12.9).
+Betreiberhandbuch („Protokoll").
 
 **Kein Verzeichnislauf je Abruf.** Ein Monitoring fragt einmal je Minute.
 `speicher_pct` liest deshalb, was der tägliche Aufräumjob beim Schritt
@@ -10635,7 +10634,7 @@ Zuweisung.
 
 Die Zielgeräte unterscheiden sich in zwei Achsen: **fünf oder drei Tasten**
 und **mit oder ohne Touch**. Daraus ergeben sich die Belegungen unten. Was das
-einzelne Gerät technisch hergibt, steht gemessen in `Geraete-Eingabe.md` —
+einzelne Gerät technisch hergibt, steht gemessen in `tools/uhr-pruefstand/geraete.md` —
 dieser Abschnitt beschreibt, was die App daraus macht.
 
 **Profil A — fünf Tasten, kein Touch** (`fenix6pro`, `fr945`)
@@ -10699,7 +10698,7 @@ App-Einstellung `touchEnabled` (Vorgabe: an) schaltet die Berührung ab, und
 **seit Uhr 4.1.0 wirkt sie** (F-R17-68; bis dahin las sie nur
 `Input.touchActive()`, das niemand aufrief). Weil Connect IQ einem Behavior
 nicht ansieht, ob es von einer Taste oder vom Bildschirm kam, und das
-Roh-Ereignis einer belegten Geste gar nicht zustellt (`Geraete-Eingabe.md`
+Roh-Ereignis einer belegten Geste gar nicht zustellt (`tools/uhr-pruefstand/geraete.md`
 4.2), meldet jeder Delegate der App jede Taste an `Input.tasteGesehen()`;
 `Input.beruehrungVerwerfen()` verwirft ein Blättern, Zurück oder Auswählen,
 vor dem keine Taste unten war und keine in den letzten 1000 ms losgelassen
@@ -10832,11 +10831,11 @@ Steht `HALTE-TIMER` im Protokoll vor dem `KeyReleased`, sind Langdrücke
 möglich; steht es danach oder gar nicht, sind sie es nicht.
 
 Messfolge und Auswertung: `tools/uhr-pruefstand/eingabe-probe/LIESMICH.md`.
-Ergebnisse gehören nach `Geraete-Eingabe.md`.
+Ergebnisse gehören nach `tools/uhr-pruefstand/geraete.md`.
 
 **Build:** VS Code + Monkey-C-Erweiterung + Connect-IQ-SDK + JDK;
 Entwickler-Schlüssel via „Generate a Developer Key". Ziele `fenix6pro`, `fr945`
-und `venu3s` (s. Abschnitt 5.1 und `Geraete-Eingabe.md`),
+und `venu3s` (s. Abschnitt 5.1 und `tools/uhr-pruefstand/geraete.md`),
 Debug-Build; Sideload: `.prg` nach `GARMIN/Apps/`. Die Server-Adresse ist eine
 **App-Einstellung** (Garmin Connect); `http://` hebt die Uhr seit 4.1.0 auf
 `https://` (F-R17-11). Seit Uhr 3.0.0 hat
@@ -10917,7 +10916,7 @@ Zwei Eigenheiten sind der Erwähnung wert. Der Simulator ist gegen
 holt die 22.04-Stände und legt sie **neben** den Simulator, statt am System zu
 drehen. Und Bedienung wird als X-Ereignis zugestellt — Tastendruck, Tipp,
 Langdruck und Wischgeste kommen so bis in die App durch, gemessen mit der
-Eingabe-Probe (s. `Geraete-Eingabe.md`).
+Eingabe-Probe (s. `tools/uhr-pruefstand/geraete.md`).
 
 Eine dritte Eigenheit ist beim Messen teuer geworden. Der Simulator führt zwei
 Ablagen, die jedes neue Kompilat überleben — die App-Einstellungen und

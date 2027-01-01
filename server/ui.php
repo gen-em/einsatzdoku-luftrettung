@@ -577,12 +577,12 @@ function ui_artzeichen(?string $kind, string $klassen = '', ?string $typ = null)
 function ui_hilfe_marke(string $menue): ?string
 {
     $marken = [
-        ''                        => 'hilfe.php#3-die-web-oberflaeche-ueberblick',
-        'profil'                  => 'hilfe.php#3-1a-profil-name-adresse-logo-und-darstellung',
-        'geraete'                 => 'hilfe.php#10-geraete',
-        'standorte'               => 'hilfe.php#9-stammdaten-standorte-und-rettungsmittel',
-        'backup'                  => 'hilfe.php#6-backup',
-        'import'                  => 'hilfe.php#7-import-und-export',
+        ''                        => 'hilfe.php#sich-zurechtfinden',
+        'profil'                  => 'hilfe.php#dein-konto',
+        'geraete'                 => 'hilfe.php#geraete-koppeln',
+        'standorte'               => 'hilfe.php#standorte-und-rettungsmittel',
+        'backup'                  => 'hilfe.php#ein-backup-erstellen',
+        'import'                  => 'hilfe.php#eine-einsatzliste-uebernehmen',
         'admin'                   => 'betreiberhandbuch.php#die-liste-der-nutzerinnen',
         'admin_sicherungen'       => 'betreiberhandbuch.php#konto-backups',
         'admin_installation'      => 'betreiberhandbuch.php#die-installation-nach-aussen',

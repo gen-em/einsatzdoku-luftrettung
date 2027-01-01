@@ -740,7 +740,7 @@ nicht später, nicht „in P6":
 - **Android-App** (`android/`): `android/LIESMICH.md` (Bauanleitung,
   Entscheidungen, Prüfstand), `docs/Technik.md` 6 (wie es zusammenhängt),
   `docs/Lizenzen.md` 6a (Fremdbestandteile — die Liste selbst steht in
-  `android/gradle/libs.versions.toml`), `docs/Geraete-Eingabe.md` (Wear-Teil).
+  `android/gradle/libs.versions.toml`), `tools/uhr-pruefstand/geraete.md` (Wear-Teil).
 - **Steuerungsdokumente** (`docs/Rahmenplan.md`, `Rahmenplan-Verlauf.md`,
   `Backlog.md`, `Backlog-Erledigt.md`): Was hinein gehört, sagt Rahmenplan 9
   und der Kopf jeder Datei; die Form misst `tools/steuerung/` (Decken in

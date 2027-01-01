@@ -73,7 +73,7 @@ import zerlegen                                    # noqa: E402
 # anderes gemessen hat.
 #
 # Was hier NICHT steht, ist Absicht: CHANGELOG.md (Historie), die Konzept-
-# und Pruefdokumente, Geraete-Eingabe.md und Uhr-Layout_Regeln.md
+# und Pruefdokumente, tools/uhr-pruefstand/geraete.md und Uhr-Layout_Regeln.md
 # (plattformspezifisch, Klasse G), Backlog.md und tools/ (Klasse H).
 #
 # `watch/` IST DABEI, als Bereich `e`. Die sichtbaren Texte der Garmin-App

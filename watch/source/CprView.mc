@@ -17,7 +17,7 @@
 // s Halten, nicht beim Druecken: Die Tastensperre der Uhr beginnt mit UP,
 // und sie soll kein Adrenalin buchen (Input.mc). Auf Geraeten ohne UP/DOWN
 // sind Adrenalin und Defibrillation nur ueber das Untermenue erreichbar
-// (docs/Geraete-Eingabe.md). Jede Buchung laeuft ueber Cpr.buchen() und
+// (tools/uhr-pruefstand/geraete.md). Jede Buchung laeuft ueber Cpr.buchen() und
 // damit durch die 5-s-Sperre.
 //
 // Aufbau der Seite: oberes und unteres Feld je 25 % der Displayhoehe, das

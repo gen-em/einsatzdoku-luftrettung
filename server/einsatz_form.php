@@ -698,7 +698,7 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
                 'karte' => true]);
 ?>
 
-<?php ui_geruest_start(['hilfe' => 'hilfe.php#4-3-einsaetze-nachtragen-und-bearbeiten', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#einen-einsatz-bearbeiten', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
   <?php
     /* Titelzeile: Rueckweg dorthin, wo man herkam — beim Bearbeiten zum
        Einsatz, beim Nachtragen zum Diensttag. Der Titel nennt beim

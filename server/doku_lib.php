@@ -34,12 +34,12 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * Er geht nicht, und er ist auch nicht noetig:
  *
  *   ES GEHT NICHT. `app_state.v` ist `VARCHAR(190)` (`APP_STATE_MAX` in
- *   `db.php`). Das gerenderte Handbuch ist **303 KB**. `app_state_setzen()`
+ *   `db.php`). Ein gerendertes Dokument hat 60 KB und mehr. `app_state_setzen()`
  *   haette den Wert abgelehnt und eine Zeile ins Fehlerprotokoll geschrieben
  *   — bei jedem Aufruf, still fuer die Nutzerin.
  *
- *   ES IST NICHT NOETIG. Gemessen am 17.09.2026 gegen `docs/Handbuch.md`
- *   (266 KB Markdown): **11 bis 12 ms** je Lauf, viermal nacheinander. Ein
+ *   ES IST NICHT NOETIG. Gemessen an einem Dokument mit 266 KB
+ *   Markdown, dem Vierfachen des Handbuchs: **11 bis 12 ms** je Lauf, viermal nacheinander. Ein
  *   Cache spart hier eine Zehntelsekunde nicht, sondern eine Hundertstel —
  *   und kostet dafuer einen Invalidierungsweg, einen beschreibbaren Ort und
  *   eine Fehlerquelle, die erst auffaellt, wenn jemand ein veraltetes
@@ -126,8 +126,8 @@ const DOKU_WEITERE_MARKEN = [
     'handbuch' => [
         'das-schluesselblatt' => ['betreiberhandbuch.php#das-schluesselblatt',
                                   'Das Schlüsselblatt ist beschrieben im'],
-        'zweitfaktor'         => ['#3-1f-zweitfaktor', ''],
-        'verschluesselung'    => ['#5-verschluesselung-der-patientendaten-pflicht', ''],
+        '3-1f-zweitfaktor'    => ['#zweitfaktor', ''],
+        '5-verschluesselung-der-patientendaten-pflicht' => ['#verschluesselung', ''],
     ],
 ];
 
@@ -215,8 +215,7 @@ final class DokuMarkdown extends Parsedown
      * Ueberschriften bekommen eine Sprungmarke — und h2/h3 landen im
      * Inhaltsverzeichnis.
      *
-     * NUR h2 UND h3. Das Handbuch hat 13 h2, 54 h3 und 12 h4;
-     * mit den h4 haette das Verzeichnis 79 Eintraege und waere laenger als
+     * NUR h2 UND h3. Mit den h4 waere das Verzeichnis laenger als
      * mancher Abschnitt. Eine Marke bekommen die h4 trotzdem — verlinken
      * koennen soll man sie, nur nicht durch sie blaettern.
      */

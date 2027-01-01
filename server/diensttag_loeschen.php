@@ -39,7 +39,7 @@ if ($tag['base_name']    !== null && $tag['base_name']    !== '') { $wer[] = (st
 
 ui_seite_start(['titel' => 'Diensttag löschen']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#loeschen-und-papierkorb', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
 
   <?php ui_titelzeile([
       'titel'   => 'Diensttag löschen?',

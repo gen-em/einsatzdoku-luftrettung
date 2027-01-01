@@ -117,7 +117,7 @@ foreach ($waehlbar as $k) {
 
 ui_seite_start(['titel' => 'Diensttag aufnehmen']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $zielId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#zwei-diensttage-zusammenfuehren', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $zielId]); ?>
 
   <?php /* Der Zieltag steht im Rueckweg und im Kartentitel, nicht mehr in der
            Ueberschrift: „Anderen Diensttag in den 21.02.2026 07:30 aufnehmen"

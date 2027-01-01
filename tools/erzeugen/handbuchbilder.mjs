@@ -1,9 +1,9 @@
 /* Die Bilder der Weboberfläche für das Handbuch.
  *
  * Nimmt die Seiten aus BILDER im Demo-Konto auf und legt sie mit festen Namen
- * unter docs/bilder/ ab: `<name>-desktop.png` (Fenster 1920 × 1080) und
- * `<name>-mobil.png` (Fenster 414 × 896, doppelte Auflösung). Zwei Läufe
- * hintereinander liefern dieselben Bytes; dafür stehen fest:
+ * unter docs/bilder/ ab: `<name>-desktop.png` (Fenster 1920 × 1080), und wo
+ * ein Dokument es zeigt, `<name>-mobil.png` (Fenster 414 × 896, doppelte
+ * Auflösung; `auchMobil` oder `nur: 'mobil'`). Zwei Läufe liefern dieselben Bytes; dafür stehen fest:
  *   - die Uhrzeit: Der Lauf startet einen eigenen PHP-Server unter faketime
  *     und stellt auch die Uhr der Seite (`ZEIT`, der Tag nach dem letzten
  *     Diensttag des Demo-Bestands);
@@ -52,7 +52,7 @@ const GROESSEN = {
  * die Seite vor dem Bild, `zu` rollt ein Element an den oberen Rand. */
 const BILDER = [
   { name: 'anmeldung', aus: true, pfad: 'login.php' },
-  { name: 'tagesuebersicht', pfad: (b) => `index.php?d=${b.luft}`, karte: true },
+  { name: 'tagesuebersicht', auchMobil: true, pfad: (b) => `index.php?d=${b.luft}`, karte: true },
   { name: 'tagesuebersicht-einsaetze', pfad: (b) => `index.php?d=${b.luft}`, karte: true, zu: '#missions, .kachel' },
   { name: 'schublade', nur: 'mobil', pfad: (b) => `index.php?d=${b.luft}`, karte: true,
     tun: async (s) => { await s.locator('[data-schublade="auf"]').first().click(); } },
@@ -280,7 +280,7 @@ async function aufnehmen(s, bild, groesse, b) {
 
 /* Beide Größen zugleich, jede in ihrem Kontext. */
 await Promise.all(Object.keys(GROESSEN).map(async (groesse) => {
-  const liste = BILDER.filter((x) => (!x.nur || x.nur === groesse) && (!NUR.length || NUR.includes(x.name)));
+  const liste = BILDER.filter((x) => (x.nur === groesse || (!x.nur && (groesse === 'desktop' || x.auchMobil))) && (!NUR.length || NUR.includes(x.name)));
   const aus = liste.filter((x) => x.aus), an = liste.filter((x) => !x.aus);
   const s = await seiteMachen(groesse);
   for (const bild of aus) {

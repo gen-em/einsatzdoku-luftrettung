@@ -447,7 +447,7 @@ Client-App**:
 | `wear` | an der Wear-OS-Uhr begonnen — **gesendet hat ihn das Handy** |
 | `manuell` | im Einsatzformular angelegt |
 | `import` | aus einer Datei übernommen (CSV oder GPX) |
-| `schnitt` | aus einem Ruhesegment herausgeschnitten (Handbuch 4.1b) |
+| `schnitt` | aus einem Ruhesegment herausgeschnitten (Handbuch, „Einen vergessenen Einsatz ausschneiden") |
 
 **`uhr` bleibt die Garmin-Uhr-App, dauerhaft.** Eine künftige App eines anderen
 Uhrenherstellers bekommt einen eigenen Wert und wird nicht unter `uhr`

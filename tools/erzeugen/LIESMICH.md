@@ -22,8 +22,8 @@ Nichts — es erzeugt:
 | `uhr-bilder` | die vorgerasterten Bildmarken der Uhr-App |
 | `geraetemodelle` | `server/geraetemodelle.php` (+ `nachaufloesen`) |
 | `wegwerfdomains` | die Liste der Wegwerf-Mailanbieter (Nr. 230) |
-| `handbuchbilder` | die Bilder der Weboberfläche unter `docs/bilder/`: 1920 × 1080 und 414 × 896 aus dem Demo-Konto, feste Uhr, fester Bestand, Kacheln aus der örtlichen Ablage (`--nur`, `--ziel`) |
-| `handbuchbilder-handy` | acht Bilder der Handy-App aus ihrem Bilderlauf |
+| `handbuchbilder` | die Bilder der Weboberfläche unter `docs/bilder/`: 1920 × 1080, zwei davon 414 × 896, aus dem Demo-Konto, feste Uhr, fester Bestand, Kacheln aus der örtlichen Ablage (`--nur`, `--ziel`) |
+| `handbuchbilder-handy` | vier Bilder der Handy-App aus ihrem Bilderlauf |
 | `handbuchbilder-uhr` | drei Uhrbilder aus dem Simulator |
 | `pruefkonten` | 300+ Konten in der örtlichen Anlage (P-P3-16) |
 

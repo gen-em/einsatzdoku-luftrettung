@@ -134,7 +134,7 @@ ui_seite_start(['titel' => 'GPS-Daten des Diensttages', 'karte' => true]);
  * Der Bilderlauf hat es nicht gefunden, und das ist kein Versagen: Er misst
  * waagerechten UEBERLAUF (scrollWidth > innerWidth), und eine Seite ohne
  * Innenabstand laeuft nicht ueber — sie ist nur randlos. */
-ui_geruest_start(['hilfe' => 'hilfe.php#4-1a-gps-daten-des-diensttages', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]);
+ui_geruest_start(['hilfe' => 'hilfe.php#gps-daten-herunterladen', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]);
 ?>
 
   <div class="titelzeile">
@@ -175,7 +175,7 @@ ui_geruest_start(['hilfe' => 'hilfe.php#4-1a-gps-daten-des-diensttages', 'aktiv'
         . 'sind.') ?>
     <?php /* EIN SATZ (Design.md 6). Dass „GPX" einzeln herunterlaedt, sagt
              das Zeichen am Knopf; dass in der Sammeldatei jede Aufzeichnung
-             ein eigener Track bleibt, steht im Handbuch 4.1a. */ ?>
+             ein eigener Track bleibt, steht im Handbuch, „GPS-Daten herunterladen". */ ?>
     <p class="feld-hinweis">Auf eine Zeile zeigen hebt ihre Linie auf der Karte
        hervor, ein Klick zoomt auf sie<?php if ($auswahlAn): ?>; angekreuzte
        Zeilen lädt „Auswahl als GPX" als <em>eine</em> Datei<?php endif; ?>.</p>
@@ -192,8 +192,8 @@ ui_geruest_start(['hilfe' => 'hilfe.php#4-1a-gps-daten-des-diensttages', 'aktiv'
         /* KEINE PLAKETTE „AUSGEDUENNT" MEHR. Eine ausgeduennte
          * Aufzeichnung zeigt ihre heutige Punktzahl wie jede andere;
          * dass sie ausgeduennt ist, steht in der GPX-Datei
-         * (`assets/gpx.js`, Stufe und Zahl vor dem Ausduennen) und im
-         * Handbuch 4.1a. Die Plakette war orange und sah aus wie ein
+         * (`assets/gpx.js`, Stufe und Zahl vor dem Ausduennen) und nirgends
+         * sonst. Die Plakette war orange und sah aus wie ein
          * Befund, um den sich jemand kuemmern muesste — es gibt keinen.
          * */
         $plaketten = $s['n'] === 0

@@ -160,7 +160,7 @@ try {
      * PDO-Ausnahme nennt Rechnernamen, oft den Datenbanknutzer und manchmal den
      * Pfad; das ist eine Auskunft an jeden Besucher ueber eine Installation, die
      * gerade nicht laeuft. Die Kennung steht dafuer im Fehlerprotokoll des
-     * Webspace -- dieselbe Bauart wie ueberall sonst (Handbuch 3.1). */
+     * Webspace -- dieselbe Bauart wie ueberall sonst (Handbuch, „Meldungen bei der Anmeldung"). */
     $dbFehler = fehler_kennung($ex, 'wiederherstellen');
 }
 

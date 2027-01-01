@@ -46,7 +46,7 @@ ui_seite_start(['titel' => 'Import / Export']);
              Vorbild Zeichen fuer Zeichen: admin_sicherungen.php. */ ?>
     <?php /* DIE SEITE NENNT DIE ANDEREN WEGE — in der Unterzeile und nicht
              in einer Karte. Die Erklaerung dazu steht im
-             Handbuch, Kapitel 7, „Die übrigen Wege". Eine Seite, die „Import /
+             Handbuch, Kapitel „Backup, Import und Export". Eine Seite, die „Import /
              Export" heisst und die anderen Wege weder traegt noch nennt,
              schickte jede Suche ins Leere — deshalb bleibt der Verweis auf
              das Backup DIREKT auf der Seite, nicht erst im Handbuch.

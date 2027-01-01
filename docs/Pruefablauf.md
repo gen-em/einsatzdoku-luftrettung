@@ -1343,7 +1343,7 @@ Prüfung sucht, die es nicht gibt, findet sie hier zusammen mit dem Grund.
 | Was | Stand |
 |---|---|
 | **Deploy, Anmeldung, `update.php` in einem Zug** | Kein Prüfmittel fährt diesen Weg. Backlog **Nr. 234**. Seit PK-06 steht der benannte Platz dafür in Station D — ein Kommentar im Job `stufe2` von `auslieferung.yml`, **nicht gefüllt**: Ein leerer Platz mit Namen ist ehrlicher als ein Schritt, der sich selbst überspringt. |
-| **Echte Geräte** | Der Uhr-Simulator und der Android-Emulator sind Rechenmodelle. Der echte Data Layer, der echte Schlüsselspeicher und das Eingabeverhalten eines gekoppelten Geräts sind darin nicht enthalten; was das im Einzelnen heißt, steht in `android/LIESMICH.md` und in `Geraete-Eingabe.md`. |
+| **Echte Geräte** | Der Uhr-Simulator und der Android-Emulator sind Rechenmodelle. Der echte Data Layer, der echte Schlüsselspeicher und das Eingabeverhalten eines gekoppelten Geräts sind darin nicht enthalten; was das im Einzelnen heißt, steht in `android/LIESMICH.md` und in `tools/uhr-pruefstand/geraete.md`. |
 | **Echte Sicherungsziele** | Ein Ziel, das wirklich außer Haus schreibt, wird nicht angefahren. Geprüft wird die Bibliothek, nicht die Gegenstelle. |
 | **Mailversand** | Die Arbeitsumgebung erreicht nur Port 443 — kein SMTP, kein IMAP. Geprüft wird die Warteschlange und der Katalog; ob eine Nachricht ankommt, sieht nur die BetreiberIn. |
 | **Apache des Hosters** | Punktdateien und `.well-known` hängen an einer `.htaccess`, die es örtlich nicht gibt. Das misst **allein** Station D. |

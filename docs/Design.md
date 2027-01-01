@@ -873,8 +873,8 @@ ohne Kopfmenü (Wiederherstellung, Notzugang zum Zweitfaktor), auf denen er
 der einzige Weg ins Handbuch ist (E-OF-64). Die drei Seiten außerhalb von
 Verwaltung und Betrieb, die die Karte „Was hier gilt" noch trugen — Import /
 Export, das Einsatzformular und die Wiederherstellung —, haben sie seit Web
-21.4.1 nicht mehr (R4-20, Nr. 287); ihr Text steht im Handbuch 4.3, 7 und
-12.6.
+21.4.1 nicht mehr (R4-20, Nr. 287); ihr Text steht im Handbuch und im
+Betreiberhandbuch.
 
 **Gemessen wird es seit Web 24.2.0 im Bilderlauf** (E-OF-49, Nr. 530): je
 `.karte` höchstens ein Satz in `.feld-hinweis` und `.seiten-erklaerung`
@@ -1121,7 +1121,7 @@ AGPL-3.0; siehe `docs/Lizenzen.md`.
 | `haken.svg` | Tabler Icons „check" (MIT) | 41 |
 | `haus.svg` | Tabler Icons „home" (MIT) | 4 |
 | `herunterladen.svg` | Tabler Icons „download" (MIT) | 7 |
-| `hilfe.svg` | Tabler Icons „help-circle" (MIT) | 17 |
+| `hilfe.svg` | Tabler Icons „help-circle" (MIT) | 23 |
 | `hinweis.svg` | Tabler Icons „info-circle" (MIT) | 38 |
 | `hochladen.svg` | Tabler Icons „upload" (MIT) | 1 |
 | `hubschrauber.svg` | Tabler Icons „helicopter" (MIT) | 23 |

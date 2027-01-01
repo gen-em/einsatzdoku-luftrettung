@@ -127,7 +127,7 @@ $sdOffen = array_sum(array_map('count', $offeneSd));
 
 ui_seite_start(['titel' => 'Zuordnung nachtragen']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage']); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#zuordnung-offen', 'aktiv' => 'start', 'leiste' => 'diensttage']); ?>
 
   <?php ui_titelzeile(['titel' => 'Zuordnung nachtragen']); ?>
   <?php ui_meldung($notice, $error, 'ok', '  '); ?>

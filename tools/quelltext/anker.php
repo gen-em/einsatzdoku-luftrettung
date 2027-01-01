@@ -45,9 +45,12 @@ require_once $wurzel . '/server/doku_lib.php';
 
 /** Adressen, die auf gedruckten Blättern stehen und deshalb dauerhaft gelten. */
 const ANKER_GEDRUCKT = [
-    'Schlüsselblatt' => 'hilfe.php#das-schluesselblatt',
-    'Codeblatt'      => 'hilfe.php#3-1f-zweitfaktor',
-    'Notfallblatt'   => 'hilfe.php#5-verschluesselung-der-patientendaten-pflicht',
+    'Schlüsselblatt'         => 'betreiberhandbuch.php#das-schluesselblatt',
+    'Codeblatt'              => 'hilfe.php#zweitfaktor',
+    'Notfallblatt'           => 'hilfe.php#verschluesselung',
+    'Schlüsselblatt, früher' => 'hilfe.php#das-schluesselblatt',
+    'Codeblatt, früher'      => 'hilfe.php#3-1f-zweitfaktor',
+    'Notfallblatt, früher'   => 'hilfe.php#5-verschluesselung-der-patientendaten-pflicht',
 ];
 
 /**

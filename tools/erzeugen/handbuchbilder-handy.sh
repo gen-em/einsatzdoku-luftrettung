@@ -14,9 +14,8 @@ WURZEL="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ZIEL="${1:-$WURZEL/docs/bilder}"
 export ANDROID_HOME="${ANDROID_HOME:-/opt/android-sdk}"
 # <Name im Bilderlauf>:<Name im Handbuch>
-BILDER="dienst-ruhend:start laufend-ok:dienst laufend-einsatz-phase:einsatz
-        sende-gesendet:gesendet kopplung-bereit:koppeln-start kopplung-code:koppeln-code
-        kopplung-vergleich:koppeln-vergleich einstellungen:einstellungen"
+BILDER="dienst-ruhend:start laufend-einsatz-phase:einsatz sende-gesendet:gesendet
+        kopplung-vergleich:koppeln-vergleich"
 
 (cd "$WURZEL/android" && ./gradlew --console=plain -q :handy:testDebugUnitTest --rerun --tests '*HandyBildTest*')
 mkdir -p "$ZIEL"

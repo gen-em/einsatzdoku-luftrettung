@@ -112,7 +112,7 @@ const EdPwQuality = (() => {
        zu haben -- auch an die UNANGEMELDETE (pw_handling.php im
        Reset-Modus). Das waere eine neue Auskunft an jeden Besucher fuer
        einen Gewinn, den die Mindestlaenge besser holt. Der Satz gehoert
-       stattdessen ins Handbuch 3.1: der eigene Standort ist ein schlechtes
+       stattdessen ins Handbuch („Ein Konto bekommen"): der eigene Standort ist ein schlechtes
        Passwort, und niemand kann das hier nachpruefen. */
     'feuerwehr', 'malteser', 'johanniter', 'sanitaet', 'notfall', 'leitstelle',
     'ambulanz', 'intensiv', 'schockraum', 'dienst', 'station',

@@ -84,7 +84,7 @@ foreach ($SD_BASES as $b) {
 
 ui_seite_start(['titel' => 'Diensttag anlegen']);
 ?>
-<?php ui_geruest_start(['hilfe' => 'hilfe.php#4-5-diensttag-von-hand-anlegen', 'aktiv' => 'start', 'leiste' => 'diensttage']); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#einen-diensttag-von-hand-anlegen', 'aktiv' => 'start', 'leiste' => 'diensttage']); ?>
 
   <?php ui_titelzeile([
       'titel'   => 'Diensttag anlegen',
@@ -93,7 +93,7 @@ ui_seite_start(['titel' => 'Diensttag anlegen']);
   <?php ui_meldung(null, $fehler, 'info', '  '); ?>
 
   <?php /* EIN SATZ (Design.md 6). Wo der Tag danach erscheint und was man
-           dort nachtraegt, steht im Handbuch 4.5. */ ?>
+           dort nachtraegt, steht im Handbuch, „Einen Diensttag von Hand anlegen". */ ?>
   <p class="seiten-erklaerung">Für Dienste, an denen die Uhr nicht mitlief;
      <strong>mehrere an einem Kalendertag</strong> unterscheidet der
      Dienstbeginn, ohne Angabe gilt 00:00.</p>

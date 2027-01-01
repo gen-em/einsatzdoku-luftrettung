@@ -1,6 +1,6 @@
 # Prüfdokument GV: Gesicht v1.0
 
-Stand 2027-01-01, nach GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
+Stand 2027-01-01, nach GV-11 (Web 28.4.1, Android 0.27.2, Uhr 6.0.3). Es wächst mit jedem Paket und wird mit GV-15 abgeschlossen. Was maschinell gemessen ist, steht mit Mittel und Zahl im Prüfprotokoll von `Konzept-GV-Gesicht-v1.0.md`, Abschnitt 9.
 
 ## 1. Was nicht geprüft werden konnte, und warum
 
@@ -12,6 +12,7 @@ Stand 2027-01-01, nach GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3). Es wächst
 - **Der Startbildschirm echter Geräte.** Chromium bestätigt die Manifeste; wie S24 und iPhone Symbol und Namen zeigen, sieht nur das Gerät. Das ist Punkt 9.
 - **Die geänderten Kommentare auf ihren Sinn.** Maschinell belegt ist, dass der Code gleich blieb. Ob jeder umformulierte Satz stimmt, ist nur in Stichproben gelesen.
 - **Die Anleitungen des Betreiberhandbuchs am Ernstfall.** Der Text ist aus dem bisherigen Handbuch und dem Runbook verdichtet; Wiederanlauf und Schlüsselwechsel wurden danach nicht noch einmal Schritt für Schritt gefahren.
+- **Die Bedienwege des Handbuchs am Gerät.** Beschriftungen und Tasten sind am Quelltext abgeglichen, nicht an Uhr und Handy nachgespielt. Das ist Punkt 11.
 
 ## 2. Grenzen der benutzten Prüfmittel
 
@@ -30,5 +31,6 @@ Stand 2027-01-01, nach GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3). Es wächst
 | P-GV-06 | beide | Demo-Konto zurücksetzen, dann an- und abmelden | `teekanne-wanderstock-58` gilt, das alte Passwort nicht mehr | das alte noch gilt | GV-02 |
 | P-GV-07 | beide | Verwaltung → NutzerInnen, Kopf „Status" anklicken; danach Betrieb → Status | Gesperrte und eingeladene Konten oben, das Demo-Konto mit „Demo, ohne Backup" und ohne Kästchen; keine Zahl zählt es mit | das Demo-Konto als „nie gesichert" oder „überfällig" erscheint | GV-05 |
 | P-GV-08 | BetreiberIn | Eigener Rechner: Suche und Jahresübersicht 2026 öffnen, auf „Merkmale" klicken | Alle Spalten bis „km" im Bild, Plaketten lesbar, Einsätze mit Merkmalen beieinander | die Tabelle sich am Schreibtisch quer rollen lässt | GV-06 |
-| P-GV-09 | BetreiberIn | S24 (Chrome) und iPhone (Safari): Seite nach Handbuch 3.1g ablegen und öffnen | „NAdoku Web" mit dem gewählten Zeichen, ohne Adressleiste, Startseite oder Anmeldung | Name oder Symbol fehlt oder die Adressleiste sichtbar ist | GV-07 |
+| P-GV-09 | BetreiberIn | S24 (Chrome) und iPhone (Safari): Seite nach dem Handbuch („Auf dem Startbildschirm ablegen") ablegen und öffnen | „NAdoku Web" mit dem gewählten Zeichen, ohne Adressleiste, Startseite oder Anmeldung | Name oder Symbol fehlt oder die Adressleiste sichtbar ist | GV-07 |
 | P-GV-10 | BetreiberIn | Betreiberhandbuch öffnen (Betrieb → Status, „?"), „Was tun, wenn …" lesen und die Betriebsakte ausfüllen | Jeder Fall ist ohne Rückfrage ausführbar, jede Zeile der Betriebsakte hat einen Eintrag | ein Schritt fehlt oder eine Zeile nicht zu deiner Anlage passt | GV-10 |
+| P-GV-11 | BetreiberIn | Mit dem Handbuch in der Hand: „Eine Garmin-Uhr koppeln", „Einen Dienst beginnen und beenden", „Einen Einsatz mitschreiben", dasselbe mit dem Handy | Jeder Schritt heißt am Gerät wie im Text | eine Taste, ein Knopf oder eine Reihenfolge weicht ab | GV-11 |

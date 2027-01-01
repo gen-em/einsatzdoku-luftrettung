@@ -37,7 +37,7 @@ import org.genem.nadoku.gemeinsam.Farbe
  *
  * ALLE MASSE SIND BLIND GEWÄHLT: Es gibt keinen Emulator und keine
  * Uhr. Berührziele, Schriftgrößen und die Randabstände gehören am Gerät
- * nachgemessen und danach in den Wear-Teil von `docs/Geraete-Eingabe.md`.
+ * nachgemessen und danach in den Wear-Teil von `tools/uhr-pruefstand/geraete.md`.
  */
 
 /**

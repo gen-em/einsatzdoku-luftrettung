@@ -3,7 +3,7 @@ project.manifest = manifest.xml
 # Geraeteprofil zur Bauzeit: Welche Tasten hat das Geraet ueberhaupt?
 # Zur Laufzeit ist das nicht ermittelbar — Connect IQ kennt keine Abfrage
 # "hat UP/DOWN". Deshalb liefert je Profil eine eigene DeviceProfile.mc die
-# Konstante HAS_UP_DOWN. Gemessene Grundlage: docs/Geraete-Eingabe.md.
+# Konstante HAS_UP_DOWN. Gemessene Grundlage: tools/uhr-pruefstand/geraete.md.
 #
 # WICHTIG: Die Pfade werden VOLLSTAENDIG zugewiesen, nicht mit
 # $(<geraet>.sourcePath) erweitert. Ein Selbstbezug faellt auf eine Vorgabe

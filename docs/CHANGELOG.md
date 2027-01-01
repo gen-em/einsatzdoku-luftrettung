@@ -14,6 +14,21 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.4.1] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-11.
+
+### Geändert
+
+- **Web — das Handbuch ist neu geschrieben.** Es war auf über 4 500 Zeilen
+  gewachsen und erzählte zu jeder Funktion mit, wie sie früher war; wer nur
+  wissen wollte, wie man einen Einsatz nachträgt, fand es kaum. Jetzt hat jede
+  Aufgabe höchstens fünf Schritte und die wichtigen ein Bild, und
+  Meldungen, Tasten und Felder stehen hinten zum Nachschlagen. Das „?" auf den
+  Seiten zum Verschieben, Zusammenführen und Löschen öffnet die passende
+  Stelle statt des Anfangs. Die Messwerte der Uhrentasten liegen jetzt beim
+  Werkzeug, das sie misst.
+
 ## [Web 28.4.0] — unveröffentlicht
 
 Schritt 13 (GV), Paket GV-10.

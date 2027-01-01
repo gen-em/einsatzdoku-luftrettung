@@ -159,7 +159,7 @@ module Util {
      * mit 100 %.
      *
      * JEDES MUSTER IN EINEM AUFRUF. Ein neuer Aufruf bricht den laufenden ab
-     * (am Geraet beobachtet, Geraete-Eingabe.md 2): Folgte der Bestaetigung
+     * (am Geraet beobachtet, tools/uhr-pruefstand/geraete.md 2): Folgte der Bestaetigung
      * einer Rhythmuskontrolle sofort der Doppelpuls des Countdown-Neustarts,
      * wuerde nur dieser gespuert. Drei lange Pulse mit zwei Pausen sind
      * fuenf Abschnitte, unter der Grenze von acht. */

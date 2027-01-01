@@ -17,7 +17,7 @@
 # WAS SIE NICHT ZEIGT: den Fehler, dass kurz UP/DOWN nach einem
 # Seitenwechsel buchte. Er haengt an der Reihenfolge von Tastenereignis und
 # Ansichtswechsel auf dem Geraet; der Simulator erzeugt ihn nicht
-# (Geraete-Eingabe.md 6). Belegt ist hier nur, dass die Seite waehrend einer
+# (tools/uhr-pruefstand/geraete.md 6). Belegt ist hier nur, dass die Seite waehrend einer
 # Rea nicht mehr blaettert.
 #
 # GEGENPROBE: REA_WATCH=<verzeichnis> nimmt einen anderen Stand von watch/,

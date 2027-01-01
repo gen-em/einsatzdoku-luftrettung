@@ -45,7 +45,7 @@ async function ersterStandort(k) {
  *
  * WARUM NICHT DER ERSTE. Die Besatzungspflege zeigt nur die Rollen, die es am
  * Standort gibt — eine Rolle erscheint, sobald ein Rettungsmittel dieses
- * Standorts sie fuehrt (Handbuch 9.1). Ein Standort, an dem ausschliesslich
+ * Standorts sie fuehrt (Handbuch, „Standorte und Rettungsmittel"). Ein Standort, an dem ausschliesslich
  * ein Rettungsmittel vom Typ BERGWACHT steht, hat gar keine: Der Typ fuehrt
  * keine Rollen-Vorlagen. Seine Karte traegt dann weder Zeilen noch
  * einen Anlegen-Knopf.

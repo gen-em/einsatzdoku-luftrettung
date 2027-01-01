@@ -33,7 +33,7 @@ import org.genem.nadoku.gemeinsam.Phasen
  *
  * **Haltedauer, Sperrfrist und Berührziele sind blind gewählt** und am Gerät
  * nachzumessen; sie gehören in den Wear-Teil von
- * `docs/Geraete-Eingabe.md`.
+ * `tools/uhr-pruefstand/geraete.md`.
  */
 class Uhrbedienung(
     /** Richtwert 10 s. In den App-Einstellungen abschaltbar. */

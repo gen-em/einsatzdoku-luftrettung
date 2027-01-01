@@ -21,7 +21,7 @@ ui_seite_start(['titel' => 'Einsatz', 'karte' => true,
                         . ' data-vorladen="api/mission.php?id=' . $mid . '"></script>']);
 ?>
 
-<?php ui_geruest_start(['hilfe' => 'hilfe.php#4-2-einsatzansicht', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $missionDayId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#einen-einsatz-ansehen', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $missionDayId]); ?>
   <?php /* Titelzeile: Rueckweg zum Diensttag, Titel „Einsatz N"
            (ab 720 px mit Uhrzeit), Unterzeile mit Zeitspanne,
            Herkunfts-Plakette und Rettungsmittel. „Bearbeiten" ist die eine
@@ -668,7 +668,7 @@ async function init(){
      KEIN „GPS-Daten ausgedünnt" MEHR. Die orange Plakette fuer Stufe 3 las
      sich wie eine Warnung, und es war keine: Die Spur ist vollstaendig in
      der Form, die bleibt. Die Auskunft steht in der GPX-Datei (Stufentext,
-     `GPX_TOL`) und im Handbuch 4. */
+     `GPX_TOL`). */
   const spurPlakette = SPUR.hat ? ' ' + EdHtml.plakette('GPS-Daten') : '';
   const kennzeichen = EdHtml.plakette(ORIGIN_LABEL[m.origin] || m.origin || 'Uhr')
     + (m.edited ? ' ' + EdHtml.plakette('editiert') : '')

@@ -107,7 +107,7 @@ foreach ($auswahl as $a) {
 
 ui_seite_start(['titel' => 'Einsatz verschieben']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $altDayId > 0 ? $altDayId : null]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#einsatz-beim-falschen-diensttag', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $altDayId > 0 ? $altDayId : null]); ?>
 
   <?php ui_titelzeile([
       'titel'   => 'Einsatz verschieben',

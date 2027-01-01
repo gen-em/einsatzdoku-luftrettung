@@ -71,7 +71,7 @@ wird nur der Weg hinein.
 | [`docs/konzepte/Pruefliste.md`](docs/konzepte/Pruefliste.md) | die offenen Handprüfungen der BetreiberIn, nach Bereich — eine Liste statt eines Prüfdokuments je Phase (seit PU-08) |
 | [`docs/Design.md`](docs/Design.md) | Gestaltungsrichtlinie: Farben, Token, Schwellen, Symbole, Bausteine, Seitentypen — verbindlich für jede Oberflächenänderung |
 | [`docs/Lizenzen.md`](docs/Lizenzen.md) | Bibliotheken, Schriften, Symbole und Dienste — Herkunft, Version, Lizenz |
-| [`docs/Geraete-Eingabe.md`](docs/Geraete-Eingabe.md) | gemessenes Eingabeverhalten je Uhrmodell |
+| [`tools/uhr-pruefstand/geraete.md`](tools/uhr-pruefstand/geraete.md) | gemessenes Eingabeverhalten je Uhrmodell |
 | [`docs/Uhr-Layout_Regeln.md`](docs/Uhr-Layout_Regeln.md) | Layoutregeln der Uhr-Oberflächen |
 | [`docs/konzepte/erledigt/Konzept-S1-Sicherung-Import.md`](docs/konzepte/erledigt/Konzept-S1-Sicherung-Import.md) | Konzept der Phase S1 (Backup und Rückspielweg) |
 | [`docs/konzepte/erledigt/Pruefdokument-S1-Sicherung-Import.md`](docs/konzepte/erledigt/Pruefdokument-S1-Sicherung-Import.md) | Prüfdokument dazu: was geprüft ist, was noch zu tun bleibt |
@@ -94,7 +94,7 @@ Server-Domain in `properties.xml` eintragen), `.prg` per USB nach
 sie zeigt einen Code aus sechs Zeichen. Den im Web unter Einstellungen →
 Geräte eingeben; die Uhr fragt danach noch einmal nach, und erst das Ja dort
 schließt die Kopplung ab (seit Web 13.0.0 ist der Weg umgedreht; Details:
-Handbuch, Abschnitte 10 und 13; Tastenwege je Uhr in 2.0).
+Handbuch, „Geräte koppeln"; Tasten unter „Tasten je Uhr").
 
 **Deployment — zwei Wege:** Ein Push auf `main` geht per FTPS auf **Staging**,
 ein Tag `web-vX.Y.Z` nach Freigabe auf **Produktiv** (GitHub Actions,

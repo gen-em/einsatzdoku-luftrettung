@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['confirm'] ?? '') === 'ja')
 }
 ui_seite_start(['titel' => 'Datum des Diensttags ändern']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#diensttag-am-falschen-datum', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
 
   <?php /* Der Titel nennt den Diensttag NICHT mehr mit — er stand als
            „Datum des Diensttags 21.02.2026 07:30 ändern" in einer Zeile, die

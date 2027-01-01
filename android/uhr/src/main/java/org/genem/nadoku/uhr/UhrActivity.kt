@@ -509,7 +509,7 @@ private fun Spalte(inhalt: @Composable androidx.compose.foundation.layout.Column
  * Displayhöhe.
  *
  * Beides ist **blind gewählt** und am Gerät nachzumessen; es gehört
- * danach in den Wear-Teil von `docs/Geraete-Eingabe.md`.
+ * danach in den Wear-Teil von `tools/uhr-pruefstand/geraete.md`.
  */
 const val MARKE_START = 0.22f
 const val MARKE_LAUFEND = 1f / 6f
