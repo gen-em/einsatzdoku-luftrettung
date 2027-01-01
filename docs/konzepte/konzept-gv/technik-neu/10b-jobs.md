@@ -47,3 +47,113 @@ Diese Tabelle hält `tools/quelltext/jobregister.php` gegen den Code, mit Namen 
 | `komplett` | nein, nach Plan | Komplett-Backup (§komplett) |
 | `nachaufloesen` | nein, nur nach neuer Modelltabelle | Teilenummern bestehender Geräte erneut auflösen |
 | `waisen` | nein, läuft solange Rückstand da ist | Spurstücke ohne Eigentümer, blockweise über den Primärschlüssel; ein Sicherheitsnetz, die Löschwege räumen selbst |
+
+### Wartungsmodus {#wartung}
+
+Der Schalter schließt die Installation für alle außer der Verwaltung, mit **503 statt 500**: Uhr und Handy puffern darauf
+und liefern nach.
+
+- **Die Datei ist der Schalter** (`server/.zustand/wartung.lock`), keine Datenbank; gebraucht wird er, wenn sie umgebaut
+  wird. Ist ihr Inhalt unlesbar, gilt die Wartung trotzdem.
+- `wartung_tor()` läuft in `db.php` vor jeder Verbindung, nicht in `auth_guard.php`: `ingest.php` und `pair.php` laden nur
+  `db.php`. Endpunkte antworten mit `{"error":"maintenance"}`, Seiten ohne `ui.php`.
+- **`WARTUNG_AUSNAHMEN`** nennt die Skripte, die offen bleiben, mit Grund: Betriebsseiten, Anmeldung, Zweitfaktor, Jobs,
+  Updates, Backup, Betreiberhandbuch. Das Tor fragt nicht nach der Rolle. Wer eine Seite baut, die in einer Störung
+  gebraucht wird, trägt sie dort **und** in `tools/proben/wartung/probe.php` ein.
+- Nach einer Anmeldung in der Wartung bleibt nur, wer Verwaltung oder Betrieb ist.
+- Jobs laufen weiter, damit das Komplett-Backup in der Ruhe entsteht.
+- Von selbst schaltet er sich nicht aus; ein Balken nennt, wer und seit wann.
+
+#### Der Torwächter
+
+Steht nach einem Deploy eine Migration aus, schaltet die erste angemeldete Anfrage die Wartung selbst ein
+(`auth_guard.php`; `von` ist dann `torwaechter`, bei der Kette `kette`). Im Tor von `db.php` stünde die Frage falsch, denn
+das kommt ohne Datenbank aus.
+
+Den Katalog prüft nicht jede Anfrage: `app_state` merkt sich die Antwort zusammen mit einem Hash über die Kennungen. Nach
+einem Lauf schreibt `migrationen_lauf()` sie neu, nach dem Einspielen eines Komplett-Backups **verwirft**
+`wiederherstellen.php` sie, denn der Dump bringt das Register der Quelle mit. Kann der Torwächter nicht messen, bleibt die
+Installation offen. Bis zur ersten angemeldeten Anfrage bekommen Geräte 500; sie puffern auch darauf.
+
+### Migrationen {#migrationen}
+
+`migration_lib.php` trägt Katalog und Lauf; `betrieb_updates.php` und `php update.php` rufen sie nur auf. Der Weg über die
+Konsole ist der Notausgang, falls die Anmeldung an einer Migration hängt.
+
+Je Eintrag gibt es sechs Anzeigen: `ok`, `todo`, `skip` (nicht nötig, noch nicht verbucht), `stopp` (Daten stehen darin),
+`warn` (nicht feststellbar), `fail`. **`skip` ist nicht `skipped`:** Letzteres steht im Register und heißt „verbucht, nichts
+ausgeführt". Wer eine Anzeige ergänzt, ergänzt in `betrieb_updates.php` Filter **und** Plakette; fehlt eines, verschwindet
+die Zeile oder erscheint als Fehler.
+
+- **`zerstoert`** nennt, was verloren geht, und **`inhalt`** zählt es; steht etwas darin, hält die Migration an, bis jemand
+  sie freigibt.
+- **`vorbedingung`** lässt sich nicht freigeben, und `vorbedingung_weg` sagt, was zu tun ist.
+- Eine angehaltene Migration hält die folgenden nicht auf, ein Fehler schon; dahinter steht „nicht mehr versucht".
+- **DDL bestätigt eine offene Transaktion still.** Eine Migration muss sich nach jedem Schritt wiederholen lassen.
+
+### Status und Statistik {#status}
+
+`betrieb_status.php` fragt, ob etwas zu tun ist, `betrieb_statistik.php`, was die Installation trägt. `status_lib.php` erhebt
+einmal für Karten und Menüzähler; eine zweite Rechnung sagte früher oder später etwas anderes als die Seite.
+
+| Ton | heißt |
+|---|---|
+| blau | in Ordnung |
+| orange | arbeitet, braucht Aufmerksamkeit |
+| rot | arbeitet nicht, oder es geht etwas verloren |
+| neutral | nicht eingerichtet, oder eine bloße Zahl |
+
+- Die **Testmail** wird verarbeitet, bevor die Karten erheben, und nur mit eingerichtetem SMTP versucht; sonst machte ein
+  Klick aus „nicht eingerichtet" einen Fehler.
+- **„Adresse der Anlage"** vergleicht `app.base_url` mit dem Host der Anfrage. Ein Proxy, der ihn umschreibt, färbt sie zu
+  Unrecht orange.
+- Die Karte zur `config.php` zeigt eine feste Liste; Geheimnisse erscheinen nur als „gesetzt" oder „leer".
+- **Der freie Webspace ist eine Angabe** (`webspace_gb`), denn `disk_free_space()` nennt auf geteiltem Hosting den Datenträger
+  des Hosters. Gemessen wird nachts im Aufräumjob, nicht beim Aufruf.
+
+Die Statistik zählt ohne Demo-Konto und ohne Papierkorb, nach dem **Beginn** des Einsatzes und mit Ober- und Untergrenze; die
+Statistik der NutzerIn zählt nach Diensttag, die Summen können deshalb abweichen. Wear-OS-Uhren fehlen unter Geräte, weil
+sie nicht koppeln. Den Hersteller leitet die Seite aus der Geräteart ab. Die CSV-Datei hat Semikolon und BOM, sonst liest
+Excel sie falsch.
+
+### Protokoll {#protokoll}
+
+`protokoll_ereignisse` hält **Betriebsereignisse**: Konten, Rollen, Wartung, Backups, Fehler. **Es ist kein Zugriffsprotokoll**;
+wer welchen Einsatz ansah, steht nirgends. Wer das ändert, ändert eine Zusage.
+
+| Reiter | liest aus | Frist | sieht |
+|---|---|---|---|
+| Verwaltung | `protokoll_ereignisse` | 365 Tage, einstellbar | Support, Admin, BetreiberIn |
+| E-Mail | dazu `mail_warteschlange`: Vorlage, Zustand, Zeit | 30 Tage | Support, Admin, BetreiberIn |
+| Jobs, Sicherung | dazu `job_laeufe` | 30 Tage | Admin, BetreiberIn |
+| Sicherheit | `sicherheit_ereignisse`, `csp_berichte` | 30 Tage | BetreiberIn |
+| Ziele | dazu `sicherungsziel_dateien` (ohne Frist) | 30 Tage | BetreiberIn |
+| System | `protokoll_ereignisse` | 30 Tage | BetreiberIn |
+
+- **IP-Adressen stehen nur unter Sicherheit**, in einer eigenen Tabelle, damit ihre kürzere Frist nicht untergeht. Die
+  E-Mail-Sicht zeigt weder Empfänger noch Fehlertext, denn eine offene Zeile trägt einen gültigen Link.
+- **Kein Fremdschlüssel auf `users`:** Er löschte oder verhinderte den Eintrag „Konto gelöscht". Der Urheber ist `0`, wenn kein
+  Mensch handelte.
+- **Je Quelle eine Abfrage, kein `UNION`:** Die Tabellen können verschiedene Kollationen haben.
+- **Scheitert das Schreiben,** läuft der Vorgang weiter; ein Zähler färbt die Statusseite rot. Nur ein Fehler, der die
+  Transaktion schon beendet hat (1213, 2006, 2013), wird weitergeworfen.
+- Eine Art ohne Eintrag in `PROTOKOLL_ARTEN` erscheint als ihr Schlüssel. Löschen können nur die Fristen.
+
+#### Fehler
+
+`system_melden()` nimmt eigene Worte und die Ursache und gibt eine Kennung zurück. Behandler aus `db.php` fangen alles
+Übrige, auch Speicherende. Die Fehlerseite nennt nur die Kennung, das Protokoll Datei, Zeile und Klasse.
+
+- Anfrage, Kopfzeilen und Sitzung kommen nicht hinein; in fremden Meldungen werden Werte, Adressen und IP ersetzt.
+- `systemmeldung_lib.php` lädt nichts von selbst; der Einrichter hat noch keine Datenbank. Fällt sie aus, steht der Satz mit
+  derselben Kennung im Fehlerprotokoll des Webspace. Eine Meldung während des Meldens geht immer dorthin, sonst liefe sie
+  im Kreis.
+- Was `@` unterdrückt, fragt die Stelle selbst ab. Je Anfrage zählt jede Stelle einmal, höchstens 20.
+- In einer Transaktion wartet der Eintrag bis zum Ende der Anfrage.
+
+#### Archiv
+
+Der Job `protokoll_archiv` packt alle 7 Tage jeden Reiter als JSON-Zeilen, versiegelt mit dem Serverschlüssel, nach
+`sicherungen/protokoll/` (Format: `Backup-Format.md` 7). IP-Adressen und Merkmale bleiben draußen, Adressen im Text der
+Verwaltung bleiben drin. Ohne Serverschlüssel entsteht kein Archiv. Die Kennung des Schlüssels steht im Namen, daran
+erkennt die Seite eines von einem anderen Schlüssel.
