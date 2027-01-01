@@ -1,7 +1,8 @@
 ---
 kuerzel: GV
 titel: Gesicht v1.0 (Namen, Oberfläche, Manifest, Vertrag, Dokumentation)
-stand: Entwurf
+stand: freigegeben
+freigegeben_am: 2027-01-01
 datum: 2026-12-31
 gelesen_gegen:
   einsatzdoku-luftrettung: f35c39f
@@ -11,7 +12,7 @@ voraussetzung: Schritt 28 ohne offene Codearbeit (Gerätetests dürfen parallel 
 danach: Schritt 14 (P8) mit Konzept MB
 code_enthalten: nein
 pakete: [GV-01, GV-02, GV-03, GV-04, GV-05, GV-06, GV-07, GV-08, GV-09, GV-10, GV-11, GV-12, GV-13, GV-14, GV-15]
-offene_fragen: [Q-GV-07, Q-GV-08, Q-GV-09]
+offene_fragen: []
 ---
 
 # Konzept GV: Gesicht v1.0
@@ -20,10 +21,10 @@ offene_fragen: [Q-GV-07, Q-GV-08, Q-GV-09]
 
 | | |
 |---|---|
-| Stand | **Entwurf**, noch nicht freigegeben |
+| Stand | **Freigegeben** von der BetreiberIn am 2027-01-01, beide Mockups in Variante B. Umsetzung noch nicht begonnen |
 | In Arbeit | nichts |
 | Erledigt | nichts |
-| Hakt | nichts. Offen: zwei Mockups (Q-GV-07, -08) und das Demo-Passwort (Q-GV-09) |
+| Hakt | nichts |
 | Prüfdokument | entsteht mit GV-15 |
 
 Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
@@ -98,13 +99,16 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | E-GV-04 | Der JSON-Vertrag beginnt als Fassung 1.0. Die Zählung 2.x endet | BetreiberIn, 2026-12-31 |
 | E-GV-05 | Die Web-App nimmt die fertigen Symbole aus dem Branding-Repo, Name „NAdoku Web". Löst die eigene Browser-Marke aus R70 ab | BetreiberIn, 2026-12-31 |
 | E-GV-06 | Nr. 521, 541 und 542 kommen in diesen Schritt | BetreiberIn, 2026-12-31 |
-| E-GV-07 | `hilfe.php` bleibt, wie es gebaut ist (F-GV-01). Das Betreiberhandbuch bekommt eine eigene Seite, weil die Hilfe-Verweise der Verwaltung dorthin zeigen müssen. Sie ist wie die Hilfe **ohne Anmeldung** lesbar: Beim Wiederanlauf kann sich niemand anmelden. Sie enthält deshalb nichts über die konkrete Anlage | Vorschlag, mit der Freigabe |
+| E-GV-07 | `hilfe.php` bleibt, wie es gebaut ist (F-GV-01). Das Betreiberhandbuch bekommt eine eigene Seite, weil die Hilfe-Verweise der Verwaltung dorthin zeigen müssen. Sie ist wie die Hilfe **ohne Anmeldung** lesbar: Beim Wiederanlauf kann sich niemand anmelden. Sie enthält deshalb nichts über die konkrete Anlage | BetreiberIn, mit der Freigabe 2027-01-01 |
 | E-GV-08 | Das Changelog beginnt mit v1.0 neu, in Stichpunkten (R15). Die Fassungsgeschichte in `version.php` und `android/version.properties` entfällt. Beides bleibt in der Historie des Altrepos | angekündigt, kein Widerspruch |
-| E-GV-09 | Screenshots entstehen vollständig aus Werkzeugen, auch die der Handy-App. Einzige Ausnahme sind Bilder vom Startbildschirm des Geräts (GV-07); dort genügt Text. So lassen sie sich in Schritt 14 im neutralen Aussehen neu erzeugen (Q-MB-04). Ändert R72, das dafür den Gerätetest vorsah | Vorschlag, mit der Freigabe |
+| E-GV-09 | Screenshots entstehen vollständig aus Werkzeugen, auch die der Handy-App. Einzige Ausnahme sind Bilder vom Startbildschirm des Geräts (GV-07); dort genügt Text. So lassen sie sich in Schritt 14 im neutralen Aussehen neu erzeugen (Q-MB-04). Ändert R72, das dafür den Gerätetest vorsah | BetreiberIn, mit der Freigabe 2027-01-01 |
 | E-GV-10 | Fremde Namen bleiben: Der Titel „Einsatzdokumentation Christoph 17" in `import_profiles.js` gehört zu einer Excel-Vorlage von außen, die der Export nachbildet. Schon am 23.09.2026 so entschieden (`textprobe-ausnahmen.json`) | bestätigt |
-| E-GV-11 | Die Altersprüfung eines Backups hängt künftig an der Kennung, nicht an der Fassungsnummer (F-GV-11): Was `nadoku-…` trägt, ist jung genug | Vorschlag, mit der Freigabe |
-| E-GV-12 | Das Manifest folgt der Zeichenwahl des Kontos wie das Browser-Symbol: zwei feste Dateien (Hubschrauber, NEF), der Seitenkopf wählt. Ohne Anmeldung gilt der Hubschrauber. Farben und Symbole darin gehören zum Markenset (Konzept MB) | Vorschlag, mit der Freigabe |
+| E-GV-11 | Die Altersprüfung eines Backups hängt künftig an der Kennung, nicht an der Fassungsnummer (F-GV-11): Was `nadoku-…` trägt, ist jung genug | BetreiberIn, mit der Freigabe 2027-01-01 |
+| E-GV-12 | Das Manifest folgt der Zeichenwahl des Kontos wie das Browser-Symbol: zwei feste Dateien (Hubschrauber, NEF), der Seitenkopf wählt. Ohne Anmeldung gilt der Hubschrauber. Farben und Symbole darin gehören zum Markenset (Konzept MB) | BetreiberIn, mit der Freigabe 2027-01-01 |
 | E-GV-13 | Aus R70 und E-PV-6 entfallen das angepasste Launcher-Symbol der Handy-App und die eigene Nadel der Web-App. Handy-App und Web-App unterscheiden sich am Namen | Folge aus E-GV-05 |
+| E-GV-14 | Einsatztabellen in Variante B: eine Spalte „Merkmale" statt vier Hakenspalten | BetreiberIn, 2027-01-01 |
+| E-GV-15 | Kontenliste in Variante B: eigene Spalte „Status", sortierbar, mit Filtern „eingeladen" und „gesperrt" | BetreiberIn, 2027-01-01 |
+| E-GV-16 | Neues Demo-Passwort `teekanne-wanderstock-58` | BetreiberIn, 2027-01-01 |
 
 ## 4. Was „Einsatzdoku" noch tragen darf
 
@@ -153,9 +157,9 @@ Hat sich das Format bis dahin nicht geändert, genügt der gewöhnliche Import, 
 | Nr. | Frage | Antwort |
 |---|---|---|
 | Q-GV-01 bis -06 | Name, Kennungen, Umfang, Vertrag, Symbol, Backlog | beantwortet, E-GV-01 bis -06 |
-| Q-GV-07 | Einsatztabellen (Nr. 342), Mockup `konzept-gv/mockups/GV-01-einsatztabellen.png` | **offen.** Empfehlung B: Die vier Hakenspalten werden eine Spalte „Merkmale" mit Plaketten, wie sie die Handykachel schon zeigt. Rollt ab 1 280 px nicht mehr (gemessen: 0 px in Suche und Zeitraum, bei 1 024 px noch 183 und 143). Preis: Sortieren nach „Winde" allein entfällt. Variante A behebt nur F-GV-03 und rollt bei 1 280 px weiter |
-| Q-GV-08 | Kontenliste (Nr. 594), Mockup `konzept-gv/mockups/GV-02-kontenliste.png` | **offen.** Empfehlung B: eigene Spalte „Status" (aktiv, eingeladen, wartet, unbestätigt, gesperrt), sortierbar, dazu Filter „eingeladen" und „gesperrt". Variante A setzt die Plakette unter den Namen |
-| Q-GV-09 | Neues Demo-Passwort | **offen.** Vorschlag `teekanne-wanderstock-58`. Gemessen mit „nadoku" in der Wortliste: erlaubt, Stufe „stark". Das alte fällt dann durch |
+| Q-GV-07 | Einsatztabellen (Nr. 342), Mockup `konzept-gv/mockups/GV-01-einsatztabellen.png` | **entschieden, E-GV-14.** Empfehlung B: Die vier Hakenspalten werden eine Spalte „Merkmale" mit Plaketten, wie sie die Handykachel schon zeigt. Rollt ab 1 280 px nicht mehr (gemessen: 0 px in Suche und Zeitraum, bei 1 024 px noch 183 und 143). Preis: Sortieren nach „Winde" allein entfällt. Variante A behebt nur F-GV-03 und rollt bei 1 280 px weiter |
+| Q-GV-08 | Kontenliste (Nr. 594), Mockup `konzept-gv/mockups/GV-02-kontenliste.png` | **entschieden, E-GV-15.** Empfehlung B: eigene Spalte „Status" (aktiv, eingeladen, wartet, unbestätigt, gesperrt), sortierbar, dazu Filter „eingeladen" und „gesperrt". Variante A setzt die Plakette unter den Namen |
+| Q-GV-09 | Neues Demo-Passwort | **entschieden, E-GV-16.** Vorschlag `teekanne-wanderstock-58`. Gemessen mit „nadoku" in der Wortliste: erlaubt, Stufe „stark". Das alte fällt dann durch |
 
 **Backlog in diesem Schritt:** Nr. 23 (GV-03), 541, 542, 523 (GV-04), 594, 595 (GV-05), 342 (GV-06), 521 (GV-08), 409 (GV-09).
 
@@ -328,3 +332,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | Datum | Paket | Was geschah, Probleme, Lösung |
 |---|---|---|
 | 2026-12-31 | – | Bestand gemessen, sechs Fragen beantwortet, Mockups an der örtlichen Anlage erzeugt, Entwurf geschrieben, zweifach gegengeprüft und berichtigt |
+| 2027-01-01 | – | Freigabe über die Entscheidungskarte. E-GV-14 bis -16 ergänzt, Rahmenplan nachgeführt (Fassung 255) |

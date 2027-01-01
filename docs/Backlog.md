@@ -705,7 +705,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-521. **Der Bilderlauf nimmt den Dark Mode nicht auf.** · gehört zu: nächste Backlog-Runde · Stand: offen · seit 07.11.2026
+521. **Der Bilderlauf nimmt den Dark Mode nicht auf.** · gehört zu: 13 · Stand: offen · seit 07.11.2026
      *Aufgenommen 07.11.2026 mit MA-07 (F-MA-15).* Seit Web 23.10.0 gibt
      es eine dunkle Darstellung (`prefers-color-scheme` und `data-theme`),
      und `tools/screenshots/aufnehmen.mjs` fährt nur hell. Ein Überlauf,
@@ -734,7 +734,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-541. **Zwei Plaketten tragen den falschen Ton: Konto-Backup „aktuell" blau, „räumt dort auf" orange.** · gehört zu: nächste Backlog-Runde · Stand: offen · seit 08.11.2026
+541. **Zwei Plaketten tragen den falschen Ton: Konto-Backup „aktuell" blau, „räumt dort auf" orange.** · gehört zu: 13 · Stand: offen · seit 08.11.2026
      *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-14).*
      Seit E-MA-08 heißt Grün „Zustand", Blau „Eigenschaft". Der Stand eines
      Konto-Backups ist ein Zustand: Die Statusseite zeigt „aktuell" grün,
@@ -749,7 +749,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-542. **Orange Plaketten auf der Statusseite tragen kein Warnsymbol.** · gehört zu: nächste Backlog-Runde · Stand: offen · seit 08.11.2026
+542. **Orange Plaketten auf der Statusseite tragen kein Warnsymbol.** · gehört zu: 13 · Stand: offen · seit 08.11.2026
      *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-03).*
      Die Marke verlangt: Warnungen immer mit Symbol. Auf Betrieb → Status
      steht „4 offen" (Konto-Backups) als orange Plakette ohne Symbol; die
