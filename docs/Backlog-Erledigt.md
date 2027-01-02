@@ -11665,3 +11665,36 @@ zutreffen.
      Rund 1 500 Sätze stehen in der Gegenwart oder sind gestrichen,
      Kennungen in 454 Zeilen Meldungen entfernt. Ausnahmen mit Grund im
      Konzept GV, Prüfprotokoll.
+
+592. **Der Handlauf der Kopplung kennt den Vergleichswert nicht.** · gehört zu: 28 · Stand: erledigt · seit 17.11.2026
+     *Aufgenommen 17.11.2026 aus 06e (F-KA-133).* `tools/proben/kopplung/
+     rundlauf.mjs` (von Hand, kein Prüfstand ruft ihn) startet seit 06e
+     mit Geräteschlüssel, weil `pair.php` ohne ihn abweist. Danach sagt
+     er aber nur `bestaetigen` Ja, ohne N_g offenzulegen und ohne „Wert
+     stimmt" im Browser — der Server antwortet 202 `wartet`, und der Lauf
+     kommt nicht ans Ende; seine Texte des Wegs ohne Vergleichswert gibt
+     es seit E-KA-102 nicht mehr. *Weg:* den Weg aus `tools/proben/kopplung/
+     probe.php` (Zusage, Offenlegen, Vergleichswert) übernehmen.
+     *Abnahme:* ein Handlauf bis zum gekoppelten Gerät und Trennen.
+     Erledigt 01.01.2027: Der Rundlauf ist das ganze Gerät — eigenes
+     Schlüsselpaar mit Zusage, Offenlegen, eigene Rechnung des
+     Vergleichswerts, „Wert stimmt“ auf der Seite, Ja am Gerät, Trennen. 31
+     von 31 Erwartungen in allen drei Engines und am Fingergerät; Gegenprobe
+     mit falscher Rechnung am Gerät: rot an der Zahl.
+
+596. **Der Betriebslauf der Anteilprobe findet die Verwaltungskarte nicht mehr.** · gehört zu: 28 · Stand: erledigt · seit 19.11.2026
+     *Aufgenommen 19.11.2026 aus KA-07 (F-KA-140).*
+     `tools/proben/anteil/betriebslauf.mjs` (von Hand, kein Prüfstand ruft
+     ihn) findet auf der Karte „Server-Anteil“ weder Kennung noch
+     Statuszeile, nicht „Nachtragen vom Blatt“ und nicht „Neuanfang“, und
+     das Feld für den Wert ist unsichtbar — die Selektoren stammen von vor
+     einer Umgestaltung der Verwaltung. Die Zustände `abweichend` und
+     `Rotation` sieht damit im Browser niemand. *Weg:* Selektoren an die
+     heutige Karte, dann den Lauf ganz fahren. *Abnahme:* alle Abschnitte
+     grün, `config.php`, Hüllen und Konto byte-gleich zurück.
+     Erledigt 01.01.2027: Die Karten sind Klappkarten; der Lauf öffnet sie
+     am Kopf. Dahinter lagen drei weitere Brüche: das Prüfkonto des
+     Kreislaufs fehlte (jetzt ein eigenes Wegwerfkonto), Zählung und
+     Zurücklegen ließen den Anmelde-Hash aus (er hängt seit dem Pfeffer am
+     Anteil), und nach einem Neuanfang wird die Anmeldung abgewiesen. 53 von
+     53 Erwartungen in allen drei Engines, alles byte-gleich zurück.

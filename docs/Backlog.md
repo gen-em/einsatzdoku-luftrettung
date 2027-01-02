@@ -679,30 +679,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      neuen Befund, Prüffälle grün.
 <!-- -->
 
-592. **Der Handlauf der Kopplung kennt den Vergleichswert nicht.** · gehört zu: 28 · Stand: offen · seit 17.11.2026
-     *Aufgenommen 17.11.2026 aus 06e (F-KA-133).* `tools/proben/kopplung/
-     rundlauf.mjs` (von Hand, kein Prüfstand ruft ihn) startet seit 06e
-     mit Geräteschlüssel, weil `pair.php` ohne ihn abweist. Danach sagt
-     er aber nur `bestaetigen` Ja, ohne N_g offenzulegen und ohne „Wert
-     stimmt" im Browser — der Server antwortet 202 `wartet`, und der Lauf
-     kommt nicht ans Ende; seine Texte des Wegs ohne Vergleichswert gibt
-     es seit E-KA-102 nicht mehr. *Weg:* den Weg aus `tools/proben/kopplung/
-     probe.php` (Zusage, Offenlegen, Vergleichswert) übernehmen.
-     *Abnahme:* ein Handlauf bis zum gekoppelten Gerät und Trennen.
-<!-- -->
-
-596. **Der Betriebslauf der Anteilprobe findet die Verwaltungskarte nicht mehr.** · gehört zu: 28 · Stand: offen · seit 19.11.2026
-     *Aufgenommen 19.11.2026 aus KA-07 (F-KA-140).*
-     `tools/proben/anteil/betriebslauf.mjs` (von Hand, kein Prüfstand ruft
-     ihn) findet auf der Karte „Server-Anteil“ weder Kennung noch
-     Statuszeile, nicht „Nachtragen vom Blatt“ und nicht „Neuanfang“, und
-     das Feld für den Wert ist unsichtbar — die Selektoren stammen von vor
-     einer Umgestaltung der Verwaltung. Die Zustände `abweichend` und
-     `Rotation` sieht damit im Browser niemand. *Weg:* Selektoren an die
-     heutige Karte, dann den Lauf ganz fahren. *Abnahme:* alle Abschnitte
-     grün, `config.php`, Hüllen und Konto byte-gleich zurück.
-<!-- -->
-
 600. **Das Handy meldet eine übergangene Einsatzhülle nicht.** · gehört zu: nach v1.0 · Stand: offen · seit 01.01.2027
      *Aufgenommen 01.01.2027 aus GV-03.* `Sendeantwort.UEBERGANGEN` führt
      noch `kept_resus`, das der Server nicht mehr schickt, und nicht
