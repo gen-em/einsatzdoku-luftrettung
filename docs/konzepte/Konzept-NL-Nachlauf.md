@@ -20,8 +20,8 @@ anlage: konzept-nl/zuordnung.json
 | | |
 |---|---|
 | Stand | **Freigegeben** von der BetreiberIn am 2027-01-01, Bau vor Schritt 14. Begonnen am 2027-01-02 auf `8f39c32` (Schritt 13 und Nr. 592/596 auf `main`) |
-| In Arbeit | NL-03 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
-| Erledigt | NL-01, NL-02 |
+| In Arbeit | NL-04 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
+| Erledigt | NL-01 bis NL-03 |
 | Hakt | nichts |
 | Prüfdokument | entsteht mit NL-08 |
 
@@ -323,3 +323,19 @@ Die Anlage steht in `pruefablauf.json` unter `zuordnung`, je Datei eine Zeile. `
 | `--abdeckung` | 857 Dateien: 574 folgenlos, 246 mit Proben, 37 `voll`, 0 ohne Eintrag |
 | `--alles --trocken` | alle 55 Proben und 25 Riegel |
 | Tabelle in `Pruefablauf.md` 4 | neu erzeugt, dazu die Liste `voll` |
+
+### NL-03 (2027-01-02)
+
+`tools/sandbox/backup84.sh` legt das Schema aus `schema.sql` auf MySQL 8.4.0 an, holt den Bestand der Anlage nur als Daten, stellt `config.php` um, fragt die Anwendung nach ihrer Datenbank und fährt die Probe. Zwei neue Proben: `komplettprobe-mysql84` und `kreislauf-edbak-mysql84`, in `haupt` und mit `--alles`. In der Zuordnung hängen sie an denselben Dateien wie ihre Gegenstücke. Auch die Komplettprobe gegen MariaDB spielt jetzt zurück.
+
+**Problem F-NL-17:** War die Prüfdatenbank nicht erreichbar, meldete die Komplettprobe „offen gelassen" und blieb grün. Wer `--pruefdb` verlangt, bekommt jetzt Rot.
+
+| Geprüft | Ergebnis |
+|---|---|
+| Komplettprobe mit Rückspielung | MariaDB 10.11 und MySQL 8.4.0 je 85 Erwartungen, 0 nicht erfüllt; 4,5 s und 12 s |
+| Kreislauf `edbak` auf MySQL 8.4.0, Chromium | 345 356 Einzelvergleiche, 0 unerklärte Abweichungen; 36 s |
+| Gegenprobe mit dem Fehler aus Nr. 597 | MySQL rot (`Unknown column ''`, 42 gegen 1 Tabelle), MariaDB grün |
+| Abbruch mit `TERM` | `config.php` sofort zurückgelegt |
+| Abbruch mit `kill -9` | Anlage steht auf MySQL; `hochfahren.sh` legt `config.php` zurück |
+
+Drei Teile misst die Komplettprobe an diesem Bestand nicht, wie bisher: die Teilung in Häppchen, den Wiederanlauf mitten im Dump (beides braucht einen großen Bestand) und den Versand.

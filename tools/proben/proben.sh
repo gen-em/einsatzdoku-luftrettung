@@ -39,6 +39,16 @@ versand_mit_nachbau() {
     return "$rc"
 }
 
+# Die Komplettprobe spielt ihr Backup in eine zweite, leere Datenbank zurück;
+# ohne sie fiele der Teil weg, der ein leeres Backup zeigt. Der Zugang der
+# Anlage darf keine Datenbank anlegen, deshalb bekommt er genau diese eine.
+komplett_mit_rueckspielung() {
+    if [ $# -gt 0 ]; then php tools/proben/komplett/probe.php "$@"; return; fi
+    local nutzer; nutzer=$(php -r '$c = require "server/config.php"; echo $c["db"]["user"];') || return 2
+    mariadb -e "GRANT ALL ON nadoku_probe_backup.* TO '$nutzer'@'127.0.0.1';" || return 2
+    php tools/proben/komplett/probe.php --pruefdb=nadoku_probe_backup
+}
+
 # Name -> Aufruf. DIE EINE STELLE, an der steht, womit eine Probe gefahren
 # wird; `tools/pruefstand/pruefablauf.json` zeigt nur noch auf den Namen.
 declare -A RUF=(
@@ -50,7 +60,7 @@ declare -A RUF=(
   [raten]="php tools/proben/raten/probe.php"
   [mail]="php tools/proben/mail/probe.php"
   [versand]="versand_mit_nachbau"
-  [komplett]="php tools/proben/komplett/probe.php"
+  [komplett]="komplett_mit_rueckspielung"
   [rollen]="php tools/proben/rollen/probe.php"
   [protokoll]="php tools/proben/protokoll/probe.php"
   [wiederherstellung]="php tools/proben/wiederherstellung/probe.php"

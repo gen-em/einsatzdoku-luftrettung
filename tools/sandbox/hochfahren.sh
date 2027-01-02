@@ -66,6 +66,12 @@ if ! mariadb-admin ping >/dev/null 2>&1; then
 fi
 zeile "$(mariadb -N -e 'SELECT VERSION();' 2>/dev/null)"
 
+# ---- 1a. Rest einer hart abgebrochenen Probe auf MySQL 8.4 -----------------
+# `backup84.sh` stellt config.php für seine Dauer auf einen anderen Dienst und
+# legt sie am Ende zurück. Nach einem `kill -9` tut es das hier; sonst liefe
+# jede weitere Probe gegen die falsche Datenbank.
+WURZEL="$WURZEL" bash "$WURZEL/tools/sandbox/backup84.sh" zurueck
+
 # ---- 2. Anwendung ---------------------------------------------------------
 # EIN ARBEITSBAUM OHNE config.php ÜBERNIMMT DIE DES LAUFENDEN BAUMS. Sonst
 # richtete er neu ein, und `lokal_einrichten.sh` löscht die EINE Datenbank,

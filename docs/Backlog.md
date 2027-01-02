@@ -449,25 +449,18 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-300. **Die Hauptstufe des Prüfstands fährt die Plattformmatrix nur zur Hälfte.** · gehört zu: 14 · Stand: offen · seit 24.09.2026
-     Befund (Konzept P5c AP4, F-P5c-103): `Pruefablauf.md` 3 verspricht für
-     `haupt` PHP 8.3 und 8.4, je Paar mit vier Datenbanken Schemaprobe und
-     Kreislauf `edbak`, dazu Uhr-Stufe II. `pruefablauf.json` gibt `haupt`
-     davon die Schemaprobe über vier Datenbanken unter dem PHP des
-     Containers; `kreislauf.py` kennt keine zweite Datenbank, PHP 8.3 fährt
-     keine Probe, die Uhr-Stufe II steht nirgends, und der Bilderlauf läuft
-     auch in `haupt` nur in Chromium (`--stufe haupt` wählt nur die
-     Breiten). Ein Bericht „haupt, grün" sagt über PHP 8.3 und MySQL 8.4 im
-     Kreislauf nichts. Falle für den Bau (F-P5c-105): In WebKit setzt
-     `page.screenshot()` ein eigenes Stylesheet, die CSP meldet es, auf den
-     Wartungsseiten antwortet der Endpunkt 503 — 16 selbstverursachte
-     „Konsolenfehler".
-     Weg: `pruefen.sh` fährt den Bilderlauf bei `haupt` je Motor (drei
-     Zahlen), einen zweiten Durchgang unter `hochfahren.sh --php 8.3`,
-     `kreislauf.py` bekommt eine Datenbankwahl aus `plattform.sh`, der
-     Bericht nennt je Paar eine Zahl — oder `Pruefablauf.md` 3 wird auf das
-     Gebaute zurückgenommen, mit Begründung. Nicht beides offen lassen.
-     PK-06 bis PK-08 haben es nicht angefasst; bis dahin je Paket von Hand.
+300. **Die Hauptstufe des Prüfstands fährt die Plattformmatrix nur zum Teil.** · gehört zu: 14 · Stand: teilweise · seit 24.09.2026
+     Befund (Konzept P5c AP4, F-P5c-103): Geplant war für `haupt` PHP 8.3
+     und 8.4, je Paar mit vier Datenbanken Schemaprobe und Kreislauf
+     `edbak`, dazu Uhr-Stufe II. Gebaut sind die Schemaprobe über vier
+     Datenbanken, der Bilderlauf in drei Engines und seit NL-03 (Nr. 597)
+     Kreislauf `edbak` und Komplett-Backup samt Rückspielung auf MySQL
+     8.4.0 (`tools/sandbox/backup84.sh`). Es fehlen die zweite
+     PHP-Fassung, der Kreislauf gegen MariaDB 10.6 und MySQL 8.0 und die
+     Uhr-Stufe II. Ein Bericht „haupt, grün" sagt darüber nichts.
+     Weg: ein zweiter Durchgang unter `hochfahren.sh --php`, der Bericht
+     nennt je Paar eine Zahl — oder der Rest wird verworfen, mit
+     Begründung in `Pruefablauf.md` 3. Bis dahin je Paket von Hand.
      Werdegang bis 26.09.2026: `docs/Backlog.md@f5bddc2`, Nr. 300.
 
 <!-- -->

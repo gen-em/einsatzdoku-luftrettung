@@ -450,7 +450,9 @@ if ($pruefdb === '') {
         $pruefPdo = new PDO("mysql:host={$wirt};dbname={$pruefdb};charset=utf8mb4",
                             $nutzer, $passwort, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     } catch (Throwable $ex) {
-        offenlassen('Rückspielung', 'Prüfdatenbank nicht erreichbar: ' . $ex->getMessage());
+        /* Verlangt und nicht möglich ist rot: Sonst meldete der Prüfstand
+         * eine Rückspielung als grün, die es nicht gab. */
+        pruef('Die Prüfdatenbank ist erreichbar', false, $ex->getMessage());
     }
 }
 
@@ -514,8 +516,7 @@ if ($pruefPdo !== null) {
              * Eintrag kann nicht in sich selbst stehen. Durchgewinkt wird
              * er nicht: Was das Original mehr hat, muss genau dieser
              * Eintrag sein, und alles bis zur letzten gesicherten Nummer
-             * muss Zeile fuer Zeile gleich sein (der Pruefstand faehrt
-             * Teil 7 ohne --pruefdb nicht). */
+             * muss Zeile fuer Zeile gleich sein. */
             $bisB = (int)$pruefPdo->query("SELECT COALESCE(MAX(id), 0) FROM $q")->fetchColumn();
             $mehr = $pdo->query("SELECT art FROM $q WHERE id > $bisB")->fetchAll(PDO::FETCH_COLUMN);
             $nurErzeugt = $mehr !== [] && array_unique($mehr) === ['komplett_erzeugt'];

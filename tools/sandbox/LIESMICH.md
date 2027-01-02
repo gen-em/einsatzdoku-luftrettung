@@ -6,6 +6,7 @@
 bash tools/sandbox/aufbauen.sh   [web|android|uhr|plattform|alles]   # Vorgabe: web
 bash tools/sandbox/hochfahren.sh [--neu] [--php 8.3] [--welche-wurzel]
 bash tools/sandbox/plattform.sh  [php83|mariadb106|mysql80|mysql84|alles|--aus]
+bash tools/sandbox/backup84.sh   komplett|kreislauf|zurueck          # Backups gegen MySQL 8.4.0
 python3 tools/sandbox/staging_konten.py [--wirklich]   # Testkonten auf Staging aufräumen
 ```
 
@@ -15,6 +16,7 @@ python3 tools/sandbox/staging_konten.py [--wirklich]   # Testkonten auf Staging 
 seit R17-19 aus `anforderungen.txt`, mit Hashes), und misst nach: elf Stücke, die drei Engines **einzeln**, elf Umgebungswerte mit ihrer
 Länge. `hochfahren.sh` richtet die örtliche Anlage ein oder startet sie — einen Server auf fremder Wurzel um, und ein Arbeitsbaum ohne `config.php` übernimmt die des laufenden Baums (Nr. 490).
 `plattform.sh` stellt PHP 8.3.33 und drei Datenbankfassungen bereit und fährt je eine Schemaprobe.
+`backup84.sh` stellt die Anlage für die Dauer einer Probe auf MySQL 8.4.0, mit ihrem Bestand, und danach zurück, auch nach einem Abbruch.
 `staging_konten.py` löscht auf Staging jedes Konto außer dem eigenen, `demo@…` und denen aus `NADOKU_STAGING_BEHALTEN`; ohne `--wirklich` zeigt es nur an, ohne die Variable löscht es nichts. Jede Sitzung, die auf Staging prüft, fährt es am Ende (`docs/Pruefablauf.md` 2.4).
 
 ## Was es braucht
@@ -37,4 +39,4 @@ kein echtes Gerät, kein echtes Sicherungsziel. Es stellt **Fassungen** nach,
 keine Anlagen — eine grüne Plattformmatrix sagt nichts darüber, wie sich
 Staging oder Produktiv verhalten. `--aus` räumt die Behälter weg.
 
-*Anlass: Nr. 183 (WebKit fehlte still), Nr. 267 (nur MySQL 8.4 scheiterte), Nr. 332 (altes Schema), Nr. 297 (Prüfkonten des Bilderlaufs), Nr. 490 (Server auf gelöschtem Arbeitsbaum), Nr. 564 (Testkonten auf Staging).*
+*Anlass: Nr. 183 (WebKit fehlte still), Nr. 267 (nur MySQL 8.4 scheiterte), Nr. 332 (altes Schema), Nr. 297 (Prüfkonten des Bilderlaufs), Nr. 490 (Server auf gelöschtem Arbeitsbaum), Nr. 564 (Testkonten auf Staging), Nr. 597 (Komplett-Backup auf MySQL 8 leer).*

@@ -140,7 +140,7 @@ Stände nicht lesbar, ist das rot.
 |---|---|---|
 | **klein** | Korrekturstufe `a.a.Y`, oder kein Versionssprung | billige Riegel; je berührter Datei die zugeordneten Proben (4); Bilderlauf der berührten Seiten in drei Breiten; Bedienprobe, wenn ihr Muster greift |
 | **neben** | Nebenstufe `a.X.a` | alle Proben gegen die örtliche Installation, beide Kreisläufe; Bilderlauf und Bedienprobe über ihre Muster, der Bilderlauf in fünf Breiten (390, 768, 1024, 1200, 1600); Handy- und Uhr-Bau, wenn berührt |
-| **haupt** | Hauptstufe `X.a.a`, **eine neue Migration** oder `--stufe haupt` | wie neben, voll, dazu Plattformmatrix, Messstand (Chromium allein), Anteil- und Verbindungsprobe |
+| **haupt** | Hauptstufe `X.a.a`, **eine neue Migration** oder `--stufe haupt` | wie neben, voll, dazu Plattformmatrix, beide Backup-Wege auf MySQL 8.4.0, Messstand (Chromium allein), Anteil- und Verbindungsprobe |
 
 **Schmal oder voll.** Neben der Stufe bestimmt der Befehl den **Umfang**: **voll** in jeder Hauptstufe, in `neben`, wenn
 die Nebennummer zwischen `main` und dem Zweig eine durch 10 teilbare Zahl erreicht oder überschreitet (23.9 → 23.10 und
@@ -156,10 +156,11 @@ bringt alle Seiten. `server/version.php` löst nichts aus. Die Bedienprobe fähr
 **Die dunkle Darstellung** misst `bilderlauf-dunkel`: alle Seiten in drei Breiten, nur in Chromium, und jeden Text gegen
 seine Fläche. Er läuft beim vollen Lauf; sonst sieht die Barrierefreiheitsprobe eine Auswahl der Seiten dunkel.
 
-**Die Plattformmatrix** gibt es, weil eine Abfrage auf MySQL 8.4 scheitern und auf MariaDB laufen kann. Gebaut ist die
-Schemaprobe gegen vier Datenbanken. **Nicht gebaut** sind PHP 8.3.33 als zweite Fassung, der Kreislauf `edbak` je Paar
-und der Uhr-Prüfstand Stufe II (Backlog Nr. 300); bis dahin fährt ein Paket in `haupt` die Teile, die es berühren, von
-Hand (`hochfahren.sh --php 8.3`) und nennt im Prüfdokument, was fehlt.
+**Die Plattformmatrix** gibt es, weil eine Abfrage auf MySQL 8.4 scheitern und auf MariaDB laufen kann. Gebaut sind die
+Schemaprobe gegen vier Datenbanken und, auf MySQL 8.4.0, das Komplett-Backup samt Rückspielung und der Kreislauf `edbak`
+(`tools/sandbox/backup84.sh`). **Nicht gebaut** sind PHP 8.3.33 als zweite Fassung, der Kreislauf gegen die übrigen
+Datenbanken und der Uhr-Prüfstand Stufe II (Backlog Nr. 300); bis dahin fährt ein Paket in `haupt` die Teile, die es
+berühren, von Hand (`hochfahren.sh --php 8.3`) und nennt im Prüfdokument, was fehlt.
 
 ---
 
@@ -233,7 +234,7 @@ die Werkzeuge und die Stufe, ab der sie laufen. Die Tabelle wird **daraus erzeug
 | `watch/**`, `tools/uhr-pruefstand/**` | klein | `uhr-stufe1`, `uhr-krypto`, `uhr-rundlauf`, `uhr-syncseite`, `uhr-sendeweg`, `uhr-rea` | E-PK-02 |
 | `server/**` | neben | `ingestprobe`, `spurprobe`, `jobprobe`, `komplettprobe`, `wiederherstellung`, `gpxprobe`, `geraeteprobe`, `kopplungsprobe`, `mailprobe`, `versandprobe`, `ratenprobe`, `wartungsprobe`, `freigabeprobe`, `fristprobe`, `abmelde-probe`, `containerprobe`, `browserprobe-csp`, `kreislauf-csv`, `kreislauf-edbak`, `spaltenregister-wegprobe`, `protokollprobe`, `rollenprobe`, `zweitfaktorprobe`, `rueckwegprobe`, `sitzungsprobe`, `passkeyprobe`, `schluesselwechselprobe`, `notfallblattprobe` | Pruefablauf.md 3, Zeile neben: alle Proben gegen die oertliche Installation, beide Kreislaeufe, Bilderlauf aller Seiten in zehn Breiten (acht bis R4-08), Bedienprobe. Bis PK-05 gab es dieses Muster nicht -- eine Nebenstufe mass dasselbe wie eine Korrekturstufe (F-P5c-49, E-P5c-32). protokollprobe und rollenprobe kamen mit P5c/AP2 und fehlten hier bis AP3 (F-P5c-90). zweitfaktorprobe kam mit P5c/AP5 und steht hier im selben Paket, rueckwegprobe ebenso mit RW-01, sitzungsprobe mit SR-01, passkeyprobe mit SR-09, schluesselwechselprobe mit SR-03. Bilderlauf und Bedienprobe stehen seit PU-04 nicht mehr hier: Sie laufen wie in klein nur ueber ihre eigenen Muster, beim vollen Lauf immer (E-PU-04, Q-PU-03). |
 | `server/betrieb_statistik.php`, `server/statistik_lib.php` | klein | `messstand`, `bilderlauf` | Nr. 295 (Messstand-Schritt statistik: drei Reiter unter 1 s bei 5000 Einsätzen, EXPLAIN). Stand bis R4-04 am ENDE der Muster, weil die Reihenfolge der Proben entschied, wen der Demo-Reset traf (F-P5c-127); seit R4-04 schiebt der Pruefstand die Demo-Marke vor jeder Probe mit demo: true (Nr. 322), und die Stelle ist gleichgueltig. |
-| `server/**` | haupt | `messstand`, `anteilprobe`, `verbindungsprobe`, `schemaprobe` | F-S2-E; Nr. 267 -- der Export scheiterte nur auf MySQL 8.4 -- dazu, was Pruefablauf.md 3 erst der Hauptstufe gibt: Messstand, Anteil- und Verbindungsprobe (PK-05). |
+| `server/**` | haupt | `messstand`, `anteilprobe`, `verbindungsprobe`, `komplettprobe-mysql84`, `kreislauf-edbak-mysql84`, `schemaprobe` | F-S2-E; Nr. 267 -- der Export scheiterte nur auf MySQL 8.4 -- dazu, was Pruefablauf.md 3 erst der Hauptstufe gibt: Messstand, Anteil- und Verbindungsprobe (PK-05). Nr. 597, Nr. 300 (NL-03): beide Backup-Wege auch auf MySQL 8.4. |
 | `docs/Rahmenplan*.md`, `docs/Backlog*.md`, `CLAUDE.md`, `tools/steuerung/**` | klein | `steuerung`, `nummern` | Nr. 177, 196, 199 (Konzept SD): die Decken der Steuerungsdokumente und die Kopfzeilen des Backlogs. Der Riegel laeuft ohnehin in jeder Stufe; das Muster benennt die Beruehrung. Nr. 339 (R4-03): eine neue Nummer, die ein anderer Zweig schon traegt -- nur oertlich, deshalb nur hier. Seit PU-05 (E-PU-06) laeuft steuerung nur noch hier, als hinweis; Stufe 1 faehrt sie nicht mehr. |
 | `server/assets/style.css`, `server/assets/images/nadoku-*.png` | klein | `android-farbabgleich`, `android-bildmarken` | Nr. 334 (R4-04): Die App uebernimmt Farbwerte und Bildmarken aus dem Web (E-S4-22a). Wer sie dort aendert, erfaehrt hier, dass die App nachzieht -- ohne den Android-Bau, der dafuer nichts misst. |
 | `tools/motor.mjs`, `tools/pruefstand/motoren.md`, `tools/zweitfaktor/totp.mjs` | klein | `gpxprobe`, `freigabeprobe`, `fristprobe`, `abmelde-probe`, `containerprobe`, `huellenprobe`, `kontopaarprobe`, `ortsdatenprobe`, `wartungslaufprobe`, `browserprobe-csp`, `bedienprobe`, `bilderlauf`, `stilvergleich`, `kreislauf-csv`, `kreislauf-edbak`, `rueckwegprobe`, `notfallblattprobe`, `barrierefreiheit` | Nr. 390 — die Engine-Wahl und das Register gelten fuer jede Browserprobe; wer sie aendert, faehrt alle Browserproben. tools/motor.mjs hebt ab neben auf drei Engines (umfang.engine_wahl, E-PU-16); bis PU-03 hiess es hier pauschal drei (R87). |
