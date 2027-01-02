@@ -699,3 +699,16 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      bei 512 KB. Anlass wäre eine kleinere `app.max_body_bytes` oder ein
      größeres `UPLOAD_CHUNK_POINTS`. *Abnahme:* Rundlauf mit gesenkter
      Grenze, der Rückstand geht ganz hinaus.
+
+<!-- -->
+
+620. **Messen, welche Dateien eine Probe wirklich öffnet — je Hauptversion.** · gehört zu: Pflegeaufgabe · Stand: nur auf Anlass · seit 02.01.2027
+     Befund (Konzept NL, F-NL-05): Rund 60 Dateien, von denen Proben
+     abhängen, nannte kein Muster. Ein Ergebnis, das der Prüfstand erbt,
+     obwohl seine Probe an einer geänderten Datei hängt, ist ein falsches
+     Grün. Die Zuordnung in `pruefablauf.json` ist von Hand gepflegt und
+     altert mit jeder Probe, die eine Datei mehr liest.
+     Weg: je Hauptversion, auf einer frischen Umgebung,
+     `tools/pruefstand/lesespur.py fahren ORDNER -- bash
+     tools/pruefstand/pruefen.sh --alles`, danach `auswerten ORDNER`, und
+     jede gelesene Datei ohne Eintrag eintragen.

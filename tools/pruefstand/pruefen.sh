@@ -178,6 +178,8 @@ for name in "${PROBEN[@]}"; do
     if [ "$name" != erzeugen ] && [ -z "$STAND_ANFANG" ]; then
         STAND_ANFANG=$(python3 "$HIER/bericht.py" stand) || { melde "Der Baum lässt sich nicht festhalten."; exit 1; }
     fi
+    # Für `lesespur.py`: Alles, was ab hier geöffnet wird, gehört dieser Probe.
+    [ -n "${LESESPUR:-}" ] && : > "$LESESPUR/marke-$name"
     aufruf=$(python3 -c "
 import json,sys
 a=json.load(open('$HIER/pruefablauf.json'))
