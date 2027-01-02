@@ -11,11 +11,10 @@ Rückgabewert mit `--erster`: 0 = ein Lauf mit diesem Baum und grünem Job
 Ohne `--erster`: 0, sobald die Liste geschrieben ist — auch leer. Das Urteil
 fällt dort `freigabe.py`, und eine leere Liste hält dessen Tor zu.
 
-WOFÜR. Die Frage stand früher zweimal als Bash: in
-`pruefung.yml` („Schon gemessen?", Fenster 30, nur PR-Läufe, erster Treffer)
-und in `ausliefern-lauf.yml` (Produktionstor, Fenster 50, alle Läufe, Liste
-für `freigabe.py`) — die eine mit, die andere ohne Selbstprobe.
-Die Unterschiede sind Schalter geblieben; die Suche ist eine.
+WOFÜR. Die Frage steht hier einmal für `pruefung.yml` („Schon gemessen?",
+Fenster 30, nur PR-Läufe, erster Treffer) und `ausliefern-lauf.yml`
+(Produktionstor, Fenster 50, alle Läufe, Liste für `freigabe.py`). Die
+Unterschiede sind Schalter geblieben; die Suche ist eine.
 
 WAS SIE TUT. Die grünen Läufe von `pruefung.yml` holen —
 höchstens `--fenster` viele, wahlweise nur eines Ereignisses —, je Kopf-Commit
@@ -111,7 +110,7 @@ def lauf(a):
         with open(a.ausgabe, 'w', encoding='utf-8') as f:
             f.write('[]\n')
     if not norm(a.baum):
-        melde('Eigener Baum nicht ermittelt — die Suche trifft nie (E-TB-04).')
+        melde('Eigener Baum nicht ermittelt — die Suche trifft nie.')
         if a.erster:
             return 2
     if not repo:
@@ -177,11 +176,11 @@ def selbstprobe():
 
     api, _ = _nachbau([_l(1, k1, 'push')], {k1: BAUM}, {1: UEBERSPRUNGEN})
     e = suchen(BAUM, 30, None, True, api, 'o/r')
-    faelle.append(('gleicher Baum, Job übersprungen — zählt nicht (F-TB-06)', e['erster'] is None))
+    faelle.append(('gleicher Baum, Job übersprungen — zählt nicht', e['erster'] is None))
 
     api, anf = _nachbau([_l(1, k1), _l(2, k2)], {k1: FREMD, k2: FREMD}, {1: GRUEN, 2: GRUEN})
     e = suchen(BAUM, 30, None, True, api, 'o/r')
-    faelle.append(('anderer Baum — keiner, und keine Jobs abgefragt (E-TB-09)',
+    faelle.append(('anderer Baum — keiner, und keine Jobs abgefragt',
                    e['erster'] is None and not any(p.endswith('/jobs') for p in anf)))
 
     api, _ = _nachbau([], {}, {}, liste_da=False)
@@ -190,7 +189,7 @@ def selbstprobe():
 
     api, _ = _nachbau([_l(1, k1)], {k1: ''}, {1: GRUEN})
     e = suchen('', 30, None, True, api, 'o/r')
-    faelle.append(('leerer eigener Baum trifft nie, auch keinen leeren (E-TB-04)', e['erster'] is None and e['treffer'] == 0))
+    faelle.append(('leerer eigener Baum trifft nie, auch keinen leeren', e['erster'] is None and e['treffer'] == 0))
 
     api, _ = _nachbau([_l(1, k1)], {}, {1: GRUEN})
     e = suchen(BAUM, 30, None, True, api, 'o/r')
@@ -233,7 +232,7 @@ def main():
     if a.selbstprobe:
         return selbstprobe()
     if not a.fenster or a.fenster < 1:
-        melde('--fenster fehlt: Jeder Aufrufer nennt seine Kostengrenze (E-TB-09).')
+        melde('--fenster fehlt: Jeder Aufrufer nennt seine Kostengrenze.')
         return 2
     return lauf(a)
 

@@ -20,9 +20,8 @@ import java.util.Base64
  * (`tools/proben/huelle/vektoren-2.json`); hier steht, was dort nicht eigens
  * vorkommt.
  *
- * BIS ANDROID 0.27.0 prüfte diese Datei auch die Hülle der Fassung 1 gegen
- * `vektoren.json`, Byte für Byte, samt Einsatzhülle und Öffnen. Mit KA-27
- * ist die Fassung aus der App gestrichen, und ihre Fälle mit ihr.
+ * BIS ANDROID 0.27.0 prüfte diese Datei auch die Hülle der Fassung 1
+ * gegen `vektoren.json`, Byte für Byte, samt Einsatzhülle und Öffnen.
  */
 @RunWith(RobolectricTestRunner::class)
 class GeraetehuelleTest {

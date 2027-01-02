@@ -47,6 +47,8 @@ import subprocess
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[1] / "referenzdatensatz"))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parent.parent.parent
 sys.path.insert(0, str(WURZEL / "tools" / "referenzdatensatz" / "einspielen"))
 sys.path.insert(0, str(WURZEL / "tools" / "referenzdatensatz" / "generator"))
@@ -56,7 +58,7 @@ from sitzung import Sitzung                     # noqa: E402
 
 BASIS = sys.argv[1] if len(sys.argv) > 1 else "https://127.0.0.1:8443"
 ADMIN, ADMIN_PW = "admin@example.invalid", "pruefstandzugang2026"
-DEMO, DEMO_PW = "demo@gen-em.org", "nadokudemo0815"
+DEMO, DEMO_PW = "demo@gen-em.org", DEMO_PASSWORT
 DB = str(WURZEL / "server" / "db.php")
 
 zahl = {"ok": 0, "offen": 0}
@@ -83,9 +85,8 @@ def antwort(r):
     ROHTEXT nicht mehr da war. Eine Ausnahme, die die interessante Zeile
     wegwirft, ist die teuerste Art zu scheitern.
 
-    Seither faengt die Probe das ab und zeigt Statuscode, Kopfzeile und die
-    ersten 300 Zeichen. Der naechste Fehlschlag ist damit ein Befund mit
-    Text statt eines Ratespiels.
+    Der naechste Fehlschlag ist damit ein Befund mit Text statt eines
+    Ratespiels.
     """
     try:
         return r.json()
@@ -174,11 +175,11 @@ try:
     # DIE VORAUSSETZUNG IST EINE ERWARTUNG, KEIN `print`.
     #
     # Der Aufruf von `huelle_stellen.py` oben stellt die Ausgangslage her, und
-    # sein Fehlschlag stand frueher nur als Meldung da. Der Lauf lief weiter,
+    # sein Fehlschlag muss mehr sein als eine Meldung. Der Lauf lief weiter,
     # mass ab E4 eine bereits umgestellte Huelle — der Endpunkt antwortet dann
-    # `nicht_noetig` — und meldete trotzdem seine Zahl. Genau so ist
-    # ein Befund entstanden: 22 von 33, ohne dass an der Anwendung etwas
-    # fehlte. Eine Voraussetzung, die nur als Meldung dasteht, ist keine.
+    # `nicht_noetig` — und meldete trotzdem seine Zahl. Genau so ist ein
+    # Befund entstanden: 22 von 33, ohne dass an der Anwendung etwas fehlte.
+    # Eine Voraussetzung, die nur als Meldung dasteht, ist keine.
     teil("E0. Die Ausgangslage")
     pruefe("huelle_stellen.py hat die Huelle auf `edk2:` gestellt",
            bool(wrap_vorher) and wrap_vorher.startswith("edk2:"), True)

@@ -1,8 +1,8 @@
 /* Gen-EM NAdoku — Wahlkarten: erst wählen, dann füllen (`.wahlkarten`).
  * ===========================================================================
  *
- * WOFUER (Konzept OF, OF-04, E-OF-26, Bild OF-P17-C). Eine Seite mit zwei
- * Wegen — „Liste übernehmen" und „Liste ausgeben" — zeigte beide Formulare
+ * WOFUER (Konzept OF, Bild OF-P17-C). Eine Seite mit zwei Wegen — „Liste
+ * übernehmen" und „Liste ausgeben" — zeigte beide Formulare
  * untereinander. Die Wahlkarten sind Radios in Kartenform; dieses Skript
  * blendet den Teil der Seite ein, der zur Wahl gehört
  * (`[data-wahl-zu="<name>"][data-wahl="<wert>"]`), und die anderen aus.

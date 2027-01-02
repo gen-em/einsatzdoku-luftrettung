@@ -7,17 +7,16 @@
     demselben Grund: Ein Hexwert, der an zwei Stellen steht, laeuft an einer
     davon irgendwann auseinander, und niemand sieht es.
 
-    DIE WERTE SIND DIE DES WEB, ZEICHENGENAU. Ein eigener Farbwert fuer die App
-    entsteht nicht — die Skala ist geschlossen. Nachgeprueft wird das nicht
-    von Hand, sondern von werkzeuge/farbabgleich.py: Es liest :root aus dem
-    Stylesheet und diese Datei und meldet jede Abweichung.
-    SEIT SCHRITT 26 (Web 23.9, Konzept MA) kommen die Werte des Web aus dem
-    Branding-Repo gen-em/gen-em-branding. Die Tief-, Hell- und Grauwerte
-    hier sind dessen Tonstufen (orange 700, blau 700, rot 700, je Stufe 100,
-    neutral 600 und 200); bis dahin waren es eigene Ableitungen des Web.
-    DIE ROLLEN DER APP SIND UNVERAENDERT: Das Web hat mit Schritt 26 das
-    Handeln von Orange auf Dunkelblau gelegt, die App nicht. Ihre Rollen
-    nachzuziehen braucht ein eigenes Konzept mit Mockup und Geraetetest.
+    DIE WERTE SIND DIE DES WEB, ZEICHENGENAU. Ein eigener Farbwert fuer die
+    App entsteht nicht — die Skala ist geschlossen. Nachgeprueft wird das
+    nicht von Hand, sondern von werkzeuge/farbabgleich.py: Es liest :root
+    aus dem Stylesheet und diese Datei und meldet jede Abweichung. Die
+    Werte des Web kommen aus dem Branding-Repo gen-em/gen-em-branding. Die
+    Tief-, Hell- und Grauwerte hier sind dessen Tonstufen (orange 700, blau
+    700, rot 700, je Stufe 100, neutral 600 und 200). DIE ROLLEN DER APP
+    SIND UNVERAENDERT: Das Web hat mit Schritt 26 das Handeln von Orange
+    auf Dunkelblau gelegt, die App nicht. Ihre Rollen nachzuziehen braucht
+    ein eigenes Konzept mit Mockup und Geraetetest.
 
     DIE ROLLEN (Design.md 3.1, in der App unveraendert):
 
@@ -68,7 +67,7 @@
     <color name="marke_blau_tief">#27487C</color>
     <color name="marke_blau_hell">#D9ECFD</color>
     <!-- blau 300: die Aktion des Dark Mode im Web; auf der Uhr Knopf und
-         naechste Phase (seit Android 0.22.0) -->
+         naechste Phase -->
     <color name="marke_blau_300">#87B9F2</color>
 
     <!-- ==== Rot — Aufmerksamkeit ======================================= -->

@@ -45,10 +45,10 @@
 # Abbilder mit API "37.0" nicht lesen und schreibt das in die AVD; gfxstream
 # wird dann falsch eingerichtet, und der Gast bricht mit "Assertion failed:
 # !rcEnc->featureInfo()->hasReadColorBufferDma" ab -- auf der Uhr stirbt
-# system_server im Minutentakt. Am 25.09.2026 neun Anlaeufe lang gesucht
-# (Konzept AR, F-AR-18); dieselbe Ursache hatte der SurfaceFlinger-Abbruch
-# des Handys (Nr. 337). `aufbauen` und `start` berichtigen den Eintrag;
-# `tools/sandbox/aufbauen.sh android` holt seither cmdline-tools 23.0.
+# system_server im Minutentakt. Am 25.09.2026 neun Anlaeufe lang gesucht;
+# dieselbe Ursache hatte der SurfaceFlinger-Abbruch des Handys. `aufbauen`
+# und `start` berichtigen den Eintrag; `tools/sandbox/aufbauen.sh android`
+# holt cmdline-tools 23.0.
 #
 # AUFRUFE
 #   emulator.sh aufbauen        Emulator, Abbilder, AVDs, Debug-Ramdisk anlegen
@@ -75,11 +75,10 @@ ZIEL="${ZIEL:-$(pwd)/emulator-bilder}"
 # als `start` sie sucht, und der Fehler lautet "Unknown AVD name".
 export ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
 # WELCHES ABBILD. API 37, weil die Apps seit 0.16.0 dagegen bauen und
-# `targetSdk` 37 setzen (Konzept AR, E-AR-08, E-AR-14). Bis dahin stand hier
-# `android-34;default` -- `default` war schneller, weil der Erstboot von
-# `google_apis` die Play-Dienste vorübersetzt; fuer API 37 gibt es aber nur
-# `google_apis` (Boot 1 420 s gegen 502-715 s). Die Uhr gibt es ab API 36 nur
-# als `android-wear-signed`, einen `user`-Build ohne `adb root` -- `start`
+# `targetSdk` 37 setzen. `default` waere schneller, weil der Erstboot von
+# `google_apis` die Play-Dienste vorübersetzt; fuer API 37 gibt es aber
+# nur `google_apis`. Die Uhr gibt es ab API 36 nur als
+# `android-wear-signed`, einen `user`-Build ohne `adb root` -- `start`
 # setzt den Watchdog-Faktor dort ueber die Debug-Ramdisk (siehe unten).
 # Wer eine andere Stufe braucht, setzt ABBILD / ABBILD_UHR von aussen.
 ABBILD="${ABBILD:-system-images;android-37.0;google_apis;x86_64}"
@@ -148,9 +147,9 @@ target_berichtigen() {
   fi
 }
 
-# DIE DEBUG-RAMDISK (Konzept AR, F-AR-18). Ein `user`-Build laesst weder
-# `adb root` noch `setprop ro.*` zu, also keinen Watchdog-Faktor -- und ohne
-# den bootet unter TCG nichts. AOSP sieht fuer Pruefzwecke einen Weg vor: Liegt
+# DIE DEBUG-RAMDISK. Ein `user`-Build laesst weder `adb root` noch `setprop
+# ro.*` zu, also keinen Watchdog-Faktor -- und ohne den bootet unter TCG
+# nichts. AOSP sieht fuer Pruefzwecke einen Weg vor: Liegt
 # `/force_debuggable` in der Ramdisk, laedt init zuletzt `/adb_debug.prop` --
 # aber NUR auf einem "entsperrten" Geraet, also mit
 # androidboot.verifiedbootstate=orange (das `start` uebergibt; Emulator
@@ -198,18 +197,18 @@ start() {
     [ -s "$rd" ] || { sag "$avd ist ein user-Build, die Debug-Ramdisk fehlt -- erst: emulator.sh aufbauen"; return 1; }
     zusatz=(-ramdisk "$rd" -append-userspace-opt androidboot.verifiedbootstate=orange)
   fi
-  # PLATZ (F-AR-18): Fuer die Datenpartition verlangt der Emulator auf den
-  # Abbildern mit API 37 7 373 MB frei und bricht sonst SOFORT ab ("Not
-  # enough space to create userdata partition") -- ein Warten auf adb liefe
-  # dann ins Leere.
+  # PLATZ: Fuer die Datenpartition verlangt der Emulator auf den Abbildern
+  # mit API 37 7 373 MB frei und bricht sonst SOFORT ab ("Not enough space
+  # to create userdata partition") -- ein Warten auf adb liefe dann ins
+  # Leere.
   frei=$(df -Pm "$ANDROID_AVD_HOME" | awk 'NR==2 {print $4}')
   if [ "$frei" -lt 7400 ]; then
     sag "WARNUNG: nur $frei MB frei -- API 37 verlangt 7 373 MB fuer die Datenpartition"
   fi
-  # SPEICHER (Android 0.16.0, Konzept AR): Ein Gradle-Daemon belegt nach
-  # einem Bau rund 5 GB, der Emulator 6 GB -- in 15 GB ohne Swap blieb am
-  # 24.09.2026 der ganze Container stehen (Last 60, `ps` und `uptime` hingen).
-  # Vorher `./gradlew --stop`.
+  # SPEICHER: Ein Gradle-Daemon belegt nach einem Bau rund 5 GB, der
+  # Emulator 6 GB -- in 15 GB ohne Swap blieb am 24.09.2026 der ganze
+  # Container stehen (Last 60, `ps` und `uptime` hingen). Vorher
+  # `./gradlew --stop`.
   if pgrep -f org.gradle.launcher.daemon.bootstrap.GradleDaemon >/dev/null 2>&1; then
     sag "WARNUNG: Ein Gradle-Daemon laeuft -- erst ./gradlew --stop (Speicher)"
   fi
@@ -260,9 +259,9 @@ start() {
   until [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do
     sleep 15
   done
-  # Nach einem Neustart der Oberflaeche sagt sys.boot_completed weiter 1,
-  # der Nutzerspeicher ist aber noch gesperrt -- `am start` meldet dann
-  # "Activity class ... does not exist" (Konzept AR, AR-05).
+  # Nach einem Neustart der Oberflaeche sagt sys.boot_completed weiter
+  # 1, der Nutzerspeicher ist aber noch gesperrt -- `am start` meldet
+  # dann "Activity class ... does not exist".
   until [ "$("$ADB" shell getprop sys.user.0.ce_available 2>/dev/null | tr -d '\r')" = "true" ]; do
     sleep 10
   done
@@ -271,11 +270,10 @@ start() {
   # dann zu Recht den Abzug. Ausblenden ist ehrlicher, als vor jedem Abzug
   # "Wait" zu tippen: Der ANR ist eine Eigenschaft der Emulation, nicht der App.
   "$ADB" shell settings put global hide_error_dialogs 1 >/dev/null 2>&1 || true
-  # KEINE DREI-TASTEN-NAVIGATION MEHR (Backlog Nr. 337, erledigt 25.09.2026).
-  # Vom 24. bis 25.09.2026 schaltete `start` hier auf Drei-Tasten um, weil
-  # SurfaceFlinger auf API 37 mit `!hasReadColorBufferDma` abbrach. Die
-  # Ursache war target=android-0 (siehe Kopf); mit richtigem target lief das
-  # Handy 15 Minuten mit Gestennavigation ohne einen Eintrag im Absturzpuffer.
+  # KEINE DREI-TASTEN-NAVIGATION MEHR (erledigt 25.09.2026). Die Ursache
+  # war target=android-0 (siehe Kopf); mit richtigem target lief das
+  # Handy 15 Minuten mit Gestennavigation ohne einen Eintrag im
+  # Absturzpuffer.
   sag "Boot fertig nach $(( $(date +%s) - beginn )) s (Watchdog-Faktor $("$ADB" shell getprop ro.hw_timeout_multiplier 2>/dev/null | tr -d '\r'))"
 }
 
@@ -308,11 +306,10 @@ bild() {
        return 1 ;;
   esac
   "$ADB" exec-out screencap -p > "$ZIEL/$1.png"
-  # KEIN PNG? Dann ist das ein Befund, kein Anlass zum Ausweichen. Bis zum
-  # 25.09.2026 zog `bild` hier von der Wirtsseite ab, weil `screencap` auf
-  # API 37 an derselben Assertion scheiterte wie SurfaceFlinger (Nr. 337,
-  # target=android-0). Ein stilles Ausweichen haette den naechsten solchen
-  # Fehler verdeckt.
+  # KEIN PNG? Dann ist das ein Befund, kein Anlass zum Ausweichen. `bild`
+  # zieht nicht von der Wirtsseite ab, weil `screencap` auf API 37 an
+  # derselben Assertion scheiterte wie SurfaceFlinger (target=android-0).
+  # Ein stilles Ausweichen haette den naechsten solchen Fehler verdeckt.
   if ! head -c 8 "$ZIEL/$1.png" | grep -q PNG; then
     sag "KEIN PNG fuer '$1': $(head -c 120 "$ZIEL/$1.png" | tr -d '\0')"
     rm -f "$ZIEL/$1.png"; return 1

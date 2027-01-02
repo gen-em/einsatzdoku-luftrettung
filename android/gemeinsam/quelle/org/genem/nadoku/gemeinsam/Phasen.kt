@@ -13,8 +13,8 @@ package org.genem.nadoku.gemeinsam
  * sehen. Sie stehen hier trotzdem an EINER Stelle -- zwei Geraete, die
  * dieselbe Phase verschieden benennen, sind ein Fehlerbericht mit Ansage.
  *
- * NEUTRAL SEIT VERTRAG 1.3: Phase 3 hiess "Abflug", Phase 7 "Landung
- * Krankenhaus". Die Anwendung dokumentiert auch bodengebundene
+ * NEUTRAL, nicht "Abflug" oder "Landung Krankenhaus" (JSON-Vertrag 7): Die
+ * Anwendung dokumentiert auch bodengebundene
  * Notarzteinsaetze; eine Beschriftung, die eine der beiden Arten benennt,
  * waere an der anderen schlicht falsch. Der Wortlaut ist der der Garmin-Uhr
  * (Const.PHASE_LABELS) -- der Vertrag fuehrt fuer 8 und 9 die laengeren

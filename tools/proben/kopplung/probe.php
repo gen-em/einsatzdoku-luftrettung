@@ -97,10 +97,9 @@ function anfrage(?array $koerper, ?string $devId = null, ?string $key = null,
     return ['code' => $code, 'daten' => is_array($d) ? $d : [], 'roh' => $roh, 'dauer' => $dauer];
 }
 
-/** `start` mit Block; merkt sich die Sitzung fuer das Aufraeumen.
- *  SEIT WEB 26.0.0 MIT GERAETESCHLUESSEL (Stichtag, 06e): Jede Sitzung
- *  schickt ein eigenes Paar und die Zusage; N_g merkt sich die Probe fuer
- *  `beanspruchen()`. */
+/** `start` mit Block; merkt sich die Sitzung fuer das Aufraeumen. MIT
+ *  GERAETESCHLUESSEL: Jede Sitzung schickt ein eigenes Paar und die
+ *  Zusage; N_g merkt sich die Probe fuer `beanspruchen()`. */
 $angelegt = [];   // device_ids aller Sitzungen, die diese Probe angelegt hat
 $nonces = [];     // device_id => N_g (roh)
 function start(mixed $geraet = null): array {
@@ -120,9 +119,9 @@ function start(mixed $geraet = null): array {
 }
 
 /** Beanspruchen wie der Browser — mit N_b —, dann das, was Geraet und
- *  Browser danach tun: N_g offenlegen und „Wert stimmt“ (in das Geraetebuch
- *  eingetragen). Danach schliesst das Ja des Geraets ab. `$vollstaendig`
- *  false: nur beanspruchen (wie bis Web 25.x der Aufruf allein). */
+ *  Browser danach tun: N_g offenlegen und „Wert stimmt“ (in das
+ *  Geraetebuch eingetragen). Danach schliesst das Ja des Geraets ab.
+ *  `$vollstaendig` false: nur beanspruchen. */
 function beanspruchen(PDO $pdo, string $code, int $uid, bool $vollstaendig = true): bool {
     global $nonces;
     $s = pair_sitzung_nach_code($pdo, $code);
@@ -164,7 +163,7 @@ function altern(PDO $pdo, string $devId): void {
 
 /* ---- Konten ------------------------------------------------------------ */
 
-$email  = 'kopplungsprobe@probe.pruefung';   // nicht .invalid: Teil 27 braucht den Versand (Nr. 450)
+$email  = 'kopplungsprobe@probe.pruefung';   // nicht .invalid: Teil 27 braucht den Versand
 $email2 = 'kopplungsprobe-zwei@probe.pruefung';
 $pdo->prepare('DELETE FROM users WHERE email IN (?, ?)')->execute([$email, $email2]);
 $pdo->prepare("INSERT INTO users (email, name, role, password_hash, kdf_salt, kdf_iter)
@@ -211,7 +210,7 @@ pruefe($z !== null && $z['geraet_art'] === null && $z['geraet_modell'] === null
        && $z['geraet_teil'] === null && $z['user_id'] === null,
        '1   Zeile in pair_sessions mit drei NULL-Werten und user_id NULL');
 pruefe($z !== null && $z['api_key_hash'] === hash('sha256', (string)$s1['api_key']),
-       '1   api_key_hash ist SHA-256 des Schluessels (E-S5-41)');
+       '1   api_key_hash ist SHA-256 des Schluessels');
 
 $b = start(['art' => 'uhr', 'teil' => '006-B4261-00', 'br' => 390, 'ho' => 390]);
 $s2 = $b['daten'];
@@ -247,17 +246,17 @@ pruefe(mb_strlen((string)($e['daten']['meldung'] ?? '')) === 21,
 $f = anfrage(['code' => 'AB3K7Q']);
 pruefe($f['code'] === 400 && ($f['daten']['error'] ?? '') === 'aktion',
        '6   alte Uhr {"code":...} -> 400 aktion', $f['roh']);
-pruefe(versuche($pdo, 'pair') === 0, '5/6 zaehlen NICHT im Topf pair (E-S5-17)',
+pruefe(versuche($pdo, 'pair') === 0, '5/6 zaehlen NICHT im Topf pair',
        'versuche ' . versuche($pdo, 'pair'));
 
-/* ---- Der Kontoschluessel — VOR der ersten Kopplung -------------------------
- * Seit Web 26.0.0 (Stichtag, 06e) koppelt nur ein Geraet mit Schluessel,
- * und das nur an ein Konto mit Paar (F-KA-108). Bis dahin stand dieser
- * Block hinter der ersten Kopplung, und K1 mass ein Ja ohne Paar.
- * Ein P-256-Paar aus openssl; abgelegt ueber `kp_ablegen()` (versiegelt).
- * Erwartet: `status` und `bestaetigen` liefern ihn als 65 Byte SEC1. Ein
- * Siegel, das zu einem ANDEREN Konto gehoert (umgehaengt), und ein
- * unversiegelter Wert liefern null — und landen im Reiter System. */
+/* ---- Der Kontoschluessel — VOR der ersten Kopplung
+ * ------------------------- Nur ein Geraet mit Schluessel koppelt, und
+ * das nur an ein Konto mit Paar. Ein P-256-Paar aus openssl; abgelegt
+ * ueber `kp_ablegen()` (versiegelt). Erwartet: `status` und `bestaetigen`
+ * liefern ihn als 65 Byte SEC1. Ein Siegel, das zu einem ANDEREN Konto
+ * gehoert (umgehaengt), und ein unversiegelter Wert liefern null — und
+ * landen im Reiter System.
+ * */
 $kpPaar = static function (): string {
     $k = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
     $pem = (string)openssl_pkey_get_details($k)['key'];
@@ -301,13 +300,13 @@ pruefe($j['code'] === 409 && ($j['daten']['error'] ?? '') === 'nicht_beansprucht
        '10  ja im Zustand offen -> 409 nicht_beansprucht, Sitzung bleibt', $j['roh']);
 
 pruefe(beanspruchen($pdo, $code, $uid2, false) === false && pair_sitzung_nach_code($pdo, $code) !== null,
-       'K1  Konto ohne Schluesselpaar beansprucht ein Geraet mit Schluessel nicht (F-KA-108), Sitzung bleibt');
+       'K1  Konto ohne Schluesselpaar beansprucht ein Geraet mit Schluessel nicht, Sitzung bleibt');
 pruefe(beanspruchen($pdo, $code, $uid) === true,
        '8   Beanspruchen (Bibliothek, Muster des Web-Klicks) -> rowCount 1');
 $st = anfrage(['aktion' => 'status'], $dev, $key);
 pruefe($st['code'] === 200 && ($st['daten']['zustand'] ?? '') === 'beansprucht'
        && ($st['daten']['konto'] ?? '') === 'ko***@probe.pruefung' && ($st['daten']['rest_s'] ?? 0) > 0,
-       '8   status beansprucht, konto maskiert (E-S5-21)', $st['roh']);
+       '8   status beansprucht, konto maskiert', $st['roh']);
 pruefe(beanspruchen($pdo, $code, $uid2) === false,
        '9   zweite Beanspruchung desselben Codes -> rowCount 0');
 pruefe(pair_sitzung_nach_code($pdo, $code) === null,
@@ -354,7 +353,7 @@ foreach ($smtpZeilen as $z) {
 
 $j2 = anfrage(['aktion' => 'bestaetigen', 'antwort' => 'ja'], $dev, $key);
 pruefe($j2['code'] === 200 && ($j2['daten']['ok'] ?? false) === true,
-       '12  ja wiederholt -> 200 ok (Idempotenz, E-S5-15)', $j2['roh']);
+       '12  ja wiederholt -> 200 ok (Idempotenz)', $j2['roh']);
 $st = anfrage(['aktion' => 'status'], $dev, $key);
 pruefe($st['code'] === 200 && ($st['daten']['zustand'] ?? '') === 'gekoppelt',
        '13  status nach Anlage -> gekoppelt', $st['roh']);
@@ -389,15 +388,12 @@ $pdo->prepare('UPDATE users SET kp_oeffentlich = ? WHERE id = ?')
     ->execute([sk_versiegeln($kpA, kp_zweck($uid)), $uid]);   // das Paar bleibt: jede weitere Kopplung braucht es
 $n = anfrage(['aktion' => 'bestaetigen', 'antwort' => 'nein'], $dev, $key);
 pruefe($n['code'] === 200 && geraet($pdo, $dev) !== null,
-       'E48 nein mit Geraetezugang -> 200, Geraet bleibt (E-S5-48)');
+       'E48 nein mit Geraetezugang -> 200, Geraet bleibt');
 $i2 = anfrage($paket, $dev, $key, 'POST', 'ingest.php');
 pruefe($i2['code'] === 200 && ($i2['daten']['ok'] ?? false) === true,
        '14b ingest.php nach dem Ja -> 200', "HTTP {$i2['code']}");
 
-/* ---- Deaktiviert oder Konto gesperrt (KA-04, F-KA-27, E-KA-30) ----------
- * Bis Web 24.12.0 bekam ein im Web deaktiviertes Geraet hier weiter den
- * Kontoschluessel und konnte sich selbst trennen. Jetzt dieselben 403 wie
- * beim Senden; das Geraet bleibt stehen. */
+/* Dieselben 403 wie beim Senden; das Geraet bleibt stehen. */
 $pdo->prepare('UPDATE devices SET active = 0 WHERE device_id = ?')->execute([$dev]);
 $d1 = anfrage(['aktion' => 'status'], $dev, $key);
 $d2 = anfrage(['aktion' => 'trennen'], $dev, $key);
@@ -443,7 +439,7 @@ pruefe($n['code'] === 200 && sitzung($pdo, (string)$s4['device_id']) === null,
 $s4b = start()['daten'];
 $tr = anfrage(['aktion' => 'trennen'], $s4b['device_id'], $s4b['api_key']);
 pruefe($tr['code'] === 200 && sitzung($pdo, (string)$s4b['device_id']) === null,
-       'E49 trennen mit schwebenden Zugangsdaten wirkt wie nein (E-S5-49)', $tr['roh']);
+       'E49 trennen mit schwebenden Zugangsdaten wirkt wie nein', $tr['roh']);
 
 $s5 = start(['art' => 'uhr', 'teil' => '006-B4261-00'])['daten'];
 beanspruchen($pdo, (string)$s5['code'], $uid);
@@ -452,7 +448,7 @@ pruefe($n['code'] === 200 && sitzung($pdo, (string)$s5['device_id']) === null
        && geraet($pdo, (string)$s5['device_id']) === null,
        '16  nein beansprucht -> 200, Sitzung weg, KEIN Geraet');
 $n2 = anfrage(['aktion' => 'status'], $s5['device_id'], $s5['api_key']);
-pruefe($n2['code'] === 401, '16  status nach dem Nein -> 401 (V-S5-09: verworfen = unbekannt)');
+pruefe($n2['code'] === 401, '16  status nach dem Nein -> 401 (verworfen = unbekannt)');
 toepfe_leeren($pdo);
 
 /* ======================================================================
@@ -464,13 +460,13 @@ altern($pdo, (string)$s6['device_id']);
 $st = anfrage(['aktion' => 'status'], $s6['device_id'], $s6['api_key']);
 pruefe($st['code'] === 410 && ($st['daten']['error'] ?? '') === 'abgelaufen',
        '17  status nach elf Minuten -> 410 abgelaufen', $st['roh']);
-pruefe($st['dauer'] < 0.30, '17  ... ohne Verzoegerung (E-S5-31)', sprintf('%.3f s', $st['dauer']));
+pruefe($st['dauer'] < 0.30, '17  ... ohne Verzoegerung', sprintf('%.3f s', $st['dauer']));
 $j = anfrage(['aktion' => 'bestaetigen', 'antwort' => 'ja'], $s6['device_id'], $s6['api_key']);
 pruefe($j['code'] === 410, '17  ja nach elf Minuten -> 410');
 pruefe(beanspruchen($pdo, (string)$s6['code'], $uid) === false,
        '17  Beanspruchen nach elf Minuten -> rowCount 0');
 pruefe(sitzung($pdo, (string)$s6['device_id']) !== null,
-       '17  die verfallene Zeile bleibt bis zum Aufraeumen liegen (E-S5-11)');
+       '17  die verfallene Zeile bleibt bis zum Aufraeumen liegen');
 pruefe(versuche($pdo, 'pair') === 0, '17  410 zaehlt nicht im Topf pair');
 $n = anfrage(['aktion' => 'bestaetigen', 'antwort' => 'nein'], $s6['device_id'], $s6['api_key']);
 pruefe($n['code'] === 200 && sitzung($pdo, (string)$s6['device_id']) === null,
@@ -566,7 +562,7 @@ pruefe($v['code'] === 429 && ($v['daten']['error'] ?? '') === 'zu_viele_sitzunge
 $pdo->exec("UPDATE pair_sessions SET erstellt_am = DATE_SUB(NOW(), INTERVAL 11 MINUTE)
             WHERE device_id LIKE 'dev-kopplungsprobe-last-%'");
 $v2 = start();
-pruefe($v2['code'] === 200, '22  dieselben 1000 Zeilen verfallen -> start 200 (E-S5-14)', "HTTP {$v2['code']}");
+pruefe($v2['code'] === 200, '22  dieselben 1000 Zeilen verfallen -> start 200', "HTTP {$v2['code']}");
 $pdo->exec("DELETE FROM pair_sessions WHERE device_id LIKE 'dev-kopplungsprobe-last-%'");
 $lastIds = [];
 toepfe_leeren($pdo);
@@ -589,15 +585,15 @@ pruefe(pair_code_normalisieren('ab3 k7q') === 'AB3K7Q' && pair_code_normalisiere
        '24  pair_code_normalisieren: Leerzeichen, Bindestrich, Kleinschreibung');
 
 /* ======================================================================
- * Teil 7 — Vergleichswert: Geraeteschluessel, Zusage, Offenlegen (35 bis 43)
- * KA-06d, Web 24.18.0. Den Klick „Wert stimmt“ im Web misst die Bedienprobe
+ * Teil 7 — Vergleichswert: Geraeteschluessel, Zusage, Offenlegen (35 bis
+ * 43) Den Klick „Wert stimmt“ im Web misst die Bedienprobe
  * (`ka06d-kopplung`); hier laeuft er ueber die Bibliothek, wie das
  * Beanspruchen in Teil 2.
  * ====================================================================== */
-echo "\n  Teil 7 — Vergleichswert (KA-06d)\n";
-/* DAS KONTO BRAUCHT EIN PAAR (F-KA-108): Ohne es lehnt das Beanspruchen
- * eine Sitzung mit Geraeteschluessel ab. Bis KA-06c koppelte die Probe hier
- * an einem Konto, dessen Paar K8 unbrauchbar gemacht hatte — und 36 nahm
+echo "\n  Teil 7 — Vergleichswert\n";
+/* DAS KONTO BRAUCHT EIN PAAR: Ohne es lehnt das Beanspruchen eine
+ * Sitzung mit Geraeteschluessel ab. Die Probe koppelt hier nicht an
+ * dem Konto, dessen Paar K8 unbrauchbar macht — sonst naehme 36
  * `kontoschluessel: null` hin, statt den Schluessel zu verlangen. */
 $pdo->prepare('UPDATE users SET kp_oeffentlich = ? WHERE id = ?')
     ->execute([sk_versiegeln($kpA, kp_zweck($uid)), $uid]);
@@ -683,18 +679,17 @@ $gz = geraet($pdo, $ud);
 pruefe($j['code'] === 200 && !isset($j['daten']['huelle']) && $gz !== null && (int)$gz['herkunft'] === 0,
        '42  „Wert stimmt“ ohne Geraetebuch, dann Ja -> 200 ohne huelle, herkunft 0', $j['roh']);
 
-/* Aeltere App ohne Schluessel: seit Web 26.0.0 abgewiesen (Stichtag, 06e).
- * Bis Web 25.x koppelte sie wie bisher, ohne huelle. */
+/* Aeltere App ohne Schluessel: wird abgewiesen. */
 $v = anfrage(['aktion' => 'start']);
 pruefe($v['code'] === 400 && ($v['daten']['error'] ?? '') === 'schluessel'
        && ($v['daten']['grund'] ?? '') === 'fehlt' && !isset($v['daten']['device_id']),
        '43  start ohne Schluessel -> 400 schluessel/fehlt, keine Sitzung (Stichtag)', "HTTP {$v['code']} {$v['roh']}");
 
-/* F-KA-108: Ein Geraet mit Schluessel an einem Konto OHNE brauchbares Paar —
- * das Beanspruchen scheitert in der Bibliothek, fuer jeden Weg, der es ruft;
- * die Sitzung bleibt offen, das Geraet bekommt nie `n_b` ohne Schluessel.
- * Gegenprobe: dieselbe Sitzung, das Paar wieder da — beansprucht. Gegen
- * Web 24.18.0 rot: Dort beanspruchte die Bibliothek ohne zu fragen. */
+/* Ein Geraet mit Schluessel an einem Konto OHNE brauchbares Paar — das
+ * Beanspruchen scheitert in der Bibliothek, fuer jeden Weg, der es ruft; die
+ * Sitzung bleibt offen, das Geraet bekommt nie `n_b` ohne Schluessel.
+ * Gegenprobe: dieselbe Sitzung, das Paar wieder da — beansprucht. Gegen Web
+ * 24.18.0 rot: Dort beanspruchte die Bibliothek ohne zu fragen. */
 $x = anfrage(['aktion' => 'start', 'schluessel' => $schluessel]);
 $xd = (string)$x['daten']['device_id']; $xk = (string)$x['daten']['api_key']; $angelegt[] = $xd;
 $pdo->prepare('UPDATE users SET kp_oeffentlich = NULL WHERE id = ?')->execute([$uid]);
@@ -706,27 +701,27 @@ $mit = pair_sitzung_beanspruchen($pdo, (string)$x['daten']['code'], $uid, $b64(1
 $st2 = anfrage(['aktion' => 'status'], $xd, $xk);
 pruefe(!$ohne && ($st['daten']['zustand'] ?? '') === 'offen' && !isset($st['daten']['n_b'])
        && $mit && ($st2['daten']['kontoschluessel'] ?? null) === kp_sec1($kpA),
-       '48  Konto ohne Paar: Beanspruchen mit Geraeteschluessel scheitert, Sitzung offen; mit Paar beansprucht (F-KA-108)',
+       '48  Konto ohne Paar: Beanspruchen mit Geraeteschluessel scheitert, Sitzung offen; mit Paar beansprucht',
        "{$st['roh']} / {$st2['roh']}");
 
-/* E-KA-102: Eine Sitzung OHNE Geraeteschluessel — nur von vor Web 26.0.0
- * denkbar, hier per SQL nachgestellt: beansprucht, ohne `spk`. Das Ja
- * schliesst nicht ab, es entsteht kein Geraet. Gegen Web 25.x rot: Dort
- * genuegte an einer solchen Sitzung das Ja allein. */
+/* Eine Sitzung OHNE Geraeteschluessel — hier per SQL nachgestellt:
+ * beansprucht, ohne `spk`. Das Ja schliesst nicht ab, es entsteht
+ * kein Geraet. Gegen Web 25.x rot: Dort genuegte an einer solchen
+ * Sitzung das Ja allein. */
 $y = anfrage(['aktion' => 'start', 'schluessel' => $schluessel]);
 $yd = (string)$y['daten']['device_id']; $yk = (string)$y['daten']['api_key']; $angelegt[] = $yd;
 $pdo->prepare('UPDATE pair_sessions SET spk = NULL, zusage = NULL, user_id = ? WHERE device_id = ?')
     ->execute([$uid, $yd]);
 $jy = anfrage(['aktion' => 'bestaetigen', 'antwort' => 'ja'], $yd, $yk);
 pruefe($jy['code'] === 409 && ($jy['daten']['error'] ?? '') === 'zustand' && geraet($pdo, $yd) === null,
-       '49  Sitzung ohne Geraeteschluessel: Ja -> 409 zustand, kein Geraet (E-KA-102)', "HTTP {$jy['code']} {$jy['roh']}");
+       '49  Sitzung ohne Geraeteschluessel: Ja -> 409 zustand, kein Geraet', "HTTP {$jy['code']} {$jy['roh']}");
 
 /* ======================================================================
  * Teil 8 — Fassung 2 am Eingang (44 bis 47). Der Server prueft nur die
  * Form: Kennbyte, SID im Kopf, 0x04, Laenge. Die Huellen hier haben genau
  * diese Form und sonst nichts — ob sie aufgehen, misst der Browser.
  * ====================================================================== */
-echo "\n  Teil 8 — Fassung 2 am Eingang (KA-06d)\n";
+echo "\n  Teil 8 — Fassung 2 am Eingang\n";
 $sidVon = fn(string $spkB64): string => substr(hash('sha256', 'nadoku-absender-1' . base64_decode($spkB64), true), 0, 8);
 $huelle2 = fn(string $sid): string => base64_encode("\x02" . $sid . "\x04" . random_bytes(64) . random_bytes(16)
                                                    . random_bytes(32) . random_bytes(32));

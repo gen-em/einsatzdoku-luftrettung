@@ -2,26 +2,24 @@
 """Darf dieser Stand auf Produktiv? — das Tor der grünen Läufe.
 
 WAS DIESES WERKZEUG ENTSCHEIDET. Vor einer Produktiv-Auslieferung fragt die
-Kette: Stand dieser Commit schon auf Staging, und war er dort grün? Früher
-war die Antwort einfach — ein `push` auf `main`, ein erfolgreicher Job
-`staging`, fertig. Der Hotfix-Weg bricht diese Einfachheit auf: Ein
-`hotfix/*`-Zweig kommt per HANDLAUF auf Staging, nicht per Push, und ein
-Handlauf umginge den Zweigschutz von `main`, den die alte Regel voraussetzt.
+Kette: Stand dieser Commit schon auf Staging, und war er dort grün? Einfach
+wäre die Antwort — ein `push` auf `main`, ein erfolgreicher Job `staging`,
+fertig. Der Hotfix-Weg bricht diese Einfachheit auf: Ein `hotfix/*`-Zweig
+kommt per HANDLAUF auf Staging, nicht per Push, und ein Handlauf umginge
+den Zweigschutz von `main`, den die alte Regel voraussetzt.
 
 Die Kette setzt an die Stelle des Zweigschutzes die ABSTAMMUNG: Ein
 `hotfix/*`-Commit zählt, wenn er vom Zeiger `produktion` abstammt — also von
 genau dem Stand, der heute ausgeliefert ist. Wer einen Hotfix baut, zweigt
 vom Ausgelieferten ab.
 
-DIE ABSTAMMUNG BELEGT DEN AUSGANGSPUNKT, NICHT DEN INHALT (F-KA-43). Ein
-Commit, der vom Zeiger abstammt, kann darüber hinaus alles enthalten — wer
-auf den Zweig schreiben darf, schreibt auch dort. Was ein Hotfix ENTHAELT,
-halten die anderen Tore: Stufe 1 auf demselben Baum, Staging grün, die
-Freigabe der BetreiberIn. Die Abstammung verhindert nur, dass ein Stand aus
-einer anderen Linie — etwa ein ungemergter Stand neben `main` — auf dem
-Hotfix-Weg nach Produktiv kommt. (Bis KA-07 stand hier, wer etwas anderes
-unterschieben wolle, könne das nicht, ohne die Abstammung zu verlieren; das
-versprach mehr, als das Tor hält.)
+DIE ABSTAMMUNG BELEGT DEN AUSGANGSPUNKT, NICHT DEN INHALT. Ein Commit, der
+vom Zeiger abstammt, kann darüber hinaus alles enthalten — wer auf den
+Zweig schreiben darf, schreibt auch dort. Was ein Hotfix ENTHAELT, halten
+die anderen Tore: Stufe 1 auf demselben Baum, Staging grün, die Freigabe
+der BetreiberIn. Die Abstammung verhindert nur, dass ein Stand aus einer
+anderen Linie — etwa ein ungemergter Stand neben `main` — auf dem
+Hotfix-Weg nach Produktiv kommt.
 
 WARUM DAS HIER STEHT UND NICHT ALS `if` IM ARBEITSLAUF. Dieselbe Begründung
 wie beim Backup-Tor: Eine Bedingung, die eine Auslieferung
@@ -36,15 +34,15 @@ sie ausgingen, ob der Commit abstammt — holt der Arbeitslauf mit `gh api`.
 Dieses Werkzeug bekommt sie als JSON und fällt das Urteil. Die Trennung ist
 Absicht: Abrufen kann man nicht ohne Netz proben, Entscheiden schon.
 
-STUFE 1 NACH BAUM, NICHT NACH COMMIT. Bis
-dahin zählte das Tor grüne Stufe-1-Läufe mit `head_sha` gleich dem
-Tag-Commit. Ein PR-Lauf trägt aber die SHA des Zweigs, nie die des
-Merge-Commits — der Tag `web-v20.37.1` wartete deshalb auf einen zweiten
-Lauf, der Byte für Byte maß, was der erste schon gemessen hatte (Lauf
-35834341392, beide Commits Baum `447793e…`). Jetzt zählt ein Lauf, dessen
-Commit denselben BAUM hat wie der Tag-Commit UND in dem der Job `Stufe 1`
-selbst grün war. Mit „Require branches to be up to date" im Ruleset ist der
-Baum des Zweig-Commits beweisbar der geprüfte.
+STUFE 1 NACH BAUM, NICHT NACH COMMIT. Grüne Stufe-1-Läufe mit `head_sha`
+gleich dem Tag-Commit zu zählen genügt nicht. Ein PR-Lauf trägt aber die
+SHA des Zweigs, nie die des Merge-Commits — der Tag `web-v20.37.1`
+wartete deshalb auf einen zweiten Lauf, der Byte für Byte maß, was der
+erste schon gemessen hatte (Lauf 35834341392, beide Commits Baum
+`447793e…`). Deshalb zählt ein Lauf, dessen Commit denselben BAUM hat
+wie der Tag-Commit UND in dem der Job `Stufe 1` selbst grün war. Mit
+„Require branches to be up to date" im Ruleset ist der Baum des
+Zweig-Commits beweisbar der geprüfte.
 
 AUCH DAS TOR DER APP-TAGS (`app-urteil`):
 grüner Job `Stufe 1` auf demselben Baum und, bei einem Tag, der Commit auf
@@ -268,7 +266,7 @@ def urteil(laeufe: list, vergleich: str | None, baum,
             "::error::Kein anerkannter Staging-Lauf auf diesem Commit. Ein Stand "
             "kommt auf Produktiv, wenn er (a) per Push auf `main` auf Staging "
             "stand oder (b) auf einem `hotfix/*`-Zweig steht, der vom Zeiger "
-            "`produktion` abstammt (E-KH-15). Ein übersprungener oder roter "
+            "`produktion` abstammt. Ein übersprungener oder roter "
             "`staging`-Job zählt in keinem Fall.")
         return 1, zeilen
 
@@ -305,10 +303,10 @@ def app_urteil(stufe1_laeufe, baum, vergleich_main: str | None,
     """Darf dieser App-Tag gebaut werden? 0 = ja, 1 = nein.
 
     BIS WEB 23.0.3 GAB ES FÜR `android-v*` UND `uhr-v*` KEIN TOR. Ein Tag auf
-    einem nie geprüften Commit brauchte nur Tag = Fassung und die Freigabe der
-    Umgebung — und `CLAUDE.md` 3 las sich, als gälte das Tor der grünen Läufe
-    für alle drei Tags. Jetzt gilt für die Apps, was für das Web gilt, ohne
-    den Staging-Teil (die Apps gehen nicht über Staging):
+    einem nie geprüften Commit brauchte nur Tag = Fassung und die Freigabe
+    der Umgebung — und `CLAUDE.md` 3 las sich, als gälte das Tor der grünen
+    Läufe für alle drei Tags. Deshalb gilt für die Apps, was für das Web
+    gilt, ohne den Staging-Teil (die Apps gehen nicht über Staging):
 
       1. ein grüner Job `Stufe 1` auf demselben BAUM (`stufe1_lauf_zaehlt()`
          — dieselbe Funktion wie im Web-Tor, nicht eine zweite);
@@ -363,7 +361,7 @@ def app_urteil(stufe1_laeufe, baum, vergleich_main: str | None,
     if abstammung == "pflicht" and not auf_main(vergleich_main):
         zeilen.append(f"::error::Der getaggte Commit liegt nicht auf "
                       f"`{HAUPTZWEIG}` — ein App-Tag kommt nur von gemergtem "
-                      f"Stand (E-R17-33). Erst den Pull Request mergen, dann "
+                      f"Stand. Erst den Pull Request mergen, dann "
                       f"auf `{HAUPTZWEIG}` taggen.")
         return 1, zeilen
     return 0, zeilen
@@ -420,14 +418,14 @@ def selbstprobe() -> int:
            "(der Zweigschutz von `main` trägt hier, nicht die Abstammung)")
     pruefe(lauf_zaehlt({**PUSH_MAIN, "staging_ok": False}, True)[0] is False,
            "…aber nicht, wenn der Job `staging` übersprungen oder rot war "
-           "(F-KH-U-35), und daran ändert auch eine Abstammung nichts")
+           ", und daran ändert auch eine Abstammung nichts")
 
     # ------------------------------------------------ lauf_zaehlt(): der Hotfix-Weg
     HOTFIX = {"id": 2, "event": "workflow_dispatch",
               "head_branch": "hotfix/20.26.3-anmeldung", "staging_ok": True}
     ja, grund = lauf_zaehlt(HOTFIX, True)
     pruefe(ja is True and "stammt vom Zeiger" in grund,
-           "Ein HANDLAUF auf `hotfix/*` MIT Abstammung zählt (E-KH-15)")
+           "Ein HANDLAUF auf `hotfix/*` MIT Abstammung zählt")
     nein, grund = lauf_zaehlt(HOTFIX, False)
     pruefe(nein is False and "NICHT vom Zeiger" in grund,
            "DIE GEGENPROBE, UND SIE IST DER PRÜFWERT: derselbe Lauf OHNE "
@@ -453,7 +451,7 @@ def selbstprobe() -> int:
     pruefe(lauf_zaehlt({"id": 4, "event": "workflow_dispatch",
                         "head_branch": "main", "staging_ok": True}, True)[0] is False,
            "EIN HANDLAUF AUF `main` ZÄHLT NICHT — er umginge den Zweigschutz, "
-           "und der ist laut Z4 noch nicht gesetzt (E-KH-29)")
+           "und der ist laut Z4 noch nicht gesetzt")
     pruefe(lauf_zaehlt({"id": 5, "event": "push", "head_branch": "web-v20.26.2",
                         "staging_ok": True}, True)[0] is False,
            "Ein Tag-Push zählt nicht — in ihm ist `staging` ohnehin übersprungen")
@@ -476,15 +474,15 @@ def selbstprobe() -> int:
     ja, grund = stufe1_lauf_zaehlt(PR_LAUF, BAUM)
     pruefe(ja is True and "gleicher Baum" in grund,
            "DER ANLASS: ein grüner PR-Lauf mit dem Baum des Tag-Commits zählt, "
-           "obwohl seine SHA eine andere ist (E-TB-02, E-TB-03)")
+           "obwohl seine SHA eine andere ist")
     pruefe(stufe1_lauf_zaehlt({**PR_LAUF, "stufe1_ok": False}, BAUM)[0] is False,
            "Gleicher Baum, Job `Stufe 1` übersprungen oder rot → zählt NICHT "
-           "(E-TB-05, P-TB-10) — der Verweis-Lauf auf `main` ist keine Messung")
+           " — der Verweis-Lauf auf `main` ist keine Messung")
     pruefe(stufe1_lauf_zaehlt({**PR_LAUF, "stufe1_ok": "success"}, BAUM)[0] is False,
            "Nur ein echtes `true` ist grün — eine Zeichenkette ist ein Fehler "
            "im Arbeitslauf, kein Ja")
     pruefe(stufe1_lauf_zaehlt({**PR_LAUF, "baum": ANDERER}, BAUM)[0] is False,
-           "Anderer Baum, Job grün → zählt NICHT (E-TB-04, P-TB-09)")
+           "Anderer Baum, Job grün → zählt NICHT")
     pruefe(stufe1_lauf_zaehlt({**PR_LAUF, "baum": ""}, BAUM)[0] is False,
            "Baum im Lauf leer (Abruf gescheitert) → zählt NICHT")
     pruefe(stufe1_lauf_zaehlt({k: v for k, v in PR_LAUF.items() if k != "baum"},
@@ -510,7 +508,7 @@ def selbstprobe() -> int:
                           "stufe1_ok": False}])
     pruefe(rc == 1,
            "urteil: nur der Verweis-Lauf auf `main` (gleicher Baum, `Stufe 1` "
-           "übersprungen) → 1 — ein Verweis öffnet das Tor nie (E-TB-07)")
+           "übersprungen) → 1 — ein Verweis öffnet das Tor nie")
 
     rc, zeilen = urteil([PUSH_MAIN], "ahead", "", S1)
     pruefe(rc == 1 and any("Baum des Tag-Commits ist nicht ermittelt" in z
@@ -599,7 +597,7 @@ def selbstprobe() -> int:
     pruefe(rc == 0, "app_urteil: App-Probelauf (`aus`) fragt die Abstammung "
                     "nicht — ein Arbeitszweig liegt nicht auf `main`")
     rc, _ = app_urteil([], BAUM, "behind", "aus")
-    pruefe(rc == 1, "app_urteil: …aber Stufe 1 auch im Probelauf (E-R17-33)")
+    pruefe(rc == 1, "app_urteil: …aber Stufe 1 auch im Probelauf")
     rc, _ = app_urteil(S1, BAUM, "behind", "")
     pruefe(rc == 1, "app_urteil: eine leere Lage ist ein Fehler im Arbeitslauf → 1")
     rc, _ = app_urteil(S1, "", "behind", "pflicht")

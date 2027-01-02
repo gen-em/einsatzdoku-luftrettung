@@ -82,9 +82,9 @@ function antwort_abschliessen(): bool {
         return false;
     }
 
-    // Alles bisher Ausgegebene einsammeln. Aeussere Puffer stehen im
-    // Ausgabestrom VOR den inneren, ob_get_clean() liefert aber von innen
-    // nach aussen — deshalb wird vorn angefuegt.
+    // Alles schon Ausgegebene einsammeln. Aeussere Puffer stehen im
+    // Ausgabestrom VOR den inneren, ob_get_clean() liefert aber von
+    // innen nach aussen — deshalb wird vorn angefuegt.
     $inhalt = '';
     while (ob_get_level() > 0) {
         $stueck = ob_get_clean();
@@ -333,13 +333,12 @@ function smtp_send(string $toEmail, string $subject, string $textBody,
         return false;
     }
 
-    /* WELCHER SCHRITT ABGESAGT HAT (Backlog Nr. 454). `mail_zeile_versuchen()`
-     * macht eine Nachricht nur dann sofort unzustellbar, wenn der EMPFAENGER
-     * abgelehnt wurde — eine 5xx beim `RCPT TO` oder nach dem Ende der
-     * Daten. Eine 535 beim `AUTH` ist ein falsches Passwort in den
-     * Einstellungen; wer sie wie eine Absage behandelte, liesse die ganze
-     * Warteschlange verfallen (F-BR5-10). Deshalb gehen Code und Schritt mit,
-     * nicht nur der Code. */
+    /* WELCHER SCHRITT ABGESAGT HAT. `mail_zeile_versuchen()` macht eine
+     * Nachricht nur dann sofort unzustellbar, wenn der EMPFAENGER abgelehnt
+     * wurde — eine 5xx beim `RCPT TO` oder nach dem Ende der Daten. Eine 535
+     * beim `AUTH` ist ein falsches Passwort in den Einstellungen; wer sie wie
+     * eine Absage behandelte, liesse die ganze Warteschlange verfallen.
+     * Deshalb gehen Code und Schritt mit, nicht nur der Code. */
     $GLOBALS['__smtp_absage'] = null;
     $expect = function (string $code, string $schritt = '') use ($fp, $rest, $kennung): bool {
         do {
@@ -433,10 +432,10 @@ function smtp_send(string $toEmail, string $subject, string $textBody,
  * sie. Wer einem Fehlschlag nachgeht, hat dort den Empfaenger und im
  * Protokoll des Webspace den technischen Grund.
  *
- * SEIT WEB 23.6.4 AUCH `code` UND `schritt` (Nr. 454): der dreistellige
- * Antwortcode der Absage und der Schritt, an dem sie kam (`empfaenger`,
- * `daten` oder leer) — beide `null`, wenn es keine Absage war (Verbindung,
- * Zeitbudget).
+ * AUCH `code` UND `schritt`: der dreistellige Antwortcode der
+ * Absage und der Schritt, an dem sie kam (`empfaenger`, `daten`
+ * oder leer) — beide `null`, wenn es keine Absage war
+ * (Verbindung, Zeitbudget).
  *
  * @return array{kennung: string, grund: string, code?: ?string, schritt?: ?string}|null
  */

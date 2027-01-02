@@ -1,24 +1,18 @@
-/* Wege aus Konzept KA, Paket KA-06b-3 — die Verbraucher des neuen Kerns.
+/* Wege: die Verbraucher des neuen Kerns.
  * ===========================================================================
  *
- * Bis Web 24.x stand die Weiche (`SCHREIBT_FASSUNG_2`) in der Anwendung aus,
- * und diese Wege legten sie nur im Browser der Probe um; seit Web 26.0.0 gibt
- * es sie nicht mehr (06e).
+ * Die Weiche (`SCHREIBT_FASSUNG_2`) gibt es nicht.
  *
  *   - `ka06b3-patient-weiche-an`: einen Einsatz mit geschützten Angaben im
  *     Formular speichern. Danach trägt er `edk2:`, ein Blatt des Standbuchs
  *     ist gestiegen, und der Block geht wieder auf. Dieselbe Anfrage noch
  *     einmal gesendet (das Blatt darin ist jetzt veraltet) bekommt 409 und
  *     ändert nichts.
- *   Bis Web 24.x gab es dazu `ka06b3-patient-weiche-aus` (die ausgelieferte
- *   Weiche schrieb `edk1:`). Seit Web 25.0.0 steht die Weiche an (KA-14),
- *   und zurück geht es nicht; der Weg ist entfallen.
  *
  * Anlass: Nr. 563.
  */
-/* Die Weiche ist seit Web 26.0.0 zurückgebaut (06e, KA-20); bis dahin legte
- * diese Funktion sie im Browser der Probe um. Sie bleibt als leerer Schritt,
- * damit der Weg unverändert lesbar bleibt. */
+/* Sie bleibt als leerer Schritt, damit der Weg unverändert lesbar
+ * bleibt. */
 async function weicheAn() { /* nichts mehr umzulegen */ }
 
 /* Ein Einsatz des Kontos mit geschützten Angaben: aus dem Suchindex. */

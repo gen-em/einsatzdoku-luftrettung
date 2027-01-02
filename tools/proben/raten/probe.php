@@ -64,7 +64,7 @@ declare(strict_types=1);
 
 $wurzel = dirname(__DIR__, 3);
 require_once $wurzel . '/server/db.php';
-require_once $wurzel . '/server/jobs_lib.php';   // token_hash() (KA-03)
+require_once $wurzel . '/server/jobs_lib.php';   // token_hash()
 require_once $wurzel . '/server/ratelimit_lib.php';
 require_once $wurzel . '/server/mail_lib.php';
 
@@ -337,10 +337,10 @@ abschnitt('8  Die Sammelmail — hoechstens eine je Stunde');
 
 /* EINE ERREICHBARE BETREIBERADRESSE fuer diesen Abschnitt: Die Konten der
  * oertlichen Anlage liegen unter `example.invalid`, und die reiht
- * `mail_einreihen()` seit Nr. 450 nicht mehr ein. Ein Verwaltungskonto
- * nur fuer diesen Abschnitt (`betrieb_mail()` merkt sich seinen Wert je
- * Anfrage und taugt dafuer nicht). Der Mailserver der Anlage ist 127.0.0.1 —
- * nach draussen geht nichts. Am Ende geloescht. */
+ * `mail_einreihen()` nicht ein. Ein Verwaltungskonto nur fuer diesen
+ * Abschnitt (`betrieb_mail()` merkt sich seinen Wert je Anfrage und taugt
+ * dafuer nicht). Der Mailserver der Anlage ist 127.0.0.1 — nach draussen
+ * geht nichts. Am Ende geloescht. */
 $pdo->exec("DELETE FROM users WHERE email = 'betrieb@ratenprobe.pruefung'");
 $pdo->exec("INSERT INTO users (email, role) VALUES ('betrieb@ratenprobe.pruefung', 'admin')");
 $pdo->exec("DELETE FROM mail_warteschlange WHERE schluessel = 'sicherheit_sammel'");
@@ -433,7 +433,7 @@ sort($mitLeiter);
 pruef('Genau ' . count(TOEPFE_MIT_LEITER) . ' Toepfe haben eine Leiter',
       $mitLeiter === TOEPFE_MIT_LEITER,
       implode(', ', $mitLeiter));
-pruef('Die beiden Ingest-Toepfe haben DIESELBE Zahl (E-P5a-47)',
+pruef('Die beiden Ingest-Toepfe haben DIESELBE Zahl',
       RATE_GRENZEN['ingest']['max'] === RATE_GRENZEN['ingest_ip']['max']
       && RATE_GRENZEN['ingest']['max'] === 30,
       'je ' . RATE_GRENZEN['ingest']['max'] . ' — verschiedene Schwellen waeren ein Existenzorakel');
@@ -442,7 +442,7 @@ pruef('`reset` hat KEINE — er sperrt heute schon eine Stunde',
       'jede Sprosse unterhalb der vierten waere schwaecher');
 pruef('Die Kopplungstoepfe haben keine',
       !array_diff(['pair', 'pair_start', 'pair_code'], $ohne),
-      'eine laengere Sperre unterbraeche dort einen laufenden Vorgang (E-P5a-48)');
+      'eine laengere Sperre unterbraeche dort einen laufenden Vorgang');
 pruef('Der globale Zaehler sperrt nie',
       RATE_GRENZEN['global']['max'] === PHP_INT_MAX, 'max = PHP_INT_MAX');
 
@@ -477,11 +477,11 @@ $health = static function (?string $token, ?string $kopf = null) use ($basis): a
  * erste Fassung wartete 1,2 s und sah beim leeren Eintrag noch den Token
  * des Falls davor. */
 $stellen = static function (array $werte): callable { $z = konfig_stellen($werte); sleep(3); return $z; };
-/* SEIT WEB 23.5.0 LIEGT DAS TOKEN IN `app_state`, nicht
- * mehr in `config.php`; die Datei wird nur noch einmal gelesen, wenn der
- * Eintrag ganz fehlt. Die Faelle unten stellen es deshalb dort — ohne
- * Wartezeit, eine Datenbankzeile kennt keinen OPcache. Der Rueckweg legt den
- * Stand von vorher zurueck, auch „kein Eintrag". */
+/* DAS TOKEN LIEGT IN `app_state`, nicht in `config.php`; die Datei wird
+ * nur noch einmal gelesen, wenn der Eintrag ganz fehlt. Die Faelle unten
+ * stellen es deshalb dort — ohne Wartezeit, eine Datenbankzeile kennt
+ * keinen OPcache. Der Rueckweg legt den Stand von vorher zurueck, auch
+ * „kein Eintrag". */
 $tokenStellen = static function (string $wert) use ($pdo): callable {
     $vorher = app_state_lesen('health_token');
     app_state_setzen('health_token', $wert);
@@ -505,7 +505,7 @@ try {
     $FELDER = ['ok', 'web_version', 'db', 'migration_ausstehend', 'jobs_alter_s', 'system_24h',
                'protokoll_fehler', 'speicher_pct'];
     $j = is_array($gut['json']) ? $gut['json'] : [];
-    pruef('richtiger Token → 200 mit genau den Feldern aus E-P5c-52',
+    pruef('richtiger Token → 200 mit genau den vereinbarten Feldern',
           $gut['code'] === 200 && array_keys($j) === $FELDER,
           'HTTP ' . $gut['code'] . ' · ' . implode(',', array_keys($j)));
     pruef('… ok, Datenbank da, keine Migration, Fassung stimmt',
@@ -626,8 +626,8 @@ try {
     if ($vorherEintrag === null) { app_state_loeschen('health_token'); }
     else { app_state_setzen('health_token', $vorherEintrag); }
 }
-/* Abgelegt wird seit Web 24.12.0 der Hash, nicht der Wert (KA-03, E-KA-10). */
-pruef('Übergang: ohne Eintrag gilt der Wert aus config.php, und er wird gehasht abgelegt (R17-26, KA-03)',
+/* Abgelegt wird der Hash, nicht der Wert. */
+pruef('Übergang: ohne Eintrag gilt der Wert aus config.php, und er wird gehasht abgelegt',
       $ueber['code'] === 200 && $abgelegt === token_hash($TOKEN),
       'HTTP ' . $ueber['code'] . ', abgelegt ' . ($abgelegt === token_hash($TOKEN) ? 'als Hash' : var_export($abgelegt, true)));
 pruef('… ein leerer Eintrag (abgeschaltet) wird nicht wieder aus der Datei gefüllt',
@@ -641,7 +641,7 @@ pruef('Der Topf `health` hat keine Leiter (60 je Minute, eine Minute Sperre)',
       json_encode(RATE_GRENZEN['health']));
 
 /* ======================================================================== */
-abschnitt('12  Registrierung ueber HTTP — die Rechenaufgabe (SR-08)');
+abschnitt('12  Registrierung ueber HTTP — die Rechenaufgabe');
 
 /* DIE VIERTE BREMSE VON `registrieren.php`. Ueber HTTP, weil sie aus Seite, Sitzung und Formular
  * besteht: Die Probe holt die Seite, liest Aufgabe und Bitzahl aus dem
@@ -790,7 +790,7 @@ $regRaeumen();
 $pdo->exec("DELETE FROM app_state WHERE k = 'konten_reg_art'");
 $kZu = [];
 $zu = $regHttp('GET', $kZu);
-pruef('nur auf Einladung: kein Sitzungscookie, keine Aufgabe, kein Skript (E-SR-92)',
+pruef('nur auf Einladung: kein Sitzungscookie, keine Aufgabe, kein Skript',
       $zu['code'] === 200 && $kZu === [] && !str_contains($zu['rumpf'], 'pow_aufgabe')
       && !str_contains($zu['rumpf'], 'pow.js'),
       'HTTP ' . $zu['code'] . ' · Cookies ' . json_encode(array_keys($kZu)));
@@ -812,7 +812,7 @@ try {
     for ($i = 0; $i < 6; $i++) { $aufgaben[] = $regHolen($k)['aufgabe']; }
     $datei = (string)@file_get_contents(sitzung_ablage_pfad() . '/sess_' . ($k[session_name()] ?? ''));
     preg_match_all('/s:64:"([0-9a-f]{64})";i:\d+;/', $datei, $inSitzung);
-    pruef('… sieben Formulare in einer Sitzung: die juengsten fuenf Aufgaben gelten (E-SR-89)',
+    pruef('… sieben Formulare in einer Sitzung: die juengsten fuenf Aufgaben gelten',
           $inSitzung[1] === array_slice($aufgaben, -5),
           count($inSitzung[1]) . ' in der Sitzung');
 
@@ -892,7 +892,7 @@ try {
     $s1 = $regHolen($k);
     $regHolen($k);
     $r = $regSchicken($k, 'pow-reiter@probe.pruefung', $richtig($s1), $s1['ew']);
-    pruef('die Aufgabe eines aelteren Reiters derselben Sitzung gilt noch (E-SR-89)',
+    pruef('die Aufgabe eines aelteren Reiters derselben Sitzung gilt noch',
           $r['danke'] && $regKonto('pow-reiter@probe.pruefung') === 'unbestaetigt',
           var_export($regKonto('pow-reiter@probe.pruefung'), true));
 
@@ -911,7 +911,7 @@ try {
                           WHERE id > ? AND art IN ('ausnahme', 'abbruch', 'php_warnung', 'php_hinweis')");
     $st->execute([$vorW]);
     $warn = (int)$st->fetchColumn();
-    pruef('email[], name[], website[], zeit[] → je 200, keine Ausnahme, keine Warnung (F-SR-96)',
+    pruef('email[], name[], website[], zeit[] → je 200, keine Ausnahme, keine Warnung',
           $codes === [200, 200, 200, 200] && $warn === 0,
           json_encode($codes) . ' · ' . $warn . ' Zeilen im Reiter System');
 
@@ -942,7 +942,7 @@ try {
         $mediane[$name] = $d[2];
     }
     $spanne = max($mediane) - min($mediane);
-    pruef('Dauer: sechs Lagen je fuenfmal, alle Danke, Spanne der Mediane unter 50 ms (E-P5b-13)',
+    pruef('Dauer: sechs Lagen je fuenfmal, alle Danke, Spanne der Mediane unter 50 ms',
           $alleDanke && $spanne < 0.050 && min($mediane) >= 0.5,
           implode(' · ', array_map(static fn (string $n, float $m): string
               => $n . ' ' . number_format($m * 1000, 1, ',', '') . ' ms', array_keys($mediane), $mediane))
@@ -964,7 +964,7 @@ pruef('… und hinterher keine Probenkonten, Betriebsart wie vorher',
       'Betriebsart ' . var_export(_tor_lesen($pdo, 'konten_reg_art'), true));
 
 /* ======================================================================== */
-abschnitt('12a  Passwortnachweis an sieben Stellen — ein Topf (R17-20, F-R17-32)');
+abschnitt('12a  Passwortnachweis an sieben Stellen — ein Topf');
 /* WAS DAS PROBLEM WAR. Sieben Stellen verlangen das Anmelde-Token, bevor sie
  * etwas Folgenreiches tun; vier davon prueften es ohne Ratentopf. Mit einer
  * erbeuteten Sitzung riet man dort ohne Sperre. Deshalb laufen alle
@@ -1033,17 +1033,17 @@ $nwMax = (int)(rate_grenze('login')['max'] ?? 10);
 /* Je Stelle: Pfad, Felder mit Token-Platzhalter, JSON?, „gesperrt"-Erkennung. */
 $nwFalsch = str_repeat('0', 64);
 $nwStellen = [
-    'kdf_upgrade (vorher ohne Topf)' => ['api/kdf_upgrade.php',
+    'kdf_upgrade (eigener Topf)' => ['api/kdf_upgrade.php',
         ['alt_token' => '@', 'neu_token' => str_repeat('1', 64), 'neu_iter' => KDF_ITER_ZIEL], true,
         static fn (array $r): bool => $r['code'] === 429],
-    'Adresswechsel (vorher ohne Topf)' => ['einstellungen.php?t=profil',
+    'Adresswechsel (eigener Topf)' => ['einstellungen.php?t=profil',
         ['action' => 'profile', 'name' => 'Ratenprobe Nachweis', 'email' => 'probe-nachweis-neu@ratenprobe.pruefung',
          'old_token' => '@'], false,
         static fn (array $r): bool => str_contains($r['rumpf'], 'Zu viele falsche Passwörter')],
-    'Kontoloeschung (vorher ohne Topf, F-R17-67)' => ['einstellungen.php?t=profil',
+    'Kontoloeschung (eigener Topf)' => ['einstellungen.php?t=profil',
         ['action' => 'konto_loeschen', 'loesch_token' => '@'], false,
         static fn (array $r): bool => str_contains($r['rumpf'], 'Zu viele falsche Passwörter')],
-    'Passwortwechsel (vorher ohne Topf)' => ['einstellungen.php?t=profil',
+    'Passwortwechsel (eigener Topf)' => ['einstellungen.php?t=profil',
         ['action' => 'password', 'old_token' => '@', 'new_token' => '', 'new_salt' => ''], false,
         static fn (array $r): bool => str_contains($r['rumpf'], 'Zu viele falsche Passwörter')],
     'schluessel_erneuern' => ['api/schluessel_erneuern.php', ['token' => '@'], false,
@@ -1085,7 +1085,7 @@ try {
 }
 
 /* ======================================================================== */
-abschnitt('12b  Ein Anschluss, viele Konten — Anmeldung und Notzugang (R17-22, F-R17-36, -37)');
+abschnitt('12b  Ein Anschluss, viele Konten — Anmeldung und Notzugang');
 /* WAS DAS PROBLEM WAR. Der Topf `login` (10) zaehlte Konto UND
  * Adresse. Zehn Fehlversuche von einem Anschluss — an zehn ERFUNDENEN
  * Adressen — sperrten damit den ganzen Anschluss, lange bevor `login_ip` mit

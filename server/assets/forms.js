@@ -53,10 +53,10 @@
     if (l) { l.hidden = !an; }
   }
 
-  /* DIE LEISTE KANN AUSSERHALB DES FORMULARS STEHEN (seit Web 24.5,
-   * Konzept OF, E-OF-32): Am unteren Rand der Rahmenkarte sitzt sie als
-   * letztes Kind des Inhalts, und das Formular des Profils endet weiter oben.
-   * Sie traegt dann `data-fuer="<Formular-id>"`, ihr Knopf `form=`. */
+  /* DIE LEISTE KANN AUSSERHALB DES FORMULARS STEHEN: Am unteren Rand
+   * der Rahmenkarte sitzt sie als letztes Kind des Inhalts, und das
+   * Formular des Profils endet weiter oben. Sie traegt dann
+   * `data-fuer="<Formular-id>"`, ihr Knopf `form=`. */
   function leisteVon(f) {
     return f.querySelector('[data-speichern]')
         || (f.id ? document.querySelector('[data-speichern][data-fuer="' + f.id + '"]') : null);

@@ -10,6 +10,8 @@ require_support();
 $nurSupport = ist_support();
 require_once __DIR__ . '/adminbackup_lib.php';
 require_once __DIR__ . '/format_lib.php';   // zahl_text(), datum_text()
+require_once __DIR__ . '/konto_lib.php';    // konto_anzeigestatus()
+require_once __DIR__ . '/demo_lib.php';     // demo_id()
 
 /**
  * NUTZERINNEN — die Liste, ausgelegt auf mehrere hundert Konten.
@@ -18,8 +20,8 @@ require_once __DIR__ . '/format_lib.php';   // zahl_text(), datum_text()
  * dreihundert ist es eine Seite, die man durchscrollt, um eine Zeile zu
  * suchen.
  *
- * Deshalb: vier Statuskacheln, eine Suche nach Name oder Adresse, fuenf
- * Filterplaketten mit Zahl, sieben Spalten, FUENFZIG Konten je Seite mit
+ * Deshalb: vier Statuskacheln, eine Suche nach Name oder Adresse,
+ * Filterplaketten mit Zahl, acht Spalten, FUENFZIG Konten je Seite mit
  * Seitenwechsel — und eine Sammelleiste, deren Auswahl ueber die Seiten
  * hinweg gilt. Das Anlegen steht als „+ Anlegen" im Kartenkopf und oeffnet
  * einen Dialog; das LOESCHEN eines Kontos steht nur auf der Kontoseite,
@@ -29,7 +31,7 @@ require_once __DIR__ . '/format_lib.php';   // zahl_text(), datum_text()
  *
  * Der Backup-Stand eines Kontos steht NICHT in der Datenbank, sondern im
  * Dateisystem. Drei Fragen der Seite haengen daran: die beiden roten Kacheln,
- * zwei der fuenf Filter und die Spalte „Backup". Ihn je Zeile zu holen
+ * zwei der Filter und die Spalte „Backup". Ihn je Zeile zu holen
  * hiesse bei 300 Konten 300 Verzeichnisdurchlaeufe.
  *
  * Stattdessen: EIN Durchlauf der Ablagewurzel (edbak_staende(), je Ordner eine
@@ -37,7 +39,7 @@ require_once __DIR__ . '/format_lib.php';   // zahl_text(), datum_text()
  * 3,2 ms fuer die Ablage, 3,3 ms fuer die Abfrage, 3,2 ms fuers Werten.
  *
  * Gesucht, gefiltert und sortiert wird danach IM SPEICHER, nicht in SQL. Der
- * Grund ist nicht Bequemlichkeit: Zwei der fuenf Filter und eine der sieben
+ * Grund ist nicht Bequemlichkeit: Zwei der Filter und eine der
  * Sortierungen kennen kein SQL, weil ihre Angabe im Dateisystem liegt. Eine
  * halbe Filterung in SQL und eine halbe in PHP waere zwei Wege fuer dieselbe
  * Frage — und der zweite haette die falschen Zahlen. Was der Browser bekommt,
@@ -77,7 +79,7 @@ const KONTEN_SAMMELBUDGET = 20.0;
  * fuer die Funktionen weiter unten: `weg()` waere ein Name, den man ein
  * zweites Mal vergibt, ohne nachzusehen. */
 
-/** Die fuenf Filter — Schluessel, Beschriftung und die Regel dazu. */
+/** Die Filter — Schluessel, Beschriftung und die Regel dazu. */
 const KONTEN_FILTER = [
     'alle'        => 'Alle',
     'admins'      => 'Admins',
@@ -92,11 +94,14 @@ const KONTEN_FILTER = [
      * „Registrierungen warten“ auf eine Liste, in der die Wartenden zwischen
      * allen anderen stehen und an nichts zu erkennen sind. */
     'wartet'      => 'Wartet auf Freischaltung',
+    'eingeladen'  => 'Eingeladen',
+    'gesperrt'    => 'Gesperrt',
 ];
 
 /** Die sortierbaren Spalten — Schluessel und Beschriftung des Kopfes. */
 const KONTEN_SPALTEN = [
     'konto'      => 'Konto',
+    'status'     => 'Status',
     'rolle'      => 'Rolle',
     'seit'       => 'Seit',
     'angemeldet' => 'Zuletzt angemeldet',
@@ -107,8 +112,7 @@ const KONTEN_SPALTEN = [
 $notice = null; $error = null; $setzLink = null;
 $auswahlVerbraucht = false; $auswahlRest = '';
 
-/* EIN WERT AUS DER ADRESSE: `get_text()` (`eingabe_lib.php`, Nr. 355). Bis
- * Web 23.6.4 stand hier dieselbe Huelle als `get_text()`. */
+/* EIN WERT AUS DER ADRESSE: `get_text()` (`eingabe_lib.php`). */
 
 /* UMLEITEN NACH DEM POST. Was ein Konto anlegt
  * oder sichert, endet mit `flash_setzen()` und einer Umleitung auf dieselbe
@@ -119,12 +123,12 @@ $auswahlVerbraucht = false; $auswahlRest = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = post_text('action');
     handlung_erlaubt($action);   // der Support hat hier keine (Rolle vor Token)
-    /* EIN KONTO MIT RECHTEN NUR MIT FRISCHEM CODE (seit Web 24.12.0, KA-03,
-     * F-KA-03). Der Rollenwechsel eines bestehenden Kontos verlangt ihn seit
-     * P5c; das gleichwertige Anlegen war der Nachbarweg, ueber den eine
-     * uebernommene Sitzung sich ein dauerhaftes Konto mit Rechten
-     * verschaffen konnte. Ein Konto der Rolle `user` braucht ihn nicht. Vor
-     * dem Formular-Token, wie in `admin_user.php`. */
+    /* EIN KONTO MIT RECHTEN NUR MIT FRISCHEM CODE. Der Rollenwechsel eines
+     * bestehenden Kontos verlangt ihn ebenso; ohne ihn waere das
+     * gleichwertige Anlegen ein Nachbarweg, ueber den eine uebernommene
+     * Sitzung sich ein dauerhaftes Konto mit Rechten verschafft. Ein Konto
+     * der Rolle `user` braucht ihn nicht. Vor dem Formular-Token, wie in
+     * `admin_user.php`. */
     if ($action === 'user_add' && rolle_darf_support(post_text('role', 'user'))) {
         zweitfaktor_frisch_verlangen('konto_mit_rechten');
     }
@@ -211,7 +215,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($angelegt && rolle_darf_support($role)) {
                     /* JEDE BETREIBERIN ERFAEHRT VON EINEM NEUEN KONTO MIT
-                     * RECHTEN (KA-03) — ohne Adressen im Text, wie der
+                     * RECHTEN — ohne Adressen im Text, wie der
                      * Widerspruch gegen einen Adresswechsel. Wer es nicht
                      * selbst angelegt hat, sieht hier zuerst davon. */
                     foreach (mail_betreiberinnen() as $an) {
@@ -316,7 +320,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = 'Nicht erzeugt: ' . implode(' · ', array_unique($schlecht));
             }
             /* Zahl, Gruende und Restauswahl reisen ueber die Sitzung mit
-             * — die Restauswahl setzt das Skript unten wie bisher. */
+             * — die Restauswahl setzt das Skript unten. */
             flash_setzen('notice', $notice, '',
                          ['fehler' => $error, 'auswahl_rest' => $auswahlRest]);
             header('Location: ' . konten_weg());
@@ -351,19 +355,25 @@ if ($flash !== null) {
  */
 $alle = db()->query(
     'SELECT u.id, u.email, u.name, u.role, u.created_at, u.last_login, u.account_key,
-            u.status, u.bestaetigt_am,
+            u.status, u.bestaetigt_am, (u.password_hash IS NOT NULL) AS pw_da,
             COUNT(d.id) AS geraete
        FROM users u
        LEFT JOIN devices d ON d.user_id = u.id AND ' . geraete_echt_sql('d') . '
       ' . ($nurSupport ? 'WHERE ' . rollen_ohne_rechte_sql('u') : '') . '
       GROUP BY u.id, u.email, u.name, u.role, u.created_at, u.last_login, u.account_key,
-               u.status, u.bestaetigt_am'
+               u.status, u.bestaetigt_am, u.password_hash'
 )->fetchAll();
 
 $staende = edbak_staende();
+$demoId  = demo_id();
 foreach ($alle as &$k) {
     $k['geraete'] = (int)$k['geraete'];
-    $k['stand'] = edbak_stand_aus_karte($k['account_key'], $staende);
+    /* Das Demo-Konto wird nicht gesichert und traegt deshalb einen eigenen
+     * Stand, den weder Kachel noch Filter zaehlt. */
+    $k['stand'] = (int)$k['id'] === $demoId
+        ? ['stand' => 'demo', 'letzte' => null, 'tage' => null]
+        : edbak_stand_aus_karte($k['account_key'], $staende);
+    $k['status'] = konto_anzeigestatus($k['status'] ?? null, (bool)$k['pw_da']);
 }
 unset($k);
 
@@ -414,29 +424,21 @@ if ($q !== '') {
     }));
 }
 
-/** Trifft ein Konto den Filter? Die eine Stelle, an der die Regeln stehen. */
 /**
- * Die Statusplakette eines Kontos — oder ein leerer Text bei `aktiv`.
+ * Die Statusplakette eines Kontos — leer bei `aktiv`.
  *
- * KEINE NEUNTE SPALTE. Die Tabelle hat acht, und der Status betrifft in
- * einer gewachsenen Installation eine Handvoll Zeilen; eine eigene Spalte
- * waere in 95 von 100 Zeilen leer und naehme den uebrigen Platz weg. Die
- * Plakette steht deshalb bei der Adresse — dort, wo man hinsieht, wenn man
- * wissen will, was mit diesem Konto ist.
- *
- * `aktiv` bekommt nichts: Der Normalfall braucht kein Etikett, und eine
- * Plakette an jeder Zeile traegt keine Auskunft mehr.
+ * `aktiv` bekommt keine: Der Normalfall braucht kein Etikett, und eine
+ * Plakette an jeder Zeile traegt keine Auskunft mehr. Die Tabelle schreibt
+ * dort das blosse Wort, damit die Spalte nie leer ist.
  */
-function konto_status_plakette(?string $status): string
+function konto_status_plakette(string $status): string
 {
-    return match ($status) {
-        'wartet'       => ui_plakette('wartet', ['ton' => 'orange']),
-        'unbestaetigt' => ui_plakette('unbestätigt', ['ton' => 'neutral']),
-        'gesperrt'     => ui_plakette('gesperrt', ['ton' => 'rot']),
-        default        => '',
-    };
+    if ($status === 'aktiv') { return ''; }
+    [$text, $ton] = KONTO_STATUS_ANZEIGE[$status];
+    return ui_plakette($text, ['ton' => $ton]);
 }
 
+/** Trifft ein Konto den Filter? Die eine Stelle, an der die Regeln stehen. */
 function konten_trifft(array $k, string $f): bool
 {
     return match ($f) {
@@ -444,7 +446,7 @@ function konten_trifft(array $k, string $f): bool
         'ueberfaellig' => $k['stand']['stand'] === 'ueberfaellig',
         'nie'          => $k['stand']['stand'] === 'nie',
         'ohne-geraet'  => $k['geraete'] === 0,
-        'wartet'        => ($k['status'] ?? '') === 'wartet',
+        'wartet', 'eingeladen', 'gesperrt' => $k['status'] === $f,
         default        => true,
     };
 }
@@ -518,6 +520,9 @@ function konten_sortwert(array $k, string $sort): string
          * */
         'rolle'      => (string)(count(ROLLEN) - 1
                         - (int)array_search(rolle_normieren($k['role']), array_keys(ROLLEN), true)),
+        /* Aufsteigend zuerst, was Aufmerksamkeit braucht. */
+        'status'     => (string)(int)array_search($k['status'],
+                                                  array_keys(KONTO_STATUS_ANZEIGE), true),
         'seit'       => (string)($k['created_at'] ?? ''),
         /* Nie angemeldet sortiert ans ENDE der aufsteigenden Reihenfolge und
          * nicht an den Anfang: Ein leerer Wert ist kein frueher Zeitpunkt. */
@@ -653,8 +658,8 @@ ui_seite_start(['titel' => 'NutzerInnen']);
         if ($nurSupport && $key === 'admins') { continue; }
         $pillen[] = ['text' => $text, 'aktiv' => $filter === $key, 'zahl' => (int)$zahlen[$key],
                      'href' => konten_weg(['f' => $key === 'alle' ? '' : $key, 's' => '']),
-                     /* „Alle" ist kein gesetzter Filter; die anderen nimmt
-                      * das Kreuz ihrer Pille zurück (Filterknopf, E-OF-18). */
+                     /* „Alle" ist kein gesetzter Filter; die anderen nimmt das
+                      * Kreuz ihrer Pille zurück (Filterknopf). */
                      'vorgabe' => $key === 'alle',
                      'weg' => konten_weg(['f' => '', 's' => ''])];
     }
@@ -684,7 +689,7 @@ ui_seite_start(['titel' => 'NutzerInnen']);
           <?php foreach (KONTEN_SPALTEN as $key => $text):
             $istAktiv = $sort === $key;
             $neuAb = $istAktiv && !$ab; ?>
-            <th class="sortable"
+            <th class="sortable<?= $key === 'seit' ? ' seit-spalte' : '' ?>"
                 <?= $istAktiv ? 'aria-sort="' . ($ab ? 'descending' : 'ascending') . '"' : '' ?>>
               <a href="<?= e(konten_weg(['sort' => $key === 'konto' ? '' : $key,
                                   'dir' => $neuAb ? 'ab' : '', 's' => ''])) ?>"><?= e($text) ?><?php
@@ -699,29 +704,28 @@ ui_seite_start(['titel' => 'NutzerInnen']);
           [$standText, $standTon] = edbak_stand_plakette($k['stand']);
           $ziel = 'admin_user.php?id=' . (int)$k['id']; ?>
           <tr class="clickable" data-ziel="<?= e($ziel) ?>">
-            <td class="wahl-spalte"><?php if (!$nurSupport): ?><input type="checkbox" data-kontowahl
+            <td class="wahl-spalte"><?php if (!$nurSupport && $k['stand']['stand'] !== 'demo'): ?><input type="checkbox" data-kontowahl
                 value="<?= (int)$k['id'] ?>"
                 aria-label="<?= e((string)($k['name'] ?: $k['email'])) ?> auswählen"><?php endif; ?></td>
-            <?php /* DER NAME IST DER VERWEIS (E-OF-53). Bis Web 24.5 stand
-                     rechts eine Spalte „Öffnen" — bei 1024 px angeschnitten
-                     (Nr. 342). Ein Verweis je Zeile, für die Tastatur; der
-                     Vorlesetext sagt „Konto … öffnen". Ohne Namen trägt die
-                     Adresse den Verweis und steht nicht zweimal da. */ ?>
+            <?php /* DER NAME IST DER VERWEIS. Ein Verweis je Zeile, für
+                     die Tastatur; der Vorlesetext sagt „Konto … öffnen".
+                     Ohne Namen trägt die Adresse den Verweis und steht
+                     nicht zweimal da. */ ?>
             <td>
               <a class="konto-name" href="<?= e($ziel) ?>"><span class="nur-vorlesen">Konto </span><?=
                 e((string)($k['name'] ?: $k['email'])) ?><span class="nur-vorlesen"> öffnen</span></a>
-              <span class="konto-mail"><?= $k['name'] ? e((string)$k['email']) : '' ?>
-                <?= konto_status_plakette($k['status'] ?? null) ?></span>
+              <?php if ($k['name']): ?><span class="konto-mail"><?= e((string)$k['email']) ?></span><?php endif; ?>
             </td>
-            <?php /* FUENF SPALTEN MITTIG. Rolle, Seit,
+            <?php /* SECHS SPALTEN MITTIG. Status, Rolle, Seit,
                      Zuletzt angemeldet, Geraete und Backup stehen unter
                      mittigen Titeln — links stuende die Ueberschrift
                      ueber nichts. Keiner dieser Werte ist Flietext oder eine
                      Groesse zum Vergleichen; mittig stehen sie unter ihrem
                      Titel. KONTO bleibt linksbuendig: Name und Adresse sind
                      Text und werden gelesen, nicht verglichen. */ ?>
+            <td class="mitte-spalte"><?= konto_status_plakette($k['status']) ?: 'aktiv' ?></td>
             <td class="mitte-spalte"><?= e(rolle_text($k['role'])) ?></td>
-            <td class="mitte-spalte"><?= e($k['created_at'] ? datum_text($k['created_at']) : '—') ?></td>
+            <td class="mitte-spalte seit-spalte"><?= e($k['created_at'] ? datum_text($k['created_at']) : '—') ?></td>
             <td class="mitte-spalte"><?= e($k['last_login'] ? datum_text($k['last_login']) : '—') ?></td>
             <td class="mitte-spalte"><?= (int)$k['geraete'] ?></td>
             <td class="mitte-spalte"><?= ui_plakette($standText, ['ton' => $standTon]) ?></td>
@@ -733,7 +737,7 @@ ui_seite_start(['titel' => 'NutzerInnen']);
 
     <?php /* ---- Unter 720 px die Zeilen ----------------------------------
          Dieselben Angaben, andere Form: Name und Adresse untereinander, der
-         Stand als Plakette, das Kaestchen davor. Eine Tabelle mit acht
+         Stand als Plakette, das Kaestchen davor. Eine Tabelle mit neun
          Spalten auf 360 px waere dasselbe wie in der Einsatzliste:
          Sie gibt den wichtigen Spalten null Pixel und behaelt die Zahlen. */ ?>
     <div class="nur-unter-720">
@@ -743,12 +747,12 @@ ui_seite_start(['titel' => 'NutzerInnen']);
         $klein[] = (int)$k['geraete'] . ($k['geraete'] === 1 ? ' Gerät' : ' Geräte');
         $klein[] = 'zuletzt ' . ($k['last_login'] ? datum_text($k['last_login']) : '—');
         ui_zeile([
-          'vorn'  => $nurSupport ? '' : '<input type="checkbox" data-kontowahl value="' . (int)$k['id']
+          'vorn'  => $nurSupport || $k['stand']['stand'] === 'demo' ? '' : '<input type="checkbox" data-kontowahl value="' . (int)$k['id']
                    . '" aria-label="' . e((string)($k['name'] ?: $k['email'])) . ' auswählen">',
           'text'  => (string)($k['name'] ?: $k['email']),
           'klein' => ($k['name'] ? $k['email'] . ' · ' : '') . implode(' · ', $klein),
           'href'  => 'admin_user.php?id=' . (int)$k['id'],
-          'plaketten' => konto_status_plakette($k['status'] ?? null)
+          'plaketten' => konto_status_plakette($k['status'])
                        . ui_plakette($standText, ['ton' => $standTon]),
         ]);
       endforeach; ?>
@@ -819,7 +823,7 @@ ui_seite_start(['titel' => 'NutzerInnen']);
 <?php endif; ?>
 </script>
 <script<?= kopf_nonce_attr() ?>>
-/* AUSWAHL UEBER SEITEN HINWEG (E-P3-41).
+/* AUSWAHL UEBER SEITEN HINWEG.
  *
  * Die Sammelleiste soll „n ausgewählt" auch dann noch sagen, wenn man auf
  * Seite 3 weitergeblättert hat. Die Kaestchen der uebrigen Seiten stehen aber

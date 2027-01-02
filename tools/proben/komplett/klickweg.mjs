@@ -70,9 +70,8 @@ try {
    * wartet auf die AKTUELLE Seite, und die ist laengst geladen. Es braucht
    * `waitForNavigation` mit Frist, wie im Bilderlauf.
    *
-   * (Hier standen einmal zwei Luecken statt der beiden Namen und eine
-   * Zahl, die es nicht mehr gibt. Ein Kommentar,
-   * der die Falle beschreiben soll, nennt die Funktion, die hineinfuehrt.) */
+   * Ein Kommentar, der die Falle beschreiben soll, nennt die
+   * Funktion, die hineinfuehrt.) */
   await Promise.all([
     seite.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 60000 }),
     seite.click('#loginform button[type="submit"]'),
@@ -90,8 +89,8 @@ try {
   pruef('Der Menüpunkt ist markiert',
         await seite.locator('.leiste-liste a.aktiv', { hasText: 'Komplett-Backup' }).count() > 0);
 
-  /* SEIT WEB 24.7 sind „Regeln" und „Stände" Klappkarten (Konzept OF,
-     OF-06, E-OF-23); der Weg klappt sie auf, wie eine Nutzerin es tut. */
+  /* „Regeln" und „Stände" sind Klappkarten; der Weg klappt sie auf, wie
+     eine Nutzerin es tut. */
   const auf = async (id) => {
     if (await seite.locator(`details#${id}:not([open])`).count()) {
       await seite.locator(`details#${id} > summary`).click();
@@ -156,7 +155,7 @@ try {
                      seite.locator('button', { hasText: 'Versiegelt herunterladen' }).first().click()]);
   const fehlermeldung = (await seite.locator('.meldung-fehler').first().innerText().catch(() => ''))
                         .replace(/\s+/g, ' ');
-  pruef('Eine zu kurze Passphrase wird abgewiesen', fehlermeldung.includes('8 Zeichen'),
+  pruef('Eine zu kurze Passphrase wird abgewiesen', /mindestens \d+ Zeichen/.test(fehlermeldung),
         fehlermeldung.slice(0, 90));
 
   // 5. Zeitplan speichern und wieder zurückstellen

@@ -1,14 +1,14 @@
-// NAdoku — Upload gemaess JSON-Vertrag v1.0.
-// Sendet Einsaetze und Ruhe-Segmente inkrementell (max. 500 Punkte/Request),
+// NAdoku — Upload gemaess JSON-Vertrag 1.0.
+// Sendet Einsaetze und Ruhe-Segmente inkrementell (Stueckgroesse nach Modell),
 // merkt sich pro Track die bestaetigte next_seq und raeumt nach final+komplett auf.
 //
 // VERSCHLOSSEN. Spur, Phasenkoordinaten und Reanimation gehen nur als
-// Geraetehuelle der Fassung 2 hinaus (Huelle2.mc, seit Uhr 6.0.0 nur noch
-// diese): je Anfrage ein Spurstueck (`track` mit
-// `huelle`) und bei einem Einsatz die Einsatzhuelle (`ort_huelle`). Ohne
-// Kontoschluessel aus der Kopplung sendet die Uhr nicht — der Server nimmt
-// Klartext ohnehin nicht an, und eine Uhr, die es trotzdem versuchte,
-// bekaeme fuer jedes Paket `400 klartext` und parkte ihren ganzen Bestand.
+// Geraetehuelle der Fassung 2 hinaus (Huelle2.mc, nur diese): je Anfrage
+// ein Spurstueck (`track` mit `huelle`) und bei einem Einsatz die
+// Einsatzhuelle (`ort_huelle`). Ohne Kontoschluessel aus der Kopplung
+// sendet die Uhr nicht — der Server nimmt Klartext ohnehin nicht an, und
+// eine Uhr, die es trotzdem versuchte, bekaeme fuer jedes Paket `400
+// klartext` und parkte ihren ganzen Bestand.
 using Toybox.Communications;
 using Toybox.Application.Properties;
 using Toybox.Application.Storage;
@@ -169,7 +169,7 @@ module Uploader {
     }
 
     /* Der letzte Versuch nach Ablauf der Frist hat eine Antwort mit
-     * Fehlerfeld bekommen (seit Uhr 4.5.1, KG-06). */
+     * Fehlerfeld bekommen. */
     const ABLAGE_LETZTER_VERSUCH = "abgem_versucht";
 
     /* Bis wann darf die Uhr die Pakete noch halten? null = keine Frist laeuft.
@@ -180,17 +180,15 @@ module Uploader {
         return (v as Lang.Number) + Const.PARK_FRIST_S;
     }
 
-    /* VOR DEM RAEUMEN NOCH EIN VERSUCH (seit Uhr 4.5.1, KG-06; JSON-Vertrag
-     * 5, E-KA-26). Bis Uhr 4.5.0 raeumte der erste Sendelauf nach der Frist
-     * sofort -- auch dann, wenn das Geraet im Web laengst wieder aktiv war
-     * und die Uhr es nur nicht erfahren hatte. Jetzt geht zuerst ein
-     * Versuch hinaus, auch gegen die Marke (`_einmalTrotz`). Kommt 200,
-     * ist die Frist vergessen; kommt wieder 401/403 MIT Fehlerfeld, raeumt
-     * der naechste Lauf. Ohne Antwort (kein Telefon) bleibt alles liegen.
-     * Ohne Zugangsdaten, Schluessel oder Herkunft (Fassung 2, seit Uhr 6.0.0)
-     * kann kein Versuch hinaus; dann wird geraeumt wie bisher -- sonst
+    /* VOR DEM RAEUMEN NOCH EIN VERSUCH (JSON-Vertrag 5). Deshalb geht
+     * zuerst ein Versuch hinaus, auch gegen die Marke (`_einmalTrotz`).
+     * Kommt 200, ist die Frist vergessen; kommt wieder 401/403 MIT
+     * Fehlerfeld, raeumt der naechste Lauf. Ohne Antwort (kein Telefon)
+     * bleibt alles liegen. Ohne Zugangsdaten, Schluessel oder Herkunft
+     * (Fassung 2) kann kein Versuch hinaus; dann wird geraeumt -- sonst
      * wartete eine Uhr aus alter Kopplung ewig auf einen Versuch, den
-     * syncAll() nie losschickt. */
+     * syncAll() nie losschickt.
+     * */
     function abmeldeFristPruefen() as Void {
         var bis = abmeldeFristBis();
         if (bis == null || Util.epochNow() <= bis) { return; }
@@ -230,8 +228,8 @@ module Uploader {
      * Abmeldung laeuft fuer sie weiter, auch nach der neuen Kopplung. */
     const ABLAGE_BINDUNG = "rueck_bind";
 
-    /* Anfang und Groesse des zuletzt gesendeten, noch unquittierten
-     * Stuecks, je Paket: "stk_" + ref -> { "s", "n" } (F-KA-07, `_send`). */
+    /* Anfang und Groesse des zuletzt gesendeten, noch unquittierten Stuecks,
+     * je Paket: "stk_" + ref -> { "s", "n" } (`_send`). */
     const ABLAGE_STUECK = "stk_";
 
     function gebunden() as Lang.Boolean {
@@ -241,13 +239,13 @@ module Uploader {
     /* Den jetzigen Rueckstand an den jetzigen Schluessel binden. Vor dem
      * Loeschen des Schluessels zu rufen (Pair.lokalTrennen).
      *
-     * AUCH DIE LAUFENDEN PAKETE (F-KA-05). Der laufende Einsatz und das
-     * laufende Ruhestueck stehen in keiner Liste; bis Uhr 4.3.3 band die
-     * Bindung sie nicht, und `_findJob()` schickte sie ohne Pruefung. Im
-     * Dienst wird zwar nicht mehr neu gekoppelt (Pair.start), aber wer die
-     * Zugangsdaten auf anderem Weg verliert, soll den laufenden Dienst nicht
-     * an die naechste Kopplung verschenken. Ihre Referenz bleibt dieselbe,
-     * wenn sie in die Liste wandern -- die Bindung haelt also weiter. */
+     * AUCH DIE LAUFENDEN PAKETE. Der laufende Einsatz und das laufende
+     * Ruhestueck stehen in keiner Liste; die Bindung muss sie eigens
+     * binden. Im Dienst wird zwar nicht mehr neu gekoppelt
+     * (Pair.start), aber wer die Zugangsdaten auf anderem Weg verliert,
+     * soll den laufenden Dienst nicht an die naechste Kopplung
+     * verschenken. Ihre Referenz bleibt dieselbe, wenn sie in die Liste
+     * wandern -- die Bindung haelt also weiter. */
     function binden() as Void {
         var refs = [] as Lang.Array<Lang.String>;
         for (var i = 0; i < Model.pendingMissions.size(); i++) {
@@ -424,15 +422,15 @@ module Uploader {
         /* OHNE SCHLUESSEL ODER OHNE VERSCHLUESSELUNG: ebenso nicht.
          * Die Sync-Seite sagt, was fehlt. */
         if (!Huelle.hatSchluessel() || !Huelle.bereit()) { return; }
-        /* FASSUNG 2: DER SELBSTTEST IN EINEM EIGENEN SCHRITT (KG-03b). Er
-         * rechnet zwei Schluesselvereinbarungen mehr; im selben Aufruf wie
-         * die erste Huelle loeste das den Waechter der Laufzeit aus
+        /* FASSUNG 2: DER SELBSTTEST IN EINEM EIGENEN SCHRITT . Er rechnet
+         * zwei Schluesselvereinbarungen mehr; im selben Aufruf wie die
+         * erste Huelle loeste das den Waechter der Laufzeit aus
          * (Huelle2.bereit). Der naechste Anlass sendet. */
-        /* KEIN SENDEN OHNE HERKUNFT (KG-10, E-KA-80, -86): Hat die Uhr
-         * kein `huelle: 2` gehoert (seit Uhr 6.0.0, KA-22) oder kein
-         * gueltiges Geraetepaar, oder ist der Selbsttest der Fassung 2
-         * gescheitert, geht nichts hinaus -- auch nicht Fassung 1. Die Daten
-         * bleiben gepuffert; die Sync-Seite sagt, was zu tun ist. */
+        /* KEIN SENDEN OHNE HERKUNFT: Hat die Uhr kein `huelle: 2`
+         * gehoert oder kein gueltiges Geraetepaar, oder ist der
+         * Selbsttest der Fassung 2 gescheitert, geht nichts hinaus --
+         * auch nicht Fassung 1. Die Daten bleiben gepuffert; die
+         * Sync-Seite sagt, was zu tun ist. */
         if (herkunftFehlt() != null) { return; }
         if (Pair.huelle2Gewuenscht() && Huelle2._geprueft == null) {
             Huelle2.bereit();
@@ -482,9 +480,8 @@ module Uploader {
                 return { "kind" => "rest_segment", "data" => r };
             }
         }
-        /* Die laufenden Pakete gehen durch dieselbe Pruefung wie die in der
-         * Liste: geparkt oder fremd -> liegen lassen (F-KA-05; bis Uhr 4.3.3
-         * gingen sie ohne `istFremd` hinaus). */
+        /* Die laufenden Pakete gehen durch dieselbe Pruefung wie die in
+         * der Liste: geparkt oder fremd -> liegen lassen. */
         var rest = Model.restSegment;        // lokal: Null-Pruefung greift nur so
         if (rest != null) {
             var lr = rest["ref"] as Lang.String;
@@ -523,16 +520,14 @@ module Uploader {
         var n = _openPoints(ref);
         var offenGesamt = n;                 // fuer den Merker SCHLUSS (Fassung 2)
         if (n > Const.UPLOAD_CHUNK_POINTS) { n = Const.UPLOAD_CHUNK_POINTS; }
-        /* EIN UNBESTAETIGTES STUECK GEHT GENAU SO NOCH EINMAL (F-KA-07).
+        /* EIN UNBESTAETIGTES STUECK GEHT GENAU SO NOCH EINMAL.
          *
          * Kam auf `0:120` keine Antwort, kann der Server es trotzdem
-         * abgelegt haben. Wuchs das Stueck bis zum naechsten Versuch auf
-         * `0:300`, sah der Server dieselbe Stelle mit anderem Inhalt, legte
-         * nichts ab -- und quittierte bis Uhr 4.3.3 trotzdem 300: Die Punkte
-         * 120 bis 299 lagen nirgends, und bei einem abgeschlossenen Einsatz
-         * loeschte die Uhr sie. Deshalb merkt sie sich Anfang und Groesse
-         * des gesendeten Stuecks bis zur Quittung und wiederholt es
-         * identisch. Danach waechst es wieder. */
+         * abgelegt haben. Wuechse das Stueck bis zum naechsten Versuch auf
+         * `0:300`, saehe der Server dieselbe Stelle mit anderem Inhalt und
+         * legte nichts ab. Deshalb merkt sie sich Anfang und Groesse des
+         * gesendeten Stuecks bis zur Quittung und wiederholt es identisch.
+         * Danach waechst es wieder. */
         var stk = Storage.getValue(ABLAGE_STUECK + ref);
         if (stk instanceof Lang.Dictionary) {
             var sn = stk["n"];
@@ -557,14 +552,13 @@ module Uploader {
          * Anfrage ohne Huelle quittierte der Server, und die Uhr raeumte
          * Punkte, die nie angekommen sind. Ohne Punkte faellt `track` weg --
          * der Server antwortet dann mit seiner eigenen Marke (Vertrag 3.1). */
-        /* NUR FASSUNG 2 (seit Uhr 6.0.0, KA-22): Seit Web 26.0.0 weist der
-         * Eingang Geraetehuellen der Fassung 1 mit 400 ab. Bis Uhr 5.1.0
-         * stand hier ein Zweig, der ohne `huelle: 2` Fassung 1 verschloss;
-         * er haette jetzt jedes Paket an eine Abweisung geschickt und es
-         * nach der Frist geraeumt. Ohne Fassung 2 geht nichts hinaus, die
-         * Daten bleiben gepuffert, und die Sync-Seite sagt "Neu koppeln"
+        /* NUR FASSUNG 2: Der Eingang weist Geraetehuellen der Fassung 1
+         * mit 400 ab. Ein Zweig, der ohne `huelle: 2` Fassung 1
+         * verschloesse, schickte jedes Paket an eine Abweisung und raeumte
+         * es nach der Frist. Ohne Fassung 2 geht nichts hinaus, die Daten
+         * bleiben gepuffert, und die Sync-Seite sagt "Neu koppeln"
          * (herkunftFehlt()). Huelle.mc bleibt als Baustein von Huelle2. */
-        if (herkunftFehlt() != null || !fassung2()) {   // zweiter Riegel (KG-10)
+        if (herkunftFehlt() != null || !fassung2()) {   // zweiter Riegel
             _busy = false;
             return;
         }
@@ -576,7 +570,7 @@ module Uploader {
             return;
         }
 
-        // Dienstkennung (JSON-Vertrag 1.3). Sie stammt aus DEM PAKET, nicht aus
+        // Dienstkennung (JSON-Vertrag 2.1). Sie stammt aus DEM PAKET, nicht aus
         // Model.dayRef: Ein Einsatz aus einem laengst beendeten Dienst kann noch
         // in der Warteschlange liegen, waehrend bereits der naechste laeuft —
         // mit der aktuellen Kennung landete er an dessen Diensttag.
@@ -635,22 +629,18 @@ module Uploader {
             opts, cb.method(:onResponse));
     }
 
-    /* FEHLT DER HERKUNFTSNACHWEIS? (seit KG-10, E-KA-80, -86, E-KG-40)
+    /* FEHLT DER HERKUNFTSNACHWEIS?
      *
      * null = nein. :paar = die Uhr hat kein gueltiges Geraetepaar mehr
      * (Speicher verloren oder verdorben) ODER der Server hat bei der
      * Kopplung nie `huelle: 2` gesagt -- neu koppeln hilft. :selbsttest =
-     * das Paar ist da, aber der Selbsttest der Fassung 2 ist gescheitert --
-     * neu koppeln hilft nicht. In allen Faellen sendet die Uhr NICHT; bis
-     * Uhr 5.0.0 fiel sie auf Fassung 1 zurueck, also auf Daten ohne
-     * Herkunftsnachweis.
+     * das Paar ist da, aber der Selbsttest der Fassung 2 ist gescheitert
+     * -- neu koppeln hilft nicht. In allen Faellen sendet die Uhr NICHT.
      *
-     * OHNE MERKER (seit Uhr 6.0.0, KA-22): Bis Uhr 5.1.0 war eine Uhr, deren
-     * Kopplung nie `huelle: 2` gehoert hatte, hier nicht betroffen und
-     * sendete Fassung 1 (E-KG-34, -41). Die nimmt der Server seit Web 26.0.0
-     * nicht mehr an; eine solche Kopplung ist nur noch durch Neukoppeln zu
-     * retten, also gilt sie als :paar. Gefragt wird nur bei bestehender
-     * Kopplung (die Aufrufer pruefen hasCredentials()). */
+     * OHNE MERKER: Die nimmt der Server nicht an; eine solche
+     * Kopplung ist nur durch Neukoppeln zu retten, also gilt sie als
+     * :paar. Gefragt wird nur bei bestehender Kopplung (die Aufrufer
+     * pruefen hasCredentials()). */
     function herkunftFehlt() as Lang.Symbol or Null {
         if (!true.equals(Storage.getValue(Pair.ABLAGE_HUELLE2))) { return :paar; }
         if (Huelle2._abgelegt() == null) { return :paar; }
@@ -658,23 +648,22 @@ module Uploader {
         return null;
     }
 
-    /* SENDET DIESE UHR FASSUNG 2? (seit Uhr 5.0.0, KG-03b, Vertrag 1a.7, 3.4)
+    /* SENDET DIESE UHR FASSUNG 2? (Vertrag 1a.7, 3.4)
      *
-     * Nur wenn der Server bei der Kopplung `huelle: 2` gesagt hat, die Uhr
-     * ihr Geraetepaar hat UND der Selbsttest der Fassung 2 bestanden ist.
-     * Sonst sendet die Uhr gar nicht (herkunftFehlt(), KG-10) -- seit
-     * Uhr 6.0.0 auch ohne den Merker: Eine andere Fassung gibt es nicht
-     * mehr (KA-22; bis Uhr 5.1.0 ohne Merker Fassung 1). */
+     * Nur wenn der Server bei der Kopplung `huelle: 2` gesagt hat,
+     * die Uhr ihr Geraetepaar hat UND der Selbsttest der Fassung 2
+     * bestanden ist. Sonst sendet die Uhr gar nicht (herkunftFehlt())
+     * -- auch ohne den Merker: Eine andere Fassung gibt es nicht. */
     function fassung2() as Lang.Boolean {
         return Pair.huelle2Gewuenscht() && true.equals(Huelle2._geprueft);
     }
 
-    /* Fassung 2 in den Rumpf: Spurstueck mit Merker SCHLUSS am letzten Stueck
-     * einer abgeschlossenen Aufzeichnung, sonst das leere Schlussstueck; die
-     * Einsatzhuelle mit Zaehler. SCHLUSS steht nur, wenn dieses Stueck ALLE
-     * offenen Punkte traegt -- ein Einsatz, der in mehreren Stuecken
-     * nachkommt, bekommt es am letzten. Ein wiederholtes Stueck (F-KA-07)
-     * hat dieselbe Groesse und damit denselben Merker. */
+    /* Fassung 2 in den Rumpf: Spurstueck mit Merker SCHLUSS am letzten
+     * Stueck einer abgeschlossenen Aufzeichnung, sonst das leere
+     * Schlussstueck; die Einsatzhuelle mit Zaehler. SCHLUSS steht nur, wenn
+     * dieses Stueck ALLE offenen Punkte traegt -- ein Einsatz, der in
+     * mehreren Stuecken nachkommt, bekommt es am letzten. Ein wiederholtes
+     * Stueck hat dieselbe Groesse und damit denselben Merker. */
     function _verschliessen2(body as Lang.Dictionary, d as Lang.Dictionary, ref as Lang.String,
                              seqFrom as Lang.Number, flat as Lang.Array, offenGesamt as Lang.Number,
                              istEinsatz as Lang.Boolean) as Void {
@@ -692,10 +681,10 @@ module Uploader {
             body["track"] = Huelle2.schlussstueck(art, ref, seqFrom, ts);
         }
         if (istEinsatz) {
-            /* Das z kommt aus dem Paket (KG-09). Zaehlt einsatz() hier neu
-             * -- ein Paket aus Uhr 5.0.0 ohne z oder ein Haken, der nicht
-             * zaehlen konnte --, wird das Paket mit seinem z abgelegt, damit
-             * jede Wiederholung dasselbe z traegt. */
+            /* Das z kommt aus dem Paket. Zaehlt einsatz() hier neu -- ein
+             * Paket aus Uhr 5.0.0 ohne z oder ein Haken, der nicht zaehlen
+             * konnte --, wird das Paket mit seinem z abgelegt, damit jede
+             * Wiederholung dasselbe z traegt. */
             var e = Huelle2.einsatz(ref, d, abgeschlossen);
             body["ort_huelle"] = e[0];
             if (e[1] == true) { Model.save(); }
@@ -772,12 +761,12 @@ module Uploader {
             gesperrt = null;
             _nichtVor = null;
             abmeldungVergessen();
-            /* HOECHSTENS, WAS GESENDET WURDE (F-KA-18). Die Uhr loescht,
-             * was quittiert ist. Bis Uhr 4.3.3 nahm sie `next_seq`
-             * ungeprueft -- eine Antwort mit einer zu grossen Zahl, etwa
-             * von einer falschen Serveradresse in den Einstellungen, liess
-             * sie Punkte loeschen, die nie angekommen waren. Eine Antwort
-             * ohne Zahl quittiert nichts. */
+            /* HOECHSTENS, WAS GESENDET WURDE. Die Uhr loescht, was
+             * quittiert ist. `next_seq` ungeprueft zu nehmen hiesse:
+             * Eine Antwort mit einer zu grossen Zahl, etwa von einer
+             * falschen Serveradresse in den Einstellungen, liesse die
+             * Uhr Punkte loeschen, die nie angekommen sind. Eine
+             * Antwort ohne Zahl quittiert nichts. */
             var roh = data["next_seq"];
             if (!(roh instanceof Lang.Number)) {
                 lastError = "Antwort ungültig";
@@ -874,17 +863,17 @@ module Uploader {
         }
     }
 
-    /* IST DAS EINE ABWEISUNG NACH VERTRAG? (seit Uhr 4.5.1, KG-06)
+    /* IST DAS EINE ABWEISUNG NACH VERTRAG?
      *
      * 401 und 403 schickt auch ein Zwischenstueck -- die Anmeldeseite eines
-     * WLANs, ein Proxy --, und zwar ohne den Rumpf des Servers. Bis Uhr
-     * 4.5.0 hielt die Uhr jede solche Zahl fuer eine Abmeldung, hielt an und
-     * begann die 30-Tage-Frist. Endgueltig ist jetzt nur, was das Feld
-     * `error` des Vertrags traegt: 401 `auth`, 403 `device_disabled` oder
-     * `konto` (JSON-Vertrag 5, E-KA-26). Dieselbe Zahl ohne Feld ist eine
-     * Stoerung: spaeter unveraendert erneut. Im Simulator reicht Connect IQ
-     * den Rumpf beider Codes durch (Rundlauf, 11.11.2026); auf einer echten
-     * Uhr ist es nicht gemessen. */
+     * WLANs, ein Proxy --, und zwar ohne den Rumpf des Servers. Nicht jede
+     * solche Zahl ist eine Abmeldung, die die Uhr anhaelt und die
+     * 30-Tage-Frist beginnt. Endgueltig ist nur, was das Feld `error` des
+     * Vertrags traegt: 401 `auth`, 403 `device_disabled` oder `konto`
+     * (JSON-Vertrag 5). Dieselbe Zahl ohne Feld ist eine Stoerung: spaeter
+     * unveraendert erneut. Im Simulator reicht Connect IQ den Rumpf beider
+     * Codes durch (Rundlauf, 11.11.2026); auf einer echten Uhr ist es nicht
+     * gemessen. */
     function vertragsAbweisung(code as Lang.Number, data as Lang.Object or Null) as Lang.Boolean {
         if (!(data instanceof Lang.Dictionary)) { return false; }
         var e = data["error"];

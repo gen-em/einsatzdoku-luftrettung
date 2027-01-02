@@ -225,16 +225,16 @@ if ($row && $_SERVER['REQUEST_METHOD'] === 'POST') {
              * anders drin ist. */
             $pdo->prepare('UPDATE users SET session_epoch = session_epoch + 1 WHERE id = ?')
                 ->execute([(int)$row['user_id']]);
-            /* DIE GEMERKTEN GERAETE GEHEN MIT —
-             * derselbe Anlass wie der Zaehler darueber, und in derselben
-             * Transaktion: Scheitert das Loeschen, ist auch das Passwort
-             * nicht gesetzt, und „Speichern fehlgeschlagen" stimmt. Hinter
-             * der Transaktion hiesse ein Fehler hier: Passwort neu, Meldung
-             * falsch, und der gemerkte Browser des Fremden gilt weiter.
-             * `db_transaktion()` haengt sich an die laufende an, und
-             * `protokoll()` faengt seine eigenen Fehler — ausser einem, der
-             * die Transaktion mitnimmt (Deadlock): den wirft es weiter, und
-             * das Passwort bleibt ungesetzt (Nr. 354). */
+            /* DIE GEMERKTEN GERAETE GEHEN MIT — derselbe Anlass wie der
+             * Zaehler darueber, und in derselben Transaktion: Scheitert das
+             * Loeschen, ist auch das Passwort nicht gesetzt, und „Speichern
+             * fehlgeschlagen" stimmt. Hinter der Transaktion hiesse ein
+             * Fehler hier: Passwort neu, Meldung falsch, und der gemerkte
+             * Browser des Fremden gilt weiter. `db_transaktion()` haengt
+             * sich an die laufende an, und `protokoll()` faengt seine
+             * eigenen Fehler — ausser einem, der die Transaktion mitnimmt
+             * (Deadlock): den wirft es weiter, und das Passwort bleibt
+             * ungesetzt . */
             zweitfaktor_geraete_vergessen((int)$row['user_id'], 'passwort_reset');
             });
             $done = true;
@@ -399,13 +399,13 @@ ui_seite_start([
                genau hier, weil der Schluessel genau hier zum EINZIGEN Mal
                sichtbar ist.
 
-               KEIN FORMULAR, KEIN NETZ (seit Web 24.11.0, KA-02, F-KA-01).
-               Bis dahin stand hier ein Formular, das den Schluessel per POST
-               an `notfallblatt.php` schickte. Jetzt oeffnet der Knopf das
-               leere Blatt in einem neuen Fenster, und
-               `assets/blatt-uebergabe.js` reicht ihm Code und Adresse von
-               Fenster zu Fenster. Die Adresse ist kein Geheimnis; ohne
-               Sitzung kennt das Blatt sie sonst nicht.
+               KEIN FORMULAR, KEIN NETZ. Ein Formular, das den Schluessel
+               per POST an `notfallblatt.php` schickt, braechte ihn auf
+               den Server. Deshalb oeffnet der Knopf das leere Blatt in
+               einem neuen Fenster, und `assets/blatt-uebergabe.js`
+               reicht ihm Code und Adresse von Fenster zu Fenster. Die
+               Adresse ist kein Geheimnis; ohne Sitzung kennt das Blatt
+               sie sonst nicht.
 
                EIN NEUES FENSTER, damit die Seite mit dem gesetzten Passwort
                stehen bleibt. Wer das Blatt im selben Fenster oeffnete und
@@ -489,13 +489,13 @@ ui_seite_start([
          Mindestlaenge nur als HTML-Attribut und im Skript zu fuehren. */ ?>
 <script src="<?= asset('assets/pwquality.js') ?>"></script>
 <?php /* Der Druckknopf des Notfallblatts reicht den Schluessel von Fenster zu
-         Fenster, nicht ueber das Netz (KA-02). */ ?>
+         Fenster, nicht ueber das Netz. */ ?>
 <script src="<?= asset('assets/blatt-uebergabe.js') ?>"></script>
 <script<?= kopf_nonce_attr() ?>>
 const ERSTVERGABE = <?= $erstvergabe ? 'true' : 'false' ?>;
 const WRAP_RC = <?= json_js($erstvergabe ? null : $row['pat_wrap_rc']) ?>;
-// Zielwert der Rundenzahl (M2-01). Diese Seite baut die Ableitung immer neu
-// auf und nimmt deshalb nie einen Altwert.
+// Zielwert der Rundenzahl. Diese Seite baut die Ableitung immer neu auf und
+// nimmt deshalb nie einen Altwert.
 const KDF_ITER_ZIEL = <?= json_js(KDF_ITER_ZIEL) ?>;
 <?php /* ---- Der Server-Anteil ----------------------------------------------
  *
@@ -534,18 +534,19 @@ const ANTEIL_STAND   = <?= json_js($pwStand) ?>;
 const state = document.getElementById('state');
 const form  = document.getElementById('pwform');
 
-// Reste einer frueheren Sitzung in diesem Browser entfernen: Ein alter
-// Inhaltsschluessel im sessionStorage wuerde nach der Anmeldung faelschlich
-// wiederverwendet und die Entschluesselung scheitern lassen.
+// Reste einer alten Sitzung in diesem Browser entfernen: Ein alter
+// Inhaltsschluessel im sessionStorage wuerde nach der Anmeldung
+// faelschlich wiederverwendet und die Entschluesselung scheitern
+// lassen.
 EdCrypto.clearSession();
 
-/* Passwortguete: Anzeige waehrend der Eingabe, Pruefung beim Absenden (M2-02).
+/* Passwortguete: Anzeige waehrend der Eingabe, Pruefung beim Absenden.
  *
- * Die Laengenpruefung stand bisher zweimal da — als HTML-Attribut minlength
- * und als Vergleich im Skript. Das Attribut haelt niemanden auf, der die
- * Entwicklerwerkzeuge oeffnet, und der Vergleich sagte nur "zu kurz". Beides
- * ersetzt jetzt EdPwQuality: dieselbe Regel wie an jeder anderen Stelle, mit
- * einer Begruendung statt einer Zahl.
+ * Die Laengenpruefung steht an einer Stelle, nicht als HTML-Attribut
+ * minlength und noch einmal im Skript. Das Attribut haelt niemanden auf,
+ * der die Entwicklerwerkzeuge oeffnet, und der Vergleich sagte nur "zu
+ * kurz". Beides leistet EdPwQuality: dieselbe Regel wie an jeder anderen
+ * Stelle, mit einer Begruendung statt einer Zahl.
  *
  * Die Anzeige haengt an pw1; die Wiederholung braucht keine — sie soll gleich
  * sein, nicht gut. */
@@ -579,8 +580,8 @@ if (ERSTVERGABE) {
     try {
       state.textContent = 'Schlüssel werden erzeugt …';
       const salt = EdCrypto.randomHex(16);
-      // Neues Konto: immer der Zielwert (M2-01). Es gibt keinen Altbestand,
-      // der beruecksichtigt werden muesste.
+      // Neues Konto: immer der Zielwert. Es gibt keinen Altbestand, der
+      // beruecksichtigt werden muesste.
       const k    = await EdCrypto.deriveKeys(pw1, salt, KDF_ITER_ZIEL);
       const dk   = await EdCrypto.datenschluesselZu(k.haelfteHex, ANTEIL_KENNUNG,
                                                     KONTO_ANTEILE);
@@ -593,8 +594,8 @@ if (ERSTVERGABE) {
       document.getElementById('new_token').value = k.authToken;
       document.getElementById('wrap_pw').value   =
         await EdCrypto.huelleBauen(dk, ck, ANTEIL_KENNUNG);
-      /* DIE WIEDERHERSTELLUNGS-HUELLE BEKOMMT KEINEN ANTEIL (E-S10-04) — hier
-       * steht deshalb `encrypt()` und nicht `huelleBauen()`. Sie ist der
+      /* DIE WIEDERHERSTELLUNGS-HUELLE BEKOMMT KEINEN ANTEIL — hier steht
+       * deshalb `encrypt()` und nicht `huelleBauen()`. Sie ist der
        * Rueckweg fuer den Fall, dass der Anteil verloren ist; haengte sie
        * selbst daran, gaebe es keinen. */
       document.getElementById('wrap_rc').value   = await EdInhalt.huelleSchreiben(rk, ck, 'rc', null);
@@ -613,9 +614,9 @@ if (ERSTVERGABE) {
       document.getElementById('rccode').textContent = rc;
       document.getElementById('rcbox').hidden = false;
       /* Derselbe Wert an den Druckknopf — er bleibt in diesem Tab und geht
-         von hier nur von Fenster zu Fenster (KA-02). */
+         von hier nur von Fenster zu Fenster. */
       document.getElementById('rcdruck').dataset.blattCode = rc;
-      /* AUF DAS <span> ZIELEN, nicht auf den Knopf (O10). ui_knopf() legt
+      /* AUF DAS <span> ZIELEN, nicht auf den Knopf. ui_knopf() legt
          den Text in ein <span> und stellt ihm ggf. ein Symbol voran;
          `textContent` am Knopf selbst wuerde beides ersetzen — der Text
          staende dann da, das Symbol waere fort. */
@@ -629,7 +630,7 @@ if (ERSTVERGABE) {
 
 /* ---- Reset: Inhaltsschluessel umpacken -------------------------------- */
 } else {
-  /* SOFORTPRUEFUNG DER EINGABE (M2-06).
+  /* SOFORTPRUEFUNG DER EINGABE.
    *
    * Sie meldet, WAS an der Eingabe nicht stimmt — ein Zeichen, das es im
    * Alphabet nicht gibt, oder eine unvollstaendige Laenge. Ohne sie lautet
@@ -678,10 +679,10 @@ if (ERSTVERGABE) {
       try {
         ck = await EdInhalt.huelleOeffnen(rk, WRAP_RC, 'rc');   // Inhaltsschluessel entpacken, beide Fassungen
       } catch (e) {
-        /* Ab hier ist der Schluessel FORMAL in Ordnung — Laenge und Alphabet
-         * stimmen. Dass er trotzdem nicht passt, heisst also: falscher
-         * Zettel oder falsches Konto, kein Tippfehler. Genau das sagt die
-         * Meldung jetzt auch (M2-06). */
+        /* Ab hier ist der Schluessel FORMAL in Ordnung — Laenge und
+         * Alphabet stimmen. Dass er trotzdem nicht passt, heisst also:
+         * falscher Zettel oder falsches Konto, kein Tippfehler. Genau
+         * das sagt die Meldung auch. */
         state.textContent = 'Der Schlüssel ist formal korrekt, passt aber nicht zu '
                           + 'diesem Konto. Kein Tippfehler — vermutlich der Schlüssel '
                           + 'eines anderen Kontos oder aus einer früheren Einrichtung.';
@@ -690,9 +691,9 @@ if (ERSTVERGABE) {
 
       state.textContent = 'Neues Passwort wird eingerichtet …';
       const salt = EdCrypto.randomHex(16);
-      // Zuruecksetzen baut die Ableitung vollstaendig neu auf — also gleich
-      // mit dem Zielwert (M2-01) und, seit S10, mit dem AKTUELLEN
-      // Server-Anteil (E-S10-08).
+      // Zuruecksetzen baut die Ableitung vollstaendig neu auf —
+      // also gleich mit dem Zielwert und mit dem AKTUELLEN
+      // Server-Anteil.
       const k    = await EdCrypto.deriveKeys(pw1, salt, KDF_ITER_ZIEL);
       const dk   = await EdCrypto.datenschluesselZu(k.haelfteHex, ANTEIL_KENNUNG,
                                                     KONTO_ANTEILE);

@@ -39,7 +39,7 @@ if ($tag['base_name']    !== null && $tag['base_name']    !== '') { $wer[] = (st
 
 ui_seite_start(['titel' => 'Diensttag löschen']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#loeschen-und-papierkorb', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
 
   <?php ui_titelzeile([
       'titel'   => 'Diensttag löschen?',
@@ -75,14 +75,14 @@ ui_seite_start(['titel' => 'Diensttag löschen']);
               /* Null in Rot waere falsch — nichts zu loeschen ist keine
                  Warnung. Rot bekommt, was tatsaechlich verlorengeht. */
               'plaketten' => ui_plakette(zahl_text($zahl),
-                                         ['ton' => $zahl > 0 ? 'rot' : 'neutral']),
+                                         ['ton' => $zahl > 0 ? 'rot' : 'neutral', 'schlicht' => true]),
           ]);
       }
       ui_zeile([
           'text'  => 'Diensttag-Angaben',
           'klein' => 'Rettungsmittel, Besatzung, Notizen',
           'plaketten' => $scope['meta']
-              ? ui_plakette('vorhanden', ['ton' => 'rot'])
+              ? ui_plakette('vorhanden', ['ton' => 'rot', 'schlicht' => true])
               : ui_plakette('keine', ['ton' => 'neutral']),
       ]);
     ?>

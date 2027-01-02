@@ -21,10 +21,10 @@ require_once __DIR__ . '/format_lib.php';         // groesse_text(), datum_zeit_
  *
  * DIE SEITE IST EINSPALTIG AUF LESEBREITE, auch am Schreibtisch.
  *
- * JEDE KARTE IST KLAPPKARTE (Konzept OF, OF-06, E-OF-22): zugeklappt Titel,
- * Stand in einer Zeile und Plakette, aufgeklappt das Formular mit seinem
- * Speicherknopf. Neun Karten untereinander las man vorher nur, indem man
- * die Felder las; der Stand je Karte steht in `bs_stand_…()` unten.
+ * JEDE KARTE IST KLAPPKARTE: zugeklappt Titel, Stand in einer Zeile und
+ * Plakette, aufgeklappt das Formular mit seinem Speicherknopf. Neun
+ * Karten untereinander las man vorher nur, indem man die Felder las; der
+ * Stand je Karte steht in `bs_stand_…()` unten.
  *
  * Es sind neun Karten. EINSPALTIG BLEIBT SIE TROTZDEM, bis jemand das
  * Gegenteil mit
@@ -160,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'speic
      * Frage im Ruecken. */
     if ($error === null) {
         $roh = str_replace(',', '.', trim(post_text('db_gb')));
-        /* BLEIBT BYTE-DIVISION (Z22): keine Anzeige, sondern ein
+        /* BLEIBT BYTE-DIVISION: keine Anzeige, sondern ein
          * Vergleichswert — er geht unten in `abs((float)$roh - $istGb)`
          * und wird nie ausgegeben. */
         $istGb = speicher_db_kontingent_bytes() / (1024 * 1024 * 1024);
@@ -193,8 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'speic
  * ZWEI EINSTELLUNGEN, ZWEI GESCHICHTEN. `csp_scharf` ist der Schritt von
  * „melden" auf „blockieren" — er gehoert ans Ende einer Report-Only-Phase und
  * nicht an ihren Anfang. `hsts_tage` ist die Dauer, fuer die ein Browser sich
- * merkt, dass diese Domain nur ueber HTTPS zu haben ist; sie stand bis Web
- * 20.6.0 fest in der `.htaccess` auf einem Jahr.
+ * merkt, dass diese Domain nur ueber HTTPS zu haben ist.
  */
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'kopfzeilen') {
     csrf_check();
@@ -465,10 +464,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'konte
         }
     }
 
-    /* DIE DEMO-ANMELDUNG STEHT NICHT MEHR HIER (seit Web 24.6, E-OF-46):
-     * Ihr Schalter ist in der Karte „Demo-Konto" unter Installation. Stuende
-     * sie noch in `$neu`, schaltete jedes Speichern dieser Karte sie ab — das
-     * Formular schickt das Feld nicht mehr. Die Rueckfrage darunter bleibt. */
+    /* DIE DEMO-ANMELDUNG STEHT NICHT HIER: Ihr Schalter ist in der Karte
+     * „Demo-Konto" unter Installation. Stuende sie noch in `$neu`, schaltete
+     * jedes Speichern dieser Karte sie ab — das Formular schickt das Feld
+     * nicht. Die Rueckfrage darunter bleibt. */
 
     /* Die Protokollfrist steht nicht hier: Sie hat eine eigene Karte,
      * zusammen mit dem Archiv — und wird protokolliert. */
@@ -541,9 +540,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'konte
  */
 if ($_SERVER['REQUEST_METHOD'] === 'POST'
     && str_starts_with(post_text('action'), 'schluessel_')) {
-    /* EIN FRISCHER CODE VOR JEDEM GRIFF — ein
-     * Aufruf fuer alle zehn (seit SR-03 mit den drei des Serverschluessels),
-     * vor dem Token wie ein Rollentor. Ein
+    /* EIN FRISCHER CODE VOR JEDEM GRIFF — ein Aufruf fuer alle zehn (mit den
+     * drei des Serverschluessels), vor dem Token wie ein Rollentor. Ein
      * gemerkter, unbeaufsichtigter Rechner soll fuer einen Schluesselwechsel
      * nicht reichen. */
     zweitfaktor_frisch_verlangen('schluessel');
@@ -751,8 +749,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  * die Umleitung springt dorthin, und oben saehe sie niemand. */
 $bsFlash = flash_holen();
 /* DIE MELDUNG DER BACKUP-ZIELE gehoert ihrer Karte aus
- * `sicherungsziele_teile.php` (OF-06, E-OF-45) — sie traegt Daten
- * (Pruefschritte, verworfene Eingabe), die nur die Karte liest. */
+ * `sicherungsziele_teile.php` — sie traegt Daten (Pruefschritte,
+ * verworfene Eingabe), die nur die Karte liest. */
 require_once __DIR__ . '/sicherungsziele_teile.php';
 $zielMeldung = null;
 if ($bsFlash !== null && $bsFlash['ort'] === SZ_KARTE_ID) { $zielMeldung = $bsFlash; $bsFlash = null; }
@@ -803,7 +801,7 @@ function speicher_balken(array $teile, int $bezug, array $schwellen): string
 
     $h = '<div class="speicher-balken">';
     foreach ($teile as $t) {
-        /* BLEIBT HANDRECHNUNG (Z23): Das ist eine CSS-LAENGE, kein
+        /* BLEIBT HANDRECHNUNG: Das ist eine CSS-LAENGE, kein
          * Prozenttext. Sie rundet bewusst gar nicht — `data-breite` traegt
          * unten drei Nachkommastellen, `prozent_wert()` gaebe eine ganze
          * Zahl und liesse den Balken sichtbar springen. */
@@ -817,7 +815,7 @@ function speicher_balken(array $teile, int $bezug, array $schwellen): string
      * Balken, und der Balken ist ein Flex-Behälter. */
     if ($bezug > 0 && $schwellen) {
         $erste  = (int)min($schwellen);
-        /* BLEIBT HANDRECHNUNG (Z23): CSS-Laenge wie oben — die
+        /* BLEIBT HANDRECHNUNG: CSS-Laenge wie oben — die
          * Differenz `$erste - $bisher` wird ungerundet zur Breite der
          * Luecke vor dem Schwellenstrich. */
         $bisher = $nenner > 0 ? $summe * 100 / $nenner : 0;
@@ -844,7 +842,7 @@ function speicher_balken(array $teile, int $bezug, array $schwellen): string
     return $h . '</div>';
 }
 
-/* ---- DER STAND JEDER KARTE (Konzept OF, OF-06, E-OF-22) -------------------
+/* ---- DER STAND JEDER KARTE -------------------
  *
  * Zugeklappt zeigt jede Karte in EINER Zeile, was eingestellt ist. WARUM
  * EINE FUNKTION JE KARTE UND KEIN FESTER TEXT: Der Stand liest dieselben
@@ -951,9 +949,9 @@ $kartenOffen = static function (string $id) use ($bsFlash, $bsOffenOrt): bool {
 ui_seite_start(['titel' => 'Servereinstellungen']);
 ?>
 
-<?php /* KEINE LESESPALTE MEHR (Konzept OF, E-OF-31): Die Abschnitte reichen
-         wie auf jeder Einstellungsseite bis an den Rand; begrenzt sind die
-         Felder (style.css, „Eine rechte Kante"). Einspaltig bleibt sie aus
+<?php /* KEINE LESESPALTE: Die Abschnitte reichen wie auf jeder
+         Einstellungsseite bis an den Rand; begrenzt sind die Felder
+         (style.css, „Eine rechte Kante"). Einspaltig bleibt sie aus
          dem Grund im Kopf dieser Datei. */ ?>
 <?php ui_geruest_start(['aktiv' => 'einstellungen', 'leiste' => 'einstellungen',
                         'menue' => 'betrieb_server']); ?>
@@ -1072,9 +1070,9 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
        Blatt. */ ?>
   <?php
     /* FUENF TOENE, UND „ok" IST KEINER DAVON. Das Stylesheet kennt
-     * `.plakette-gruen`, `-blau`, `-neutral`, `-orange` und `-rot` (gruen
-     * seit Schritt 26). Ein `'ton' => 'ok'` ergibt eine Klasse ohne Regel, also
-     * eine ungestaltete Plakette, und zwar ohne jede Fehlermeldung. Zwei
+     * `.plakette-gruen`, `-blau`, `-neutral`, `-orange` und `-rot`. Ein
+     * `'ton' => 'ok'` ergibt eine Klasse ohne Regel, also eine
+     * ungestaltete Plakette, und zwar ohne jede Fehlermeldung. Zwei
      * Stellen im Bestand tun das schon. */
     $skTon = ['bereit' => 'gruen', 'rotation' => 'gruen', 'fehlt' => 'rot',
               'abweichend' => 'rot'][$skZustand['stand']] ?? 'neutral';
@@ -1246,7 +1244,7 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
                                             . fmt_local(gmdate('Y-m-d H:i:s', $swWartet))
                                        : (sw_gezaehlt($swZ) ? 'noch ' . (int)$swRest . ' von ' . $swGesamt
                                                                 : 'wird gezählt'))),
-                ['ton' => 'blau']),
+                ['ton' => $swPhase === 'fertig' ? 'gruen' : 'blau']),
           ]);
           $swErfuellt = (int)$swB['inventar'] + (int)$swB['komplett'] + (int)$swB['blatt'];
           ui_zeile([
@@ -1397,10 +1395,10 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
 
     <?php /* ---- Nachtragen vom Blatt -------------------------- */ ?>
     <?php if ($skZustand['stand'] === 'abweichend' || $anZustand['stand'] === 'abweichend'): ?>
-      <?php /* EINE LINIE FÜR DEN GANZEN ABSCHNITT (Nr. 356, E-BR5-17): Bei
-               „beide abweichend" stehen zwei Formulare darin, und die gehören
-               zusammen. Bis Web 23.7.0 klebte die Überschrift ohne Abstand am
-               Knopffuß darüber. */ ?>
+      <?php /* EINE LINIE FÜR DEN GANZEN ABSCHNITT: Bei „beide abweichend"
+               stehen zwei Formulare darin, und die gehören zusammen. Ohne
+               ihn klebte die Überschrift ohne Abstand am Knopffuß darüber.
+               */ ?>
       <div class="listen-form">
       <h3 class="listen-form-titel">Nachtragen vom Blatt</h3>
       <?php foreach ([
@@ -1440,8 +1438,8 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
 
     <?php /* ---- Neuanfang (Zustand „Neuanfang") ---------------- */ ?>
     <?php if ($anZustand['stand'] === 'abweichend'): ?>
-      <?php /* DERSELBE AUFBAU WIE „Serverschlüssel wechseln" (Nr. 356): das
-               Formular außen mit `.listen-form`, Überschrift und Fuß darin. */ ?>
+      <?php /* DERSELBE AUFBAU WIE „Serverschlüssel wechseln": das Formular
+               außen mit `.listen-form`, Überschrift und Fuß darin. */ ?>
       <form method="post" action="betrieb_server.php" class="listen-form"
             data-confirm="Einen NEUEN Server-Anteil erzeugen? Jede NutzerIn mit umgestellter Hülle muss danach ihr Passwort über den Wiederherstellungsschlüssel neu setzen. Die Daten selbst bleiben unversehrt. Dieser Schritt lässt sich nicht zurücknehmen — der bisherige Wert ist danach gegenstandslos."
             data-confirm-ok="Neu erzeugen" data-confirm-tone="gefahr">
@@ -1460,11 +1458,10 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
     <?php endif; ?>
   <?php ui_karte_ende(true); ?>
 
-  <?php /* DER MESSZEITPUNKT STEHT NICHT MEHR NEBEN DEM TITEL (bis Web 24.6
-           als `zahl`): Zugeklappt trägt der Kopf den Stand, und zwei
-           gedämpfte Angaben nebeneinander liest niemand auseinander. Er
-           steht jetzt an der Überschrift „Installation gesamt", der einzigen,
-           die aus der Messung kommt.
+  <?php /* DER MESSZEITPUNKT STEHT NICHT NEBEN DEM TITEL: Zugeklappt trägt
+           der Kopf den Stand, und zwei gedämpfte Angaben nebeneinander
+           liest niemand auseinander. Er steht an der Überschrift
+           „Installation gesamt", der einzigen, die aus der Messung kommt.
 
            EINE ABLAGE, IN DIE NICHT GESCHRIEBEN WERDEN KANN, IST ROT, nicht
            ein Prozentsatz (Design.md 9.23: es arbeitet nicht) — sonst stuende
@@ -1522,7 +1519,7 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
     <form method="post" action="betrieb_server.php">
       <?= csrf_field() ?><input type="hidden" name="action" value="speicher">
       <div class="fld-reihe">
-        <?php /* DIE DREI FORMULARWERTE BLEIBEN BYTE-DIVISION (Z22) — und
+        <?php /* DIE DREI FORMULARWERTE BLEIBEN BYTE-DIVISION — und
                  zwar mit PUNKT als Dezimaltrenner. Derselbe POST-Zweig oben liest
                  sie mit `is_numeric()` und `(float)` wieder ein (Zeilen 54/55,
                  97/103, 121/132); `groesse_text()` schriebe „2,00 GB", und das
@@ -1751,9 +1748,8 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
         foreach (ZF_GERAET_TAGE_WAHL as $t) { $zfWahl[(string)$t] = $zfTageText($t); }
         $zfTageU = zweitfaktor_geraet_tage('user');
         $zfTageV = zweitfaktor_geraet_tage('verwaltung'); ?>
-  <?php /* DIE PLAKETTE WERTET, DER STAND ZÄHLT: Bis Web 24.6 stand beides
-           („Gerät merken 30 Tage / 7 Tage") in der Plakette. Orange nur, wenn
-           die Tabelle fehlt — dann fragt die Anmeldung jedes Mal, und die
+  <?php /* DIE PLAKETTE WERTET, DER STAND ZÄHLT: Orange nur, wenn die
+           Tabelle fehlt — dann fragt die Anmeldung jedes Mal, und die
            Meldung dazu steht sonst in einer zugeklappten Karte. */
     ui_karte_start(['titel' => 'Anmeldung', 'id' => 'k-anmeldung', 'zu' => true,
       'offen' => $kartenOffen('k-anmeldung'),
@@ -1762,7 +1758,7 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
           ? ui_plakette('update.php fehlt', ['ton' => 'orange'])
           : ($zfTageU === 0 && $zfTageV === 0
               ? ui_plakette('Gerät merken aus', ['ton' => 'neutral'])
-              : ui_plakette('Gerät merken an', ['ton' => 'blau']))]); ?>
+              : ui_plakette('Gerät merken an', ['ton' => 'gruen']))]); ?>
   <?= $kartenMeldung('k-anmeldung') ?>
     <p class="feld-hinweis">Ein gemerkter Browser fragt so lange keinen Code
        aus der App; kürzer stellen wirkt sofort, „aus" meldet alle Geräte ab.</p>
@@ -1793,7 +1789,7 @@ ui_seite_start(['titel' => 'Servereinstellungen']);
            Verwaltung → Protokoll; hier steht, wie lange es liegt. */
         require_once __DIR__ . '/protokoll_archiv_lib.php';
         $archive = protokoll_archive(); ?>
-  <?php /* KEINE KOPFAKTION MEHR: Eine Klappkarte trägt keine — sie stuende
+  <?php /* KEINE KOPFAKTION: Eine Klappkarte trägt keine — sie stuende
            im <summary>, ein Knopf im Knopf (Design.md 9.1). „Protokoll
            lesen" steht deshalb im Fuß neben „Speichern". */
     ui_karte_start(['titel' => 'Protokoll', 'id' => 'k-protokoll', 'zu' => true,
@@ -1956,10 +1952,10 @@ document.querySelectorAll('.speicher-balken [data-breite]').forEach(function (el
 });
 </script>
 
-<?php /* BACKUP-ZIELE als letzte Karte (OF-06, E-OF-24, -45): dieselbe Karte
-         wie im Komplett-Backup, aus `sicherungsziele_teile.php`; ihre
-         Formulare posten an admin_sicherungsziele.php und kommen hierher
-         zurueck. Ausserhalb jedes <form>. */ ?>
+<?php /* BACKUP-ZIELE als letzte Karte: dieselbe Karte wie im
+         Komplett-Backup, aus `sicherungsziele_teile.php`; ihre Formulare
+         posten an admin_sicherungsziele.php und kommen hierher zurueck.
+         Ausserhalb jedes <form>. */ ?>
 <?php sicherungsziele_karte('betrieb_server.php', $zielMeldung); ?>
 <?php sicherungsziele_dialoge('betrieb_server.php', $zielMeldung); ?>
 

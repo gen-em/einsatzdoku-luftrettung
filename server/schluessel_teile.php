@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DIE SCHLUESSELERNEUERUNG ALS MARKUP — zwei Abschnitte, zwei Dialoge.
  *
@@ -56,13 +56,12 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
            kein Zufall, sondern die Anmerkung des Mockups — wer den Schluessel
            zum zweiten Mal sieht, soll dieselbe Ansicht wiedererkennen.
 
-           DER DRUCKKNOPF OEFFNET DAS LEERE BLATT, kein Formular (seit Web
-           24.11.0, KA-02, F-KA-01). Bis dahin ging der Schluessel per POST an
-           `notfallblatt.php` — durch das Netz und jedes Anfrageprotokoll
-           dazwischen. Jetzt setzt `rueckfrage.js` ihn an den Knopf, und
-           `assets/blatt-uebergabe.js` reicht ihn von Fenster zu Fenster
-           (`postMessage`, gleicher Ursprung). Die Adresse kommt auf dem Blatt
-           aus der Sitzung. */ ?>
+           DER DRUCKKNOPF OEFFNET DAS LEERE BLATT, kein Formular. Per POST
+           an `notfallblatt.php` ginge der Schluessel durch das Netz und
+           jedes Anfrageprotokoll dazwischen. Deshalb setzt `rueckfrage.js`
+           ihn an den Knopf, und `assets/blatt-uebergabe.js` reicht ihn von
+           Fenster zu Fenster (`postMessage`, gleicher Ursprung). Die
+           Adresse kommt auf dem Blatt aus der Sitzung. */ ?>
   <div class="dialog-teil" data-rf="schluessel" hidden>
     <div class="dialog-kopf">
       <h2>Dein neuer Wiederherstellungsschlüssel</h2>

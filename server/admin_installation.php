@@ -19,12 +19,9 @@ require_once __DIR__ . '/konten_einstellungen_lib.php';
  * einer eigenen Seite, `admin_rechtstexte.php`, mit Reitern und einer
  * Vorschau, die beim Tippen mitläuft.
  *
- * DAS DEMO-KONTO STEHT HIER (Konzept OF, OF-05, E-OF-08, -46), weil es
- * dieselbe Frage beantwortet: Es ist das, was die Installation Fremden zum
- * Ausprobieren zeigt. Bis Web 24.5 hatte es eine eigene Seite
- * (`admin_demo.php`) und seinen Schalter in den Servereinstellungen — zwei
- * Orte fuer eine Sache. Die Kontrollzahlen des Resets bleiben bis OF-06 auf
- * `admin_demo.php` (E-OF-71).
+ * DAS DEMO-KONTO STEHT HIER, weil es dieselbe Frage beantwortet: Es ist
+ * das, was die Installation Fremden zum Ausprobieren zeigt. Die
+ * Kontrollzahlen des Resets stehen auf `admin_demo.php`.
  *
  * KEIN PLATZHALTER fuer kuenftige Karten: Ein Kasten mit „kommt spaeter" ist
  * eine Zusage, die niemand gegeben hat.
@@ -53,8 +50,8 @@ $bericht     = null;
  * hat — Ort und Anker sind ihre `id`. Sonst wiederholt Neuladen das
  * Speichern. Ein abgewiesener Wert bleibt auf der Seite. */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    /* DIE ADRESSEN NUR DURCH DIE BETREIBERIN (seit Web 24.12.0, KA-03,
-     * F-KA-20) — das Rollentor vor dem Formular-Token, wie ueberall. */
+    /* DIE ADRESSEN NUR DURCH DIE BETREIBERIN — das Rollentor vor dem
+     * Formular-Token, wie ueberall. */
     if (($_POST['action'] ?? '') === 'instanz_adressen') { require_betreiberin(); }
     csrf_check();
 
@@ -74,10 +71,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         /* DIE ADRESSEN DIESER INSTALLATION. Eigenes
          * „Speichern" wie beim Namen, und aus demselben Grund.
          *
-         * NUR DIE BETREIBERIN, MIT PROTOKOLL UND MAIL AN DIE ALTE ADRESSE
-         * (seit Web 24.12.0, KA-03, F-KA-20). Bis dahin aenderte jeder Admin
-         * beide ohne Spur — und Sammelmails ueber auffaellige
-         * Anmeldeversuche gingen danach an seine Adresse. */
+         * NUR DIE BETREIBERIN, MIT PROTOKOLL UND MAIL AN DIE ALTE
+         * ADRESSE. Aenderte jeder Admin beide ohne Spur, gingen
+         * Sammelmails ueber auffaellige Anmeldeversuche danach an seine
+         * Adresse. */
         $altKontakt = instanz_kontakt();
         $altBetrieb = betrieb_mail();
         [$ok, $meldung] = instanz_adressen_setzen(post_text('instanz_kontakt'),
@@ -116,8 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!isset(INSTALLATION_LOGOS[$wahl])) {
             $logoMeldung = ['fehler', 'Unbekannte Logo-Wahl — es wurde nichts geändert.'];
         } elseif (!app_state_setzen('logo_standard', $wahl)) {
-            /* Nr. 345: Bis Web 23.6.2 stand hier „Standard der Installation:
-             * …" auch dann, wenn das Schreiben scheiterte. */
+            /* */
             $logoMeldung = ['fehler', 'Der Logo-Standard ließ sich nicht speichern; '
                 . 'es wurde nichts geändert. Die Einzelheiten stehen im Protokoll unter System.'];
         } else {
@@ -131,9 +127,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
     } elseif (($_POST['action'] ?? '') === 'demo_anmeldung') {
-        /* DER EINE SCHALTER (E-OF-46). „Aus" sperrt nur die Anmeldung; Konto
-         * und Daten bleiben, und der Reset ruht von selbst — ihn loest nur
-         * eine Anfrage des Demo-Kontos aus (`demo_reset_wenn_faellig()`). Die
+        /* DER EINE SCHALTER. „Aus" sperrt nur die Anmeldung; Konto und Daten
+         * bleiben, und der Reset ruht von selbst — ihn loest nur eine
+         * Anfrage des Demo-Kontos aus (`demo_reset_wenn_faellig()`). Die
          * Rueckfrage beim Wechsel auf „nur auf Einladung" bleibt in den
          * Servereinstellungen und schaltet denselben Wert. */
         $an = !empty($_POST['demo_anmeldung']);
@@ -150,8 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: admin_installation.php#k-demo');
         exit;
     } elseif (in_array($_POST['action'] ?? '', ['demo_anlegen', 'demo_reset', 'demo_entfernen'], true)) {
-        /* ANLEGEN, ZURUECKSETZEN, ENTFERNEN — bis Web 24.5 auf
-         * `admin_demo.php`, Wortlaut und Fehlerbehandlung von dort. */
+        /* ANLEGEN, ZURUECKSETZEN, ENTFERNEN. */
         $aktion = post_text('action');
         $ok = null;
         try {
@@ -365,13 +360,13 @@ ui_seite_start(['titel' => 'Installation']);
         </form>
       <?php ui_karte_ende(); ?>
 
-      <?php /* ---- Demo-Konto (E-OF-08, -46) ------------------------------
-               Die Formulare der Handlungen liegen ausserhalb der Karte und
-               werden ueber `form="…"` bedient — die Kopfaktion ist ein
-               Absendeknopf (ui_karte_start, `aktion.form`). KEINE RUECKFRAGE
-               VOR DEM ZURUECKSETZEN: Der Verlust ist der Zweck, und
-               dasselbe geschieht 30 Minuten nach jeder ersten Aenderung von
-               selbst. „Entfernen" ist endgueltig und fragt. */ ?>
+      <?php /* ---- Demo-Konto ------------------------------ Die Formulare
+               der Handlungen liegen ausserhalb der Karte und werden ueber
+               `form="…"` bedient — die Kopfaktion ist ein Absendeknopf
+               (ui_karte_start, `aktion.form`). KEINE RUECKFRAGE VOR DEM
+               ZURUECKSETZEN: Der Verlust ist der Zweck, und dasselbe
+               geschieht 30 Minuten nach jeder ersten Aenderung von selbst.
+               „Entfernen" ist endgueltig und fragt. */ ?>
       <form method="post" id="f-demo-anlegen" hidden>
         <?= csrf_field() ?><input type="hidden" name="action" value="demo_anlegen">
       </form>
@@ -394,8 +389,9 @@ ui_seite_start(['titel' => 'Installation']);
           <?= ui_meldung_markup($demoMeldung[0], $demoMeldung[1]) ?>
         <?php endif; ?>
         <?php /* DIE WARNUNG GILT, SOLANGE MAN SICH ANMELDEN KANN — sie ist der
-                 einzige Ort im Projekt, an dem die Ende-zu-Ende-Verschluesselung
-                 bewusst ausgesetzt ist. „Aus" nimmt sie weg (E-OF-08). */ ?>
+                 einzige Ort im Projekt, an dem die
+                 Ende-zu-Ende-Verschluesselung bewusst ausgesetzt ist. „Aus"
+                 nimmt sie weg. */ ?>
         <?php if ($demoId !== null && $demoAn): ?>
           <?= ui_meldung_markup('warn',
               'In diesem Konto liegt das Schlüsselmaterial auf dem Server — '

@@ -13,16 +13,15 @@ declare(strict_types=1);
  *
  * WOFUER. Fuenf Proben stellen Schluessellagen her, um zu pruefen, was die
  * Anwendung dann tut: ein anderer Serverschluessel, ein unbrauchbarer
- * Eintrag, gar keiner, ein Anteil ohne Marke. Frueher ging das ueber
- * die globale `$CFG` — eine Zuweisung, und `serverschluessel(true)` las sie
- * beim naechsten Mal.
+ * Eintrag, gar keiner, ein Anteil ohne Marke. Ueber eine globale `$CFG`
+ * geht das nicht.
  *
- * WARUM ES DIESE DATEI GIBT. Die
- * globale `$CFG` gibt es nicht; die Anwendung liest ueber `konfig()` aus der
- * Datei. Eine Zuweisung an `$CFG` erreicht seither NIEMANDEN mehr — sie
- * scheitert nicht, sie tut nur nichts. Gemessen am 21.09.2026: **30
- * Erwartungen in fuenf Proben** standen danach auf „nicht erfuellt", und
- * zwar ohne dass die Anwendung einen Fehler gehabt haette.
+ * WARUM ES DIESE DATEI GIBT. Die globale `$CFG` gibt es nicht; die
+ * Anwendung liest ueber `konfig()` aus der Datei. Eine Zuweisung an
+ * `$CFG` erreicht NIEMANDEN — sie scheitert nicht, sie tut nur nichts.
+ * Gemessen am 21.09.2026: **30 Erwartungen in fuenf Proben** standen
+ * danach auf „nicht erfuellt", und zwar ohne dass die Anwendung einen
+ * Fehler gehabt haette.
  *
  * DER WEG IST JETZT DERSELBE WIE IN DER ANWENDUNG: `config.php` schreiben,
  * dann `konfig_verwerfen()`. Genau das tut `config_eintrag_schreiben()` in
@@ -105,8 +104,8 @@ function konfig_stellen(array $werte, ?string $pfad = null): callable
 
     /* UND EINE EINZIGE ABBRUCHSICHERUNG, DIE DEN ERSTEN STAND HAELT.
      *
-     * Hier stand zuerst ein `register_shutdown_function($zurueck)` JE AUFRUF.
-     * Das ist falsch, und zwar auf eine Art, die erst am Ende auffaellt:
+     * Kein `register_shutdown_function($zurueck)` JE AUFRUF. Das ist
+     * falsch, und zwar auf eine Art, die erst am Ende auffaellt:
      * Abschlussfunktionen laufen in der Reihenfolge ihrer Anmeldung. Die
      * aeussere legte den Urstand zurueck — und die dritte, spaeter
      * angemeldete, schrieb danach ihren Zwischenstand darueber. Gemessen:
@@ -114,8 +113,9 @@ function konfig_stellen(array $werte, ?string $pfad = null): callable
      * in der `config.php`, und damit waeren die versiegelten
      * Sicherungsziele der Anlage nicht mehr zu oeffnen gewesen.
      *
-     * Jetzt merkt sich die erste gestellte Lage den Urstand, und nur sie
-     * meldet die Sicherung an. Jede weitere verlaesst sich darauf. */
+     * Deshalb merkt sich die erste gestellte Lage den Urstand, und nur
+     * sie meldet die Sicherung an. Jede weitere verlaesst sich darauf.
+     * */
     konfig_stellen_urstand($pfad, $vorherText, $vorherMarken);
 
     return $zurueck;
@@ -185,8 +185,8 @@ function konfig_stellen_zuruecklegen(string $pfad, ?string $text, ?array $marken
  * Sekunden — nur nach dem Zuruecklegen nicht, denn danach misst sie nichts
  * mehr. Wer danach misst, ist die naechste Probe: Die Freigabeprobe meldete
  * sich im Gesamtlauf unmittelbar nach ihr an, unter dem fremden Anteil, und
- * landete beim Anlegen ihres Kontos auf `login.php` (Nr. 403; nachgestellt
- * am 02.11.2026: 3 von 3 rot ohne Pause, 3 von 3 gruen mit zehn Sekunden).
+ * landete beim Anlegen ihres Kontos auf `login.php` (nachgestellt am
+ * 02.11.2026: 3 von 3 rot ohne Pause, 3 von 3 gruen mit zehn Sekunden).
  *
  * Nur fuer die Datei der Anlage — eine Kopie (`komplettprobe`) bedient kein
  * Webserver — und nur, wenn sich die Bytes wirklich geaendert haben; der
@@ -201,7 +201,7 @@ function konfig_stellen_webserver_abwarten(): void
     sleep($frist);
 }
 
-/** Die Marken auf einen frueheren Stand legen; fehlte eine, kommt sie weg. */
+/** */
 function konfig_stellen_marken_legen(?array $m): void
 {
     if ($m === null || !function_exists('app_state_setzen')) { return; }
@@ -266,7 +266,7 @@ function konfig_stellen_sicherung(string $pfad): string
          . substr(hash('sha256', $pfad), 0, 16) . '.php';
 }
 
-/** Die Datei auf einen frueheren Text zuruecksetzen (oder entfernen). */
+/** Die Datei auf einen alten Text zuruecksetzen (oder entfernen). */
 function konfig_stellen_bytes(string $pfad, ?string $text): void
 {
     /* IST DAS ZIEL UEBERHAUPT NOCH DA?

@@ -10,12 +10,12 @@ declare(strict_types=1);
  * Zeremonien. Das ist der Code, bei dem ein falsch gelesenes
  * Laengenfeld einen fremden Schluessel annimmt.
  *
- * JEDE ABLEHNUNG PRUEFT IHREN GRUND. Mass die Probe nur
- * „nicht angenommen", waere ein Fall „fremde rpId", der in
- * Wahrheit an der Signatur scheiterte, gruen geblieben, und eine
- * Pruefung, die hinter eine andere rutscht, ebenso. Jetzt steht neben jedem
- * Fall ein Stueck der erwarteten Meldung, und bei der Anmeldung dazu ihre Art
- * (`herausforderung`, `zaehler`, `pruefung`).
+ * JEDE ABLEHNUNG PRUEFT IHREN GRUND. Mass die Probe nur „nicht angenommen",
+ * waere ein Fall „fremde rpId", der in Wahrheit an der Signatur scheiterte,
+ * gruen geblieben, und eine Pruefung, die hinter eine andere rutscht,
+ * ebenso. Deshalb steht neben jedem Fall ein Stueck der erwarteten Meldung,
+ * und bei der Anmeldung dazu ihre Art (`herausforderung`, `zaehler`,
+ * `pruefung`).
  *
  * WAS SIE MISST, ohne Browser und ohne HTTP, mit eigenen Konten:
  *   1. Der CBOR-Leser: Ganzzahlen (auch 8-Byte-Koepfe), Ketten, Listen,
@@ -107,7 +107,7 @@ function warnungen(callable $f): array
 }
 
 if (!pk_tabelle_da($pdo) || !db_hat_spalte($pdo, 'passkeys', 'rp_id')) {
-    fwrite(STDERR, "Nicht gelaufen: Die Tabelle passkeys fehlt oder ist die Fassung vor H-SR-08 — update.php.\n");
+    fwrite(STDERR, "Nicht gelaufen: Die Tabelle passkeys fehlt oder hat noch die alte Form — update.php.\n");
     exit(2);
 }
 
@@ -143,7 +143,7 @@ register_shutdown_function(static function () use ($pdo, $uid, $uid2, $uid3, $zu
     $zurueck();
 });
 
-echo "Passkeyprobe (SR-09, H-SR-08) · Ursprung " . ($u['ursprung'] ?? '—') . "\n";
+echo "Passkeyprobe · Ursprung " . ($u['ursprung'] ?? '—') . "\n";
 
 /* ---- 1. Der CBOR-Leser ----------------------------------------------------- */
 echo "== 1. CBOR\n";
@@ -156,7 +156,7 @@ pruefe(cbor_fehler("\x1b\x00\x00\x00\x00\x00\x00\x00\x05") === null && pk_cbor_l
        'ein 8-Byte-Kopf wird gelesen');
 $behaelter = static fn(int $n, string $innen): string => str_repeat("\x81", $n - 1) . ($innen === '' ? "\x80" : "\x81" . $innen);
 pruefe(cbor_fehler($behaelter(8, '')) === null, 'acht Behaelter (innen leer) gehen');
-pruefe(cbor_fehler($behaelter(8, "\x01")) === null, 'acht Behaelter mit einem Wert darin gehen (F-SR-34)',
+pruefe(cbor_fehler($behaelter(8, "\x01")) === null, 'acht Behaelter mit einem Wert darin gehen',
        (string)cbor_fehler($behaelter(8, "\x01")));
 $tief = cbor_fehler($behaelter(9, ''));
 pruefe($tief !== null && str_contains($tief, 'tiefer als'), 'neun Behaelter: Ablehnung', (string)$tief);
@@ -348,7 +348,7 @@ $x = $ursprungBei('https://beispiel.invalid:443/einsatz');
 pruefe($x === '{"ursprung":"https://beispiel.invalid","rp_id":"beispiel.invalid"}',
        'Standardport und Unterverzeichnis: Ursprung ohne beides', $x);
 $x = $ursprungBei('https://beispiel.invalid.');
-pruefe($x === '{"ursprung":"https://beispiel.invalid","rp_id":"beispiel.invalid"}', 'abschliessender Punkt faellt weg (F-SR-40)', $x);
+pruefe($x === '{"ursprung":"https://beispiel.invalid","rp_id":"beispiel.invalid"}', 'abschliessender Punkt faellt weg', $x);
 $x = $ursprungBei('https://münchen.invalid');
 pruefe($x === (function_exists('idn_to_ascii')
                  ? '{"ursprung":"https://xn--mnchen-3ya.invalid","rp_id":"xn--mnchen-3ya.invalid"}' : 'null'),
@@ -369,7 +369,7 @@ $doppelt = pk_anlegen($uid2, $regEc, 'fremd');
 pruefe(!$doppelt['ok'] && $doppelt['grund'] === 'vorhanden', 'dieselbe Kennung an einem zweiten Konto: abgelehnt (Hash)');
 pruefe(!pk_anlegen($uid, $regEc, str_repeat('x', 41))['ok'], 'Bezeichnung mit 41 Zeichen: abgelehnt');
 $ohneZf = pk_anlegen($uid3, $regRsa, 'x');
-pruefe(!$ohneZf['ok'] && $ohneZf['grund'] === 'zweitfaktor', 'Konto ohne Zweitfaktor: kein Passkey (F-SR-38)', json_encode($ohneZf));
+pruefe(!$ohneZf['ok'] && $ohneZf['grund'] === 'zweitfaktor', 'Konto ohne Zweitfaktor: kein Passkey', json_encode($ohneZf));
 
 $ablage = $h();
 $an = pk_anmeldung_pruefen($uid, $ablage, pb_anmeldung($ec, $kennEc, $ablage['herausforderung'], $u, ['zaehler' => 5]));
@@ -405,8 +405,8 @@ $nicht('falsche Signatur', 'Signatur passt nicht', 'pruefung', ['falsch' => true
 $nicht('falsche Signatur (RS256)', 'Signatur passt nicht', 'pruefung', ['falsch' => true], 0, null, $rsa, $kennRsa);
 $nicht('leere DER-Folge als Signatur', 'keine DER-Folge', 'pruefung', [], 0, null, null, null,
        static fn(array $a): array => ['signature' => pk_b64u("\x30\x00")] + $a);
-/* DIE FORM DER ES256-SIGNATUR VOR PHPSECLIB (Nachpruefung A-1, A-2): jede
- * dieser Eingaben kostete dort Speicher, eine Ausnahme oder eine PHP-Warnung. */
+/* DIE FORM DER ES256-SIGNATUR VOR PHPSECLIB (Nachpruefung A-1): jede dieser
+ * Eingaben kostete dort Speicher, eine Ausnahme oder eine PHP-Warnung. */
 foreach (['4 KiB geschachtelte unbestimmte Laengen' => str_repeat("\x30\x80", 2048),
           'Zeitangabe mit Nullbyte statt s'         => "\x30\x06\x02\x01\x01\x17\x01\x00",
           'fremdes Etikett statt r'                 => "\x30\x06\x82\x01\x01\x02\x01\x01",
@@ -587,7 +587,7 @@ for ($i = pk_zahl($uid); $i < PK_HOECHSTENS; $i++) {
 }
 $ablage = $h();
 $r = pb_registrierung($ec, $ablage['herausforderung'], $u);
-$elfter = pk_anlegen($uid, pk_registrierung_pruefen($ablage, $r['antwort']), 'Nr. 11');
+$elfter = pk_anlegen($uid, pk_registrierung_pruefen($ablage, $r['antwort']), 'Elfter');
 pruefe(pk_zahl($uid) === PK_HOECHSTENS && pk_zahl($uid, true) === PK_HOECHSTENS + 1 && !$elfter['ok'] && $elfter['grund'] === 'voll',
        'der elfte an dieser Adresse: abgelehnt (der der anderen Adresse zaehlt nicht mit)',
        pk_zahl($uid) . ' hier, ' . pk_zahl($uid, true) . ' insgesamt, ' . json_encode($elfter));

@@ -361,10 +361,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $termin = konto_loeschung_beantragen($userId);
                 mail_einreihen('loeschung_beantragt', (string)$z['email'],
-                               /* ZWEI AUFRUFE UND NICHT datum_zeit_text($x, ' um '): Die Funktion
-                                 * steigt bei leerem Wert frueh aus und liefert EINEN
-                                 * Gedankenstrich; hier standen immer ZWEI ('– um –').
-                                 * Zeichengleichheit geht vor Kuerze. */
+                               /* ZWEI AUFRUFE UND NICHT datum_zeit_text($x, ' um '):
+                                 * Die Funktion steigt bei leerem Wert frueh aus und
+                                 * liefert EINEN Gedankenstrich, nicht ZWEI ('– um
+                                 * –'). Zeichengleichheit geht vor Kuerze. */
                                ['termin' => datum_text($termin) . ' um '
                                             . fmt_local($termin) . ' Uhr',
                                 'link'   => app_url('/login.php')]);
@@ -496,7 +496,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    /* ---- Einen Passkey umbenennen (seit Web 24.10.0) --------
+    /* ---- Einen Passkey umbenennen --------
      *
      * NUR AM EIGENEN KONTO und OHNE frischen Code: Der Name ist eine
      * Beschriftung, kein Faktor — am Schlüssel ändert sich nichts. Eine
@@ -560,9 +560,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Die Rundenzahl der Schlüsselableitung ist unbrauchbar — '
                    . 'das Passwort wurde NICHT geändert.';
         } elseif ($patReady && !preg_match(WRAP_RE, $wrapPw)) {
-            // Frueher wurde die Huelle hier stillschweigend uebersprungen —
-            // das Passwort galt dann, die Daten waren aber nicht mehr lesbar.
-            // Jetzt wird gar nichts geaendert.
+            // Die Huelle stillschweigend zu ueberspringen hiesse: Das
+            // Passwort gilt, die Daten sind aber nicht mehr lesbar.
+            // Deshalb wird gar nichts geaendert.
             $error = 'Der Inhaltsschlüssel konnte nicht umgepackt werden — '
                    . 'das Passwort wurde NICHT geändert. Bitte Seite neu laden '
                    . 'und erneut versuchen.';
@@ -582,9 +582,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             /* DIE ENTSCHEIDENDE PRUEFUNG.
              *
              * Der Server kann die neue Huelle nicht oeffnen — er kennt den
-             * Schluessel nicht. Er kann bisher also NICHT erkennen, ob darin
-             * wirklich derselbe Inhaltsschluessel steckt. Enthielte sie einen
-             * anderen, waere anschliessend JEDER vorhandene Datensatz
+             * Schluessel nicht. Er kann also NICHT erkennen, ob darin
+             * wirklich derselbe Inhaltsschluessel steckt. Enthielte sie
+             * einen anderen, waere anschliessend JEDER vorhandene Datensatz
              * unlesbar, und zwar endgueltig: Die alte Huelle ist dann
              * ueberschrieben.
              *
@@ -672,7 +672,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  * uebernimmt. `db_transaktion()` haengt sich an die laufende
                  * an, und `protokoll()` faengt seine eigenen Fehler — ausser
                  * einem, der die Transaktion mitnimmt (Deadlock): den wirft es
-                 * weiter, und nichts ist gewechselt (Nr. 354). */
+                 * weiter, und nichts ist gewechselt. */
                 $geraeteWeg = zweitfaktor_geraete_vergessen($userId, 'passwort');
 
                 /* Die EIGENE Sitzung zieht den neuen Stand mit und bleibt
@@ -786,11 +786,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                        . 'nicht vor. Bitte vergleiche mit der Anzeige auf dem Gerät.';
             } else {
                 $sitzung = pair_sitzung_nach_code(db(), $koppelCode);
-                /* OHNE GERAETESCHLUESSEL GIBT ES KEINE SITZUNG (seit Web
-                 * 26.0.0, 06e): `pair.php start` weist ein Geraet ohne ihn ab,
-                 * und alte Apps gibt es nicht mehr (BetreiberIn, 17.11.2026).
-                 * Eine Sitzung ohne `spk` kann nur von davor stammen — sie
-                 * gilt wie eine unbekannte, ohne eigenen Zustand. */
+                /* OHNE GERAETESCHLUESSEL GIBT ES KEINE SITZUNG: `pair.php
+                 * start` weist ein Geraet ohne ihn ab. Eine Sitzung ohne
+                 * `spk` kann nur von davor stammen — sie gilt wie eine
+                 * unbekannte, ohne eigenen Zustand. */
                 if ($sitzung === null || ($sitzung['spk'] ?? null) === null) {
                     rate_misserfolg('pair_code', $koppelKonto);
                     $error = 'Diesen Code kennt der Server nicht — er ist falsch, abgelaufen '
@@ -803,10 +802,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                            . 'ohne es lässt sich der Vergleichswert nicht rechnen. Dann am Gerät '
                            . 'einen neuen Code holen.';
                 } elseif (pair_b64(post_text('n_b'), PAIR_NONCE_LAENGE) === null) {
-                    /* MIT GERAETESCHLUESSEL BRAUCHT ES N_b (KA-06d): Der
-                     * Browser zieht sie beim Verbinden, NACHDEM er SPK und
-                     * Zusage gesehen hat. Ohne JavaScript fehlt sie — und
-                     * ohne sie gibt es keinen Vergleichswert. Nichts
+                    /* MIT GERAETESCHLUESSEL BRAUCHT ES N_b: Der Browser
+                     * zieht sie beim Verbinden, NACHDEM er SPK und Zusage
+                     * gesehen hat. Ohne JavaScript fehlt sie — und ohne
+                     * sie gibt es keinen Vergleichswert. Nichts
                      * beansprucht, nichts gezaehlt. */
                     $koppelSitzung = $sitzung;
                     $error = 'Für dieses Gerät braucht die Seite JavaScript: Browser und Gerät '
@@ -1046,10 +1045,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  *
                  * `user_defaults.item_id` traegt bewusst KEINEN
                  * Fremdschluessel: Die Spalte zeigt je nach `kind` auf
-                 * `bases.id` ODER `vehicles.id`, und zwei Zieltabellen lassen
-                 * keinen zu (schema.sql 196-208). Was die Kaskade mitnimmt,
-                 * muss dieser Weg deshalb von Hand abraeumen — fuer das
-                 * einzeln geloeschte Rettungsmittel tut `veh_del` seit jeher
+                 * `bases.id` ODER `vehicles.id`, und zwei Zieltabellen
+                 * lassen keinen zu (schema.sql 196-208). Was die Kaskade
+                 * mitnimmt, muss dieser Weg deshalb von Hand abraeumen —
+                 * fuer das einzeln geloeschte Rettungsmittel tut `veh_del`
                  * dasselbe, fuer die kaskadierten tat es niemand.
                  *
                  * Die Wirkung war still: `dt_standardwerte()` lieferte eine
@@ -1200,9 +1199,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              * UND SIE KANN JETZT AUF EINE DUBLETTE LAUFEN: Der eindeutige
              * Schlüssel `uq_user_base_role_name` deckt Standort, Rolle und
              * Name; wer „Sabine Ortner" von Pilot 1 auf HEMS-TC schiebt, wo es
-             * sie schon gibt, bekam bisher eine Ausnahme bis zur weißen Seite.
-             * Dasselbe galt für res, bw und td beim Umbenennen — dort seit
-             * jeher, nur seltener getroffen. */
+             * sie schon gibt, bekäme sonst eine Ausnahme bis zur weißen Seite.
+             * Dasselbe galt für res, bw und td beim Umbenennen — dort, nur
+             * seltener getroffen. */
             $zielId = $sdAendern('crew_presets', 'name = ?, role_code = ?',
                 [$g['daten']['name'], $g['daten']['rolle']], $cid,
                 'Diesen Eintrag gibt es an diesem Standort schon.');
@@ -1393,9 +1392,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Meldung/Fehler aus der Umleitung uebernehmen
 $flash = flash_holen();
-/* MELDUNGEN AUS „ZWEITFAKTOR VERWALTEN" (Ort `zf`, seit Web 24.10.0) stehen
-   im Dialog, der nach der Umleitung wieder aufgeht — oben auf der Seite
-   laegen sie hinter seinem Schleier. */
+/* MELDUNGEN AUS „ZWEITFAKTOR VERWALTEN" (Ort `zf`) stehen im Dialog,
+   der nach der Umleitung wieder aufgeht — oben auf der Seite laegen sie
+   hinter seinem Schleier. */
 $zfFlash = null;
 if ($flash !== null && ($flash['ort'] ?? '') === 'zf') { $zfFlash = $flash; $flash = null; }
 if ($flash !== null) {
@@ -1426,7 +1425,7 @@ if ($tab === 'geraete' && !empty($_SESSION['pair_warten'])) {
     $sitzung = pair_sitzung_nach_kennung(db(), $kw);
     if ($sitzung !== null && (int)($sitzung['user_id'] ?? 0) === $userId
         && (int)$sitzung['rest_s'] > 0 && ($sitzung['spk'] ?? null) !== null) {
-        $koppelWarten = $sitzung;           // ohne `spk` nur von vor Web 26.0.0 — verworfen
+        $koppelWarten = $sitzung;           // ohne `spk` verworfen
     } else {
         unset($_SESSION['pair_warten']);
         if ($sitzung === null && pair_geraet_da(db(), $kw, $userId)) {
@@ -1510,12 +1509,12 @@ ui_seite_start(['titel' => 'Einstellungen',
     ?>
     <?php ui_titelzeile(['titel' => 'Profil']); ?>
 
-    <?php /* EIN FORMULAR UEBER DREI ABSCHNITTE (Angaben, Logo, Darstellung)
-             speichert die Speicherleiste am Boden der Rahmenkarte (Konzept
-             OF, E-OF-32, Bild OF-P07); sie steht am Ende dieses Reiters und
-             haengt ueber `form=` / `data-fuer` an diesem Formular. Bis Web
-             24.4 stand „Profil speichern" zwischen Darstellung und
-             Datenschutz und gehoerte optisch zum falschen Abschnitt. */ ?>
+    <?php /* EIN FORMULAR UEBER DREI ABSCHNITTE (Angaben, Logo,
+             Darstellung) speichert die Speicherleiste am Boden der
+             Rahmenkarte (Konzept OF, Bild OF-P07); sie steht am Ende
+             dieses Reiters und haengt ueber `form=` / `data-fuer` an
+             diesem Formular. „Profil speichern" zwischen Darstellung und
+             Datenschutz gehoerte optisch zum falschen Abschnitt. */ ?>
     <form method="post" id="pfform" data-dirty-track>
       <?= csrf_field() ?><input type="hidden" name="action" value="profile">
       <input type="hidden" name="old_token" id="pf_oldtok">
@@ -1570,19 +1569,17 @@ ui_seite_start(['titel' => 'Einstellungen',
         ]); ?>
       <?php ui_karte_ende(); ?>
 
-      <?php /* DARSTELLUNG (Schritt 26, MA-07, E-MA-13). Dieselbe
-               Wahlliste wie das Logo, im selben Formular und mit demselben
-               Knopf — sie ist eine Eigenschaft der Ansicht wie das Logo und
-               braucht kein Passwort. Erreichbar ueber das Zahnrad der
-               Kopfleiste → Profil; ein eigener Schalter in der Leiste waere
-               ein neuer Baustein (CLAUDE.md 5). */ ?>
+      <?php /* DARSTELLUNG. Dieselbe Wahlliste wie das Logo, im selben
+               Formular und mit demselben Knopf — sie ist eine Eigenschaft
+               der Ansicht wie das Logo und braucht kein Passwort.
+               Erreichbar ueber das Zahnrad der Kopfleiste → Profil; ein
+               eigener Schalter in der Leiste waere ein neuer Baustein
+               (CLAUDE.md 5). */ ?>
       <?php ui_karte_start(['titel' => 'Darstellung', 'id' => 'k-darstellung']); ?>
-        <?php /* VIER EINSTELLUNGEN SEIT WEB 24.9.0 (Konzept OF, OF-08,
-                 E-OF-09, -79). Mond und Sonne stehen in der Kopfleiste bei
-                 „Umschalter" und „Folgt System"; ein Klick gilt bei beiden
-                 bis zur Abmeldung. Bis dahin drei: Wie das Gerät, Hell,
-                 Dunkel — '' hiess „wie das Gerät" und heisst jetzt
-                 Umschalter, ohne Klick ebenfalls wie das Gerät. */ ?>
+        <?php /* VIER EINSTELLUNGEN. Mond und Sonne stehen in der
+                 Kopfleiste bei „Umschalter" und „Folgt System"; ein Klick
+                 gilt bei beiden bis zur Abmeldung. '' heisst Umschalter
+                 und folgt ohne Klick dem Gerät. */ ?>
         <p class="feld-hinweis">Hell oder dunkel für dieses Konto auf jedem Gerät;
           Mond und Sonne in der Kopfleiste schalten bis zur Abmeldung um, Karten
           und Druckblätter bleiben hell.</p>
@@ -1629,7 +1626,7 @@ ui_seite_start(['titel' => 'Einstellungen',
             $geoKonto = geocoder_konto_an($userId); ?>
       <?php ui_karte_start(['titel' => 'Datenschutz', 'id' => 'k-datenschutz',
           'plakette' => ($geoInst && $geoKonto)
-              ? ui_plakette('Adresssuche an', ['ton' => 'blau'])
+              ? ui_plakette('Adresssuche an', ['ton' => 'gruen'])
               : ui_plakette('Adresssuche aus', ['ton' => 'neutral'])]); ?>
         <p class="feld-hinweis">Beim Tippen in einem Ortsfeld geht der getippte
           Text an <strong><?= e(geocoder_host()) ?></strong>, nach einer Wahl auf der
@@ -1683,7 +1680,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         <?php ui_feld(['label' => 'Neues Passwort wiederholen', 'name' => 'new2', 'id' => 'pw_new2',
                        'art' => 'password', 'pflicht' => true,
                        'attr' => ' autocomplete="new-password"']); ?>
-        <?php /* DER KNOPF STEHT IM ABSCHNITT, den er speichert (E-OF-32). */ ?>
+        <?php /* DER KNOPF STEHT IM ABSCHNITT, den er speichert. */ ?>
         <div class="listen-form-fuss">
           <?= ui_knopf(['text' => 'Passwort ändern', 'art' => 'primaer']) ?>
         </div>
@@ -1760,18 +1757,17 @@ ui_seite_start(['titel' => 'Einstellungen',
       <p class="feld-hinweis">Zusätzlich zum Passwort ein sechsstelliger Code aus einer App auf deinem Handy.</p>
 <?php endif; ?>
 <?php if ($zf['an']):
-        /* EIN SATZ PLUS „VERWALTEN" (Konzept OF, OF-04, E-OF-19, Bild
-           OF-P09-B). Bis Web 24.4 standen hier sechs Zeilen offen, und die
-           Knöpfe standen getrennt von ihren Zeilen in einer Reihe darunter.
-           Jetzt sagt EINE Zeile alles Wichtige; sie ist das <summary> eines
-           <details>, und aufgeklappt trägt jede Zeile ihre eine Handlung
-           (OF-P-08). Die Formulare sind dieselben, die Knöpfe hängen über
-           `form=` an ihnen. */
+        /* EIN SATZ PLUS „VERWALTEN" (Konzept OF, Bild OF-P09-B). Die
+           Knöpfe stehen in ihren Zeilen, nicht getrennt davon in einer
+           Reihe darunter. Deshalb sagt EINE Zeile alles Wichtige; sie
+           ist das <summary> eines <details>, und aufgeklappt trägt
+           jede Zeile ihre eine Handlung. Die Formulare sind dieselben,
+           die Knöpfe hängen über `form=` an ihnen. */
         $zfGeraeteDa = zweitfaktor_geraete_da();
         require_once __DIR__ . '/passkey_lib.php';
         $pkDa = pk_verfuegbar();
         /* NUR DIE DER HEUTIGEN ADRESSE ZAEHLEN UND GELTEN. Passkeys einer
-           frueheren Adresse (nach einem Umzug oder einem Komplett-Stand von
+           anderen Adresse (nach einem Umzug oder einem Komplett-Stand von
            anderswo) stehen darunter, als nicht nutzbar gekennzeichnet, mit
            „Entfernen". */
         $pkAlle  = $pkDa ? pk_liste($userId) : [];
@@ -1803,15 +1799,14 @@ ui_seite_start(['titel' => 'Einstellungen',
                 'info', '      ',
                 ['auftakt_fehler' => 'Das Geheimnis lässt sich auf dieser Anlage nicht öffnen.']);
         } ?>
-      <?php /* „VERWALTEN" ÖFFNET EIN POPUP (seit Web 24.10.0, Rückmeldung der
-               Betreiberin, Mockup freigegeben 09.11.2026). Bis dahin klappte
-               die Zeile die Verwaltung unter sich auf (OF-04, E-OF-19); in
-               der Karte steht jetzt nur der eine Satz, alles Weitere im
-               Dialog `#zf-verwalten`. Er steht IN der Karte, damit
-               `#k-zweitfaktor .zeile` weiter jede Zeile findet.
+      <?php /* „VERWALTEN" ÖFFNET EIN POPUP (Rückmeldung der Betreiberin,
+               Mockup freigegeben 09.11.2026). In der Karte steht nur der eine
+               Satz, alles Weitere im Dialog `#zf-verwalten`. Er steht IN der
+               Karte, damit `#k-zweitfaktor .zeile` weiter jede Zeile findet.
                VON SELBST OFFEN nach einer Code-Bestätigung: Die vier
                Handlungen dieser Karte kehren nach `#zf-verwalten` zurück
-               (`ZF_FRISCH_HANDLUNGEN`), und das Skript unten öffnet ihn dann. */ ?>
+               (`ZF_FRISCH_HANDLUNGEN`), und das Skript unten öffnet ihn dann.
+               */ ?>
       <div class="zeile">
         <span class="zeile-text"><span class="zeile-haupt">Eingeschaltet</span>
           <span class="zf-satz"><?= e(implode(' · ', $zfSatz)) ?></span></span>
@@ -1861,12 +1856,12 @@ ui_seite_start(['titel' => 'Einstellungen',
                       'klein' => $pkListe
                           ? count($pkListe) . ' von ' . PK_HOECHSTENS . ' — ersetzen bei der Anmeldung den Code'
                           : 'noch keiner — ein Passkey ersetzt bei der Anmeldung den Code']);
-            /* UMBENENNEN UND ENTFERNEN (Umbenennen seit Web 24.10.0, Mockup
-               freigegeben 09.11.2026): am Schreibtisch zwei Knöpfe, unter
-               720 px das „⋯" (`ui_zeilenaktionen()`). Umbenennen öffnet den
-               kleinen Dialog `dlg-pk-name`, der Kennung und heutigen Namen
-               vom Knopf übernimmt (`data-w-*`, assets/dialog.js); er steht
-               über diesem Dialog. */
+            /* UMBENENNEN UND ENTFERNEN (Umbenennen, Mockup freigegeben
+               09.11.2026): am Schreibtisch zwei Knöpfe, unter 720 px das
+               „⋯" (`ui_zeilenaktionen()`). Umbenennen öffnet den kleinen
+               Dialog `dlg-pk-name`, der Kennung und heutigen Namen vom
+               Knopf übernimmt (`data-w-*`, assets/dialog.js); er steht über
+               diesem Dialog. */
             foreach ($pkListe as $pk) {
                 $pkName = pk_anzeigename($pk);
                 ui_zeile(['text' => $pkName,
@@ -2072,13 +2067,13 @@ ui_seite_start(['titel' => 'Einstellungen',
                                'einzug' => '    ']); ?>
     <script src="<?= asset('assets/schluessel.js') ?>"></script>
     <script src="<?= asset('assets/rueckfrage.js') ?>"></script>
-    <?php /* Notfall- und Codeblatt: Übergabe von Fenster zu Fenster (KA-02). */ ?>
+    <?php /* Notfall- und Codeblatt: Übergabe von Fenster zu Fenster. */ ?>
     <script src="<?= asset('assets/blatt-uebergabe.js') ?>"></script>
     <?php if ($rwZ['stand'] === 'da'): ?>
     <script src="<?= asset('assets/rueckweg.js') ?>"></script>
     <?php endif; ?>
     <script<?= kopf_nonce_attr() ?>>
-    /* ---- „Rückweg erneuern" (Konzept RW, E-RW-06) ----------------------
+    /* ---- „Rückweg erneuern" ----------------------
      *
      * Das Rechnen steht in `EdRueckweg.erneuern()` — Passwort, Inhaltsschlüssel
      * mit der Wache gegen `pat_key_check` (`EdSchluessel.oeffnen()`), neues
@@ -2123,16 +2118,16 @@ ui_seite_start(['titel' => 'Einstellungen',
       });
     })();
 
-    /* Zweiter Teil des Passwortwechsels (M2-07) — SEIT R17-25 OHNE
-     * VORMERKFACH. Bis 23.3.x lag hier der NEUE Datenschluessel einen
-     * Seitenwechsel lang im sessionStorage (`edk_neu`) und wurde nach dem
-     * Erfolg uebernommen. Jetzt bindet das Absenden den Inhaltsschluessel an
-     * BEIDE Huellen (unten), und es gibt nichts mehr zu uebernehmen. Ein
-     * Fach aus einem Tab, der ueber die Auslieferung offen war, wird
-     * geraeumt. */
+    /* Zweiter Teil des Passwortwechsels — OHNE VORMERKFACH.
+     * Den NEUEN Datenschluessel einen Seitenwechsel lang im
+     * sessionStorage zu halten, gaebe ihn jedem Skript der Seite. Deshalb
+     * bindet das Absenden den Inhaltsschluessel an
+     * BEIDE Huellen (unten), und es gibt nichts mehr zu uebernehmen.
+     * Ein Fach aus einem Tab, der ueber die Auslieferung offen war,
+     * wird geraeumt. */
     try { sessionStorage.removeItem('edk_neu'); } catch (e) { /* kein Speicher */ }
 
-    /* ---- Adresswechsel: Nachweis ableiten (Backlog Nr. 128, K-7) --------
+    /* ---- Adresswechsel: Nachweis ableiten --------
      *
      * Derselbe Weg wie beim Passwortwechsel eine Karte tiefer: Aus dem
      * eingegebenen Passwort entsteht im Browser das Anmeldetoken; nur das geht
@@ -2184,23 +2179,23 @@ ui_seite_start(['titel' => 'Einstellungen',
       ev.preventDefault();
       const st = document.getElementById('pwstate');
       const oldPw = f.elements['old'].value, n1 = f.elements['new1'].value;
-      // Guete im SKRIPT pruefen, nicht nur als HTML-Attribut (M2-02).
+      // Guete im SKRIPT pruefen, nicht nur als HTML-Attribut.
       const guete = EdPwQuality.pruefe(n1);
       if (!guete.erlaubt) { st.textContent = guete.meldung; return; }
       if (n1 !== f.elements['new2'].value) { st.textContent = 'Neue Passwörter ungleich.'; return; }
       st.textContent = 'Schlüssel werden neu abgeleitet…';
       try {
         /* Das ALTE Passwort mit der Rundenzahl dieses Kontos ableiten, das
-         * NEUE mit dem Zielwert (M2-01). Ein Passwortwechsel ist ohnehin ein
+         * NEUE mit dem Zielwert. Ein Passwortwechsel ist ohnehin ein
          * vollstaendiger Neuaufbau der Ableitung — er ist damit die zweite
          * Gelegenheit, bei der ein Konto die Anhebung mitnimmt, neben der
          * stillen Anhebung beim Anmelden.
          *
-         * SEIT S10 GILT DASSELBE FUER DEN SERVER-ANTEIL (E-S10-08): Die alte
-         * Huelle wird mit dem Schluessel geoeffnet, den IHR Praefix verlangt;
-         * die neue entsteht immer mit dem AKTUELLEN Anteil. Ein
-         * Passwortwechsel stellt damit nebenbei um, auch wenn das Konto sich
-         * seit der Rotation nicht angemeldet hat. */
+         * DASSELBE GILT FUER DEN SERVER-ANTEIL: Die alte Huelle
+         * wird mit dem Schluessel geoeffnet, den IHR Praefix verlangt; die
+         * neue entsteht immer mit dem AKTUELLEN Anteil. Ein Passwortwechsel
+         * stellt damit nebenbei um, auch wenn das Konto sich seit der
+         * Rotation nicht angemeldet hat. */
         const ok = await EdCrypto.deriveKeys(oldPw, KDF_SALT, KDF_ITER);
         document.getElementById('pw_oldtok').value = ok.authToken;
         const altDk = await EdCrypto.datenschluessel(ok.haelfteHex, PAT_WRAP,
@@ -2228,18 +2223,18 @@ ui_seite_start(['titel' => 'Einstellungen',
           }
           document.getElementById('pw_wrap').value =
             await EdCrypto.huelleBauen(neuDk, ck, ANTEIL_KENNUNG);
-          // Pruefsumme des Inhaltsschluessels mitsenden. Der Server kann die
-          // Huelle nicht oeffnen und darum bisher nicht erkennen, ob darin
+          // Pruefsumme des Inhaltsschluessels mitsenden. Der Server kann
+          // die Huelle nicht oeffnen und darum nicht erkennen, ob darin
           // derselbe Schluessel steckt. Er lernt dadurch nichts ueber den
           // Schluessel — er vergleicht zwei Hashwerte.
           document.getElementById('pw_keychk').value = await EdCrypto.contentKeyCheck(ck);
         }
-        /* SCHLUESSEL ERST NACH BESTAETIGTEM ERFOLG TAUSCHEN (M2-07).
+        /* SCHLUESSEL ERST NACH BESTAETIGTEM ERFOLG TAUSCHEN.
          *
-         * Hier stand clearSession() + setDataKey() VOR dem Absenden. Damit
-         * war der alte Inhaltsschluessel verworfen und der neue
-         * Datenschluessel gesetzt, BEVOR der Server ueberhaupt gefragt
-         * worden war.
+         * clearSession() und setDataKey() stehen nicht VOR dem
+         * Absenden. Damit war der alte Inhaltsschluessel verworfen und
+         * der neue Datenschluessel gesetzt, BEVOR der Server
+         * ueberhaupt gefragt worden war.
          *
          * Lehnt der Server ab — falsches aktuelles Passwort, abgelaufenes
          * Formular-Token, Ratenschutz, ein Fehler beim Speichern —, dann
@@ -2247,25 +2242,21 @@ ui_seite_start(['titel' => 'Einstellungen',
          * gespeicherte Huelle nicht passt. Die geschuetzten Angaben sind
          * damit unlesbar, und zwar so, wie es aussieht, wenn es sie nicht
          * gaebe: "keine Angaben vorhanden". Ein FEHLGESCHLAGENER Vorgang
-         * hinterliess also einen kaputten Zustand.
+         * hinterliesse also einen kaputten Zustand.
          *
-         * Von Web 7 bis 23.3.x wanderte der neue Schluessel deshalb in ein
-         * VORMERKFACH, und nach dem Neuladen entschied die Antwort des
-         * Servers. Seit R17-25 entscheidet sie nichts mehr — siehe unten. */
-        /* SEIT R17-25: KEIN VORMERKFACH MEHR, SONDERN ZWEI BINDUNGEN.
+         * KEIN VORMERKFACH, SONDERN ZWEI BINDUNGEN.
          *
          * Der Inhaltsschluessel aendert sich beim Passwortwechsel nicht —
          * nur die Huelle, die ihn verpackt. Er wird deshalb JETZT abgelegt,
          * gebunden an die alte UND die neue Huelle: Nimmt der Server an,
          * traegt die naechste Seite die neue und findet ihn; lehnt er ab,
          * bleibt die alte und findet ihn ebenso. Den neuen Datenschluessel
-         * muss damit niemand mehr aufbewahren — bis 23.3.x lag er dafuer im
-         * sessionStorage (`edk_neu`).
+         * muss damit niemand aufbewahren.
          *
          * Gemessen beim Bau: Die Seite nach dem Erfolg traegt noch die ALTE
          * Huelle in PAT_WRAP (auth_guard.php liest den Datensatz vor dem
          * Speichern). Ein Weg, der dort mit dem neuen Datenschluessel
-         * oeffnen wollte, scheiterte — die zweite Bindung macht die Frage,
+         * oeffnen wollte, scheitert — die zweite Bindung macht die Frage,
          * welche Huelle die Seite traegt, gegenstandslos. */
         if (PAT_WRAP && ckFuerAblage) {
           await EdCrypto.inhaltAblegen(ckFuerAblage, [
@@ -2299,8 +2290,8 @@ ui_seite_start(['titel' => 'Einstellungen',
           'klein' => 'Einsätze samt GPS-Daten und Ruhesegmenten, geschätzt',
           'plaketten' => ui_plakette(groesse_paar_text($fuell['bytes'], $fuell['grenze_bytes']),
                        ['ton' => 'neutral'])]); ?>
-      <?php /* GPS-DATEN VERDICHTEN als Zeile (E-OF-52): Die Karte dazu steht
-               unter Backup nur, wenn etwas fällig ist. */
+      <?php /* GPS-DATEN VERDICHTEN als Zeile: Die Karte dazu steht unter
+               Backup nur, wenn etwas fällig ist. */
             $vdProfil = count(spur2_faellig_kandidaten(db(), (int)$userId, time(), [], null));
             ui_zeile(['text' => 'GPS-Daten verdichten',
                       'klein' => $vdProfil === 0
@@ -2347,9 +2338,9 @@ ui_seite_start(['titel' => 'Einstellungen',
         <p class="feld-hinweis">Das Demo-Konto lässt sich nicht löschen — es setzt
            sich 30 Minuten nach der ersten Änderung ohnehin selbst zurück.</p>
       <?php else: ?>
-        <?php /* DAS WESENTLICHE ALS MELDUNG (Konzept OF, OF-01, Design.md 6):
-                 Frist und Endgültigkeit passen nicht in einen Satz und sind
-                 keine Erklärung, sondern eine Warnung. */ ?>
+        <?php /* DAS WESENTLICHE ALS MELDUNG (Design.md 6): Frist und
+                 Endgültigkeit passen nicht in einen Satz und sind keine
+                 Erklärung, sondern eine Warnung. */ ?>
         <?php ui_meldung('In dieser Zeit nimmt eine Anmeldung die Löschung zurück; '
             . 'danach sind Einsätze, GPS-Daten, Stammdaten und Konto-Backups endgültig '
             . 'fort, auch für die Verwaltung — nur dein Passwort öffnet sie.', null,
@@ -2374,7 +2365,7 @@ ui_seite_start(['titel' => 'Einstellungen',
           </div>
         </form>
         <script<?= kopf_nonce_attr() ?>>
-        /* ---- Kontoloeschung: Nachweis ableiten (R17-20, F-R17-67) --------
+        /* ---- Kontoloeschung: Nachweis ableiten --------
          *
          * AM FENSTER, IN DER ERFASSUNGSPHASE — und das ist tragend:
          * `confirm.js` faengt das Absenden am `document` in der
@@ -2818,7 +2809,7 @@ ui_seite_start(['titel' => 'Einstellungen',
       $sAkt   = [];
       if (!$sDef) {
           $sAkt[] = ['text' => 'Als Vorbelegung', 'symbol' => 'stern',
-                     'art' => 'leise-orange', 'form' => 'f-bdef-' . $sBid];
+                     'art' => 'leise-hervor', 'form' => 'f-bdef-' . $sBid];
       }
       $sAkt[] = ['text' => 'Bearbeiten', 'symbol' => 'stift',
                  'href' => 'einstellungen.php?t=standorte&eb=' . $sBid . '#standorte'];
@@ -3270,20 +3261,20 @@ ui_seite_start(['titel' => 'Einstellungen',
     <script src="<?= asset('assets/map_layers.js') ?>"></script>
     <script src="<?= asset('assets/geo.js') ?>"></script>
     <script src="<?= asset('assets/ortswahl.js') ?>"></script>
-    <?php /* DER KARTENFILTER. Er steht bei den Skripten dieses
-             Zweiges und nicht im Geruest: Ihn gibt es bisher nur auf der
-             Standortseite, und ein Skript, das auf jeder Seite laedt und auf
-             fuenf von sechs nichts findet, ist Ballast. Er braucht keine
+    <?php /* DER KARTENFILTER. Er steht bei den Skripten dieses Zweiges
+             und nicht im Geruest: Ihn gibt es nur auf der Standortseite,
+             und ein Skript, das auf jeder Seite laedt und auf fuenf von
+             sechs nichts findet, ist Ballast. Er braucht keine
              Reihenfolge — er haengt an nichts. */ ?>
     <script src="<?= asset('assets/kartenfilter.js') ?>"></script>
     <script<?= kopf_nonce_attr() ?>>
-    /* Ortsfelder der Stammdatenpflege beleben (E37). Dieselbe Komponente wie
+    /* Ortsfelder der Stammdatenpflege beleben. Dieselbe Komponente wie
      * am Einsatz — mit getrennter Suche, weil das Namensfeld hier den NAMEN
      * trägt und nicht die Adresse. Ohne Vorschlagsliste: Was hier entsteht,
      * IST die Vorschlagsliste.
      *
      * OHNE SPUR: Hier gibt es keinen Einsatz, also nichts aufzuzeichnen
-     * (M-S9-04, Anmerkung 6). Sonst ist es derselbe Dialog. */
+     * (Anmerkung 6). Sonst ist es derselbe Dialog. */
     <?= 'const ORTSFELDER = ' . json_js($ORTSFELDER) . ';' ?>
     ORTSFELDER.forEach(p => {
       const steuer = EdOrtsfeld.init({ praefix: p, getrennteSuche: true });
@@ -3293,7 +3284,7 @@ ui_seite_start(['titel' => 'Einstellungen',
 
     <script src="<?= asset('assets/dialog.js') ?>"></script>
     <script<?= kopf_nonce_attr() ?>>
-    /* DER RETTUNGSMITTEL-DIALOG RICHTET SICH NACH DEM TYP (E-S9-09/E-S9-19).
+    /* DER RETTUNGSMITTEL-DIALOG RICHTET SICH NACH DEM TYP.
      *
      * Rein anzeigend: Was zulässig ist, entscheidet der Server in 'veh_save'
      * über `pruef_rettungsmittel()`. Diese Zeilen nehmen der Ablehnung nur die
@@ -3307,9 +3298,9 @@ ui_seite_start(['titel' => 'Einstellungen',
      * nächsten Typ auseinander, und zwar still — genau das war mit den
      * Fähigkeiten bis zum Demo-Ausbau passiert.
      *
-     * OHNE GEWÄHLTE BETRIEBSART sind Rollen und Fähigkeiten verborgen
-     * (Web 7.0.0). Die Betriebsart ist nicht vorbelegt; Rollenhaken zu zeigen,
-     * bevor feststeht, welche überhaupt in Frage kommen, hiesse Auswahl
+     * OHNE GEWÄHLTE BETRIEBSART sind Rollen und Fähigkeiten verborgen.
+     * Die Betriebsart ist nicht vorbelegt; Rollenhaken zu zeigen, bevor
+     * feststeht, welche überhaupt in Frage kommen, hiesse Auswahl
      * anzubieten und sie gleich wieder wegzunehmen.
      *
      * DER STANDORT wird zum Feld, sobald der Typ keinen verlangt. Beim Typ
@@ -3356,11 +3347,10 @@ ui_seite_start(['titel' => 'Einstellungen',
         /* 3. Fähigkeiten — was der Typ in dieser Betriebsart zulässt.
               Die Regel steht in `VEHICLE_TYPEN[...].faehigkeiten` und nicht
               hier; sie ist dieselbe, die `veh_caps_erlaubt()` serverseitig
-              anwendet. Bis zum Demo-Ausbau stand hier `regel.rollen &&
-              kind === 'air'` — eine DRITTE Fassung der Regel, und sie war an
-              zwei Stellen enger als der Server: Ein Rettungsmittel des Typs
-              Bergwacht oder Sonstiges mit Betriebsart Luft durfte
-              Fähigkeiten führen, bekam die Häkchen aber nie zu sehen. */
+              anwendet. Eine eigene Fassung hier wäre enger als der Server:
+              Ein Rettungsmittel des Typs Bergwacht oder Sonstiges mit
+              Betriebsart Luft darf Fähigkeiten führen und bekäme die
+              Häkchen nie zu sehen. */
         var caps = f.querySelector('.vehcaps-zeile');
         var capsAn = regel.faehigkeiten === 'immer'
                      ? (kind === 'air' || kind === 'ground')
@@ -3395,8 +3385,8 @@ ui_seite_start(['titel' => 'Einstellungen',
     </script>
 <?php if ($dlgFehler !== null): ?>
     <script<?= kopf_nonce_attr() ?>>
-    /* NACH EINEM ABGELEHNTEN SPEICHERN GEHT DER DIALOG WIEDER AUF (E-S9-19).
-       Er trägt dann die verworfene Eingabe und die Meldung; `auf()` füllt
+    /* NACH EINEM ABGELEHNTEN SPEICHERN GEHT DER DIALOG WIEDER AUF. Er
+       trägt dann die verworfene Eingabe und die Meldung; `auf()` füllt
        bewusst NICHTS nach — im Markup steht schon das Richtige. */
     if (window.edDialog) { window.edDialog.auf(<?= json_js($dlgFehler['dialog']) ?>); }
     </script>
@@ -3406,16 +3396,15 @@ ui_seite_start(['titel' => 'Einstellungen',
     <?php /* DREI ZEILEN. Was in der Datei steht und warum das
              Passwort zählt, gehört an die Handlung — es steht in der Karte
              „Backup erstellen", direkt über der Passwortwahl. */ ?>
-    <?php /* EIN SATZ (Konzept OF, OF-P-15); dass der Browser ver- und
-             entschlüsselt, sagt die Karte „Backup erstellen" an der Handlung. */ ?>
+    <?php /* EIN SATZ; dass der Browser ver- und entschlüsselt, sagt die Karte
+             „Backup erstellen" an der Handlung. */ ?>
     <p class="seiten-erklaerung">Sichert <strong>alle</strong> deine Daten,
        verschlüsselt mit einem Passwort deiner Wahl, in eine Datei
        (<code>.edbak</code>) —
-       <?php /* DER RUECKWEG. Der Verweis zeigte bisher nur
-                in eine Richtung: Import / Export sagte nichts vom Backup, und
-                das Backup nichts vom Export. Beide Seiten bewegen die Daten
-                EINER NutzerIn — wer auf der falschen steht, soll die andere
-                genannt bekommen, nicht das Menue absuchen muessen. */ ?>
+       <?php /* DER RUECKWEG. Der Verweis zeigt in beide Richtungen. Beide
+                Seiten bewegen die Daten EINER NutzerIn — wer auf der
+                falschen steht, soll die andere genannt bekommen, nicht das
+                Menue absuchen muessen. */ ?>
        zum Weiterverarbeiten in Excel oder CSV gibt es
        <a href="import.php">Import / Export</a>.</p>
 
@@ -3428,10 +3417,10 @@ ui_seite_start(['titel' => 'Einstellungen',
     </div>
 
     <?php ui_karte_start(['titel' => 'Backup erstellen', 'id' => 'k-erstellen']); ?>
-      <?php /* WAS IN DER DATEI STEHT, GEHÖRT VOR DIE PASSWORTWAHL.
-               Vorher stand hier „ohne dieses Passwort ist die Datei wertlos" —
-               richtig, aber es beantwortet die falsche Frage. Wer ein Passwort
-               wählt, muss wissen, WAS er damit schützt. */ ?>
+      <?php /* WAS IN DER DATEI STEHT, GEHÖRT VOR DIE PASSWORTWAHL. „Ohne
+               dieses Passwort ist die Datei wertlos" wäre richtig, beantwortet
+               aber die falsche Frage. Wer ein Passwort wählt, muss wissen, WAS
+               er damit schützt. */ ?>
       <?php ui_meldung(
           'In dieser Datei stehen alle geschützten Angaben im Klartext — Namen, '
         . 'Geburtsdaten, Diagnosen, Einsatzorte. Zwischen ihnen und jedem, der die '
@@ -3445,26 +3434,26 @@ ui_seite_start(['titel' => 'Einstellungen',
          schwächer geschützt, und es ist ein Passwort weniger zu verwahren.
          <strong>Nicht</strong> geeignet, wenn die Datei an jemand anderen gehen soll.</p>
 
-      <?php /* ZWEI FELDER STATT EINES, DAS SEINE BEDEUTUNG WECHSELT.
-               Bis 23.3.x war `bpw1` beides: das Backup-Passwort und, mit dem
+      <?php /* ZWEI FELDER STATT EINES, DAS SEINE BEDEUTUNG WECHSELT. Bis
+               23.3.x war `bpw1` beides: das Backup-Passwort und, mit dem
                Schalter, das Kontopasswort — `autocomplete` wechselte per
                Skript von `new-password` auf `current-password` (gemeldet
                05.09.2026). Ein Passwortverwalter ordnet ein Feld aber beim
                Laden ein: Bitwarden bot am 28.10.2026 unter „Kontopasswort"
-               ein neu erzeugtes Passwort an. Jetzt stehen beide Felder ab dem
-               Laden im Markup, jedes mit seiner einen Bedeutung, und der
+               ein neu erzeugtes Passwort an. Deshalb stehen beide Felder ab
+               dem Laden im Markup, jedes mit seiner einen Bedeutung, und der
                Schalter blendet nur um. Daneben der Anmeldename, verborgen und
                als `username` gekennzeichnet: Ohne ihn weiß ein Verwalter
                nicht, welcher seiner Einträge zu diesem Passwort gehört.
 
-               EIN EIGENES FORMULAR (Backlog Nr. 430, BR5-07). Bis Web 23.7.1
-               standen alle drei Felder ohne `<form>`; Bitwarden fasste sie zu
-               einem Pseudo-Formular zusammen, sah `current-password` neben
-               zwei `new-password` und hielt es für einen Passwortwechsel — das
-               Menü am Feld zeigte „No items to show". Jetzt stehen Anmeldename
-               und Kontopasswort allein in einem Formular, die beiden Felder
-               für ein eigenes Passwort außerhalb. Abgeschickt wird es nie:
-               Enter löst „Backup erstellen" aus (Skript unten). */ ?>
+               EIN EIGENES FORMULAR. Ohne `<form>` fasste Bitwarden alle drei
+               Felder zu einem Pseudo-Formular zusammen, sähe
+               `current-password` neben zwei `new-password` und hielte es für
+               einen Passwortwechsel — das Menü am Feld zeigte „No items to
+               show". Deshalb stehen Anmeldename und Kontopasswort allein in
+               einem Formular, die beiden Felder für ein eigenes Passwort
+               außerhalb. Abgeschickt wird es nie: Enter löst „Backup
+               erstellen" aus (Skript unten). */ ?>
       <form id="bpwkfeld" hidden>
         <input type="text" name="username" autocomplete="username" hidden readonly
                value="<?= e($userEmail) ?>">
@@ -3516,12 +3505,12 @@ ui_seite_start(['titel' => 'Einstellungen',
              und er arbeitet es ab, solange der Reiter offen ist — ohne Knopf.
              Vorhandene Bausteine: Karte mit Plakette, `.tag-lese`,
              `.zustandszeile` mit Ladeplatz und Balken. */ ?>
-    <?php /* NUR BEI BEDARF (Konzept OF, OF-04, E-OF-52): Die Karte steht nur,
-             wenn nach dem stillen Abarbeiten auf der Startseite noch etwas
-             fällig ist — ein gescheiterter Lauf hinterlässt genau das. Sonst
-             steht die Zahl als Zeile unter „Was dein Konto hält" im Profil.
-             Gezählt wird über den Klartext-Umriss (`spur2_faellig_kandidaten()`),
-             derselbe Weg, den der Wartungslauf nimmt. */
+    <?php /* NUR BEI BEDARF: Die Karte steht nur, wenn nach dem stillen
+             Abarbeiten auf der Startseite noch etwas fällig ist — ein
+             gescheiterter Lauf hinterlässt genau das. Sonst steht die Zahl
+             als Zeile unter „Was dein Konto hält" im Profil. Gezählt wird
+             über den Klartext-Umriss (`spur2_faellig_kandidaten()`), derselbe
+             Weg, den der Wartungslauf nimmt. */
           $vdZahl = count(spur2_faellig_kandidaten(db(), (int)$userId, time(), [], null)); ?>
     <?php if ($vdZahl > 0): ?>
     <?php ui_karte_start(['titel' => 'GPS-Daten verdichten', 'id' => 'k-verdichten',
@@ -3615,15 +3604,19 @@ ui_seite_start(['titel' => 'Einstellungen',
              seine Vorgabeliste, und crypto.js fiele weg. */ ?>
     <script src="<?= asset('assets/vendor/zipjs.min.js') ?>"></script>
     <script<?= kopf_nonce_attr() ?>>
-    // Eigenes Konto — nur fuer den Vergleich mit der Herkunft der Datei (M5-13).
+    // Eigenes Konto — nur fuer den Vergleich mit der Herkunft der Datei.
     const KONTO_MAIL = <?= json_js($userEmail) ?>;
     const KONTO_NAME = <?= json_js($userName) ?>;
     /* Die Fassung der Anwendung wandert ins Manifest des Backups: Wer eine
        Datei in zwei Jahren wiederfindet, soll ihr ansehen, womit sie
        entstanden ist. */
     const WEB_VERSION = <?= json_js(WEB_VERSION) ?>;
+    <?php require_once __DIR__ . '/backup_lib.php';   // Kennungen und Satz stehen dort, einmal ?>
+    const MANIFEST_KENNUNG = <?= json_js(EDBAK_MANIFEST_KENNUNG) ?>;
+    const KENNUNG_ALT = <?= json_js(EDBAK_KENNUNG_ALT) ?>;
+    const ALT_SATZ = <?= json_js(EDBAK_ALT_SATZ) ?>;
 
-    /* EINE WACHE, wie sie import_ui.js seit je hat: Ein vergessener
+    /* EINE WACHE, wie in import_ui.js: Ein vergessener
        Skriptverweis ergibt sonst „zip is not defined" genau in dem Augenblick,
        in dem jemand seine Daten sichern will. */
     if (typeof zip === 'undefined') {
@@ -3632,22 +3625,20 @@ ui_seite_start(['titel' => 'Einstellungen',
     const expState = document.getElementById('expstate');
     const impState = document.getElementById('impstate');
 
-    /* ---- Ortsdaten beim Einspielen verschließen (S11-06b, E-S11-55) -----
+    /* ---- Ortsdaten beim Einspielen verschließen -----
      *
-     * Seit S11 nimmt der Server Orte der Phasen, Reanimation und Spur nur
-     * noch verschlossen an, Transportziel und Ortshöhe nur im `pat_blob`.
-     * Eine Sicherung der Nutzlast 13 trägt Orte, Reanimation und Punkte
-     * offen in ihrem verschlossenen Container, Transportziel und Ortshöhe im
-     * `pat`. (Bis Web 22.7.0 nahmen diese Helfer jede Nutzlast von 6 bis 13
-     * an, samt Klartextspalten und SPUR1 — S11-12, E-S11-85.)
+     * Der Server nimmt Orte der Phasen, Reanimation und Spur nur
+     * verschlossen an, Transportziel und Ortshöhe nur im `pat_blob`. Eine
+     * Sicherung der Nutzlast 13 trägt Orte, Reanimation und Punkte offen in
+     * ihrem verschlossenen Container, Transportziel und Ortshöhe im `pat`.
      * Diese Helfer bringen es vor dem Senden in die Form, die der Server
      * annimmt, an EINER Stelle für beide Rückwege. Was er trotzdem im
      * Klartext bekommt, weist er mit 400 ab (`edbak_klartext_fund()`).
      *
      * Die Hülle wird an die `client_ref` gebunden, unter der der Eintrag
-     * angelegt wird. Fehlt sie in der Datei, vergibt der Browser sie jetzt
-     * selbst (bis Web 22.4.0 tat es der Server) — sonst passte die Bindung
-     * nicht zur Kennung, die der Server erfände. */
+     * angelegt wird. Fehlt sie in der Datei, vergibt der Browser sie
+     * selbst — sonst passte die Bindung nicht zur Kennung, die der Server
+     * erfände. */
     const rwZahl = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)))
       ? null : Number(v);
     /* Zeitpunkt der Datei → Sekunden: SQL-Form (UTC) oder ISO; ohne Zone gilt
@@ -3677,7 +3668,7 @@ ui_seite_start(['titel' => 'Einstellungen',
       const punkte = [...nach.values()].sort((a, b) => a.seq - b.seq);
       if (!punkte.length) { return []; }
       /* Eine ausgedünnte Spur bleibt ausgedünnt: EIN gepacktes Stück der
-         Stufe 3, das die ganze Originalspur deckt (S11-07, E-S11-71). */
+         Stufe 3, das die ganze Originalspur deckt. */
       if (Number(stufe) === 3) {
         const von = punkte[0].seq;
         return [await EdOrtsdaten.gepacktBauen(punkte, art, ref, {
@@ -3693,10 +3684,7 @@ ui_seite_start(['titel' => 'Einstellungen',
      */
     async function rwEinsatz(m, z) {
       const ref = rwRef(m);
-      /* Transportziel und Ortshöhe kommen im `pat` (Nutzlast 13). Bis
-         Web 22.7.0 zog dieser Helfer sie aus den Spalten älterer Dateien
-         hinein; eine Datei, die sie noch als Spalte trägt, weist der Server
-         ab (`edbak_klartext_fund()`). */
+      /* Transportziel und Ortshöhe kommen im `pat` (Nutzlast 13). */
 
       const phasen = Array.isArray(m.phases) ? m.phases.filter((p) => p && typeof p === 'object') : [];
       const reas = Array.isArray(m.resus) ? m.resus : [];
@@ -3724,19 +3712,18 @@ ui_seite_start(['titel' => 'Einstellungen',
     }
 
     /** Ein Ruhesegment der Datei: nur die Kennung (die Spur kommt im
-        Spurteil). Bis Web 22.7.0 verschloss es hier auch die Punkte einer
-        Nutzlast 6 oder 7. */
+        Spurteil). */
     async function rwRuhe(r) {
       rwRef(r);
     }
 
-    /* DIE GESPERRTEN ZEITRÄUME DER DATEI, je Kennung der Aufzeichnung
-       (KA-14, F-KA-122): Löschvermerke am Ruhesegment (`loeschungen`) und
-       die Quellen der Schnitte am Einsatz (`schnitte`). Der Server legt sie
-       als Sperrvermerke an; mit der Weiche an braucht sie zusätzlich das
+    /* DIE GESPERRTEN ZEITRÄUME DER DATEI, je Kennung der Aufzeichnung:
+       Löschvermerke am Ruhesegment (`loeschungen`) und die Quellen der
+       Schnitte am Einsatz (`schnitte`). Der Server legt sie als
+       Sperrvermerke an; mit der Weiche an braucht sie zusätzlich das
        Standbuch, sonst geht eine Spur mit Lücke nicht mehr auf (`luecke`).
-       `rwSpurteil()` trägt dort die ein, die eine Lücke decken, bevor es die
-       Stücke sendet. */
+       `rwSpurteil()` trägt dort die ein, die eine Lücke decken, bevor es
+       die Stücke sendet. */
     function rwSperrenMerken(teil, z) {
       const dazu = (ref, von, bis) => {
         von = Number(von); bis = Number(bis);
@@ -3765,9 +3752,9 @@ ui_seite_start(['titel' => 'Einstellungen',
 
     /**
      * Ein Spurteil verschlossen übertragen. Zwei Formen kommen an: Punkte
-     * (Nutzlast 13) und Stücke, wie sie in einer Kontosicherung ab S11-06c
-     * liegen. (Bis Web 22.7.0 dazu SPUR1-Blobs der Nutzlast 8 bis 12.) `karte` nennt je `spur_ref` Art,
-     * Kennung und `client_ref` im Zielkonto (`edbak_restore()`).
+     * (Nutzlast 13) und Stücke, wie sie in einer Kontosicherung
+     * liegen. `karte` nennt je `spur_ref` Art, Kennung und `client_ref`
+     * im Zielkonto (`edbak_restore()`).
      *
      * ZWEI GRENZEN, NICHT EINE. Die Größe deckelt der POST (Z3: 2 MB); die
      * ANZAHL deckelt der Endpunkt (BACKUP_SPUREN_RESTORE_MAX in
@@ -3776,7 +3763,7 @@ ui_seite_start(['titel' => 'Einstellungen',
      * STEHT AN ZWEI ORTEN, und das ist bekannt: hier und im Endpunkt.
      * `tools/proben/wiederherstellung/` hält sie zusammen.
      *
-     * Eine lange Spur geht seit S11-06b über mehrere Anfragen (ein Punkt
+     * Eine lange Spur geht über mehrere Anfragen (ein Punkt
      * kostet verschlossen rund 19 Byte); die Fortsetzung trägt
      * `fortsetzung`, damit der Server sie nicht zweimal zählt.
      */
@@ -3800,20 +3787,20 @@ ui_seite_start(['titel' => 'Einstellungen',
         }
         happen = []; groesse = 0;
       };
-      /* ERST BAUEN, DANN DAS STANDBUCH, DANN SENDEN (KA-14, F-KA-122).
-         Eine Lücke in der Folge der Stücke gilt in Fassung 2 nur mit einem
-         Vermerk im Standbuch, sonst geht die Spur mit `luecke` nicht mehr
-         auf. Deshalb zuerst alle Stücke dieses Teils bauen und ihre Lücken
+      /* ERST BAUEN, DANN DAS STANDBUCH, DANN SENDEN. Eine Lücke in der
+         Folge der Stücke gilt in Fassung 2 nur mit einem Vermerk im
+         Standbuch, sonst geht die Spur mit `luecke` nicht mehr auf.
+         Deshalb zuerst alle Stücke dieses Teils bauen und ihre Lücken
          bestimmen; jede Lücke braucht einen Vermerk aus der Datei, der sie
          deckt (`rwSperrenMerken()`), und nur DER geht ins Standbuch — ein
          Vermerk ohne Lücke braucht niemand (die Quelle eines Schnitts
-         behält ihre Punkte; seit F-KA-130 blendet ein Vermerk sie auch
-         nicht mehr aus). Je Blatt ein
-         Schreiben. Hat eine Lücke keinen Vermerk oder scheitert das
+         behält ihre Punkte, ein Vermerk blendet sie nicht aus). Je Blatt
+         ein Schreiben. Hat eine Lücke keinen Vermerk oder scheitert das
          Schreiben, geht diese Spur NICHT hinaus und steht als abgelehnt in
          der Meldung — eingespielt ginge sie nicht auf, und die Meldung
          sagte trotzdem „übernommen". Mit der Weiche aus gibt es keine
-         Regel für Lücken und nichts zu vermerken. */
+         Regel für Lücken und nichts zu vermerken.
+         */
       const gebaut = [], vermerke = [];
       for (const e of (teil.spuren || [])) {
         const ziel = karte[String(e.spur_ref)];
@@ -3822,9 +3809,9 @@ ui_seite_start(['titel' => 'Einstellungen',
         let stuecke, stufe = Number(e.stufe) || 0;
         try {
           if (Array.isArray(e.stuecke)) {
-            /* Stücke einer Kontosicherung: wie sie liegen — oder, auf dem
-               Freigabeweg aus einem anderen Konto, geöffnet und neu
-               verschlossen (`stueckeUm`, S11-06c). */
+            /* Stücke einer Kontosicherung: wie sie liegen — oder,
+               auf dem Freigabeweg aus einem anderen Konto, geöffnet
+               und neu verschlossen (`stueckeUm`). */
             stuecke = stueckeUm ? await stueckeUm(e, ziel, art) : e.stuecke;
           } else if (Array.isArray(e.punkte)) {
             stuecke = await rwStuecke(e.punkte, art, ziel.ref, stufe, Number(e.n_original) || 0);
@@ -3835,8 +3822,8 @@ ui_seite_start(['titel' => 'Einstellungen',
           z.abgelehnt.push(`${ziel.art} ${ziel.id}: ${err.message}`);
           continue;
         }
-        /* Seit Web 27.0.0 sind alle Stücke Fassung 2 (KA-07); jede Lücke
-           braucht einen Vermerk. */
+        /* Alle Stücke sind Fassung 2; jede Lücke braucht einen Vermerk.
+           */
         {
           const luecken = rwLuecken(stuecke);
           const da = z.sperren.get(ziel.ref) || [];
@@ -3869,9 +3856,7 @@ ui_seite_start(['titel' => 'Einstellungen',
                            + `${(err && (err.grund || err.message)) || 'unbekannt'})`);
           continue;
         }
-        /* Bis Web 22.7.0 kam `fortsetzung` auch aus der Datei: Eine
-           Kontosicherung trug Altbestand und Stücke einer Spur als zwei
-           Einträge (S11-06c). */
+        /* */
         let eintrag = null, erstes = true;
         for (const st of stuecke) {
           const g = String(st.huelle || '').length + 120;
@@ -3918,12 +3903,12 @@ ui_seite_start(['titel' => 'Einstellungen',
           + 'sie sich beim Sichern nicht öffnen ließen; lesbar sind sie nur mit dem '
           + 'Schlüsselpaar des Kontos, aus dem die Sicherung stammt.' : '');
 
-    /* ---- Zustandszeilen als Meldungen (E-P3-16) --------------------------
+    /* ---- Zustandszeilen als Meldungen --------------------------
      *
      * Das Backup meldet viel: Fortschritt („Daten werden geladen …"),
-     * Fehlschläge („Das ist nicht dein Kontopasswort") und Erfolge („Fertig:
-     * 82 Einsätze"). Bis Web 9.7.1 stand alles in derselben grauen Zeile —
-     * ein misslungener Export sah aus wie ein Zwischenstand.
+     * Fehlschläge („Das ist nicht dein Kontopasswort") und Erfolge
+     * („Fertig: 82 Einsätze"). In derselben grauen Zeile saehe ein
+     * misslungener Export aus wie ein Zwischenstand.
      *
      * `melde()` trägt den Ton: 'fehler' rot, 'ok' blau mit Haken, sonst eine
      * schlichte Zeile für den laufenden Fortschritt. Ein Fortschrittstext
@@ -3938,15 +3923,12 @@ ui_seite_start(['titel' => 'Einstellungen',
       if (!el) { return; }
       if (!text) { el.innerHTML = ''; return; }
       if (!ton) { el.textContent = text; return; }
-      /* DAS MARKUP KOMMT AUS EdHtml.meldung() (Schritt 15 AP8e, Z37).
+      /* DAS MARKUP KOMMT AUS EdHtml.meldung().
        *
-       * Hier stand ein eigener Nachbau mit EIGENER Ton-zu-Symbol-Tabelle,
-       * und die hatte VIER Eintraege: `schutz` fehlte. Ein Nachbau, der
-       * dieselbe Tabelle noch einmal fuehrt, laeuft frueher oder spaeter
-       * auseinander -- dieser hier hat es schon einmal getan und liess
-       * `warn` in den Sonst-Zweig fallen, also das Hinweiszeichen bei genau
-       * den Meldungen, die auffallen sollen. Behoben wurde das damals HIER
-       * und nicht an der einen Stelle; jetzt gibt es die eine Stelle.
+       * Kein eigener Nachbau mit EIGENER Ton-zu-Symbol-Tabelle: Ein
+       * Nachbau, der dieselbe Tabelle noch einmal fuehrt, laeuft frueher
+       * oder spaeter auseinander. Faellt `warn` dabei in den Sonst-Zweig, steht
+       * das Hinweiszeichen bei genau den Meldungen, die auffallen sollen.
        * EdHtml.meldung() ist zeichengleich mit ui_meldung_markup()
        * (server/ui.php) und fuehrt die vollen FUENF Toene.
        *
@@ -3971,8 +3953,8 @@ ui_seite_start(['titel' => 'Einstellungen',
       return k;
     }
 
-    /* GPS-Daten verdichten (S11-07, M-S11-02): die Karte arbeitet ab, was
-       fällig ist, sobald der Schlüssel da ist — ohne eigenen Dialog. */
+    /* GPS-Daten verdichten: die Karte arbeitet ab, was fällig ist, sobald
+       der Schlüssel da ist — ohne eigenen Dialog. */
     if (document.getElementById('k-verdichten') && window.EdWartungslauf) {
       EdWartungslauf.karte({ wrap: PAT_WRAP, faellig: document.getElementById('vd-faellig'),
                              zustand: document.getElementById('vd-zustand') });
@@ -3980,7 +3962,7 @@ ui_seite_start(['titel' => 'Einstellungen',
     document.getElementById('lockwarn_unlock').addEventListener('click', () => ck());
     ck();
 
-    /* ---- Kontopasswort als Backup-Passwort anbieten (M2-03, D4) ----------
+    /* ---- Kontopasswort als Backup-Passwort anbieten ----------
      *
      * WARUM DAS SICHER GEHT, OHNE DEN SERVER ZU FRAGEN
      * Das Kontopasswort liegt hier nicht vor — die Sitzung führt nur die
@@ -4003,11 +3985,11 @@ ui_seite_start(['titel' => 'Einstellungen',
     bpwKonto.addEventListener('change', () => {
       const an = bpwKonto.checked;
       document.getElementById('bpwkontohinweis').hidden = !an;
-      /* Nur umblenden (Nr. 405): das Kontopasswort-Feld zeigen, das Feld
-         für ein eigenes Backup-Passwort samt Wiederholung und Güte
-         verbergen — oder umgekehrt. Die Wiederholung entfällt beim
-         Kontopasswort: Ein falsch getipptes fällt unten beim Öffnen der
-         Hülle auf, nicht erst beim Öffnen der Datei. */
+      /* Nur umblenden: das Kontopasswort-Feld zeigen, das Feld für ein
+         eigenes Backup-Passwort samt Wiederholung und Güte verbergen —
+         oder umgekehrt. Die Wiederholung entfällt beim Kontopasswort:
+         Ein falsch getipptes fällt unten beim Öffnen der Hülle auf,
+         nicht erst beim Öffnen der Datei. */
       document.getElementById('bpwkfeld').hidden = !an;
       document.getElementById('bpw1feld').hidden = an;
       document.getElementById('bpw2label').hidden = an;
@@ -4016,10 +3998,11 @@ ui_seite_start(['titel' => 'Einstellungen',
       bpw2.value = '';
       expState.textContent = '';
     });
-    /* Das Formular des Kontopassworts (Nr. 430) geht nie an den Server:
-       Enter darin heißt „Backup erstellen". Über die Taste und nicht nur
-       über `submit`: Ein Formular ohne Absendeknopf mit zwei Feldern (der
-       verborgene Anmeldename zählt mit) schickt bei Enter gar nicht ab. */
+    /* Das Formular des Kontopassworts geht nie an den Server: Enter darin
+       heißt „Backup erstellen". Über die Taste und nicht nur über
+       `submit`: Ein Formular ohne Absendeknopf mit zwei Feldern (der
+       verborgene Anmeldename zählt mit) schickt bei Enter gar nicht ab.
+       */
     const bpwkForm = document.getElementById('bpwkfeld');
     bpwkForm.addEventListener('submit', (ev) => { ev.preventDefault(); });
     bpwkForm.addEventListener('keydown', (ev) => {
@@ -4040,11 +4023,11 @@ ui_seite_start(['titel' => 'Einstellungen',
         }
         expState.textContent = 'Kontopasswort wird geprüft…';
         try {
-          /* Der Nachweis ist, dass sich die Hülle öffnen lässt — seit S10
-           * also über den Datenschlüssel aus Hälfte UND Server-Anteil
-           * (E-S10-08). Mit `decrypt()` scheiterte es hier an jeder
-           * `edka2:`-Hülle, und die Meldung behauptete dann „das ist nicht
-           * dein Kontopasswort" für ein richtiges Passwort. */
+          /* Der Nachweis ist, dass sich die Hülle öffnen lässt — also
+           * über den Datenschlüssel aus Hälfte UND Server-Anteil. Mit
+           * `decrypt()` scheiterte es hier an jeder `edka2:`-Hülle, und
+           * die Meldung behauptete dann „das ist nicht dein
+           * Kontopasswort" für ein richtiges Passwort. */
           const k = await EdCrypto.deriveKeys(pw, KDF_SALT, KDF_ITER);
           const dk = await EdCrypto.datenschluessel(k.haelfteHex, PAT_WRAP,
                                                     KONTO_ANTEILE);
@@ -4111,7 +4094,7 @@ ui_seite_start(['titel' => 'Einstellungen',
          * WARUM NICHT AM STÜCK. Der Kern eines 5000er-Bestands ist 10,5 MB.
          * Auf dem Rückweg wäre das ein POST von 9,4 MB gegen ein Serverlimit,
          * das niemand kennt — nginx deckelt in der Vorgabe bei 1 MB. Und im
-         * Server kostet der Bau am Stück 39,5 MB von 64 (Z3), wachsend mit
+         * Server kostet der Bau am Stück 39,5 MB von 64, wachsend mit
          * dem Bestand; in Fenstern sind es 10,0 MB. Beides gemessen am
          * 31.08.2026, die Zahlen stehen in `api/backup_data.php`.
          *
@@ -4133,12 +4116,12 @@ ui_seite_start(['titel' => 'Einstellungen',
         const eintragsteile = [];
         const index = [];
         let n = 0, unlesbar = 0, ortUnlesbar = 0;
-        /* Das Schlüsselpaar des Kontos (S11-06a) — erst geholt, wenn eine
-           Hülle oder ein Stück es braucht; ein Konto ohne beides sichert wie
-           bisher, auch ohne Paar. */
+        /* Das Schlüsselpaar des Kontos — erst geholt, wenn eine Hülle
+           oder ein Stück es braucht; ein Konto ohne beides sichert
+           auch ohne Paar. */
         let paar = null;
         /* `fuerViele()`: Das Standbuch reist am Paar mit, statt je Hülle
-           neu geholt zu werden (Nr. 569). */
+           neu geholt zu werden. */
         const paarHolen = async () => (paar = paar
           || await EdOrtsdaten.fuerViele(await EdOrtsdaten.schluessel(key)));
         /* Zeitpunkte der Datei: SQL-Form in UTC, wie die Spalten sie tragen. */
@@ -4147,15 +4130,14 @@ ui_seite_start(['titel' => 'Einstellungen',
         /* spur_ref -> Stufe und Originalzahl aus dem Kern, für den Spurteil. */
         const umrissVon = new Map();
 
-        /* DIE EINSATZHÜLLE ÖFFNEN (S11-06a, Nutzlast 13, E-S11-56).
+        /* DIE EINSATZHÜLLE ÖFFNEN (Nutzlast 13).
          *
-         * Seit S11-04 liegen Phasenkoordinaten und Reanimation verschlossen
-         * in `ort_huelle`; die Tabellen tragen die Phasen ohne Ort und keine
-         * Reanimation mehr. Die Sicherung legt beides OFFEN in den Kern —
-         * der Kern ist mit dem Sicherungspasswort verschlossen, und die
-         * Datei soll sich auch in ein Konto mit anderem Schlüsselpaar
-         * einspielen lassen. Bis Web 22.4.0 fehlten Orte und Reanimation
-         * dieser Einsätze in jeder Sicherung (F-S11-63).
+         * Phasenkoordinaten und Reanimation liegen verschlossen in
+         * `ort_huelle`; die Tabellen tragen die Phasen ohne Ort und keine
+         * Reanimation. Die Sicherung legt beides OFFEN in den Kern — der
+         * Kern ist mit dem Sicherungspasswort verschlossen, und die Datei
+         * soll sich auch in ein Konto mit anderem Schlüsselpaar einspielen
+         * lassen.
          *
          * Geht eine Hülle nicht auf, bleibt sie als Chiffretext in der
          * Datei (`ort_unlesbar`), genau wie ein unlesbares `pat_blob`: Mit
@@ -4205,7 +4187,7 @@ ui_seite_start(['titel' => 'Einstellungen',
             throw new Error('Die Antwort des Servers ist unvollständig. '
                           + 'Es wurde KEINE Datei erzeugt.');
           }
-          /* NACHZÄHLEN, WAS ANGEKOMMEN IST (S2/AP5b).
+          /* NACHZÄHLEN, WAS ANGEKOMMEN IST.
              Die Schleife rückt um FENSTER weiter, gleichgültig wie viel
              zurückkam. Lieferte ein Fenster weniger — aus welchem Grund auch
              immer —, fehlten diese Einträge im Backup, und die
@@ -4220,9 +4202,9 @@ ui_seite_start(['titel' => 'Einstellungen',
               + `${bekommen} statt ${soll} Einträgen. Es wurde KEINE Datei erzeugt.`);
           }
 
-          /* Entschlüsseln je Fenster — dieselbe Schleife wie bisher (Baustein
-             B8), nur eben stückweise. Damit ist auch dieser Schritt
-             beschränkt und nicht mehr so groß wie der Bestand. */
+          /* Entschlüsseln je Fenster — stückweise (Baustein B8).
+             Damit ist auch dieser Schritt beschränkt und nicht
+             so groß wie der Bestand. */
           const zahl = await EdPat.entschluessleListe(f.missions, key);
           n += zahl.ok; unlesbar += zahl.unlesbar;
           for (const m of f.missions) {
@@ -4262,13 +4244,12 @@ ui_seite_start(['titel' => 'Einstellungen',
          * Teil. Eine über die Grenze gestückelte wäre nur mit beiden Teilen
          * brauchbar, und dann hätte die Teilung nichts gebracht.
          *
-         * 100 000 Punkte je Teil (S11-06a). Bis Nutzlast 12 waren es
-         * 250 000: Ein Punkt kostete als SPUR1 3,56 Byte (S2/AP1), als
-         * Base64 4,77 — rund 1,2 MB je Teil. Seit Nutzlast 13 steht die
-         * Spur als Punktliste im Teil; gemessen am 16.10.2026 an 250 000
-         * Punkten einer Zufallsspur: 11,8 MB JSON, 3,07 MB nach gzip, also
-         * 12,3 Byte je Punkt. 100 000 Punkte halten den Teil bei rund
-         * 1,2 MB wie bisher. */
+         * 100 000 Punkte je Teil. Bis Nutzlast 12 waren es 250 000: Ein
+         * Punkt kostete als SPUR1 3,56 Byte, als Base64 4,77 —
+         * rund 1,2 MB je Teil. Die Spur steht als Punktliste im Teil;
+         * gemessen an 250 000 Punkten einer Zufallsspur: 11,8 MB JSON,
+         * 3,07 MB nach gzip, also 12,3 Byte je Punkt. 100 000 Punkte
+         * halten den Teil bei rund 1,2 MB. */
         const TEIL_PUNKTE = 100000;
         const teileplan = [];
         let laufend = [], laufendePunkte = 0;
@@ -4283,7 +4264,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         const gesamt = 1 + eintragsteile.length + teileplan.length;
         const kennung = EdCrypto.randomHex(16);
 
-        /* EINE PBKDF2 FÜR ALLE TEILE (E-S2-10). Bei zwanzig Teilen wären es
+        /* EINE PBKDF2 FÜR ALLE TEILE. Bei zwanzig Teilen wären es
          * sonst zwanzig Ableitungen zu je KDF_ITER Runden — auf einem
          * gedrosselten Telefon Minuten reines Warten. */
         expState.textContent = 'Schlüssel wird abgeleitet…';
@@ -4300,16 +4281,15 @@ ui_seite_start(['titel' => 'Einstellungen',
           teileliste.push({ name, art, sha256: await EdCrypto.sha256Hex(bytes) });
           /* Gespeichert, nicht gepackt. Die Teile sind bereits gzip UND
              verschlüsselt; ein zweiter Packlauf kostet Zeit und bringt
-             nichts.
-             `compressionMethod: 0`, NICHT `level: 0` (Web 23.0.3). zip.js
+             nichts. `compressionMethod: 0`, NICHT `level: 0`. zip.js
              schaltet bei jeder Stufe außer 6 die native CompressionStream
              ab und lädt seinen eigenen Packer als WebAssembly — auch für
              Stufe 0, wo gar nicht gepackt wird. Die CSP verbietet das
              (`wasm-eval`, `connect-src data:`), zip.js fängt den Fehlschlag
              still ab, und jede Sicherung schrieb zwei CSP-Berichte in den
              Reiter Betrieb. Gemessen am 21.10.2026: dasselbe Archiv bis auf
-             die Zeitstempel (Flags, Fassungen, Prüfsummen gleich);
-             Berichte in Chromium 2 → 0, Firefox und WebKit 0 → 0. */
+             die Zeitstempel (Flags, Fassungen, Prüfsummen gleich); Berichte
+             in Chromium 2 → 0, Firefox und WebKit 0 → 0. */
           await zw.add(name, new zip.Uint8ArrayReader(bytes), { compressionMethod: 0 });
           nr++;
           return bytes.length;
@@ -4339,10 +4319,10 @@ ui_seite_start(['titel' => 'Einstellungen',
             for (let k = 0; k < dieser.length; k += BLOCK) {
               const ids = dieser.slice(k, k + BLOCK).map(e => e.id);
               const refNach = new Map(dieser.slice(k, k + BLOCK).map(e => [e.id, e.spur_ref]));
-              /* EIN ANLAUF JE BLOCK (S11-06a). Bis Nutzlast 12 kodierte der
-                 Server SPUR1 unter einer Zeitgrenze und meldete einen Rest
-                 als `offen`, den der Browser bis zu zehnmal nachholte. Die
-                 Form `punkte` liest nur und kodiert nichts; die Arbeit — das
+              /* EIN ANLAUF JE BLOCK. Bis Nutzlast 12 kodierte der Server
+                 SPUR1 unter einer Zeitgrenze und meldete einen Rest als
+                 `offen`, den der Browser bis zu zehnmal nachholte. Die Form
+                 `punkte` liest nur und kodiert nichts; die Arbeit — das
                  Öffnen der Stücke — liegt hier im Browser. */
               {
                 /* OHNE `vorgang`, und das ist kein Versehen. Dieser Wurf
@@ -4351,9 +4331,9 @@ ui_seite_start(['titel' => 'Einstellungen',
                    Fehlerquellen dieses Knopfes. Mit einem zweiten hier
                    stuende in der Anzeige „Der Export ist fehlgeschlagen:
                    Das Laden der GPS-Daten ist fehlgeschlagen: ...", also
-                   zwei Fehlgeschlagen-Klauseln hintereinander. Gefunden
-                   beim Gegenlesen; die uebrigen inneren Wuerfe dieses Wegs
-                   tragen aus demselben Grund seit jeher keinen. */
+                   zwei Fehlgeschlagen-Klauseln hintereinander. Die
+                   uebrigen inneren Wuerfe dieses Wegs tragen aus demselben
+                   Grund keinen. */
                 const a = await EdApi.postJson('api/backup_spuren.php',
                   { owner_type: art, ids: ids, form: 'punkte' });
                 if (!a.ok) {
@@ -4361,19 +4341,19 @@ ui_seite_start(['titel' => 'Einstellungen',
                      ein Zustandsbericht ist und kein Fehlertext. */
                   throw new Error(a.meldung + ' Es wurde KEINE Datei erzeugt.');
                 }
-                /* DIE FORM `punkte` (S11-06a): je Spur die verschlossenen
-                   Stücke, geöffnet und nach Punktnummer entdoppelt; ein Stück,
-                   das nicht aufgeht, wird gemeldet. (Bis Web 22.7.0 kam der
-                   Altbestand als Klartextpunkte dazu.) Die
-                   Sperrzeiten gehen NICHT ein: Die Sperrvermerke reisen am
-                   Einsatz mit (`schnitte`) und sperren nach dem Einspielen
-                   dieselben Punkte wieder; die Zahl im Kern zählt sie mit. */
+                /* DIE FORM `punkte`: je Spur die verschlossenen Stücke,
+                   geöffnet und nach Punktnummer entdoppelt; ein Stück, das
+                   nicht aufgeht, wird gemeldet.) Die Sperrzeiten gehen
+                   NICHT ein: Die Sperrvermerke reisen am Einsatz mit
+                   (`schnitte`) und sperren nach dem Einspielen dieselben
+                   Punkte wieder; die Zahl im Kern zählt sie mit. */
                 const spuren = (a.daten && a.daten.spuren) || {};
-                /* DIE SPUREN EINES BLOCKS ZUSAMMEN ÖFFNEN (Nr. 569), nicht
-                   eine nach der anderen: Die Rechnung an der Hülle läuft
-                   neben dem Hauptfaden, und er wartete sonst je Hülle auf
-                   sie. Ausgewertet wird danach in der Reihenfolge der
-                   Antwort — Meldungen und Einträge stehen wie bisher. */
+                /* DIE SPUREN EINES BLOCKS ZUSAMMEN ÖFFNEN, nicht eine
+                   nach der anderen: Die Rechnung an der Hülle läuft
+                   neben dem Hauptfaden, und er wartete sonst je Hülle
+                   auf sie. Ausgewertet wird danach in der Reihenfolge
+                   der Antwort — Meldungen und Einträge stehen in ihrer
+                   Folge. */
                 const liste = Object.entries(spuren);
                 /* Das Paar einmal vorweg — fehlt es, trägt jede Spur des
                    Blocks diesen Fehler, wie zuvor je Spur. */
@@ -4424,7 +4404,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         /* DAS MANIFEST ZULETZT — es kennt dann alle Prüfsummen. */
         expState.textContent = 'Manifest wird geschrieben…';
         const manifest = {
-          format: 'einsatzdoku-backup-manifest',
+          format: MANIFEST_KENNUNG,
           fassung: 4,
           kennung: kennung,
           erzeugt_am: new Date().toISOString(),
@@ -4437,16 +4417,14 @@ ui_seite_start(['titel' => 'Einstellungen',
           spuren: spurenGesamt,
           punkte: punkteGesamt,
           pat_key_check: kopf.pat_key_check || null,
-          /* WIE VIELE EINSAETZE IHRE ANGABEN VERSCHLUESSELT MITBRINGEN
-             (S2/AP5b). Der Erzeuger weiss es — er hat es eben gezaehlt.
+          /* WIE VIELE EINSAETZE IHRE ANGABEN VERSCHLUESSELT MITBRINGEN. Der Erzeuger weiss es — er hat es eben gezaehlt.
              Der Einspielweg kann es bei Fassung 4 NICHT mehr feststellen,
              ohne alle Eintragsteile zu oeffnen; ohne diese Zahl muesste er
-             raten und fragte dann auch dann, wenn es nichts zu fragen gibt
-             (F-S2-D). */
+             raten und fragte dann auch dann, wenn es nichts zu fragen gibt. */
           unlesbar: unlesbar,
-          /* Einsätze, deren Hülle sich nicht öffnen ließ (S11-06a). Sie
-             tragen sie als Chiffretext (`ort_unlesbar`); der Einspielweg
-             fragt nach, statt sie still ohne Orte anzulegen. */
+          /* Einsätze, deren Hülle sich nicht öffnen ließ. Sie tragen
+             sie als Chiffretext (`ort_unlesbar`); der Einspielweg fragt
+             nach, statt sie still ohne Orte anzulegen. */
           ort_unlesbar: ortUnlesbar,
         };
         const manifestBytes = await EdCrypto.sealTeilJson(vorgang, manifest,
@@ -4461,25 +4439,20 @@ ui_seite_start(['titel' => 'Einstellungen',
         /* DER DATEINAME STEHT IN EINER VARIABLEN, weil ihn zwei Stellen
          * brauchen: der Download und die Meldung darunter. Zwei Ausdrücke
          * nebeneinander liefen mit dem nächsten Tageswechsel auseinander. */
-        const dateiname = 'einsatzdoku-backup-'
+        const dateiname = 'nadoku-backup-'
           + new Date().toISOString().slice(0, 10) + '.edbak';
         a.download = dateiname;
         a.click();
         URL.revokeObjectURL(url);
 
-        /* EdFormat.groesse() statt eigener Rechnung (Schritt 15/AP7, E-ZE-26).
-           Hier stand (blob.size / 1048576).toFixed(1) — IMMER in MB, ohne
-           Tausenderpunkt, also eine vierte Fassung desselben Formatierers und
-           die einzige im Browser. EdFormat hat die dreistufige Regel der
-           PHP-Seite; unter 1 MiB steht deshalb jetzt "312 KB" statt "0,3 MB"
-           und ab 1 GiB "1,00 GB" statt "1.024,0 MB". Das ist die sechste
-           benannte Ausnahme von E-ZE-10 und ausdruecklich entschieden.
+        /* EdFormat.groesse() statt eigener Rechnung. EdFormat hat die
+           dreistufige Regel der PHP-Seite; unter 1 MiB steht deshalb
+           "312 KB" statt "0,3 MB" und ab 1 GiB "1,00 GB" statt "1.024,0
+           MB". Das ist ausdruecklich so entschieden.
 
-           DIE EINHEIT BRINGT EdFormat SELBST MIT. Das Literal " MB" hinter
-           der Variablen musste deshalb weg; beim ersten Umbau blieb es
-           stehen, und die Fertigmeldung sagte "263 KB MB" (gemessen im
-           edbak-Kreislauf am 22.09.2026). Aus demselben Grund heisst die
-           Variable nicht mehr `mb`: Sie traegt keine Megabyte mehr,
+           DIE EINHEIT BRINGT EdFormat SELBST MIT. Ein Literal " MB" hinter
+           der Variablen ergaebe "263 KB MB". Aus demselben Grund heisst die
+           Variable nicht `mb`: Sie traegt keine Megabyte mehr,
            sondern eine fertige Groessenangabe. */
         const groesse = EdFormat.groesse(blob.size);
         melde(expState, `Fertig: ${kopf.eintraege_gesamt} Einträge `
@@ -4530,23 +4503,18 @@ ui_seite_start(['titel' => 'Einstellungen',
              reiner Erfolg: Die Datei ist vollständig bis auf das Genannte. */
           (unlesbar || ortUnlesbar || fehlerhaft.length) ? 'warn' : 'ok');
       } catch (e) {
-        /* DER EINE VORGANGSNAME DIESES WEGES. Er stand hier schon immer,
-           nur in der alten Form „Export fehlgeschlagen: "; seit AP8 traegt
-           er den einheitlichen Satzbau. Die inneren Wuerfe -- EdApi-Fehler,
-           Manifestpruefung -- nennen ihn
-           deshalb nicht noch einmal. */
+        /* DER EINE VORGANGSNAME DIESES WEGES. Er traegt den
+           einheitlichen Satzbau. Die inneren Wuerfe -- EdApi-Fehler,
+           Manifestpruefung -- nennen ihn deshalb nicht noch einmal. */
         melde(expState, 'Der Export ist fehlgeschlagen: ' + e.message, 'fehler');
       }
     });
 
-    /* ---- Rückmeldung einer Wiederherstellung, an EINER Stelle (E-S1-08) --
+    /* ---- Rückmeldung einer Wiederherstellung, an EINER Stelle --
      *
-     * Zwei Wege spielen ein — die eigene Datei und das freigegebene Backup
-     * der Administration —, und beide melden dasselbe. Bis Web 7.3.1 hatten
-     * sie zwei getrennte Textbausteine, und die liefen auseinander: Der zweite
-     * fasste alle Überspringgründe zu „bereits vorhanden oder unbrauchbar"
-     * zusammen und nannte weder Standortdaten noch die Höhenfehler. Jetzt gibt
-     * es einen Baustein.
+     * Zwei Wege spielen ein — die eigene Datei und das freigegebene Backup der
+     * Administration —, und beide melden dasselbe. Ein Textbaustein für beide,
+     * damit sie nicht auseinanderlaufen.
      *
      * WAS ER SAGEN MUSS, und warum jedes Stück davon:
      *  - Was angekommen ist (die vier Zahlen).
@@ -4555,8 +4523,8 @@ ui_seite_start(['titel' => 'Einstellungen',
      *  - Was in den PAPIERKORB gegangen ist. Diese Einträge stecken in den
      *    Zahlen oben mit drin; ohne den Satz wären sie unauffindbar — sie
      *    stehen ja gerade nicht in der Tagesliste.
-     *  - Dass die Frist NEU beginnt (E-S1-03). Wer ein altes Backup
-     *    einspielt, würde sonst annehmen, seine Einträge verfielen morgen.
+     *  - Dass die Frist NEU beginnt. Wer ein altes Backup einspielt, würde
+     *    sonst annehmen, seine Einträge verfielen morgen.
      */
     const GRUND_TEXT = {
       bereits_vorhanden: 'bereits vorhanden',
@@ -4581,12 +4549,12 @@ ui_seite_start(['titel' => 'Einstellungen',
        oft genug auf 1 stehen. */
     const zahlwort = (n, ein, viele) => (n === 1 ? '1 ' + ein : (n || 0) + ' ' + viele);
 
-    /* VERWORFENE WERTE (Web 23.0.2, Backlog Nr. 387). Die Prüfschicht des
-       Servers weist einzelne Werte ab und nennt sie in `stats.rejected`
-       („feld: grund" → Anzahl). Bis Web 23.0.1 las diese Seite das Feld
-       nirgends, und die Meldung blieb blau. Seit S11 wiegt das schwer: Eine
-       abgewiesene Ortshülle nimmt Orte und Reanimation des Einsatzes mit.
-       Der Satz nennt jedes Feld; der Ton wird orange (`verworfenZahl()`). */
+    /* VERWORFENE WERTE. Die Prüfschicht des Servers weist einzelne Werte ab
+       und nennt sie in `stats.rejected` („feld: grund" → Anzahl). Laese
+       diese Seite das Feld nicht, bliebe die Meldung blau. Das wiegt
+       schwer: Eine abgewiesene Ortshülle nimmt Orte und Reanimation des
+       Einsatzes mit. Der Satz nennt jedes Feld; der Ton wird orange
+       (`verworfenZahl()`). */
     const verworfenZahl = (s) => Object.values((s && s.rejected) || {})
       .reduce((a, n) => a + (Number(n) || 0), 0);
     function verworfenSatz(s) {
@@ -4606,15 +4574,15 @@ ui_seite_start(['titel' => 'Einstellungen',
       }
     }
 
-    /* OFFENE SPERRVERMERKE NACHREICHEN (Backlog Nr. 386, R17-23).
-       Die Sicherung schreibt alle Einsätze vor allen Ruhesegmenten. Ein
-       Vermerk, dessen Quelle ein Ruhesegment ist, kommt deshalb in einem
-       Fenster an, in dem es seine Quelle noch nicht gibt; der Server gibt
-       ihn als `schnitte_offen` zurück, statt ihn zu verwerfen. Nach dem
-       letzten Fenster gehen sie hier zurück — in Stücken zu 1000, der
-       Grenze des Servers (EDBAK_SCHNITTE_NACHREICHEN_MAX). Bis Web 23.3.1
-       gingen sie verloren, und der herausgeschnittene Zeitraum war im
-       Segment wieder sichtbar. Gezählt wird erst hier. */
+    /* OFFENE SPERRVERMERKE NACHREICHEN. Die Sicherung schreibt alle
+       Einsätze vor allen Ruhesegmenten. Ein Vermerk, dessen Quelle ein
+       Ruhesegment ist, kommt deshalb in einem Fenster an, in dem es seine
+       Quelle noch nicht gibt; der Server gibt ihn als `schnitte_offen`
+       zurück, statt ihn zu verwerfen. Nach dem letzten Fenster gehen sie
+       hier zurück — in Stücken zu 1000, der Grenze des Servers
+       (EDBAK_SCHNITTE_NACHREICHEN_MAX). Fehlten sie, waere der
+       herausgeschnittene Zeitraum im Segment wieder sichtbar. Gezählt
+       wird erst hier. */
     async function schnitteNachreichen(offen, s, anzeige) {
       for (let i = 0; i < offen.length; i += 1000) {
         if (anzeige) { anzeige.textContent = 'Sperrvermerke werden zugeordnet…'; }
@@ -4647,13 +4615,13 @@ ui_seite_start(['titel' => 'Einstellungen',
         ? ` Übersprungen: ${zahlwort(s.missions_skipped, 'Einsatz', 'Einsätze')}, `
           + `${zahlwort(s.rests_skipped, 'Ruhesegment', 'Ruhesegmente')}${gruende}.`
         : '';
-      /* SPERRVERMERKE DES SCHNITTS (Nutzlast 9, Backlog Nr. 63).
-         Die Zeile erscheint NUR, wenn die Datei überhaupt welche trug — eine
-         Zeile „0 übernommen, 0 verworfen" wäre eine Antwort auf eine Frage,
-         die niemand gestellt hat. „Verworfen" wird nur genannt, wenn es
-         welche gab: Es ist die einzige der drei Zahlen, die einen Verlust
-         bedeutet, und sie soll auffallen statt in einer Aufzählung zu
-         verschwinden. Die Gründe stehen daneben in `skipped_reasons`. */
+      /* SPERRVERMERKE DES SCHNITTS (Nutzlast 9). Die Zeile erscheint NUR,
+         wenn die Datei überhaupt welche trug — eine Zeile „0 übernommen, 0
+         verworfen" wäre eine Antwort auf eine Frage, die niemand gestellt
+         hat. „Verworfen" wird nur genannt, wenn es welche gab: Es ist die
+         einzige der drei Zahlen, die einen Verlust bedeutet, und sie soll
+         auffallen statt in einer Aufzählung zu verschwinden. Die Gründe
+         stehen daneben in `skipped_reasons`. */
       const sc = s.schnitte || {};
       const scSumme = (sc.uebernommen || 0) + (sc.uebersprungen || 0) + (sc.verworfen || 0);
       const schnitte = scSumme
@@ -4677,25 +4645,22 @@ ui_seite_start(['titel' => 'Einstellungen',
         + `${zahlwort(s.days, 'Diensttag', 'Diensttage')}, `
         + `${zahlwort(s.stammdaten, 'Standortdaten-Eintrag', 'Standortdaten-Einträge')}`
         + (s.stammdaten_skipped
-            /* Zwei Ursachen bleiben (P5c/AP8): Der Standort liess sich nicht
-               auflösen, oder die Prüfung eines Rettungsmittels schlug an.
-               „Bereits systemweit vorhanden" war bis Web 20.47.0 die dritte
-               und die einzige, die dieser Satz nannte (R39). */
+            /* Zwei Ursachen bleiben: Der Standort liess sich
+               nicht auflösen, oder die Prüfung eines Rettungsmittels
+               schlug an. */
             ? ` (${s.stammdaten_skipped} übersprungen: ohne passenden Standort oder unvollständig)` : '')
         + '.' + uebersprungen + schnitte + papierkorb + verworfenSatz(s) + (zusatz || '');
-        /* Hier stand bis Web 22.7.0 die Meldung zur Höhenberechnung nach dem
-         * Einspielen (M5-05). Die Höhe trägt seit Web 22 der `pat_blob`; der
-         * Server rechnet sie nicht mehr. */
+        /* Die Höhe trägt der `pat_blob`; der Server rechnet sie nicht. */
     }
 
     // ---- Import: läuft vollständig im Browser ----
-    /* ---- Ein mehrteiliges Backup öffnen (S2/AP5, Containerfassung 4) --
+    /* ---- Ein mehrteiliges Backup öffnen (Containerfassung 4) --
      *
      * Reihenfolge, und jeder Schritt hat einen Grund:
      *
      *   1. Manifest holen und seinen KOPF lesen — dort stehen Salz und
-     *      Rundenzahl. Ohne sie lässt sich der Schlüssel nicht ableiten, und
-     *      abgeleitet wird EINMAL für alle Teile (E-S2-10).
+     *      Rundenzahl. Ohne sie lässt sich der Schlüssel nicht
+     *      ableiten, und abgeleitet wird EINMAL für alle Teile.
      *   2. Manifest entsiegeln. Geht das nicht, ist entweder das Passwort
      *      falsch oder die Datei beschädigt — und das ist der einzige Punkt,
      *      an dem diese beiden noch zusammenfallen dürfen.
@@ -4724,6 +4689,19 @@ ui_seite_start(['titel' => 'Einstellungen',
       const vorgang = await EdCrypto.backupSchluessel(pw, kopf.iter, kopf.salt);
       const manifest = await EdCrypto.openTeilJson(vorgang, mBytes,
         EdCrypto.aadManifest(), 'Das Manifest des Backups');
+
+      /* DIE KENNUNG, BEVOR EIN TEIL ENTSIEGELT ODER HOCHGELADEN WIRD.
+         Vorher kann sie nicht gefragt werden: Auch das Manifest ist
+         verschlüsselt, und der Dateiname ist kein Beleg. Eine alte Datei
+         bekommt den Satz, den jeder Weg sagt; alles andere ist keine
+         Datei dieser Anwendung. */
+      const kennung = String(manifest.format || '');
+      if (kennung !== MANIFEST_KENNUNG) {
+        await leser.close();
+        throw new Error(kennung.startsWith(KENNUNG_ALT) ? ALT_SATZ
+          : 'Das Manifest nennt eine unbekannte Kennung. Die Datei stammt nicht aus '
+            + 'dieser Anwendung oder aus einer neueren Fassung. Es wurde nichts geändert.');
+      }
 
       const teile = manifest.teile || [];
       if (!teile.length || teile[0].art !== 'kopf') {
@@ -4776,12 +4754,12 @@ ui_seite_start(['titel' => 'Einstellungen',
       try {
         impState.textContent = 'Datei wird gelesen…';
         const bytes = new Uint8Array(await f.arrayBuffer());
-        /* DREI ANTWORTEN STATT EINER (S2/AP5). `isBackupFile()` sagt seit
-           Fassung 4 auch zu einem ZIP ja — das mehrteilige Backup IST
-           eins. Damit ein versehentlich gewaehltes CSV-Archiv trotzdem eine
-           brauchbare Auskunft bekommt, entscheidet hier `dateiArt()`:
-           'zip' = mehrteilig, 'edbak' = einteilig, 'teil' = ein Stueck
-           daraus, null = etwas anderes. */
+        /* DREI ANTWORTEN STATT EINER. `isBackupFile()` sagt auch
+           zu einem ZIP ja — das mehrteilige Backup IST eins. Damit ein
+           versehentlich gewaehltes CSV-Archiv trotzdem eine brauchbare
+           Auskunft bekommt, entscheidet hier `dateiArt()`: 'zip' =
+           mehrteilig, 'edbak' = einteilig, 'teil' = ein Stueck daraus,
+           null = etwas anderes. */
         const art = EdCrypto.dateiArt(bytes);
         if (art === null) {
           melde(impState, 'Das ist keine Backup-Datei dieses Programms.', 'fehler');
@@ -4793,32 +4771,16 @@ ui_seite_start(['titel' => 'Einstellungen',
                         + '.edbak-Datei auswählen.', 'fehler');
           return;
         }
-        /* NUR DIE MEHRTEILIGE DATEI MIT NUTZLAST 13 (S11-12, E-S11-85).
-           Die einteilige (`edbak`, bis Web 10) und jede Nutzlast unter 13
-           trugen Orte und Spur im Klartext; bis Web 22.7.0 verschloss dieser
-           Weg sie hier. Ältere Sicherungen gibt es nicht mehr. Der Server
-           fragt dieselbe Zahl noch einmal (`api/backup_restore.php`). */
+        /* NUR DIE MEHRTEILIGE DATEI MIT NUTZLAST 13. Die einteilige
+           (`edbak`) und jede Nutzlast unter 13 tragen Orte und Spur
+           im Klartext; sie werden abgewiesen. Der Server fragt
+           dieselbe Zahl noch einmal (`api/backup_restore.php`). */
         if (art !== 'zip') {
-          melde(impState, 'Diese Backup-Datei hat das einteilige Format einer Fassung vor '
-                        + 'Web 11 und lässt sich seit Web 23 nicht mehr einspielen.', 'fehler');
+          melde(impState, ALT_SATZ, 'fehler');
           return;
         }
         impState.textContent = 'Datei wird geöffnet…';
         const fassung4 = await fassung4Oeffnen(pw, bytes);
-        /* NUR SICHERUNGEN AB WEB 26.0.0 (06e, KA-19, E-KA-60, -100). Davor
-           trugen sie Gerätedaten ohne Herkunftsnachweis (Fassung 1) und
-           Blöcke im alten Format; beides nimmt der Server nicht mehr an, und
-           ein halbes Einspielen wäre schlimmer als keines. Gefragt wird die
-           Fassung, die die Datei geschrieben hat. */
-        const geschrieben = String(fassung4.manifest.web_version || '');
-        if (!(Number(geschrieben.split('.')[0]) >= 26)) {
-          await fassung4.schliessen();
-          melde(impState, `Dieses Backup stammt aus Web ${geschrieben || 'unbekannt'}. Seit Web 26.0.0 `
-                        + 'lassen sich nur noch Sicherungen einspielen, die mit Web 26 oder später '
-                        + 'angelegt wurden — ältere tragen Daten im alten Format. Lege nach dem Update '
-                        + 'eine neue Sicherung an. Es wurde nichts geändert.', 'fehler');
-          return;
-        }
         impState.textContent = `Backup vom ${(fassung4.manifest.erzeugt_am || '')
           .slice(0, 10)} mit ${fassung4.eintragsteile.length} Eintrags- und `
           + `${fassung4.spurteile.length} Spurteilen — Kopf wird geöffnet…`;
@@ -4831,7 +4793,7 @@ ui_seite_start(['titel' => 'Einstellungen',
           return;
         }
 
-        /* HERKUNFT DER DATEI NENNEN (M5-13) — sie steht im Kopf, bei beiden
+        /* HERKUNFT DER DATEI NENNEN — sie steht im Kopf, bei beiden
            Fassungen an derselben Stelle. */
         const herkunftEl = document.getElementById('impherkunft');
         if (herkunftEl) {
@@ -4859,8 +4821,8 @@ ui_seite_start(['titel' => 'Einstellungen',
         let uebernommen = 0, uebernommenFremd = 0;
 
         /* Geschützte Angaben für DIESES Konto neu verschlüsseln und das
-           Eintragsteil senden — über das Standbuch (KA-06b-3): Mit der Weiche
-           an entsteht `edk2:` mit dem nächsten Zähler, und die Blätter
+           Eintragsteil senden — über das Standbuch: Mit der Weiche an
+           entsteht `edk2:` mit dem nächsten Zähler, und die Blätter
            fahren im Feld `blaetter` mit; der Server schreibt sie in der
            Transaktion der Einträge. Einträge, die er überspringt (schon
            da), meldet er mit 409 `uebersprungen`, und es wird ohne ihre
@@ -4899,7 +4861,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         /* Erst die Ortsdaten, dann die Umschlüsselung: Transportziel und
            Ortshöhe gehen in `pat`, bevor `pat` verschlüsselt wird. */
         const rz = rwZaehler();
-        /* NUR FRAGEN, WENN ES ETWAS ZU FRAGEN GIBT (S2/AP5b, F-S2-D).
+        /* NUR FRAGEN, WENN ES ETWAS ZU FRAGEN GIBT.
          *
          * Betroffen sind allein Einsätze, deren geschützte Angaben beim
          * SICHERN nicht zu entschlüsseln waren und deshalb als Chiffretext in
@@ -4912,30 +4874,28 @@ ui_seite_start(['titel' => 'Einstellungen',
          * Frage steht aber vor dem ersten Schreiben und muss dort bleiben.
          * Die Zahl kommt deshalb aus dem Manifest.
          *
-         * WAS DIESE ZEILEN GEKOSTET HABEN: Bis hierher stand hier nur „aus
-         * einem anderen Konto". Das ist bei Fassung 4 der REGELFALL des
-         * Einspielens, und die Rückfrage kam damit bei jedem fremden
-         * Backup — auch bei einem, in dem jeder Einsatz seine Angaben im
-         * Klartext mitbringt. Der Kreislauftest lief 300 Sekunden ins Leere,
-         * weil sein Browser die Frage verneinte; ein Mensch hätte eine
-         * Warnung vor einem Verlust gelesen, der nicht stattfindet.
+         * EIN FREMDES KONTO ALLEIN IST KEIN GRUND: Das ist bei Fassung 4 der
+         * REGELFALL des Einspielens, auch wenn jeder Einsatz seine Angaben im
+         * Klartext mitbringt. Die Rückfrage warnte dann vor einem Verlust,
+         * der nicht stattfindet.
          *
-         * Fehlt die Zahl (Fassung-4-Datei aus einem Stand vor AP5b), wird
+         * Fehlt die Zahl , wird
          * gefragt: „nicht erhoben" ist etwas anderes als „keine".
          */
         const unlesbarLaut = fassung4.manifest.unlesbar;
         const fremdeAngaben = !gleichesKonto && (unlesbarLaut === undefined || unlesbarLaut > 0);
         if (fremdeAngaben) {
           // Die Prüfsumme sagt, OB die Angaben hier lesbar wären; der
-          // user-Block sagt, WOHER sie kommen. Beides gehört in dieselbe
-          // Rückfrage, sonst muss man es sich zusammensuchen (M5-13).
+          // user-Block sagt, WOHER sie kommen. Beides gehört in
+          // dieselbe Rückfrage, sonst muss man es sich
+          // zusammensuchen.
           const woher = (data.user && data.user.email)
             ? ` Sie stammt aus dem Konto ${data.user.email}.` : '';
           const w = data.pat_key_check == null
             ? 'Die Datei nennt keine Schlüssel-Prüfsumme (vor Web 4.1.1 erstellt), '
               + 'die Zuordnung ist daher unbekannt.'
             : 'Die Datei stammt aus einem anderen Konto.';
-          /* `window.edConfirm` statt `confirm` (S2/AP5b). Der native Dialog
+          /* `window.edConfirm` statt `confirm`. Der native Dialog
              lässt sich im Browser dauerhaft abschalten („keine weiteren
              Dialoge dieser Seite anzeigen") — genau das war der Grund, aus
              dem es confirm.js überhaupt gibt. Diese beiden Stellen im
@@ -4946,7 +4906,7 @@ ui_seite_start(['titel' => 'Einstellungen',
               + `${w}${woher} Solche Angaben werden übernommen, sind hier aber `
               + `voraussichtlich NICHT lesbar. Trotzdem fortfahren?`,
               'Trotzdem einspielen', 'normal', 'Geschützte Angaben')) {
-            /* ALS MELDUNG, NICHT ALS ZWISCHENSTAND (S2/AP5b). Ein Abbruch
+            /* ALS MELDUNG, NICHT ALS ZWISCHENSTAND. Ein Abbruch
                ist ein Ergebnis. Solange er wie ein Fortschrittstext aussah,
                konnte kein Prüfmittel ihn vom Weiterlaufen unterscheiden. */
             melde(impState, 'Abgebrochen — es wurde nichts übernommen.', 'warn');
@@ -4961,7 +4921,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         const out = res.daten;
         const s = out.stats;
 
-        /* ---- Die Einträge in Fenstern (S2/AP5b) -------------------------
+        /* ---- Die Einträge in Fenstern -------------------------
          *
          * Der Kopf hat die Diensttage angelegt und sagt, unter welcher
          * Kennung. Die Zuordnung geht mit jedem Fenster zurück an den Server;
@@ -5008,7 +4968,7 @@ ui_seite_start(['titel' => 'Einstellungen',
               s.skipped_reasons = s.skipped_reasons || {};
               s.skipped_reasons[g] = (s.skipped_reasons[g] || 0) + z;
             }
-            /* Bis Web 23.0.1 fiel `rejected` hier heraus (Nr. 387). */
+            /* `rejected` gehoert dazu. */
             verworfenDazu(s, o.stats);
             Object.assign(spurKarte, o.spur_karte || {});
             for (const c of (o.schnitte_offen || [])) { schnitteOffen.push(c); }
@@ -5051,7 +5011,7 @@ ui_seite_start(['titel' => 'Einstellungen',
               rz.abgelehnt.length || rz.ohneZiel || rz.mitgebracht || verworfenZahl(s)
                 ? 'warn' : 'ok');
       } catch (e) {
-        /* OHNE PRAEFIX (Schritt 15 AP8, R2). Den Satzanfang setzt jetzt
+        /* OHNE PRAEFIX. Den Satzanfang setzt jetzt
            EdApi ueber `o.vorgang` -- „Das Einspielen ist fehlgeschlagen:
            ..." Ein zusaetzliches „Import fehlgeschlagen: " davor haette den
            Vorgang zweimal im selben Satz stehen lassen. Fehler, die NICHT
@@ -5061,7 +5021,7 @@ ui_seite_start(['titel' => 'Einstellungen',
       }
     });
 
-    /* ---- Freigegebenes Backup einspielen (A8.6) ----------------------
+    /* ---- Freigegebenes Backup einspielen ----------------------
      *
      * Ablauf, vollständig im Browser:
      *   1. Wiederherstellungsschlüssel -> Schlüssel-Hex (EdCrypto.recoveryKeyHex)
@@ -5088,9 +5048,9 @@ ui_seite_start(['titel' => 'Einstellungen',
         const u = d.freigabe.umfang || {};
         const woher = d.freigabe.herkunft_email
           ? ` Sie stammt aus dem Konto ${d.freigabe.herkunft_email}.` : '';
-        /* „davon im Papierkorb" (E-S1-02). Die drei Zahlen davor zählen den
-           Papierkorb MIT — seit Nutzlast 7 steht er in jedem Backup. Fehlt
-           der Block (Backup von vor S1), bleibt der Zusatz weg: „nicht
+        /* „davon im Papierkorb". Die drei Zahlen davor zählen den
+           Papierkorb MIT. Fehlt
+           der Block, bleibt der Zusatz weg: „nicht
            erhoben" ist etwas anderes als „nichts drin". */
         const pk = u.papierkorb;
         const pkText = pk
@@ -5110,7 +5070,7 @@ ui_seite_start(['titel' => 'Einstellungen',
         document.getElementById('freigabecodelabel').hidden = !d.freigabe.braucht_schluessel;
         fgBox.hidden = false;
       } catch (e) {
-        /* STILL, ABER NICHT STUMM (F-S2-F).
+        /* STILL, ABER NICHT STUMM.
          *
          * Der Gedanke war richtig: Wer keine Freigabe hat, soll auf dieser
          * Seite keinen Fehler über eine Funktion lesen, die ihn nichts angeht.
@@ -5131,9 +5091,9 @@ ui_seite_start(['titel' => 'Einstellungen',
       if (!fgPaket) { return; }
       const daten = fgPaket.daten;
       const braucht = fgPaket.freigabe.braucht_schluessel;
-      /* FASSUNG 1 KOMMT AM STÜCK, FASSUNG 2 IN TEILEN (S2/AP6). Ein
-         Adminpaket ist seit Web 12.0.0 ein mehrteiliges ZIP; beim 5000er-Konto
-         wären es sonst 94 MB in einer Antwort und derselbe Rumpf als POST. */
+      /* FASSUNG 1 KOMMT AM STÜCK, FASSUNG 2 IN TEILEN. Ein
+         Adminpaket ist ein mehrteiliges ZIP; beim 5000er-Konto wären es sonst
+         94 MB in einer Antwort und derselbe Rumpf als POST. */
       const fassung = Number(fgPaket.fassung || 1);
       try {
         let altCk = null, eigenerCk = null;
@@ -5167,9 +5127,9 @@ ui_seite_start(['titel' => 'Einstellungen',
         }
 
         let um = 0, unlesbar = 0;
-        /* Seit S11-06b braucht der Weg den eigenen Schlüssel immer: Orte,
-           Reanimation und Spur verschließt der Browser mit dem Schlüsselpaar
-           des Kontos, Transportziel und Ortshöhe gehen in den `pat_blob`. */
+        /* Der Weg braucht den eigenen Schlüssel immer: Orte, Reanimation und
+           Spur verschließt der Browser mit dem Schlüsselpaar des Kontos,
+           Transportziel und Ortshöhe gehen in den `pat_blob`. */
         if (!eigenerCk) { eigenerCk = await ck(); }
         if (!eigenerCk) {
           fgState.textContent = 'Die Verschlüsselung ist in dieser Sitzung gesperrt — '
@@ -5177,8 +5137,8 @@ ui_seite_start(['titel' => 'Einstellungen',
           return;
         }
         const rz = rwZaehler();
-        /* DIE ORTSDATEN DES URSPRUNGSKONTOS (S11-06c). Hülle und Stücke sind an
-           dessen Schlüsselpaar gebunden. Gehen sie mit dem eigenen auf, ist es
+        /* DIE ORTSDATEN DES URSPRUNGSKONTOS. Hülle und Stücke sind an dessen
+           Schlüsselpaar gebunden. Gehen sie mit dem eigenen auf, ist es
            dasselbe Konto, und sie bleiben, wie sie sind. Sonst öffnet sie der
            private Teil aus dem Paket — unter dem alten Inhaltsschlüssel, den
            der Wiederherstellungsschlüssel eben geöffnet hat —, und sie werden
@@ -5240,10 +5200,10 @@ ui_seite_start(['titel' => 'Einstellungen',
           for (const m of (teil.missions || [])) {
             if (m.pat_blob) {
               try {
-                /* OHNE STANDBUCH (KA-06b-3): Ein eingespielter Stand ist mit
-                   Absicht ein älterer — gegen den Zählerstand gehalten, wäre
-                   jeder Block „zurückgelegt". Er bekommt beim Schreiben unten
-                   den nächsten Zähler. */
+                /* OHNE STANDBUCH: Ein eingespielter Stand ist mit Absicht
+                   ein älterer — gegen den Zählerstand gehalten, wäre jeder
+                   Block „zurückgelegt". Er bekommt beim Schreiben unten den
+                   nächsten Zähler. */
                 m.pat = JSON.parse((await EdInhalt.lesen(braucht ? altCk : eigenerCk, m.pat_blob,
                                                          'pat', m.client_ref || '')).text);
                 delete m.pat_blob;
@@ -5264,8 +5224,8 @@ ui_seite_start(['titel' => 'Einstellungen',
           rwSperrenMerken(teil, rz);
         };
         /* Ein Eintragsteil senden: die geschützten Angaben unter dem EIGENEN
-           Schlüssel verschließen (`EdStandbuch.patSchreibenViele()`, KA-06b-3)
-           und — nur mit der Weiche an — die Blätter mitschicken. */
+           Schlüssel verschließen (`EdStandbuch.patSchreibenViele()`) und —
+           nur mit der Weiche an — die Blätter mitschicken. */
         const teilSendenFreigabe = async (teil, dayMap) => {
           const posten = [], ziele = [];
           for (const m of (teil.missions || [])) {
@@ -5299,12 +5259,12 @@ ui_seite_start(['titel' => 'Einstellungen',
           }
           return a.json();
         };
-        /* DER VORGANGSNAME KOMMT VON DER AUFRUFSTELLE (Schritt 15 AP8, R2).
-           Dieser Helfer bedient drei Endpunkte an vier Stellen; welcher
-           Vorgang gerade laeuft, weiss nur die Aufrufstelle. Vorerst sagen
-           alle vier „Das Einspielen" -- das ist der Satz, den der aeussere
-           catch bisher davorhing. Vorschlag fuer eine feinere Benennung
-           steht im Paketbericht. */
+        /* DER VORGANGSNAME KOMMT VON DER AUFRUFSTELLE . Dieser Helfer
+           bedient drei Endpunkte an vier Stellen; welcher Vorgang
+           gerade laeuft, weiss nur die Aufrufstelle. Vorerst sagen
+           alle vier „Das Einspielen" -- das ist der Satz, den auch der
+           aeussere catch davorhaengt. Vorschlag fuer eine feinere
+           Benennung steht im Paketbericht. */
         const senden = async (adresse, rumpf, vorgang) => {
           const a = await EdApi.postJson(adresse, rumpf, { vorgang: vorgang });
           if (!a.ok) { throw new Error(a.meldung); }
@@ -5349,8 +5309,8 @@ ui_seite_start(['titel' => 'Einstellungen',
             for (const [k, v] of Object.entries(o.stats || {})) {
               if (typeof v === 'number') { s[k] = (s[k] || 0) + v; }
             }
-            /* `rejected` ist ein Block, keine Zahl, und fiel hier bis
-               Web 23.0.1 heraus (Nr. 387). */
+            /* `rejected` ist ein Block, keine Zahl, und darf hier
+               nicht herausfallen. */
             verworfenDazu(s, o.stats);
             for (const c of (o.schnitte_offen || [])) { schnitteOffen.push(c); }
           }
@@ -5365,22 +5325,21 @@ ui_seite_start(['titel' => 'Einstellungen',
           s.spuren_uebernommen = rz.geschrieben;
           if (rz.ohneZiel) { s.spuren_ohne_ziel = rz.ohneZiel; }
         } else {
-          /* Fassung 1 (einteilig, bis Web 11) ging bis Web 22.7.0 hier am
-             Stück durch; seit Web 23 liefert der Server sie nicht mehr aus
-             (409 `fassung_alt`, S11-12). */
+          /* Fassung 1 (einteilig) liefert der Server nicht aus (409
+             `fassung_alt`). */
           throw new Error('Dieses Backup hat ein Format vor Web 11 und lässt sich nicht mehr einspielen.');
         }
 
-        /* DIE ANTWORT WIRD GELESEN (Web 21.1.7, Backlog Nr. 277). Bis dahin
-         * lief eine 500 still durch, und ein Netzfehler warf in den
-         * aeusseren catch — der dann „Das Einspielen ist fehlgeschlagen"
-         * meldete, obwohl die Daten an dieser Stelle schon vollstaendig auf
-         * dem Server liegen. Beides war falsch, in entgegengesetzter
-         * Richtung. Jetzt steht die Fertig-Meldung in jedem Fall da, und
-         * scheitert das Vermerken, sagt sie es mit Ton `warn`: Die Daten
-         * sind eingespielt, OB die Freigabe als eingeloest gilt, ist
-         * unklar — nicht „fehlgeschlagen", denn bei einem Netzfehler kann
-         * der Server sie laengst vermerkt haben. */
+        /* DIE ANTWORT WIRD GELESEN. Liefe eine 500 still durch oder
+         * wuerfe ein Netzfehler in den aeusseren catch, hiesse es „Das
+         * Einspielen ist fehlgeschlagen", obwohl die Daten an dieser
+         * Stelle schon vollstaendig auf dem Server liegen. Beides war
+         * falsch, in entgegengesetzter Richtung. Deshalb steht die
+         * Fertig-Meldung in jedem Fall da, und scheitert das Vermerken,
+         * sagt sie es mit Ton `warn`: Die Daten sind eingespielt, OB
+         * die Freigabe als eingeloest gilt, ist unklar — nicht
+         * „fehlgeschlagen", denn bei einem Netzfehler kann der Server
+         * sie laengst vermerkt haben. */
         const frei = await EdApi.postJson('api/adminbackup_freigabe.php',
                                           { eingeloest: true },
                                           { vorgang: 'Das Vermerken der Freigabe' });
@@ -5409,7 +5368,7 @@ ui_seite_start(['titel' => 'Einstellungen',
                 ? 'warn' : 'ok');
         document.getElementById('freigabebtn').disabled = true;
       } catch (e) {
-        /* OHNE PRAEFIX (Schritt 15 AP8, R2). Den Satzanfang setzt jetzt
+        /* OHNE PRAEFIX. Den Satzanfang setzt jetzt
            EdApi ueber den Vorgangsnamen, den `senden()` durchreicht --
            „Das Einspielen ist fehlgeschlagen: ..." Ein zweites
            „Einspielen fehlgeschlagen: " davor stuende doppelt. Was nicht
@@ -5422,8 +5381,8 @@ ui_seite_start(['titel' => 'Einstellungen',
 
   <?php else: ?>
     <?php ui_titelzeile(['titel' => 'Geräte']); ?>
-    <?php /* EIN SATZ; die Belegung steht seit Web 24.5 als Kleinzeile unter
-             den Karten (Konzept OF, E-OF-25). */ ?>
+    <?php /* EIN SATZ; die Belegung steht als Kleinzeile unter den Karten.
+             */ ?>
     <p class="seiten-erklaerung">Uhr oder Handy zeichnet den Dienst auf und
        liefert ihn hierher.</p>
 
@@ -5437,12 +5396,11 @@ ui_seite_start(['titel' => 'Einstellungen',
           . 'hier; danach kann es nichts mehr hochladen.', null, 'warn', '      '); ?>
     <?php endif; ?>
 
-    <?php /* ---- DAS SCHLÜSSELPAAR DES KONTOS, VON HAND (Nr. 392, E-BR5-08) ----
-             Es entsteht still nach der Anmeldung (`unlock.js`). Fehlt es
-             trotzdem — die Anmeldung lag vor Web 23.7.0 und die erste Seite
-             wurde zu schnell verlassen, oder der Inhaltsschlüssel war in den
-             zehn Minuten der Anlegemarke nicht entsperrt —, steht hier der
-             Weg dazu: Passwort, Inhaltsschlüssel mit der Wache gegen
+    <?php /* ---- DAS SCHLÜSSELPAAR DES KONTOS, VON HAND ---- Es entsteht
+             still nach der Anmeldung (`unlock.js`). Fehlt es trotzdem — die
+             erste Seite wurde zu schnell verlassen, oder der Inhaltsschlüssel war in den zehn
+             Minuten der Anlegemarke nicht entsperrt —, steht hier der Weg
+             dazu: Passwort, Inhaltsschlüssel mit der Wache gegen
              `pat_key_check` (`EdSchluessel.oeffnen()`), Paar im Browser,
              derselbe Endpunkt. Nur, solange keines da ist; ersetzen lässt
              sich ein Paar nicht (`kp_ablegen()`). Vorhandene Bausteine: eine
@@ -5540,11 +5498,10 @@ ui_seite_start(['titel' => 'Einstellungen',
                vollständig — dann steht hier dieselbe Auskunft, und die Person
                lädt die Seite selbst neu, sobald sie am Gerät bestätigt hat. */ ?>
       <?php $kwRest = (int)$koppelWarten['rest_s'];
-            /* MIT GERAETESCHLUESSEL (KA-06d, Mockup M-KA-01 B bis E): vier
-               Schritte in derselben Karte, alle vom Server gebaut, das
-               Skript schaltet nur um (`assets/kopplung.js`). Seit Web
-               26.0.0 der einzige Weg — das Warten ohne Geraeteschluessel
-               (Bild D) ist zurueckgebaut, alte Apps gibt es nicht mehr. */ ?>
+            /* MIT GERAETESCHLUESSEL: vier Schritte in derselben Karte,
+               alle vom Server gebaut, das Skript schaltet nur um
+               (`assets/kopplung.js`). Der einzige Weg; ohne
+               Geraeteschluessel koppelt kein Geraet. */ ?>
       <?php ui_karte_start(['titel' => 'Vergleichswert prüfen', 'id' => 'koppeln']); ?>
         <?php ui_zeile([
             'text'  => geraet_bezeichnung($koppelWarten['geraet_art'],
@@ -5613,13 +5570,8 @@ ui_seite_start(['titel' => 'Einstellungen',
                      . ' · gültig bis '
                      . fmt_local(gmdate('Y-m-d H:i:s', time() + $ksRest), 'H:i') . ' Uhr'
                      . ' · Kennung ' . geraet_kennung_kurz((string)$koppelSitzung['device_id'])]); ?>
-        <?php /* EIN SATZ (Seitenregel Nr. 530, F-KA-133). Bis Web 26.0.0
-                 standen hier zwei; der Bilderlauf koppelte bis dahin ein
-                 Gerät ohne Schlüssel und sah diesen Zweig nie. Seit Web
-                 26.0.0 gibt es keinen anderen mehr: Der Zweig für ein Gerät
-                 ohne Geräteschlüssel und die Warnung für ein Gerät ohne
-                 Selbstauskunft sind zurückgebaut — alte Apps gibt es nicht
-                 mehr (BetreiberIn, 17.11.2026). */ ?>
+        <?php /* EIN SATZ (Design.md 6). Es gibt keinen anderen: Ein
+                 Gerät ohne Geräteschlüssel koppelt nicht. */ ?>
         <p class="feld-hinweis">Ist das dein Gerät und stimmt der Code, verbinde es —
            <strong>gleich zeigen dieser Browser und das Gerät dieselbe sechsstellige
            Zahl</strong>, die vergleichst du, und erst dann sagst du am Gerät Ja.</p>
@@ -5645,17 +5597,15 @@ ui_seite_start(['titel' => 'Einstellungen',
 
     <?php endif; ?>
 
-    <?php /* ---- DIE GERAETE NACH TYP (Konzept OF, OF-04, E-OF-25, Bild
-             OF-P11-B2). Bis Web 24.4 stand über allem eine Karte „Gerät
-             koppeln" mit zwei Absätzen Anleitung, darunter eine Liste aller
-             Geräte und am Ende „App installieren". Jetzt je Gerätetyp eine
-             Karte mit den gekoppelten Geräten und darunter ein leiser Knopf,
-             der den KOPPEL-DIALOG öffnet: App installieren, Kopplung am
-             Gerät starten, Code eingeben — die Anleitung kommt, wenn man sie
-             braucht. Ein Gerät der Art `handy` gehört zu Android; alle
-             übrigen, auch Altgeräte ohne Art, zur Garmin-Uhr (die Wear-OS-Uhr
-             koppelt nicht selbst, sie sendet über das Handy). Die
-             Zwischenzustände des Koppelns bleiben Karten (oben). */
+    <?php /* ---- DIE GERAETE NACH TYP (Konzept OF, Bild OF-P11-B2). Je
+             Gerätetyp eine Karte mit den gekoppelten Geräten und darunter
+             ein leiser Knopf, der den KOPPEL-DIALOG öffnet: App
+             installieren, Kopplung am Gerät starten, Code eingeben — die
+             Anleitung kommt, wenn man sie braucht. Ein Gerät der Art
+             `handy` gehört zu Android; alle übrigen, auch Altgeräte ohne
+             Art, zur Garmin-Uhr (die Wear-OS-Uhr koppelt nicht selbst,
+             sie sendet über das Handy). Die Zwischenzustände des Koppelns
+             bleiben Karten (oben). */
           $gTypen = [
               'garmin'  => ['titel' => 'Garmin-Uhr', 'id' => 'k-garmin', 'dlg' => 'koppeln',
                             'erst' => 'Uhr koppeln', 'weiter' => 'Weitere Uhr koppeln'],
@@ -5705,7 +5655,7 @@ ui_seite_start(['titel' => 'Einstellungen',
                VORHANDENE BAUSTEINE, KEINE NEUE DARSTELLUNG: dieselbe
                Kleinzeile, die schon Modell und letzten Kontakt traegt, und
                dieselbe orange Plakette wie „neu". Beide erscheinen NUR im
-               Ausnahmefall — ein Geraet, das arbeitet, sieht aus wie bisher.
+               Ausnahmefall — ein Geraet, das arbeitet, zeigt keine.
 
                DIE ZAHL STEHT NEBEN DEM DATUM, weil erst beides die Lage sagt:
                „3 seit heute 14:20" ist ein Schluesselwechsel, „400 seit
@@ -5740,7 +5690,7 @@ ui_seite_start(['titel' => 'Einstellungen',
 
                KEINE GEKUERZTE KENNUNG: Zwei gleich benannte Geraete haelt die
                Kleinzeile mit Modell, Art und Kopplungsdatum auseinander. */
-            'plaketten' => ((int)$d['ist_neu'] ? ui_plakette('neu', ['ton' => 'orange']) : '')
+            'plaketten' => ((int)$d['ist_neu'] ? ui_plakette('neu', ['ton' => 'orange', 'schlicht' => true]) : '')
                 . ($abgewiesen > 0 ? ui_plakette('abgewiesen', ['ton' => 'orange']) : '')
                 . ($aktiv ? '' : ui_plakette('deaktiviert', ['ton' => 'neutral'])),
             'aktionen' => ui_zeilenaktionen([
@@ -5796,25 +5746,25 @@ ui_seite_start(['titel' => 'Einstellungen',
       <?php endif; ?>
     <?php ui_karte_ende(); endforeach; ?>
 
-    <?php /* ---- DAS SKRIPT DER KOPPLUNG UND DER ABGLEICH DES GERÄTEBUCHS ----
-             (KA-06d). `kopplung.js` laedt in jedem Zwischenzustand der
-             Kopplung; mit Geraeteschluessel braucht es dazu das Ruestzeug
+    <?php /* ---- DAS SKRIPT DER KOPPLUNG UND DER ABGLEICH DES GERÄTEBUCHS
+             ----. `kopplung.js` laedt in jedem Zwischenzustand der Kopplung;
+             mit Geraeteschluessel braucht es dazu das Ruestzeug
              (Inhaltsschluessel, Kontopaar, Geraetebuch). Dasselbe Ruestzeug
              braucht der Abgleich: Ein Eintrag im Geraetebuch, zu dem es kein
              Geraet mehr gibt (entkoppelt, oder am Geraet abgelehnt, nachdem
              der Wert bestaetigt war), bekommt `bis` — still, nur mit einem
              Schluessel, der ohne Nachfrage da ist, und nur bei umgelegter
              Weiche. Fehlt das Kontopaar, laedt die Karte darueber das
-             Ruestzeug selbst; dann gibt es weder Wert noch Abgleich.
-             IMMER, NICHT NUR MIT GERAETEN MIT SCHLUESSEL: Nach dem
-             Entkoppeln des letzten steht keines mehr in der Liste — und
-             genau dann muss der Abgleich laufen (gefunden von der
-             Bedienprobe `ka06d-kopplung-buch`). */
+             Ruestzeug selbst; dann gibt es weder Wert noch Abgleich. IMMER,
+             NICHT NUR MIT GERAETEN MIT SCHLUESSEL: Nach dem Entkoppeln des
+             letzten steht keines mehr in der Liste — und genau dann muss der
+             Abgleich laufen (gefunden von der Bedienprobe
+             `ka06d-kopplung-buch`). */
           $gKrypto = pair_herkunft_bereit(db()) && $kpGer !== 'fehlt'; ?>
     <?php if ($gKrypto): ?>
-      <?php /* Nr. 568: welche gekoppelten Geräte einen Geräteschlüssel haben
-               (`herkunft` 1) — nur die gehören ins Gerätebuch, und nur
-               sie müssen nach einem neu angelegten Buch neu gekoppelt werden.
+      <?php /* Welche gekoppelten Geräte einen Geräteschlüssel haben
+               (`herkunft` 1) — nur die gehören ins Gerätebuch, und nur sie
+               müssen nach einem neu angelegten Buch neu gekoppelt werden.
                Vor `update.php` fehlt die Spalte; dann ist die Liste leer. */
             $gMitSchluessel = [];
             try {
@@ -5842,11 +5792,11 @@ ui_seite_start(['titel' => 'Einstellungen',
     <?php endif; ?>
 
     <?php /* ---- DIE KOPPEL-DIALOGE (Design.md 9.11, Formulardialog): drei
-             Schritte je Gerätetyp. Derselbe Endpunkt wie bisher
-             (`koppeln_pruefen`); `typ` sagt nur, welcher Dialog nach einem
-             falschen Code wieder aufgeht. Der Garmin-Dialog trägt die
-             Kennung `koppeln`, die die Kopplungsprobe und der Bilderlauf
-             suchen; in den Zwischenzuständen trägt sie die Karte. */
+             Schritte je Gerätetyp. Derselbe Endpunkt (`koppeln_pruefen`);
+             `typ` sagt nur, welcher Dialog nach einem falschen Code wieder
+             aufgeht. Der Garmin-Dialog trägt die Kennung `koppeln`, die
+             die Kopplungsprobe und der Bilderlauf suchen; in den
+             Zwischenzuständen trägt sie die Karte. */
           if (!$gVoll && $koppelWarten === null && $koppelSitzung === null):
           foreach ($gTypen as $gTyp => $gT): ?>
     <dialog class="dialog" id="<?= e($gT['dlg']) ?>" aria-labelledby="<?= e($gT['dlg']) ?>-titel">
@@ -5875,10 +5825,10 @@ ui_seite_start(['titel' => 'Einstellungen',
             <span class="akkordeon-text">Ohne Play Store: APK von Hand</span>
           </summary>
           <?php foreach ($apks as $apk): ?>
-            <?php /* WELCHES GERÄT, IM TITEL (Nr. 361, 432, E-BR5-09). Bis
-                     Web 23.7.2 hießen beide Zeilen „NAdoku 0.18.2“; welche die
-                     Wear-OS-Uhr war, zeigte erst der Dateiname nach dem
-                     Herunterladen. Die Fassung steht jetzt in der Kleinzeile. */ ?>
+            <?php /* WELCHES GERÄT, IM TITEL. Hießen beide Zeilen „NAdoku
+                     0.18.2“, zeigte erst der Dateiname nach dem
+                     Herunterladen, welche die Wear-OS-Uhr ist. Die
+                     Fassung steht in der Kleinzeile. */ ?>
             <?php ui_zeile([
                 'text'  => apk_titel($apk),
                 'klein' => ($apk['geraet'] !== null && $apk['version'] !== null
@@ -5952,10 +5902,10 @@ ui_seite_start(['titel' => 'Einstellungen',
    * Nach jedem Speichern und Löschen leitet der Server auf einen Anker um; wer
    * dort ankommt, soll genau an der Stelle stehen, an der er getippt hat.
    *
-   * ALLE EBENEN, NICHT NUR EINE (Web 7.0.0). Die Stammdatenpflege ist seit dem
-   * Aufteilen in zwei Reiter zweistufig verschachtelt: ein <details> je
-   * Standort, darin eines je Datenart. Bis Web 6.3.0 öffnete dieses Skript
-   * genau ein Element — der äussere Block blieb zu, und der innere lag darin
+   * ALLE EBENEN, NICHT NUR EINE. Die Stammdatenpflege ist mit zwei
+   * Reitern zweistufig verschachtelt: ein <details> je
+   * Standort, darin eines je Datenart. Nur ein Element zu oeffnen genuegt
+   * nicht — der äussere Block bliebe zu, und der innere läge darin
    * unsichtbar. Man landete auf einer Seite, auf der alles geschlossen war,
    * und musste sich zurückklicken.
    *
@@ -5971,9 +5921,9 @@ ui_seite_start(['titel' => 'Einstellungen',
     function fokus(d){
       let f = d.querySelector('.focus-target');
       /* `ui_feld()` setzt `klasse` an die HÜLLE `.feld`, nicht an das
-         Eingabefeld. `.focus-target` traf deshalb ein `div`, `focus()` tat
-         nichts, und der Rückfall darunter kam nie dran, weil `f` gefunden
-         war (R4-05, F-R4-25). Gemeint ist das Feld darin. */
+         Eingabefeld. `.focus-target` traf deshalb ein `div`, `focus()`
+         tat nichts, und der Rückfall darunter kam nie dran, weil `f`
+         gefunden war. Gemeint ist das Feld darin. */
       if (f && !f.matches('input, select, textarea, button')) {
         f = f.querySelector('input, select, textarea, button');
       }
@@ -5982,9 +5932,9 @@ ui_seite_start(['titel' => 'Einstellungen',
     }
     function oeffne(hashId){
       const d = document.getElementById(hashId);
-      /* EIN DIALOG IST NICHT UNSERE SACHE (seit Web 24.10.1). `#zf-verwalten`
-         oeffnet `dialog.js` mit `data-ohne-feldfokus`; sprang dieses Skript
-         danach ins erste Feld darin, stand am Handy nach jeder Handlung die
+      /* EIN DIALOG IST NICHT UNSERE SACHE. `#zf-verwalten` oeffnet
+         `dialog.js` mit `data-ohne-feldfokus`; sprang dieses Skript danach
+         ins erste Feld darin, stand am Handy nach jeder Handlung die
          Tastatur offen (gefunden bei der Nachpruefung auf Staging). */
       if (!d || d.tagName === 'DIALOG') { return; }
       oeffneVorfahren(d);
@@ -5992,11 +5942,11 @@ ui_seite_start(['titel' => 'Einstellungen',
       d.scrollIntoView({ block: 'start' });
       fokus(d);
     }
-    /* NACH DEM LADEN, NICHT BEIM LESEN DES SKRIPTS (R4-05, F-R4-25). Der
-       Browser verarbeitet den Anker der Adresse erst am Ende des Ladens, und
-       ist das Ziel selbst nicht fokussierbar (hier eine Karte), setzt er den
-       Fokus dabei auf den Seitenkörper zurück — gemessen in Chromium: Der
-       Aufruf kam an, der Fokus war danach weg. */
+    /* NACH DEM LADEN, NICHT BEIM LESEN DES SKRIPTS. Der Browser verarbeitet
+       den Anker der Adresse erst am Ende des Ladens, und ist das Ziel selbst
+       nicht fokussierbar (hier eine Karte), setzt er den Fokus dabei auf den
+       Seitenkörper zurück — gemessen in Chromium: Der Aufruf kam an, der
+       Fokus war danach weg. */
     if (location.hash.length > 1) {
       window.addEventListener('load', () => { setTimeout(() => oeffne(location.hash.slice(1)), 0); });
     }

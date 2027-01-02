@@ -1,9 +1,9 @@
 // NAdoku — Reanimationslogik, app-weit (laeuft beim Navigieren weiter).
 // Grosser Timer: 2:00-Countdown; er erinnert bei 0:30 und 0:10, vibriert
-// bei 0:00 und BLEIBT dort stehen. Neu startet ihn eine Rhythmuskontrolle
-// (kurz START), eine Defibrillation (DOWN oder Menue) und das Fortsetzen
-// nach einer Pause — einen Neustart ohne Eintrag gibt es seit Uhr 4.5.0
-// nicht mehr (E-KG-07).
+// bei 0:00 und BLEIBT dort stehen. Neu startet ihn eine
+// Rhythmuskontrolle (kurz START), eine Defibrillation (DOWN oder Menue)
+// und das Fortsetzen nach einer Pause — einen Neustart ohne Eintrag gibt
+// es nicht.
 //
 // Drei Zustaende:
 //   active=false            keine Reanimation
@@ -15,9 +15,9 @@
 // verstrichene Reanimationszeit und darf nicht zu kurz dokumentiert werden.
 // Die Pause ist ein reiner Bedienzustand und wird nicht uebertragen.
 //
-// VIBRATION (E-KG-11 bis -13): kurz bestaetigt eine Buchung — einmal ohne,
-// zweimal mit Neustart des Countdowns; lang gehoert dem Countdown. Die
-// Muster stehen in Util.reaKurz/reaLang, je eines in einem Aufruf.
+// VIBRATION: kurz bestaetigt eine Buchung — einmal ohne, zweimal mit
+// Neustart des Countdowns; lang gehoert dem Countdown. Die Muster
+// stehen in Util.reaKurz/reaLang, je eines in einem Aufruf.
 using Toybox.Timer;
 using Toybox.Lang;
 using Toybox.System;
@@ -33,8 +33,8 @@ class CprCb {
 
 module Cpr {
 
-    const SPERRE_MS = 5000;                   // E-KG-06, seit Uhr 4.6.0 5 s (E-KG-29)
-    const ERINNERUNG_1_S = 30;                // E-KG-11
+    const SPERRE_MS = 5000;                   // 5 s
+    const ERINNERUNG_1_S = 30;
     const ERINNERUNG_2_S = 10;
 
     var active as Lang.Boolean = false;
@@ -59,18 +59,18 @@ module Cpr {
         _zuletzt = {};
         Model.resusStart();                      // legt eine NEUE Sitzung an
         restartCycle();
-        /* AUCH UNMITTELBAR NACH DEM BEGINN GILT DIE SPERRE (E-KG-06): Ein
-         * zweiter Druck auf START in den naechsten 5 s ist der Doppeldruck,
-         * keine Rhythmuskontrolle. */
+        /* AUCH UNMITTELBAR NACH DEM BEGINN GILT DIE SPERRE: Ein zweiter
+         * Druck auf START in den naechsten 5 s ist der Doppeldruck, keine
+         * Rhythmuskontrolle. */
         _zuletzt[Const.R_RHYTHMUS] = System.getTimer();
         Util.reaKurz(2);                         // Countdown laeuft
         _startTimer();
         _persist();
     }
 
-    // "Rea BEENDEN" (Untermenue): haelt den Countdown an, laesst die Sitzung
-    // aber offen. Entschieden wird auf der Uebersicht — fortsetzen oder
-    // endgueltig schliessen. Bis dahin geht nichts verloren.
+    // "Rea BEENDEN" (Untermenue): haelt den Countdown an, laesst die
+    // Sitzung aber offen. Entschieden wird auf der Uebersicht —
+    // fortsetzen oder endgueltig schliessen.
     function pause() as Void {
         if (!active || paused) { return; }
         paused = true;
@@ -198,10 +198,10 @@ module Cpr {
     /* EIN EREIGNIS BUCHEN — der eine Weg fuer Tasten und Menue.
      *
      * Nur bei laufender Rea; in der Pause steht der Countdown, und gebucht
-     * wird nichts. DIE SPERRE (E-KG-06): Dieselbe Art innerhalb von 5 s
-     * wird nicht noch einmal gebucht, gleich ueber welchen Weg; eine andere
-     * Art geht sofort. Ein abgewiesener Druck gibt kein Zeichen (E-KG-14).
-     * Gibt zurueck, ob gebucht wurde. */
+     * wird nichts. DIE SPERRE: Dieselbe Art innerhalb von 5 s wird nicht
+     * noch einmal gebucht, gleich ueber welchen Weg; eine andere Art geht
+     * sofort. Ein abgewiesener Druck gibt kein Zeichen. Gibt zurueck, ob
+     * gebucht wurde. */
     function buchen(type as Lang.String) as Lang.Boolean {
         if (!active || paused) { return false; }
         var jetzt = System.getTimer();

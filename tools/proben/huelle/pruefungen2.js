@@ -15,12 +15,11 @@
  *                 (`speicherTransport()`): Anker, Nachtragen, Konflikt (409),
  *                 Ablage über zwei Bücher hinweg — dafür gibt es keine
  *                 Vektoren, die Erwartung steht hier
- *   Schreiben     jeder Schreibweg ergibt Fassung 2, und sie geht auf (die
- *                 Weiche „aus“ ist seit Web 26.0.0 zurückgebaut, 06e)
+ *   Schreiben jeder Schreibweg ergibt Fassung 2, und sie geht auf
  *
- * JEDE PRÜFUNG STEHT FÜR SICH in einem `pruefe()`: Fehlt eine Datei oder
- * eine Funktion (die Gegenprobe gegen den Stand vor KA-06b), ist jede
- * einzeln rot — nicht eine Sammelmeldung grün daneben.
+ * JEDE PRÜFUNG STEHT FÜR SICH in einem `pruefe()`: Fehlt eine Datei
+ * oder eine Funktion , ist jede einzeln rot — nicht eine
+ * Sammelmeldung grün daneben.
  */
 'use strict';
 window.hpFassung2 = async (v2, vi) => {
@@ -53,19 +52,19 @@ window.hpFassung2 = async (v2, vi) => {
       { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
   };
   const aes = (h) => crypto.subtle.importKey('raw', hex(h), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
-  /* Ein Block der ERSTEN Fassung (`edk1:`, AES-GCM ohne Zusatzdaten) — nur
-   * als Gegenlage: Seit Web 27.0.0 (KA-07) öffnet ihn kein Leser mehr, und
-   * die Seite kann ihn nicht mehr bauen (`EdCrypto.encrypt()` ist fort). */
+  /* Ein Block der ERSTEN Fassung (`edk1:`, AES-GCM ohne Zusatzdaten) —
+   * nur als Gegenlage: Kein Leser öffnet ihn, und die Seite kann ihn
+   * nicht bauen. */
   const edk1 = async (schluesselHex, text) => {
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv },
       await aes(schluesselHex), new TextEncoder().encode(text)));
     return 'edk1:' + btoa(String.fromCharCode(...iv, ...ct));
   };
-  /* DER RÜCKWEG (E-KA-70, KA-09): Kann die Seite ihn? Sie sagt es mit der
-   * Konstanten `EdHuelle2.UHRZEIT_PRUEFEN`. Fehlt sie (bis KA-10), sind die
-   * Prüfungen dazu AUSGENOMMEN — je Prüfung eine Zeile, in der Schlusszahl
-   * gezählt. Steht sie, wird alles gemessen, und was dann fehlt, ist rot. */
+  /* DER RÜCKWEG: Kann die Seite ihn? Sie sagt es mit der Konstanten
+   * `EdHuelle2.UHRZEIT_PRUEFEN`. Fehlt sie, sind die Prüfungen dazu
+   * AUSGENOMMEN — je Prüfung eine Zeile, in der Schlusszahl gezählt. Steht
+   * sie, wird alles gemessen, und was dann fehlt, ist rot. */
   const kannRueckweg = typeof EdHuelle2 !== 'undefined' && EdHuelle2.UHRZEIT_PRUEFEN === 'uhrzeit-pruefen';
   const rueckweg = async (text, tun) => {
     if (!kannRueckweg) { ausgenommen.push(`${text} — die Seite kann den Rückweg noch nicht (EdHuelle2.UHRZEIT_PRUEFEN fehlt)`); return; }
@@ -126,10 +125,10 @@ window.hpFassung2 = async (v2, vi) => {
   await pruefe('EdCrypto.huelleOeffnen öffnet edka2 und edk2 (pw)', async () =>
     (await EdCrypto.huelleOeffnen(wpw.schluessel_hex, wpw.text)) === CK
     && (await EdCrypto.huelleOeffnen(vi.huellen[2].schluessel_hex, vi.huellen[2].text)) === CK);
-  /* DIE ERSTE FASSUNG IST FORT (KA-07, Web 27.0.0): Kein Leser öffnet sie,
-   * und die Bausteine dafür sind aus der Seite entfernt. Die Hüllen der
-   * Fassung 1 (`edka1:`, `edk1:`, ohne Kennung) prüfen die Vektoren unter
-   * „Hülle Störung fassung-1-…". */
+  /* DIE ERSTE FASSUNG IST FORT: Kein Leser öffnet sie, und die Bausteine
+   * dafür sind aus der Seite entfernt. Die Hüllen der Fassung 1
+   * (`edka1:`, `edk1:`, ohne Kennung) prüfen die Vektoren unter „Hülle
+   * Störung fassung-1-…". */
   await pruefe('lesen() nimmt Fassung 2', async () => {
     const kp = vi.faelle.find((f) => f.zweck === 'kp');
     const b = await EdInhalt.lesen(kp.schluessel_hex, kp.text, 'kp', '');
@@ -176,9 +175,9 @@ window.hpFassung2 = async (v2, vi) => {
     const o = await EdStandbuch.blattOeffnen(CK, st.text, st.blatt, st.version);
     return gleich(o.blatt.e, st.eintraege) && o.version === st.version && o.blatt.t === st.t;
   });
-  /* Blätter mit den Feldern des Rückwegs (`a`, `f`, `u`, KA-09): Das Format
-   * selbst misst die Seite schon heute — `blattBauen()` nimmt die Einträge,
-   * wie sie kommen. Dass das BUCH sie auch führt, steht unten (Weiche an). */
+  /* Blätter mit den Feldern des Rückwegs (`a`, `f`, `u`): Das Format selbst
+   * misst die Seite schon heute — `blattBauen()` nimmt die Einträge, wie
+   * sie kommen. Dass das BUCH sie auch führt, steht unten (Weiche an). */
   for (const f of vi.standblaetter || []) {
     await pruefe(`Standblatt ${f.name}: bauen byte-gleich`, async () =>
       (await EdStandbuch.blattBauen(CK, f.blatt, f.version, f.t, f.eintraege, { fest: { nonce: hex(f.nonce_hex) } })) === f.text);
@@ -314,10 +313,10 @@ window.hpFassung2 = async (v2, vi) => {
     let befund;
     if (f.grund) { await scheitert(`2/Einsatz ${f.name}`, f.grund, lesen); }
     else { await pruefe(`2/Einsatz ${f.name}`, async () => gleich(await lesen(), f.erwartet)); }
-    /* Der Befund an einer angenommenen Hülle (E-KA-69, `offen-nach-schluss`).
-     * `einsatzLesen()` liefert bis KA-06f-4 kein `befund`; bis dahin ist der
-     * Fall ausgenommen und steht als Zeile im Lauf. Sobald das Feld da ist,
-     * wird es von selbst gegen den Vektor gehalten. */
+    /* Der Befund an einer angenommenen Hülle (`offen-nach-schluss`).
+     * Liefert `einsatzLesen()` kein `befund`, ist der Fall ausgenommen und
+     * steht als Zeile im Lauf. Sobald das Feld da ist, wird es von selbst
+     * gegen den Vektor gehalten. */
     if (f.befund !== undefined) {
       if (befund === undefined) {
         ausgenommen.push(`2/Einsatz ${f.name}: Befund ${JSON.stringify(f.befund)} — einsatzLesen() liefert noch kein befund`);
@@ -326,8 +325,8 @@ window.hpFassung2 = async (v2, vi) => {
       }
     }
   }
-  /* Der Rückweg (`rueckweg`, E-KA-70, F-KA-112; KA-09). Was die Seite dafür
-   * bieten muss (Referenz: `einsatz_lesen()`, `stand_nach_abnahme()`,
+  /* Der Rückweg (`rueckweg`). Was die Seite dafür bieten muss
+   * (Referenz: `einsatz_lesen()`, `stand_nach_abnahme()`,
    * `stand_zusammenfuehren()` in `referenz.py`):
    *   EdHuelle2.einsatzLesen(…, { versatz, stand, bestaetigt })
    *       wirft bei einem Hinweis einen Fehler mit grund 'uhrzeit-pruefen',
@@ -376,9 +375,9 @@ window.hpFassung2 = async (v2, vi) => {
       gleich(EdStandbuch.standZusammenfuehren(f.x, f.y), f.erwartet)
       && gleich(EdStandbuch.standZusammenfuehren(f.y, f.x), f.erwartet));
   }
-  /* Wie ein Absender zählt (`zaehler`, E-KA-69) hat im Browser keinen
-   * Gegenstand: Das Konto zählt über das Standbuch, nicht über die Uhrzeit.
-   * Die Folge messen die Referenz, das Handy und die Uhr. */
+  /* Wie ein Absender zählt (`zaehler`) hat im Browser keinen
+   * Gegenstand: Das Konto zählt über das Standbuch, nicht über die
+   * Uhrzeit. Die Folge messen die Referenz, das Handy und die Uhr. */
   const kp = v2.kopplung;
   await pruefe('Kopplung: Zusage byte-gleich', async () =>
     zuHex(await EdHuelle2.kopplungZusage(hex(kp.n_g_hex), hex(kp.spk_hex))) === kp.zusage_hex);
@@ -544,8 +543,8 @@ window.hpFassung2 = async (v2, vi) => {
     for (const r of refs) { if ((await neu.eintrag(r)).p !== 2) { return false; } }
     return erg.every((o) => o.blatt_hinkt && o.z === 2);
   });
-  /* Fassung 1 ist seit Web 27.0.0 in jedem Blatt ein Befund (KA-07) — bis
-   * dahin ging sie im offenen Blatt als Altbestand auf. */
+  /* Fassung 1 ist in jedem Blatt ein Befund, auch im offenen
+   * Blatt. */
   await scheitert('Buch: Fassung 1 ist altformat, auch im offenen Blatt', 'altformat', async () =>
     b1.patLesen(await edk1(CK, '{"dx":"uralt"}'), await imBlatt(NR, 'alt-')));
 
@@ -584,9 +583,9 @@ window.hpFassung2 = async (v2, vi) => {
     const o = await EdStandbuch.geraetebuchOeffnen(ck, alt.lager.get('buch').text, null);
     return v === 3 && o.version === 3 && o.geraete[sidUhr].bis !== null && (await b.abgleichen()).every((x) => x.wer !== 'buch');
   });
-  /* Das Feld `f` (KA-06f, E-KA-69, -76): steht im Blatt nach `k`, geht über
-   * den Server an einen zweiten Browser und bleibt stehen, wenn ein dritter
-   * den Zähler hebt. Das Zusammenführen bei einem Konflikt misst sie nicht. */
+  /* Das Feld `f`: steht im Blatt nach `k`, geht über den Server an einen
+   * zweiten Browser und bleibt stehen, wenn ein dritter den Zähler hebt.
+   * Das Zusammenführen bei einem Konflikt misst sie nicht. */
   await pruefe('Buch: f steht nach k, reist zu einem zweiten Browser und bleibt, wenn ein dritter den Zähler hebt', async () => {
     const REF_F = 'm-20261115-f001';
     const ein = EdStandbuch.speicherTransport();
@@ -606,11 +605,10 @@ window.hpFassung2 = async (v2, vi) => {
     const e = await c.eintrag(REF_F);
     return reihe === 'o,k,f' && angekommen && e.o === 9 && e.f === 1;
   });
-  /* Die Felder des Rückwegs im Buch (KA-09, E-KA-70): `a` und `u` stehen an
-   * ihrem Platz (o, k, a, f, u), gleich in welcher Folge sie gesetzt wurden,
-   * reisen zu einem zweiten Browser — und ein bewusst GESENKTER Stand wird
-   * beim Zusammenführen mit einem veralteten Blatt nicht wieder angehoben
-   * (bis KA-09 gewann je Feld der höhere Zähler). */
+  /* Die Felder des Rückwegs im Buch: `a` und `u` stehen an ihrem Platz
+   * (o, k, a, f, u), gleich in welcher Folge sie gesetzt wurden, reisen
+   * zu einem zweiten Browser — und ein bewusst GESENKTER Stand wird beim
+   * Zusammenführen mit einem veralteten Blatt nicht wieder angehoben. */
   const sb = (vi.standblaetter || []).find((x) => x.name === 'stand-uebernommen');
   const fuehrt = rw.zusammenfuehren.find((x) => x.name === 'bestaetigung-gegen-veraltetes-blatt');
   await rueckweg('Buch: a und u stehen an ihrem Platz und reisen zu einem zweiten Browser', async () => {

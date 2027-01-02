@@ -1,4 +1,4 @@
--- Einsatzdokumentation Notarzt — Schema v2.0 (MySQL >= 8.0.13 / MariaDB >= 10.6)
+-- Gen-EM NAdoku — Schema v2.0 (MySQL >= 8.0.13 / MariaDB >= 10.6)
 --
 -- DIE UNTERGRENZE STAND HIER BIS WEB 20.24.2 AUF "MySQL >= 5.7 / MariaDB >=
 -- 10.2" und war damit doppelt falsch: Sie widersprach `plattform_lib.php`
@@ -7,8 +7,8 @@
 -- `DEFAULT (UTC_TIMESTAMP())` weiter unten braucht MySQL 8.0.13. Erzwungen
 -- wird die Grenze nicht; sie beschreibt, wogegen geprueft wird.
 --
--- REIHENFOLGE DER TABELLEN. Seit dem Umbau auf Diensttage ist
--- `days` der Anker des Datenmodells: `missions` und `rest_segments` verweisen
+-- REIHENFOLGE DER TABELLEN. `days` ist
+-- der Anker des Datenmodells: `missions` und `rest_segments` verweisen
 -- mit `day_id` darauf, `days` selbst auf `bases` und `vehicles`. Die Stammdaten
 -- und `days` stehen deshalb VOR `missions` — ein Fremdschluessel laesst sich
 -- nicht auf eine Tabelle legen, die es noch nicht gibt.
@@ -28,7 +28,7 @@ CREATE TABLE users (
   session_epoch INT UNSIGNED NOT NULL DEFAULT 0,     -- wird beim Passwortwechsel erhoeht; beendet offene Sitzungen
   account_key   CHAR(16) NULL UNIQUE,                -- Ordnername der Admin-Sicherung; einmalig vergeben, danach unveraenderlich
   logo_wahl     VARCHAR(20) NOT NULL DEFAULT '',     -- '' = Standard der Installation, sonst 'hubschrauber' | 'fahrzeug' | 'wechselnd'
-  darstellung   VARCHAR(10) NOT NULL DEFAULT '',     -- '' = Umschalter (Mond/Sonne, ohne Klick wie das Geraet), 'system' = Folgt System (mit Knopf), 'hell' | 'dunkel' ohne Knopf (data-theme, seit Web 23.10.0; vier Werte seit Web 24.9.0, ohne Migration)
+  darstellung   VARCHAR(10) NOT NULL DEFAULT '',     -- '' = Umschalter (Mond/Sonne, ohne Klick wie das Geraet), 'system' = Folgt System (mit Knopf), 'hell' | 'dunkel' ohne Knopf (data-theme; vier Werte, ohne Migration)
   adresssuche   TINYINT(1) NOT NULL DEFAULT 1,       -- Adressvorschlaege aus dem Internet; die Installation ist die Obergrenze (app_state.adresssuche)
   last_login    DATETIME NULL,                       -- UTC, letzte erfolgreiche Anmeldung; NULL = noch nie (Kontoseite, NutzerInnen-Liste)
   -- LEBENSZYKLUS. Der Bestand wird bei der Migration
@@ -193,8 +193,8 @@ CREATE TABLE devices (
   geraet_art    VARCHAR(16) NULL,                    -- 'uhr' | 'handy' | 'sonstiges'; NULL = unbekannt
   geraet_modell VARCHAR(191) NULL,                   -- aufgeloest; Sammelnamen werden lang,
                                                      -- der laengste hat 153 Zeichen
-  geraet_teil   VARCHAR(64) NULL,                    -- Rohangabe des Geraets, siehe update.php
-  -- Herkunft (seit Web 24.18.0, KA-06d): der oeffentliche Geraeteschluessel
+  geraet_teil   VARCHAR(64) NULL,                    -- Rohangabe des
+  -- Geraets, siehe update.php Herkunft: der oeffentliche Geraeteschluessel
   -- (SEC1, Base64) und ob der Browser ihn nach dem Vergleichswert ins
   -- Geraetebuch eingetragen hat. Nur mit `herkunft` = 1 sendet das Geraet
   -- Fassung 2 (`huelle: 2`, JSON-Vertrag 1a).
@@ -478,12 +478,12 @@ CREATE TABLE missions (
   -- Reanimation dieses Einsatzes nicht mehr (ingest.php). Sie sagt NICHTS
   -- darueber, wer den Einsatz angelegt hat -- dafuer ist `origin` da.
   --
-  -- HIESS BIS WEB 20.24.2 `manual`, und der Name war doppelt falsch: Er las
-  -- sich wie "von Hand angelegt" (deshalb stand hier immer ein Dementi), und
-  -- MANUAL ist in MySQL 8.4.0 bis 8.4.10 ein RESERVIERTES WORT -- ungequotet
-  -- brach an dieser Zeile die ganze Einrichtung mit Fehler 1064. Umbenannt
-  -- statt gequotet, damit eine uebersehene Stelle auf JEDER Fassung sofort
-  -- scheitert und nicht nur auf diesen elf.
+  -- HIESS BIS WEB 20.24.2 `manual`, und der Name war doppelt falsch: Nicht
+  -- MANUAL: Das liest sich wie "von Hand angelegt" und ist in MySQL 8.4.0
+  -- bis 8.4.10 ein RESERVIERTES WORT -- ungequotet bricht daran die ganze
+  -- Einrichtung mit Fehler 1064. Umbenannt statt gequotet, damit eine
+  -- uebersehene Stelle auf JEDER Fassung sofort scheitert und nicht nur auf
+  -- diesen elf.
   uhr_gesperrt TINYINT(1) NOT NULL DEFAULT 0,
   -- Herkunft: wird beim Anlegen gesetzt und nie wieder geaendert.
   -- VARCHAR und kein ENUM: Ein ENUM braucht fuer jeden neuen
@@ -638,7 +638,7 @@ CREATE TABLE pair_sessions (
   geraet_art    VARCHAR(16) NULL,                    -- wie devices, bei `start` gelesen
   geraet_modell VARCHAR(191) NULL,
   geraet_teil   VARCHAR(64) NULL,
-  -- Vergleichswert (seit Web 24.18.0, KA-06d), alles Base64:
+  -- Vergleichswert, alles Base64:
   spk           VARCHAR(88) NULL,                    -- Geraeteschluessel, bei `start`
   zusage        VARCHAR(44) NULL,                    -- SHA-256(… ‖ N_g ‖ SPK), bei `start`
   n_b           VARCHAR(24) NULL,                    -- Zufall des Browsers, beim Beanspruchen
@@ -883,9 +883,9 @@ CREATE TABLE track_stuecke (
   KEY stufe_ende (stufe, ts_bis)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Die Abschrift des Standbuchs (KA-06b-2, Technik 4.42): je Konto 16
--- Blaetter und das Geraetebuch, verschlossen unter dem Inhaltsschluessel.
--- Der Server kann sie nicht oeffnen; er haelt nur die Versionsregel
+-- Die Abschrift des Standbuchs (Technik 5.9): je Konto 16 Blaetter
+-- und das Geraetebuch, verschlossen unter dem Inhaltsschluessel. Der
+-- Server kann sie nicht oeffnen; er haelt nur die Versionsregel
 -- (`standbuch_lib.php`). Faellt mit dem Konto.
 CREATE TABLE stand_blaetter (
   user_id      INT UNSIGNED NOT NULL,

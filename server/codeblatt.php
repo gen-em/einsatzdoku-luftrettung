@@ -5,15 +5,14 @@ declare(strict_types=1);
  * DAS CODEBLATT — die zehn Wiederherstellungscodes des Zweitfaktors auf
  * Papier.
  *
- * ES NIMMT NICHTS AN (seit Web 24.11.0, KA-02, F-KA-36). Bis dahin kamen die
- * Codes per POST aus der Seite, die sie eben gezeigt hatte, und gingen
- * ungeprüft auf ein Blatt im Ursprung der Anlage zurück — eine fremde Seite
- * konnte so ein echt aussehendes Blatt mit Codes ihrer Wahl anzeigen lassen.
- * Jetzt liefert die Seite das leere Blatt, und `assets/blatt-uebergabe.js`
- * setzt die Codes per `textContent` aus dem Fenster ein, das das Blatt
- * geöffnet hat (`postMessage`, gleicher Ursprung). Ein POST bekommt 400.
- * Gespeichert ist von jedem Code nur ein Prüfwert (`password_hash()`,
- * `totp_codes`) — deshalb lässt sich das Blatt später nicht nachdrucken.
+ * ES NIMMT NICHTS AN. Kämen die Codes per POST aus der Seite zurück, könnte
+ * eine fremde Seite ein echt aussehendes Blatt mit Codes ihrer Wahl
+ * anzeigen lassen. Deshalb liefert die Seite das leere Blatt, und
+ * `assets/blatt-uebergabe.js` setzt die Codes per `textContent` aus dem
+ * Fenster ein, das das Blatt geöffnet hat (`postMessage`, gleicher
+ * Ursprung). Ein POST bekommt 400. Gespeichert ist von jedem Code nur ein
+ * Prüfwert (`password_hash()`, `totp_codes`) — deshalb lässt sich das Blatt
+ * später nicht nachdrucken.
  *
  * NUR MIT SITZUNG. Anders als das Notfallblatt, das auch beim ersten Setzen
  * des Passworts gedruckt wird: Codes gibt es nur für ein angemeldetes Konto,
@@ -49,7 +48,7 @@ header('Pragma: no-cache');
 header('Referrer-Policy: no-referrer');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 
-/* EIN POST WIRD ABGEWIESEN, NICHT GELESEN (KA-02). */
+/* EIN POST WIRD ABGEWIESEN, NICHT GELESEN. */
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     http_response_code(400);
     header('Content-Type: text/plain; charset=utf-8');
@@ -113,7 +112,7 @@ kopfzeilen_seite();
 <h2>So benutzt du es</h2>
 <ol><li>Anmelden wie immer, mit E-Mail und Passwort.</li><li>Beim Code-Schritt „Wiederherstellungscode verwenden" wählen und einen Code von diesem Blatt eintippen.</li><li>Danach unter Einstellungen → Profil den Zweitfaktor mit dem neuen Handy neu einrichten.</li></ol>
 <h2>Wann es ungültig wird</h2>
-<p>Sobald du neue Codes erzeugst, den Zweitfaktor ausschaltest oder er zurückgesetzt wird — von der Verwaltung oder von dir mit dem Wiederherstellungsschlüssel. Mehr im Handbuch, Abschnitt „Zweitfaktor": <?= $h($ohneSchema) ?>/hilfe.php#3-1f-zweitfaktor</p>
+<p>Sobald du neue Codes erzeugst, den Zweitfaktor ausschaltest oder er zurückgesetzt wird — von der Verwaltung oder von dir mit dem Wiederherstellungsschlüssel. Mehr im Handbuch, Abschnitt „Zweitfaktor": <?= $h($ohneSchema) ?>/hilfe.php#zweitfaktor</p>
 </div>
 <?php endif; ?>
 <footer class="blatt-fuss"><span>Wiederherstellungscodes · <?= $h(instanz_kurz()) ?> · Web <?= $h(WEB_VERSION) ?> · freie Software (AGPL v3)</span><span>Seite 1 von 1</span></footer>

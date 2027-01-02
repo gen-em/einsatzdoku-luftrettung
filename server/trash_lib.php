@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/spur_lib.php';   // Spuren: Zeilen UND Blob
 require_once __DIR__ . '/einsatz_lib.php';
 
@@ -181,11 +181,10 @@ function trash_restore_day(int $userId, int $dayId): void {
  * weil beide Arten ihre Kennungen unabhaengig vergeben — ein gemeinsamer
  * Eintrag koennte sonst die falsche Art sperren.
  *
- * FRUEHER GALT DIE LISTE NUR FUER EINSAETZE, und zwar an BEIDEN Enden: Sie
- * wurde nur fuer Einsaetze befuellt und nur im Einsatz-Zweig abgefragt. Ein
- * endgueltig geloeschtes Ruhe-Segment wurde deshalb von der naechsten
- * Nachlieferung wieder angelegt — und beim erneuten Loeschen wieder. Wer eine
- * Uhr im Einsatz hat, kam aus dieser Schleife nicht heraus.
+ * DIE LISTE GILT AUCH FUER RUHE-SEGMENTE, und zwar an BEIDEN Enden, beim
+ * Befuellen und beim Abfragen: Sonst legte die naechste Nachlieferung ein
+ * endgueltig geloeschtes Segment wieder an — und nach dem erneuten Loeschen
+ * wieder.
  *
  * Von Hand angelegte Datensaetze ('man-') werden bewusst NICHT gesperrt: Dort
  * gibt es keine Uhr, die etwas nachliefern koennte, und die Kennung koennte

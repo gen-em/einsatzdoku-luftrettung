@@ -18,17 +18,15 @@
  *    sie ist der Rückweg, wenn er verloren geht.
  *  - Passwort ändern = CK neu verpacken; die Daten bleiben unangetastet.
  *
- * SEIT KA-06b (Fassung 2, Nr. 563) steht das GEBUNDENE Format in eigenen
- * Dateien, damit diese hier lesbar bleibt:
- *   inhalt2.js    `edk2:` — Chiffretexte mit Zweck, Bezug, Zähler und Polster,
- *                 die Schlüsselhüllen `edka2:` (seit Web 26.0.0 ohne Weiche)
+ * DAS GEBUNDENE Format (Fassung 2) steht in eigenen Dateien, damit diese
+ * hier lesbar bleibt:
+ *   inhalt2.js `edk2:` — Chiffretexte mit Zweck, Bezug, Zähler und Polster,
+ *                 die Schlüsselhüllen `edka2:`
  *   standbuch.js  der Zählerstand gegen das Zurücklegen, das Gerätebuch
  *   huelle2.js    die Gerätehülle Fassung 2 (Herkunft), die Leseregeln, der
- *                 Vergleichswert der Kopplung
- * Hier bleiben: die Ableitung aus dem Passwort (beide Fassungen), die
- * Ableitung des Datenschlüssels, die Bausteine der Gerätehülle, die Ablage,
- * der Backup-Container. Die erste Fassung von Chiffretext, Hülle und
- * Gerätehülle stand bis Web 26.x hier; seit KA-07 liest sie niemand mehr.
+ *                 Vergleichswert der Kopplung Hier bleiben: die Ableitung
+ * aus dem Passwort (beide Fassungen), die Ableitung des Datenschlüssels,
+ * die Bausteine der Gerätehülle, die Ablage, der Backup-Container.
  */
 'use strict';
 const EdCrypto = (() => {
@@ -43,12 +41,12 @@ const EdCrypto = (() => {
 
   /* DIE UNTERGRENZE IST DER KLEINSTE WERT, DEN JE EIN KONTO ODER EINE
    * SICHERUNG TRUG: 310 000 (der Vorgabewert der Spalte `kdf_iter`,
-   * migration_lib.php). Bis Web 24.13.0 stand hier 1 000. Die Rundenzahl
-   * kommt vom Server (`auth_salt.php`), und wer dessen Antwort verändern
-   * kann, ohne die Skripte zu tauschen, bekam damit ein Anmelde-Token, an
-   * dem sich das Passwort sechshundertmal billiger raten ließ (F-KA-13).
-   * Eine ältere Sicherung mit 310 000 Runden geht weiter auf; eine mit
-   * weniger hat es nie gegeben. */
+   * migration_lib.php). Die Rundenzahl kommt vom Server
+   * (`auth_salt.php`), und wer dessen Antwort verändern kann, ohne die
+   * Skripte zu tauschen, bekam damit ein Anmelde-Token, an dem sich das
+   * Passwort sechshundertmal billiger raten ließ. Eine ältere Sicherung
+   * mit 310 000 Runden geht weiter auf; eine mit weniger hat es nie
+   * gegeben. */
   const RUNDEN_MIN = 310000;
 
   /** Rundenzahl pruefen. Wirft statt zu raten — siehe deriveKeys. */
@@ -60,11 +58,11 @@ const EdCrypto = (() => {
   }
 
   /* Das Salz eines Kontos hat eine Form: 16 Zufallsbytes als 32 Zeichen
-   * Hex, klein geschrieben (`randomHex(16)`, Prüfung in pw_handling.php;
-   * das Pseudo-Salz für unbekannte Adressen hat dieselbe Form,
-   * auth_salt.php). `fromHex()` verzeiht alles — aus einem leeren oder
-   * kaputten Salz würde still ein Schlüssel aus wenigen oder null Bytes
-   * Salz. Deshalb vorher prüfen (F-KA-13). */
+   * Hex, klein geschrieben (`randomHex(16)`, Prüfung in
+   * pw_handling.php; das Pseudo-Salz für unbekannte Adressen hat
+   * dieselbe Form, auth_salt.php). `fromHex()` verzeiht alles — aus
+   * einem leeren oder kaputten Salz würde still ein Schlüssel aus
+   * wenigen oder null Bytes Salz. Deshalb vorher prüfen. */
   function pruefeSalz(saltHex, wofuer) {
     if (typeof saltHex !== 'string' || !/^[0-9a-f]{32}$/.test(saltHex)) {
       throw new Error('Salz fehlt oder hat nicht die erwartete Form (' + wofuer + ')');
@@ -111,7 +109,7 @@ const EdCrypto = (() => {
    * Datenschluessel; sie ist eine von zwei Zutaten — die andere ist der
    * Server-Anteil. Ein Feld, das nach dem Datenschluessel benannt ist und
    * keiner ist, wird beim naechsten Mal wieder als einer benutzt. */
-  /* ZWEI FASSUNGEN DER ABLEITUNG, UND DIE RUNDENZAHL SAGT, WELCHE (F-KA-29).
+  /* ZWEI FASSUNGEN DER ABLEITUNG, UND DIE RUNDENZAHL SAGT, WELCHE.
    *
    * Fassung 1 zieht 64 Byte aus PBKDF2 — das sind ZWEI Blöcke, jeder mit der
    * vollen Rundenzahl. Die Hälfte ist der erste, das Token der zweite. Wer
@@ -177,10 +175,10 @@ const EdCrypto = (() => {
 
   /* ---- Die Anmelde-Token: Salz holen, je Rundenzahl ableiten ------------
    *
-   * EINE STELLE FUER BEIDE PASSWORTSEITEN (Backlog Nr. 358, BR5-04). Die
-   * Anmeldung (`login.php`) und der Notzugang (`zweitfaktor_notweg.php`)
-   * trugen dieselben zwanzig Zeilen je als eigene Kopie: Salz holen, 429 und
-   * Fehler abfangen, fuer jede genannte Rundenzahl `deriveKeys()`.
+   * EINE STELLE FUER BEIDE PASSWORTSEITEN. Die Anmeldung (`login.php`)
+   * und der Notzugang (`zweitfaktor_notweg.php`) trugen dieselben
+   * zwanzig Zeilen je als eigene Kopie: Salz holen, 429 und Fehler
+   * abfangen, fuer jede genannte Rundenzahl `deriveKeys()`.
    *
    * WAS ZURUECKKOMMT: `{ tokens, haelften }` — je Rundenzahl das Token (geht
    * zum Server) und die PBKDF2-Haelfte (bleibt hier; nur die Anmeldung legt
@@ -384,23 +382,21 @@ const EdCrypto = (() => {
     return versprechen;
   }
 
-  /* ---- Bis Web 26.x: `edk1:` ------------------------------------------
+  /* ---- Kein `edk1:` -------------------------------------------------
    *
-   * Hier standen `encrypt()` und `decrypt()` der ersten Fassung (AES-GCM ohne
-   * Zusatzdaten, `edk1:` oder ganz ohne Kennung). Seit Web 25 schrieb sie
-   * niemand mehr, seit KA-07 (Web 27.0.0) liest sie niemand mehr: Auf keiner
-   * Anlage liegt noch ein solcher Text (E-KA-104, gemessen 19.11.2026). Jeder
-   * Inhalt geht über `EdInhalt` (inhalt2.js, `edk2:`), gebunden an Zweck und
-   * Bezug. */
+   * `encrypt()` und `decrypt()` der ersten Fassung (AES-GCM ohne
+   * Zusatzdaten, `edk1:` oder ganz ohne Kennung) gibt es nicht. Auf keiner
+   * Anlage liegt noch ein solcher Text. Jeder Inhalt geht über `EdInhalt`
+   * (inhalt2.js, `edk2:`), gebunden an Zweck und Bezug. */
 
   /* ---- Schlüsselhüllen: öffnen und bauen ------------------------------- */
 
   /** Eine Huelle oeffnen (`edk2:`, `edka2:<k>:`) — inhalt2.js; dort ist die
-   *  Anteil-Kennung Teil der Zusatzdaten, und eine umetikettierte Hülle bricht
-   *  am Prüfwert. Diese Funktion öffnet NUR die Hülle unter dem
+   *  Anteil-Kennung Teil der Zusatzdaten, und eine umetikettierte Hülle
+   *  bricht am Prüfwert. Diese Funktion öffnet NUR die Hülle unter dem
    *  Datenschlüssel (Art „pw"); die Wiederherstellungshülle geht über
    *  `EdInhalt.huelleOeffnen(rk, wrap, 'rc')`. Eine Hülle der ersten Fassung
-   *  (`edka1:`, `edk1:`, ohne Kennung) öffnet seit Web 27.0.0 nichts mehr. */
+   *  (`edka1:`, `edk1:`, ohne Kennung) öffnet nichts mehr. */
   async function huelleOeffnen(dkHex, huelle) {
     const text = String(huelle == null ? '' : huelle);
     if (!huelleGebunden(text)) {
@@ -423,8 +419,7 @@ const EdCrypto = (() => {
    * Demo-Konto), entsteht `edk2:` ohne Kennung.
    */
   async function huelleBauen(dkHex, ckHex, kennung) {
-    /* Seit Web 26.0.0 nur noch die gebundene Hülle `edka2:<k>:` bzw.
-     * `edk2:` (06e, KA-20; bis Web 25.x hinter der Weiche, davor `edk1:`). */
+    /* Nur die gebundene Hülle `edka2:<k>:` bzw. `edk2:`. */
     return EdInhalt.huelleBauen(dkHex, ckHex, 'pw', kennung || null);
   }
 
@@ -734,14 +729,14 @@ const EdCrypto = (() => {
    */
   const S_VOR = 'edkvor';
 
-  /* DAS FACH HAT EINE FRIST: sechs Minuten ab dem Ablegen (F-KA-16). Bis
-   * Web 24.13.0 lag es, bis eine Seite es räumte — und ein Tab, der an der
-   * Code-Abfrage stehen blieb, behielt Hälfte und Token, solange er offen
-   * war. Sechs Minuten sind die fünf der halben Anmeldung
-   * (`TOTP_HALB_FRIST_S` in totp_lib.php) und eine für den Seitenwechsel; wer
-   * danach noch keine angemeldete Seite erreicht hat, kann sich ohnehin
-   * nicht mehr anmelden. Ein Fach ohne Zeitstempel (ältere Form) oder mit
-   * einem aus der Zukunft gilt als abgelaufen. */
+  /* DAS FACH HAT EINE FRIST: sechs Minuten ab dem Ablegen. Räumte es nur
+   * eine Seite, behielte ein Tab, der an der Code-Abfrage stehen bleibt,
+   * Hälfte und Token, solange er offen ist. Sechs Minuten sind die fünf
+   * der halben Anmeldung (`TOTP_HALB_FRIST_S` in totp_lib.php) und eine
+   * für den Seitenwechsel; wer danach noch keine angemeldete Seite
+   * erreicht hat, kann sich ohnehin nicht mehr anmelden. Ein Fach ohne
+   * Zeitstempel (ältere Form) oder mit einem aus der Zukunft gilt als
+   * abgelaufen. */
   const VOR_FRIST_MS = 6 * 60 * 1000;
 
   function merkeAbleitungen(haelften, tokens) {
@@ -857,10 +852,10 @@ const EdCrypto = (() => {
      * in einem ReferenceError, der weiter oben als "Passwort falsch oder
      * Datei beschaedigt" ankaeme.
      *
-     * Das ist die denkbar irrefuehrendste Auskunft: Die Datei ist in Ordnung,
-     * das Passwort stimmt, und die betroffene Person tippt es zehnmal neu.
-     * Der Fall trifft ausserdem genau die aelteren Browser, auf denen das
-     * Backup urspruenglich ungepackt entstanden waere — beim Wechsel des
+     * Das ist die denkbar irrefuehrendste Auskunft: Die Datei ist in
+     * Ordnung, das Passwort stimmt, und die betroffene Person tippt es
+     * zehnmal neu. Der Fall trifft ausserdem genau die aelteren Browser,
+     * auf denen das Backup ungepackt entstanden waere — beim Wechsel des
      * Geraets ist er also nicht abwegig. */
     if (typeof DecompressionStream === 'undefined') {
       throw new Error('Dieser Browser kann gepackte Backups nicht öffnen. '
@@ -887,8 +882,8 @@ const EdCrypto = (() => {
    * waere bei grossen Bestaenden zu gross — fuer den Speicher des Servers
    * wie fuer einen POST; deshalb zerfaellt er in Fenster.
    *
-   * JEDES TEIL IST DERSELBE AES-GCM-CONTAINER wie bisher — mit zwei
-   * Unterschieden, und beide haben einen Grund:
+   * JEDES TEIL IST DERSELBE AES-GCM-CONTAINER wie jeder andere —
+   * mit zwei Unterschieden, und beide haben einen Grund:
    *
    * 1. DAS FASSUNGSBYTE IST 0x04. Es koennte bei 0x03 bleiben; der Aufbau
    *    ist derselbe. Aber die Zusage aus `Backup-Format.md` 1 lautet „AAD =
@@ -903,9 +898,8 @@ const EdCrypto = (() => {
    *      Manifest   EDBAK4|manifest
    *      jedes ...  EDBAK4|<kennung>|<name>|<nr>/<gesamt>
    *
-   *    Sie stehen HINTER dem Kopf, nicht an seiner Stelle: AAD = Kopf (13 B)
-   *    + diese Zeichenkette. Der Kopf bleibt damit gebunden wie bisher, und
-   *    der Platz kommt dazu.
+   *    Sie stehen HINTER dem Kopf, nicht an seiner Stelle: AAD = Kopf (13
+   *    B) + diese Zeichenkette.
    *
    *    WAS DAS LEISTET: Ein fehlendes, doppeltes, vertauschtes oder aus einer
    *    ANDEREN Backup stammendes Teil faellt beim Entsiegeln auf — nicht
@@ -1096,11 +1090,11 @@ const EdCrypto = (() => {
 
   /** Sieht das aus wie eine Backup-Datei dieses Programms (auch eine alte)? */
   function isBackupFile(bytes) {
-    /* SEIT FASSUNG 4 GIBT ES ZWEI GESTALTEN. Die einteilige Datei beginnt mit
-     * „EDBAK2", die mehrteilige mit „PK" — sie ist ein ZIP. Beide sind unsere
-     * Datei; wer hier nur die erste gelten laesst, meldet eine Fassung-4-Datei
-     * als „keine Backup-Datei dieses Programms" und schickt die suchende
-     * Person in die falsche Richtung. Ob im ZIP wirklich ein `manifest.edbak`
+    /* ES GIBT ZWEI GESTALTEN. Die einteilige Datei beginnt mit „EDBAK2", die
+     * mehrteilige mit „PK" — sie ist ein ZIP. Beide sind unsere Datei; wer
+     * hier nur die erste gelten laesst, meldet eine Fassung-4-Datei als
+     * „keine Backup-Datei dieses Programms" und schickt die suchende Person
+     * in die falsche Richtung. Ob im ZIP wirklich ein `manifest.edbak`
      * steckt, entscheidet der ZIP-Leser und nicht diese Funktion: Sie sieht
      * nur Bytes, und ein ZIP zu oeffnen ist keine Frage der Krypto. */
     return dateiArt(bytes) !== null;
@@ -1121,8 +1115,6 @@ const EdCrypto = (() => {
    * die Hülle des Inhaltsschlüssels unter dem Datenschlüssel. Diese
    * hier heißt deshalb durchweg „Gerätehülle“.
    *
-   * Bis Web 26.x stand hier auch die Fassung 1 (Kennbyte 0x01, Info
-   * „nadoku-huelle-1", ohne Absender) — seit KA-07 liest sie niemand mehr.
    */
 
   function ghFehler(grund) {

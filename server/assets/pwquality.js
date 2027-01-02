@@ -83,16 +83,10 @@ const EdPwQuality = (() => {
        "wache", "koeln", "sonne" und "blume" fehlen; ob sie aufgenommen
        werden, ist eine offene Entscheidung, keine dieser Datei.
 
-       KEIN "nadoku". Der kuenftige Produktname war vorgesehen, ist aber
-       wieder herausgenommen: Der Vergleich ist ein Teilstring-Vergleich, und
-       das Demo-Passwort dieser Anwendung lautet `nadokudemo0815`. Mit
-       "nadoku" in der Liste laesst es sich nicht mehr setzen (pw_handling)
-       und nicht mehr als Backup- oder Exportpasswort verwenden
-       (einstellungen.php, import.php pruefen `guete.erlaubt`) — gemessen: der
-       Kreislauftest scheiterte daran, weil das erneute Backup gar nicht
-       erst erzeugt wurde. Das Passwort steht im README, im Handbuch 3.2 und
-       in saemtlichen Pruefmitteln. Wenn der Produktname kommt (P6), gehoert
-       "nadoku" hierher — zusammen mit einem neuen Demo-Passwort.
+       "nadoku" steht hier. Der Vergleich ist ein Teilstring-Vergleich; ein
+       Demo-Passwort, das den Namen enthaelt, liesse sich damit nicht
+       setzen. Das heutige (`DEMO_PASSWORT` in `demo_lib.php`) besteht die
+       Pruefung als "stark".
 
        "rettungswagen", "rettungsdienst", "notarztwagen",
        "notfallsanitaeter" und "einsatzdoku" enthalten kuerzere Eintraege
@@ -104,7 +98,7 @@ const EdPwQuality = (() => {
        der Nachbesserung: "Rettungswagen-Notarztwagen" ging mit Rest
        "swagenwagen" durch, Stufe "stark". */
     'notarztwagen', 'rettungswagen', 'notfallsanitaeter', 'rettungsdienst',
-    'einsatzdoku',
+    'einsatzdoku', 'nadoku',
     /* Zwei Gruppen, beide aus der Umgebung dieser Anwendung:
 
        DIENSTLICHE WOERTER, die auf einer Rettungswache naheliegen und in der
@@ -118,7 +112,7 @@ const EdPwQuality = (() => {
        zu haben -- auch an die UNANGEMELDETE (pw_handling.php im
        Reset-Modus). Das waere eine neue Auskunft an jeden Besucher fuer
        einen Gewinn, den die Mindestlaenge besser holt. Der Satz gehoert
-       stattdessen ins Handbuch 3.1: der eigene Standort ist ein schlechtes
+       stattdessen ins Handbuch („Ein Konto bekommen"): der eigene Standort ist ein schlechtes
        Passwort, und niemand kann das hier nachpruefen. */
     'feuerwehr', 'malteser', 'johanniter', 'sanitaet', 'notfall', 'leitstelle',
     'ambulanz', 'intensiv', 'schockraum', 'dienst', 'station',
@@ -611,9 +605,9 @@ const EdPwQuality = (() => {
    * der Stufe daneben.
    *
    * Eine Textzeile in einer von fünf Farben bräuchte Gelb — einen Ton, den
-   * es in der Marke nicht gibt. Der Balken sagt dasselbe ohne fremde Farbe:
-   * Wie viele Segmente gefüllt sind, ist die Auskunft; die Farbe (rot /
-   * orange / grün, bis Schritt 26 dunkelblau) verstärkt sie nur.
+   * es in der Marke nicht gibt. Der Balken sagt dasselbe ohne fremde
+   * Farbe: Wie viele Segmente gefüllt sind, ist die Auskunft; die Farbe
+   * (rot / orange / grün) verstärkt sie nur.
    *
    * VIER SEGMENTE bei fünf Stufen (0..4): Stufe 0 füllt eines und färbt es
    * rot. Null gefüllte Segmente wären ein leerer Kasten — von „noch nichts

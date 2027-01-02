@@ -19,12 +19,11 @@ Hüllen und Stücke öffnen und verschließen.
   zeiten([(tag, hh:mm, versatz), …])          Ortszeit → Sekunden, über
                                               `local_to_utc()` (zeiten_cli.php)
 
-FASSUNG 2, ABSENDER DAS KONTO (seit KA-07, Nr. 567). Was das Werkzeug
-verschließt, verschließt es wie der Browser: mit dem ganzen Kontopaar
-(`verschliessen2()` mit dem privaten Kontoschlüssel als Absender). Geöffnet
-wird über `Leser` der Referenz mit dem Gerätebuch, das `einspielen.py`
-führt — Gerätedaten tragen den Absender ihres Geräts. Bis Web 26 schrieb
-diese Datei Fassung 1 mit dem öffentlichen Schlüssel allein.
+FASSUNG 2, ABSENDER DAS KONTO. Was das Werkzeug verschließt, verschließt
+es wie der Browser: mit dem ganzen Kontopaar (`verschliessen2()` mit dem
+privaten Kontoschlüssel als Absender). Geöffnet wird über `Leser` der
+Referenz mit dem Gerätebuch, das `einspielen.py` führt — Gerätedaten
+tragen den Absender ihres Geräts.
 
 DAS FORMAT steht in `tools/proben/huelle/referenz.py` und nur dort; diese
 Datei benutzt dessen `verschliessen2()`, `Leser` und die Innenformen. Die Regeln beim
@@ -74,8 +73,9 @@ def einsatz_oeffnen(m: dict, ls) -> dict | None:
 
 def einsatz_verschliessen(innen: dict, priv, ref: str, kopf: dict) -> str:
     """`innen` {phasen, rea}; `kopf` {z, start, schluss} — wie
-    `EdHuelle2.einsatzSchreiben()`: `start` der absolute Beginn (Sekunden),
-    `z` der nächste Zähler, `schluss` trägt das Konto weiter (E-KA-76)."""
+    `EdHuelle2.einsatzSchreiben()`: `start` der absolute Beginn
+    (Sekunden), `z` der nächste Zähler, `schluss` trägt das Konto
+    weiter."""
     klar = referenz.einsatz_innen2(int(kopf["z"]), int(kopf["start"]), bool(kopf.get("schluss")),
                                    innen.get("phasen") or [], innen.get("rea") or [])
     sec1 = referenz.sec1(priv.public_key())
@@ -200,8 +200,8 @@ def ortshoehe(punkte: list[dict], phasen: list[tuple[int, int]]) -> int | None:
 def ausduennen(punkte: list[dict], zeiten: list[int]) -> list[int]:
     """Behalteliste (Indizes) nach `spur_ausduennen()` — die PHP-Referenz über
     `ausduennen_cli.php`, samt `spur_ausduennung_pruefen()`. Eine Python-
-    Fassung der Regel gibt es nicht (Konzept RD, RD-03): Der Browser hat seine,
-    PHP die Referenz, und eine dritte liefe auseinander."""
+    Fassung der Regel gibt es nicht: Der Browser hat seine, PHP die Referenz,
+    und eine dritte liefe auseinander."""
     r = subprocess.run(["php", str(HUELLE / "ausduennen_cli.php")],
                        input=json.dumps({"punkte": [[p["seq"], p["lat"], p["lon"], p["ele"], p["ts"]]
                                                     for p in punkte], "zeiten": zeiten}),

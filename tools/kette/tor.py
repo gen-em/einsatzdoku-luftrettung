@@ -34,8 +34,8 @@ zweiter Aufrufer mit eigener `urllib`-Zeile wäre ein zweiter Weg, den niemand
 pflegt; `kreislauf.py` ruft deshalb dieses Werkzeug auf, so wie es auch
 `einspielen.py` und `passwort_setzen.mjs` aufruft.
 
-ACHTUNG, ZWEI DINGE HEISSEN HIER „PAUSE": `--pause` ist seit jeher die
-Wartezeit ZWISCHEN zwei Backup-Aufrufen. Die Sekunden der Job-Pause stehen
+ACHTUNG, ZWEI DINGE HEISSEN HIER „PAUSE": `--pause` ist die Wartezeit
+ZWISCHEN zwei Backup-Aufrufen. Die Sekunden der Job-Pause stehen
 deshalb in `--sekunden`.
 
 ZWEI BEDINGUNGEN, NICHT EINE. `fertig` allein genügt nicht: Ein Backup, das
@@ -50,8 +50,8 @@ Ein Lauf arbeitet in Häppchen und meldet je Aufruf, ob er fertig ist. Wer
 einmal ruft und das `fertig` glaubt, hat bei kleinen Beständen recht und bei
 großen unrecht — und merkt den Unterschied erst, wenn er das Backup braucht.
 
-Aufruf (das Kettentoken steht in der Umgebungsvariablen JOBS_TOKEN, seit
-KA-01 nicht mehr auf der Befehlszeile — F-KA-37):
+Aufruf (das Kettentoken steht in der Umgebungsvariablen JOBS_TOKEN,
+nicht auf der Befehlszeile):
     python3 tools/kette/tor.py backup      --basis https://…
     python3 tools/kette/tor.py wartung-an  --basis https://…
     python3 tools/kette/tor.py wartung-aus --basis https://…
@@ -135,17 +135,18 @@ def anfrage_bauen(basis: str, token: str, aktion: str,
 def kopfzeit(antwort) -> str | None:
     """Die Uhr des SERVERS aus dem `Date`-Kopf, als `YYYY-MM-DDTHH:MM:SSZ`.
 
-    WARUM NICHT DIE UHR DES LAEUFERS. Das Tor vergleicht
-    zwei Zeiten: den Laufbeginn und den Zeitstempel des Komplett-Stands. Der
-    Stand kommt vom Server; der Laufbeginn kam bis zum 20.09.2026 von
-    `datetime.now(UTC)` auf dem GitHub-Laeufer. **Das sind zwei Uhren.**
-    Geht die des Servers auch nur eine Sekunde nach, ist ein Backup, das
-    NACH dem Laufbeginn fertig wurde, mit seinem Zeitstempel davor -- und
-    das Tor weist einen gueltigen Stand ab, mit einer Meldung, die niemand
+    WARUM NICHT DIE UHR DES LAEUFERS. Das Tor vergleicht zwei Zeiten: den
+    Laufbeginn und den Zeitstempel des Komplett-Stands. Der Stand kommt
+    vom Server, und der Laufbeginn auch: `datetime.now(UTC)` auf dem
+    GitHub-Laeufer waere eine andere Uhr. **Das sind zwei Uhren.** Geht
+    die des Servers auch nur eine Sekunde nach, ist ein Backup, das NACH
+    dem Laufbeginn fertig wurde, mit seinem Zeitstempel davor -- und das
+    Tor weist einen gueltigen Stand ab, mit einer Meldung, die niemand
     versteht, weil beide Zahlen richtig aussehen.
 
-    Jetzt kommt auch der Laufbeginn aus dem `Date`-Kopf der ersten Antwort:
-    **eine Uhr, ein Vergleich.** Fehlt der Kopf, wird das gesagt und
+    Deshalb kommt auch der Laufbeginn aus dem `Date`-Kopf der ersten
+    *Antwort: *eine Uhr, ein Vergleich.** Fehlt der Kopf, wird das gesagt
+    *und
     abgebrochen -- ein Rueckfall auf die Laeuferuhr waere genau der Fehler,
     nur wieder still.
 
@@ -216,21 +217,22 @@ def rufen(basis: str, token: str, aktion: str, zeitgrenze: int = ZEITGRENZE_S,
 def ohne_eigenes(d: dict) -> dict:
     """Die Antwort des Servers — ohne die Felder, die wir selbst angehaengt haben.
 
-    `rufen()` haengt seit dem 20.09.2026 `_serverzeit` an jede Antwort (die
-    Uhr aus dem `Date`-Kopf). Das ist fuer das Tor noetig und fuer
-    den Leser des Protokolls irrefuehrend: Die Ausgabe von `zustand` und
-    `pause` ist als "die Antwort der Installation" dokumentiert, und wer dort
-    ein Feld sieht, das der Server nie geschickt hat, sucht es in `jobs.php`.
-    Gemessen am 20.09.2026 im Kettenlauf 35532390449, wo es zum ersten Mal
-    sichtbar wurde.
+    `rufen()` haengt `_serverzeit` an jede Antwort (die Uhr aus dem
+    `Date`-Kopf). Das ist fuer das Tor noetig und fuer den Leser des
+    Protokolls irrefuehrend: Die Ausgabe von `zustand` und `pause` ist als
+    "die Antwort der Installation" dokumentiert, und wer dort ein Feld sieht,
+    das der Server nie geschickt hat, sucht es in `jobs.php`. Gemessen am
+    20.09.2026 im Kettenlauf 35532390449, wo es zum ersten Mal sichtbar
+    wurde.
     """
     return {k: v for k, v in d.items() if not k.startswith("_serverzeit")}
 
 
-# DER ZUFALLSTEIL EINES KOMPLETT-NAMENS. `2026-09-21T07-54-57Z_708a0f59.edk`:
-# Die acht Hexzeichen sind die zweite Schranke des Ordners
-# (`komplett_lib.php`, `komp_bereit()`), der Zeitstempel davor nennt den
-# Stand eindeutig. Das Lauf-Protokoll ist öffentlich (KA-01, F-KA-25).
+# DER ZUFALLSTEIL EINES KOMPLETT-NAMENS.
+# `2026-09-21T07-54-57Z_708a0f59.edk`: Die acht Hexzeichen sind die
+# zweite Schranke des Ordners (`komplett_lib.php`, `komp_bereit()`), der
+# Zeitstempel davor nennt den Stand eindeutig. Das Lauf-Protokoll ist
+# öffentlich.
 _ZUFALL_RE = re.compile(r"_[0-9a-f]{4,}(?=\.[A-Za-z0-9]+$|$)")
 
 
@@ -243,11 +245,11 @@ def datei_ohne_zufall(name: str) -> str:
 def fuers_protokoll(d: dict) -> dict:
     """Die Antwort des Servers, wie sie ins Lauf-Protokoll darf.
 
-    Wie `ohne_eigenes()`, dazu ohne die zwei Felder, die eine Schranke sind
-    (KA-01, F-KA-25): den Zufallsteil von `komplett.datei` und
-    `wartung.von` — den Namen des Kontos, das die Wartung geschaltet hat.
-    Seinetwegen zog `wartung.lock` aus dem Webroot nach `.zustand/`, und das
-    Protokoll eines öffentlichen Repositoriums liest jeder.
+    Wie `ohne_eigenes()`, dazu ohne die zwei Felder, die eine Schranke
+    sind: den Zufallsteil von `komplett.datei` und `wartung.von` — den
+    Namen des Kontos, das die Wartung geschaltet hat. Seinetwegen zog
+    `wartung.lock` aus dem Webroot nach `.zustand/`, und das Protokoll
+    eines öffentlichen Repositoriums liest jeder.
     """
     aus = ohne_eigenes(d)
     k = aus.get("komplett")
@@ -271,13 +273,13 @@ def backup_tor(basis: str, token: str, versuche: int, pause: int,
 
     (2) **Ein Stand, der älter ist als der Laufbeginn, bricht nicht mehr
         ab, sondern dreht eine weitere Runde.** Der Grund ist der Fall,
-        der die Änderung ausgelöst hat: Läuft beim Aufruf bereits ein FREMDER
-        Komplett-Auftrag, meldet `fertig` dessen Abschluss — und sein
-        Zeitstempel liegt vor unserem Laufbeginn. Die erste Runde fährt
-        ihn damit zu Ende; der nächste Aufruf legt einen frischen an. Die
-        Regel „jünger als der Torbeginn" bleibt streng, sie bekommt nur
-        einen zweiten Anlauf. Begrenzt auf zwei Runden — danach Abbruch
-        wie bisher, denn dann ist es kein fremder Auftrag mehr.
+        der die Änderung ausgelöst hat: Läuft beim Aufruf bereits ein
+        FREMDER Komplett-Auftrag, meldet `fertig` dessen Abschluss — und
+        sein Zeitstempel liegt vor unserem Laufbeginn. Die erste Runde
+        fährt ihn damit zu Ende; der nächste Aufruf legt einen frischen
+        an. Die Regel „jünger als der Torbeginn" bleibt streng, sie
+        bekommt nur einen zweiten Anlauf. Begrenzt auf zwei Runden —
+        danach Abbruch, denn dann ist es kein fremder Auftrag mehr.
 
     (3) **Ein Server, der die Aktion nicht kennt, führt zu einem
         definierten Abbruch** statt zu vierzig Runden Warten. Eine Antwort
@@ -438,8 +440,8 @@ def zustand_auskunft(antwort: dict, frage: str):
         datei = k.get("datei")
         if not isinstance(datei, str) or not datei.strip():
             return "unbekannt", 1
-        # Ohne Zufallsteil (KA-01, F-KA-25): Der Zeitstempel nennt den Stand,
-        # die Zusammenfassung des Laufs liest jeder.
+        # Ohne Zufallsteil: Der Zeitstempel nennt den Stand, die
+        # Zusammenfassung des Laufs liest jeder.
         return datei_ohne_zufall(datei), 0
 
     if frage == "wartung":
@@ -602,9 +604,10 @@ def selbstprobe() -> int:
                     schlafen=lambda _s: None)
     pruefe(rc == 1, "Antwort ohne `Date`-Kopf → Abbruch, kein Rückfall auf die Läuferuhr")
 
-    # 9b. EINE ABGEWIESENE ERSTE ANTWORT NENNT IHREN GRUND, NICHT DIE UHR.
-    #     Die Attrappe liefert `error` OHNE `_serverzeit` — so
-    #     kam die 403 frueher an. Die Meldung muss das Token nennen.
+    # 9b. EINE ABGEWIESENE ERSTE ANTWORT NENNT IHREN GRUND, NICHT
+    #     DIE UHR. Die Attrappe liefert `error` OHNE `_serverzeit`,
+    #     die schlechteste Form einer 403. Die Meldung muss das
+    #     Token nennen.
     import contextlib
     import io
     fehlerausgabe = io.StringIO()
@@ -617,11 +620,10 @@ def selbstprobe() -> int:
     meldung = fehlerausgabe.getvalue()
     pruefe(rc == 1 and "'token'" in meldung and "Date" not in meldung,
            f"Abgewiesenes Token ohne `Date` → Abbruch mit dem Grund, nicht mit der Uhr "
-           f"(F-R17-73: {meldung.strip()[:70]!r})")
+           f"({meldung.strip()[:70]!r})")
 
     # 10. ALTER SERVER (der Fall vom 20.09.2026). Die Installation
-    #     antwortet — aber weder mit `fertig` noch mit `error`. Vorher waren
-    #     das vierzig Runden Warten auf etwas, das nie kommt.
+    #     antwortet — aber weder mit `fertig` noch mit `error`.
     rc = backup_tor("http://attrappe", "t", 40, 0,
                     ruf=attrappe([{"ok": True}], {"komplett": {"zeit": morgen}}),
                     schlafen=lambda _s: None)
@@ -656,8 +658,8 @@ def selbstprobe() -> int:
     # die Selbstprobe weiter „erfüllt: 10 · offen: 0".
     #
     # Das war genau die Fehlerklasse, gegen die dieser Fall geschrieben
-    # wurde: ein Schalter, der still verworfen wird. Jetzt läuft der GANZE
-    # Weg, nur der Abruf selbst ist ersetzt.
+    # wurde: ein Schalter, der still verworfen wird. Deshalb läuft der
+    # GANZE Weg, nur der Abruf selbst ist ersetzt.
     gemerkt: dict = {}
 
     class _Antwort:
@@ -709,10 +711,9 @@ def selbstprobe() -> int:
     rc = main(["pause", "--basis", "https://x"])
     pruefe(rc == 2, "pause ohne --sekunden → Rückgabewert 2, KEIN stilles Freigeben")
 
-    # KA-01, F-KA-37: Das Token kommt aus der Umgebung. Fehlt es dort, endet
-    # der Aufruf mit 2, ohne zu rufen — und `--token` gibt es nicht mehr: Ein
-    # alter Aufruf scheitert laut, statt das Token weiter auf die
-    # Befehlszeile zu legen.
+    # Das Token kommt aus der Umgebung. Fehlt es dort, endet der Aufruf mit
+    # 2, ohne zu rufen — und ein `--token` auf der Zeile scheitert laut,
+    # statt das Token weiter auf die Befehlszeile zu legen.
     os.environ.pop("JOBS_TOKEN", None)
     gemerkt.clear()
     urllib.request.urlopen = _merken
@@ -731,11 +732,10 @@ def selbstprobe() -> int:
         alt = ex.code
     pruefe(alt == 2, "`--token` ist kein Schalter mehr — der alte Aufruf scheitert laut")
 
-    # 11. EINE 4xx-ANTWORT MUSS MIT IHRER BEGRÜNDUNG ANKOMMEN. Frueher
-    # fing `rufen()` die HTTPError im URLError-Zweig und machte daraus
-    # `{"_fehler": "HTTP Error 400: ..."}` — der Körper mit `error` und
-    # `meldung` ging verloren, und `backup_tor()` hielt ein falsches Token für
-    # einen Netzschluckauf und fragte vierzigmal.
+    # 11. EINE 4xx-ANTWORT MUSS MIT IHRER BEGRÜNDUNG ANKOMMEN. Finge
+    # `rufen()` die HTTPError im URLError-Zweig, ginge der Körper mit
+    # `error` und `meldung` verloren, und `backup_tor()` hielte ein
+    # falsches Token für einen Netzschluckauf und fragte vierzigmal.
     class _HTTPFehler(urllib.error.HTTPError):
         def __init__(self):
             super().__init__("https://x/jobs.php", 400, "Bad Request", {}, None)
@@ -802,7 +802,7 @@ def selbstprobe() -> int:
                          "zeit": "2026-09-21T07:54:57Z", "groesse": 4821}}
     pruefe(zustand_auskunft(KOMP, "komplett")
            == ("2026-09-21T07-54-57Z.edk", 0),
-           "--frage komplett gibt den Dateinamen OHNE Zufallsteil und 0 (F-KA-25)")
+           "--frage komplett gibt den Dateinamen OHNE Zufallsteil und 0")
     pruefe(zustand_auskunft({"ok": True}, "komplett") == ("unbekannt", 1),
            "ALTER SERVER: kein `komplett`-Feld -> 'unbekannt' und 1")
     pruefe(zustand_auskunft({"ok": True, "komplett": {}}, "komplett")
@@ -824,8 +824,8 @@ def selbstprobe() -> int:
     pruefe(ohne_eigenes({"ok": True}) == {"ok": True},
            "…und eine Antwort ohne das Feld bleibt unveraendert")
 
-    # KA-01, F-KA-25: Was ins Protokoll geht, nennt weder den Zufallsteil des
-    # Komplett-Namens noch das Konto, das die Wartung geschaltet hat.
+    # Was ins Protokoll geht, nennt weder den Zufallsteil des Komplett-Namens
+    # noch das Konto, das die Wartung geschaltet hat.
     roh = {**KOMP, "_serverzeit": "x",
            "wartung": {"aktiv": True, "seit": "s", "von": "betreiberin@example.invalid"}}
     text = json.dumps(fuers_protokoll(roh), ensure_ascii=False)
@@ -869,9 +869,9 @@ def main(argv: list[str]) -> int:
     if a.befehl is None:
         p.print_help()
         return 2
-    # DAS TOKEN KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN (KA-01,
-    # F-KA-37): Die Befehlszeile sieht jeder Prozess desselben Läufers. Bis
-    # KA-01 hieß das `--token`.
+    # DAS TOKEN KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN: Die
+    # Befehlszeile sieht jeder Prozess desselben Läufers. Das Token
+    # steht nicht auf der Befehlszeile.
     token = os.environ.get("JOBS_TOKEN", "").strip()
     if not a.basis:
         print("--basis ist Pflicht.", file=sys.stderr)

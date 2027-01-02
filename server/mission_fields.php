@@ -42,7 +42,9 @@ declare(strict_types=1);
  *                                   stillschweigend verworfen
  *
  * Weitere Schluessel:
- *   'day_col'   => true|'check'     Spalte in der Tagestabelle (Text bzw. ✓).
+ *   'day_col'   => true|'check'     In den Einsatztabellen zeigen: 'check' als
+ *                                   Plakette in der Spalte „Merkmale", true als
+ *                                   eigene Textspalte.
  *                                   Generisch ausgewertet:
  *                                   mf_tagesspalten() in mission_fields_lib.php
  *                                   ist die EINZIGE Stelle, die diesen
@@ -54,22 +56,19 @@ declare(strict_types=1);
  *                                   style.css (Klasse `c-dc-<spalte>`).
  *                                   Gilt auch fuer Unterfelder.
  *
- *   'role_gate' => Rollenkennung aus CREW_ROLES (db.php)
- *                                   Feld nur zeigen, wenn der DIENSTTAG diese
- *                                   Rolle anbietet — also eine Zeile in
- *                                   `day_crew` dafuer traegt. Bis Web
- *                                   5.10.0 wurde stattdessen der Hubschrauber
- *                                   befragt; seit dem Einfrieren des
- *                                   Rollensatzes ist der Diensttag die Quelle,
- *                                   und eine spaetere Aenderung am
- *                                   Rettungsmittel aendert an ihm nichts.
- *                                   Das Feld wird trotzdem gerendert und nur
- *                                   versteckt — sonst sendet der Browser es
- *                                   nicht mit und die Speicherlogik wuerde
- *                                   einen vorhandenen Wert loeschen. Ein
- *                                   bereits belegtes Feld bleibt darum immer
- *                                   sichtbar. Ein neutraler Diensttag hat keine
- *                                   Rollen: Dann sind alle
+ *   'role_gate' => Rollenkennung aus CREW_ROLES (db.php) Feld nur zeigen, wenn
+ *                                   der DIENSTTAG diese Rolle anbietet — also
+ *                                   eine Zeile in `day_crew` dafuer traegt.
+ *                                   Nicht der Hubschrauber wird befragt: Der
+ *                                   Diensttag ist die Quelle, und eine
+ *                                   spaetere Aenderung am Rettungsmittel
+ *                                   aendert an ihm nichts. Das Feld wird
+ *                                   trotzdem gerendert und nur versteckt —
+ *                                   sonst sendet der Browser es nicht mit und
+ *                                   die Speicherlogik wuerde einen vorhandenen
+ *                                   Wert loeschen. Ein bereits belegtes Feld
+ *                                   bleibt darum immer sichtbar. Ein neutraler
+ *                                   Diensttag hat keine Rollen: Dann sind alle
  *                                   rollengebundenen Felder verborgen, ausser
  *                                   den belegten.
  *
@@ -110,11 +109,9 @@ declare(strict_types=1);
  *                                   Typs BERGWACHT die Winde auch bodengebunden
  *                                   fuehren (`veh_caps_erlaubt()` in db.php).
  *                                   Ein bodengebundener Dienst zeigt die
- *                                   Windenfelder seither dann, wenn SEIN
- *                                   Diensttag die Faehigkeit traegt — an dieser
- *                                   Datei war dafuer keine Zeile zu aendern.
- *                                   Ein 'kind_gate' daneben haette hier
- *                                   nachgezogen werden muessen.
+ *                                   Windenfelder dann, wenn SEIN Diensttag die
+ *                                   Faehigkeit traegt. Ein 'kind_gate' daneben
+ *                                   haette hier nachgezogen werden muessen.
  *
  *                                   Dasselbe gilt fuer A13e: Ein spaeter
  *                                   abgewaehlter Windenhaken beschaedigt alte
@@ -155,39 +152,36 @@ declare(strict_types=1);
  *                                   Gedacht fuer kurze Haken wie
  *                                   Sekundaertransport und Fehleinsatz — zwei
  *                                   Woerter, die untereinander zwei Zeilen
- *                                   kosten und nebeneinander eine. SEIT OF-07
- *                                   (E-OF-33) GILT ES AUCH FUER SCHALTER und
- *                                   auch fuer Unterfelder; bis dahin standen
- *                                   Schalter immer untereinander, und der
- *                                   Schluessel an den beiden Haken oben war
- *                                   ohne Wirkung. Ein Schalter MIT Kindern
- *                                   gehoert nicht in eine Reihe — seine
- *                                   Unterfelder klappten in einer halben
- *                                   Spalte auf.
+ *                                   kosten und nebeneinander eine. ES GILT
+ *                                   AUCH FUER SCHALTER und
+ *                                   fuer Unterfelder. Ein Schalter MIT
+ *                                   Kindern gehoert nicht in eine Reihe —
+ *                                   seine Unterfelder klappten in einer
+ *                                   halben Spalte auf.
  *
- *   'darstellung' => 'segment'      nur bei 'select' mit festen 'options':
- *                                   die Auswahl als SEGMENTWAHL statt als
- *                                   Dropdown, abwaehlbar (Design.md 9.7,
- *                                   E-OF-33). Ein zweiter Klick auf das
- *                                   gewaehlte Feld nimmt die Wahl zurueck;
- *                                   gesendet wird dann der leere Wert — genau
- *                                   das, was das Dropdown mit „–" sendete.
- *                                   Feldname, Werte und Spalte bleiben gleich,
- *                                   die Speicherlogik merkt keinen Unterschied.
- *                                   Fuer 'options_src' gibt es das nicht: Dort
- *                                   sind die Stammdaten die Liste, und die ist
- *                                   fuer eine Zeile Tasten zu lang.
+ *   'darstellung' => 'segment' nur bei 'select' mit festen 'options': die
+ *                                   Auswahl als SEGMENTWAHL statt als
+ *                                   Dropdown, abwaehlbar (Design.md 9.7). Ein
+ *                                   zweiter Klick auf das gewaehlte Feld nimmt
+ *                                   die Wahl zurueck; gesendet wird dann der
+ *                                   leere Wert — genau das, was das Dropdown
+ *                                   mit „–" sendete. Feldname, Werte und
+ *                                   Spalte bleiben gleich, die Speicherlogik
+ *                                   merkt keinen Unterschied. Fuer
+ *                                   'options_src' gibt es das nicht: Dort sind
+ *                                   die Stammdaten die Liste, und die ist fuer
+ *                                   eine Zeile Tasten zu lang.
  *
- *   'einzug' => false               an einem Feld MIT 'children': Die
- *                                   Unterfelder stehen ohne Einzug und ohne
- *                                   Randstrich darunter (kein `.childfields`).
- *                                   Vorgabe ist der Einzug. Gedacht fuer
- *                                   Unterfelder, die inhaltlich abhaengen,
- *                                   optisch aber Teil der Karte sind — die
- *                                   Transportfelder unter der Transportart
- *                                   (E-OF-33: „ohne Einzug"). Die ABHAENGIGKEIT
- *                                   bleibt davon unberuehrt: 'show_if' blendet
- *                                   weiter aus und der Server leert weiter.
+ *   'einzug' => false an einem Feld MIT 'children': Die Unterfelder stehen
+ *                                   ohne Einzug und ohne Randstrich darunter
+ *                                   (kein `.childfields`). Vorgabe ist der
+ *                                   Einzug. Gedacht fuer Unterfelder, die
+ *                                   inhaltlich abhaengen, optisch aber Teil
+ *                                   der Karte sind — die Transportfelder unter
+ *                                   der Transportart („ohne Einzug"). Die
+ *                                   ABHAENGIGKEIT bleibt davon unberuehrt:
+ *                                   'show_if' blendet weiter aus und der
+ *                                   Server leert weiter.
  *
  *   'vorbelegt_bei' => [            VORBELEGUNG EINER CHECKBOX, abhaengig vom
  *      '<spalte>' => '<wert>',      Wert eines ANDEREN Feldes. Der
@@ -209,18 +203,17 @@ declare(strict_types=1);
  *                                   Suchfeldes neben der Bezeichnung. Ohne
  *                                   Angabe „Koordinaten (optional)".
  *
- *   'store' => 'crew'               DIE EINE AUSNAHME von "alle Felder sind
- *                                   Spalten". Der Wert liegt nicht in
- *                                   `missions`, sondern als Zeile in
- *                                   `mission_crew (mission_id, role_code,
- *                                   name)`. Grund: Die Besatzung ist seit Web
- *                                   6.0.0 normalisiert — feste
- *                                   Rollenspalten tragen mit zwei
- *                                   Rettungsmittelarten nicht mehr. Wer den
- *                                   Katalog auswertet, MUSS diesen Schluessel
- *                                   beachten: Ein Feldname mit 'store' darf
- *                                   nicht in ein SELECT, INSERT oder UPDATE auf
- *                                   `missions` geraten. 'role_code' nennt die
+ *   'store' => 'crew' DIE EINE AUSNAHME von "alle Felder sind Spalten". Der
+ *                                   Wert liegt nicht in `missions`, sondern
+ *                                   als Zeile in `mission_crew (mission_id,
+ *                                   role_code, name)`. Grund: Die Besatzung
+ *                                   ist normalisiert — feste Rollenspalten
+ *                                   tragen mit zwei Rettungsmittelarten
+ *                                   nicht. Wer den Katalog auswertet, MUSS
+ *                                   diesen Schluessel beachten: Ein Feldname
+ *                                   mit 'store' darf nicht in ein SELECT,
+ *                                   INSERT oder UPDATE auf `missions`
+ *                                   geraten. 'role_code' nennt die
  *                                   zugehoerige Rolle.
  *   'ohne_spalte' => true           nur bei 'store' => 'pat': Das Feld hat
  *                                   auch keine ALTE Klartextspalte mehr, die
@@ -330,15 +323,13 @@ foreach (CREW_ROLES as $mf_code => $mf_rolle) {
  * verschwindet also nicht, wenn jemand den Schluessel vergisst.
  *
  * WAS DIE REIHENFOLGE SONST NOCH STEUERT: die Spalten der Tagesuebersicht
- * (mf_tagesspalten) und die Spaltenfolge im Export. Beide ziehen von selbst
- * nach; die Tagesuebersicht zeigt seither Sekundaertransport, Bergwacht,
- * Winde in dieser Folge. Der Import ordnet ueber SPALTENNAMEN zu und ist
- * davon unberuehrt.
+ * (mf_tagesspalten) und die Spaltenfolge im Export. Der Import ordnet
+ * ueber SPALTENNAMEN zu und ist davon unberuehrt.
  */
 return [
-    /* ---- Gruppe „Einsatz" — Karte „Einsatz und Transport" -----------------
-     * Zwei Haken, die den Einsatz als Ganzes kennzeichnen, dann die
-     * Transportart mit ihren Unterfeldern. EINE KARTE FUER BEIDES (E-OF-33):
+    /* ---- Gruppe „Einsatz" — Karte „Einsatz und Transport"
+     * ----------------- Zwei Haken, die den Einsatz als Ganzes kennzeichnen,
+     * dann die Transportart mit ihren Unterfeldern. EINE KARTE FUER BEIDES:
      * „Einsatz" und „Transport" standen als zwei Karten untereinander, zwei
      * Ueberschriften fuer eine Sache. Die zwei Haken stehen NEBENEINANDER
      * oben: Beides sind Aussagen ueber die Art des Auftrags, und beide sind
@@ -346,26 +337,16 @@ return [
     'secondary' => [
         'label' => 'Sekundärtransport', 'type' => 'checkbox',
         'gruppe' => 'einsatz', 'nebeneinander' => true,
-        // Harter Umbruch statt weichem Trennstrich: Die Zeitraum- und die
-        // Suchtabelle (assets/missiontable.js) beschriften diese Spalte
-        // ebenso. Solange 'day_col' wirkungslos war, fiel der Unterschied
-        // nicht auf.
-        'day_col' => 'check', 'day_label' => 'Sekundär<br>Transport',
+        'day_col' => 'check', 'day_label' => 'Sekundär',
     ],
     /* FEHLEINSATZ. EIN Haken ohne Unterauswahl — ausdruecklich so
      * entschieden (Abschnitt 7): Ob storniert, abgebrochen oder von vornherein
      * gegenstandslos, ist eine Unterscheidung, die im Nachhinein selten
      * verlaesslich zu treffen ist. */
-    /* KEINE Spalte in der Tagestabelle. Der Haken steht im Einsatz selbst und
-     * sonst nirgends: Er ist selten gesetzt, und eine Spalte voller leerer
-     * Zellen kostet auf der Tagesuebersicht Breite, ohne etwas zu sagen.
-     * Auswerten laesst er sich weiterhin — die Zeitraumuebersicht zaehlt ihn in
-     * der Kachel "Fehleinsaetze", und die Suche filtert danach. Beide fuehren
-     * ihre Spalte datengetrieben (missiontable.js, `nurWenn`), zeigen sie also
-     * nur, wenn im Bestand tatsaechlich Fehleinsaetze liegen. */
     'false_alarm' => [
         'label' => 'Fehleinsatz / Storno / Abbruch', 'type' => 'checkbox',
         'gruppe' => 'einsatz', 'nebeneinander' => true,
+        'day_col' => 'check', 'day_label' => 'Fehleinsatz',
     ],
 
     /* ---- Transportart (Gruppe „Einsatz") ------------------------------------
@@ -386,14 +367,13 @@ return [
      * transportiert wurde, ist eine Aussage ueber den EINSATZ, nicht ueber das
      * eigene Rettungsmittel.
      *
-     * DIE REIHENFOLGE DER KINDER IST DIE DES FORMULARS (E-OF-33): erst das
-     * Ziel, dann die beiden Haken nebeneinander. Bis OF-07 stand die
-     * NA-Begleitung vor dem Ziel und der Schockraum als Kind UNTER dem Ziel;
-     * er haengt jetzt wie die Begleitung unmittelbar an der Transportart, mit
-     * derselben Bedingung. Gespeichert wird dadurch nichts anders: Vorher galt
-     * fuer ihn „Transportart nicht ambulant" ueber das Ziel, jetzt
-     * unmittelbar — das Ziel selbst traegt keine eigene Bedingung fuer seine
-     * Kinder. */
+     * DIE REIHENFOLGE DER KINDER IST DIE DES FORMULARS: erst das Ziel, dann
+     * die beiden Haken nebeneinander. Der Schockraum haengt wie die
+     * Begleitung unmittelbar an der Transportart, mit derselben Bedingung.
+     * Gespeichert wird dadurch nichts anders: Vorher galt fuer ihn
+     * „Transportart nicht ambulant" nicht ueber das Ziel, sondern
+     * unmittelbar — das Ziel selbst traegt keine eigene Bedingung fuer
+     * seine Kinder. */
     'transport_mode' => [
         'label' => 'Transportart', 'type' => 'select', 'gruppe' => 'einsatz',
         /* WERT LINKS, BESCHRIFTUNG RECHTS. Die Spalte ist ein
@@ -403,9 +383,9 @@ return [
          * Spalte, und dort wuerde sie still abgeschnitten. Beide Schreibweisen
          * loest mf_optionen() auf (mission_fields_lib.php). */
         'options' => ['air' => 'Luft', 'ground' => 'Boden', 'ambulant' => 'Ambulant'],
-        /* SEGMENTWAHL, ABWAEHLBAR (E-OF-33). Drei Tasten statt eines
-         * Dropdowns; „offen" ist keine vierte Taste, sondern der Zustand ohne
-         * Wahl — gespeichert wie bisher als NULL. */
+        /* SEGMENTWAHL, ABWAEHLBAR. Drei Tasten statt eines
+         * Dropdowns; „offen" ist keine vierte Taste, sondern der
+         * Zustand ohne Wahl — gespeichert als NULL. */
         'darstellung' => 'segment',
         'einzug' => false,
         'children' => [
@@ -511,9 +491,9 @@ return [
         ],
     ],
 
-    /* ---- Gruppe „Weitere Rettungsmittel" ----------------------------------
-     * Wer sonst noch am Einsatz war — Fahrzeuge und Personen. Beides gehoert
-     * zusammen und stand bisher an zwei Stellen des Formulars. */
+    /* ---- Gruppe „Weitere Rettungsmittel"
+     * ---------------------------------- Wer sonst noch am Einsatz war —
+     * Fahrzeuge und Personen. Beides gehoert zusammen. */
     'other_resources' => [
         // Sonderfall: nicht als Spalte in missions, sondern als eigene Zeilen
         // in mission_resources (einzeln entfernbar). Siehe einsatz_form.php.

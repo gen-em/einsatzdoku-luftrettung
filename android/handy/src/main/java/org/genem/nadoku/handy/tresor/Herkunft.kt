@@ -12,17 +12,14 @@ package org.genem.nadoku.handy.tresor
  * | [FEHLT] | ja | nein | gleich | **sendet nichts**, „Herkunft fehlt — neu koppeln" |
  * | [FEHLT] | ja | ja | nein | ebenso |
  *
- * SEIT ANDROID 0.27.0 GIBT ES KEINE FASSUNG 1 MEHR IM SENDEWEG (KA-21,
- * E-KA-60). Web 26.0.0 ist der Stichtag: Der Server nimmt eine Gerätehülle
- * der Fassung 1 nicht mehr an (`400`), und `start` ohne Block `schluessel`
- * auch nicht. Eine Kopplung, der der Server nie `huelle: 2` gesagt hat,
- * stammt also von vor Web 25.0.0 oder lief ohne Geräteschlüssel — sie kann
- * nichts mehr senden, was der Server annimmt. Bis 0.26.0 stand [OHNE] auch
- * für diese Lage und sendete Fassung 1; jetzt ist sie [FEHLT], derselbe
+ * FASSUNG 1 GIBT ES IM SENDEWEG NICHT: Der Server nimmt eine Gerätehülle der
+ * Fassung 1 nicht an (`400`), und `start` ohne Block `schluessel` auch
+ * nicht. Eine Kopplung, der der Server nie `huelle: 2` gesagt hat, kann
+ * deshalb nichts senden, was der Server annimmt. Sie ist [FEHLT], derselbe
  * Weg heraus wie beim verlorenen Paar: neu koppeln.
  */
 enum class Herkunftsstand {
-    /** Nicht gekoppelt: Es gibt nichts zu belegen und kein Ziel (bis 0.26.0 auch: Fassung 1). */
+    /** Nicht gekoppelt: Es gibt nichts zu belegen und kein Ziel. */
     OHNE,
 
     /** Verlangt und vorhanden: Fassung 2 mit dem Geräteschlüssel als Absender. */
@@ -36,10 +33,10 @@ enum class Herkunftsstand {
 }
 
 /**
- * Die eine Stelle, die entscheidet, ob die Herkunft fehlt (seit KA-15,
- * E-KA-80) — der Sender fragt sie vor dem ersten Paket, die Ansicht für
- * ihre Zeile, das Trennen für seine Sperre. Drei Stellen mit je eigener
- * Rechnung zeigten früher oder später „gesichert", während nichts hinausgeht.
+ * Die eine Stelle, die entscheidet, ob die Herkunft fehlt — der Sender
+ * fragt sie vor dem ersten Paket, die Ansicht für ihre Zeile, das
+ * Trennen für seine Sperre. Drei Stellen mit je eigener Rechnung
+ * zeigten früher oder später „gesichert", während nichts hinausgeht.
  *
  * WARUM KEIN RÜCKFALL AUF FASSUNG 1. `huelle: 2` sagt der Server nur einem
  * Gerät, dessen öffentlichen Schlüssel der Browser ins Gerätebuch

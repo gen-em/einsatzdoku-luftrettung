@@ -4,7 +4,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Der Zähler `z` der Einsatzhülle, Fassung 2 (E-KA-69, seit KA-06f).
+ * Der Zähler `z` der Einsatzhülle, Fassung 2.
  *
  * WOFÜR. Der Browser des Kontos merkt sich je Einsatz den Zähler der zuletzt
  * abgenommenen Hülle und weist eine mit kleinerem ab (`zurueckgelegt`,
@@ -31,11 +31,11 @@ import java.io.FileOutputStream
  *     gleiches z     ⇒ innen byte-gleich
  *     anderer Inhalt ⇒ größeres z, über alle Einsätze dieses Handys
  *
- * BIS KA-06f (E-KA-64) war `z` die Unix-Sekunde des VERSCHLIESSENS, je
- * Anfrage neu. Jeder Sendeversuch hob damit den Zähler, und ein Handy, das
- * nach einer Übergabe seinen alten, unveränderten Stand nachsandte, gewann
- * gegen den Abschluss des anderen Geräts. Jetzt trägt der alte Stand den
- * alten Zähler und fällt als `zurueckgelegt` durch.
+ * WAERE `z` die Unix-Sekunde des VERSCHLIESSENS, je Anfrage neu. Jeder
+ * Sendeversuch hob damit den Zähler, und ein Handy, das nach einer
+ * Übergabe seinen alten, unveränderten Stand nachsandte, gewann gegen den
+ * Abschluss des anderen Geräts. Deshalb trägt der alte Stand den alten
+ * Zähler und fällt als `zurueckgelegt` durch.
  *
  * WAS DIE REGEL LOKAL IMMER HÄLT: die eigene Folge. Springt die Zeit des
  * Handys zurück, trägt `letztes z + 1`, bis die Zeit den Zähler einholt.
@@ -49,9 +49,9 @@ import java.io.FileOutputStream
  *    echten Änderung ein `z` unter dem Stand des anderen Geräts und fällt
  *    selbst durch, obwohl niemand etwas zurückgelegt hat (Vektor
  *    `wechsel-uhr-geht-nach`).
- * 3. GLEICHSTAND (F-KA-112). Der Browser nimmt `z ≥ o` an — er muss:
- *    Derselbe Stand, neu verschlossen, trägt dasselbe `z`. Über Geräte
- *    hinweg sagt Gleichstand nichts; zwei Geräte, die in derselben Sekunde
+ * 3. GLEICHSTAND. Der Browser nimmt `z ≥ o` an — er muss: Derselbe
+ *    Stand, neu verschlossen, trägt dasselbe `z`. Über Geräte hinweg
+ *    sagt Gleichstand nichts; zwei Geräte, die in derselben Sekunde
  *    ändern, sind am Zähler nicht zu unterscheiden.
  * 4. UHRZEIT, NICHT REIHENFOLGE. `z` belegt „später geändert", nicht
  *    „vollständiger": Wer nach einer Übergabe wirklich etwas ändert,

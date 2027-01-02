@@ -33,7 +33,7 @@ declare(strict_types=1);
  *
  * - Ob `pair.php` das Ergebnis wirklich in die Spalten schreibt. Das braucht
  *   eine Datenbank; der Weg dafür steht in `docs/konzepte/` beim jeweiligen
- *   Prüfdokument bzw. im Runbook (`docs/Technik.md`, Abschnitt 13).
+ *   Prüfdokument bzw. im Betreiberhandbuch (`docs/Betreiberhandbuch.md`).
  * - Ob die Modelltabelle richtig ist. Sie ist erzeugt
  *   (`tools/erzeugen/ (geraetemodelle)`); diese Probe setzt eine EIGENE, kleine Tabelle,
  *   damit sie nicht vom ausgelieferten Bestand abhängt.
@@ -41,7 +41,7 @@ declare(strict_types=1);
  */
 
 /* Die Modelltabelle der Probe. Drei echte Teilenummern aus
- * `docs/Geraete-Eingabe.md` — sie stehen dort mit gemessenen Displaymaßen und
+ * `tools/uhr-pruefstand/geraete.md` — sie stehen dort mit gemessenen Displaymaßen und
  * sind damit belegt, nicht erfunden. Der vierte Eintrag ist ein ERFUNDENER
  * Radcomputer: Er prüft den einen Fall, in dem die Tabelle die Selbstauskunft
  * schlägt (die Uhr-App sendet `art` fest als "uhr" und kann Uhr und Edge nicht
@@ -109,7 +109,7 @@ pruefe('Uhr-Fassung vor 1.9.0: kein Block',
 
 /* ---- 2. Die Handy-Form -------------------------------------------------- */
 
-pruefe('Handy nach E-S4-28',
+pruefe('Handy',
     ['art' => 'handy', 'teil' => null, 'hersteller' => 'Google', 'modell' => 'Pixel 8',
      'br' => 1080, 'ho' => 2400, 'touch' => true, 'fw' => '14', 'sdk' => 34,
      'app' => '0.7.7'],
@@ -211,8 +211,8 @@ $namen = [
     ['uhr',       'Uhr'],
     ['handy',     'Handy'],
     ['sonstiges', 'Gerät'],
-    // Kein Block heisst: Uhr-Fassung vor 1.9.0 — etwas anderes konnte damals
-    // nicht koppeln. Deshalb "Uhr" und nicht "Gerät".
+    // Kein Block heisst: Uhr-Fassung vor 1.9.0. Deshalb "Uhr" und nicht
+    // "Gerät".
     [null,        'Uhr'],
 ];
 foreach ($namen as [$art, $erwartet]) {

@@ -39,10 +39,10 @@ class SyncView extends WatchUi.View {
          * Seite und sieht den Rueckstand hinausgehen, ohne die App neu zu
          * starten. Kommt wieder 401 oder 403, bleibt alles, wie es war.
          *
-         * FEHLT DER SCHLUESSEL, ERST IHN (seit Uhr 4.5.0): Eine gesperrte
-         * Uhr bekommt ihn bei pair.php nicht (Web 24.12.1, F-KA-27); ohne
-         * ihn sendet sie nicht, und die Sperre bliebe stehen. Dieselbe
-         * eine Anfrage, die START halten stellt. */
+         * FEHLT DER SCHLUESSEL, ERST IHN: Eine gesperrte Uhr bekommt ihn
+         * bei pair.php nicht; ohne ihn sendet sie nicht, und die Sperre
+         * bliebe stehen. Dieselbe eine Anfrage, die START halten stellt.
+         * */
         if (Uploader.hasCredentials() && Uploader.gesperrt != null && !Huelle.hatSchluessel()) {
             Pair.schluesselHolen();
         } else if (!Uploader.allSynced()) {
@@ -139,10 +139,10 @@ class SyncView extends WatchUi.View {
         } else if (!Uploader.hasCredentials()) {
             schritt = Input.lSelectHold() + ": Gerät koppeln";
         }
-        /* DIE KURZFORM fuer den unteren Block (Backlog Nr. 470): Auf der
-         * Venu 3s steht die Zeile bei sechs und sieben Meldungen so tief, dass
-         * sie selbst in FONT_XTINY breiter ist als die Sehne — beide Enden
-         * fehlten. Genommen wird sie nur, wo die lange Form nicht passt. */
+        /* DIE KURZFORM fuer den unteren Block: Auf der Venu 3s steht die
+         * Zeile bei sechs und sieben Meldungen so tief, dass sie selbst in
+         * FONT_XTINY breiter ist als die Sehne — beide Enden fehlten.
+         * Genommen wird sie nur, wo die lange Form nicht passt. */
         var schrittKurz = (schritt != null && Uploader.hasServer())
             ? "Koppeln: " + Input.lSelectHold() : schritt;
         // Rueckstand = nur abgeschlossene, unbestaetigte Pakete — das immer
@@ -234,10 +234,10 @@ class SyncView extends WatchUi.View {
             lines.add(["Verschlüsseln geht nicht", Ui.ROT]);
             lines.add(["Bitte melden", Graphics.COLOR_LT_GRAY]);
         } else if (Uploader.hasCredentials() && Uploader.herkunftFehlt() != null) {
-            /* KEIN SENDEN OHNE HERKUNFT (KG-10, E-KA-80, Anzeige E-KG-39).
-             * Ohne Geraetepaar hilft neu koppeln -- im Dienst erst nach
-             * dessen Ende (Pair.start); ist der Selbsttest der Fassung 2
-             * gescheitert, hilft es nicht (E-KG-40). */
+            /* KEIN SENDEN OHNE HERKUNFT . Ohne Geraetepaar hilft
+             * neu koppeln -- im Dienst erst nach dessen Ende
+             * (Pair.start); ist der Selbsttest der Fassung 2
+             * gescheitert, hilft es nicht. */
             if (Uploader.herkunftFehlt() == :paar) {
                 lines.add(["Neu koppeln", Ui.ROT]);
                 lines.add(["Koppeln: " + Input.lSelectHold(), Graphics.COLOR_LT_GRAY]);
@@ -291,13 +291,13 @@ class SyncView extends WatchUi.View {
         /* PASST DER MITTELBLOCK UEBER DEN UNTEREN? Drei Stufen.
          *
          * Der untere Block waechst mit den Meldungen nach oben -- Fehler,
-         * Kopplung, Weg heraus, Wartezeit, Einrichtung, Version; sieben Zeilen
-         * sind moeglich. Der Mittelblock darunter wurde bisher nur zentriert
-         * und an der Untergrenze oben festgehalten; reichte der Platz nicht,
-         * lag er auf der obersten Meldung (auf der Venu 3s schon bei VIER
-         * Zeilen im Simulator gesehen: "Pakete offen" auf der roten Zeile).
+         * Kopplung, Weg heraus, Wartezeit, Einrichtung, Version; sieben
+         * Zeilen sind moeglich. Den Mittelblock darunter nur zu zentrieren
+         * und an der Untergrenze oben festzuhalten genuegt nicht; reicht der
+         * Platz nicht, laege er auf der obersten Meldung (auf der Venu 3s
+         * schon bei VIER Zeilen).
          *
-         * Stufe 1, voll: wie bisher. Stufe 2, kompakt: Zahl und Zustand in
+         * Stufe 1, voll: alle Zeilen. Stufe 2, kompakt: Zahl und Zustand in
          * der mittleren Textschrift, der Text darunter in der Hinweisschrift,
          * enger Abstand zur GPS-Zeile. Stufe 3: ohne GPS-Zeile -- sie ist auf
          * dieser Seite die entbehrlichste Angabe, die Aufzeichnung zeigt sie
@@ -453,10 +453,11 @@ class SyncView extends WatchUi.View {
                 Graphics.TEXT_JUSTIFY_CENTER);
         }
 
-        // --- Unterer Block zeichnen -----------------------------------------
-        // Eine Zeile ist [Text, Farbe] oder [Text, Farbe, Kurzform]. Die
-        // Kurzform steht nur da, wo die lange Form selbst in der kleinsten
-        // Schrift nicht in die Sehne passt (Backlog Nr. 470).
+        // --- Unterer Block zeichnen
+        // ----------------------------------------- Eine Zeile ist [Text,
+        // Farbe] oder [Text, Farbe, Kurzform]. Die Kurzform steht nur da,
+        // wo die lange Form selbst in der kleinsten Schrift nicht in die
+        // Sehne passt.
         for (var i = 0; i < lines.size(); i++) {
             dc.setColor(lines[i][1] as Lang.Number, Graphics.COLOR_TRANSPARENT);
             var txt = lines[i][0] as Lang.String;

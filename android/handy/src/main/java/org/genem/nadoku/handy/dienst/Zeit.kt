@@ -18,8 +18,8 @@ import java.util.Locale
  *
  *  - **`day`** ist etwas Drittes: das **lokale** Datum des Dienstbeginns.
  *    Nicht das UTC-Datum — ein Nachtdienst, der um 00:30 Ortszeit beginnt,
- *    gehört zum neuen Tag, und in UTC wäre es noch der alte. Seit Vertrag 1.3
- *    ist `day` ohnehin nur noch Sortier- und Anzeigedatum; die Zuordnung
+ *    gehört zum neuen Tag, und in UTC wäre es noch der alte. Im
+ *    Vertrag ist `day` nur Sortier- und Anzeigedatum; die Zuordnung
  *    leistet `day_ref`.
  *
  * DIE ZEITZONE WIRD NICHT FESTGENAGELT. `ZoneId.systemDefault()` ist richtig:

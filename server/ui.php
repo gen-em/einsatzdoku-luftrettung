@@ -81,10 +81,11 @@ function ui_seite_start(array $o): void
          * Erkennungswert — richtig, denn der Einrichter laeuft genau einmal. */
         '<html lang="de" data-webversion="'
             . (defined('WEB_VERSION') ? ui_e(WEB_VERSION) : '') . '"'
-            /* DIE DARSTELLUNG DES KONTOS (MA-07): `data-theme="light"` oder
+            /* DIE DARSTELLUNG DES KONTOS: `data-theme="light"` oder
              * `"dark"`, wenn das Konto im Profil eine Wahl getroffen hat —
              * serverseitig, damit nichts hell aufblitzt. Ohne Wahl und ohne
-             * Sitzung kein Attribut; dann folgt das Stylesheet dem Geraet. */
+             * Sitzung kein Attribut; dann folgt das Stylesheet dem Geraet.
+             * */
             . (function_exists('darstellung_attribut') && darstellung_attribut() !== ''
                 ? ' data-theme="' . darstellung_attribut() . '"' : '')
             . '>',
@@ -253,7 +254,8 @@ function ui_favicon(): string
     return '<link rel="icon" type="image/svg+xml" href="assets/images/favicon-nadoku-hubschrauber.svg">' . "\n"
          . '<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-nadoku-hubschrauber-32.png">' . "\n"
          . '<link rel="icon" href="favicon.ico">'
-         . '<link rel="apple-touch-icon" href="assets/images/apple-touch-nadoku-hubschrauber.png">';
+         . '<link rel="apple-touch-icon" href="assets/images/apple-touch-nadoku-hubschrauber.png">' . "\n"
+         . '<link rel="manifest" href="assets/images/nadoku-hubschrauber.webmanifest">';
 }
 
 /**
@@ -269,11 +271,11 @@ function ui_favicon(): string
  * Tabellen und der Rettungsmittel-Auswahl waren sie die einzige Artauskunft
  * neben dem Tooltip.
  *
- * Jetzt liegt jedes Zeichen als eigene Datei unter assets/images/symbole/,
- * 24 x 24, Strich 2 px, Farbe ueber currentColor. Grundlage ist Tabler Icons
- * (MIT, Lizenztext liegt daneben); ein Zeichen (Luftlinie) ist ein eigener
- * Entwurf im selben Stil. Die Zuordnung Datei -> Tabler-Name -> Verwendung
- * steht in LIESMICH.md im selben Ordner.
+ * Deshalb liegt jedes Zeichen als eigene Datei unter
+ * assets/images/symbole/, 24 x 24, Strich 2 px, Farbe ueber currentColor.
+ * Grundlage ist Tabler Icons (MIT, Lizenztext liegt daneben); ein Zeichen
+ * (Luftlinie) ist ein eigener Entwurf im selben Stil. Die Zuordnung Datei
+ * -> Tabler-Name -> Verwendung steht in LIESMICH.md im selben Ordner.
  *
  * EINBINDUNG PER VERWEIS AUF DEN VORRAT DER SEITE. Steht der Symbolvorrat
  * (`ui_symbolvorrat()`, das erste Element im <body> jeder Seite aus
@@ -440,8 +442,8 @@ function ui_hat_tagesleiste(?bool $setzen = null): bool
  * (Akkordeonzustand der drei Blöcke).
  */
 /**
- * Merkt sich, ob das Gerüst eine Rahmenkarte geöffnet hat (Konzept OF,
- * NV-02) — `ui_leiste_ende()` schließt dann die Leistenspalte mit,
+ * Merkt sich, ob das Gerüst eine Rahmenkarte geöffnet hat —
+ * `ui_leiste_ende()` schließt dann die Leistenspalte mit,
  * `ui_geruest_ende()` die Karte. Eine Seite ohne Leiste hat keine.
  */
 function ui_hat_rahmenkarte(?bool $setzen = null): bool
@@ -466,10 +468,9 @@ function ui_user_label(): string {
 
 /**
  * Pfad zur Produktmarke: auf dunkler Fläche (Kopfleiste) die Fassung
- * „farbig-negativ" (Grundform Schnee, Federfarben bleiben), auf heller die
- * farbige (Grundform Dunkelblau). Bis Schritt 26 hieß die dunkle Fassung
- * „weiß" und war es ganz; die weiße gibt es weiter, für Flächen in
- * Gründerfarben, und die Anwendung braucht sie nicht.
+ * „farbig-negativ" (Grundform Schnee, Federfarben bleiben), auf heller
+ * die farbige (Grundform Dunkelblau). Die ganz weiße Fassung ist für
+ * Flächen in Gründerfarben da, und die Anwendung braucht sie nicht.
  *
  * Die Wahl je Profil (Standard / Hubschrauber / Fahrzeug /
  * wechselnd) steht in `users.logo_wahl` und wird bei der
@@ -563,36 +564,36 @@ function ui_artzeichen(?string $kind, string $klassen = '', ?string $typ = null)
  *     zurueck ['text' => …, 'href' => …] statt der Hauptpunkte (öffentlich)
  * ------------------------------------------------------------------------ */
 /**
- * Die Handbuchmarke eines Menüpunkts der Einstellungen (Konzept OF, E-OF-56).
+ * Die Handbuchmarke eines Menüpunkts der Einstellungen.
  *
  * DAS „?" DER KOPFLEISTE ÖFFNET DAS KAPITEL DER SEITE, nicht das ganze
- * Handbuch — und deshalb steht in den Seiten kein „Handbuch: …" mehr
- * (E-OF-02). Die Marken stehen hier als ganzer Verweis `hilfe.php#…`, damit
- * der Riegel `anker` sie findet und jedes Ziel hält. Die Schlüssel sind die
- * des Menüs (`ui_einstellungen_punkte()`); eine Seite mit eigenem Kapitel
+ * Handbuch; in den Seiten steht deshalb kein „Handbuch: …". Seiten unter
+ * Verwaltung und Betrieb führen ins Betreiberhandbuch. Die Marken stehen hier
+ * als ganzer Verweis, damit der Riegel `anker` jedes Ziel hält. Die Schlüssel sind die des Menüs
+ * (`ui_einstellungen_punkte()`); eine Seite mit eigenem Kapitel
  * (Kontoseite, Sicherheit) gibt ihre Marke selbst an `ui_geruest_start()`.
  * Ohne Marke führt das „?" auf das ganze Handbuch.
  */
 function ui_hilfe_marke(string $menue): ?string
 {
     $marken = [
-        ''                        => 'hilfe.php#3-die-web-oberflaeche-ueberblick',
-        'profil'                  => 'hilfe.php#3-1a-profil-name-adresse-logo-und-darstellung',
-        'geraete'                 => 'hilfe.php#10-geraete',
-        'standorte'               => 'hilfe.php#9-stammdaten-standorte-und-rettungsmittel',
-        'backup'                  => 'hilfe.php#6-backup',
-        'import'                  => 'hilfe.php#7-import-und-export',
-        'admin'                   => 'hilfe.php#11-2-die-liste-der-nutzerinnen',
-        'admin_sicherungen'       => 'hilfe.php#11-4-konto-backups',
-        'admin_installation'      => 'hilfe.php#11-5-installation',
-        'admin_rechtstexte'       => 'hilfe.php#11-5a-rechtstexte',
-        'admin_protokoll'         => 'hilfe.php#11-7-protokoll',
-        'betrieb_status'          => 'hilfe.php#12-1-status',
-        'betrieb_statistik'       => 'hilfe.php#12-2-statistik',
-        'betrieb_updates'         => 'hilfe.php#12-3-updates',
-        'betrieb_jobs'            => 'hilfe.php#12-4-hintergrundjobs',
-        'betrieb_server'          => 'hilfe.php#12-5-servereinstellungen',
-        'admin_komplettsicherung' => 'hilfe.php#12-6-komplett-backup',
+        ''                        => 'hilfe.php#sich-zurechtfinden',
+        'profil'                  => 'hilfe.php#dein-konto',
+        'geraete'                 => 'hilfe.php#geraete-koppeln',
+        'standorte'               => 'hilfe.php#standorte-und-rettungsmittel',
+        'backup'                  => 'hilfe.php#ein-backup-erstellen',
+        'import'                  => 'hilfe.php#eine-einsatzliste-uebernehmen',
+        'admin'                   => 'betreiberhandbuch.php#die-liste-der-nutzerinnen',
+        'admin_sicherungen'       => 'betreiberhandbuch.php#konto-backups',
+        'admin_installation'      => 'betreiberhandbuch.php#die-installation-nach-aussen',
+        'admin_rechtstexte'       => 'betreiberhandbuch.php#rechtstexte',
+        'admin_protokoll'         => 'betreiberhandbuch.php#protokoll',
+        'betrieb_status'          => 'betreiberhandbuch.php#status',
+        'betrieb_statistik'       => 'betreiberhandbuch.php#statistik',
+        'betrieb_updates'         => 'betreiberhandbuch.php#updates-und-wartungsmodus',
+        'betrieb_jobs'            => 'betreiberhandbuch.php#hintergrundjobs',
+        'betrieb_server'          => 'betreiberhandbuch.php#servereinstellungen',
+        'admin_komplettsicherung' => 'betreiberhandbuch.php#komplett-backup',
     ];
     return $marken[$menue] ?? null;
 }
@@ -652,13 +653,13 @@ function ui_kopf(array $o = []): void
            <?= $aktiv === 'hilfe' ? 'aria-current="page"' : '' ?>>
           <?= ui_symbol('hilfe', 'symbol-gross') ?>
         </a>
-        <?php /* MOND UND SONNE (Konzept OF, OF-08, E-OF-09): zwischen „?" und
-                 Zahnrad, nur angemeldet und nur bei Umschalter oder Folgt
-                 System (`darstellung_umschalter()`). Beide Zeichen stehen im
-                 Knopf, das Stylesheet zeigt das passende — so stimmt das Bild
-                 schon vor jedem Skript, auch wenn das Geraet entscheidet.
-                 Name und `aria-pressed` setzt `assets/darstellung.js`, weil
-                 nur der Browser weiss, was das Geraet will. */
+        <?php /* MOND UND SONNE: zwischen „?" und Zahnrad, nur angemeldet und
+                 nur bei Umschalter oder Folgt System
+                 (`darstellung_umschalter()`). Beide Zeichen stehen im Knopf,
+                 das Stylesheet zeigt das passende — so stimmt das Bild schon
+                 vor jedem Skript, auch wenn das Geraet entscheidet. Name und
+                 `aria-pressed` setzt `assets/darstellung.js`, weil nur der
+                 Browser weiss, was das Geraet will. */
               if (function_exists('darstellung_umschalter') && darstellung_umschalter()):
                   $dunkel = darstellung_attribut() === 'dark'; ?>
         <button type="button" class="knopf knopf-symbol kopf-darstellung" data-darstellung
@@ -713,16 +714,16 @@ function ui_geruest_start(array $o = []): void
     $leiste = (string)($o['leiste'] ?? '');
     ui_hat_tagesleiste($leiste === 'diensttage');
     ui_hat_menueleiste($leiste === 'einstellungen');
-    /* DAS „?" FÜHRT INS KAPITEL DER SEITE (E-OF-56): eine Marke, die die
-     * Seite selbst angibt (`hilfe`), sonst die des Menüpunkts. */
+    /* DAS „?" FÜHRT INS KAPITEL DER SEITE: eine Marke, die die Seite
+     * selbst angibt (`hilfe`), sonst die des Menüpunkts. */
     $hilfe = (string)($o['hilfe'] ?? '');
     if ($hilfe === '' && $leiste === 'einstellungen') {
         $hilfe = (string)ui_hilfe_marke((string)($o['menue'] ?? ''));
     }
     ui_kopf(['aktiv' => (string)($o['aktiv'] ?? ''), 'hilfe' => $hilfe]);
-    /* DIE BEREICHSZEILE steht nur im Einstellungsbereich, zwischen Kopfleiste
-     * und Rahmen (Konzept OF, NV-01). Der Rahmen erfaehrt davon, damit die
-     * Leiste ab 1024 px unter BEIDEN klebt. */
+    /* DIE BEREICHSZEILE steht nur im Einstellungsbereich, zwischen
+     * Kopfleiste und Rahmen. Der Rahmen erfaehrt davon, damit die Leiste
+     * ab 1024 px unter BEIDEN klebt. */
     $bereiche = $leiste === 'einstellungen';
     if ($bereiche) { ui_bereichszeile((string)($o['menue'] ?? '')); }
     /* LESESPALTE: Eine Seite mit wenigen Karten und viel
@@ -732,13 +733,12 @@ function ui_geruest_start(array $o = []): void
      * Wiederherstellung) und über das Gerüst nicht erreichbar. */
     $rahmen = 'rahmen' . (!empty($o['lesespalte']) ? ' rahmen-lesespalte' : '')
             . ($bereiche ? ' rahmen-bereiche' : '');
-    /* DIE RAHMENKARTE (Konzept OF, NV-02, E-NV-01, E-OF-36, -38): Leiste und
-     * Inhalt in EINER Fläche, für alle drei Leistentypen. Im Bereich
-     * Einstellungen sind die Karten darin Abschnitte mit Trennlinie
-     * (`.rahmenkarte-abschnitte`, E-NV-03 — reines CSS, ui_karte_start()
-     * bleibt); auf Startseite und Suche bleiben Karten Karten. Ohne Leiste
-     * (404 von apk.php) keine: Ein Rahmen um eine einzelne Karte wäre eine
-     * Karte in der Karte. */
+    /* DIE RAHMENKARTE: Leiste und Inhalt in EINER Fläche, für alle
+     * drei Leistentypen. Im Bereich Einstellungen sind die Karten
+     * darin Abschnitte mit Trennlinie (`.rahmenkarte-abschnitte`—
+     * reines CSS, ui_karte_start() bleibt); auf Startseite und Suche
+     * bleiben Karten Karten. Ohne Leiste (404 von apk.php) keine: Ein
+     * Rahmen um eine einzelne Karte wäre eine Karte in der Karte. */
     $karte = in_array($leiste, ['diensttage', 'einstellungen', 'filter'], true);
     ui_hat_rahmenkarte($karte);
     ?>
@@ -747,9 +747,9 @@ function ui_geruest_start(array $o = []): void
 <?php if ($karte): ?>
 <div class="rahmenkarte<?= $bereiche ? ' rahmenkarte-abschnitte' : '' ?>">
   <?php /* Die Spalte trägt Fläche und Linie bis zum Kartenboden; die
-           Leiste darin klebt und rollt in sich (E-OF-37). Unter 1024 px
-           ist sie ohne eigene Box (`display: contents`), die Leiste dort
-           die Schublade wie bisher. */ ?>
+           Leiste darin klebt und rollt in sich. Unter 1024 px ist
+           sie ohne eigene Box (`display: contents`), die Leiste dort
+           die Schublade. */ ?>
   <div class="leiste-spalte">
 <?php endif; ?>
   <?php /* tabindex="-1": Beim Öffnen der Schublade fokussiert schublade.js
@@ -770,9 +770,9 @@ function ui_geruest_start(array $o = []): void
       <span class="kopf-name"><?= ui_e(ui_instanz_kurz()) ?></span>
     </div>
     <?php /* EIN ZWEITER NAME, nicht derselbe wie die Kopfleiste: Bei
-             schmaler Breite stehen beide Navigationen im Baum, und zwei
-             „Hauptbereiche" sind fuer einen Screenreader nicht zu
-             unterscheiden (axe `landmark-unique`, F-MA-22). */ ?>
+             schmaler Breite stehen beide Navigationen im Baum, und
+             zwei „Hauptbereiche" sind fuer einen Screenreader nicht
+             zu unterscheiden (axe `landmark-unique`). */ ?>
     <nav class="leiste-haupt nur-schublade" aria-label="Hauptbereiche im Menü">
       <a class="eintrag<?= ($o['aktiv'] ?? '') === 'start' ? ' aktiv' : '' ?>" href="index.php">
         <?= ui_symbol('kalender') ?><span class="eintrag-text">Startseite</span>
@@ -844,7 +844,7 @@ function ui_geruest_ende(array $o = []): void
      * LADEZEIT. */
     $skripte = ['assets/symbol.js', 'assets/schublade.js', 'assets/blatt.js',
                 'assets/confirm.js', 'assets/klappkarte.js'];
-    /* Mond und Sonne der Kopfleiste (OF-08) — nur, wenn es den Knopf gibt. */
+    /* Mond und Sonne der Kopfleiste — nur, wenn es den Knopf gibt. */
     if (function_exists('darstellung_umschalter') && darstellung_umschalter()) {
         $skripte[] = 'assets/darstellung.js';
     }
@@ -867,20 +867,17 @@ function ui_geruest_ende(array $o = []): void
  *
  * DREI ÄNDERUNGEN GEGENÜBER DEM BESTAND:
  *
- *  1  Die ganze Zeile klappt das Akkordeon, nicht nur das Dreieck. Bisher war
- *     der TEXT der Link auf die Jahres-/Monatsübersicht und nur das Dreieck
- *     der Schalter — auf einem Touchgerät nicht zu unterscheiden. Jetzt
- *     klappt die Zeile, und der Weg in die Übersicht ist ein eigenes Symbol
- *     rechts (Balken).
+ *  1 Die ganze Zeile klappt das Akkordeon, nicht nur das Dreieck.
+ *     Deshalb klappt die Zeile, und der Weg in die Übersicht ist ein
+ *     eigenes Symbol rechts (Balken).
  *  2  Der Winkel steht in Sand: Er ist Mechanik, keine Botschaft.
  *  3  Lange Rettungsmittelnamen werden mit Ellipse abgeschnitten; der volle
  *     Name steht im Tooltip und im Seitentitel. Im Band 1024 bis 1199 px ist
  *     die Leiste 220 px schmal: Dort steht nur noch, was auch hineinpasst —
  *     ein gesetzter KURZNAME (Klasse `kurz`), sonst nichts. Unterhalb von
  *     1024 px liegt die Leiste als Schublade und ist mit 320 px wieder breit
- *     genug für den vollen Namen; sie zeigt ihn seit jeher und behält ihn.
- *     Das Artzeichen bleibt in jeder
- *     Breite.
+ *     genug für den vollen Namen; sie zeigt ihn und behält ihn. Das
+ *     Artzeichen bleibt in jeder Breite.
  *
  * Das Artzeichen kommt aus dem Symbolvorrat statt als Emoji — es
  * lässt sich damit färben und auf Kontrast prüfen, und es sieht auf jedem
@@ -929,11 +926,11 @@ function ui_leiste_diensttage(?int $currentDayId, array $zeitraum = []): void
         $offenerMonat = substr((string)$tage[0]['day'], 5, 2);
     }
 
-    /* DER ANGEZEIGTE ZEITRAUM WIRD MARKIERT. Wer auf der
-       Jahres- oder Monatsübersicht steht, sah in der Leiste bisher nichts
-       davon — der aktive Eintrag war stets ein Diensttag, und den gibt es
-       dort nicht. Jetzt trägt die Jahres- bzw. Monatszeile die Markierung,
-       und der Zweig wird dafür aufgeklappt. */
+    /* DER ANGEZEIGTE ZEITRAUM WIRD MARKIERT. Wer auf der Jahres- oder
+       Monatsübersicht steht, sieht in der Leiste auch das — nicht nur
+       ein Diensttag kann der aktive Eintrag sein. Deshalb trägt die
+       Jahres- bzw. Monatszeile die Markierung, und der Zweig wird
+       dafür aufgeklappt. */
     $aktivesJahr  = isset($zeitraum['jahr'])  ? (string)$zeitraum['jahr']  : '';
     $aktiverMonat = isset($zeitraum['monat']) ? (string)$zeitraum['monat'] : '';
     if ($aktivesJahr !== '') {
@@ -954,15 +951,9 @@ function ui_leiste_diensttage(?int $currentDayId, array $zeitraum = []): void
                  ein Monat an, trägt der Monat die Markierung. */
               $jahrAktiv = $aktivesJahr === $jahrS && $aktiverMonat === ''; ?>
         <?php /* DER BALKEN-LINK STEHT NEBEN DEM <details>, IN EINEM RAHMEN.
-                 Als Kind des <details> waere er an jeder zugeklappten Zeile
-                 unsichtbar (der Inhalt eines geschlossenen <details> wird
-                 nicht gerendert, F-P3-R); im <summary> war er bis Web 23.11.1
-                 ein Bedienelement im Bedienelement — ein Screenreader las die
-                 Zeile als einen Schalter, und axe meldete es an jeder Seite
-                 mit Leiste (`nested-interactive`, F-MA-22). Der Rahmen legt
-                 ihn per CSS rechts ueber die Kopfzeile. Im Markup steht er
-                 VOR dem <details>, damit die Tabfolge nicht erst durch alle
-                 Monate des Jahres laeuft. */ ?>
+                 Der Rahmen legt ihn per CSS rechts ueber die Kopfzeile. Im
+                 Markup steht er VOR dem <details>, damit die Tabfolge nicht
+                 erst durch alle Monate des Jahres laeuft. */ ?>
         <div class="akkordeon-rahmen">
           <a class="akkordeon-uebersicht" href="zeitraum.php?y=<?= ui_e($jahrS) ?>"
              <?= $jahrAktiv ? 'aria-current="page"' : '' ?>
@@ -1156,14 +1147,14 @@ function ui_einstellungen_punkte(): array
              * erste Schritt jeder neuen NutzerIn; Standorte und
              * Rettungsmittel werden einmal gepflegt. */
             ['geraete',        'einstellungen.php?t=geraete',        'Geräte',          'uhr'],
-            /* NUR NOCH EIN PUNKT FUER DIE STAMMDATEN.
-             * „Rettungsmittel" stand hier daneben; der Schnitt
-             * nach Taetigkeit hat sich nicht bewaehrt, weil beide Reiter
-             * DENSELBEN Bestand luden und man zwischen ihnen hin und her
-             * ging, um einen Standort einzurichten. Jetzt fuehrt „Standorte"
-             * auf die Liste und die Liste auf je eine Standortseite, die
-             * alles traegt, was an diesem Standort haengt. Der alte Reiter
-             * bleibt als Weiche in `einstellungen.php` erreichbar. */
+            /* NUR NOCH EIN PUNKT FUER DIE STAMMDATEN. „Rettungsmittel"
+             * stand hier daneben; der Schnitt nach Taetigkeit hat sich
+             * nicht bewaehrt, weil beide Reiter DENSELBEN Bestand luden
+             * und man zwischen ihnen hin und her ging, um einen Standort
+             * einzurichten. Deshalb fuehrt „Standorte" auf die Liste und
+             * die Liste auf je eine Standortseite, die alles traegt, was
+             * an diesem Standort haengt. Der alte Reiter bleibt als Weiche
+             * in `einstellungen.php` erreichbar. */
             ['standorte',      'einstellungen.php?t=standorte',      'Standorte',       'standort'],
             ['backup',         'einstellungen.php?t=backup',         'Backup',          'sicherung'],
             ['import',         'import.php',                         'Import / Export', 'tausch'],
@@ -1192,10 +1183,10 @@ function ui_einstellungen_punkte(): array
                 ['admin',              'admin_users.php',        'NutzerInnen',   'gruppe'],
                 ['admin_sicherungen',  'admin_sicherungen.php',  'Konto-Backups', 'sicherung',
                                                                   $z('admin_sicherungen')],
-                /* `haus` fuer „Installation" (freigegeben), und eine eigene
-                 * Seite „Rechtstexte" mit ihrem Zeichen aus dem Vorrat.
-                 * „Demo-Konto" ist seit Web 24.6 eine Karte unter
-                 * Installation (Konzept OF, E-OF-46, F-OF-07). */
+                /* `haus` fuer „Installation" (freigegeben), und eine
+                 * eigene Seite „Rechtstexte" mit ihrem Zeichen aus dem
+                 * Vorrat. „Demo-Konto" ist eine Karte unter
+                 * Installation. */
                 ['admin_installation', 'admin_installation.php', 'Installation',  'haus'],
                 ['admin_rechtstexte',  'admin_rechtstexte.php',  'Rechtstexte',   'rechtstexte'],
                 /* PROTOKOLL UNTER VERWALTUNG, nicht unter Betrieb: Der Admin
@@ -1244,9 +1235,9 @@ function ui_einstellungen_punkte(): array
                 ['betrieb_server',    'betrieb_server.php',    'Servereinstellungen', 'server'],
                 ['admin_komplettsicherung', 'admin_komplettsicherung.php',
                                                                'Komplett-Backup',     'datenbank'],
-                /* „Backup-Ziele" ist seit Web 24.7 eine Karte in den
-                 * Servereinstellungen und im Komplett-Backup (Konzept OF,
-                 * E-OF-24, -45, F-OF-07); die Seite leitet um. */
+                /* „Backup-Ziele" ist eine Karte in den
+                 * Servereinstellungen und im Komplett-Backup; die
+                 * Seite leitet um. */
             ],
         ];
     }
@@ -1261,9 +1252,8 @@ function ui_einstellungen_punkte(): array
  * Reihenfolge, mit denselben Symbolen — beide lesen aus
  * `ui_einstellungen_punkte()`.
  *
- * FETTDRUCK NUR FÜR DEN AKTIVEN EINTRAG. Bis Web
- * 15.3.0 waren in der Administration ALLE Einträge fett, weil `.leiste-liste`
- * dort eine eigene Regel trug; der aktive war damit nicht mehr zu erkennen.
+ * FETTDRUCK NUR FÜR DEN AKTIVEN EINTRAG. Nur der aktive Eintrag ist fett;
+ * waeren es ALLE, waere er nicht zu erkennen.
  *
  * DIE BLÖCKE KLAPPEN. Für eine BetreiberIn stehen
  * siebzehn Einträge untereinander, und das passt in kein übliches
@@ -1324,10 +1314,10 @@ function ui_leiste_einstellungen(string $aktiv): void
         $hatAkt = false;
         foreach ($b['punkte'] as $pk) { if ($aktiv === $pk[0]) { $hatAkt = true; } }
         $offen  = $hatAkt || $b['schluessel'] === 'einstellungen';
-        /* DER AKTIVE BEREICH (Konzept OF, NV-03, E-NV-02): Ab 1024 px zeigt
-         * die Leiste nur ihn, ohne Kopfzeile — die Bereiche stehen in der
-         * Bereichszeile. Auf der Uebersicht ist es „Einstellungen". In der
-         * Schublade bleiben alle drei als Akkordeon. */
+        /* DER AKTIVE BEREICH: Ab 1024 px zeigt die Leiste nur ihn, ohne
+         * Kopfzeile — die Bereiche stehen in der Bereichszeile. Auf der
+         * Uebersicht ist es „Einstellungen". In der Schublade bleiben alle
+         * drei als Akkordeon. */
         $istBereich = $hatAkt || ($aktiv === '' && $b['schluessel'] === 'einstellungen');
         ?>
         <details class="akkordeon leiste-gruppe<?= $istBereich ? ' leiste-gruppe-aktiv' : '' ?>"<?= $offen ? ' open' : '' ?>
@@ -1368,8 +1358,8 @@ function ui_leiste_einstellungen(string $aktiv): void
  * gibt — dort ist die Leiste eine Schublade, und ein Zahnrad, das ungefragt
  * auf „Profil" landet, verschweigt die übrigen sechzehn Punkte.
  *
- * Jeder Bereich ist eine Bereichskarte. „Abmelden" steht seit Web 24.1
- * nur noch in der Leiste (E-OF-27).
+ * Jeder Bereich ist eine Bereichskarte. „Abmelden" steht nur in der
+ * Leiste.
  */
 function ui_einstellungen_uebersicht(): void
 {
@@ -1414,9 +1404,8 @@ function ui_einstellungen_uebersicht(): void
         ui_karte_ende();
     }
     echo '  </div>' . "\n";
-    /* „ABMELDEN" STEHT NUR IN DER LEISTE (Konzept OF, E-OF-27): am
-     * Schreibtisch unten in der Leiste, auf dem Handy in der Schublade. Bis
-     * Web 24.0 stand hier zusaetzlich ein breiter Knopf in eigener Karte. */
+    /* „ABMELDEN" STEHT NUR IN DER LEISTE: am Schreibtisch unten in
+     * der Leiste, auf dem Handy in der Schublade. */
     ui_geruest_ende();
     ui_seite_ende();
 }
@@ -1685,10 +1674,10 @@ function ui_datenschutz_hinweis(): void
  *
  * VIER TÖNE, jeder mit Symbol und optionalem fettem Auftakt:
  *
- *   fehler   rot 100    Dreieck    „Nicht gespeichert."
- *   info     blau 100   Kreis-i    Erklärung, Zustand
- *   ok       grün 100   Haken      Vollzug: „Backup erstellt." (bis Schritt 26 blau)
- *   warn     orange 100 Dreieck    Warnung, die kein Fehler ist
+ *   fehler rot 100 Dreieck „Nicht gespeichert." info blau 100
+ *   Kreis-i Erklärung, Zustand ok grün 100 Haken Vollzug:
+ *   „Backup erstellt." warn orange 100 Dreieck Warnung, die
+ *   kein Fehler ist
  *
  * KEIN GRÜN — eine Farbe, die es in der Marke nicht gibt. Die
  * Vollzugsmeldung ist blau wie der Hinweis und unterscheidet sich durch das
@@ -1766,12 +1755,11 @@ function ui_meldung_markup(string $ton, string $text, string $auftakt = '',
  * ortsgebundene Größen; `.btn-primary` trug global `width:100%` und wurde an
  * zehn Stellen zurückgenommen.
  *
- * VIER ARTEN, nach Bedeutung und nicht nach Aussehen:
- *   primaer   Dunkelblau, Schrift Schnee — die eine Haupthandlung
- *   neutral   Rahmen — alles Übrige, auch „Bearbeiten"
- *   gefahr    rot 700, Schrift Schnee — Löschen (bis Schritt 26 roter Rahmen)
- *   leise     nur Schrift — Abbrechen, Nebenwege
- *   symbol    44 x 44, nur ein Zeichen (braucht 'titel')
+ * VIER ARTEN, nach Bedeutung und nicht nach Aussehen: primaer
+ *   Dunkelblau, Schrift Schnee — die eine Haupthandlung neutral
+ *   Rahmen — alles Übrige, auch „Bearbeiten" gefahr rot 700,
+ *   Schrift Schnee — Löschen leise nur Schrift — Abbrechen,
+ *   Nebenwege symbol 44 x 44, nur ein Zeichen (braucht 'titel')
  *
  * $o: text, href, symbol, art, titel, klasse, typ, name, wert, attr, breit
  * ------------------------------------------------------------------------ */
@@ -1849,17 +1837,27 @@ function ui_codeblock_lang(string $wert, string $titel = ''): string
  * sind KEINE Bedienelemente — wer eine anklickbar braucht, nimmt einen Knopf.
  * 
  *
- * Töne (seit Schritt 26 fünf, E-MA-08): neutral (Zahl ohne Wertung) ·
- * gruen (Zustand in Ordnung: Vollzug, freigegeben, gesichert, an) · blau
- * (Eigenschaft: Sekundär, Rettungsmittel, aktuell, verschlüsselt) · orange
- * (Aufmerksamkeit: Winde, Bergwacht, überfällig) · rot (arbeitet nicht:
- * Fehleinsatz, kein Ende, nie gesichert, leer).
+ * Töne: neutral (Zahl ohne Wertung) · gruen (Zustand in Ordnung: aktuell,
+ * freigegeben, an, läuft) · blau (Eigenschaft: Sekundär, verschlüsselt,
+ * Fassung) · orange (Aufmerksamkeit: überfällig) · rot (arbeitet nicht: nie
+ * gesichert, leer).
+ *
+ * ORANGE UND ROT TRAGEN DAS WARNZEICHEN VON SELBST. Die Marke verlangt es an
+ * jeder Warnung, und wer es an der Aufrufstelle setzt, vergisst es.
+ * `'schlicht' => true` lässt es weg, wo die Farbe NICHT warnt: Merkmale eines
+ * Einsatzes (Winde, Bergwacht, Fehleinsatz), der Umfang eines Vorgangs
+ * (Zählwerte einer Vorschau) und „neu". Im Browser baut dieselbe Plakette
+ * `EdHtml.plakette()` (assets/html.js); wer hier etwas ändert, ändert es dort.
  * ------------------------------------------------------------------------ */
 function ui_plakette(string $text, array $o = []): string
 {
-    $k = 'plakette plakette-' . ui_e((string)($o['ton'] ?? 'neutral'));
-    $p = '<span class="' . $k . '">';
-    if (!empty($o['symbol'])) { $p .= ui_symbol((string)$o['symbol']); }
+    $ton = (string)($o['ton'] ?? 'neutral');
+    $p = '<span class="plakette plakette-' . ui_e($ton) . '">';
+    $symbol = (string)($o['symbol'] ?? '');
+    if ($symbol === '' && empty($o['schlicht']) && in_array($ton, ['orange', 'rot'], true)) {
+        $symbol = 'warnung';
+    }
+    if ($symbol !== '') { $p .= ui_symbol($symbol); }
     $p .= ui_e($text);
     if (!empty($o['entfernen'])) {
         $p .= '<button type="button" class="plakette-weg" '
@@ -1902,14 +1900,13 @@ function ui_ladeplatz(string $text, array $o = []): string
  * Aktionsmenü.
  *
  * Zugeklappte Karten tragen den Winkel links im Kopf, rechts den STAND
- * („keine", „vom Diensttag", „kein Streifen") und die Plakette (Konzept OF,
- * OF-02, E-OF-42). Bis Web 24.2 hiess der Stand `vorschau`, und die Plakette
- * fiel im zugeklappten Zweig still weg — Status, Hintergrundjobs,
- * Servereinstellungen und Komplett-Backup brauchen beides im Kopf. Eine
- * KOPFAKTION traegt die Klappkarte weiter nicht: Sie stuende im <summary>,
- * ein Knopf im Knopf. Steht der Anker der Adresse auf der Karte oder in
- * ihr, klappt `assets/klappkarte.js` sie auf — so ist sie nach dem
- * Speichern offen und die Meldung zu sehen.
+ * („keine", „vom Diensttag", „kein Streifen") und die Plakette. Status,
+ * Hintergrundjobs, Servereinstellungen und Komplett-Backup brauchen
+ * beides im Kopf, auch im zugeklappten Zweig. Eine KOPFAKTION traegt die
+ * Klappkarte weiter nicht: Sie stuende im <summary>, ein Knopf im Knopf.
+ * Steht der Anker der Adresse auf der Karte oder in ihr, klappt
+ * `assets/klappkarte.js` sie auf — so ist sie nach dem Speichern offen
+ * und die Meldung zu sehen.
  *
  * $o: titel, zahl, aktion ['text','href','symbol','art','form','attr'],
  *     zu (bool), stand, offen (bool), klasse, id, plakette, geschuetzt (bool),
@@ -1967,9 +1964,9 @@ function ui_karte_start(array $o = []): void
             echo '    <span class="karte-zahl">' . ui_e((string)$o['zahl']) . "</span>\n";
         }
         /* STAND UND PLAKETTE SIND EINE GRUPPE: Bricht der Kopf am Handy um,
-           gehen beide zusammen rechtsbuendig in die zweite Zeile. Bis Web
-           24.6 waren es zwei Geschwister, und die Plakette stand dann allein
-           links unter dem Titel (OF-06, Servereinstellungen bei 390 px). */
+           gehen beide zusammen rechtsbuendig in die zweite Zeile. Als zwei
+           Geschwister stuende die Plakette allein links unter dem Titel
+           (Servereinstellungen bei 390 px). */
         if (isset($o['stand']) || !empty($o['plakette'])) {
             echo '    <span class="karte-stand-gruppe">';
             if (isset($o['stand'])) {
@@ -2310,11 +2307,11 @@ function ui_zeile_mehr(array $o, array $daten): void
  * SEITEN MIT REITERN TRAGEN KEINE UNTERPUNKTE IN DER LEISTE: `menue.js` baut
  * keine, wenn `#inhalt` eine `.reiter`-Reihe enthaelt.
  *
- * EIN BAUSTEIN FUER ZWEI EBENEN (Konzept OF, E-OF-17, -40). Die
- * Bereichszeile der Einstellungen (`ui_bereichszeile()`) ist dieselbe Reihe
- * in einer zweiten LAGE (`klasse` => 'reiter-bereiche'): gleiche Schrift,
- * gleiche Hoehe, gleicher Unterstrich. Zwei Formen fuer zwei Reihen
- * uebereinander waeren zwei Bausteine gewesen.
+ * EIN BAUSTEIN FUER ZWEI EBENEN. Die Bereichszeile der Einstellungen
+ * (`ui_bereichszeile()`) ist dieselbe Reihe in einer zweiten LAGE
+ * (`klasse` => 'reiter-bereiche'): gleiche Schrift, gleiche Hoehe,
+ * gleicher Unterstrich. Zwei Formen fuer zwei Reihen uebereinander waeren
+ * zwei Bausteine gewesen.
  *
  * $o: label (fuer die Vorlesesoftware), klasse (Lagevariante am Rahmen),
  *     punkte [ ['text', 'href',
@@ -2353,14 +2350,14 @@ function ui_reiter(array $o): void
 
 
 /**
- * Die Bereichszeile der Einstellungen (Konzept OF, NV-01) — Einstellungen ·
- * Verwaltung · Betrieb als Reiter unter der Kopfleiste.
+ * Die Bereichszeile der Einstellungen — Einstellungen · Verwaltung ·
+ * Betrieb als Reiter unter der Kopfleiste.
  *
- * Sie baut nur die Punkte und ruft `ui_reiter()` (E-OF-40). Jeder Reiter
- * fuehrt auf den ERSTEN Punkt seines Blocks, ohne Sonderregel (E-OF-51);
- * dahinter steht leise die Zahl der Punkte, und der Aufmerksamkeitszaehler
- * ist die Summe ueber den Block (E-OF-14). Ist einer der Zaehler rot, ist es
- * die Summe auch — sonst traegt sie den Ton des ersten.
+ * Sie baut nur die Punkte und ruft `ui_reiter()`. Jeder Reiter fuehrt auf
+ * den ERSTEN Punkt seines Blocks, ohne Sonderregel; dahinter steht leise
+ * die Zahl der Punkte, und der Aufmerksamkeitszaehler ist die Summe ueber
+ * den Block. Ist einer der Zaehler rot, ist es die Summe auch — sonst
+ * traegt sie den Ton des ersten.
  *
  * Aktiv ist der Block, der `$aktiv` enthaelt; auf der Uebersicht (`''`)
  * ist es „Einstellungen". Rollen, die einen Bereich nicht sehen, sehen
@@ -2401,11 +2398,11 @@ function ui_bereichszeile(string $aktiv): void
  * .listenfilter · .listenfuss, .listenzahl, .seitenwahl, .seitenknopf)
  *
  * OHNE DIESE BAUSTEINE STUENDEN SUCHFELD, FILTERPILLEN UND SEITENWAHL ALS
- * HANDGESCHRIEBENES MARKUP IN `admin_users.php`. Die Protokollseite waere die
- * zweite Kopie gewesen — und zwei Kopien derselben Seitenwahl laufen
- * auseinander, sobald eine von beiden eine Ellipse mehr bekommt. Jetzt ist
- * es EIN Weg; das Register zaehlt die Klassen ausserhalb dieser Datei und
- * haelt die Zahl auf null.
+ * HANDGESCHRIEBENES MARKUP IN `admin_users.php`. Die Protokollseite waere
+ * die zweite Kopie gewesen — und zwei Kopien derselben Seitenwahl laufen
+ * auseinander, sobald eine von beiden eine Ellipse mehr bekommt. Deshalb
+ * ist es EIN Weg; das Register zaehlt die Klassen ausserhalb dieser Datei
+ * und haelt die Zahl auf null.
  *
  * ui_listenkopf($o):
  *   form_id    Kennung des Suchformulars (fuer `form=` am Auswahlfeld)
@@ -2432,8 +2429,8 @@ function ui_listenkopf(array $o): void
     $id = (string)($o['form_id'] ?? 'f-suche');
     $s  = (array)($o['suche'] ?? []);
     $name = (string)($s['name'] ?? 'q');
-    /* Die Kennung des Feldes ist sein Name, wie in `admin_users.php` bis Web
-     * 20.38.0 — eine andere Kennung braeche jeden Verweis darauf, still. */
+    /* Die Kennung des Feldes ist sein Name— eine andere Kennung braeche
+     * jeden Verweis darauf, still. */
     $fid0 = (string)($s['id'] ?? $name);
     echo '<div class="listenkopf">' . "\n";
     echo '  <form method="get" class="listensuche" role="search" id="' . ui_e($id) . '">' . "\n";
@@ -2452,13 +2449,13 @@ function ui_listenkopf(array $o): void
 
     $filter = (array)($o['filter'] ?? []);
     $auswahl = $o['auswahl'] ?? null;
-    /* DER FILTERKNOPF (Konzept OF, OF-03, E-OF-18, Bild OF-P22-B). Neben dem
-     * Suchfeld, so hoch wie es, mit der Zahl der GESETZTEN Filter; er klappt
-     * die Filterreihe auf. Gesetzt ist ein aktiver Filter, der nicht die
-     * Vorgabe ist (`vorgabe` => true, etwa „Alle"), und eine Auswahl mit
-     * Wert. Die gesetzten stehen darunter als Pillen mit Kreuz — ihr Verweis
-     * (`weg`, sonst `href`) nimmt sie zurueck —, daneben die Trefferzahl.
-     * OHNE SKRIPT ist der Knopf verborgen und die Reihe offen;
+    /* DER FILTERKNOPF (Konzept OF, Bild OF-P22-B). Neben dem Suchfeld, so
+     * hoch wie es, mit der Zahl der GESETZTEN Filter; er klappt die
+     * Filterreihe auf. Gesetzt ist ein aktiver Filter, der nicht die Vorgabe
+     * ist (`vorgabe` => true, etwa „Alle"), und eine Auswahl mit Wert. Die
+     * gesetzten stehen darunter als Pillen mit Kreuz — ihr Verweis (`weg`,
+     * sonst `href`) nimmt sie zurueck —, daneben die Trefferzahl. OHNE
+     * SKRIPT ist der Knopf verborgen und die Reihe offen;
      * `assets/listenkopf.js` dreht das um. Er merkt sich nichts: Wer
      * filtert, sieht seine Filter als Pillen. */
     $gesetzt = [];
@@ -2549,9 +2546,10 @@ function ui_listenfuss(array $o): void
     if ($seiten > 1) {
         echo '  <nav class="seitenwahl" aria-label="Seiten">' . "\n";
         echo '    <a class="seitenknopf' . ($seite <= 1 ? ' aus' : '') . '" '
-           /* Ohne href hat ein <a> keine Rolle, und an einem Element ohne
-            * Rolle ist aria-label verboten (axe `aria-prohibited-attr`,
-            * F-MA-22): Der gesperrte Knopf traegt sie ausdruecklich. */
+           /* Ohne href hat ein <a> keine Rolle, und an einem Element
+            * ohne Rolle ist aria-label verboten (axe
+            * `aria-prohibited-attr`): Der gesperrte Knopf traegt sie
+            * ausdruecklich. */
            . ($seite > 1 ? 'href="' . ui_e($weg($seite - 1)) . '"' : 'role="link" aria-disabled="true"')
            . ' aria-label="Vorige Seite">' . ui_symbol('winkel', 'symbol-links') . "</a>\n";
         $zeigen = [1, $seiten, $seite, $seite - 1, $seite + 1];
@@ -2618,8 +2616,7 @@ function ui_zeitraumwahl(array $o): void
     echo '  <div class="zeitraumwahl-felder" data-zeitraum>' . "\n";
     foreach (['von' => 'Von', 'bis' => 'Bis'] as $name => $text) {
         $fid = $id . '-' . $name;
-        /* TT.MM.JJJJ (Konzept OF, E-OF-54); `statistik_zeitraum()` liest
-         * beide Formen. */
+        /* TT.MM.JJJJ; `statistik_zeitraum()` liest beide Formen. */
         echo '    <div class="feld"><label class="feld-label" for="' . ui_e($fid) . '">' . $text
            . '</label>' . ui_datum_eingabe(['id' => $fid, 'name' => $name,
                                            'wert' => (string)($o[$name] ?? ''),
@@ -2826,9 +2823,10 @@ function ui_aktionen(array $o): string
         . count((array)($o['eintraege'] ?? []))), 0, 8)));
     $m  = '<div class="aktionen">';
     /* DER NAME STEHT AM KNOPF, nicht nur im Text: Unter 720 px ist
-     * „Aktionen" ausgeblendet (`nur-breit`), und uebrig blieb ein Knopf ohne
-     * Namen — ein Screenreader sagte nur „Taste" (axe `button-name`,
-     * F-MA-22). Breit stimmen Beschriftung und Name ueberein. */
+     * „Aktionen" ausgeblendet (`nur-breit`), und uebrig blieb ein
+     * Knopf ohne Namen — ein Screenreader sagte nur „Taste" (axe
+     * `button-name`). Breit stimmen Beschriftung und Name ueberein.
+     * */
     $m .= '<button type="button" class="knopf knopf-neutral aktionen-knopf" aria-label="Aktionen" '
         . 'aria-expanded="false" aria-controls="' . $id . '" data-blatt="' . $id . '">'
         . ui_symbol('punkte', 'symbol-gross nur-schmal')
@@ -2890,12 +2888,12 @@ function ui_aktionen(array $o): string
  * irgendwo benutzt wird.
  * ------------------------------------------------------------------------ */
 /**
- * Das Datumsfeld (Konzept OF, OF-03, E-OF-06, -44): ein Textfeld mit der
- * Maske `TT.MM.JJJJ`, ohne Kalender, `--feld-datum` breit. Nimmt den Wert
- * als 'JJJJ-MM-TT' und zeigt ihn deutsch; `min` und `max` (ISO) gehen als
- * `data-min` / `data-max` an `assets/datumsfeld.js`. Gelesen wird der Wert
- * mit `post_datum()` / `get_datum()` (Server) bzw. `EdFormat.datumLesen()`
- * (Browser). Ohne Skript prüft `pattern` die Form.
+ * Das Datumsfeld: ein Textfeld mit der Maske `TT.MM.JJJJ`, ohne Kalender,
+ * `--feld-datum` breit. Nimmt den Wert als 'JJJJ-MM-TT' und zeigt ihn
+ * deutsch; `min` und `max` (ISO) gehen als `data-min` / `data-max` an
+ * `assets/datumsfeld.js`. Gelesen wird der Wert mit `post_datum()` /
+ * `get_datum()` (Server) bzw. `EdFormat.datumLesen()` (Browser). Ohne
+ * Skript prüft `pattern` die Form.
  *
  * EINE STELLE FÜR ALLE ACHT: `ui_feld(['art' => 'date'])`, die Zeitraumwahl
  * und die Felder, die eine Seite von Hand setzt (Suche, Geburtsdatum),
@@ -2930,10 +2928,10 @@ function ui_feld(array $o): void
 {
     /* $o: name, id, label, label_zusatz (gedämpft, in der Beschriftung),
      *     art (text|email|number|date|password|file|select|textarea), wert,
-     *     min, max (nur date, ISO — seit Web 24.4 ein Textfeld TT.MM.JJJJ,
-     *     ui_datum_eingabe()),
-     *     optionen, zeilen (nur textarea, Vorgabe 3), platzhalter, pflicht,
-     *     klein, klasse (an der HÜLLE .feld, nicht am Eingabefeld), attr
+     *     min, max (nur date, ISO — ein Textfeld TT.MM.JJJJ,
+     *     ui_datum_eingabe()), optionen, zeilen (nur textarea, Vorgabe 3),
+     *     platzhalter, pflicht, klein, klasse (an der HÜLLE .feld, nicht am
+     *     Eingabefeld), attr
      *
      * `password` und `file` fehlten in dieser Aufzählung, obwohl beide seit
      * Langem benutzt werden (14- bzw. 2-mal). Eine Liste, die sich für
@@ -3043,13 +3041,12 @@ function ui_segment(array $o): void
  */
 function ui_segment_markup(array $o): string
 {
-    /* ABWAEHLBAR (Konzept OF, OF-02, E-OF-33): Ein zweiter Klick auf das
-     * gewaehlte Feld nimmt die Wahl zurueck — „keines" ist dann ein Zustand,
-     * kein viertes Feld. Getragen wird er von einem verborgenen Radio ohne
-     * Wert, das vorn in der Gruppe steht und gewaehlt ist, wenn `wert` leer
-     * ist. Ohne Skript bleibt das Formular gueltig: Es sendet die letzte
-     * Wahl oder den leeren Wert. `assets/segment.js` macht das Abwaehlen,
-     * einmal je Seite geladen. */
+    /* ABWAEHLBAR: Ein zweiter Klick auf das gewaehlte Feld nimmt die Wahl
+     * zurueck — „keines" ist dann ein Zustand, kein viertes Feld. Getragen
+     * wird er von einem verborgenen Radio ohne Wert, das vorn in der Gruppe
+     * steht und gewaehlt ist, wenn `wert` leer ist. Ohne Skript bleibt das
+     * Formular gueltig: Es sendet die letzte Wahl oder den leeren Wert.
+     * `assets/segment.js` macht das Abwaehlen, einmal je Seite geladen. */
     static $skriptGeladen = false;
     $abwaehlbar = !empty($o['abwaehlbar']);
     ob_start();
@@ -3153,7 +3150,7 @@ function ui_wahlliste(array $o): void
  * Formular einmal versteckt aus, beide Knöpfe zeigen darauf.
  *
  * $o: titel (für das Blatt), eintraege [ ['text','symbol','art','href'|'form','attr'] ]
- *     art: 'neutral' (Vorgabe) | 'gefahr' | 'leise' | 'leise-orange'
+ *     art: 'neutral' (Vorgabe) | 'gefahr' | 'leise' | 'leise-hervor'
  * ------------------------------------------------------------------------ */
 function ui_zeilenaktionen(array $o): string
 {
@@ -3185,7 +3182,7 @@ function ui_zeilenaktionen(array $o): string
         $k   = $klasse . ' ' . match ($art) {
             'gefahr'       => $blatt ? 'blatt-gefahr' : 'knopf-gefahr',
             'leise'        => $blatt ? '' : 'knopf-leise',
-            'leise-orange' => $blatt ? 'blatt-anlegen' : 'knopf-leise knopf-leise-orange',
+            'leise-hervor' => $blatt ? 'blatt-anlegen' : 'knopf-leise knopf-leise-hervor',
             default        => $blatt ? '' : 'knopf-neutral',
         };
         $k = rtrim($k);
@@ -3256,7 +3253,7 @@ function ui_zeilenaktionen(array $o): string
 
 function ui_speichern_leiste(array $o = []): void
 {
-    /* ZWEI VERWENDUNGEN, EIN BAUSTEIN. Die Leiste ist ursprünglich die
+    /* ZWEI VERWENDUNGEN, EIN BAUSTEIN. Die Leiste ist zuerst die
      * Speichern-Leiste eines schmutzigen Formulars (forms.js hängt an
      * `data-speichern`). Die Sammelleiste der NutzerInnen-Liste ist derselbe
      * Baustein mit anderem Inhalt: unten klebend, ein Hauptknopf, ein Text
@@ -3267,14 +3264,14 @@ function ui_speichern_leiste(array $o = []): void
      * $o: text, symbol, name, wert, attr, hinweis, id, form, zahl (Hinweis
      *     immer sichtbar), kein_haken (nicht an forms.js hängen),
      *     hinweis_vorlage (forms.js ersetzt den Hinweis dann durch
-     *     „<Vorlage>: Karte A und Karte B" — die Titel der Karten, in denen
-     *     etwas geändert wurde), haupt (der Knopf ist die Hauptaktion der
-     *     Seite, Orange statt Dunkelblau — nur dort, wo das Formular der
-     *     Zweck der Seite ist, E-MA-27) */
+     *     „<Vorlage>: Karte A und Karte B" — die Titel der Karten, in
+     *     denen etwas geändert wurde), haupt (der Knopf ist die
+     *     Hauptaktion der Seite, Orange statt Dunkelblau — nur dort, wo
+     *     das Formular der Zweck der Seite ist) */
     $id = !empty($o['id']) ? ' id="' . ui_e((string)$o['id']) . '"' : '';
-    /* „GEÄNDERT: …" IST DIE VORGABE (Konzept OF, E-OF-32, -41): Eine
-     * Formularleiste nennt die Abschnitte, in denen etwas geändert ist; nur
-     * die Sammelleiste (`kein_haken`) zählt stattdessen ihre Auswahl. */
+    /* „GEÄNDERT: …" IST DIE VORGABE: Eine Formularleiste nennt die
+     * Abschnitte, in denen etwas geändert ist; nur die Sammelleiste
+     * (`kein_haken`) zählt stattdessen ihre Auswahl. */
     if (empty($o['kein_haken']) && !isset($o['hinweis_vorlage'])) {
         $o['hinweis_vorlage'] = 'Geändert';
     }
@@ -3321,7 +3318,7 @@ function ui_speichern_leiste(array $o = []): void
  * tragen einen Punkt oben rechts und den Tag in der Beschriftung; die aktive
  * Kachel trägt die Auswahlfläche mit dunkelblauem Rahmen.
  *
- * Die Hervorhebung war rot und ist jetzt orange: Rot heißt in dieser
+ * Die Hervorhebung ist orange, nicht rot: Rot heißt in dieser
  * Oberfläche „Fehler" (und Löschen), und ein Höchstwert ist kein Fehler.
  *
  * $o: wert, einheit, label, extrem (Text des Tages), aktiv, attr
@@ -3435,12 +3432,12 @@ function ui_abbruch(int $code, string $text, array $o = []): never
 /**
  * DAS TOKEN FUER `EdApi` AUF SEITEN OHNE VERSCHLUESSELUNG.
  *
- * `EdApi.postJson()` und `.postForm()` lesen die Konstante `CSRF`. Bis Web
- * 21.1.0 schrieb sie nur `ui_krypto_bootstrap()` — und der bringt Salz,
- * Rundenzahl und den Server-Anteil des Kontos mit. Die Seite „Rechtstexte"
- * braucht nichts davon, aber `EdApi` fuer ihre Vorschau; das ganze Ruestzeug
- * dafuer zu laden hiesse, einer Verwaltungsseite Schluesselmaterial zu geben,
- * nur um ein Token zu bekommen.
+ * `EdApi.postJson()` und `.postForm()` lesen die Konstante `CSRF`.
+ * `ui_krypto_bootstrap()` taugt dafuer nicht — der bringt Salz, Rundenzahl
+ * und den Server-Anteil des Kontos mit. Die Seite „Rechtstexte" braucht
+ * nichts davon, aber `EdApi` fuer ihre Vorschau; das ganze Ruestzeug dafuer
+ * zu laden hiesse, einer Verwaltungsseite Schluesselmaterial zu geben, nur
+ * um ein Token zu bekommen.
  *
  * EINE STELLE, ZWEI EINGAENGE: `ui_csrf_zeile()` baut die Zeile, und zwar
  * EINMAL je Seitenaufbau; der Krypto-Baustein und `ui_csrf_bootstrap()` holen
@@ -3511,8 +3508,8 @@ function ui_geocoder_bootstrap(): void
 }
 
 /**
- * Der Hinweis am Ortsfeld — EINMAL je Seite, seit Web 24.4 als Zeichen neben
- * der Lupe (Markup zurück, nicht ausgegeben).
+ * Der Hinweis am Ortsfeld — EINMAL je Seite, als Zeichen neben der Lupe
+ * (Markup zurück, nicht ausgegeben).
  *
  * WARUM NUR EINMAL. „Ein Hinweis am Ortsfeld" heisst es im Auftrag, und beim
  * Einsatzformular waeren das drei gleiche Saetze auf einer Seite. Auf
@@ -3530,16 +3527,16 @@ function ui_geocoder_bootstrap(): void
  */
 function ui_geocoder_hinweis(): string
 {
-    /* EIN ZEICHEN STATT EINES SATZES (Konzept OF, OF-03, E-OF-07). Bis Web
-     * 24.3 stand der Satz zur Adresssuche als Kleinzeile unter dem ersten
-     * Ortsfeld einer Seite — auf dem Einsatzformular mitten zwischen zwei
-     * Feldern, bei jedem Einsatz. Jetzt steht neben der Lupe dieses Feldes ein
-     * Zeichen `hinweis`; der Satz erscheint als Meldung darunter beim
-     * Darüberfahren, beim Fokus und beim Antippen (`assets/ortsfeld.js`) und
-     * hängt per `aria-describedby` am Knopf, liest sich also auch ohne
-     * Öffnen vor. Weiter EINMAL je Seite, am ersten Ortsfeld; ist die
-     * Adresssuche aus, fehlt das Zeichen wie vorher der Satz. Kein `title`
-     * am Knopf: Er stuende ein zweites Mal im Vorlesetext. */
+    /* EIN ZEICHEN STATT EINES SATZES. Der Satz zur Adresssuche steht nicht
+     * als Kleinzeile unter dem ersten Ortsfeld — auf dem Einsatzformular
+     * stuende er mitten zwischen zwei Feldern, bei jedem Einsatz. Deshalb
+     * steht neben der Lupe dieses Feldes ein Zeichen `hinweis`; der Satz
+     * erscheint als Meldung darunter beim Darüberfahren, beim Fokus und
+     * beim Antippen (`assets/ortsfeld.js`) und hängt per `aria-describedby`
+     * am Knopf, liest sich also auch ohne Öffnen vor. Weiter EINMAL je
+     * Seite, am ersten Ortsfeld; ist die Adresssuche aus, fehlt das Zeichen
+     * wie vorher der Satz. Kein `title` am Knopf: Er stuende ein zweites
+     * Mal im Vorlesetext. */
     static $schon = false;
     if ($schon) { return ''; }
     require_once __DIR__ . '/geocoder_lib.php';
@@ -3684,13 +3681,11 @@ function ui_ortsfeld(array $o): void
  * Die Vorgaben, die `assets/missiontable.js` braucht — EINMAL, fuer alle
  * drei Seiten mit einer Einsatztabelle.
  *
- * Bis dahin standen `ART_SYMBOLE` und `TYP_SYMBOLE` wortgleich in
- * `suche.php` und `zeitraum.php`, und `index.php` hatte statt dessen seine
- * eigene Liste `DAY_COLS`. Drei Seiten, drei Vorspaenne, eine Tabelle —
- * genau die Bauform, die die eine Stelle je Sache abschafft.
+ * Drei Seiten, drei Vorspaenne, eine Tabelle — genau die Bauform, die
+ * die eine Stelle je Sache abschafft.
  *
  * `KATALOG_SPALTEN` ist `mf_tagesspalten()`, also die Felder mit 'day_col'
- * aus `mission_fields.php`. Das Modul gleicht seine Hakenspalten dagegen ab:
+ * aus `mission_fields.php`. Das Modul gleicht seine Merkmale dagegen ab:
  * Der Katalog bestimmt, WELCHE es gibt, das Modul, wie sie aussehen und in
  * welcher Reihenfolge sie stehen. `label` darf Auszeichnung
  * tragen und geht deshalb unmaskiert hinaus — der Wert stammt aus einer
@@ -3717,9 +3712,9 @@ function ui_tabellen_bootstrap(): void
         mf_tagesspalten());
     ?>
 <script<?= kopf_nonce_attr() ?>>const ART_SYMBOLE = <?= json_js(dt_art_symbole(), JSON_UNESCAPED_UNICODE) ?>;
-        /* Die Zeichen der Diensttag-TYPEN daneben (E-S9-13, Web 16.0.0) — sonst
-           zeichnet diese Tabelle die Betriebsart, waehrend die Leiste den Typ
-           zeichnet. Dieselbe Quelle wie auf der Serverseite. */
+        /* Die Zeichen der Diensttag-TYPEN daneben — sonst zeichnet diese
+           Tabelle die Betriebsart, waehrend die Leiste den Typ zeichnet.
+           Dieselbe Quelle wie auf der Serverseite. */
         const TYP_SYMBOLE = <?= json_js(dt_typ_symbole(), JSON_UNESCAPED_UNICODE) ?>;
         const KATALOG_SPALTEN = <?= json_js($spalten, JSON_UNESCAPED_UNICODE) ?>;</script>
 <?php
@@ -3761,11 +3756,11 @@ function ui_tabellen_bootstrap(): void
  * $anteilKennung und $anteilStand; KDF_ITER_ZIEL kommt aus db.php. Dazu
  * $userId, für RW_STAND.
  *
- * DIE DREI KONSTANTEN DES SERVER-ANTEILS STEHEN IMMER, wie CSRF und aus demselben Grund:
- * Ein Schalter, den drei von sieben Seiten
- * nicht stellen, nimmt der stillen Umstellung die Grundlage — und zwar
- * dauerhaft, weil `loeseVormerkung()` das Vormerkfach danach verwirft. Die
- * Lehre von damals kostet hier drei Zeilen Markup.
+ * DIE DREI KONSTANTEN DES SERVER-ANTEILS STEHEN IMMER, wie CSRF und aus
+ * demselben Grund: Ein Schalter, den drei von sieben Seiten nicht stellen,
+ * nimmt der stillen Umstellung die Grundlage — und zwar dauerhaft, weil
+ * `loeseVormerkung()` das Vormerkfach danach verwirft. Das kostet hier
+ * drei Zeilen Markup.
  *
  * $o: skripte  Liste der Verweise. Vorgabe: crypto.js, keyguard.js, unlock.js;
  *              hinter `crypto.js` kommen inhalt2.js, huelle2.js und
@@ -3803,13 +3798,13 @@ function ui_krypto_bootstrap(array $o = []): void
     $skripte = $o['skripte'] ?? ['assets/crypto.js', 'assets/keyguard.js', 'assets/unlock.js'];
     if (!empty($o['guete'])) { $skripte[] = 'assets/pwquality.js'; }
 
-    /* DER KERN DES NEUEN FORMATS GEHT MIT `crypto.js`, wo immer es steht
-     * (KA-06b, Web 24.14.0): `inhalt2.js` (`edk2:`), `huelle2.js`
-     * (Gerätehülle Fassung 2) und `standbuch.js` (Zählerstand). Ohne
-     * `inhalt2.js` wirft `EdCrypto.huelleOeffnen()` bei einer Hülle im neuen
-     * Format. Eingefügt wird hier und nicht in jeder Liste von Hand, weil zwei
-     * Reiter von `einstellungen.php` eine eigene Liste übergeben — eine
-     * Liste, die die Zeile vergisst, läse das neue Format nicht. */
+    /* DER KERN DES NEUEN FORMATS GEHT MIT `crypto.js`, wo immer es steht:
+     * `inhalt2.js` (`edk2:`), `huelle2.js` (Gerätehülle Fassung 2) und
+     * `standbuch.js` (Zählerstand). Ohne `inhalt2.js` wirft
+     * `EdCrypto.huelleOeffnen()` bei einer Hülle im neuen Format. Eingefügt
+     * wird hier und nicht in jeder Liste von Hand, weil zwei Reiter von
+     * `einstellungen.php` eine eigene Liste übergeben — eine Liste, die die
+     * Zeile vergisst, läse das neue Format nicht. */
     $kryptoAn = array_search('assets/crypto.js', $skripte, true);
     if ($kryptoAn !== false) {
         $kern = array_values(array_diff(
@@ -3875,8 +3870,8 @@ function ui_krypto_bootstrap(array $o = []): void
     $zeilen[] = 'const ANTEIL_STAND   = ' . json_js($anteilStand ?? 'fehlt') . ';';
     $zeilen[] = 'const RW_STAND       = ' . json_js($rwStand) . ';';
     $zeilen[] = 'const KP_STAND       = ' . json_js($kp['stand']) . ';';
-    /* DIE ANLEGEMARKE (Nr. 392): ob diese Sitzung ein fehlendes Paar oder
-       einen fehlenden Rueckweg ohne Token anlegen darf. Ohne sie klopfte jede
+    /* DIE ANLEGEMARKE: ob diese Sitzung ein fehlendes Paar oder einen
+       fehlenden Rueckweg ohne Token anlegen darf. Ohne sie klopfte jede
        spaetere Seite vergeblich an; mit ihr versucht es `unlock.js` nur,
        solange der Server es annimmt (`sitzung_lib.php`). */
     $uidM = isset($userId) ? (int)$userId : 0;

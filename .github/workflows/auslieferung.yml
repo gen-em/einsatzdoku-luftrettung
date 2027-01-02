@@ -13,7 +13,7 @@ on:
     inputs:
       probelauf:
         description: >-
-          PROBELAUF — nichts ausliefern, nur den Weg messen (E-KH-08).
+          PROBELAUF — nichts ausliefern, nur den Weg messen.
           Fährt `produktion` mit Pflichtfreigabe, aber ohne Tag-Vergleich,
           ohne Backup, ohne Wartung und ohne Schreiben außer der Probedatei;
           der Abgleich läuft als Trockenlauf.
@@ -43,7 +43,7 @@ on:
           Nur zusammen mit PROBELAUF: statt der beiden Rundläufe eine
           SITZUNGSPROBE — abrufen und DANACH einen Steuerbefehl absetzen, in
           DERSELBEN FTP-Sitzung. Das ist die Reihenfolge, in der die
-          Auslieferungsaktion stirbt (F-KH-U-23): Sie holt ihre Zustandsdatei
+          Auslieferungsaktion stirbt: Sie holt ihre Zustandsdatei
           über den Datenkanal und setzt danach `MKD` ab. Ein Reset dazwischen
           ist im Trockenlauf unsichtbar, weil danach kein Steuerbefehl mehr
           kommt. Schreibt nur die Probedatei und räumt sie wieder weg.
@@ -64,7 +64,7 @@ on:
         default: false
       app_probelauf:
         description: >-
-          APP-PROBELAUF (PK-08) — `android` oder `uhr` bauen und signieren,
+          APP-PROBELAUF — `android` oder `uhr` bauen und signieren,
           hinter der Pflichtfreigabe, aber NICHTS ablegen: Die APK-Ablage
           nennt nur, was sie ablegen und löschen würde. `aus` ist der
           gewöhnliche Lauf.
@@ -143,7 +143,7 @@ jobs:
         # Subdomain liefert beim Hoster eine Standardseite mit HTTP 200.
         run: |
           if [ -z "${STAGING_URL:-}" ]; then
-            echo "::error::STAGING_URL fehlt — Stufe 2 kann nicht messen, und ÜBERSPRINGEN IST SEIT AP6 ROT (B5, E-KH-12). Eintragen unter Settings -> Environments -> staging -> Variables."
+            echo "::error::STAGING_URL fehlt — Stufe 2 kann nicht messen, und ÜBERSPRINGEN IST ROT. Eintragen unter Settings -> Environments -> staging -> Variables."
             echo '**Stufe 2: NICHT GEMESSEN** (keine `STAGING_URL`) — der Lauf ist deshalb rot.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
@@ -156,7 +156,7 @@ jobs:
             *install.php*)
               icode=$(curl -sS -o /dev/null --max-time 20 -w '%{http_code}' "$STAGING_URL/install.php" || echo '000')
               if [ "$icode" = "404" ]; then
-                echo "::error::Die Anlage ist noch nicht eingerichtet, und install.php liegt nicht oben — sie steht seit Nr. 214 in der Ausnahmeliste und wird bewusst NICHT ausgeliefert. Für eine leere Anlage die Datei server/install.php EINMAL von Hand per FTP hochladen, einrichten, danach wieder löschen. Rahmenplan 6a, Schritte 6 bis 8."
+                echo "::error::Die Anlage ist noch nicht eingerichtet, und install.php liegt nicht oben — sie steht in der Ausnahmeliste und wird bewusst NICHT ausgeliefert. Für eine leere Anlage die Datei server/install.php EINMAL von Hand per FTP hochladen, einrichten, danach wieder löschen. Rahmenplan 6a, Schritte 6 bis 8."
               else
                 echo "::error::Die Dateien liegen oben, die Anlage ist aber noch nicht eingerichtet — der Aufruf landet auf install.php (HTTP $icode). Rahmenplan 6a, Schritte 6 bis 8."
               fi
@@ -178,13 +178,12 @@ jobs:
 
       - name: Punktdateien gesperrt, .well-known offen?
         # EINE Stelle für Staging und Produktiv: Teil 3 der
-        # Integritätswache. Bis dahin stand die Prüfung hier als
-        # Bash, und gegen Produktiv lief sie nie. Erwartet: Punktpfade 403
-        # (nicht 404 — die Sperre greift vor der Dateisuche), `.well-known/`
-        # nicht 403, keine Kopie der `config.php` mit 200.
+        # Integritätswache. Erwartet: Punktpfade 403 (nicht 404 — die
+        # Sperre greift vor der Dateisuche), `.well-known/` nicht 403,
+        # keine Kopie der `config.php` mit 200.
         run: |
           if [ -z "${STAGING_URL:-}" ]; then
-            echo "::error::STAGING_URL fehlt — die Punktdatei-Prüfung kann nicht messen, und ÜBERSPRINGEN IST SEIT AP6 ROT (B5, E-KH-12). Eintragen unter Settings -> Environments -> staging -> Variables."
+            echo "::error::STAGING_URL fehlt — die Punktdatei-Prüfung kann nicht messen, und ÜBERSPRINGEN IST ROT. Eintragen unter Settings -> Environments -> staging -> Variables."
             echo '**Punktdateien: NICHT GEMESSEN** (keine `STAGING_URL`) — der Lauf ist deshalb rot.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
@@ -202,30 +201,27 @@ jobs:
       - name: Kreislauf edbak gegen Staging
         run: |
           if [ -z "${STAGING_URL:-}" ] || [ -z "${STAGING_KONTO:-}" ] || [ -z "${STAGING_PASS:-}" ]; then
-            echo "::error::Prüfkonto auf Staging fehlt — der Kreislauf kann nicht messen, und ÜBERSPRINGEN IST SEIT AP6 ROT (B5, E-KH-12). Erwartet werden STAGING_KONTO und STAGING_PASS in der Umgebung staging."
+            echo "::error::Prüfkonto auf Staging fehlt — der Kreislauf kann nicht messen, und ÜBERSPRINGEN IST ROT. Erwartet werden STAGING_KONTO und STAGING_PASS in der Umgebung staging."
             echo '**Kreislauf: NICHT GEMESSEN** (kein Prüfkonto) — der Lauf ist deshalb rot.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           if [ -z "${STAGING_TOTP:-}" ]; then
-            echo "::error::STAGING_TOTP fehlt — das Prüfkonto hat Verwaltungsrechte und damit einen Pflicht-Zweitfaktor (P5c/AP5). Ohne das Geheimnis kommt der Kreislauf nicht über den Code-Schritt, und ÜBERSPRINGEN IST ROT (E-KH-12). Das Geheimnis zeigt das Einrichtungstor auf Staging (Base32)."
+            echo "::error::STAGING_TOTP fehlt — das Prüfkonto hat Verwaltungsrechte und damit einen Pflicht-Zweitfaktor (P5c/AP5). Ohne das Geheimnis kommt der Kreislauf nicht über den Code-Schritt, und ÜBERSPRINGEN IST ROT. Das Geheimnis zeigt das Einrichtungstor auf Staging (Base32)."
             echo '**Kreislauf: NICHT GEMESSEN** (kein `STAGING_TOTP`) — der Lauf ist deshalb rot.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           if [ -z "${JOBS_TOKEN:-}" ]; then
-            echo "::error::JOBS_TOKEN der Umgebung staging fehlt — der Kreislauf kann nicht messen, und ÜBERSPRINGEN IST SEIT AP6 ROT (B5, E-KH-12). Gemeint ist das Kettentoken: auf Staging unter Betrieb -> Hintergrundjobs, Karte Auslieferungskette (nicht Ausloeser)."
+            echo "::error::JOBS_TOKEN der Umgebung staging fehlt — der Kreislauf kann nicht messen, und ÜBERSPRINGEN IST ROT. Gemeint ist das Kettentoken: auf Staging unter Betrieb -> Hintergrundjobs, Karte Auslieferungskette (nicht Ausloeser)."
             echo '**Kreislauf: NICHT GEMESSEN** (kein `JOBS_TOKEN`) — der Lauf ist deshalb rot. Gemeint ist das Kettentoken: auf Staging unter Betrieb → Hintergrundjobs, Karte „Auslieferungskette“.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          # FESTE FASSUNGEN MIT HASHES. Bis dahin
-          # `pip -q install cffi cryptography` und `npm install playwright@…`
-          # — die Fassung des Tages, in einem Job mit Staging-Passwort,
-          # `STAGING_TOTP` und `JOBS_TOKEN`. Jetzt prüft pip jede Datei gegen
+          # FESTE FASSUNGEN MIT HASHES. Dabei prüft pip jede Datei gegen
           # ihren SHA-256 und npm gegen die Integritätswerte der Sperrdatei.
           # `--ignore-installed`: Bringt das Abbild eine Fassung per apt mit,
           # kann pip sie nicht deinstallieren (kein RECORD) und bräche ab; so
           # liegt die gepinnte daneben und gewinnt. `--only-binary :all:`:
-          # Ohne Rad baute pip aus dem Quellstand, und
-          # dessen Build-Abhängigkeiten prüft `--require-hashes` nicht.
+          # Ohne Rad baute pip aus dem Quellstand, und dessen
+          # Build-Abhängigkeiten prüft `--require-hashes` nicht.
           pip -q install --require-hashes --only-binary :all: --ignore-installed -r tools/kette/stufe2-anforderungen.txt
           # DIE FASSUNG STEHT EINMAL, in `tools/sandbox/aufbauen.sh`:
           # Stufe 2 muss dieselben Engines messen wie der Prüfstand. Die
@@ -250,8 +246,7 @@ jobs:
           export PLAYWRIGHT_MODUL="$PWD/tools/kette/stufe2-npm/node_modules/playwright/index.mjs"
           [ -f "$PLAYWRIGHT_MODUL" ] \
             || { echo "::error::Playwright-Modul fehlt unter $PLAYWRIGHT_MODUL"; exit 1; }
-          # DREI ENGINES. Bis zum 19.10.2026 holte
-          # dieser Schritt nur Chromium.
+          # DREI ENGINES.
           #
           # Engines samt Systembibliotheken über `--with-deps`. Vom
           # 20.10.2026 an stand hier kurz eine Namensersetzung für Ubuntu
@@ -286,7 +281,7 @@ jobs:
         # `PLAYWRIGHT_MODUL` überlebt keinen Schritt und wird neu gesetzt.
         run: |
           if [ -z "${STAGING_URL:-}" ] || [ -z "${STAGING_KONTO:-}" ] || [ -z "${STAGING_PASS:-}" ] || [ -z "${STAGING_TOTP:-}" ]; then
-            echo "::error::Prüfkonto, Passwort oder STAGING_TOTP fehlt — die Rückwegprobe kann nicht messen, und ÜBERSPRINGEN IST ROT (E-KH-12)."
+            echo "::error::Prüfkonto, Passwort oder STAGING_TOTP fehlt — die Rückwegprobe kann nicht messen, und ÜBERSPRINGEN IST ROT."
             echo '**Rückwegprobe: NICHT GEMESSEN** — der Lauf ist deshalb rot.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
@@ -336,9 +331,9 @@ jobs:
     # auf Staging still die Rückfallstände echter Auslieferungen.
     if: ${{ startsWith(github.ref, 'refs/tags/web-v') && !inputs.probelauf }}
     runs-on: ubuntu-26.04
-    # Gemessen unter 10 s (25.10. und 01.11.2026); das Limit liegt über der
-    # Grenze des Backup-Tors (rund 107 Minuten), wie bei `ausliefern`
-    # (KA-01, F-KA-44).
+    # Gemessen unter 10 s (25.10. und 01.11.2026); das Limit liegt
+    # über der Grenze des Backup-Tors (rund 107 Minuten), wie bei
+    # `ausliefern`.
     timeout-minutes: 120
     environment: staging
     steps:
@@ -369,10 +364,10 @@ jobs:
         run: |
           set -euo pipefail
           # Eigene Zuweisung, damit `set -e` den Rückgabewert von `tor.py`
-          # trägt; sonst stünde „unbekannt“ grün neben dem Tag.
-          # Ohne Zufallsteil (KA-01, F-KA-25): Der Zeitstempel nennt den Stand
-          # eindeutig, der Zufallsteil ist die zweite Schranke des Ordners —
-          # und die Zusammenfassung liest jeder.
+          # trägt; sonst stünde „unbekannt“ grün neben dem Tag. Ohne
+          # Zufallsteil: Der Zeitstempel nennt den Stand eindeutig, der
+          # Zufallsteil ist die zweite Schranke des Ordners — und die
+          # Zusammenfassung liest jeder.
           datei=$(python3 tools/kette/tor.py zustand --basis "$STAGING_URL" \
                     --frage komplett)
           tag="${GITHUB_REF_NAME}"
@@ -388,7 +383,7 @@ jobs:
             echo 'Diesen Stand braucht man, um **Staging auf den Stand des Tags'
             echo 'zurückzusetzen** — der Hinweg eines Hotfixes. Eingespielt wird er'
             echo 'von einer angemeldeten Administratorin über `wiederherstellen.php`;'
-            echo 'die Kette setzt nichts aus der Ferne zurück (E-KH-16). Die'
+            echo 'die Kette setzt nichts aus der Ferne zurück. Die'
             echo 'Schrittfolge steht im Runbook in `docs/Technik.md`.'
             echo
             echo '**Er wird verdrängt.** Staging bewahrt nur eine begrenzte Zahl'
@@ -404,8 +399,8 @@ jobs:
     # in diese Bedingung, sonst zeigt der Zeiger auf nie Ausgeliefertes.
     if: needs.produktion.result == 'success' && !inputs.probelauf
     runs-on: ubuntu-26.04
-    # Gemessen rund 10 s (25.10. und 01.11.2026): auschecken und ein Push
-    # (KA-01, F-KA-44).
+    # Gemessen rund 10 s (25.10. und 01.11.2026): auschecken und ein
+    # Push.
     timeout-minutes: 10
     # Nur dieser Job schreibt ins Repositorium; deshalb keine Fremd-Aktion außer
     # `checkout`, und `produktion` mit den FTPS-Geheimnissen bleibt bei `read`.
@@ -447,12 +442,12 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
   # ---------------------------------------------------------------------------
   app-tor:
-    # DAS TOR DER APP-TAGS. Früher bauten
-    # `android-v*` und `uhr-v*` jeden Commit, der Tag = Fassung trug und die
-    # Freigabe bekam — auch einen nie geprüften. Jetzt wie beim Web: grüner
-    # Job `Stufe 1` auf demselben Baum, und bei einem Tag liegt der Commit auf
-    # `main`. Kein Geheimnis, keine Umgebung: Das Tor braucht nur `gh api`.
-    # Heißt nicht `staging…`, sonst zählte das Tor der grünen Läufe ihn mit.
+    # DAS TOR DER APP-TAGS. Ohne ihn bauten `android-v*` und `uhr-v*` jeden
+    # Commit, der Tag = Fassung trägt und die Freigabe bekommt — auch einen
+    # nie geprüften. Deshalb wie beim Web: grüner Job `Stufe 1` auf
+    # demselben Baum, und bei einem Tag liegt der Commit auf `main`. Kein
+    # Geheimnis, keine Umgebung: Das Tor braucht nur `gh api`. Heißt nicht
+    # `staging…`, sonst zählte das Tor der grünen Läufe ihn mit.
     name: App-Tor (Stufe 1, Abstammung)
     if: >-
       startsWith(github.ref, 'refs/tags/android-v')
@@ -489,15 +484,13 @@ jobs:
             --abstammung "$abstammung"
   # ---------------------------------------------------------------------------
   android-bau:
-    # BAUEN OHNE GEHEIMNISSE. Dieser Job hat
-    # KEINE Umgebung und KEIN Geheimnis — mit Absicht. Früher lief
-    # Gradle im selben Schritt wie die vier `APK_*`-Werte und erbte sie;
-    # `System.getenv()` genügte jedem Plugin. Ein eigener Schritt hätte das
-    # nicht geheilt: Ein Hintergrundprozess aus dem Bau lebt auf demselben
-    # Läufer in den nächsten Schritt hinein und liest dessen Umgebung über
-    # `/proc`. Signiert wird deshalb im Job `android`, auf einem frischen
-    # Läufer, ohne Gradle. `appbau.sh android-bauen` baut nicht, sobald ein
-    # `APK_*` in seiner Umgebung steht, und startet Gradle nur mit einer
+    # BAUEN OHNE GEHEIMNISSE. Dieser Job hat KEINE Umgebung und KEIN
+    # Geheimnis — mit Absicht. Ein eigener Schritt hätte das nicht geheilt:
+    # Ein Hintergrundprozess aus dem Bau lebt auf demselben Läufer in den
+    # nächsten Schritt hinein und liest dessen Umgebung über `/proc`.
+    # Signiert wird deshalb im Job `android`, auf einem frischen Läufer,
+    # ohne Gradle. `appbau.sh android-bauen` baut nicht, sobald ein `APK_*`
+    # in seiner Umgebung steht, und startet Gradle nur mit einer
     # Positivliste (`env -i`).
     name: Android-Bau (unsigniert)
     needs: app-tor

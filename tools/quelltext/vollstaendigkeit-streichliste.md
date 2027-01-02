@@ -65,6 +65,8 @@ im selben Paket hier ein, nicht später.
 | `c-fehl` | Breitenklasse der Fehleinsatz-Spalte → `.haken-spalte`. | O3 |
 | `checkcol` | Zentrierung der Hakenspalten → `.haken-spalte`; der Haken selbst ist `edSymbol('haken', 'tabelle-haken')` statt Text-✓. | O3 |
 | `c-dc` | Sammelklasse „Katalogspalte" — ersatzlos: Die Ausrichtung sagt jetzt `haken-spalte` (bzw. nichts für Text), die feldeigene Klasse `c-dc-<spalte>` aus `mission_fields_lib.php` bleibt als Anker des Feldkatalogs bestehen. | O3 |
+| `haken-spalte` | Zentrierung der Hakenspalten in den Einsatztabellen → Plaketten in der Spalte „Merkmale" (`.merkmale`, E-GV-14). | GV-06 |
+| `tabelle-haken` | Haken in den Einsatztabellen → `EdHtml.plakette()` in der Spalte „Merkmale" (E-GV-14). | GV-06 |
 | `pagehead` | Titelzeile der Einsatzansicht (und vormals der Startseite) → Baustein `.titelzeile` mit `.rueckweg`, `.titelzeile-haupt/-text/-unter/-aktionen`. | O4 |
 | `pagehead-text` | Textteil der alten Titelzeile → `.titelzeile-text`. | O4 |
 | `pagehead-actions` | Knopfbereich der alten Titelzeile → `.titelzeile-aktionen` (Primärknopf „Bearbeiten" + Aktionsblatt). | O4 |
@@ -95,7 +97,7 @@ im selben Paket hier ein, nicht später.
 | `stat-label` | Beschriftung der Kachel → `.kennzahl-label`, bei Extremwerten mit `.kennzahl-tag` in derselben Zeile. | O7 |
 | `neutralhinweis` | Eigene Klasse des Hinweises auf neutrale Diensttage → Meldungs-Baustein (`.meldung meldung-warn`) mit Symbol und Knopf „Zuordnung nachtragen". Die Kennung `neutralhinweis` bleibt als `id` — sie ist der Anker des Skripts, nicht eine Gestaltungsangabe. | O7 |
 | `badge-central` | Kennzeichen „systemweit" an Stammdatenzeilen → Plaketten-Baustein (`ui_plakette('systemweit')`). Es war ein eigenes Element mit eigener Regel, obwohl die Plakette seit O2 dasselbe kann. | O8b |
-| `btn-stern` | „★ Standard" an einer Stammdatenzeile → `.knopf.knopf-leise.knopf-leise-orange` mit Sternsymbol, Text „Als Vorbelegung". Der Stern stand als Schriftzeichen im Knopf (E-P3-18: keine Unicode-Zeichen als Symbol). | O8b |
+| `btn-stern` | „★ Standard" an einer Stammdatenzeile → `.knopf.knopf-leise.knopf-leise-hervor` mit Sternsymbol, Text „Als Vorbelegung". Der Stern stand als Schriftzeichen im Knopf (E-P3-18: keine Unicode-Zeichen als Symbol). | O8b |
 | `sternmarke` | Der Stern in der Zeile, der die Vorbelegung anzeigt → `ui_symbol('stern', 'zeile-stern')` in den Plaketten der Zeile. Ebenfalls vorher ein Schriftzeichen. | O8b |
 | `c-stern` | Breitenklasse der Sternspalte in der Stammdatentabelle — ersatzlos: Es gibt keine Tabelle mehr, der Stern steht in der Zeile. | O8b |
 | `paircode` | Zusatzklasse am Kasten des Kopplungscodes → `.codeblock`, der Baustein für Werte, die von einem Bildschirm auf eine Uhr abgetippt werden (Kopplungscode, Geräte-ID, API-Schlüssel). | O8b |

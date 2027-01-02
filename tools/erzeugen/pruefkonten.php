@@ -45,11 +45,11 @@ const STARTWERT = 4711;
 /* ARGUMENTE NACH IHRER GESTALT, NICHT NACH IHRER STELLE.
  *
  * Der Kopf sagt: „Optional als weiteres Argument der Pfad zu server/." Stand
- * die Anzahl fest auf $argv[2], hiess das beim Aufruf
- * `pruefkonten.php anlegen /pfad/zu/server` in Wahrheit „Anzahl = 0" — und
- * die Antwort war „Anzahl zwischen 1 und 5000 angeben", eine Meldung zu einer
- * Zahl, die gar niemand angegeben hatte. Jetzt ist die Anzahl das Argument,
- * das nur aus Ziffern besteht, und der Pfad das mit einem Schraegstrich. */
+ * die Anzahl fest auf $argv[2], hiess das beim Aufruf `pruefkonten.php
+ * anlegen /pfad/zu/server` in Wahrheit „Anzahl = 0" — und die Antwort war
+ * „Anzahl zwischen 1 und 5000 angeben", eine Meldung zu einer Zahl, die gar
+ * niemand angegeben hatte. Deshalb ist die Anzahl das Argument, das nur aus
+ * Ziffern besteht, und der Pfad das mit einem Schraegstrich. */
 $befehl = (string)($argv[1] ?? '');
 $anzahl = 300;
 $serverArg = null;
@@ -91,7 +91,7 @@ function paket_schreiben(string $kennung, string $email, ?string $name, string $
     $datei = str_replace([':'], ['-'], substr($iso, 0, 19)) . 'Z_'
            . bin2hex(random_bytes(4)) . '.json';
     $paket = [
-        'format'      => 'einsatzdoku-adminsicherung',
+        'format'      => EDBAK_PAKET_KENNUNG,
         'version'     => 1,
         'erzeugt'     => $iso,
         'web_version' => defined('WEB_VERSION') ? WEB_VERSION : '0',
@@ -209,7 +209,8 @@ if ($befehl === 'anlegen') {
             $iso = gmdate('Y-m-d\TH:i:s\Z', $jetzt - ($alter + $k * 30) * 86400);
             $eintraege[] = ['datei' => paket_schreiben($kennung, $mail, $name, $iso),
                             'erzeugt' => $iso,
-                            'umfang' => ['einsaetze' => 0, 'diensttage' => 0, 'ruhezeiten' => 0]];
+                            'umfang' => ['einsaetze' => 0, 'diensttage' => 0, 'ruhezeiten' => 0],
+                            'kennung' => EDBAK_PAKET_KENNUNG];
         }
         /* Die Eintraege stehen aufsteigend — edbak_verzeichnis_abgleichen()
          * nimmt das letzte als 'letzte_sicherung'. */

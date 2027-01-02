@@ -110,9 +110,9 @@
     /**
      * Gegenrichtung zu `tag()`: 'TT.MM.JJJJ' (auch 'T.M.JJJJ') oder
      * 'JJJJ-MM-TT' als 'JJJJ-MM-TT', sonst ''. Ein Tag, den es nicht gibt
-     * (31.02.), ist keiner. Das Datumsfeld (Konzept OF, OF-03, E-OF-44)
-     * zeigt die deutsche Form; wer seinen Wert liest, liest ihn hierueber --
-     * auf dem Server `datum_de_lesen()` in `eingabe_lib.php`.
+     * (31.02.), ist keiner. Das Datumsfeld zeigt die deutsche Form; wer
+     * seinen Wert liest, liest ihn hierueber -- auf dem Server
+     * `datum_de_lesen()` in `eingabe_lib.php`.
      */
     datumLesen: function (text) {
       const t = String(text == null ? '' : text).trim();
@@ -160,10 +160,10 @@
      *     weil die Tabelle der Ort ist, an dem Dauern spaltenweise
      *     verglichen werden.
      *
-     * (2) '60min' GIBT ES NICHT MEHR. `fmtDur` rechnete Stunden und
-     *     Minuten GETRENNT -- floor(s/3600) und round((s%3600)/60) -- und
-     *     erzeugte damit bei 3599 s ein '60min' und bei 7199 s ein
-     *     '1h 60min'. Gemessen: 720 von 86 400 Sekundenwerten (0,83 %).
+     * (2) '60min' GIBT ES NICHT. `fmtDur` rechnete Stunden und Minuten
+     *     GETRENNT -- floor(s/3600) und round((s%3600)/60) -- und
+     *     erzeugte damit bei 3599 s ein '60min' und bei 7199 s ein '1h
+     *     60min'. Gemessen: 720 von 86 400 Sekundenwerten (0,83 %).
      *     Hier wird zuerst auf ganze Minuten gerundet und dann geteilt;
      *     3599 s ergibt '1h 00min'.
      *

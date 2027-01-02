@@ -75,12 +75,12 @@ class NAdokuApp : Application() {
     }
 
     /**
-     * Der Geräteschlüssel des Handys (seit KA-06c; seit KA-06f im Android
-     * Keystore, E-KA-71): Das Paar entsteht dort, ist nicht exportierbar und
-     * rechnet dort. In der Datei daneben steht nur die Verwaltung der
-     * Kopplung — welcher Eintrag gilt, und `N_g` des laufenden Versuchs —,
-     * unter demselben Keystore-Schlüssel wie der Tresor. Was das schützt
-     * und was nicht: Kopf von `DateiGeraeteschluessel`.
+     * Der Geräteschlüssel des Handys liegt im Android Keystore: Das
+     * Paar entsteht dort, ist nicht exportierbar und rechnet dort. In
+     * der Datei daneben steht nur die Verwaltung der Kopplung — welcher
+     * Eintrag gilt, und `N_g` des laufenden Versuchs —, unter demselben
+     * Keystore-Schlüssel wie der Tresor. Was das schützt und was nicht:
+     * Kopf von `DateiGeraeteschluessel`.
      */
     val geraeteschluessel: org.genem.nadoku.handy.tresor.Geraeteschluessel by lazy {
         org.genem.nadoku.handy.tresor.DateiGeraeteschluessel(
@@ -92,20 +92,20 @@ class NAdokuApp : Application() {
 
     /**
      * Kann dieses Handy seine Herkunft belegen — für die zweite Zeile der
-     * Sync-Karte (seit KA-15, E-KA-80). Dieselbe Rechnung, nach der der
-     * Sender anhält ([org.genem.nadoku.handy.tresor.Herkunft]); nicht
-     * abgelegt, sondern je Frage neu gerechnet. Kostet eine Entschlüsselung
-     * des Tresors und einen Griff in den Keystore — also nach einem
-     * Sendelauf oder einer Kopplung fragen, nicht im Sekundentakt.
+     * Sync-Karte. Dieselbe Rechnung, nach der der Sender anhält
+     * ([org.genem.nadoku.handy.tresor.Herkunft]); nicht abgelegt, sondern
+     * je Frage neu gerechnet. Kostet eine Entschlüsselung des Tresors und
+     * einen Griff in den Keystore — also nach einem Sendelauf oder einer
+     * Kopplung fragen, nicht im Sekundentakt.
      */
     fun herkunftsstand(): org.genem.nadoku.handy.tresor.Herkunftsstand =
         org.genem.nadoku.handy.tresor.Herkunft.stand(tresor.lesen(), geraeteschluessel)
 
     /**
-     * Der Zähler `z` der Einsatzhülle — EINER für das Gerät, überdauert das
-     * Trennen. Er gehört dem [puffer]: Vergeben wird, wenn sich der Inhalt
-     * eines Einsatzes ändert, und abgelegt mit dem Paket (E-KA-69, seit
-     * KA-06f; bis dahin beim Sender, je Anfrage ein neuer, E-KA-64).
+     * Der Zähler `z` der Einsatzhülle — EINER für das Gerät, überdauert
+     * das Trennen. Er gehört dem [puffer]: Vergeben wird, wenn sich der
+     * Inhalt eines Einsatzes ändert, und abgelegt mit dem Paket und
+     * nicht beim Sender je Anfrage.
      */
     val huellenzaehler: org.genem.nadoku.handy.senden.Huellenzaehler by lazy {
         org.genem.nadoku.handy.senden.Huellenzaehler(
@@ -252,15 +252,15 @@ class NAdokuApp : Application() {
      */
     override fun onCreate() {
         super.onCreate()
-        /* DIE ALTE ABLAGE DES GERÄTESCHLÜSSELS LÖSCHEN (KA-06f, E-KA-72):
-         * `geraet.bin` trug bis 0.24.x den privaten Teil. Bei JEDEM Start und
-         * nicht erst, wenn jemand den Geräteschlüssel braucht — ein Handy,
-         * das nie wieder koppelt, behielte sie sonst. Ohne Datei geschieht
-         * nichts. */
+        /* DIE ALTE ABLAGE DES GERÄTESCHLÜSSELS LÖSCHEN: `geraet.bin` trug
+         * bis 0.24.x den privaten Teil. Bei JEDEM Start und nicht erst,
+         * wenn jemand den Geräteschlüssel braucht — ein Handy, das nie
+         * wieder koppelt, behielte sie sonst. Ohne Datei geschieht nichts.
+         * */
         runCatching { org.genem.nadoku.handy.tresor.AlteGeraeteablage.raeumen(filesDir) }
         try {
-            /* DIE FRIST NACH EINER ABMELDUNG AUCH OHNE SENDELAUF (Nr. 471):
-             * Ein abgemeldetes Handy sendet womöglich nie wieder, geöffnet
+            /* DIE FRIST NACH EINER ABMELDUNG AUCH OHNE SENDELAUF: Ein
+             * abgemeldetes Handy sendet womöglich nie wieder, geöffnet
              * wird es trotzdem. */
             org.genem.nadoku.handy.kopplung.Abmeldefrist.raeumen(bindung, puffer, Instant.now())
 

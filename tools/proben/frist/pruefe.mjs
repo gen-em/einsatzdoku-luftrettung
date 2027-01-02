@@ -50,7 +50,7 @@ await browser.close();
 srv.kill();
 if (e.fehler) { console.log('Fristprobe gescheitert: ' + e.fehler); process.exit(1); }
 
-console.log(`Fristprobe — Inhaltsschlüssel in der Ablage (R44, R17-25)\n`);
+console.log(`Fristprobe — Inhaltsschlüssel in der Ablage\n`);
 console.log(`Schicht: ${e.schichtMin / 60} Stunden, alle ${e.bedienungMin} Minuten eine Seite — `
   + `${e.schicht.aufrufe} Aufrufe, Schlüssel verloren: ${e.schicht.verloren}`);
 console.log(`Leerlauf über ${e.fristMin} Minuten: Schlüssel ${e.leerlauf.schluessel ? 'NOCH DA' : 'fort'}, `

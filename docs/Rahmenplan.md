@@ -1,15 +1,15 @@
 # Rahmenplan — Programm „Gen-EM NAdoku" bis v1.0
 
-**Fassung 255 (01.01.2027)** · Steuerung: Reihenfolge, Status, programmweite
+**Fassung 258 (01.01.2027)** · Steuerung: Reihenfolge, Status, programmweite
 Entscheidungen. Verlauf: `Rahmenplan-Verlauf.md`. Fassungen 1–15:
 `Rahmenplan-Archiv.md`; Fassungen 16–124: `Rahmenplan-Archiv-2.md`.
 
-**Stand `origin/main`** (Commit `f35c39f`, PR #200, gemessen 01.01.2027): Web 27.0.1 ·
+**Stand `origin/main`** (Commit `7aed710`, PR #201, gemessen 01.01.2027): Web 27.0.1 ·
 Uhr 6.0.2 · Android 0.27.1; Tags `web-v27.0.1`, `android-v0.27.1` (20.11.2026), `uhr-v6.0.2` (21.11.2026).
-**Läuft:** 13 — Konzept GV freigegeben, Umsetzung noch nicht begonnen. 28 — offen nur der Garmin-Teil KG (Gerätetests).
-**Als Nächstes:** GV-01 (13), danach 14 mit Konzept MB.
-**Offene PRs:** keine.
-**Fällig bei der Betreiberin:** 46 Posten (Abschnitt 6.1). **`update.php`:** auf Staging nichts offen (Betreiberin, 12.11.2026, nach KA-06b-2); auf Produktiv seit dem Tag `web-v24.11.0` fällig, falls noch nicht aufgerufen (Migration `2026_11_07_darstellung`).
+**Läuft:** 13 — Konzept GV gebaut, Pull Request offen; danach Staging und der Produktiv-Tag (GV-M2). 28 — offen nur der Garmin-Teil KG (Gerätetests).
+**Als Nächstes:** nach 13 folgt 14 mit Konzept MB.
+**Offene PRs:** der zu 13.
+**Fällig bei der Betreiberin:** 47 Posten (Abschnitt 6.1). **`update.php`:** auf Staging nichts offen (Betreiberin, 12.11.2026, nach KA-06b-2); auf Produktiv seit dem Tag `web-v24.11.0` fällig, falls noch nicht aufgerufen (Migration `2026_11_07_darstellung`).
 
 Kennungen sind Namen, keine Reihenfolge.
 
@@ -119,7 +119,7 @@ weil das Altbestand-Werkzeug ein einziges Konto voraussetzte.
 |---|---|---|---|---|---|
 | 6 | **S4 — Rest, Teil C** | Play Console nach R65: interner Test-Track für Handy und Uhr unter einem Eintrag, Versionscode-Versatz, Signaturweg; Android 1.0.0 (E-R45-7). Die Vorbereitung ohne D-U-N-S und Schlüssel ist gebaut (Android 0.13.0), die Gerätetests sind erfolgt (24.09.2026) | D-U-N-S, Organisationskonto und Play App Signing — erledigt 26.09.2026 (SD-M1); offen in 6.2: Wear-OS-Uhr, Demo-Video, Datensicherheitsformular | `docs/konzepte/Konzept-S4-Handy-Uhr-Client.md` 13; `Vorbereitung-Play-Console.md` | offen — Teile A bis C gemergt 04.09.2026 (PR #33, Abschnitt 8); Android 1.0.0 und der interne Test-Track können beginnen |
 | 11 | **Planung v1.0** | Festlegungen vor dem Schnitt (R65 bis R73, entschieden 03.09.2026); Ergebnis sind die Konzepte der Phasen P6 bis P8 mit je eigenem Paketschnitt (P6 nach der Freigaberunde des Reviews) | keine | `docs/konzepte/Konzept-Planung-v1.0.md` | gemergt 03.09.2026 — Festlegungen entschieden (R65–R73); offen nur die Paketschnitte, je mit dem Konzept zu 12b, 13 und 14 |
-| 13 | **P7 — Gesicht v1.0** | Namen und Kennungen auf „nadoku“, Demo-Passwort (R25); Vertrag 1.0 (R12, Nr. 23); Plaketten, Kontenliste, Einsatztabellen (Nr. 342, 594); Manifest (R70); Kommentare (Nr. 409); Doku-Neufassung mit Betreiberhandbuch (R16, R72) | 26 | `docs/konzepte/Konzept-GV-Gesicht-v1.0.md` | Konzept freigegeben 01.01.2027, 15 Pakete; Umsetzung offen. Endet mit dem Produktiv-Tag (GV-M2) |
+| 13 | **P7 — Gesicht v1.0** | Namen und Kennungen auf „nadoku“, Demo-Passwort (R25); Vertrag 1.0 (R12, Nr. 23); Plaketten, Kontenliste, Einsatztabellen (Nr. 342, 594); Manifest (R70); Kommentare (Nr. 409); Doku-Neufassung mit Betreiberhandbuch (R16, R72) | 26 | `docs/konzepte/Konzept-GV-Gesicht-v1.0.md` | gebaut 01.01.2027, 15 Pakete, ein Pull Request. Endet mit dem Produktiv-Tag (GV-M2) |
 | 14 | **P8 — Schnitt** | Neuaufsetzen mit Übernahme per edbak (R40 (3), R60, Nr. 324); Migrationsregister neu (R66); Repo-Umzug und Inventur mit Begründung je Weglassung (R68); Kette im neuen Repositorium (R67, R40 (4)); Rechts- und Betreiberunterlagen (R41); Abnahme nach R11; Tags `web-v1.0.0`, `uhr-v…`, `android-v1.0.0` | 13 | eigenes Konzept nach K1 | offen — nach 13; die Inventur (R68) entscheidet die zwölf Werkzeug-Punkte mit `gehört zu: 14` (E-BE-04) |
 | 28 | **KA — Sicherheitspaket** | Alle 43 Befunde des Audits beheben, hoch bis Hinweis (E-KA-04): Kette (FTPS-Zertifikat), Notfallblatt im Browser, Schranken der Verwaltung, Kontobindung der Geräte, Mengen und Fremdbestandteile, Bindung und Herkunft der Chiffretexte (Formatwechsel, E-KA-05), Modell und Texte | keine | Konzept KA und Audit-Bericht gelöscht (`ef2a12ad`); Garmin-Teil `docs/konzepte/Konzept-KG-Garmin-Sicherheit.md` | Umsetzung — KA abgeschlossen (KA-01 bis KA-07, Abschnitt 8); offen nur KG, die Gerätetests der Betreiberin. Von KA-M2 bleibt die SHA-Pflicht |
 | — | **Betriebsübergang** | Öffnung in Wellen über die Betriebsarten (R41); Produktionsfreigabe in den Stores mit Welle 1 (R65; nach MDR-Abgrenzung und Rechtsunterlagen); mit Welle 1 entfällt die Seitenladung (`apk.php`, Handbuch 10.1); Garmin-Uhr über den Connect-IQ-Store; halbjährliche Probe-Wiederherstellung | v1.0 | — | offen — beginnt mit v1.0 (nach den Schritten 13 und 14); Wellen nach R41 |
@@ -156,7 +156,7 @@ genannten Lücken).
 
 Eine Zeile je Posten, in drei Gruppen; Bedienweg und Erwartung stehen in
 `docs/konzepte/Pruefliste.md` (nach Bereich, seit PU-08, E-PU-09) oder im
-Runbook (`docs/Technik.md` 13), der Werdegang in
+Betreiberhandbuch (`docs/Betreiberhandbuch.md`), der Werdegang in
 `Rahmenplan-Archiv-2.md` 6. Erledigt heißt gelöscht, mit Verlaufszeile. **Durchgesehen von der
 Betreiberin am 26.09.2026** (SD-M1, E-SD-34): 27 Zeilen als erledigt
 gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
@@ -165,13 +165,14 @@ gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
 
 | Was | Wofür | seit | Bedienweg |
 |---|---|---|---|
+| **Prüfliste GV:** elf Punkte ab dem Merge — Name und Testmail, Backups alter Kennung, Kontenliste, Startbildschirm an S24 und iPhone, beide Handbücher | 13 | 01.01.2027 | `Pruefdokument-GV-Gesicht-v1.0.md` 3 |
 | **KA-M2, Rest — seit KA-01 fällig:** die SHA-Pflicht für Aktionen einschalten (das geprüfte FTPS-Zertifikat ist auf Staging, Lauf 191, und Produktiv, Lauf 193, belegt) | 28 (KA) | 10.11.2026 | `Pruefliste.md` 1, P-KA-02; Konzept KA 6 |
 | **Prüfkonto der Kette auf Staging zurücksetzen** — Verwaltung → das Konto aus `STAGING_KONTO` → Passwort-Link, im Browser neu setzen (wie `STAGING_PASS`); danach den Lauf auf `main` neu starten. Bis dahin ist Stufe 2 rot (Lauf 229) | 28 (KA) | 19.11.2026 | `Pruefliste.md` 1, P-KA-25 |
 | **KA-07:** P-KA-25 (Zählabfrage, Staging vor dem Merge, Produktiv vor dem Tag `web-v27.0.0`), -26 und -27 (Lesen, Sichern, Konto-Backups ab Web 27; nach dem Tag „Alle sichern“), -28 (Apps am Gerät) | 28 (KA) | 19.11.2026 | `Pruefliste.md` 1, 6, 10 |
 | **P-KA-05 — vor dem Tag von KA-03:** auf Produktiv jedes SFTP-Backup-Ziel mit gespeichertem Hostschlüssel (sonst „Verbindung prüfen"), denn ab Web 24.12.0 sendet der Job ohne Abdruck nicht | 28 (KA) | 10.11.2026 | `Pruefliste.md` 6, P-KA-05 |
 | **P-PK-37:** `STAGING_PASS` einmal falsch, einmal leer setzen — Stufe 2 rot mit Grund im ersten Messschritt; P-PK-18 (zwei Merges in einer Minute) bei Gelegenheit. P-PK-19, -21, -38 und PK-M2 sind seit Lauf 101 erledigt | PK | 29.09.2026 | `Pruefliste.md` 1, 5s |
 | **Prüfliste PK ohne Merge:** Z12 — „Schema gegen MySQL 8.4.0" und „Schema gegen MariaDB 10.6" als Pflichtprüfung (P-PK-36) | PK | 23.09.2026 | `Pruefliste.md` 1 |
-| **Health-Endpunkt auf Staging** — Token unter Betrieb → Hintergrundjobs, Karte „Monitoring“ (seit Web 23.5.0), als Kopfzeile; Produktiv überwacht Uptime Kuma seit dem 02.11.2026 | 10c AP6 | 20.09.2026 | Runbook „Health-Endpunkt einrichten"; P-P5c-29 bis -31 |
+| **Health-Endpunkt auf Staging** — Token unter Betrieb → Hintergrundjobs, Karte „Monitoring“ (seit Web 23.5.0), als Kopfzeile; Produktiv überwacht Uptime Kuma seit dem 02.11.2026 | 10c AP6 | 20.09.2026 | Betreiberhandbuch „Monitoring"; P-P5c-29 bis -31 |
 | **Vorhandene Komplett-Backups auf Produktiv öffnen** (`gzip -t`) — ein Stand, der sich nicht öffnen lässt, ist kein Rückfallstand (Nr. 328). War vor dem Merge fällig; der Merge ist gelaufen, der Punkt steht aus | 10c AP11 | 25.09.2026 | P-P5c-45 |
 | **Prüfliste P5c/AP1:** Produktiv blau nach dem Tag, Ankündigung am Handy | 10c AP1 | 23.09.2026 | P-P5c-01 bis -04 |
 | **Prüfliste P5c/AP2:** die Archivseite am Handy; Archive und Versand auf Staging geprüft (Nr. 453) | 10c AP2 | 24.09.2026 | P-P5c-05, -08 |
@@ -182,7 +183,7 @@ gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
 | **Prüfliste P5c/AP8:** `update.php` auf Staging mit der zerstörenden Migration, ein Diensttag mit „Anderem Rettungsmittel" in Luft und Boden, Sicherungsziele ohne FTP-Plakette; auf Produktiv nach dem Tag dasselbe | 10c AP8 | 25.09.2026 | P-P5c-35 bis -38 |
 | **Prüfliste P5c/AP9:** die eigene Datenschutzerklärung nachziehen (P-P5c-40, sofort), Rechtstexte mit Vorschau in Firefox und am Handy, beide Blätter auf Papier, Wartungsmodus nach einem echten Deploy | 10c AP9 | 25.09.2026 | P-P5c-39 bis -44 |
 | **Prüfliste AR:** Gerätetests P-AR-03/-04 (Android 17), -06, -07, -10 (Handy), -11 bis -14 (Wear-OS-Uhr), -01 (Bau ohne Spiegel); -15 erledigt mit BR6-01 (04.11.2026) | AR | 26.09.2026 | `Pruefliste.md` |
-| **Prüfliste BV:** P-BV-04 (Wertekasten Hintergrundjobs gegen `Technik.md` 4.7), P-BV-07 (die zwei Rechtstexte: Höhe, Notizen, Abfahrtort), P-BV-09 (Textbaustein 11.5a neu übernehmen, nach P-P5c-40) | BV | 26.09.2026 | `Pruefliste.md` |
+| **Prüfliste BV:** P-BV-04 (Wertekasten Hintergrundjobs gegen `Technik.md` 10.2), P-BV-07 (die zwei Rechtstexte: Höhe, Notizen, Abfahrtort), P-BV-09 (Textbaustein 11.5a neu übernehmen, nach P-P5c-40) | BV | 26.09.2026 | `Pruefliste.md` |
 | **Prüfliste BR:** P-BR-05 und -06 (Anlass-Zeilen und Nr. 304–313 lesen); freiwillig -03. P-BR-08 bestanden mit `web-v23.8.2` (05.11.2026) | BR | 24.09.2026 | `Pruefliste.md` |
 | **Zwei tote Zweige löschen:** `claude/nice-lovelace-snlo8m` und `claude/pk05-tor-umbauen` — nichts Ungemergtes (F-R4-04); auf GitHub unter Branches | 17 (Q-R4-01, E-R4-15) | 26.09.2026 | `Pruefliste.md`, P-R4-06 |
 | **Prüfliste R4:** P-R4-16 (Produktiv), -19, -21 und -23 (Handy), -22, je nach dem Deploy ihrer Fassung — Formular und Leseansicht, Konten, Demo-Reset, Handy, Verwerfen in der App, Statistik, Backlog auf GitHub | 17 | 28.09.2026 | `Pruefliste.md` 4 |
@@ -194,7 +195,6 @@ gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
 | **Prüfliste DM:** P-DM-03 (Registrierung in Safari: Knopf sofort frei), -06 (dasselbe auf Produktiv nach dem Tag `web-v23.0.1`, nur bei offener Registrierung) | 19 | 20.10.2026 | `Pruefliste.md` 3 |
 | **Prüfliste R17:** P-R17-38 (lesen); -11, -27 (Geräte); -34 (Rest Nr. 430); -26 ging in P-GR-02 auf; freiwillig -24, -31, -32. Der Rest ist erledigt (02.11.2026) | 12, 12b | 11.10.2026 | `Pruefliste.md` |
 | **Antwort des Hosters auswerten** (gestellt 28.10.2026): Haltedauer der Zugriffslogs (F-R17-22, -57; in die Betriebsakte) und ob er GitHub-Läufer zeitweise sperrt (F-R17-74) | 12b (R17-19, Übergabe) | 21.10.2026 | `Review-R17.md` 2.3 und 2.3a (gelöscht, `630756f0`) |
-| **Plattformvergleich Staging vervollständigen:** die Herkunft des Zertifikats aus dem Panel des Hosters (die vier Zahlen trug die Arbeitsumgebung am 02.11.2026 ein) | Kette II | 21.09.2026 | `Technik.md` 12.5; Prüfpunkt 2c |
 | **Server-Anteil anlegen** — Betrieb → Servereinstellungen, Karte „Schlüssel des Servers"; ohne den Griff tut S10 nichts, die Statuszeile steht rot | S10 | 14.09.2026 | Archiv-2 6; Runbook |
 | **Schlüsselblatt drucken** — zwei Ausdrucke, zwei Orte (Betriebsakte, Passwortmanager); Ablageort in der Betriebsakte vermerken | S10 | 14.09.2026 | Archiv-2 6 |
 | **Einmal anmelden und auf Status nachsehen** — die Zeile „Server-Anteil" zählt die stille Umstellung je Konto mit | S10 | 14.09.2026 | Archiv-2 6 |
@@ -220,7 +220,7 @@ gestrichen, 6a abgehakt; was steht, ist bestätigt offen.
 | **Demo-Video des Vordergrunddienstes auf echtem Gerät** für die Standort-Deklaration — falls der interne Track sie verlangt (beim Einrichten prüfen) | 6 Teil C | 03.09.2026 | `Vorbereitung-Play-Console.md` |
 | **Datensicherheitsformular der Play Console** — setzt die Datenschutzerklärung voraus (6.3) | 6 Teil C | 03.09.2026 | `Vorbereitung-Play-Console.md` |
 | **Wear-OS-Uhr für den Gerätetest**, die Wear-OS-Prüfrunde und den Installationstest aus dem Track | 6 Teil C; Prüfliste AR | 31.08.2026 | `Pruefliste.md` |
-| **Impressums- und Datenschutztext der Installation** über den Editor eintragen (R32); für das Datensicherheitsformular der Play Console schon vor dem ersten Track-Release | vor 13 | 30.08.2026 | Handbuch 11.5 |
+| **Impressums- und Datenschutztext der Installation** über den Editor eintragen (R32); für das Datensicherheitsformular der Play Console schon vor dem ersten Track-Release | vor 13 | 30.08.2026 | Betreiberhandbuch „Rechtstexte" |
 | **Produktiv-Tag nach 13 mit Backup-Folge** (GV-M2): eigenes Backup vor dem Tag, neues direkt danach, „Alle sichern“, Demo zurücksetzen, Einspielprobe. Alte Backups sind ab dem Tag nicht mehr lesbar | vor 14 | 01.01.2027 | Konzept GV 5 |
 | **GitHub: `gen-em/nadoku` anlegen** (öffentlich, AGPL-3.0), Umgebungen `staging` und `produktion` mit Pflichtfreigabe, Zweigschutz; dieses Repositorium nach der Frist aus Konzept MB (Q-MB-09) privat schalten | mit dem Umzug in 14 (R68) | 03.09.2026 | Fahrplan, Schritt 14 |
 
@@ -283,13 +283,13 @@ werden hier kompakt angehängt; **der Statussatz wird ersetzt, nicht ergänzt**
 | R2 | Phasenfolge P0 → … → P6 mit Zwischenpaketen | überholt durch Abschnitt 3 | Archiv 3 |
 | R3 | Luftbegriffe nur ersetzen, wo sie Allgemeines meinen; Luftfahrt-Fachfelder bleiben | gilt; Wortliste in Konzept P2, 5; Prüfmittel R28 | Archiv 3 |
 | R4 | Referenzdatensatz wird generiert und über reguläre Wege eingespielt | erledigt (P1); seit Schritt 24 22 Diensttage und 111 Einsätze in Quelldaten und Bestand | Archiv 3 |
-| R5 | Gespeicherte Namen bleiben; Ausnahme: Datei- und Formatkennungen werden in 13 ohne Übergang „nadoku“ | geändert 31.12.2026 (Betreiberin), E-GV-02 | `konzepte/Konzept-GV-Gesicht-v1.0.md` |
+| R5 | Gespeicherte Namen bleiben; Ausnahme: Datei- und Formatkennungen werden in 13 ohne Übergang „nadoku“ | umgesetzt mit 13 (Web 28.0.0); geändert 31.12.2026 (Betreiberin), E-GV-02 | `konzepte/Konzept-GV-Gesicht-v1.0.md` |
 | R6 | Backlog-Zuordnung (alt) | überholt durch die Kopfzeilen im Backlog (Abschnitt 5) | Archiv 3 |
 | R7 | Ordnerumbau vor P3 | gegenstandslos (E-A6-12) | Archiv 3 |
 | R8 | Gründerfarben präsenter | erledigt in P3 (`Design.md`) | Archiv 3 |
 | R9 | Registrierung in drei Betriebsarten plus Sicherheitspaket | erledigt in 10b (E-P5b-01, -13, -14): Vorgabe „nur auf Einladung", Einstellung seit Web 20.16.5, `registrieren.php` seit 20.22.0; Wellen (R41) fahren darüber | Archiv 3 |
 | R10 | Rollen- und Sichtbarkeitsmodell, auch was der Admin nicht kann | erledigt in P5 (R38, R75; Support-Rolle und Tor je Handlung mit 10c AP4) | Archiv 3 |
-| R11 | Kein Migrationspfad; v1.0 übernimmt genau einmal das eigene Backup aus der letzten Fassung vor 1.0 | gilt; Abnahme in P8 (R71); Nr. 324, Bedingungen in Konzept GV 5 | Archiv 3 |
+| R11 | Kein Migrationspfad; v1.0 übernimmt genau einmal das eigene Backup aus der letzten Fassung vor 1.0 | gilt; Abnahme in P8 (R71); Nr. 324, Bedingungen in Konzept GV 5 und 9b | Archiv 3 |
 | R12 | Weitere Clients: Basisfähigkeit, Vertragsreview in P7 (R71) | gilt; Payloads und Texte erledigt; Vertragsabschnitt 1a seit S5 nach E-R49-7 | Archiv 3 |
 | R13 | Versionshistorische Kommentare am v1.0-Schnitt ersetzen | gilt, P6 — Kommentardurchgang des R17-Reviews (R69) | Archiv 3 |
 | R14 | Konzepte mit Fable, mechanische Pflege ohne | gilt | Archiv 3 |
@@ -348,9 +348,9 @@ werden hier kompakt angehängt; **der Statussatz wird ersetzt, nicht ergänzt**
 | R67 | Auslieferungskette: `main` → Staging, Tag → Produktion nach Pflichtfreigabe und Backup-Tor; Prüftor in Stufen; Rollback = voriger Tag | gilt; gebaut P5a, gehärtet Kette II (M1 21.09.2026), Prüfkette PK: Stufe 1 liest den Prüfbericht, Apps über `android-v`/`uhr-v` (E-PK-53) | `Konzept-Planung-v1.0.md`, E-PV-3; Konzepte Kette II und PK (Abschnitt 8) |
 | R68 | Ein Repositorium, frisch, öffentlich: `gen-em/nadoku` (AGPL-3.0) ohne Historie; Altrepositorium wird nach einer Frist privat | gilt; Umzug in P8 mit dem Neuaufsetzen; Altrepositorium privat statt archiviert seit 30.12.2026 (R93) | `Konzept-Planung-v1.0.md`, E-PV-4 |
 | R69 | R17-Review liest alles in zwölf Stücken mit Fable; Stück 1 Bedrohungsmodell; Funde in `Review-R17.md`, kritisch → Sofortpaket | umgesetzt; Stück 1 als Schritt 12 vor S11, Stücke 2 bis 12 als Schritt 12b danach (R86), abgeschlossen 01.11.2026; das Konzept ist gelöscht (`630756f0`) | `Konzept-Planung-v1.0.md`, E-PV-5 |
-| R70 | Web-App-Manifest allein, kein Service Worker, mit 13; fertige Symbole, Name „NAdoku Web“; Nachweis am S24 und am iPhone | gilt; P7; Symbol geändert 31.12.2026, E-GV-05, -12, -13 | `konzepte/Konzept-GV-Gesicht-v1.0.md` |
+| R70 | Web-App-Manifest allein, kein Service Worker, mit 13; fertige Symbole, Name „NAdoku Web“; Nachweis am S24 und am iPhone | umgesetzt mit 13 (Web 28.3.0), Nachweis am Gerät offen; E-GV-05, -12, -13 | `konzepte/Konzept-GV-Gesicht-v1.0.md` |
 | R71 | Drei Phasen vor v1.0: P6 Review, P7 Gesicht, P8 Schnitt — nacheinander, je ein Konzept | gilt; P6 in zwei Hälften um S11 (R86): Schritte 12, 12a, 12b, dann 13 und 14 | `Konzept-Planung-v1.0.md`, E-PV-7 |
-| R72 | Doku-Neufassung: vier Dokumente nach Zielgruppe plus Vertrag, rund ein Drittel; Handbuch bleibt als `hilfe.php` in der Anwendung | gilt; Umsetzung P7; geändert 01.01.2027, E-GV-03, -07, -09 | `konzepte/Konzept-GV-Gesicht-v1.0.md` |
+| R72 | Doku-Neufassung: vier Dokumente nach Zielgruppe plus Vertrag, rund ein Drittel; Handbuch bleibt als `hilfe.php` in der Anwendung | umgesetzt mit 13; geändert 01.01.2027, E-GV-03, -07, -09 | `konzepte/Konzept-GV-Gesicht-v1.0.md` |
 | R73 | Problemsammlung als S9 (Schritt 8), Konzept mit Fable | erledigt (S9, Web 15.7.0 bis 19.1.1) | `Konzept-Planung-v1.0.md`, E-PV-9 |
 | R74 | Ordnungsprinzip: jede Funktion hat genau einen Ort (wer, woran, wie oft); Ausnahmen eine Ebene tiefer; wer baut, benennt den Ort (K1) | gilt, dauerhaft; (5) seit 23.09.2026: je Karte höchstens ein Satz, Erklärtext im Handbuch (E-P5c-06, -49) | Archiv-2 7 |
 | R75 | Rolle „BetreiberIn": dritte Rolle, kann alles, was ein Admin kann, sieht allein den Block Betrieb; das letzte Konto ist unlöschbar | erledigt (S8 AP1); vierte Rolle Support seit 10c AP4 | Archiv-2 7 |

@@ -47,9 +47,9 @@ $pdo = db();
  *
  * `kreislauf.py` haelt die Jobs waehrend seines Laufs an (`jobs_pause(1800)`)
  * und laesst sie danach wieder los. Wer diese Probe in derselben Zeit faehrt,
- * bekam bisher ZEHN nicht erfuellte Erwartungen — jede davon mit der Meldung
- * „angehalten bis ...", und keine davon ein Mangel am Code. Genau so
- * gemessen am 01.09.2026, waehrend der csv-Kreislauf lief.
+ * bekaeme ZEHN nicht erfuellte Erwartungen — jede davon mit der Meldung
+ * „angehalten bis ...", und keine davon ein Mangel am Code. Genau so gemessen
+ * am 01.09.2026, waehrend der csv-Kreislauf lief.
  *
  * Zehn rote Zeilen, die nichts bedeuten, sind schlimmer als keine Probe: Wer
  * sie einmal als Rauschen abtut, tut es beim naechsten Mal wieder. Die Probe
@@ -187,7 +187,7 @@ pruefe($hatTabelle === 1, 'Die Tabelle jobs gibt es (Migration gelaufen)');
 
 /* ---- Teil 2 — Jeder der drei Ausloeser traegt denselben Rueckstand ab ----- */
 
-echo "\n  Teil 2 — Drei Ausloeser, dieselbe Arbeit (E-S2-17)\n";
+echo "\n  Teil 2 — Drei Ausloeser, dieselbe Arbeit\n";
 foreach (['cli', 'token', 'anfrage'] as $ausloeser) {
     aufraeumen($pdo, $basisM, $basisR);
     waise_stuecke($pdo, 'mission', $basisM + 1, 5);
@@ -211,12 +211,11 @@ foreach (['cli', 'token', 'anfrage'] as $ausloeser) {
 
 echo "\n  Teil 3 — Die gemeldete Zahl ist nachgerechnet\n";
 aufraeumen($pdo, $basisM, $basisR);
-/* FREMDE WAISEN ZAEHLEN, BEVOR GEZAEHLT WIRD. Teil 3 faehrt
- * den Job von vorn und zaehlt, was er abraeumt — liegt in der Anlage noch
- * etwas, das eine andere Probe zurueckgelassen hat, stimmt die 7 nicht. Das
- * soll rot bleiben: Eine Waise in der Anlage ist ein Fehler, nicht Rauschen.
- * Aber die Meldung soll sagen, woher die Differenz kommt; bis dahin stand da
- * nur „erledigt=407", und die Suche begann bei dieser Probe. */
+/* FREMDE WAISEN ZAEHLEN, BEVOR GEZAEHLT WIRD. Teil 3 faehrt den Job von vorn
+ * und zaehlt, was er abraeumt — liegt in der Anlage noch etwas, das eine
+ * andere Probe zurueckgelassen hat, stimmt die 7 nicht. Das soll rot
+ * bleiben: Eine Waise in der Anlage ist ein Fehler, nicht Rauschen. Aber die
+ * Meldung soll sagen, woher die Differenz kommt. */
 $fremd = 0;
 foreach (['mission' => 'missions', 'rest' => 'rest_segments'] as $art => $tabelle) {
     $fremd += (int)$pdo->query("SELECT COUNT(*) FROM track_stuecke s LEFT JOIN $tabelle t ON t.id = s.owner_id
@@ -324,14 +323,14 @@ pruefe(($b2['aufraeumen']['uebersprungen'] ?? '') === 'heute schon gelaufen',
 /* ---- Teil 8 — Das Token -------------------------------------------------- */
 
 echo "\n  Teil 8 — Token fuer den Abruf ueber die Adresse\n";
-/* SEIT KA-03 (F-KA-19, E-KA-10) LIEGT ES NUR GEHASHT: Der Klartext kommt
- * genau einmal aus `jobs_token_neu()`. Der Ausgangswert wird gemerkt und
- * danach zurueckgelegt — die Wartungsprobe erzeugt sich ihr eigenes. */
+/* ES LIEGT NUR GEHASHT: Der Klartext kommt genau einmal aus
+ * `jobs_token_neu()`. Der Ausgangswert wird gemerkt und danach
+ * zurueckgelegt — die Wartungsprobe erzeugt sich ihr eigenes. */
 $jobVorher = app_state_lesen(JOB_TOKEN_SCHLUESSEL);
 $t1 = jobs_token_neu();
 $gespeichert = (string)app_state_lesen(JOB_TOKEN_SCHLUESSEL);
 pruefe(strlen($t1) === 64 && $gespeichert === token_hash($t1) && !str_contains($gespeichert, $t1),
-       'Das Token ist 32 Byte lang und liegt nur als Hash (KA-03)',
+       'Das Token ist 32 Byte lang und liegt nur als Hash',
        strlen($t1) . ' Hexzeichen, gespeichert ' . substr($gespeichert, 0, 7) . '…');
 pruefe(jobs_token_pruefen($t1) && !jobs_token_pruefen($t1 . 'x') && !jobs_token_pruefen(''),
        'Die Pruefung nimmt genau das erzeugte Token');
@@ -344,7 +343,7 @@ $klartext = str_repeat('ab', 32);
 app_state_setzen(JOB_TOKEN_SCHLUESSEL, $klartext);
 $gilt = jobs_token_pruefen($klartext);
 pruefe($gilt && app_state_lesen(JOB_TOKEN_SCHLUESSEL) === token_hash($klartext),
-       'Ein Klartextwert von vorher gilt und liegt danach als Hash (KA-03)');
+       'Ein Klartextwert von vorher gilt und liegt danach als Hash');
 if ($jobVorher === null) {
     $pdo->prepare('DELETE FROM app_state WHERE k = ?')->execute([JOB_TOKEN_SCHLUESSEL]);
 } else {
@@ -479,8 +478,8 @@ pruefe($nachher === $vorher, 'Die Probe hinterlaesst keine Zeile',
 echo "\n  Teil 11 — Ein Job, der wirft: Meldung ohne Klasse, Klasse im Reiter System\n";
 /* Anlass: Nr. 357 — `letzter_fehler`, Verlauf und Bericht trugen
  * „RuntimeException: …", die Karte zeigte es der BetreiberIn, und im Reiter
- * System stand die Klasse gar nicht (F-BR5-03). Ein Job unter eigenem Namen,
- * der mit einer PDO-artigen Meldung wirft — sie traegt einen Wert in
+ * System stand die Klasse gar nicht . Ein Job unter eigenem Namen, der mit
+ * einer PDO-artigen Meldung wirft — sie traegt einen Wert in
  * Anfuehrungszeichen wie eine echte. */
 $probeJob = 'br5_probe_wirft';
 $peVor = (int)$pdo->query('SELECT COALESCE(MAX(id), 0) FROM protokoll_ereignisse')->fetchColumn();

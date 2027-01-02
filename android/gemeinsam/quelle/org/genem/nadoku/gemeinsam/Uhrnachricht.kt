@@ -88,7 +88,7 @@ object Nachrichtenformat {
          * eine Uhr, die dann nichts anzeigt, sagt genau das Richtige. Ein
          * leerer Wert wäre eine Aussage, ein fehlender ist keine. */
         if (s.ortung != null) put("ortung", s.ortung)
-        /* Ebenso: nur, wenn das Handy es sagt (seit Android 0.23.0, KA-04). */
+        /* Ebenso: nur, wenn das Handy es sagt. */
         if (s.gekoppelt != null) put("gekoppelt", s.gekoppelt)
         put(
             "phasen",
@@ -207,11 +207,11 @@ data class Standmeldung(
      * Ist das Handy mit einem Konto gekoppelt? `null`, wenn es das nicht
      * mitteilt (eine Fassung vor Android 0.23.0).
      *
-     * WARUM DIE UHR DAS ERFÄHRT (seit Android 0.23.0, KA-04, F-KA-06,
-     * E-KA-27). Ein ungekoppeltes Handy nimmt „Dienst beginnen" nicht mehr
-     * an: Was es dann aufzeichnete, bekäme das Konto, das als Nächstes
-     * koppelt. Die Uhr soll sagen, warum kein Dienst läuft, statt still
-     * auf „Dienst beginnen" zurückzufallen.
+     * WARUM DIE UHR DAS ERFÄHRT. Ein ungekoppeltes Handy nimmt
+     * „Dienst beginnen" nicht an: Was es dann aufzeichnete, bekäme
+     * das Konto, das als Nächstes koppelt. Die Uhr soll sagen, warum
+     * kein Dienst läuft, statt still auf „Dienst beginnen"
+     * zurückzufallen.
      */
     val gekoppelt: Boolean? = null,
 )

@@ -389,9 +389,9 @@ private fun Zustandszeile(z: Uhrzustand) {
          * entfernt. */
         val anzeige = Ortungscode.anzeige(z.ortung)
         val warnung = when {
-            /* ZUERST: Ein ungekoppeltes Handy nimmt keinen Dienst an (KA-04,
-             * E-KA-27) — ohne diese Zeile fiele die Uhr still auf „Dienst
-             * beginnen" zurück, und niemand wüsste, warum. */
+            /* ZUERST: Ein ungekoppeltes Handy nimmt keinen Dienst an —
+             * ohne diese Zeile fiele die Uhr still auf „Dienst beginnen"
+             * zurück, und niemand wüsste, warum. */
             z.handyGekoppelt == false && !z.dienstLaeuft -> stringResource(R.string.handy_nicht_gekoppelt)
             z.dienstSchwebt -> stringResource(R.string.dienst_schwebt)
             anzeige == Ortungscode.Anzeige.KEINE_ORTUNG -> stringResource(R.string.ortung_keine)
@@ -509,7 +509,7 @@ private fun Spalte(inhalt: @Composable androidx.compose.foundation.layout.Column
  * Displayhöhe.
  *
  * Beides ist **blind gewählt** und am Gerät nachzumessen; es gehört
- * danach in den Wear-Teil von `docs/Geraete-Eingabe.md`.
+ * danach in den Wear-Teil von `tools/uhr-pruefstand/geraete.md`.
  */
 const val MARKE_START = 0.22f
 const val MARKE_LAUFEND = 1f / 6f

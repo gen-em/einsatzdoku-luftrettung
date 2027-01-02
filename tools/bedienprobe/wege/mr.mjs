@@ -3,24 +3,25 @@
  *
  * Drei Wege, und jeder misst etwas, das ein Bild nicht zeigt:
  *
- *   MR-01  Der Öffner ist markiert, solange sein Blatt offen ist — an ALLEN
+ *   1) Der Öffner ist markiert, solange sein Blatt offen ist — an ALLEN
  *          vier Bauarten, nicht nur an den beiden Bausteinen.
- *   MR-02  Das Blatt fährt auf und wieder zu, und danach ist es WIRKLICH weg
+ *   2) Das Blatt fährt auf und wieder zu, und danach ist es WIRKLICH weg
  *          (`hidden`), nicht bloß verschoben.
- *   MR-03  Am Schreibtisch fährt nichts, und das Aufklappmenü geht SOFORT zu
- *          — nicht erst nach der Fahrtdauer.
+ *   3) Am Schreibtisch fährt nichts, und das Aufklappmenü geht SOFORT zu —
+ *          nicht erst nach der Fahrtdauer.
  *
- * WARUM MR-02 DEN NACHLAUF BRAUCHT. Das Skript nimmt das Blatt erst nach der
- * Rückfahrt aus dem Fluss. Ein Weg, der gleich nach `Escape` misst, fände es
- * sichtbar und meldete einen Fehler, den es nicht gibt; einer, der gar nicht
- * misst, fände nie, dass es hängen bleibt. Gewartet wird deshalb die
- * GERECHNETE Fahrtdauer plus Puffer — dieselbe Zahl, die auch `blatt.js`
+ * WARUM DAS SCHLIESSEN DEN NACHLAUF BRAUCHT. Das Skript nimmt das Blatt erst
+ * nach der Rückfahrt aus dem Fluss. Ein Weg, der gleich nach `Escape` misst,
+ * fände es sichtbar und meldete einen Fehler, den es nicht gibt; einer, der
+ * gar nicht misst, fände nie, dass es hängen bleibt. Gewartet wird deshalb
+ * die GERECHNETE Fahrtdauer plus Puffer — dieselbe Zahl, die auch `blatt.js`
  * benutzt, und nicht eine zweite im Prüfmittel.
  *
- * WARUM MR-03 EIGENS DASTEHT. Am Schreibtisch hat das Blatt
- * `transition:none`; `transitionend` kommt dort nie. Ein Skript, das darauf
- * wartet, ließe das Aufklappmenü eine Viertelsekunde zu lange stehen — und
- * das sieht man einem Bild nicht an, weil es am Ende ja zu ist.
+ * WARUM DER SCHREIBTISCH EIGENS DASTEHT. Am Schreibtisch hat das Blatt
+ * `transition:none`; `transitionend` kommt dort nie. Ein Skript, das
+ * darauf wartet, ließe das Aufklappmenü eine Viertelsekunde zu lange
+ * stehen — und das sieht man einem Bild nicht an, weil es am Ende ja zu
+ * ist.
  */
 
 /* Die vier Bauarten von Öffnern, je an der Seite, auf der sie stehen.
@@ -36,9 +37,8 @@ const OEFFNER = [
   { seite: 'zeitraum.php?y=2026',         id: 'sortblatt', was: 'Sortierblatt zeitraum.php' },
 ];
 
-/* Seit Schritt 26 (Konzept MA) trägt der offene Öffner die Auswahl:
- * blau 100 mit Dunkelblau. Bis dahin Orange hell mit Orange tief. Die Probe
- * läuft hell (Playwright-Vorgabe `colorScheme: light`). */
+/* Der offene Öffner trägt die Auswahl: blau 100 mit Dunkelblau. Die
+ * Probe läuft hell (Playwright-Vorgabe `colorScheme: light`). */
 const AUSWAHL_FLAECHE = 'rgb(217, 236, 253)';   /* --auswahl-flaeche, blau 100 */
 const AUSWAHL_TEXT    = 'rgb(26, 46, 77)';      /* --auswahl-text, Dunkelblau */
 

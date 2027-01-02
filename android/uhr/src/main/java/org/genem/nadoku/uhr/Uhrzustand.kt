@@ -52,7 +52,7 @@ data class Uhrzustand(
 
     /**
      * Ist das Handy gekoppelt? `null` heisst wie bei [ortung] „das Handy sagt
-     * nichts dazu". `false` heisst: Es nimmt keinen Dienst an (KA-04).
+     * nichts dazu". `false` heisst: Es nimmt keinen Dienst an.
      */
     val handyGekoppelt: Boolean? = null,
 

@@ -77,7 +77,7 @@ def lesen_edbak(pfad: str, passwort: str) -> dict:
         return lesen_edbak_v4(pfad, passwort)
     if roh[:6] == MAGIE:
         raise ValueError(f"Einteiliger Container der Fassung {roh[7]} — seit Web 23 "
-                         "nicht mehr gelesen (S11-12, E-S11-85)")
+                         "nicht mehr gelesen")
     raise ValueError(f"Keine Backup-Datei dieser Anwendung (Signatur {roh[:6]!r})")
 
 

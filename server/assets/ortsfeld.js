@@ -577,11 +577,11 @@
 
     global.EdOrtsfeld = { init: init };
 
-    /* DAS ZEICHEN ZUR ADRESSSUCHE (`ui_geocoder_hinweis()`, Konzept OF,
-     * E-OF-07): Der Satz erscheint beim Darueberfahren, beim Fokus und beim
-     * Antippen, und geht beim Verlassen, beim Wegklicken und mit Esc. Der
-     * Knopf traegt ihn ohnehin als Beschreibung (`aria-describedby`); das
-     * Aufklappen ist fuer die Augen. Es gibt hoechstens eines je Seite. */
+    /* DAS ZEICHEN ZUR ADRESSSUCHE (`ui_geocoder_hinweis()`): Der Satz
+     * erscheint beim Darueberfahren, beim Fokus und beim Antippen, und
+     * geht beim Verlassen, beim Wegklicken und mit Esc. Der Knopf traegt
+     * ihn ohnehin als Beschreibung (`aria-describedby`); das Aufklappen
+     * ist fuer die Augen. Es gibt hoechstens eines je Seite. */
     var hinweisKnopf = document.querySelector('.ortsfeld-hinweis-knopf');
     if (hinweisKnopf) {
         var kasten = document.getElementById('geo-hinweis');

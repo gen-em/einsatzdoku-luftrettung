@@ -1,12 +1,12 @@
 /* Gen-EM NAdoku — die abwählbare Segmentwahl (`.segment-abwaehlbar`).
  * ===========================================================================
  *
- * WOFUER (Konzept OF, OF-02, E-OF-33). Die Transportart (Luft, Boden,
- * Ambulant) ist eine Wahl aus dreien ODER keine — „offen" ist ein Zustand,
- * kein viertes Feld. Ein Radio laesst sich im Browser aber nicht abwaehlen.
- * Dieses Skript tut genau das: Ein zweiter Klick (oder Leertaste) auf das
- * gewaehlte Feld waehlt das verborgene Radio ohne Wert (`.segment-leer`),
- * das `ui_segment(['abwaehlbar' => true])` vorn in die Gruppe setzt.
+ * WOFUER. Die Transportart (Luft, Boden, Ambulant) ist eine Wahl aus
+ * dreien ODER keine — „offen" ist ein Zustand, kein viertes Feld. Ein
+ * Radio laesst sich im Browser aber nicht abwaehlen. Dieses Skript tut
+ * genau das: Ein zweiter Klick (oder Leertaste) auf das gewaehlte Feld
+ * waehlt das verborgene Radio ohne Wert (`.segment-leer`), das
+ * `ui_segment(['abwaehlbar' => true])` vorn in die Gruppe setzt.
  *
  * WARUM DER ZUSTAND VOR DEM KLICK: Beim `click` ist das Radio schon
  * gewaehlt; ob es das VORHER war, weiss nur, wer es vorher gefragt hat —

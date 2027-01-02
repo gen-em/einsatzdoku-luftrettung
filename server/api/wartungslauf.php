@@ -28,10 +28,10 @@ require_once __DIR__ . '/../standbuch_lib.php';
  *   {aktion:'tauschen', art, id, stand:[[seq_from, punkte], …],
  *    stueck:{seq_from, punkte, n_original, ts_von, ts_bis, stufe, huelle},
  *    pat?:{pruef, neu}, blaetter?:[…]}
- *        Das eine neue Stück (Stufe 2 oder 3) statt der gelesenen. `pat` nur,
- *        wenn der Browser eine fehlende Ortshöhe nachgetragen hat;
- *        `blaetter` nur mit `pat` der Fassung 2 (KA-06b-3,
- *        `standbuch_lib.php`) — geschrieben nur, wenn `pat` geschrieben ist.
+ *        Das eine neue Stück (Stufe 2 oder 3) statt der gelesenen. `pat`
+ *        nur, wenn der Browser eine fehlende Ortshöhe nachgetragen hat;
+ *        `blaetter` nur mit `pat` der Fassung 2 (`standbuch_lib.php`) —
+ *        geschrieben nur, wenn `pat` geschrieben ist.
  *     -> 200 {ok:true, weg, neu, pat?} · 400 eingabe · 409 stand | stufe |
  *        marke | form | frist | offen | demo | blatt · 404 fehlt
  *
@@ -52,12 +52,12 @@ $b = api_rumpf(['max_bytes' => 4 * GH_GEPACKT_MAX_BYTE]);
 $aktion = (string)($b['aktion'] ?? '');
 $pdo = db();
 
-/* DAS DEMO-KONTO BLEIBT, WIE ES EINGESPIELT IST (Backlog Nr. 459). Seine
- * Fixture traegt faellige Spuren, und schon das erste Ansehen verdichtete
- * sie — eine echte Aenderung, die die Aenderungsmarke setzte und nach 30
- * Minuten den Reset ausloeste, ohne dass jemand etwas getan hatte. Der
- * Reset spielt die Spuren ohnehin neu ein; zu verdichten gibt es dort
- * nichts. Diese POSTs stehen deshalb in `DEMO_POST_OHNE_MARKE`. */
+/* DAS DEMO-KONTO BLEIBT, WIE ES EINGESPIELT IST. Seine Fixture traegt
+ * faellige Spuren, und schon das erste Ansehen verdichtete sie — eine
+ * echte Aenderung, die die Aenderungsmarke setzte und nach 30 Minuten
+ * den Reset ausloeste, ohne dass jemand etwas getan hatte. Der Reset
+ * spielt die Spuren ohnehin neu ein; zu verdichten gibt es dort nichts.
+ * Diese POSTs stehen deshalb in `DEMO_POST_OHNE_MARKE`. */
 require_once __DIR__ . '/../demo_lib.php';
 if (demo_ist_demo($userId)) {
     if ($aktion === 'liste') { json_out(['ok' => true, 'spuren' => []]); }

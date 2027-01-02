@@ -23,9 +23,9 @@
  * PHP (`pow_ok()`).
  *
  * MIT GEGENPROBE: Vor der Suche rechnet der Worker einen Hash selbst und
- * einmal mit WebCrypto. Weichen beide ab, sucht er wie bisher mit WebCrypto.
- * Eine falsche Eigenrechnung könnte sonst nur Lösungen finden, die der
- * Server ablehnt — still, auf genau dem Gerät, das sie falsch rechnet.
+ * einmal mit WebCrypto. Weichen beide ab, sucht er mit WebCrypto. Eine
+ * falsche Eigenrechnung könnte sonst nur Lösungen finden, die der Server
+ * ablehnt — still, auf genau dem Gerät, das sie falsch rechnet.
  *
  * KEIN FREMDBESTANDTEIL, KEIN `importScripts()`. Die Zahl wird als
  * Dezimalziffern an die Aufgabe gehängt — ohne `TextEncoder` je Versuch, weil

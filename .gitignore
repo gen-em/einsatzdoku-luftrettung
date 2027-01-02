@@ -106,6 +106,7 @@ tools/wortliste/__pycache__/
 # gewachsen, und tools/vollstaendigkeit/ und tools/screenshots/ fehlten —
 # beide erzeugen inzwischen ebenfalls Bytecode (O10).
 tools/**/__pycache__/
+android/werkzeuge/__pycache__/
 
 # Erzeugnisse des Referenzdatensatz-Generators. Rund 25 MB, vollstaendig aus
 # den Quelldaten ableitbar (ein Lauf dauert zwei Sekunden) und deterministisch
@@ -158,6 +159,7 @@ tools/referenzdatensatz/einspielen/*rc.json
 tools/referenzdatensatz/referenz/.export_lauf.json
 tools/screenshots/ausgabe/
 tools/screenshots/ausgabe-*/
+tools/screenshots/kacheln/
 # Bericht und Bilder der Klickprobe (tools/klickprobe/probe.mjs). Sie
 # entstehen bei jedem Lauf neu und gehoeren als Zahl ins Pruefdokument, nicht
 # als Datei ins Repositorium -- dieselbe Regel wie beim Bilderlauf daneben.

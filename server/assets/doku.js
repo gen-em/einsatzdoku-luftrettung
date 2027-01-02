@@ -1,8 +1,9 @@
 /**
  * Das Inhaltsverzeichnis der Dokumentseite.
  *
- * Zwei Dinge, mehr nicht: Das Suchfeld filtert die Liste, und der Abschnitt,
- * den man gerade liest, wird hervorgehoben.
+ * Drei Dinge, mehr nicht: Das Suchfeld filtert die Liste, der Abschnitt, den
+ * man gerade liest, wird hervorgehoben, und eine umgezogene Sprungmarke fuehrt
+ * weiter.
  *
  * KEIN INLINE-SKRIPT. Die Seite ist oeffentlich und laeuft unter derselben
  * Inhaltssicherheitsrichtlinie wie der Rest; ein `onclick` im Markup waere
@@ -16,6 +17,17 @@
  */
 (function () {
   'use strict';
+
+  /* EINE GEDRUCKTE ADRESSE, DEREN ABSCHNITT UMGEZOGEN IST: Die Marke traegt
+   * ihr neues Ziel in `data-ziel`, und der Sprung geht dorthin weiter. Der
+   * Teil hinter `#` erreicht den Server nie, deshalb geht es nur hier; ohne
+   * Skript steht an der Stelle ein Satz mit dem Link. */
+  function umgezogen() {
+    var ziel = document.getElementById(window.location.hash.slice(1));
+    if (ziel && ziel.dataset.ziel) { window.location.replace(ziel.dataset.ziel); }
+  }
+  umgezogen();
+  window.addEventListener('hashchange', umgezogen);
 
   var nav = document.querySelector('.doku-nav');
   if (!nav) { return; }

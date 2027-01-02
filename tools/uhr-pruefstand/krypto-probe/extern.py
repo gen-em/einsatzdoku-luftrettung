@@ -82,7 +82,7 @@ def pruefen(zeilen: list[str]) -> list[tuple[str, bool, str]]:
 
 
 def zaehlerfolge(einsaetze: dict[str, list[tuple[int, dict, bytes]]]) -> tuple[str, bool, str]:
-    """Die zwei Sätze der Zählerregel (E-KA-69), von außen: je Einsatz über
+    """Die zwei Sätze der Zählerregel, von außen: je Einsatz über
     aufeinanderfolgende Hüllen."""
     gleich = hoeher = 0
     for ref, folge in einsaetze.items():

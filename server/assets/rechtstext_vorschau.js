@@ -40,14 +40,9 @@
   var uhr = null;
   var nummer = 0;
 
-  /* Die Plakette neu setzen. `ui_plakette()` baut `.plakette.plakette-<ton>`;
-   * hier dieselbe Klasse, damit sie aussieht wie die vom Server. */
+  /* Die Plakette neu setzen. */
   function plakette(text, ton) {
-    zustand.textContent = '';
-    var p = document.createElement('span');
-    p.className = 'plakette plakette-' + ton;
-    p.textContent = text;
-    zustand.appendChild(p);
+    zustand.innerHTML = EdHtml.plakette(text, ton);
   }
 
   function meldung(text) {
@@ -68,7 +63,7 @@
      * fehlgeschlagen:" davor hieße dasselbe zweimal. */
     EdApi.postJson('api/rechtstext_vorschau.php',
                    { text: feld.value,
-                     /* TT.MM.JJJJ im Feld (E-OF-54), ISO an den Server */
+                     /* TT.MM.JJJJ im Feld, ISO an den Server */
                      stand: stand ? (EdFormat.datumLesen(stand.value) || stand.value.trim()) : '' })
       .then(function (a) {
         if (meine !== nummer) { return; }       // eine neuere Anfrage läuft

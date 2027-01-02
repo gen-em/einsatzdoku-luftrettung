@@ -188,7 +188,7 @@ pruef($neu !== [] && array_reduce($neu, static fn($c, $a) => $c && $a['kennung']
       'Jeder Name trägt die Kennung des Serverschlüssels', (string)$kennung);
 
 /* ---- 2. Was im Archiv steht ------------------------------------------------ */
-kopf('2 — Was im entsiegelten Archiv steht (E-P5c-39)');
+kopf('2 — Was im entsiegelten Archiv steht');
 $ipv4 = '/\b(?:\d{1,3}\.){3}\d{1,3}\b/';
 /* Nicht jede Folge mit Doppelpunkten ist eine IPv6 — „22:15:40" ist eine
  * Uhrzeit. Verlangt werden sieben Doppelpunkte oder ein „::". */
@@ -225,18 +225,17 @@ foreach ($treffer as $reiter => [$ipk, $v4, $v6, $at]) {
     pruef($ipk + $v4 + $v6 + $at === 0, "Reiter $reiter: keine IP, keine Adresse",
           "\"ip: $ipk · IPv4 $v4 · IPv6 $v6 · Adressen $at");
 }
-echo "  (Verwaltung trägt $verwaltungAdressen Adressen — erlaubt, E-P5c-75)\n";
+echo "  (Verwaltung trägt $verwaltungAdressen Adressen — erlaubt)\n";
 
 /* ---- 3. Fremde Kennung, falscher Name -------------------------------------- */
 kopf('3 — Fremde Kennung und umbenanntes Archiv');
 /* Das Archiv MIT den angelegten Zeilen — das von vor zwei Tagen.
  *
  * ERKANNT AN DER ANGELEGTEN MAIL, nicht an „irgendeine Sicherheitszeile".
- * Bis dahin nahm die Schleife das letzte Archiv mit
- * Sicherheitszeilen; die Zweitfaktorprobe hinterlaesst aber bei jedem Lauf
- * eine Sperre, und drei Tage nach jedem Tag mit Pruefstand lag eine davon
- * im Archiv von Tag −3 — gewaehlt wurde dann das, und Teil 5 fand darin
- * keine Mail. Rot je nach Kalender, nicht nach Code. */
+ * Die Schleife darf nicht das letzte Archiv mit Sicherheitszeilen nehmen:
+ * Die Zweitfaktorprobe hinterlaesst bei jedem Lauf eine Sperre, und drei
+ * Tage nach jedem Tag mit Pruefstand liegt eine davon im Archiv von Tag
+ * −3. Rot je nach Kalender, nicht nach Code. */
 $erstes = $mitMail;
 if ($erstes === '') {
     foreach ($neu as $a) {

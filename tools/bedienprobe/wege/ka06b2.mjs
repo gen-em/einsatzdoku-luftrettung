@@ -1,9 +1,9 @@
-/* Wege aus Konzept KA, Paket KA-06b-2 — der Server für das Standbuch.
+/* Wege: der Server für das Standbuch.
  * ===========================================================================
  *
  * Über `EdStandbuch.apiTransport()` aus `assets/standbuch.js`, also über
  * dieselbe Schnittstelle, die der Browser später benutzt, gegen
- * `api/standbuch.php` (Technik 4.42):
+ * `api/standbuch.php` (Technik 5.9):
  *
  *   - `ka06b2-standbuch`: `stand()` liefert 16 Blätter und das Gerätebuch;
  *     ein Blatt wird abgelegt und kommt Zeichen für Zeichen zurück; wer eine

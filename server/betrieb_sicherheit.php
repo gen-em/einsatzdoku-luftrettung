@@ -171,7 +171,7 @@ $restText = static function (int $s): string {
 ui_seite_start(['titel' => 'Sicherheit']);
 ?>
 
-<?php ui_geruest_start(['hilfe' => 'hilfe.php#11-4b-sicherheit-wer-ausgesperrt-ist-und-wie-man-ihn-wieder-hereinlaesst', 'aktiv' => 'einstellungen', 'leiste' => 'einstellungen',
+<?php ui_geruest_start(['hilfe' => 'betreiberhandbuch.php#sicherheit-und-sperren', 'aktiv' => 'einstellungen', 'leiste' => 'einstellungen',
                         'menue' => 'betrieb_status']); ?>
 
   <?php ui_titelzeile([
@@ -429,7 +429,7 @@ ui_seite_start(['titel' => 'Sicherheit']);
 
   <?php /* KEINE KARTE „WAS HIER GILT": Klartext,
            30 Tage, die eine Handlung und der Datenschutztext stehen im
-           Handbuch 11.4b. */ ?>
+           Betreiberhandbuch. */ ?>
 
 <?php ui_geruest_ende(); ?>
 <?php ui_seite_ende(); ?>

@@ -21,11 +21,11 @@
 // Geraeteschluessel an: Ohne `huelle: 2` sendet die Uhr nichts, ohne Paar
 // beginnt sie keine Kopplung, und `400 schluessel` ist ein Fehler mit Text.
 //
-// SEIT UHR 6.0.0 KOPPELN DIE SENDEFAELLE MIT FASSUNG 2 (`_koppeln2`): Bis
-// dahin sendeten die Faelle 4 bis 11 Fassung 1, und eine Uhr ohne Merker
-// sendet jetzt gar nicht. Damit nicht jeder Fall ein Geraetepaar neu
-// rechnet (Waechter der Laufzeit), entsteht im zweiten Takt EINE echte
-// Kopplung, deren Paar die Faelle danach in den Speicher legen.
+// DIE SENDEFAELLE KOPPELN MIT FASSUNG 2 (`_koppeln2`):
+// Die Faelle 4 bis 11 setzen den Merker; eine Uhr ohne Merker sendet gar
+// nicht. Damit nicht jeder Fall ein Geraetepaar neu rechnet (Waechter
+// der Laufzeit), entsteht im zweiten Takt EINE echte Kopplung, deren
+// Paar die Faelle danach in den Speicher legen.
 //
 // Je Fall eine Zeile "SENDEWEG ok|FEHL <fall> <was>", am Ende
 // "SENDEWEG ENDE <faelle> <fehlschlaege>". Jeder Fall beginnt mit leerem
@@ -57,8 +57,8 @@ module SendewegProbe {
 
     /* Haken in Pair.sitzungStarten (sendeweg.sh): true = das Geraet gibt
      * kein Paar her, als scheiterte Huelle2.kopplungBeginnen(). Eine
-     * Funktion, keine Konstante -- sonst sieht die Typpruefung den Zugriff
-     * auf null (F-KG-24). */
+     * Funktion, keine Konstante -- sonst sieht die Typpruefung den
+     * Zugriff auf null. */
     var _ohnePaar as Lang.Boolean = false;
     function ohnePaar() as Lang.Boolean { return _ohnePaar; }
 
@@ -364,7 +364,7 @@ module SendewegProbe {
 
     function _fall12() as Void {
         // 12. Ungekoppelt: kurz START auf dem Startbildschirm beginnt keinen
-        //     Dienst (KG-08). Die Server-Adresse setzt sendeweg.sh.
+        //     Dienst. Die Server-Adresse setzt sendeweg.sh.
         _leer();
         new StartDelegate().actSelectShort();
         _melde(!Model.serviceActive, "kein-dienst-ohne-kopplung",
@@ -373,7 +373,7 @@ module SendewegProbe {
     }
 
     function _fall13(a as Lang.String) as Void {
-        // 13. Trennen (Server antwortet 200): getrennt, KEIN neuer Code (KG-08).
+        // 13. Trennen (Server antwortet 200): getrennt, KEIN neuer Code.
         _leer();
         _koppeln(a);
         Pair.onTrennen(200);
@@ -484,10 +484,9 @@ module SendewegProbe {
     }
 
     function _fall19(a as Lang.String) as Void {
-        // 19. Gekoppelt mit Paar und bestandenem Selbsttest, aber OHNE den
-        //     Merker `huelle: 2`: nichts geht hinaus, auch nicht Fassung 1
-        //     (KA-22); die Sync-Seite sagt "Neu koppeln". Bis Uhr 5.1.0 war
-        //     das die Gegenprobe "Fassung 1 ohne Merker".
+        // 19. Gekoppelt mit Paar und bestandenem Selbsttest, aber OHNE
+        //     den Merker `huelle: 2`: nichts geht hinaus, auch nicht
+        //     Fassung 1; die Sync-Seite sagt "Neu koppeln".
         _leer();
         _koppeln2(a);
         Storage.deleteValue("h2");
@@ -551,7 +550,7 @@ module SendewegProbe {
         Model.serviceActive = false;
     }
 
-    // ---- KG-10: kein Senden ohne Herkunft (E-KA-80) -----------------------
+    // ---- KG-10: kein Senden ohne Herkunft -----------------------
 
     function _fall22(a as Lang.String) as Void {
         // 22. `huelle: 2` gehoert, Paar verloren: nichts geht hinaus, auch
@@ -572,7 +571,7 @@ module SendewegProbe {
 
     function _fall23() as Void {
         // 23. ... und kann trotz Rueckstand trennen (gebunden), statt in der
-        //     Sackgasse "Erst 1 Paket senden" zu stehen (F-KG-25).
+        //     Sackgasse "Erst 1 Paket senden" zu stehen.
         Pair.status = null;
         Pair.start();
         var st = Pair.status == null ? "leer" : Pair.status as Lang.String;
@@ -581,8 +580,8 @@ module SendewegProbe {
     }
 
     function _fall24(a as Lang.String) as Void {
-        // 24. Paar da, Selbsttest der Fassung 2 gescheitert: nicht senden
-        //     (E-KG-40), statt Fassung 1.
+        // 24. Paar da, Selbsttest der Fassung 2 gescheitert: nicht
+        //     senden, statt Fassung 1.
         _leer();
         _gekoppelt2(a);
         Huelle2._geprueft = false;
@@ -596,9 +595,9 @@ module SendewegProbe {
     }
 
     function _fall25(a as Lang.String) as Void {
-        // 25. `status` mit `huelle: 2` an einer Uhr ohne Paar laesst den
-        //     Merker stehen (F-KG-26) -- bis Uhr 5.0.0 loeschte er ihn, und
-        //     die Uhr sendete still Fassung 1.
+        // 25. `status` mit `huelle: 2` an einer Uhr ohne Paar laesst
+        //     den Merker stehen, sonst sendete die Uhr still ohne
+        //     Herkunftsnachweis.
         _leer();
         _koppeln(a);
         Pair.onSchluessel("sendeweg", 200, { "zustand" => "gekoppelt", "kontoschluessel" => a, "huelle" => 2 });
@@ -608,9 +607,8 @@ module SendewegProbe {
     // ---- KA-22: Kopplung nur mit Geraeteschluessel -------------------------
 
     function _fall26() as Void {
-        // 26. Das Geraet gibt kein Paar her: kein `start` ohne Schluessel,
-        //     sondern eine Meldung, und keine Anfrage (bis Uhr 5.1.0 ging
-        //     `start` ohne `schluessel` hinaus).
+        // 26. Das Geraet gibt kein Paar her: kein `start` ohne
+        //     Schluessel, sondern eine Meldung, und keine Anfrage.
         _leer();
         _ohnePaar = true;
         Pair.sitzungStarten();

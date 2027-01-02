@@ -2,9 +2,9 @@
 //
 // Alle Oberflaechen waren auf 260x260 (Fenix 6 Pro) ausgemessen. Mit der
 // FR945 (240x240) und der Venu 3s (390x390) kamen zwei weitere Groessen dazu.
-// Statt drei Satz Zahlen zu pflegen, werden die urspruenglichen Werte relativ
-// gerechnet: s(dc, v) liefert bei 260 EXAKT v zurueck (Ganzzahlrechnung,
-// v * 260 / 260 == v), skaliert sonst linear mit der Displayhoehe.
+// Statt drei Satz Zahlen zu pflegen, werden die Ausgangswerte relativ
+// gerechnet: s(dc, v) liefert bei 260 EXAKT v zurueck (Ganzzahlrechnung, v *
+// 260 / 260 == v), skaliert sonst linear mit der Displayhoehe.
 //
 // Damit bleibt die Fenix pixelgenau wie zuvor — das ist Abnahmekriterium.
 //
@@ -134,7 +134,7 @@ module Ui {
 
     // Nutzbare Breite einer Zeile an ihrer engsten Kante — dieselbe Kante,
     // die fitFont misst (siehe dort). Eigene Funktion, weil die Sync-Seite
-    // und ihre Bildprobe dieselbe Zahl brauchen (Backlog Nr. 470).
+    // und ihre Bildprobe dieselbe Zahl brauchen.
     function kanteW(dc as Graphics.Dc, top as Lang.Number, lineH as Lang.Number) as Lang.Number {
         var edge = (top + lineH / 2 >= dc.getHeight() / 2) ? (top + lineH) : top;
         return chordW(dc, edge);
@@ -142,8 +142,8 @@ module Ui {
 
     // Passt der Text in dieser Schrift ganz in die Zeile? fitFont gibt die
     // kleinste Schrift der Liste auch dann zurueck, wenn sie NICHT passt —
-    // kleiner als FONT_XTINY gibt es nichts. Wer dann eine kuerzere Form hat,
-    // fragt hier (Backlog Nr. 470).
+    // kleiner als FONT_XTINY gibt es nichts. Wer dann eine kuerzere Form
+    // hat, fragt hier.
     function passt(dc as Graphics.Dc, text as Lang.String, font as Graphics.FontType,
                    top as Lang.Number, lineH as Lang.Number) as Lang.Boolean {
         return dc.getTextWidthInPixels(text, font) <= kanteW(dc, top, lineH);

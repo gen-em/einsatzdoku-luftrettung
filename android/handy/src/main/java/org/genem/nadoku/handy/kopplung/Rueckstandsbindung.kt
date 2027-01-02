@@ -27,8 +27,8 @@ enum class Bindungsstand {
  *
  * DER FALL. Ein Gerät wird im Web gelöscht oder gesperrt, während noch
  * abgeschlossene Pakete auf ihm liegen. Senden geht nicht mehr (401/403), und
- * das Trennen war bis dahin gesperrt, solange ein Rückstand bestand — damit
- * fremde Einsätze nicht in ein fremdes Konto gehen. Neu koppeln setzt Trennen
+ * das Trennen wäre gesperrt, solange ein Rückstand besteht — damit fremde
+ * Einsätze nicht in ein fremdes Konto gehen. Neu koppeln setzt Trennen
  * voraus: eine Sackgasse, aus der nur das Löschen der App-Daten führte.
  *
  * DER AUSWEG. Ist das Gerät **abgemeldet**, darf es trotz Rückstand trennen.
@@ -47,13 +47,12 @@ enum class Bindungsstand {
  * die Bindung in einer einfachen Ablage und nicht im Tresor. Sie muss das
  * Trennen überleben — der Tresor wird dabei geleert.
  *
- * DIE FRIST (Backlog Nr. 471, wie die Garmin-Uhr, E-R17-22). Ein im Web
- * gelöschtes, verlorenes Handy hielt seinen Klartextpuffer sonst ohne Ende.
- * Der Vermerk trägt deshalb den Zeitpunkt der **ersten** 401/403; 30 Tage
- * danach räumt [Abmeldefrist] alle abgeschlossenen Pakete. Die Bindung trägt
- * ihre eigene Frist, übernommen aus der Abmeldung: Das Trennen vergisst die
- * Abmeldung, und ohne eigene Frist läge der gebundene Rückstand danach
- * wieder unbegrenzt.
+ * DIE FRIST (wie die Garmin-Uhr). Ein im Web gelöschtes, verlorenes Handy
+ * hielt seinen Klartextpuffer sonst ohne Ende. Der Vermerk trägt deshalb
+ * den Zeitpunkt der **ersten** 401/403; 30 Tage danach räumt [Abmeldefrist]
+ * alle abgeschlossenen Pakete. Die Bindung trägt ihre eigene Frist,
+ * übernommen aus der Abmeldung: Das Trennen vergisst die Abmeldung, und
+ * ohne eigene Frist läge der gebundene Rückstand danach wieder unbegrenzt.
  */
 class Rueckstandsbindung(private val ablage: SharedPreferences) {
 

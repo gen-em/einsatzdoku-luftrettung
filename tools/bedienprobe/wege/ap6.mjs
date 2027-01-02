@@ -1,14 +1,14 @@
 /* Wege der Gruppe `AP6` — Tageszuordnung.
  * ===========================================================================
  *
- *   E-S9-11   Rollen sofort nach der Auswahl, ohne zu speichern
- *   E-S9-10   Ein Rettungsmittel nur für den Tag („Anderes Rettungsmittel …")
- *   Nr. 169   …und mit den Rollen seiner
- *             Betriebsart. Früher führte ein solcher Tag keine;
- *             vier Wege hier maßen genau das und sind umgedreht, ein fünfter
- *             misst den Tag in der Luft. Das Konzept nannte dafür
- *             `wege/index.mjs` — die Wege zum Tagesfahrzeug stehen aber hier,
- *             und ein zweiter Ort für dieselbe Sache wäre einer zu viel.
+ *   Rollen sofort nach der Auswahl, ohne zu speichern · Ein
+ *   Rettungsmittel nur für den Tag („Anderes Rettungsmittel …")
+ *   · …und mit den Rollen seiner
+ *             Betriebsart. Auch ein solcher Tag führt Rollen; fünf Wege hier
+ *             messen das, einer davon in der Luft. Das Konzept nannte dafür
+ *             `wege/index.mjs` — die Wege zum Tagesfahrzeug stehen aber
+ *             hier, und ein zweiter Ort für dieselbe Sache wäre einer zu
+ *             viel.
  *
  * ALLE WEGE ÄNDERN DEN DIENSTTAG UND STELLEN IHN ZURÜCK. Der
  * Referenzbestand hat 61 Diensttage, und die Zuordnung eines davon ist kein
@@ -97,7 +97,7 @@ async function anfangLesen(k) {
   const anfang = await stand(k);
   if (anfang.veh === 'adhoc') {
     throw new Error('Der Tag steht schon auf „Anderes Rettungsmittel" — ein Weg davor hat ihn '
-                  + 'nicht zurückgestellt, und dieser Weg fände nicht zurück (F-SR-66)');
+                  + 'nicht zurückgestellt, und dieser Weg fände nicht zurück');
   }
   return anfang;
 }
@@ -216,7 +216,7 @@ export const wege = [
     name: 'ap6-adhoc-felder-und-typregel',
     paket: 'AP6', punkt: 'E-S9-10', rolle: 'demo',
     was: '„Anderes Rettungsmittel …" klappt drei Felder auf; der Typ legt die Betriebsart fest, die Art die Rollen',
-    soll: 'Felder auf, ohne Betriebsart 0 Rollenfelder und ein Satz dazu; Veranstaltung → luftgebunden gesperrt, Boden gesetzt, Rollen des Bodens (Nr. 169)',
+    soll: 'Felder auf, ohne Betriebsart 0 Rollenfelder und ein Satz dazu; Veranstaltung → luftgebunden gesperrt, Boden gesetzt, Rollen des Bodens',
     async fahren(k) {
       await formularAuf(k);
       const anfang = await anfangLesen(k);
@@ -237,9 +237,9 @@ export const wege = [
         const boden = await stand(k);
         await k.bild('ap6-adhoc-felder');
 
-        /* Seit Web 24.8.0 sagt das der Satz unter den Ad-hoc-Feldern, und der
-           Besatzungshinweis schweigt am Ad-hoc-Tag (Konzept OF, E-OF-78: ein
-           Satz je Karte). Gelesen wird deshalb dieser Satz. */
+        /* Das sagt der Satz unter den Ad-hoc-Feldern, und der
+           Besatzungshinweis schweigt am Ad-hoc-Tag (ein Satz je Karte).
+           Gelesen wird deshalb dieser Satz. */
         const satz = await k.seite.evaluate(() => {
           const h = document.querySelector('#adhocfelder .feld-hinweis');
           return !!h && h.offsetParent !== null
@@ -254,7 +254,7 @@ export const wege = [
              + `Boden gesetzt ${regel.bodenGesetzt}, Hinweis „fest" ${regel.festSichtbar} · `
              + `Rollen ${boden.rollen.join(', ') || '—'}`,
           ok,
-          bemerkung: ok ? '' : 'Die Felder, die Typregel oder die Rollen der Betriebsart greifen nicht (E-S9-10, Nr. 169)',
+          bemerkung: ok ? '' : 'Die Felder, die Typregel oder die Rollen der Betriebsart greifen nicht',
         };
       } finally {
         await zurueck(k, anfang.veh, anfang.base);
@@ -266,7 +266,7 @@ export const wege = [
     name: 'ap6-adhoc-speichern-und-finden',
     paket: 'AP6', punkt: 'E-S9-10', rolle: 'demo',
     was: 'Ein Rettungsmittel nur für den Tag wird gespeichert, ohne Stammdatensatz — und steht in der Tagesliste',
-    soll: 'Nach dem Neuladen: Auswahl „adhoc", Name und Typ zurück, Standortkennung aus dem Treffer, die Rollen des Bodens (Nr. 169); der Name steht in der Tagesliste',
+    soll: 'Nach dem Neuladen: Auswahl „adhoc", Name und Typ zurück, Standortkennung aus dem Treffer, die Rollen des Bodens; der Name steht in der Tagesliste',
     async fahren(k) {
       const NAME = 'KP Aushilfe 12/1';
       await formularAuf(k);
@@ -325,7 +325,7 @@ export const wege = [
              + `Standortkennung „${m.baseId}", Rollen ${m.rollen.join(', ') || '—'} · `
              + `Name in der Tagesliste: ${inListe}`,
           ok,
-          bemerkung: ok ? '' : 'Der Tag hat das Rettungsmittel nicht behalten (E-S9-10)',
+          bemerkung: ok ? '' : 'Der Tag hat das Rettungsmittel nicht behalten',
         };
       } finally {
         await zurueck(k, anfang.veh, anfang.base);
@@ -339,13 +339,13 @@ export const wege = [
     was: 'Besatzungsnamen überleben den Weg über das Tagesfahrzeug und zurück',
     soll: 'Die Namen stehen nach dem Umweg unverändert im Formular und in der Leseansicht',
     async fahren(k) {
-      /* DER FALL, DER EINEN STILLEN VERLUST KOSTETE.
-         Die Rollenvorschau kennt nur, was im Formular steht. Ist dort GAR
-         NICHTS — beim Tagesfahrzeug gibt es keine Rollenfelder —, dann rendert
-         sie beim Rückweg auf ein Rettungsmittel MIT Rollen lauter LEERE
-         Felder, obwohl `day_crew` dort Namen hält: `dt_zuordnen()` löscht seit
-         jeher nur leere Zeilen, benannte überleben jeden Wechsel. Das
-         Speichern schrieb die Leere zurück, und die Namen waren fort.
+      /* DER FALL, DER EINEN STILLEN VERLUST KOSTETE. Die Rollenvorschau kennt
+         nur, was im Formular steht. Ist dort GAR NICHTS — beim Tagesfahrzeug
+         gibt es keine Rollenfelder —, dann rendert sie beim Rückweg auf ein
+         Rettungsmittel MIT Rollen lauter LEERE Felder, obwohl `day_crew` dort
+         Namen hält: `dt_zuordnen()` löscht nur leere Zeilen, benannte
+         überleben jeden Wechsel. Das Speichern schrieb die Leere zurück, und
+         die Namen waren fort.
 
          DER UMWEG MUSS ÜBER DAS TAGESFAHRZEUG GEHEN. Ein erster Entwurf
          dieses Weges fuhr über ein anderes Rettungsmittel mit anderem
@@ -394,7 +394,7 @@ export const wege = [
              + `nach dem Umweg über das Tagesfahrzeug (${art}, ohne die Felder der Namen) `
              + `alle wieder da: ${alle}`,
           ok: alle,
-          bemerkung: alle ? '' : 'Der Umweg hat Besatzungsnamen gelöscht (F-S9-U-34)',
+          bemerkung: alle ? '' : 'Der Umweg hat Besatzungsnamen gelöscht',
         };
       } finally {
         await k.seite.selectOption('#vehsel', anfang.veh).catch(() => {});
@@ -412,16 +412,16 @@ export const wege = [
     async fahren(k) {
       /* ZWEI ADHOC-TAGE MÜSSEN GLEICH AUSSEHEN (Frage 11, entschieden am
          09.09.2026). `dt_rollensatz_einfrieren()` löscht beim Wechsel nur
-         LEERE Rollen — benannte Zeilen bleiben in `day_crew` stehen. Ohne die
-         Abfrage in einsatz_form.php bot ein UMGESTELLTER Adhoc-Tag deshalb
-         die Rollen des früheren Rettungsmittels an, ein FRISCH ANGELEGTER
-         keine. Gefragt ist der Dienst.
+         LEERE Rollen — benannte Zeilen bleiben in `day_crew` stehen. Ohne
+         die Abfrage in einsatz_form.php böte ein UMGESTELLTER Adhoc-Tag
+         deshalb die Rollen des alten Rettungsmittels an, ein FRISCH
+         ANGELEGTER keine. Gefragt ist der Dienst.
 
-         DER DIENST FÜHRT DIE ROLLEN SEINER ART. Die
-         Regel aus Frage 11 gilt weiter, nur mit einer anderen Menge: Ein Tag,
-         der auf das Tagesfahrzeug der ANDEREN Art umgestellt wird, bietet
-         dessen Rollen an, nicht die des früheren Rettungsmittels — auch wenn
-         deren Namen noch in `day_crew` stehen.
+         DER DIENST FÜHRT DIE ROLLEN SEINER ART. Die Regel aus Frage 11 gilt
+         weiter, nur mit einer anderen Menge: Ein Tag, der auf das
+         Tagesfahrzeug der ANDEREN Art umgestellt wird, bietet dessen Rollen
+         an, nicht die des alten Rettungsmittels — auch wenn deren Namen noch
+         in `day_crew` stehen.
 
          DIE NAMEN BLEIBEN. Entschieden wurde (a): Die Leseansicht berichtet
          weiter, was gespeichert ist. Der Weg misst deshalb BEIDES — die Rollen
@@ -468,7 +468,7 @@ export const wege = [
             : (vorher.length === 0
                 ? 'Schon vor dem Wechsel bot das Einsatzformular keine Rolle an — der Tag taugt nicht als Probe'
                 : (!gleich(nachher, soll)
-                    ? 'Der Adhoc-Tag bietet nicht genau die Rollen seiner Art an (Frage 11, Punkt 3b; Nr. 169)'
+                    ? 'Der Adhoc-Tag bietet nicht genau die Rollen seiner Art an (Frage 11, Punkt 3b)'
                     : 'Die Leseansicht hat die Besatzungsnamen verloren (Entscheidung a verletzt)')),
         };
       } finally {
@@ -526,7 +526,7 @@ export const wege = [
           ist: `Vorschau ${vorschau.join(', ') || '—'} · nach dem Neuladen („${geladen.veh}") `
              + `${geladen.rollen.join(', ') || '—'} · Einsatzformular ${formular.join(', ') || '—'}`,
           ok,
-          bemerkung: ok ? '' : 'Die Rollen der Luft fehlen an mindestens einer der drei Stellen (Nr. 169)',
+          bemerkung: ok ? '' : 'Die Rollen der Luft fehlen an mindestens einer der drei Stellen',
         };
       } finally {
         await k.gehZu(`${k.basis}/index.php?d=${tag}`).catch(() => {});

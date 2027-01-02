@@ -17,11 +17,9 @@ Aufruf:  python3 tools/screenshots/kontrast.py [--json]
 Rueckgabewert != 0, wenn ein Paar seine Schwelle verfehlt oder ein Paar des
 Stylesheets in keiner der beiden Listen steht.
 
-DIE LISTE IST NICHT MEHR DAS MASS. Frueher rechnete
-das Werkzeug nur, was in PAARE stand, und ein Paar, das dort fehlte, meldete
-keinen Fehler — so standen in der App der orange Rueckstandspunkt (2,23:1)
-und Rot als Schrift auf der Uhr unter dem Zielwert, waehrend jeder Lauf
-gruen war. Jetzt leitet
+DIE LISTE IST NICHT DAS MASS. Ein Paar, das in PAARE fehlt, meldet
+sonst keinen Fehler — so kann ein oranger Punkt (2,23:1) unter dem
+Zielwert stehen, waehrend jeder Lauf gruen ist. Deshalb leitet
 `ableiten()` die Paare aus den Regeln des Stylesheets ab:
 
   - Steht in EINER Regel eine Vordergrundfarbe (`color`, `border*`,
@@ -74,7 +72,7 @@ def _aufloesen(roh):
 def token_lesen(modus='hell'):
     """Alle --name:#RRGGBB aus den :root-Bloecken, var()-Ketten aufgeloest.
 
-    SEIT SCHRITT 26 ZWEI BLOECKE UND ZWEI MODI. Die Farben stehen im Block
+    ZWEI BLOECKE UND ZWEI MODI. Die Farben stehen im Block
     des Branding-Repos (`:root {`, `--genem-*`), die Rollen der Anwendung im
     zweiten (`:root{`) und zeigen darauf. `modus='dunkel'` legt die
     Zuweisungen aus `:root[data-theme="dark"]` darueber — dieselben, die
@@ -111,17 +109,17 @@ def kontrast(a, b):
     return (hoch + 0.05) / (tief + 0.05)
 
 
-# Die Paare, die in der Oberflaeche tatsaechlich vorkommen — mit ihrer Rolle,
-# denn die Rolle bestimmt die Schwelle. SEIT SCHRITT 26 (Konzept MA) stehen
-# hier Rollen statt Leitwerte (`text` statt `asphalt`), und jedes Paar wird
-# zweimal gerechnet: hell und dunkel. Bis dahin hiessen die Paare nach den
-# Farben („Asphalt auf Schnee"); die Rollen schalten im Dark Mode um, die
-# Namen der Farben taeten es nicht.
+# Die Paare, die in der Oberflaeche tatsaechlich vorkommen — mit ihrer
+# Rolle, denn die Rolle bestimmt die Schwelle. Hier
+# stehen Rollen statt Leitwerte (`text` statt `asphalt`), und jedes
+# Paar wird zweimal gerechnet: hell und dunkel. Die Paare heissen nach den
+# Rollen, nicht nach den Farben („Asphalt auf Schnee"); die Rollen schalten
+# im Dark Mode um, die Namen der Farben taeten es nicht.
 PAARE = [
     ('Text auf Karte',                    'text',          'flaeche-karte',     4.5, 'Fliesstext'),
     ('Text auf Seite',                    'text',          'flaeche-seite',     4.5, 'Fliesstext ausserhalb von Karten'),
-    # Die Karte in der Rahmenkarte und der Rahmen selbst (Web 26.0.0,
-    # Variante C): hell Weiss auf neutral 75, dunkel Dunkelblau auf blau 900.
+    # Die Karte in der Rahmenkarte und der Rahmen selbst (Variante C): hell
+    # Weiss auf neutral 75, dunkel Dunkelblau auf blau 900.
     ('Text auf Innenkarte',               'text',          'flaeche-innenkarte', 4.5, 'Fliesstext in Karten im Rahmen'),
     ('Titel auf Innenkarte',              'text-titel',    'flaeche-innenkarte', 4.5, 'Kartentitel, Symbole'),
     ('Gedaempft auf Innenkarte',          'gedaempft',     'flaeche-innenkarte', 4.5, 'Kleinzeile, Feldnamen'),
@@ -192,7 +190,7 @@ PAARE = [
     ('Papierwarnung auf Papier',          'papier-warnung', 'papier',           4.5, 'Umgebungszeile im Druckblatt'),
     ('QR-Modul auf Schnee',               'asphalt',       'schnee',            4.5, 'QR-Code — immer dunkel auf hell, sonst liest ihn keine Kamera'),
     ('Schnee auf Markenflaeche',          'auf-dunkel',    'flaeche-marke',     4.5, 'Fuss unter der Anmeldekarte'),
-    # Die Karte (Leaflet) bleibt im Dark Mode hell (E-MA-14): Leitwerte.
+    # Die Karte (Leaflet) bleibt im Dark Mode hell: Leitwerte.
     ('Dunkelblau auf Schnee (Kartenschild)', 'dunkelblau', 'schnee',            4.5, 'Schild, Phasenpunkt, Pfeil, Kartenknopf'),
     ('Blau auf Schnee (Startring)',       'blau',          'schnee',            3.0, 'Ring am Ort, an dem die Spur beginnt'),
     ('Rot auf Schnee (Endring)',          'rot',           'schnee',            3.0, 'Ring am Ort, an dem die Spur endet'),
@@ -227,7 +225,7 @@ AUSNAHMEN = [
     ('Saeule als Balken auf Linie', 'diagramm-wert', 'linie',
      'Die Fuellung eines Anteilsbalkens auf seiner Spur (.balken-fuellung, '
      'R4-24): Zahl und Anteil stehen in derselben Zeile, der Balken traegt '
-     'nichts allein. Die Spur in Linie ist die freigegebene Form (M-R4-24).'),
+     'nichts allein. Die Spur in Linie ist die freigegebene Form.'),
     ('Radiopunkt gewaehlt', 'auswahl-linie', 'aktion',
      'Rand und Fuellung des gewaehlten Radiopunkts (.wahl-punkt) sind dieselbe '
      'Farbe; der Ring in --flaeche-feld dazwischen macht den Punkt.'),
@@ -248,18 +246,18 @@ AUSNAHMEN = [
     ('Speicherbalken 2', 'diagramm-2', 'flaeche-karte', 'wie „Speicherbalken".'),
     ('Speicherbalken 3', 'diagramm-3', 'flaeche-karte', 'wie „Speicherbalken".'),
     ('Kante der Kopfleiste im Dunkeln', 'genem-blau-700', 'dunkelblau',
-     'Linie unter der Kopfleiste im Dark Mode (Board MA-03): Sie trennt '
+     'Linie unter der Kopfleiste im Dark Mode: Sie trennt '
      'Dunkelblau von blau 900 und ist Zierrat; die Kopfleiste traegt keine '
      'Aussage ueber ihre Kante.'),
     ('Kartenzeichen auf heller Karte', 'genem-dunkelblau', 'genem-blau-100',
      'Rand des hervorgehobenen Phasenpunkts und Flaeche des aktiven '
      'Kartenknopfs (.pm-chip.hl, .map-ctrl-*): Sie liegen auf der Karte, und '
-     'die bleibt im Dark Mode hell (E-MA-14). Dunkelblau auf blau 100 11,26:1.'),
-    # Die Bedienelemente der Karte (Konzept OF, OF-07, E-OF-29): hell wie die
-    # Karte, deshalb Grundfarben statt Rollen.
+     'die bleibt im Dark Mode hell. Dunkelblau auf blau 100 11,26:1.'),
+    # Die Bedienelemente der Karte: hell wie die Karte, deshalb Grundfarben
+    # statt Rollen.
     ('Zeichen der Kartenknöpfe', 'dunkelblau', 'genem-neutral-75',
      'Zoom, Vollbild, Kartengroesse, Kartenart: Zeichen auf der Flaeche der '
-     'Kartenknoepfe, im Dark Mode hell wie die Karte (E-MA-14, E-OF-29).'),
+     'Kartenknoepfe, im Dark Mode hell wie die Karte.'),
     ('Rand der Kartenknöpfe', 'genem-neutral-600', 'genem-neutral-75',
      'Rand der Knopfgruppe und Ueberschrift „Kartenart" — der helle Wert von '
      '--linie-stark bzw. --gedaempft, im Dark Mode unveraendert.'),
@@ -397,9 +395,9 @@ def main():
         return selbstprobe()
     tok = token_lesen()
     abgeleitet, befunde = ohne_eintrag(io.open(CSS, encoding='utf-8').read(), tok)
-    # SEIT SCHRITT 26 ZWEI MODI: Jedes Paar wird hell UND dunkel gerechnet
-    # (Konzept MA, P-MA-01). Ein Paar, das nur in einem Modus vorkommt, gibt
-    # es nicht — die Rollen sind dieselben, nur ihre Werte wechseln.
+    # ZWEI MODI: Jedes Paar wird hell UND dunkel
+    # gerechnet. Ein Paar, das nur in einem Modus vorkommt, gibt es nicht
+    # — die Rollen sind dieselben, nur ihre Werte wechseln.
     modi = {m: rechnen(token_lesen(m)) for m in ('hell', 'dunkel')}
     schlecht = sum(n for _, n in modi.values())
 

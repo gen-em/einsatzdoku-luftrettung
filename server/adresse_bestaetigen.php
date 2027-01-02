@@ -20,12 +20,12 @@ require_once __DIR__ . '/konto_lib.php';
  * gerade ihren eigenen Link anklickt, weil der Mailclient ihn zweimal
  * abruft.
  *
- * DER LINK AENDERT NICHTS, ERST DER KNOPF (seit Web 24.12.0, KA-03,
- * F-KA-35). Bis dahin bestaetigte schon der Abruf per GET — und ein
- * Mailscanner, der Links vorab oeffnet, bestaetigte den Wechsel, bevor ihn
- * jemand gesehen hatte. Jetzt zeigt der Link eine Seite mit einem Knopf, und
- * die Aenderung geschieht per POST. Kein Formular-Token: Es gibt keine
- * Sitzung, und der 32-Byte-Token im Feld ist selbst der Nachweis.
+ * DER LINK AENDERT NICHTS, ERST DER KNOPF. Bestaetigte schon der Abruf
+ * per GET, bestaetigte ein Mailscanner, der Links vorab oeffnet, den
+ * Wechsel, bevor ihn jemand gesehen hat. Deshalb zeigt der Link eine
+ * Seite mit einem Knopf, und die Aenderung geschieht per POST. Kein
+ * Formular-Token: Es gibt keine Sitzung, und der 32-Byte-Token im Feld
+ * ist selbst der Nachweis.
  */
 
 $post  = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';

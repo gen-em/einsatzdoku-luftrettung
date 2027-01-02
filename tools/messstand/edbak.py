@@ -1,11 +1,10 @@
 """Eine Backup-Datei SCHREIBEN — das Gegenstück zu `vergleich/lesen.py`.
 
-SEIT WEB 23 FASSUNG 4. Der Einspielweg nimmt nur noch die
-mehrteilige Datei mit Nutzlast 13; die einteilige Fassung 3 mit Nutzlast 7,
-die dieses Werkzeug frueher schrieb, weist er ab. `schreiben_edbak_v4()`
-baut deshalb das ZIP, das auch der Browser baut (`einstellungen.php`,
-`assets/crypto.js` `sealTeil`): Manifest, Kopf, Eintragsteile, Spurteile mit
-Punktlisten.
+FASSUNG 4. Der Einspielweg nimmt nur die mehrteilige Datei mit
+Nutzlast 13; die einteilige Fassung 3 mit Nutzlast 7 weist er ab.
+`schreiben_edbak_v4()` baut deshalb das ZIP, das auch der Browser baut
+(`einstellungen.php`, `assets/crypto.js` `sealTeil`): Manifest, Kopf,
+Eintragsteile, Spurteile mit Punktlisten.
 
 WOFUER. Der Vervielfältiger (`vervielfaeltigen.py`) baut aus einem echten
 Referenz-Backup einen Großbestand. Er muss die entstandenen Nutzlasten
@@ -70,11 +69,10 @@ AAD_MARKE = "EDBAK4"
 def _web_version() -> str:
     """Die Fassung aus `server/version.php` — sie steht im Manifest.
 
-    Seit Web 26.0.0 weist das Einspielen jede Sicherung ab, deren
-    `web_version` unter 26 liegt (E-KA-100). Bis dahin schrieb dieses
-    Werkzeug „messstand" hinein, und der Messstand scheiterte an der ersten
-    Datei (06e). Der Inhalt ist Punktklartext, den der Browser beim
-    Einspielen selbst verschließt — er trägt kein altes Format."""
+    Geprüft wird sie nicht, sondern die Kennung; gelesen bleibt sie,
+    damit die Datei aussieht wie eine aus dem Browser. Der Inhalt
+    ist Punktklartext, den der Browser beim Einspielen selbst
+    verschließt — er trägt kein altes Format."""
     import re
     quelle = (pathlib.Path(__file__).resolve().parents[2] / "server" / "version.php").read_text("utf-8")
     m = re.search(r"^const WEB_VERSION = '([0-9.]+)';", quelle, re.M)
@@ -132,7 +130,7 @@ def schreiben_edbak_v4(kopf: dict, eintragsteile: list, spurteile: list, passwor
             z.writestr(name, b)
         spuren = sum(len(t.get("spuren", [])) for t in spurteile)
         punkte = sum(len(s.get("punkte", [])) for t in spurteile for s in t.get("spuren", []))
-        manifest = {"format": "einsatzdoku-backup-manifest", "fassung": 4, "kennung": kennung,
+        manifest = {"format": "nadoku-backup-manifest", "fassung": 4, "kennung": kennung,
                     "erzeugt_am": kopf.get("created_at"), "web_version": _web_version(),
                     "nutzlast": kopf.get("version"), "teile": teile,
                     "eintragsteile": len(eintragsteile),

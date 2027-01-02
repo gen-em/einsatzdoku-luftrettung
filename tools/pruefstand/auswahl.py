@@ -12,9 +12,9 @@
 Rückgabewert 0 = in Ordnung · 1 = Befund (bei `--abdeckung`: Dateien ohne
 eigene Probe) · 2 = die Probe selbst kam nicht zum Laufen.
 
-EINE ZUORDNUNG, NICHT ZWANZIG. Früher stand in jeder LIESMICH, wann ihr
-Werkzeug zu fahren sei — und in `CLAUDE.md` 6 eine zweite, kürzere Liste.
-Welche Probe zu einer Änderung gehörte, wusste man oder man wusste es nicht.
+EINE ZUORDNUNG, NICHT ZWANZIG. Wann ein Werkzeug zu fahren ist, steht
+hier und nicht in jeder LIESMICH noch einmal. Welche Probe zu einer
+Änderung gehörte, wusste man oder man wusste es nicht.
 
 Anlass: Nr. 217 (ein Kettenschritt, der zur Schnittstelle nicht passte).
 """
@@ -112,8 +112,8 @@ def demo_proben(a):
 
 
 def hinweis_proben(a):
-    """Die Proben mit `"hinweis": true` — rot gemessen heißt dort „Hinweis"
-    (E-PU-05): gemeldet, im Bericht, hält nicht auf. Nur `true` zählt, wie
+    """Die Proben mit `"hinweis": true` — rot gemessen heißt dort
+    „Hinweis": gemeldet, im Bericht, hält nicht auf. Nur `true` zählt, wie
     bei `demo`."""
     return {n for n, d in a.get('proben', {}).items() if isinstance(d, dict) and d.get('hinweis') is True}
 
@@ -141,16 +141,16 @@ def stufe_aus_fassungen(alt, neu):
     return 'klein', f'Korrekturstufe {txt}'
 
 
-# ---- Der Umfang: schmal oder voll (E-PU-01) --------------------------------
+# ---- Der Umfang: schmal oder voll --------------------------------
 #
-# DIE ZEHNERREGEL. Der volle Lauf — drei Engines, alle Breiten, alle Seiten —
-# fährt in jeder Hauptstufe und in `neben`, wenn die Spanne der Nebennummern
-# zwischen `main` und dem Zweig eine durch 10 teilbare Zahl erreicht oder
-# überschreitet (23.9 -> 23.10 und 23.9 -> 23.11 sind voll, 23.10 -> 23.11
-# nicht). Sonst ist der Lauf schmal, und was er misst, folgt der Berührung
-# (E-PU-02 bis -04). Die Regel liest nur die Fassungen und hält keinen
-# Zustand; `--voll` am Prüfstand erzwingt den vollen Lauf jederzeit.
-# Der Bericht trägt `umfang=…`, das Tor liest es gegen (bericht.py, Lage 7).
+# DIE ZEHNERREGEL. Der volle Lauf — drei Engines, alle Breiten, alle Seiten
+# — fährt in jeder Hauptstufe und in `neben`, wenn die Spanne der
+# Nebennummern zwischen `main` und dem Zweig eine durch 10 teilbare Zahl
+# erreicht oder überschreitet (23.9 -> 23.10 und 23.9 -> 23.11 sind voll,
+# 23.10 -> 23.11 nicht). Sonst ist der Lauf schmal, und was er misst, folgt
+# der Berührung. Die Regel liest nur die Fassungen und hält keinen Zustand;
+# `--voll` am Prüfstand erzwingt den vollen Lauf jederzeit. Der Bericht
+# trägt `umfang=…`, das Tor liest es gegen (bericht.py, Lage 7).
 SCHMAL = 'schmal'
 UMFAENGE = (SCHMAL, 'voll:hand', 'voll:haupt', 'voll:zehner')
 
@@ -174,19 +174,19 @@ def umfang_aus(stufe, alt, neu, voll=False):
         return 'voll:haupt', 'Hauptstufe'
     z = zehner(alt, neu) if stufe == 'neben' else None
     if z is not None:
-        return 'voll:zehner', f'Nebennummer {alt[1]} -> {neu[1]} erreicht {z} (Zehnerregel, E-PU-01)'
+        return 'voll:zehner', f'Nebennummer {alt[1]} -> {neu[1]} erreicht {z} (Zehnerregel)'
     return SCHMAL, 'keine Hauptstufe, keine Zehnergrenze, kein --voll'
 
 
-# ---- Die Engines je Berührung (E-PU-02, R89) ------------------------------
+# ---- Die Engines je Berührung ------------------------------
 #
 # Browserproben laufen im schmalen Lauf in Chromium allein. Firefox und
 # WebKit kommen dazu beim vollen Lauf und ab `neben`, wenn eine Datei aus
 # `umfang.stil` in pruefablauf.json berührt ist (Stylesheet, ui.php) — dort
 # entstehen die Unterschiede zwischen den Engines. In `klein` bleibt es bei
-# Chromium (R87, E-DM-08), außer mit --voll. Stufe 2 misst unverändert
-# dreifach. EINE Stelle: pruefen.sh fragt hier, bericht.py rechnet mit
-# derselben Funktion nach (Lage 6).
+# Chromium, außer mit --voll. Stufe 2 misst unverändert dreifach. EINE
+# Stelle: pruefen.sh fragt hier, bericht.py rechnet mit derselben Funktion
+# nach (Lage 6).
 MOTOREN_DREI = ('chromium', 'firefox', 'webkit')
 
 
@@ -197,9 +197,9 @@ def motoren_aus(stufe, umfang, dateien, stil):
     if stufe != 'klein':
         treffer_stil = sorted(d for d in dateien if passt(d, stil))
         if treffer_stil:
-            return MOTOREN_DREI, f"berührt: {', '.join(treffer_stil)} (E-PU-02)"
-        return ('chromium',), 'schmaler Lauf, kein Stylesheet und kein ui.php berührt (E-PU-02)'
-    return ('chromium',), 'Stufe klein (R87, E-DM-08)'
+            return MOTOREN_DREI, f"berührt: {', '.join(treffer_stil)}"
+        return ('chromium',), 'schmaler Lauf, kein Stylesheet und kein ui.php berührt'
+    return ('chromium',), 'Stufe klein'
 
 
 def stil_aus(a):
@@ -208,28 +208,30 @@ def stil_aus(a):
 
 
 def drei_aus(a):
-    """Die Dateien, die ab `neben` drei Engines verlangen: `stil` und die
-    Engine-Wahl selbst (`tools/motor.mjs`, E-PU-16) — wer den Start der
+    """Die Dateien, die ab `neben` drei Engines verlangen: `stil` und
+    die Engine-Wahl selbst (`tools/motor.mjs`) — wer den Start der
     Engines ändert, misst ihn in allen dreien."""
     u = a.get('umfang', {})
     return u.get('stil', []) + u.get('engine_wahl', [])
 
 
-# ---- Breiten und Seiten des Bilderlaufs (E-PU-03, -04, Q-PU-03) -----------
+# ---- Breiten und Seiten des Bilderlaufs -----------
 #
 # DIE SEITEN ÜBER IHRE EIGENE DATEI. Eine Seite aus tools/screenshots/
 # seiten.json gilt als berührt, wenn ihre Datei berührt ist (der Pfad ohne
-# Anfrage, ein Platzhalter über `umfang.platzhalter`). Jede ANDERE Datei, die
-# den Bilderlauf über ein Muster auslöst — eine Bibliothek, ein Skript,
-# ui.php, das Stylesheet, ein Werkzeug —, gilt als geteilt und bringt alle
-# Seiten. `umfang.neutral` löst nichts aus (die Fassungsnummer). Der volle
-# Lauf nimmt alle Seiten. Dieselbe Auslöseregel gilt für die Bedienprobe;
-# ihre Wege lassen sich keiner Seite zuordnen, sie fährt alle, wenn sie
-# läuft. Bis PU-04 übergab der Prüfstand nie `--nur`: `klein` maß alle
-# Seiten, obwohl die Doku „berührte Seiten" sagte (F-PU-07).
+# Anfrage, ein Platzhalter über `umfang.platzhalter`). Jede ANDERE Datei,
+# die den Bilderlauf über ein Muster auslöst — eine Bibliothek, ein
+# Skript, ui.php, das Stylesheet, ein Werkzeug —, gilt als geteilt und
+# bringt alle Seiten. `umfang.neutral` löst nichts aus (die
+# Fassungsnummer). Der volle Lauf nimmt alle Seiten. Dieselbe Auslöseregel
+# gilt für die Bedienprobe; ihre Wege lassen sich keiner Seite zuordnen,
+# sie fährt alle, wenn sie läuft. Der Prüfstand übergibt `--nur`: `klein`
+# misst nur die berührten Seiten.
 SEITEN_JSON = os.path.join(WURZEL, 'tools', 'screenshots', 'seiten.json')
 SEITEN_PROBEN = ('bilderlauf', 'bedienprobe')
-VORAB = ('erzeugen',)          # läuft vor den Riegeln, wenn ausgewählt (E-PU-07)
+# Was nur der volle Lauf dazuholt: der Bilderlauf in der dunklen Darstellung.
+VOLL_PROBEN = ('bilderlauf-dunkel',)
+VORAB = ('erzeugen',)          # läuft vor den Riegeln, wenn ausgewählt
 ALLE = 'alle'
 
 
@@ -241,9 +243,9 @@ def seiten_laden():
 def seitendatei(seite, platzhalter):
     """Die Datei unter server/ hinter einer Seite — None bei einem
     unbekannten Platzhalter (die Selbstprobe hält das bei null)."""
-    # Ohne Abfrageteil UND ohne Anker: Seit OF-06 zeigt `43b` eine Karte der
-    # Servereinstellungen (`betrieb_server.php#k-backup-ziele`), und bis OF-09
-    # schnitt diese Zeile nur `?` ab — die Datei hiess dann mit Anker.
+    # Ohne Abfrageteil UND ohne Anker: `43b` zeigt eine Karte der
+    # Servereinstellungen (`betrieb_server.php#k-backup-ziele`), deshalb
+    # faellt neben `?` auch der Anker weg.
     pfad = seite['pfad'].split('?')[0].split('#')[0]
     if pfad.startswith('__'):
         return platzhalter.get(pfad)
@@ -290,26 +292,26 @@ def breiten_aus(stufe, umfang, dateien, stil):
     if umfang != SCHMAL:
         return 'zehn', f'voller Lauf ({umfang})'
     if stufe == 'klein':
-        return 'drei', 'Stufe klein (E-PK-14)'
+        return 'drei', 'Stufe klein'
     treffer_stil = sorted(d for d in dateien if passt(d, stil))
     if treffer_stil:
-        return 'zehn', f"berührt: {', '.join(treffer_stil)} (E-PU-03)"
-    return 'fuenf', 'schmaler Lauf (E-PU-03, -11)'
+        return 'zehn', f"berührt: {', '.join(treffer_stil)}"
+    return 'fuenf', 'schmaler Lauf'
 
 
-# ---- Der ererbte Bericht (E-PU-13) ------------------------------------------
+# ---- Der ererbte Bericht ------------------------------------------
 #
 # In `neben` darf der Prüfstand das Ergebnis einer Probe vom DIREKTEN
 # VORGÄNGER auf demselben Zweig übernehmen, wenn dessen Bericht in seiner
-# Nachricht steht, über seinen eigenen Baum, die Probe dort grün war und der
-# Unterschied zwischen beiden Bäumen kein Muster dieser Probe trifft. Der
-# Bericht schreibt `NAME=ererbt:<Baum des Vorgängers>`, das Tor rechnet mit
-# derselben Funktion nach (bericht.py, Lage 8). Nie geerbt: die Riegel, der
-# Kreislauf `edbak`, alles beim vollen Lauf und außerhalb von `neben`, und
-# nichts von einem Bericht, der selbst erbt — spätestens jeder zweite Lauf
-# misst wieder alles, was er auswählt. Dazu (E-PU-18): Ist der Prüfstand
-# selbst berührt (`tools/pruefstand/`) oder eine Datei, die der Aufruf der
-# Probe nennt, erbt nichts davon.
+# Nachricht steht, über seinen eigenen Baum, die Probe dort grün war und
+# der Unterschied zwischen beiden Bäumen kein Muster dieser Probe trifft.
+# Der Bericht schreibt `NAME=ererbt:<Baum des Vorgängers>`, das Tor rechnet
+# mit derselben Funktion nach (bericht.py, Lage 8). Nie geerbt: die Riegel,
+# der Kreislauf `edbak`, alles beim vollen Lauf und außerhalb von `neben`,
+# und nichts von einem Bericht, der selbst erbt — spätestens jeder zweite
+# Lauf misst wieder alles, was er auswählt. Dazu: Ist der Prüfstand selbst
+# berührt (`tools/pruefstand/`) oder eine Datei, die der Aufruf der Probe
+# nennt, erbt nichts davon.
 #
 # Im Prüfstand ist der Vorgänger HEAD — gemessen wird der Arbeitsbestand,
 # der Commit kommt danach; im Tor ist es der erste Elter des Kopfs.
@@ -380,7 +382,7 @@ def erbfehler(name, stufe, umfang, vb, vbaum, diff, a, motoren=None, breiten=Non
     if name in a['riegel']['proben']:
         return 'ein Riegel — das Tor misst ihn selbst'
     if name in NIE_ERBEN:
-        return 'wird nie geerbt (Nr. 267, F-S11-48)'
+        return 'wird nie geerbt'
     if vb is None:
         return 'der Vorgänger trägt keinen Bericht (oder liegt schon auf main)'
     if not vbaum or not (vbaum.startswith(vb['baum']) or vb['baum'].startswith(vbaum)):
@@ -393,7 +395,7 @@ def erbfehler(name, stufe, umfang, vb, vbaum, diff, a, motoren=None, breiten=Non
         return f"beim Vorgänger nicht grün ({vb['werte'].get(name, 'fehlt')})"
     t = [d for d in diff if passt(d, ['tools/pruefstand/**'])]
     if t:
-        return f'der Prüfstand selbst ist berührt ({t[0]}, E-PU-18)'
+        return f'der Prüfstand selbst ist berührt ({t[0]})'
     grenze = STUFEN.index(stufe)
     for m in a['muster']:
         if name in m['proben'] and STUFEN.index(m['ab']) <= grenze:
@@ -403,7 +405,7 @@ def erbfehler(name, stufe, umfang, vb, vbaum, diff, a, motoren=None, breiten=Non
     p = a['proben'].get(name, {})
     t = [d for d in diff if passt(d, aufruf_pfade(p.get('aufruf', '')))]
     if t:
-        return f'das Werkzeug der Probe ist berührt ({t[0]}, E-PU-18)'
+        return f'das Werkzeug der Probe ist berührt ({t[0]})'
     if p.get('motoren') is True and vb['werte'].get('motoren') not in (motoren, '+'.join(MOTOREN_DREI)):
         return f"der Vorgänger lief in {vb['werte'].get('motoren', '(keiner Angabe)')}, verlangt {motoren}"
     if name == 'bilderlauf' and (vb['werte'].get('breiten'), vb['werte'].get('seiten')) != (breiten, seiten):
@@ -439,6 +441,8 @@ def proben_mit_umfang(proben, stufe, umfang, dateien, a, seiten):
             aus.remove(p)
         elif wahl is not None and p not in aus:
             aus.append(p)
+    if umfang != SCHMAL:
+        aus += [p for p in VOLL_PROBEN if p not in aus]
     return aus
 
 
@@ -571,10 +575,9 @@ def selbstprobe(a):
         ('server/assets/style.css trifft „stylesheet"',  'server/assets/style.css', 'stylesheet', True),
         ('server/assets/unlock.js trifft „krypto"',      'server/assets/unlock.js', 'krypto', True),
         ('watch/source/App.mc trifft „uhr"',             'watch/source/App.mc', 'uhr', True),
-        # Ein Glob gegen eine VERSIONIERTE Datei. Früher stand hier
-        # server/api/spurteil.php gegen das Muster server/api/spur*.php — eine
-        # erfundene Datei gegen einen Pfad, der nie eine echte traf; die Probe
-        # war grün, das Muster griff nie (Gegenprobe des Bestandsriegels).
+        # Ein Glob gegen eine VERSIONIERTE Datei. Ein Muster muss eine echte
+        # Datei treffen: server/api/spurteil.php gegen server/api/spur*.php
+        # waere gruen, obwohl es beide Dateien nicht gibt.
         ('server/adminbackup_lib.php trifft „backup"',   'server/adminbackup_lib.php', 'backup', True),
         # Die Spur-Endpunkte der Schnittstelle — im Muster „spur"; gemeint
         # waren sie schon, als server/api/spur*.php geschrieben wurde.
@@ -666,7 +669,7 @@ def selbstprobe(a):
             ('unlesbar bleibt unlesbar',
              stufe_mit_regeln(UNLESBAR, 'x', neu1, [regel])[0] == UNLESBAR),
         ]
-    # Die Zehnerregel (E-PU-01) — gegen die Grenzfälle, an denen sie kippt.
+    # Die Zehnerregel — gegen die Grenzfälle, an denen sie kippt.
     u = lambda s, a_, n_, v=False: umfang_aus(s, a_, n_, v)[0]
     grenzen += [
         ('zehner: 23.9 -> 23.11 ist voll (überschreitet)', u('neben', (23, 9, 0), (23, 11, 0)) == 'voll:zehner'),
@@ -684,7 +687,7 @@ def selbstprobe(a):
                                                              u('klein', (1, 1, 0), (1, 1, 1)), u('klein', (1, 1, 0), (1, 1, 1), True)}
                                                             == set(UMFAENGE)),
     ]
-    # Die Engines (E-PU-02) — gegen die ECHTE Liste `umfang.stil`.
+    # Die Engines — gegen die ECHTE Liste `umfang.stil`.
     st = stil_aus(a)
     m = lambda s, u_, d: motoren_aus(s, u_, d, st)[0]
     grenzen += [
@@ -699,7 +702,7 @@ def selbstprobe(a):
         ('motoren: klein mit --voll -> drei',               m('klein', 'voll:hand', []) == MOTOREN_DREI),
         ('motoren: ein anderes Stylesheet zieht nicht',     m('neben', SCHMAL, ['server/assets/druck.css']) == ('chromium',)),
     ]
-    # Seiten und Breiten (E-PU-03, -04, Q-PU-03) — gegen die ECHTE Seitenliste.
+    # Seiten und Breiten — gegen die ECHTE Seitenliste.
     se = seiten_laden()
     ph = a.get('umfang', {}).get('platzhalter', {})
     ohne_datei = [s['name'] for s in se if seitendatei(s, ph) is None]
@@ -742,6 +745,9 @@ def selbstprobe(a):
          b('klein', SCHMAL, ['server/index.php']) == 'drei' and b('neben', SCHMAL, ['server/index.php']) == 'fuenf'),
         ('breiten: neben mit style.css zehn, mit ui.php zehn',
          b('neben', SCHMAL, ['server/assets/style.css']) == 'zehn' and b('neben', SCHMAL, ['server/ui.php']) == 'zehn'),
+        ('proben: der dunkle Bilderlauf nur beim vollen Lauf',
+         'bilderlauf-dunkel' in proben_mit_umfang([], 'neben', 'voll:zehner', [], a, se)
+         and 'bilderlauf-dunkel' not in proben_mit_umfang([], 'neben', SCHMAL, ['server/index.php'], a, se)),
         ('breiten: voll zehn, auch in klein',
          b('klein', 'voll:hand', []) == 'zehn' and b('haupt', 'voll:haupt', []) == 'zehn'),
         ('breiten: motor.mjs hebt die Engines, nicht die Breiten',
@@ -751,8 +757,8 @@ def selbstprobe(a):
          all(f'{s}:' in open(os.path.join(WURZEL, 'tools', 'screenshots', 'aufnehmen.mjs'), encoding='utf-8').read()
              for s in ('drei', 'fuenf', 'zehn'))),
     ]
-    # Der ererbte Bericht (E-PU-13) — jede Lage, in der nicht geerbt wird,
-    # einzeln, gegen die ECHTE Zuordnung.
+    # Der ererbte Bericht — jede Lage, in der nicht geerbt wird, einzeln,
+    # gegen die ECHTE Zuordnung.
     vt = ('Prüfstand: neben · Baum aaaa1111bbbb2222 · Konfiguration web\n'
           '  syntax-php=php:1/0  spurprobe=0  jobprobe=0  ingestprobe=1\n'
           '  kreislauf-edbak=0  gpxprobe=0  motoren=chromium  umfang=schmal\n'
@@ -779,8 +785,8 @@ def selbstprobe(a):
          e('jobprobe', vb_=zerlegen(vt.replace('umfang=schmal', 'umfang=voll:hand'))) is not None),
         ('erbe: Bericht über einen anderen Baum -> misst',
          e('jobprobe', vb_=zerlegen(vt.replace('aaaa1111bbbb2222', 'ffff0000'))) is not None),
-        ('erbe: Prüfstand berührt -> misst (E-PU-18)',             e('jobprobe', ['tools/pruefstand/pruefen.sh']) is not None),
-        ('erbe: Werkzeug aus dem Aufruf berührt -> misst (E-PU-18)',
+        ('erbe: Prüfstand berührt -> misst',             e('jobprobe', ['tools/pruefstand/pruefen.sh']) is not None),
+        ('erbe: Werkzeug aus dem Aufruf berührt -> misst',
          e('jobprobe', ['tools/proben/jobs/probe.php']) is not None),
         ('erbe: Browserprobe, verlangt drei, Vorgänger Chromium -> misst',
          e('gpxprobe', mo='chromium+firefox+webkit') is not None),
@@ -812,15 +818,15 @@ def main():
     p.add_argument('--abdeckung', action='store_true')
     p.add_argument('--stufe-ermitteln', action='store_true')
     p.add_argument('--umfang-ermitteln', action='store_true',
-                   help='schmal oder voll:… mit Grund (E-PU-01); braucht --stufe')
+                   help='schmal oder voll:… mit Grund; braucht --stufe')
     p.add_argument('--voll', action='store_true', help='den vollen Lauf erzwingen')
     p.add_argument('--motoren', action='store_true',
-                   help='die Engines der Browserproben mit Grund (E-PU-02); braucht --stufe und --umfang')
+                   help='die Engines der Browserproben mit Grund; braucht --stufe und --umfang')
     p.add_argument('--umfang', choices=UMFAENGE)
     p.add_argument('--ererbt', action='store_true',
-                   help='welche Proben vom Vorgänger erben (E-PU-13), je Zeile Name und Baum; braucht --stufe und --umfang')
+                   help='welche Proben vom Vorgänger erben, je Zeile Name und Baum; braucht --stufe und --umfang')
     p.add_argument('--bilderlauf', action='store_true',
-                   help='Breitensatz und Seiten des Bilderlaufs mit Grund (E-PU-03, -04); braucht --stufe und --umfang')
+                   help='Breitensatz und Seiten des Bilderlaufs mit Grund; braucht --stufe und --umfang')
     p.add_argument('--selbstprobe', action='store_true')
     p.add_argument('--nur-proben', action='store_true',
                    help='nur die Probennamen, einer je Zeile — für pruefen.sh')
@@ -899,7 +905,7 @@ def main():
     riegel = a['riegel']['proben']
 
     if args.nur_proben:
-        # `erzeugen` vor den Riegeln (E-PU-07): `bestand` misst den frischen Stand.
+        # `erzeugen` vor den Riegeln: `bestand` misst den frischen Stand.
         vorab = [x for x in VORAB if x in proben]
         for n in vorab + riegel + [x for x in proben if x not in riegel and x not in vorab]:
             melde(n)

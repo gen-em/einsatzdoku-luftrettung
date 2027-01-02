@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * PASSKEYS ALS ZWEITER FAKTOR.
  *
@@ -73,12 +73,12 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * - DER IST NICHT GANZ STRENG: Die Form der ES256-Signatur prueft
  *   `pk_es256_form()` selbst — eine Folge mit genau zwei INTEGER zu 1 bis 33
  *   Byte, hoechstens 73 Byte, sonst eine Ablehnung mit Grund, bevor phpseclib
- *   sie sieht (seit der Nachpruefung, A-1, A-2: phpseclib liest BER, und eine
+ *   sie sieht (seit der Nachpruefung, A-2: phpseclib liest BER, und eine
  *   aufgeblaehte Eingabe kostete Hunderte Megabyte). Eine fuehrende Null in r
- *   oder s und die Laenge der Folge als `81 L` bleiben erlaubt; r und s werden
- *   im Bereich [1, n-1] geprueft, und eine andere Schreibweise derselben
- *   gueltigen Signatur macht keinen Angriff, weil jede Herausforderung einmal
- *   gilt.
+ *   oder s und die Laenge der Folge als `81 L` bleiben erlaubt; r und s
+ *   werden im Bereich [1, n-1] geprueft, und eine andere Schreibweise
+ *   derselben gueltigen Signatur macht keinen Angriff, weil jede
+ *   Herausforderung einmal gilt.
  * - AT IN EINER ANMELDUNG ist eine Ablehnung (strenger als WebAuthn 7.2; kein
  *   Authenticator setzt es dort).
  * - ERWEITERUNGEN MIT EINFACHEM WERT (`hmac-secret`, `credBlob` liefern
@@ -943,9 +943,9 @@ function pk_anlegen(int $userId, array $reg, string $bezeichnung): array
 }
 
 /**
- * Einen Passkey DIESES Kontos umbenennen (seit Web 24.10.0). Dieselbe
- * Säuberung und Höchstlänge wie beim Anlegen; leer ist erlaubt und heißt
- * „Passkey vom <Datum>". Am Schlüssel ändert das nichts.
+ * Einen Passkey DIESES Kontos umbenennen. Dieselbe Säuberung und
+ * Höchstlänge wie beim Anlegen; leer ist erlaubt und heißt „Passkey
+ * vom <Datum>". Am Schlüssel ändert das nichts.
  *
  * @return string ''  geändert (oder unverändert), sonst der Grund:
  *                'bezeichnung' (zu lang oder kein UTF-8), 'fehlt'

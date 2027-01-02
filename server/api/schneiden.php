@@ -283,7 +283,7 @@ function schnitt_ausfuehren(array $b, int $userId): never
         $misId = (int)$pdo->lastInsertId();
 
         /* `loeschen => false`: Der Einsatz ist eine Zeile alt, es gibt nichts
-         * zu ersetzen. Die Phasen tragen keine Koordinate, wie bisher. */
+         * zu ersetzen. Die Phasen tragen keine Koordinate. */
         $neuePhasen = [];
         foreach ($phasen as $ph => $wann) {
             $neuePhasen[] = ['phase' => $ph, 'occurred_at' => $wann];
@@ -300,7 +300,7 @@ function schnitt_ausfuehren(array $b, int $userId): never
         schnitt_vermerken($pdo, $userId, 'rest', (int)$seg['id'], $misId,
                           $vonTs, $bisTs, $genommen);
 
-        /* Der Diensttag muss den Einsatz umschliessen (JSON-Vertrag 4.4) —
+        /* Der Diensttag muss den Einsatz umschliessen (JSON-Vertrag 2.1) —
          * dieselbe Regel wie beim Nachtragen im Formular. */
         dt_zeitraum_fortschreiben($pdo, (int)$seg['day_id'], $beginn, $ende);
         return $misId;
@@ -388,13 +388,13 @@ function schnitt_rueckgaengig(array $b, int $userId): never
         }
     }
 
-    /* NACH DEM VERDICHTEN SIND DIE PUNKTE FORT (Konzept RD, F-RD-22). Der
-     * Wartungslauf oeffnet das Segment ohne die geschnittenen Punkte und packt
-     * nur den Rest; ein Rueckgaengig danach loeschte Einsatz und Spur, und
-     * die Punkte waeren nirgends mehr. Erkannt am Segment: ein Stueck der
-     * Stufe 2 oder 3, das zur Zeit des Schnitts oder spaeter entstanden ist.
-     * Wer AUS einem schon gepackten Segment schneidet, schneidet danach — der
-     * Vermerk ist juenger, und das Rueckgaengig bleibt moeglich. */
+    /* NACH DEM VERDICHTEN SIND DIE PUNKTE FORT. Der Wartungslauf oeffnet das
+     * Segment ohne die geschnittenen Punkte und packt nur den Rest; ein
+     * Rueckgaengig danach loeschte Einsatz und Spur, und die Punkte waeren
+     * nirgends mehr. Erkannt am Segment: ein Stueck der Stufe 2 oder 3, das
+     * zur Zeit des Schnitts oder spaeter entstanden ist. Wer AUS einem schon
+     * gepackten Segment schneidet, schneidet danach — der Vermerk ist
+     * juenger, und das Rueckgaengig bleibt moeglich. */
     foreach ($schnitte as $sn) {
         if (spur2_seit_gepackt($pdo, $sn['owner_type'], $sn['owner_id'], $sn['erstellt_am'])) {
             json_out(['error' => 'verdichtet',

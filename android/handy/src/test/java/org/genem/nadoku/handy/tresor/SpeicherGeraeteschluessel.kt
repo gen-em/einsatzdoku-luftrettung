@@ -28,10 +28,10 @@ class SpeicherGeraeteschluessel(
 /**
  * Ein Absender mit dem privaten Teil in der Hand — NUR IM PRÜFFALL.
  *
- * Die App hat so etwas seit KA-06f nicht mehr: Dort steht hinter dem
- * [Absender] der Keystore. Die Prüffälle brauchen es zweimal: als Schlüssel
- * der Software-Ablage, und für die Vektoren der Referenz, deren Absender
- * ein FESTER Schlüssel ist (`tools/proben/huelle/vektoren-2.json`).
+ * Die App hat so etwas nicht: Dort steht hinter dem [Absender] der
+ * Keystore. Die Prüffälle brauchen es zweimal: als Schlüssel der
+ * Software-Ablage, und für die Vektoren der Referenz, deren Absender ein
+ * FESTER Schlüssel ist (`tools/proben/huelle/vektoren-2.json`).
  *
  * `vereinbarungen` zählt mit — ein Prüffall kann daran ablesen, dass `Z_s`
  * je Hülle neu bestellt und nicht aufbewahrt wird.

@@ -1,12 +1,12 @@
-/* Druckblätter ohne Netz — Notfallblatt und Codeblatt (KA-02, F-KA-01, -36).
+/* Druckblätter ohne Netz — Notfallblatt und Codeblatt.
  * ===========================================================================
  *
  * WOFÜR. Der Wiederherstellungsschlüssel öffnet den Inhaltsschlüssel ohne
- * Passwort und ohne Server-Anteil. Bis KA-02 ging er zum Drucken per POST an
- * `notfallblatt.php` — über das Netz, durch jeden Proxy und jedes
- * Anfrageprotokoll dazwischen. Jetzt verlässt er den Tab nicht: Das
- * Blatt öffnet sich leer, meldet sich beim Fenster, das es geöffnet hat, und
- * bekommt seine Werte von dort über `postMessage`.
+ * Passwort und ohne Server-Anteil. Per POST an `notfallblatt.php` ginge er
+ * über das Netz, durch jeden Proxy und jedes Anfrageprotokoll dazwischen.
+ * Deshalb verlässt er den Tab nicht: Das Blatt öffnet sich leer, meldet
+ * sich beim Fenster, das es geöffnet hat, und bekommt seine Werte von dort
+ * über `postMessage`.
  *
  * WARUM `postMessage` UND NICHT DIE FRAGMENTKENNUNG (`#code`). Die erreicht
  * den Server zwar nicht, steht aber im Verlauf, und viele Browser gleichen
@@ -29,7 +29,7 @@
  * ist ein anderer.
  *
  * OHNE URSPRUNGSFENSTER KEIN BLATT. Wer die Adresse aus dem Verlauf aufruft,
- * sieht die Meldung „lässt sich nicht nachträglich drucken" — wie bisher.
+ * sieht die Meldung „lässt sich nicht nachträglich drucken".
  */
 (function () {
   'use strict';

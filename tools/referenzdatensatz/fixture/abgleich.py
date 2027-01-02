@@ -5,8 +5,8 @@ Anlass: Nr. 388 — die eingecheckte Fixture war vom 27.09.2026, die Referenz
 vom 19.10.2026, und beide trugen verschiedene Bestände (67 292 gegen
 67 478 Punkte), ohne dass etwas es meldete (Konzept RD, F-RD-01, Q-RD-08).
 
-Seit Fixture-Format 4 (KA-13) liegen die Spuren verschlossen in der Fixture;
-gezählt wird der Klartextumriss ihrer Stücke (`umriss_fixture()`).
+Seit Fixture-Format 4 liegen die Spuren verschlossen in der Fixture; gezählt
+wird der Klartextumriss ihrer Stücke (`umriss_fixture()`).
 
 Verglichen werden Zahlen, kein Inhalt: Diensttage, Einsätze und Ruhesegmente
 mit ihrem Papierkorb, Schnitte und Löschvermerke, und je Spur (über die
@@ -46,11 +46,13 @@ import pathlib
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parents[2]
 REFERENZ = HIER.parent / "referenz"
 UMRISS = REFERENZ / "umriss.json"
 FIXTURE = WURZEL / "server" / "demo" / "fixture.json.gz"
-EDBAK_PASSWORT = "nadokudemo0815"      # wie referenz_export.mjs und kreislauf.py
+EDBAK_PASSWORT = DEMO_PASSWORT      # wie referenz_export.mjs und kreislauf.py
 
 
 def umriss_aus(daten: dict, n_von) -> dict:
@@ -76,8 +78,8 @@ def umriss_aus(daten: dict, n_von) -> dict:
 
 
 def umriss_fixture(fx: dict) -> dict:
-    """Der Umriss einer Fixture. Bis Format 3 stehen die Punkte im Eintrag;
-    Format 4 (KA-13) trägt sie verschlossen in Stücken (`spuren`), und
+    """Der Umriss einer Fixture. Bis Format 3 stehen die Punkte im
+    Eintrag; Format 4 trägt sie verschlossen in Stücken (`spuren`), und
     gezählt wird deren Klartextumriss — Punktzahl, Stufe und `n_original`
     stehen neben der Hülle, wie auf dem Server. Öffnen muss der Abgleich
     dafür nichts; ob die Stücke AUFGEHEN, misst er nicht (das tut die

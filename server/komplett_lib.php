@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Komplett-Backup der Installation.
  *
@@ -14,7 +14,7 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * Serverschluessel — also genau das, womit sich diese Datei oeffnen laesst.
  * Beides in dieselbe Datei zu legen hiesse, das Schloss an den Schluessel zu
  * binden. `config.php` gehoert ins getrennt aufbewahrte WIEDERANLAUFPAKET
- * (docs/Technik.md, Abschnitt 13). Ebenfalls nicht drin: die Dateiablage unter
+ * (docs/Betreiberhandbuch.md). Ebenfalls nicht drin: die Dateiablage unter
  * `sicherungen/` — die Kontopakete sichern nichts, was nicht ohnehin in der
  * Datenbank steht, und wuerden die Datei vervielfachen.
  *
@@ -112,7 +112,7 @@ const KOMP_ORDNER = 'komplett';
  * Tabelle => Grund, wie er im Dumpkopf steht.
  */
 const KOMP_OHNE_ZEILEN = [
-    'sicherheit_ereignisse' => 'IP- und E-Mail-Adressen, verfallen nach 30 Tagen (E-P5a-09)',
+    'sicherheit_ereignisse' => 'IP- und E-Mail-Adressen, verfallen nach 30 Tagen',
     'rate_limits'           => 'Zähler und Sperren nach IP-Adresse, verfallen von selbst',
 ];
 
@@ -318,9 +318,9 @@ function komp_tabellen(PDO $pdo): array
 
     /* DIE ALIASE SIND NOETIG, nicht Zierde: MySQL 8 liefert die Spalten von
      * information_schema in Versalien (`COLUMN_NAME`), MariaDB klein. Ohne
-     * festen Namen fand `$c['column_name']` auf MySQL nichts, und jede Zeile
-     * ging als `INSERT INTO t (``) VALUES (NULL)` in den Dump — auf Staging
-     * (MySQL 8.4) bis Web 27.0.0 jeder Komplett-Stand, unbemerkt. */
+     * festen Namen findet `$c['column_name']` auf MySQL nichts, und jede
+     * Zeile ginge unbemerkt als `INSERT INTO t (``) VALUES (NULL)` in den
+     * Dump. */
     $st = $pdo->prepare('SELECT column_name AS column_name, data_type AS data_type,
                                 column_type AS column_type
                            FROM information_schema.columns
@@ -584,12 +584,9 @@ function komp_dump_schub(PDO $pdo, array &$z, callable $zeitLinks, float $reserv
     /* ERST JETZT DIE ERSTBELEGUNG — nach dem Zurueckschneiden und nach dem
      * moeglichen Neuanlauf.
      *
-     * SIE STAND FRUEHER DAVOR, und das war falsch: Der Neuanlauf loescht
-     * `folge`, `i` und die uebrigen Marken, und danach lief die Schleife in
-     * ein `count(null)`. Aufgefallen ist es der Probe (Teil 8) und nicht dem
-     * Lesen — im Regelfall gibt es den Zweig ja nicht. Die Reihenfolge ist
-     * jetzt die, in der man sie erzaehlen wuerde: zurueckschneiden, notfalls
-     * neu anfangen, dann belegen, was fehlt. */
+     * NICHT DAVOR: Der Neuanlauf loescht `folge`, `i` und die uebrigen
+     * Marken, und danach liefe die Schleife in ein `count(null)`. Also:
+     * zurueckschneiden, notfalls neu anfangen, dann belegen, was fehlt. */
     $tabellen = komp_tabellen($pdo);
     if (!isset($z['folge'])) {
         $r = komp_reihenfolge($pdo, $tabellen);
@@ -866,7 +863,7 @@ function komp_kopfzeilen(PDO $pdo, array $tabellen, array $z): array
     try { $server = (string)$pdo->getAttribute(PDO::ATTR_SERVER_VERSION); } catch (Throwable) {}
 
     $raus = [
-        '-- Einsatzdokumentation Notarzt — Komplett-Backup der Installation',
+        '-- Gen-EM NAdoku — Komplett-Backup der Installation',
         '-- Erzeugt am:        ' . iso_utc() . ' (UTC)',
         '-- Web-Version:       ' . (defined('WEB_VERSION') ? WEB_VERSION : 'unbekannt'),
         '-- Migrationsstand:   ' . ($stand !== '' ? $stand : 'keiner') . ' (' . $zahl . ' Einträge)',
@@ -876,10 +873,10 @@ function komp_kopfzeilen(PDO $pdo, array $tabellen, array $z): array
         '-- NICHT ENTHALTEN: config.php (Datenbankzugang, Serverschlüssel, SMTP).',
         '-- Sie gehört ins getrennt aufbewahrte Wiederanlaufpaket; ohne den',
         '-- Serverschlüssel daraus ist eine versiegelte Fassung dieser Datei',
-        '-- nicht zu öffnen. Siehe docs/Technik.md, Abschnitt 13.',
+        '-- nicht zu öffnen. Siehe docs/Betreiberhandbuch.md.',
         '-- OHNE ZEILEN: ' . implode(', ', array_keys(KOMP_OHNE_ZEILEN))
             . ' — das Schema steht darin, die Zeilen nicht: IP- und',
-        '-- E-Mail-Adressen mit eigener, kurzer Frist (E-P5a-09). Nach dem',
+        '-- E-Mail-Adressen mit eigener, kurzer Frist. Nach dem',
         '-- Einspielen beginnen Ratenschutz und Sperrereignisse leer.',
         '--',
         '-- Einspielbar mit:   mysql -uNUTZER -pPASSWORT DATENBANK < dump.sql',
@@ -911,7 +908,7 @@ function komp_kopfzeilen(PDO $pdo, array $tabellen, array $z): array
  *
  * WARUM HAEPPCHEN UND NICHT EIN GUSS. AES-GCM verlangt, dass Klartext und
  * Chiffre am Stueck im Speicher liegen. Bei einer Datenbank von 200 MB waeren
- * das 400 MB gegen ein Budget von 64 (Z3). Bloecke von 256 KB kosten
+ * das 400 MB gegen ein Budget von 64. Bloecke von 256 KB kosten
  * unabhaengig von der Dateigroesse denselben halben Megabyte.
  *
  * DER ZAEHLER STEHT IN DEN ZUSATZDATEN (wie bei den versiegelten Teilen
@@ -1104,14 +1101,13 @@ function komp_siegel_schub(string $quelle, string $ziel, string $schluessel,
             /* DIE GUELTIGE LAENGE WIRD MITGEZAEHLT, NICHT MIT `ftell()`
              * ERFRAGT. Auf einem Handle im Anhaengemodus (`'ab'`) beginnt
              * `ftell()` bei null und zaehlt nur, was DIESE Anfrage
-             * geschrieben hat — der Kopf und die Bloecke frueherer Haeppchen
-             * fehlen darin. Das naechste
-             * Haeppchen schnitte die Datei dann auf diese zu kleine Zahl
-             * zurueck, mitten in einen schon geschriebenen Block, und das
-             * Backup liesse sich nie mehr oeffnen.
-             * Gezaehlt wird erst nach einem vollstaendigen Schreiben: Ein
-             * halber Block zaehlt nicht, und der naechste Lauf schneidet ihn
-             * weg. */
+             * geschrieben hat — der Kopf und die Bloecke der anderen
+             * Haeppchen fehlen darin. Das naechste Haeppchen schnitte die
+             * Datei dann auf diese zu kleine Zahl zurueck, mitten in einen
+             * schon geschriebenen Block, und das Backup liesse sich nie mehr
+             * oeffnen. Gezaehlt wird erst nach einem vollstaendigen
+             * Schreiben: Ein halber Block zaehlt nicht, und der naechste
+             * Lauf schneidet ihn weg. */
             $satz = pack('N', strlen($chiffre)) . $nonce . $tag . $chiffre;
             if (fwrite($zh, $satz) !== strlen($satz)) {
                 throw new RuntimeException('Die Versiegelung liess sich nicht vollständig '
@@ -1147,17 +1143,17 @@ function komp_oeffnen(string $pfad, string $schluessel, callable $hinaus): int
     $fh = fopen($pfad, 'rb');
     if ($fh === false) { throw new RuntimeException('Die Datei liess sich nicht öffnen.'); }
     fseek($fh, $k['ab']);
-    /* DIE GRÖSSE VOM GEÖFFNETEN HANDLE, NICHT `filesize()`.
-     * `filesize()` geht über den Stat-Cache von PHP, und der kennt die Datei
-     * womöglich aus einem früheren Aufruf DIESES Prozesses — kürzer, als sie
-     * jetzt ist. Dann hält diese Schleife einen mittleren Block für den
-     * letzten, die Endemarkierung in den Zusatzdaten passt nicht, und ein
-     * heiles Backup heißt „verändert oder unvollständig". Gemessen am
-     * 21.10.2026 in der Komplettprobe (versiegeln über drei Häppchen, dann
-     * öffnen, ein Prozess): rot unter PHP 8.3.6, mit `fstat()` grün. Im
-     * Betrieb liegen Versiegeln und Öffnen in verschiedenen Anfragen, und
-     * vor dem Umhängen steht ohnehin ein `clearstatcache()`; die Stelle soll
-     * trotzdem nicht davon abhängen. */
+    /* DIE GRÖSSE VOM GEÖFFNETEN HANDLE, NICHT `filesize()`. `filesize()`
+     * geht über den Stat-Cache von PHP, und der kennt die Datei womöglich
+     * aus einem anderen Aufruf DIESES Prozesses — kürzer, als sie jetzt ist.
+     * Dann hält diese Schleife einen mittleren Block für den letzten, die
+     * Endemarkierung in den Zusatzdaten passt nicht, und ein heiles Backup
+     * heißt „verändert oder unvollständig". Gemessen am 21.10.2026 in der
+     * Komplettprobe (versiegeln über drei Häppchen, dann öffnen, ein
+     * Prozess): rot unter PHP 8.3.6, mit `fstat()` grün. Im Betrieb liegen
+     * Versiegeln und Öffnen in verschiedenen Anfragen, und vor dem Umhängen
+     * steht ohnehin ein `clearstatcache()`; die Stelle soll trotzdem nicht
+     * davon abhängen. */
     $gesamt = (int)(fstat($fh)['size'] ?? 0);
     $i = 0;
     try {
@@ -1714,15 +1710,15 @@ function komp_ausgeben_klar(string $datei, callable $hinaus): int
  * bleibt der Speicherbedarf bei einer halben Megabyte, gleich wie gross die
  * Datei ist — und die Ausgabe faengt an, bevor das Ende gelesen ist.
  *
- * EINE PBKDF2 JE VORGANG (Z3), nicht eine je Block.
+ * EINE PBKDF2 JE VORGANG, nicht eine je Block.
  *
  * @param callable $hinaus fn(string $stueck): void
  */
 function komp_ausgeben_passphrase(string $datei, string $passwort, callable $hinaus): int
 {
     if (!komp_name_gueltig($datei)) { throw new RuntimeException('Unbekanntes Backup.'); }
-    /* DIE MINDESTLÄNGE EINES KONTOPASSWORTS (seit Web 24.13.0, KA-05,
-     * F-KA-40, E-KA-33; bis dahin 8). Sie verschließt den ganzen Stand. */
+    /* DIE MINDESTLÄNGE EINES KONTOPASSWORTS. Sie verschließt den ganzen
+     * Stand. */
     if (mb_strlen($passwort) < PW_MIN_LAENGE) {
         throw new RuntimeException('Die Passphrase muss mindestens ' . PW_MIN_LAENGE . ' Zeichen haben.');
     }

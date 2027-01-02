@@ -21,25 +21,23 @@
 # das liegt in diesem Abbild unter /opt/node22/lib/node_modules, nicht im
 # Projekt. Deshalb die Zeile NODE_PATH unten.
 #
-# JE ENGINE EINE LISTE (seit Schritt 26, Backlog Nr. 411). Die drei Engines
-# benennen dieselbe Verschiebung verschieden — Chromium `bottom, inset, top`,
-# Firefox `bottom, top`, WebKit dazu `size` —, und eine Liste konnte deshalb
-# nie fuer alle drei stimmen. Bei kleinen Aenderungen fiel das nicht auf; der
-# Farbumbau aus Konzept MA (2 767 Signaturen) machte es unuebersehbar. Die
-# Engine kommt aus MOTOR (Vorgabe chromium, wie `motorWahl()`).
+# JE ENGINE EINE LISTE. Die drei Engines benennen dieselbe Verschiebung
+# verschieden — Chromium `bottom, inset, top`, Firefox `bottom, top`, WebKit
+# dazu `size` —, und eine Liste konnte deshalb nie fuer alle drei stimmen.
+# Bei kleinen Aenderungen fiel das nicht auf; der Farbumbau aus Konzept MA (2
+# 767 Signaturen) machte es unuebersehbar. Die Engine kommt aus MOTOR
+# (Vorgabe chromium, wie `motorWahl()`).
 #
 # DIE LISTE DER GEPLANTEN ABWEICHUNGEN: Steht
-# `tools/stilvergleich/geplant-<motor>.txt`, ist der Lauf gruen, wenn die gemessenen
-# Abweichungen genau diese Liste sind — nicht weniger, nicht mehr. Fehlt sie
-# oder ist sie leer, gilt wie bisher: null Abweichungen. Der Weg bei einer
-# gewollten Gestaltungsaenderung: `gegen.sh --schreiben`, die Datei lesen,
-# committen.
+# `tools/stilvergleich/geplant-<motor>.txt`, ist der Lauf gruen, wenn die
+# gemessenen Abweichungen genau diese Liste sind — nicht weniger, nicht
+# mehr. Fehlt sie oder ist sie leer, gilt die Vorgabe: null Abweichungen.
+# Der Weg bei einer gewollten Gestaltungsaenderung: `gegen.sh --schreiben`,
+# die Datei lesen, committen.
 #
-# NACH DEM MERGE WIRD SIE NICHT MEHR GELEERT (26.09.2026). Die
-# Liste des Vergleichsstands geht als `--geerbt` mit: Eine Zeile, die dort
-# wortgleich steht und nicht gemessen wird, zaehlt nicht. Bis dahin war das
-# ein Handgriff nach jedem Merge, und wer ihn vergass, bekam beim naechsten
-# Zweig die Zeilen als „geplant, aber nicht gemessen" rot.
+# NACH DEM MERGE WIRD SIE NICHT GELEERT. Die Liste des Vergleichsstands
+# geht als `--geerbt` mit: Eine Zeile, die dort wortgleich steht und
+# nicht gemessen wird, zaehlt nicht.
 set -euo pipefail
 
 SCHREIBEN=""
@@ -71,9 +69,9 @@ if [ -n "$SCHREIBEN" ]; then LISTE=(--geplant-schreiben "$GEPLANT")
 elif [ -f "$GEPLANT" ]; then
     LISTE=(--geplant "$GEPLANT")
     # Fehlt die Liste im Vergleichsstand, gibt es nichts zu erben — dann
-    # bleibt es bei der strengen Zaehlung, nicht bei einem Abbruch.
-    # Im Vergleichsstand zuerst die Liste derselben Engine, sonst die eine
-    # gemeinsame aus der Zeit vor Nr. 411.
+    # bleibt es bei der strengen Zaehlung, nicht bei einem Abbruch. Im
+    # Vergleichsstand zuerst die Liste derselben Engine, sonst die eine
+    # gemeinsame ohne Engine im Namen.
     if git -C "$WURZEL" show "$REF:tools/stilvergleich/geplant-$MOTOR.txt" > "$GEERBT" 2>/dev/null \
        || git -C "$WURZEL" show "$REF:tools/stilvergleich/geplant.txt" > "$GEERBT" 2>/dev/null; then
         LISTE+=(--geerbt "$GEERBT")

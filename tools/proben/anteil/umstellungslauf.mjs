@@ -30,6 +30,7 @@
  * Rückgabewert: 0 = alle Erwartungen erfüllt, 1 = mindestens eine nicht.
  */
 import { spawnSync } from 'node:child_process';
+import { DEMO_PASSWORT } from '../../referenzdatensatz/demo-zugang.mjs';
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
 const PW = await import('file://' + MODUL);
@@ -154,13 +155,12 @@ async function anmelden(mail, pass) {
   await seite.fill('input[name="email"]', mail);
   await seite.fill('input[name="password"]', pass);
   await seite.click('#loginform button[type="submit"]');
-  /* NICHT MEHR `waitForURL(… !login.php)`. Ein Konto
-   * mit Zweitfaktor steht nach dem Passwort WIEDER unter `login.php` und
-   * wird nach dem Code gefragt; `nachDemPasswort()` (motor.mjs) geht diesen
-   * Schritt und meldet das Einrichtungstor als Scheitern. Die beiden Konten
-   * dieses Laufs (`umlauf-csv@…`, Demo) haben keinen Zweitfaktor — der
-   * Schritt steht hier, damit ein anderes Konto nicht 120 Sekunden ins
-   * Leere wartet.
+  /* NICHT `waitForURL(… !login.php)`. Ein Konto mit Zweitfaktor steht nach
+   * dem Passwort WIEDER unter `login.php` und wird nach dem Code gefragt;
+   * `nachDemPasswort()` (motor.mjs) geht diesen Schritt und meldet das
+   * Einrichtungstor als Scheitern. Die beiden Konten dieses Laufs
+   * (`umlauf-csv@…`, Demo) haben keinen Zweitfaktor — der Schritt steht
+   * hier, damit ein anderes Konto nicht 120 Sekunden ins Leere wartet.
    *
    * Auf `'load'` wartet auch dieser Weg nicht: Er sieht auf das Dokument,
    * nicht auf die Kartenkacheln von `tile.openstreetmap.org`, die hinter dem
@@ -199,7 +199,7 @@ upgrades = [];
  * auf die nächste Seite brach die Anfrage im Browser ab, der Server stellte
  * trotzdem um — und die nächste Seite trug eine Hülle, an die der Schlüssel
  * nicht gebunden war (Dialog). Das war ein Wettlauf der Probe, nicht der
- * Anwendung (gefunden in KA-07). */
+ * Anwendung . */
 const umgestellt = seite.waitForResponse((r) => r.url().includes('kdf_upgrade.php'), { timeout: 30000 })
   .catch(() => null);
 {
@@ -241,9 +241,8 @@ await seite.waitForTimeout(1500);
 const lesbar = await seite.evaluate(async () => {
   const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
   if (!ck) { return { ck: false }; }
-  /* Über das Standbuch, wie jeder Leseweg der Anwendung: Der Block ist
-   * `edk2:` und an die client_ref gebunden (bis KA-07 `EdCrypto.decrypt()`,
-   * das es seit Web 27 nicht mehr gibt). */
+  /* Über das Standbuch, wie jeder Leseweg der Anwendung: Der
+   * Block ist `edk2:` und an die client_ref gebunden. */
   const eintrag = await EdCrypto.inhaltLesen();
   const schluessel = eintrag && eintrag.schluessel;
   const r = await fetch('api/suchindex.php', { credentials: 'same-origin' });
@@ -293,12 +292,11 @@ pruefe('unter 5 ms je Ableitung', dauer.median < 5, true);
 
 /* ---- 5. Entsperrdialog in einem neuen Tab ------------------------------ */
 console.log('\n5. Entsperrdialog öffnet die edka2:-Hülle');
-/* EIN BROWSER OHNE SCHLÜSSELABLAGE, mit derselben Anmeldung. Seit Web 23.4.0
- * liegt der Inhaltsschlüssel in IndexedDB für alle Tabs (R17-25); ein neuer
- * Tab im selben Kontext braucht keinen Dialog, und dieser Schritt maß bis
- * KA-07 deshalb „0 Dialoge" als Fehler. `storageState()` trägt Cookies und
- * localStorage, IndexedDB nur auf Verlangen — also genau: angemeldet, aber
- * ohne Schlüssel. */
+/* EIN BROWSER OHNE SCHLÜSSELABLAGE, mit derselben Anmeldung. Der
+ * Inhaltsschlüssel liegt in IndexedDB für alle Tabs; ein neuer Tab im
+ * selben Kontext braucht keinen Dialog, und „0 Dialoge" ist hier richtig.
+ * `storageState()` trägt Cookies und localStorage, IndexedDB nur auf
+ * Verlangen — also genau: angemeldet, aber ohne Schlüssel. */
 const ohneAblage = await browser.newContext({ ignoreHTTPSErrors: istOertlich(BASIS),
                                               storageState: await ctx.storageState() });
 const tab = await ohneAblage.newPage();
@@ -313,20 +311,19 @@ if (await dlg.count()) {
   pruefe('nach richtigem Passwort ist der Dialog zu',
          await tab.locator('dialog.dialog[open]').count(), 0);
 }
-/* DEN ZWEITEN TAB SCHLIESSEN, UND ZWAR SOFORT. Der Prüfstand fuhr gegen
- * `php -S`, und der bediente früher EINE Anfrage zur Zeit
- * (heute vier Arbeiter, `lokal_starten.sh`). Ein zweiter offener Tab
- * mit einer Karte hält die Leitung besetzt; der nächste Schritt wartete
- * daraufhin minutenlang auf eine Seite, die einzeln in 1,7 Sekunden da ist
- * (gemessen 14.09.2026). Das sah aus wie ein Fehler der Anmeldung und war
- * einer des Prüfmittels. */
+/* DEN ZWEITEN TAB SCHLIESSEN, UND ZWAR SOFORT. Der Prüfstand fährt gegen
+ * `php -S` mit vier Arbeitern (`lokal_starten.sh`). Ein zweiter offener
+ * Tab mit einer Karte hält die Leitung besetzt; der nächste Schritt
+ * wartete daraufhin minutenlang auf eine Seite, die einzeln in 1,7
+ * Sekunden da ist (gemessen 14.09.2026). Das sah aus wie ein Fehler der
+ * Anmeldung und war einer des Prüfmittels. */
 await tab.close();
 await ohneAblage.close();
 
 /* ---- 6. Demo-Konto bleibt auf edk2: ------------------------------------ */
 console.log('\n6. Demo-Konto');
 upgrades = [];
-const demoFehler = await anmelden('demo@gen-em.org', 'nadokudemo0815');
+const demoFehler = await anmelden('demo@gen-em.org', DEMO_PASSWORT);
 if (demoFehler) {
   /* NICHT GEMESSEN, UND WARUM — statt eines roten Hakens für etwas, das
    * die Anwendung richtig macht. Die Mengenbremse des Demo-Kontos
@@ -334,7 +331,7 @@ if (demoFehler) {
    * hintereinander fährt, löst sie aus. Das ist kein Fehler der
    * Umstellung, und es als einen zu zählen wäre eine falsche Zahl. */
   console.log(`  NICHT GEMESSEN — ${demoFehler}`);
-  console.log('  (Die Mengenbremse des Demo-Kontos, E-P1-20: 20 Anmeldungen '
+  console.log('  (Die Mengenbremse des Demo-Kontos: 20 Anmeldungen '
     + 'je Stunde. Sie löst sich von selbst; der Demo-Teil misst beim '
     + 'nächsten Lauf wieder.)');
   nichtGemessen += 5;

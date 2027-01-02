@@ -112,8 +112,8 @@ try {
              * Einsatzorts liegt im `pat_blob` (`ortshoehe`), und die Seite
              * liest sie dort nach dem Entsperren. */
             'pat_blob'   => !empty($m['pat_blob']) ? (string)$m['pat_blob'] : null,
-            /* Die Kennung dazu: Ein gebundener Block (`edk2:`, KA-06) geht nur an
-             * seiner Stelle auf. */
+            /* Die Kennung dazu: Ein gebundener Block (`edk2:`) geht nur an seiner
+             * Stelle auf. */
             'client_ref' => (string)$m['client_ref'],
         ];
     }
@@ -161,14 +161,13 @@ try {
      * Diensttage des Zeitraums TRAGEN.
      *
      * NUR LUFT. `day_capabilities` fuehrt weder Konto noch Papierkorb, der
-     * Join auf `days` ist deshalb Pflicht — und die Einschraenkung auf
-     * `kind = 'air'` ist es auch: Die Migration `2026_08_17_notarzt_erweiterung`
-     * hat 2026 JEDEM damals bestehenden Diensttag beide Faehigkeiten
-     * gegeben, ohne nach der Art zu fragen (migration_lib.php). Auf einem
-     * gewachsenen Bestand traegt deshalb auch ein NEF-Tag von 2025 die Winde.
-     * Ohne diese Zeile stuenden die Kacheln in jedem Zeitraum, der einen
-     * Alttag enthaelt — und die Aenderung saehe richtig aus, waehrend sie nur
-     * die Altlast zeigt.
+     * Join auf `days` ist deshalb Pflicht — und die Einschraenkung auf `kind
+     * = 'air'` ist es auch: Aeltere Diensttage tragen beide Faehigkeiten,
+     * gleich welcher Art (Migration `2026_08_17_notarzt_erweiterung`,
+     * migration_lib.php). Auf einem gewachsenen Bestand traegt deshalb auch
+     * ein NEF-Tag von 2025 die Winde. Ohne diese Zeile stuenden die Kacheln
+     * in jedem Zeitraum, der einen Alttag enthaelt — und die Aenderung saehe
+     * richtig aus, waehrend sie nur die Altlast zeigt.
      *
      * DER ARTFILTER IST DIE REGEL, NICHT NUR EINE HERLEITUNG AUS DER
      * MIGRATION. Ein Rettungsmittel des Typs Bergwacht darf die Faehigkeiten

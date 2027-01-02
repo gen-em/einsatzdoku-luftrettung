@@ -89,9 +89,8 @@ Pruefablauf.md 4:
              genau so, wie der Erzeuger sie JETZT ausgibt, jede genau einmal,
              und es gibt genau vier Blöcke mit seiner Marke. Eine Funktion in
              ui.php, eine Regel in style.css, ein Symbol mehr — und die
-             Tabelle ist rot, bis sie neu erzeugt ist. Bis dahin stand in
-             CLAUDE.md 5 nur, dass man es tun soll; gemessen hat es niemand,
-             und alle vier Tabellen waren veraltet
+             Tabelle ist rot, bis sie neu erzeugt ist. Dass man es tun soll,
+             steht in CLAUDE.md 5; ungemessen veralten die Tabellen
 
 Eine fünfzehnte Regel hält die
 Browserwerkzeuge an die drei Engines:
@@ -208,7 +207,6 @@ SCHLUESSEL = {
     # `stufenregeln` lesen auswahl.py und bericht.py (Stufenregel `migration`).
     'oben': {'beschreibung', 'fassung', 'muster', 'proben', 'riegel', 'stufen', 'stufenregeln', 'umfang'},
     'riegel': {'beschreibung', 'proben'},
-    # `umfang` lesen auswahl.py (Engines, Seiten) und bericht.py (Lage 6), seit PU-03.
     'umfang': {'beschreibung', 'stil', 'engine_wahl', 'neutral', 'platzhalter'},
     'probe': {'aufruf', 'bemerkung', 'braucht', 'demo', 'hinweis', 'motoren', 'nach'},    # `demo`, `hinweis` und `motoren` lesen auswahl.py und pruefen.sh
     'muster': set(MUSTER_FELDER),
@@ -467,7 +465,7 @@ def anlass_pruefen(text, backlog, erzeuger_erlaubt):
     nummern = [int(n) for g in NUMMER_RE.findall(text) for n in re.findall(r'\d+', g)]
     if not nummern:
         return ('keine-nummer', f'„{text[:70]}" nennt keine Backlog-Nummer — ein Anlass ist eine '
-                                f'Backlog-Nummer (E-BR-07), keine Befund-Kennung und kein Kürzel')
+                                f'Backlog-Nummer, keine Befund-Kennung und kein Kürzel')
     fehlt = [n for n in nummern if n not in backlog]
     if fehlt:
         return ('nummer-fehlt', f'Nr. {", ".join(map(str, fehlt))} steht nicht im Backlog („{text[:60]}")')
@@ -561,9 +559,9 @@ def _werkzeug(name):
 
 
 def laeufer_liste(wurzel, rel, schalter):
-    """Die Ausgabe von `bash <rel> <schalter>` als Zeilen, oder None. So sieht
-    BASH die Listen — früher las der Riegel sie mit eigenen Mustern, und
-    jede Gegenprüfrunde fand eine Schreibweise, die er anders las."""
+    """Die Ausgabe von `bash <rel> <schalter>` als Zeilen, oder None. So
+    sieht BASH die Listen; eigene Muster lesen manche Schreibweise
+    anders."""
     if not os.path.isfile(os.path.join(wurzel, rel)):
         return None
     r = subprocess.run(['bash', rel, schalter], cwd=wurzel, capture_output=True, text=True,
@@ -601,10 +599,10 @@ echo json_encode($aus, JSON_INVALID_UTF8_SUBSTITUTE);
 
 def php_zeichenketten(wurzel, dateien):
     """{Datei: (Zeichenketten, Zeichenketten in getopt())} über token_get_all
-    — so, wie PHP die Datei liest: Kommentare, Heredocs und Text außerhalb von
-    `<?php` sind keine Zeichenketten. Früher las hier ein eigener
-    Zustandsautomat, und ein `?>` in einem Kommentar oder ein Apostroph in
-    einem Heredoc brachten ihn aus dem Tritt (Gegenprobe, Runden 2 und 3)."""
+    — so, wie PHP die Datei liest: Kommentare, Heredocs und Text außerhalb
+    von `<?php` sind keine Zeichenketten. Ein eigener Zustandsautomat genügt
+    nicht: Ein `?>` in einem Kommentar oder ein Apostroph in einem Heredoc
+    bringen ihn aus dem Tritt."""
     if not dateien:
         return {}
     php = _werkzeug('php')
@@ -701,9 +699,8 @@ class _TabellenLeser(html.parser.HTMLParser):
 
 
 def gfm_tabellen(wurzel, rel):
-    """Die Tabellen einer Markdown-Datei, wie GitHub sie zeigt — gerendert von
-    cmark-gfm, nicht nachgebaut. Früher las ein eigener Leser, und drei
-    Runden fanden je neue Schreibweisen, die er anders las als GitHub."""
+    """Die Tabellen einer Markdown-Datei, wie GitHub sie zeigt —
+    gerendert von cmark-gfm, nicht nachgebaut."""
     cmark = _werkzeug('cmark-gfm')
     r = subprocess.run([cmark, '-e', 'table', '--sourcepos', '--to', 'html', rel], cwd=wurzel,
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
@@ -905,7 +902,7 @@ def messen(wurzel):
     for p in lose:
         if os.path.basename(p) not in LOSE_ERLAUBT:
             befunde.append(bef('lose-datei', f'{p} liegt lose direkt unter tools/ — erlaubt ist nur '
-                                             f'{", ".join(sorted(LOSE_ERLAUBT))} (E-BR-03 (4))'))
+                                             f'{", ".join(sorted(LOSE_ERLAUBT))}'))
 
     # probe — die Anlass-Zeile jeder Probe im Kopf ihrer Einstiegsdatei.
     # UNBEDINGT: Fehlt der Läufer, ist das ein Befund.
@@ -1230,7 +1227,7 @@ def ablauf_pruefen(wurzel, alle, zahlen, ruf):
         fehlt = [f for f in MUSTER_FELDER if f not in m]
         if fehlt:
             befunde.append(bef('ablauf-muster-felder', f'{ABLAUF}: Muster {name} ohne {", ".join(fehlt)} — '
-                                                       f'auswahl.py oder erzeugen-doku stürzt daran ab (F-BR-19)'))
+                                                       f'auswahl.py oder erzeugen-doku stürzt daran ab'))
         if 'id' in m and not (isinstance(m['id'], str) and m['id'].strip()):
             befunde.append(bef('ablauf-muster-id', f'{ABLAUF}: Muster {k}: id ist keine Zeichenkette mit Inhalt'))
         if 'ab' in m and stufen and m['ab'] not in stufen:
@@ -1466,8 +1463,9 @@ def kopie_schluessel(z):
     """Woran eine Zeile der erzeugten Tabelle zu erkennen ist, auch wenn sie
     veraltet ist: eine Tabellenzeile an ihren ersten ZWEI Zellen (Berührung
     und Stufe), eine Textzeile an ihrem fetten Vorsatz bis `:**`, sonst an
-    den ersten 30 Zeichen. Früher zählte nur die GLEICHE Zeile — die
-    alte Riegelzeile mit einer Probe weniger war nicht gleich, sondern alt."""
+    den ersten 30 Zeichen. Nur die GLEICHE Zeile zu zählen genügt nicht —
+    die alte Riegelzeile mit einer Probe weniger ist nicht gleich, sondern
+    alt."""
     t = z.strip()
     if len(t) < 20 or t.startswith('<!--') or re.fullmatch(r'[|\s:-]+', t):
         return None
@@ -1769,12 +1767,12 @@ def motoren_pruefen(wurzel, alle, zahlen, ruf):
     return befunde
 
 
-# HINWEIS STATT ROT (E-PU-07): Die Zeilendecke einer Anleitung hält nicht auf.
-# Drei von fünfzehn roten Läufen seit BR-02 waren eine LIESMICH mit 41, 42
-# oder 43 Zeilen (F-PU-01). Der Befund bleibt ein Befund — gemessen, in der
-# Selbstprobe, im Lauf als `HINWEIS: …` —, nur der Rückgabewert übergeht ihn.
-# Der Prüfstand liest die Zeile und schreibt `bestand=hinweis` in den Bericht;
-# das Tor misst 0 und lässt beides zueinander passen (bericht.py, Lage 4).
+# HINWEIS STATT ROT: Die Zeilendecke einer Anleitung hält nicht auf. Eine
+# LIESMICH mit 41, 42 oder 43 Zeilen soll keinen Lauf rot machen. Der Befund
+# bleibt ein Befund — gemessen, in der Selbstprobe, im Lauf als `HINWEIS: …`
+# —, nur der Rückgabewert übergeht ihn. Der Prüfstand liest die Zeile und
+# schreibt `bestand=hinweis` in den Bericht; das Tor misst 0 und lässt beides
+# zueinander passen (bericht.py, Lage 4).
 HINWEIS_KENNUNGEN = ('form-zeilen',)
 
 
@@ -1806,7 +1804,7 @@ def bericht(befunde, zahlen):
     if hinweise:
         melde()
         for r, k, t in hinweise:
-            melde(f'HINWEIS: {r} · {t}  [{k}] — hält nicht auf (E-PU-07)')
+            melde(f'HINWEIS: {r} · {t}  [{k}] — hält nicht auf')
     if befunde:
         melde()
         melde('BEFUNDE:')
@@ -2009,9 +2007,8 @@ def _erzeugte_tabelle(name='', eingriff=None):
     """Die Ausgabe von erzeugen-doku für ABLAUF_JSON — oder, mit `eingriff`,
     für eine geänderte Fassung davon: eine VERALTETE Tabelle. Einmal je Name
     erzeugt, mit dem ECHTEN Erzeuger dieses Auschecks. Die Selbstprobe baut
-    ihn nicht nach, und eine veraltete Kopie hängt so an keinem Ausgabeformat
-    — früher entstand sie durch Ersetzen von `| neben |`, und ein
-    regelgerecht geänderter Erzeuger hätte sie still gleich gemacht."""
+    ihn nicht nach, und eine veraltete Kopie hängt so an keinem
+    Ausgabeformat."""
     if name not in _TABELLE:
         a = json.loads(ABLAUF_JSON)
         if eingriff:
@@ -2234,7 +2231,7 @@ FAELLE = [
            '## Erwartete Zahl\n\nNull.\n\n## Was es braucht\n\nNichts.\n')),
     ('form — ein sechster Abschnitt', 'form-abschnitte',
      _mehr('tools/werkzeug/LIESMICH.md', 'Alles andere.\n', 'Alles andere.\n\n## Geschichte\n\nFrüher.\n')),
-    ('form — Unteranleitung mit 41 Zeilen (E-BR-04)', 'form-zeilen', _auf('tools/werkzeug/unter/LIESMICH.md', 41)),
+    ('form — Unteranleitung mit 41 Zeilen', 'form-zeilen', _auf('tools/werkzeug/unter/LIESMICH.md', 41)),
     ('GEGENPROBE: ```x``` am Zeilenanfang öffnet keinen Zaun', None,
      _mehr('tools/werkzeug/LIESMICH.md', 'Etwas.\n', '```x``` ist Code im Text.\n')),
     ('anleitung — Ordner ohne LIESMICH.md', 'anleitung-fehlt',
@@ -2244,7 +2241,7 @@ FAELLE = [
      _mehr('tools/werkzeug/LIESMICH.md', '**Anlass: Nr. 1** — ein erfundener Fehler.', '')),
     ('anlass — mitten in einer Zeile', 'anlass-keine',
      _mehr('tools/werkzeug/LIESMICH.md', '**Anlass: Nr. 1**', 'Es misst. **Anlass: Nr. 1**')),
-    ('anlass — Befund-Kennung statt Backlog-Nummer (E-BR-07)', 'anlass-keine-nummer',
+    ('anlass — Befund-Kennung statt Backlog-Nummer', 'anlass-keine-nummer',
      _mehr('tools/werkzeug/LIESMICH.md', '**Anlass: Nr. 1**', '**Anlass: F-XY-01**')),
     ('anlass — eine Nummer, die es im Backlog nicht gibt', 'anlass-nummer-fehlt',
      _mehr('tools/werkzeug/LIESMICH.md', 'Nr. 1**', 'Nr. 999**')),
@@ -2315,7 +2312,7 @@ FAELLE = [
           _setze('tools/quelltext/zwei.mjs', 'console.log(2);\n'), _weg('tools/quelltext/zwei.py'))),
     ('selbst — eine .sh-Datei in tools/quelltext/, die NAMEN nicht kennt', 'selbst-sprache-datei',
      _setze('tools/quelltext/vier.sh', 'case "$1" in\n  --selbstprobe) exit 0 ;;\nesac\n')),
-    ('selbst — Selbstprobe hinter --probe (wie textprobe bis BR-05)', 'selbst-probe-schalter',
+    ('selbst — Selbstprobe hinter --probe (falsche Reihenfolge)', 'selbst-probe-schalter',
      _mehr('tools/quelltext/zwei.py', 'print(2)', "import sys\nif '--probe' in sys.argv:\n    sys.exit(0)\nprint(2)")),
     ('selbst — PHP-Moduswort „selbstprobe" außerhalb getopt() schaltet --probe nicht ab', 'selbst-probe-schalter',
      _und(_mehr(QUELLTEXT, 'SELBST=(eins)', 'SELBST=()'),
@@ -2330,7 +2327,7 @@ FAELLE = [
      _setze('tools/quelltext/eins.php', "<?php\n$o = getopt('', ['selbstprobe']);\n")),
     ('selbst — Name in SELBST, aber keine Selbstprobe im Code', 'selbst-ohne-auswertung',
      _mehr(QUELLTEXT, 'SELBST=(eins)', 'SELBST=(eins zwei)')),
-    ('selbst — PHP-Kommentar zitiert den Schalter (bis BR-05 grün)', 'selbst-ohne-auswertung',
+    ('selbst — PHP-Kommentar zitiert den Schalter (zählt nicht)', 'selbst-ohne-auswertung',
      _setze('tools/quelltext/eins.php', "<?php\n// '--selbstprobe' kommt später\nexit(0);\n")),
     ('selbst — ein ?> im Kommentar, die Auswertung danach ist Ausgabetext', 'selbst-ohne-auswertung',
      _setze('tools/quelltext/eins.php', "<?php\n// Ende ?>\nif (in_array('--selbstprobe', $argv, true)) {}\n")),
@@ -2431,7 +2428,7 @@ FAELLE = [
      _json(lambda a: (a['proben'].update({'2fa': {'aufruf': 'x', 'braucht': 'nichts'}}), a['proben']['zwei']['nach'].append('2fa')))),
     ('ablauf + tabelle — ein Muster ist kein Objekt', ('ablauf-muster-form', 'tabelle-erzeuger-fehler'),
      _json(lambda a: a['muster'].append('text'))),
-    ('ablauf — Muster ohne id (der KeyError aus F-BR-19)', 'ablauf-muster-felder', _json(lambda a: a['muster'][1].pop('id'))),
+    ('ablauf — Muster ohne id (KeyError)', 'ablauf-muster-felder', _json(lambda a: a['muster'][1].pop('id'))),
     ('ablauf — Muster-id als Liste', 'ablauf-muster-id', _json(lambda a: a['muster'][1].update(id=['zwei']))),
     ('ablauf — Muster-id als Zahl (die Tabelle zeigt keine id)', 'ablauf-muster-id',
      _json(lambda a: a['muster'][1].update(id=5))),
@@ -2586,9 +2583,9 @@ def selbstprobe():
     die erwarteten Kennungen ergeben — dazu Gegenproben, die grün bleiben.
 
     EINE SELBSTPROBE, DIE NUR DEN GRÜNEN FALL FÄHRT, BELEGT NICHTS. Und eine,
-    die nur Regelnamen vergleicht, belegt nicht, welche Prüfung anschlug: Einmal
-    ließen sich 23 von 67 Befundstellen streichen, und sie blieb grün.
-    Seither muss jede Kennung aus KENNUNGEN in einem Fall fallen."""
+    die nur Regelnamen vergleicht, belegt nicht, welche Prüfung anschlug:
+    Einmal ließen sich 23 von 67 Befundstellen streichen, und sie blieb grün.
+    Jede Kennung aus KENNUNGEN muss in einem Fall fallen."""
     melde('Selbstprobe des Bestandsriegels')
     melde()
     for w in ('php', 'cmark-gfm', 'bash', 'git'):
@@ -2644,8 +2641,8 @@ def selbstprobe():
     ok = not befunde
     fehl += not ok
     melde(f"  [{'ok  ' if ok else 'FEHL'}] GEGENPROBE: --wurzel als relativer Pfad")
-    # Die Zeilendecke ist ein Hinweis (E-PU-07): allein rc 0 mit HINWEIS-Zeile,
-    # neben einem anderen Befund rc 1.
+    # Die Zeilendecke ist ein Hinweis: allein rc 0 mit HINWEIS-Zeile, neben
+    # einem anderen Befund rc 1.
     z = {'erzeuger': [], 'ordner': 0, 'anleitungen': 0, 'proben': 0, 'lose': []}
     for name, bef_, soll in (('form-zeilen allein: rc 0, HINWEIS gedruckt',
                               [('form', 'form-zeilen', 'x: 41 Zeilen')], 0),

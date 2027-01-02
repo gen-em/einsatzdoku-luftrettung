@@ -24,15 +24,16 @@
 import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { downloadMitFortschritt } from './download_lib.mjs';
 import { motorWahl, starten, paarAbwarten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 /* Die Referenzdatei NICHT mit Namen fest verdrahten.
  *
- * Hier stand `einsatzdoku-backup-2026-08-23.edbak`. Der Name trägt das
- * Erzeugungsdatum, und der Referenzordner wird bei jedem Neuaufbau des
- * Referenzstands neu befüllt — die Vorgabe zeigte danach ins Leere, ohne dass
- * es jemandem auffiel (kreislauf.py übergibt den Pfad selbst und deckte das
- * zu). Gesucht wird deshalb die eine `.edbak` im Ordner; sind es mehrere,
- * bricht der Lauf ab statt zu raten — dieselbe Regel wie in kreislauf.py. */
+ * Er trägt das Erzeugungsdatum, und der Referenzordner wird bei jedem
+ * Neuaufbau des Referenzstands neu befüllt — die Vorgabe zeigte danach ins
+ * Leere, ohne dass es jemandem auffiel (kreislauf.py übergibt den Pfad
+ * selbst und deckte das zu). Gesucht wird deshalb die eine `.edbak` im
+ * Ordner; sind es mehrere, bricht der Lauf ab statt zu raten — dieselbe
+ * Regel wie in kreislauf.py. */
 function referenzDatei(ordner) {
   const treffer = readdirSync(ordner).filter(n => n.endsWith('.edbak')).sort();
   if (treffer.length !== 1) {
@@ -51,7 +52,7 @@ const MOTOR = motorWahl(process.argv);
 const basis   = process.argv[2] || 'https://127.0.0.1:8443';
 const quelle  = process.argv[3]
   || referenzDatei(new URL('../referenz', import.meta.url).pathname);
-const bpw     = process.argv[4] || 'nadokudemo0815';
+const bpw     = process.argv[4] || DEMO_PASSWORT;
 const ordner  = process.argv[5] || '/tmp/kreislauf-edbak';
 const konto   = process.env.UMLAUF_KONTO || 'umlauf-edbak@example.invalid';
 const kontoPw = process.env.UMLAUF_PASSWORT || 'umlaufpruefung2026';
@@ -130,12 +131,11 @@ await rueckfragen();
 
 /* AUF DIE MELDUNG WARTEN, NICHT AUF EINEN WORTLAUT.
  *
- * Hier stand `/fertig|eingespielt|fehlgeschlagen|Fehler|falsch/`. Das ist
- * eine Wette darauf, welche Wörter die Anwendung benutzt — und sie ging
- * verloren: Der Abbruch heisst „Abgebrochen — es wurde nichts übernommen.",
- * kommt in keinem dieser Wörter vor, und der Lauf wartete die vollen 300
- * Sekunden auf einen Zustand, den es schon gab. Danach hätte er ein LEERES
- * Konto exportiert und verglichen.
+ * Das ist eine Wette darauf, welche Wörter die Anwendung benutzt — und sie
+ * ging verloren: Der Abbruch heisst „Abgebrochen — es wurde nichts
+ * übernommen.", kommt in keinem dieser Wörter vor, und der Lauf wartete
+ * die vollen 300 Sekunden auf einen Zustand, den es schon gab. Danach
+ * hätte er ein LEERES Konto exportiert und verglichen.
  *
  * Die Anwendung unterscheidet Zwischenstand und Ergebnis selbst: Ein
  * Fortschrittstext wird als reiner Text gesetzt, ein Ergebnis über

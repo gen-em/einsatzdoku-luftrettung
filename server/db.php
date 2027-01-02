@@ -18,7 +18,7 @@ require_once __DIR__ . '/email_lib.php';
  * Vorgabe, statt dass die Datei mit einem Fatal abbricht. */
 require_once __DIR__ . '/konfig_lib.php';
 require_once __DIR__ . '/format_lib.php';   // fmt_local() u. a.
-require_once __DIR__ . '/eingabe_lib.php';  // post_text(), get_text() (Nr. 355)
+require_once __DIR__ . '/eingabe_lib.php';  // post_text(), get_text()
 /* Der Transaktionsrahmen `db_transaktion()`. Eigene
  * Datei, weil der Einrichter ihn ohne
  * `config.php` braucht und diese Datei ohne sie abbricht. */
@@ -41,7 +41,7 @@ require_once __DIR__ . '/transaktion_lib.php';
 if (!is_file(__DIR__ . '/config.php')) {
     throw new RuntimeException(
         'server/config.php fehlt. Die Anwendung ist nicht eingerichtet — '
-      . 'install.php anlegen und aufrufen (docs/Technik.md, Runbook).');
+      . 'install.php anlegen und aufrufen (docs/Installation.md).');
 }
 
 /* ---- DAS FEHLERPROTOKOLL --------------------------
@@ -171,10 +171,9 @@ function db(): PDO {
  * standortlos machte, also einen Datensatz erzeugte, den die Pruefschicht nie
  * anlegen wuerde.
  *
- * VARIANTE B (freigegeben): Die Ausnahme ist Anwendungslogik VOR
- * dem `DELETE`, kein Fremdschluessel. Ein `UPDATE`, das den drei Typen ohne
- * Standortpflicht den Standort abnimmt, laeuft in derselben Transaktion; der
- * Rest geht mit wie bisher.
+ * VARIANTE B (freigegeben): Die Ausnahme ist Anwendungslogik VOR dem
+ * `DELETE`, kein Fremdschluessel. Ein `UPDATE`, das den drei Typen ohne
+ * Standortpflicht den Standort abnimmt, laeuft in derselben Transaktion.
  *
  * DIE REGEL STEHT NICHT HIER, sondern in `VEHICLE_TYPEN[...]['standort']` —
  * derselben Angabe, aus der `pruef_rettungsmittel()` entscheidet, ob ein Typ
@@ -349,20 +348,22 @@ function favicon_tags(): string {
      * heute kaum ein Browser braucht. */
     $stamm = function_exists('logo_stamm') ? logo_stamm() : 'nadoku-hubschrauber';
 
-    /* DREI ANGEBOTE (seit Schritt 26, Produktmarke aus dem Branding-Repo):
-     * das SVG fuer Browser, die es nehmen (scharf in jeder Groesse), das PNG
-     * in 32 px fuer die uebrigen, und das Apple-Symbol in 180 px auf Schnee.
-     * Alle drei stammen seit Web 23.11.1 unveraendert aus dem Favicon-Set
-     * des Repos (`tools/erzeugen/logos.mjs` holt sie) — farbig auch bei
-     * 16 px (Entscheidung der Betreiberin). Kein Manifest-Verweis: das
-     * Manifest kommt mit R70 (Schritt 13).
-     * Die .ico ohne sizes-Angabe hinterher — mit sizes="any" wuerden manche
-     * Browser sie bevorzugen und bei ihrem Fehlen gar kein Symbol zeigen. */
+    /* DREI ANGEBOTE (Produktmarke aus dem Branding-Repo): das SVG fuer
+     * Browser, die es nehmen (scharf in jeder Groesse), das PNG in 32 px
+     * fuer die uebrigen, und das Apple-Symbol in 180 px auf Schnee. Alle
+     * drei stammen unveraendert aus dem Favicon-Set des Repos
+     * (`tools/erzeugen/logos.mjs` holt sie) — farbig auch bei 16 px
+     * (Entscheidung der Betreiberin). Das Manifest macht „NAdoku Web" auf
+     * dem Startbildschirm daraus; es gibt eines je Zeichen, damit das Symbol
+     * dort zur Wahl passt. Die .ico ohne sizes-Angabe hinterher — mit
+     * sizes="any" wuerden manche Browser sie bevorzugen und bei ihrem Fehlen
+     * gar kein Symbol zeigen. */
     $b = $basis . '/assets/images/';
     return '<link rel="icon" type="image/svg+xml" href="' . e($basis . '/' . asset('assets/images/favicon-' . $stamm . '.svg')) . '">' . "\n"
          . '<link rel="icon" type="image/png" sizes="32x32" href="' . e($basis . '/' . asset('assets/images/favicon-' . $stamm . '-32.png')) . '">' . "\n"
          . '<link rel="icon" href="' . e($basis . '/favicon.ico') . '">'
-         . '<link rel="apple-touch-icon" href="' . e($basis . '/' . asset('assets/images/apple-touch-' . $stamm . '.png')) . '">';
+         . '<link rel="apple-touch-icon" href="' . e($basis . '/' . asset('assets/images/apple-touch-' . $stamm . '.png')) . '">' . "\n"
+         . '<link rel="manifest" href="' . e($basis . '/' . asset('assets/images/' . $stamm . '.webmanifest')) . '">';
 }
 
 /**
@@ -375,11 +376,11 @@ function logo_src(): string {
     /* ES ENTSCHEIDET DIE LOGO-WAHL.
      *
      * Diese Funktion versorgt die beiden Seiten OHNE Sitzung — Anmeldung und
-     * Passwort setzen. Genau dort soll der Standard der Installation stehen,
-     * und genau dort stand er nicht: Sie las `app.logo_path` aus
-     * der config.php, und der Einrichter schreibt dort den Hubschrauber
-     * hinein. Ein Wechsel des Standards in der Wartung wirkte damit ueberall
-     * ausser auf der Anmeldeseite — auf der einen Seite, die ihn zeigen soll.
+     * Passwort setzen. Genau dort soll der Standard der Installation stehen.
+     * `app.logo_path` aus der config.php taugt dafuer nicht, weil der
+     * Einrichter dort den Hubschrauber hineinschreibt: Ein Wechsel des
+     * Standards wirkte damit ueberall ausser auf der Anmeldeseite — auf der
+     * einen Seite, die ihn zeigen soll.
      *
      * `logo_path` bleibt, aber nur fuer seinen eigentlichen Zweck: eine
      * FREMDE Datei. Zeigt die Einstellung auf eines der beiden mitgelieferten
@@ -389,9 +390,9 @@ function logo_src(): string {
      * nicht. Wo sie fehlt — im Einrichter vor der ersten Einrichtung —, bleibt
      * es beim Hubschrauber. */
     $pfad = (string)konfig('app.logo_path', '');
-    /* MITGELIEFERT HEISST: einer der beiden alten Namen (bis Schritt 26,
-     * so steht er in der `config.php` jeder bestehenden Anlage) oder ein
-     * neuer. Beide fuehren auf die Logo-Wahl, nicht auf die Datei. */
+    /* MITGELIEFERT HEISST: einer der beiden alten Namen (so steht er in
+     * der `config.php` aelterer Anlagen) oder ein neuer. Beide fuehren
+     * auf die Logo-Wahl, nicht auf die Datei. */
     $eigen = $pfad !== ''
         && !str_contains($pfad, 'gen-em_logo_helicopter')
         && !str_contains($pfad, 'gen-em_logo_nef')
@@ -406,11 +407,12 @@ function logo_src(): string {
 /**
  * Das Logo der Anmeldeseiten als fertiges Markup — hell und dunkel.
  *
- * WARUM NICHT EINFACH `<img src="logo_src()">`: Die Karte der Anmeldung ist
- * im Dark Mode Dunkelblau, und die farbige Fassung (Grundform Dunkelblau)
- * verschwaende darauf. `<picture>` waehlt mit `prefers-color-scheme` die
- * Fassung farbig-negativ — auf den Anmeldeseiten ist noch kein Konto da,
- * also folgt die Darstellung dem Geraet und sonst nichts (MA-07).
+ * WARUM NICHT EINFACH `<img src="logo_src()">`: Die Karte der Anmeldung
+ * ist im Dark Mode Dunkelblau, und die farbige Fassung (Grundform
+ * Dunkelblau) verschwaende darauf. `<picture>` waehlt mit
+ * `prefers-color-scheme` die Fassung farbig-negativ — auf den
+ * Anmeldeseiten ist noch kein Konto da, also folgt die Darstellung dem
+ * Geraet und sonst nichts.
  *
  * Ein EIGENES Logo (`app.logo_path`, fremde Datei) gibt es nur einmal; es
  * steht dann in beiden Lagen.
@@ -471,9 +473,9 @@ function hex_vierergruppen(string $hex): string
  * Ortszeit (App-Zeitzone) -> UTC-DATETIME. Gegenstueck zu fmt_local()
  * (jetzt in format_lib.php).
  *
- * Lag frueher in einsatz_form.php. Seit dem Import (import_commit.php) gibt es
- * einen zweiten Aufrufer; zwei Kopien derselben Zeitrechnung waeren die
- * sicherste Art, sich spaeter eine Stunde Versatz einzuhandeln.
+ * Seit dem Import (import_commit.php) gibt es einen zweiten Aufrufer;
+ * zwei Kopien derselben Zeitrechnung waeren die sicherste Art, sich
+ * spaeter eine Stunde Versatz einzuhandeln.
  *
  * $addDays deckt Zeiten nach Mitternacht ab, die noch zum Diensttag gehoeren.
  */
@@ -512,8 +514,8 @@ function local_to_utc(string $day, string $hhmm, int $addDays = 0): ?string {
  * durch, `jobs.php` braucht eigene `json_encode`-Schalter. Sie sollen ihn
  * NICHT dekodieren muessen, nur um ihn wieder zu kodieren.
  *
- * Also: dieselben Kopfzeilen, ein anderer Rumpf. `json_out()` ist seither
- * ein Aufruf hiervon — es gibt genau EINE Stelle, die den Satz setzt.
+ * Also: dieselben Kopfzeilen, ein anderer Rumpf. `json_out()` ist ein
+ * Aufruf hiervon — es gibt genau EINE Stelle, die den Satz setzt.
  *
  * NICHT HIER: `wartung_lib.php`. Die Wartungsseite ist ausdruecklich ohne
  * Datenbank gebaut und darf `db.php` nicht laden (sie antwortet, waehrend die
@@ -543,13 +545,13 @@ function json_kopf(int $code = 200): void {
     header('Content-Type: application/json; charset=utf-8');
     /* Kein Zwischenspeichern.
      *
-     * Bisher setzte GENAU EIN Endpunkt diesen Kopf: das Backup. Vier
-     * weitere liefern denselben Chiffretext aus — Tagesdaten, Zeitraum,
-     * Suchindex, Einzeleinsatz —, und die durften Zwischenspeicher auf dem
-     * Weg befuellen. Das ist kein theoretischer Einwand: An einem
-     * gemeinsamen Rechner reicht die Zurueck-Taste, um eine Antwort aus dem
-     * Speicher des Browsers zu holen, nachdem sich jemand abgemeldet hat.
-     * Der Inhalt ist verschluesselt, die Huelle drumherum — Datum, Uhrzeit,
+     * Der Kopf gehoert an jede Antwort, nicht nur ans Backup. Vier weitere
+     * liefern denselben Chiffretext aus — Tagesdaten, Zeitraum, Suchindex,
+     * Einzeleinsatz —, und die durften Zwischenspeicher auf dem Weg
+     * befuellen. Das ist kein theoretischer Einwand: An einem gemeinsamen
+     * Rechner reicht die Zurueck-Taste, um eine Antwort aus dem Speicher
+     * des Browsers zu holen, nachdem sich jemand abgemeldet hat. Der Inhalt
+     * ist verschluesselt, die Huelle drumherum — Datum, Uhrzeit,
      * Einsatznummer, Koordinaten — nicht.
      *
      * Der Kopf gehoert deshalb an die Stelle, durch die JEDE Antwort geht,
@@ -794,12 +796,9 @@ function json_fehler(Throwable $ex, string $bereich): never
  * ist ein Anzeigezustand der Uhr und erzeugt keinen Zeitstempel; sie steht hier
  * nur fuer die Anzeige.
  *
- * EINE PHASE 10 GIBT ES NICHT. Sie wurde mit der Migration
- * 2026_07_19_phase10_entfernen abgeschafft — der Abschluss eines Einsatzes
- * laeuft seither ueber das Kennzeichen 'final' und den Endzeitpunkt. Die
- * Beschriftung stand danach noch hier und liess einen Altbestand als
- * GUELTIGEN Zustand erscheinen. Ohne sie erscheint er als unbekannte Phase —
- * und das ist er.
+ * EINE PHASE 10 GIBT ES NICHT. Die Beschriftung stand danach noch hier und
+ * liess einen Altbestand als GUELTIGEN Zustand erscheinen. Ohne sie
+ * erscheint er als unbekannte Phase — und das ist er.
  *
  * NEUTRALE BESCHRIFTUNGEN: "Abflug" fuer Phase 3 oder "Landung Krankenhaus"
  * fuer Phase 7 passten nur zur Luftrettung. Nummerierung und Bedeutung sind unveraendert — es sind
@@ -880,8 +879,8 @@ const VEHICLE_CAPABILITIES = [
  *   faehigkeiten  'luft'  = nur luftgebunden
  *                 'immer' = in BEIDEN Betriebsarten
  *
- * WARUM FAEHIGKEITEN JETZT EINE SPALTE SIND. Bis zum Demo-Ausbau stand hier,
- * sie brauchten keine: Faehigkeiten kaemen ausschliesslich an luftgebundenen
+ * WARUM FAEHIGKEITEN EINE SPALTE SIND. Bis zum Demo-Ausbau stand hier, sie
+ * brauchten keine: Faehigkeiten kaemen ausschliesslich an luftgebundenen
  * Rettungsmitteln vor, und 'veranstaltung' sei auf Boden festgelegt — beides
  * zusammen ergab die Aussage von selbst. Diese Herleitung traegt nicht mehr.
  * Ein Bergwachtnotarzt FAEHRT zum Einsatz und wird von dort GEFLOGEN; er
@@ -965,10 +964,10 @@ function crew_role_label(string $code): string
  *
  * SECHS Zeichen aus 32 sind 30 Bit, also rund 1,07 Milliarden Moeglichkeiten.
  * Die eigentliche Arbeit macht aber der Ratenschutz (ratelimit_lib.php): Ohne
- * ihn war der frühere Coderaum (5 Zeichen, 60 Minuten gueltig, keine Bremse
- * ausser 0,3 s je Anfrage) mit genuegend parallelen Anfragen in gut einer
- * Stunde vollstaendig durchlaufbar. Der Ratenschutz ist deshalb PFLICHT und
- * keine Ergaenzung.
+ * ihn waere ein Coderaum von 5 Zeichen, 60 Minuten gueltig und nur mit 0,3 s
+ * je Anfrage gebremst, mit genuegend parallelen Anfragen in gut einer Stunde
+ * vollstaendig durchlaufbar. Der Ratenschutz ist deshalb PFLICHT und keine
+ * Ergaenzung.
  *
  * Zehn Minuten Gueltigkeit statt sechzig: Die Kopplung geschieht mit der Uhr
  * in der Hand. Sie zeigt den Code, und die Person tippt ihn unmittelbar
@@ -1271,8 +1270,8 @@ const ZF_FRISCH_HANDLUNGEN = [
     'health_token'       => ['seite' => 'betrieb_jobs.php',            'ort' => 'k-health'],
     'setzlink'           => ['seite' => 'admin_user.php',              'ort' => ''],
     // ein NEUES Konto mit Rechten (Rolle ueber `user`): gleichwertig zum
-    // Rollenwechsel eines bestehenden, der den Code schon verlangt (KA-03,
-    // F-KA-03). Ohne diese Zeile war das Anlegen der Nachbarweg.
+    // Rollenwechsel eines bestehenden, der den Code schon verlangt. Ohne
+    // diese Zeile war das Anlegen der Nachbarweg.
     'konto_mit_rechten'  => ['seite' => 'admin_users.php',             'ort' => ''],
 ];
 
@@ -1342,10 +1341,10 @@ function ist_letzte_betreiberin(PDO $pdo, int $userId, ?string $rolle): bool
  * An EINER Stelle wird ein Geheimnis gegen einen gespeicherten bcrypt-Hash
  * geprueft: die Anmeldung (login.php, Auth-Token). Die Geraetepfade
  * (ingest.php, pair.php) vergleichen gegen SHA-256 und haben ihren eigenen
- * Vergleichswert (unten). Die Pruefung
- * lief frueher nur, WENN es die Kennung gab. Bei unbekannter Kennung kam die
- * Abweisung sofort — und dieser Zeitunterschied beantwortet dieselbe Frage
- * wie eine unterschiedliche Meldung: Gibt es dieses Konto?
+ * Vergleichswert (unten). Die Pruefung laeuft immer, nicht nur, WENN es
+ * die Kennung gibt. Bei unbekannter Kennung kam die Abweisung sofort — und
+ * dieser Zeitunterschied beantwortet dieselbe Frage wie eine
+ * unterschiedliche Meldung: Gibt es dieses Konto?
  *
  * Deshalb laeuft auch der unbekannte Zweig gegen diesen Wert. Er ist kein
  * Geheimnis — er darf offen im Code stehen, weil zu ihm kein Passwort
@@ -1362,7 +1361,7 @@ function ist_letzte_betreiberin(PDO $pdo, int $userId, ?string $rolle): bool
  * Wert, also Faktor 3,99. Verdeckt hat das nur die Mindestdauer von 0,35 s in
  * rate_gleiche_dauer(); auf einem langsameren Rechner kippt sie. Eine feste
  * Zahl geht beim naechsten Vorgabesprung wieder aus dem Takt, und auf einer
- * Installation mit PHP 8.1 bis 8.3 (Technik.md 7.4 verspricht >= 8.1) kehrt
+ * Installation mit PHP 8.1 bis 8.3 (Technik.md 13 verspricht >= 8.1) kehrt
  * sie das Leck sogar um: blind 231 ms gegen echt 58 ms, derselbe Abstand in
  * der anderen Richtung.
  *
@@ -1382,9 +1381,9 @@ function ist_letzte_betreiberin(PDO $pdo, int $userId, ?string $rolle): bool
 const AUTH_VERGLEICHSWERT = '$2y$12$Q6vjbOl.EIszd6TOEs39Kexy6uGWwrczpmFVKXpNXU7HXBNWNndSW';
 
 /**
- * Die Kontozeile fuer die Anmeldung und den Notzugang, nach Adresse (`email`)
- * oder Kennung (`id`, im Code-Schritt). Seit Web 23.6.6 hier (Nr. 358); bis
- * dahin `login_zeile()` in `login.php` und eine gekuerzte Kopie im Notzugang.
+ * Die Kontozeile fuer die Anmeldung und den Notzugang, nach Adresse
+ * (`email`) oder Kennung (`id`, im Code-Schritt). Anmeldung und
+ * Notzugang lesen sie beide hier.
  */
 function anmelde_konto(string $spalte, string|int $wert): array|false
 {
@@ -1432,14 +1431,13 @@ function anmelde_konto(string $spalte, string|int $wert): array|false
 
 /* ---- Die Anmelde-Token: lesen und pruefen, an EINER Stelle ----------------
  *
- * Backlog Nr. 358, BR5-04. Die Anmeldung (`login.php`) und der Notzugang
- * (`zweitfaktor_notweg.php`) trugen dieselbe Pruefung zweimal: Token je
- * Rundenzahl streng lesen, das zur `kdf_iter` des Kontos passende nehmen,
- * gegen den gepfefferten Hash halten — und ohne Konto den Blindvergleich gegen
- * AUTH_VERGLEICHSWERT (Kopf darueber). Zwei Abschriften einer Pruefung, die die
- * Dauer der Antwort gleich halten muss, laufen beim naechsten Umbau
- * auseinander. Die Funktionen stehen hier und nicht in `auth_guard.php`:
- * beide Seiten laufen ohne Anmeldung.
+ * Die Anmeldung (`login.php`) und der Notzugang (`zweitfaktor_notweg.php`)
+ * trugen dieselbe Pruefung zweimal: Token je Rundenzahl streng lesen, das zur
+ * `kdf_iter` des Kontos passende nehmen, gegen den gepfefferten Hash halten —
+ * und ohne Konto den Blindvergleich gegen AUTH_VERGLEICHSWERT (Kopf darueber).
+ * Zwei Abschriften einer Pruefung, die die Dauer der Antwort gleich halten
+ * muss, laufen beim naechsten Umbau auseinander. Die Funktionen stehen hier
+ * und nicht in `auth_guard.php`: beide Seiten laufen ohne Anmeldung.
  */
 
 /**
@@ -1509,8 +1507,8 @@ function anmelde_token_pruefen(?array $u, array $tokenNach): array
  *       bcrypt kostete an diesem Pfad 228 ms JE UPLOAD (PHP 8.4, Kostenfaktor
  *       12) — fuer eine Bremse, die nichts bremst. Das sind der
  *       Geraeteschluessel (devices.api_key_hash) und der Sitzungsschluessel
- *       der Kopplung (pair_sessions.api_key_hash). Dasselbe Muster fuehren die
- *       Reset-Token (password_resets.token_hash) seit jeher.
+ *       der Kopplung (pair_sessions.api_key_hash). Dasselbe Muster fuehren
+ *       die Reset-Token (password_resets.token_hash).
  *   muss der Server es zurueckLESEN -> AES-256-GCM mit dem Serverschluessel
  *       (serverkrypto_lib.php): die Zugangsdaten der Backup-Ziele.
  *
@@ -1562,11 +1560,10 @@ function geraet_schluessel_gueltig(string $schluessel, string $hash): bool
  * ---- WARUM EINE LISTE UND NICHT EIN WERT --------------------------------
  *
  * Der Salz-Endpunkt (auth_salt.php) ist ohne Anmeldung erreichbar und muss
- * fuer unbekannte Adressen genauso antworten wie fuer echte Konten. Nennte er
- * die Rundenzahl DES KONTOS, waere waehrend der Umstellung jede Adresse, die
- * den alten Wert zurueckliefert, nachweislich ein echtes, seither nicht
- * benutztes Konto — die Auskunftsluecke, die derselbe Endpunkt gerade
- * geschlossen hat, an neuer Stelle.
+ * fuer unbekannte Adressen genauso antworten wie fuer echte Konten. Nennte
+ * er die Rundenzahl DES KONTOS, waere waehrend der Umstellung jede Adresse,
+ * die den alten Wert zurueckliefert, nachweislich ein echtes, lange nicht
+ * benutztes Konto — eine Auskunft, die dieser Endpunkt nicht geben darf.
  *
  * Er nennt deshalb JEDER Adresse dieselbe Liste. Der Browser leitet fuer
  * jeden Eintrag ab und schickt alle Token; der Server nimmt das, das zur
@@ -1603,33 +1600,17 @@ function geraet_schluessel_gueltig(string $schluessel, string $hash): bool
  * laesst sich ohne die richtige Rundenzahl nicht mehr oeffnen. Es besteht
  * keine Eile: Ein zusaetzlicher Eintrag kostet nur Rechenzeit.
  *
- * 310000 ist am 14.08.2026 entfallen, nachdem die Abfrage 0 ergab.
+ * 1200000 IST DER ZIELWERT: das Doppelte der Empfehlung fuer 600000 (OWASP
+ * 2023, Bitwarden); jede Verdopplung halbiert die Rate des Angreifers. Ab
+ * dieser Zahl rechnet der Browser Ableitung 2 (`ABLEITUNG2_AB`); die stille
+ * Anhebung nach der Anmeldung hebt jedes Konto dorthin. 600000 bleibt in der
+ * Liste, bis die Abfrage oben 0 ergibt — solange rechnet jede Anmeldung
+ * zweimal ab.
  *
- * 600000 IST DER ZIELWERT SEIT DEM 07.09.2026. 320000
- * lag unter der Empfehlung (OWASP 2023, Bitwarden); gemessen kostet der Sprung
- * je Ableitung rund das Doppelte und halbiert die Rate des Angreifers.
- *
- * 320000 IST AM 12.09.2026 ENTFALLEN, nach derselben
- * Abfrage wie 310000 am 14.08.2026: `SELECT COUNT(*) FROM users WHERE
- * kdf_iter = 320000` ergab **0**. Der Weg dahin war nicht die Abfrage
- * allein, sondern die Demo-Fixture: Sie brachte die alte Rundenzahl mit,
- * der Reset schrieb sie alle 30 Minuten zurueck, und die stille Anhebung
- * ueberspringt das Demo-Konto ausdruecklich. Der Altwert konnte
- * deshalb NIE von selbst verschwinden. Erst der Neubau des
- * Referenzbestands mit KDF_ITER_ZIEL hat das aufgeloest; zwei Riegel
- * halten es fest (fixture/erzeugen.php und demo_fixture_laden()).
- *
- * DAMIT RECHNET JEDE ANMELDUNG WIEDER NUR EINMAL AB — das war der Preis
- * des Uebergangs, nicht sein Ziel.
- *
- * 1200000 IST DER ZIELWERT SEIT WEB 25.0.0 (KA-14, E-KA-84). Ab dieser
- * Zahl rechnet der Browser Ableitung 2 (`ABLEITUNG2_AB`, E-KA-52); die
- * stille Anhebung nach der Anmeldung hebt jedes Konto dorthin. 600000 bleibt
- * in der Liste, bis die Abfrage oben 0 ergibt — solange rechnet jede
- * Anmeldung zweimal ab.
- *
- * REIHENFOLGE: Der Zielwert steht VORNE. Der Browser probiert nicht der Reihe
- * nach (er schickt alle Token), aber die Reihenfolge ist die Lesart.
+ * DIE DEMO-FIXTURE GEHOERT DAZU: Die stille Anhebung ueberspringt das
+ * Demo-Konto, und der Reset schreibt die Rundenzahl der Fixture alle 30
+ * Minuten zurueck. Ein Altwert darin verschwindet nie von selbst; zwei Riegel
+ * halten das fest (fixture/erzeugen.php und demo_fixture_laden()).
  */
 const KDF_ITER_ZIEL  = 1200000;
 const KDF_ITER_LISTE = [1200000, 600000];
@@ -1769,14 +1750,13 @@ function geraete_echt_sql(string $alias = ''): string
 /**
  * Das virtuelle Geraet dieses Kontos holen — und anlegen, wenn es fehlt.
  *
- * DIE NUTZERKENNUNG GEHOERT IN DIE ABFRAGE, und dieser Satz
- * stand bisher vier Mal fast wortgleich daneben: Gesucht wurde einmal allein
- * ueber `device_id`. Dass `manual-<id>` die Zugehoerigkeit im Namen traegt,
- * machte die Abfrage praktisch richtig — aber nur, weil eine Zeichenkette
- * zufaellig dasselbe aussagt wie eine Spalte. Steht die Bedingung nicht in
- * der Abfrage, gibt es auch nichts, was sie durchsetzt: ein spaeter
- * geaendertes Namensschema, ein Tippfehler beim Zusammenbauen des
- * Schluessels — und der Einsatz staende am Geraet einer fremden Person.
+ * DIE NUTZERKENNUNG GEHOERT IN DIE ABFRAGE, nicht nur die `device_id`. Dass
+ * `manual-<id>` die Zugehoerigkeit im Namen traegt, machte die Abfrage
+ * allein praktisch richtig — aber nur, weil eine Zeichenkette zufaellig
+ * dasselbe aussagt wie eine Spalte. Steht die Bedingung nicht in der
+ * Abfrage, gibt es auch nichts, was sie durchsetzt: ein spaeter geaendertes
+ * Namensschema, ein Tippfehler beim Zusammenbauen des Schluessels — und der
+ * Einsatz staende am Geraet einer fremden Person.
  *
  * `active = 0`: Das Geraet kann nie hochladen. Es traegt trotzdem einen
  * Schluesselhash, weil die Spalte ihn verlangt; er wird nie geprueft.
@@ -1922,11 +1902,11 @@ function app_state_zu_lang(string $k, string $v): bool {
  * Laeuft gerade eine Transaktion? Fuer die drei schreibenden Helfer unten,
  * VOR dem Schreiben gefragt.
  *
- * WARUM: Sie schlucken Fehler mit Absicht (Kopf dieses Abschnitts). Beendet
- * ein Fehler aber die Transaktion des Aufrufers (Deadlock), wirft
+ * WARUM: Sie schlucken Fehler mit Absicht (Kopf dieses Abschnitts).
+ * Beendet ein Fehler aber die Transaktion des Aufrufers (Deadlock), wirft
  * `db_transaktion_verloren()` weiter, statt den Rest des Rumpfs ohne
- * Transaktion laufen zu lassen (Backlog Nr. 354, E-BR5-05). Gibt es keine
- * Verbindung, gibt es auch keine Transaktion.
+ * Transaktion laufen zu lassen. Gibt es keine Verbindung, gibt es auch
+ * keine Transaktion.
  */
 function app_state_in_transaktion(): bool {
     try {
@@ -2143,9 +2123,8 @@ function db_hat_spalte(PDO $pdo, string $tabelle, string $spalte): bool {
  *
  * DER VIERTE HELFER. Eine Migration, die ein ENUM erweitert, muss
  * fragen koennen, ob der neue Wert schon drinsteht; die drei `db_hat_*`
- * sagen nur, OB es die Spalte gibt. Frueher stand dafuer `information_schema`
- * von Hand in der Migration (`2026_09_03_rolle_betreiberin`); neue
- * Migrationen fragen hierueber (Register Z15).
+ * sagen nur, OB es die Spalte gibt. Auch Migrationen fragen hierueber
+ * und nicht `information_schema` von Hand (Register Z15).
  */
 function db_spalte_typ(PDO $pdo, string $tabelle, string $spalte): ?string {
     $q = $pdo->prepare('SELECT column_type FROM information_schema.columns
@@ -2159,11 +2138,10 @@ function db_spalte_typ(PDO $pdo, string $tabelle, string $spalte): ?string {
 /**
  * Darf die Spalte NULL tragen? Null, wenn es sie nicht gibt.
  *
- * DER FUENFTE HELFER. Eine Migration, die eine Spalte auf
- * `NOT NULL` zieht, muss fragen koennen, ob sie es schon ist — der Typ
- * (`db_spalte_typ()`) sagt das nicht, `int(10) unsigned` steht in beiden
- * Faellen da. Die Frage stand bis dahin von Hand in einer Migration
- * (`2026_09_07_rest_segments_created_at`, `is_nullable`).
+ * DER FUENFTE HELFER. Eine Migration, die eine Spalte auf `NOT NULL`
+ * zieht, muss fragen koennen, ob sie es schon ist — der Typ
+ * (`db_spalte_typ()`) sagt das nicht, `int(10) unsigned` steht in
+ * beiden Faellen da.
  */
 function db_spalte_nullbar(PDO $pdo, string $tabelle, string $spalte): ?bool {
     $q = $pdo->prepare('SELECT is_nullable FROM information_schema.columns
@@ -2191,7 +2169,7 @@ function geraete_hinweis_stand(PDO $pdo, int $userId): ?string {
         $v = $st->fetchColumn();
         return $v === false || $v === null ? null : (string)$v;
     } catch (Throwable $ex) {
-        // app_state fehlt (Migration noch nicht gelaufen) -> wie bisher
+        // app_state fehlt (Migration noch nicht gelaufen) -> ohne Angabe
         return null;
     }
 }
@@ -2268,7 +2246,7 @@ function run_cleanup_if_due(): void {
      * nicht: Dann ist nichts mehr zu tun, und der Aufruf kostet zwei
      * Abfragen.
      *
-     * STILL GEGENUEBER DER ANFRAGE, wie bisher. Die Wartung darf keine Seite
+     * STILL GEGENUEBER DER ANFRAGE. Die Wartung darf keine Seite
      * kaputtmachen; was scheitert, steht im Fehlerprotokoll UND in
      * der Tabelle `jobs`, wo die Wartungsseite es zeigt.
      */

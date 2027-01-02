@@ -10,14 +10,13 @@ declare(strict_types=1);
  * Rueckgabe: 0 = jede Zeile GENAU auf ihrer Decke · 1 = eine darueber oder
  *            darunter · 2 = die Zaehlung kam nicht los
  *
- * DIE DECKE IST EINE RATSCHE. Frueher
- * meldete das Werkzeug nur „darueber". Eine Decke UEBER dem Ist blieb gruen —
- * und Z17 stand einmal bei Ist 0 auf Decke 30: Dreissig neue Schreibstellen
- * an den Kindtabellen am Datenzugriff vorbei waeren gruen geblieben, genau der
- * Zustand, den der Kopf des Registers ausschliesst. Jetzt ist auch „darunter"
- * ein Befund: Wer eine Stelle entfernt, schreibt die Decke im selben Commit
- * herunter. Sonst steht die naechste stehengebliebene Decke wieder da, bis
- * jemand liest.
+ * DIE DECKE IST EINE RATSCHE. Eine Decke UEBER dem Ist blieb gruen — und Z17
+ * stand einmal bei Ist 0 auf Decke 30: Dreissig neue Schreibstellen an den
+ * Kindtabellen am Datenzugriff vorbei waeren gruen geblieben, genau der
+ * Zustand, den der Kopf des Registers ausschliesst. Deshalb ist auch
+ * „darunter" ein Befund: Wer eine Stelle entfernt, schreibt die Decke im
+ * selben Commit herunter. Sonst steht die naechste stehengebliebene Decke
+ * wieder da, bis jemand liest.
  *
  * WOGEGEN. Zentralisiert wird beim zweiten echten Verbraucher. Der
  * Beleg, aus dem die Entscheidung entstand, ist `edbak_groesse_text()`: Die
@@ -331,14 +330,11 @@ function zh_zeile(string $text, int $versatz): int
  * meisten Zeilen messen die Anwendung, und `tools/` darf dort anders
  * aussehen (eine Probe DARF `session_start()` rufen).
  *
- * WOHER DIE SCHALTUNG KOMMT. Als die globale `$CFG`
- * entfiel, bestaetigte Zeile Z04 46 -> 0 und der Umbau galt als erledigt.
- * Z04 sah aber nur `server/`. FUENF PRUEFWERKZEUGE lasen oder setzten
- * dieselbe Globale, und 30 ihrer Erwartungen standen danach still auf
- * „nicht erfuellt" — ohne dass die Anwendung einen Fehler gehabt haette
- * (gemessen 21.09.2026). Genau davor warnt `CLAUDE.md` 6
- * in anderer Sache: Ein Lauf, der einen Bereich uebergeht, meldet keine
- * Null — er meldet gar nichts.
+ * OHNE SIE saehe eine solche Zeile nur `server/`: Pruefwerkzeuge laesen
+ * oder setzten dieselbe Globale weiter, und ihre Erwartungen stuenden still
+ * auf „nicht erfuellt", ohne dass die Anwendung einen Fehler haette. Ein
+ * Lauf, der einen Bereich uebergeht, meldet keine Null — er meldet gar
+ * nichts.
  */
 function zh_bestand(bool $auch_tools = false): array
 {
@@ -375,10 +371,9 @@ function zh_bestand(bool $auch_tools = false): array
          * `config.php`, wo `base_url` natuerlich steht. Die Zeile war rot,
          * ohne dass sich eine Zeile Code geaendert haette. */
         if ($p === $wurzel . '/config.php') { continue; }
-        /* Der Rueckweg, den `konfig_stellen()` frueher fuer einen
-         * harten Abbruch HIER hinterlegte — eine Kopie, kein Quelltext. Heute
-         * liegt er im Temp-Verzeichnis; die Zeile bleibt
-         * fuer eine liegengebliebene alte Kopie. */
+        /* Der Rueckwegvon `konfig_stellen()` — eine Kopie, kein
+         * Quelltext. Er liegt im Temp-Verzeichnis; die Zeile
+         * bleibt fuer eine liegengebliebene alte Kopie. */
         if (str_ends_with($p, '/config.php.vor-probe')) { continue; }
         $pfade[] = $p;
     }
@@ -936,8 +931,8 @@ function zh_regel_meldung_markup(string $rel, array $sichten, string $quelle): a
 
 /**
  * Die Lage einer Zeile: `DRUEBER`, `drunter` oder `genau` — und ob sie ein
- * Befund ist. Eigene Funktion, damit die Selbstprobe die Ratsche pruefen kann:
- * Seither ist auch `drunter` ein Befund.
+ * Befund ist. Eigene Funktion, damit die Selbstprobe die Ratsche pruefen
+ * kann:
  *
  * @return array{0:string,1:bool}  [Lage, Befund]
  */
@@ -1096,7 +1091,7 @@ $jsZahl  = count($bestand) - $phpZahl;
 echo "Zaehlung — haelt jede Sache ihre eine Stelle?\n";
 echo str_repeat('=', 78) . "\n";
 printf("Bestand: %d PHP-Dateien, %d JS-Dateien (server/, ohne vendor/)\n\n", $phpZahl, $jsZahl);
-printf("%-5s %-8s %5s %5s %5s  %-6s %s\n", 'Zeile', 'Paket', 'Start', 'Ist', 'Decke', 'Lage', 'Beschreibung');
+printf("%-5s %5s %5s %5s  %-6s %s\n", 'Zeile', 'Start', 'Ist', 'Decke', 'Lage', 'Beschreibung');
 echo str_repeat('-', 78) . "\n";
 
 $ueber = []; $unter = []; $gesehen = 0;
@@ -1113,8 +1108,8 @@ foreach ($register as $z) {
     [$lage, $befund] = zh_lage($m['treffer'], $decke);
     if ($lage === 'DRUEBER') { $ueber[] = $z['kennung']; }
     if ($lage === 'drunter') { $unter[] = $z['kennung']; }
-    printf("%-5s %-8s %5d %5d %5d  %-7s %s\n",
-           $z['kennung'], $z['paket'], $z['start'], $m['treffer'], $decke, $lage, $z['beschreibung']);
+    printf("%-5s %5d %5d %5d  %-7s %s\n",
+           $z['kennung'], $z['start'], $m['treffer'], $decke, $lage, $z['beschreibung']);
     if ($mitStellen) {
         foreach ($m['stellen'] as $s) { echo "        " . $s . "\n"; }
     }
@@ -1124,7 +1119,7 @@ echo str_repeat('-', 78) . "\n";
 printf("%d Zeilen gemessen, %d ueber der Decke, %d darunter.\n", $gesehen, count($ueber), count($unter));
 if ($ueber !== []) {
     echo "Ueber der Decke: " . implode(', ', $ueber) . "\n";
-    echo "Eine Decke wird nicht angehoben, ohne dass es im Konzept steht (E-ZE-24).\n";
+    echo "Eine Decke wird nicht angehoben, ohne dass es im Konzept steht.\n";
 }
 if ($unter !== []) {
     echo "Unter der Decke: " . implode(', ', $unter) . "\n";

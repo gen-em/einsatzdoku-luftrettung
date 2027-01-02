@@ -36,9 +36,8 @@ class SendekoerperTest {
     private val ks: ByteArray get() = Huellenoeffner.konto
 
     /*
-     * DER ABSENDER IST PFLICHT (seit Android 0.27.0, KA-21): `baue()` nimmt
-     * kein `fassung2 = null` mehr, und jeder Körper ist Fassung 2. Bis dahin
-     * liefen die Vertragsfälle oben ohne Absender, also in Fassung 1.
+     * DER ABSENDER IST PFLICHT: `baue()` nimmt kein `fassung2 = null`
+     * mehr, und jeder Körper ist Fassung 2.
      */
     private val geraet = org.genem.nadoku.handy.tresor.SoftwareAbsender.erzeugen()
     private val abschluss = java.time.Instant.parse("2026-07-16T06:00:00Z").epochSecond
@@ -157,7 +156,7 @@ class SendekoerperTest {
         )
     }
 
-    // ---- Fassung 2 (seit KA-06c) ------------------------------------------
+    // ---- Fassung 2 ------------------------------------------
 
 
     /**
@@ -186,9 +185,9 @@ class SendekoerperTest {
 
     /**
      * Nicht abgeschlossen: weder die Einsatzhülle noch das Stück sagt
-     * Schluss. Und der Zähler ist der des PAKETS (E-KA-69): Zwei Anfragen aus
-     * demselben Stand tragen dasselbe `z` und innen dieselben Bytes — nur die
-     * Hülle außen ist jedes Mal eine andere (EPK, IV).
+     * Schluss. Und der Zähler ist der des PAKETS: Zwei Anfragen aus demselben
+     * Stand tragen dasselbe `z` und innen dieselben Bytes — nur die Hülle
+     * außen ist jedes Mal eine andere (EPK, IV).
      */
     @Test fun fassung2LaufendOhneSchlussUndGleichesZ() {
         val a = Sendekoerper.baue(einsatz(final = false), 0, punkte, emptyList(), Huellenoeffner.konto, f2(), true)
@@ -211,9 +210,7 @@ class SendekoerperTest {
 
     /**
      * Ein Einsatz ohne Zähler bekommt KEINE Hülle — der Baustein erfindet
-     * keinen; ein Ruhesegment braucht nie einen. (Bis 0.26.0 stand hier
-     * auch, dass Fassung 1 ohne Zähler weiterbaut — die Lage gibt es nicht
-     * mehr.)
+     * keinen; ein Ruhesegment braucht nie einen.
      */
     @Test fun fassung2OhneZaehlerKeineHuelle() {
         assertTrue(runCatching {

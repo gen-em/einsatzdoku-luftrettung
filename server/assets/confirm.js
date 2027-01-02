@@ -39,19 +39,17 @@
    *      EINGEREIHT, es feuert nicht sofort.
    *   2. Das Versprechen löst auf, der Aufrufer macht weiter und öffnet
    *      Dialog 2 — der seinen eigenen close-Zuhörer anmeldet.
-   *   3. Jetzt erst wird das alte Ereignis aus Schritt 1 zugestellt und
-   *      landet beim Zuhörer von Dialog 2: done(false). Dialog 2 schließt
-   *      sich sofort selbst und meldet „abgebrochen".
+   *   3. Deshalb erst wird das alte Ereignis aus Schritt 1 zugestellt
+   *      und landet beim Zuhörer von Dialog 2: done(false). Dialog 2
+   *      schließt sich sofort selbst und meldet „abgebrochen".
    *
    * Der Aufrufer sieht daraufhin einen stillen Abbruch ohne jede Meldung. Ein
    * eigenes Element je Aufruf schließt diesen ganzen Fall aus: Ein
    * nachlaufendes Ereignis kann keinen späteren Aufruf mehr erreichen.
    */
   /* Markup und Klassen sind die des Dialog-Bausteins (.dialog, .knopf) —
-   * dieselben, die ui.php serverseitig benutzt. Die frueheren eigenen
-   * Klassen (.confirmbox, .confirmbtns, .btn-red, .btn-plain) stehen auf der
-   * Streichliste; wer hier eine aendert, aendert sie im Stylesheet-Abschnitt
-   * 15 mit. */
+   * dieselben, die ui.php serverseitig benutzt. Die Klassen hier stehen im
+   * Stylesheet-Abschnitt 15; wer eine aendert, aendert sie dort mit. */
   /* DER DIALOG HAT EINEN NAMEN.
    *
    * Ohne Titel, `aria-label` und `role` waere ausgerechnet die Rueckfrage
@@ -63,9 +61,9 @@
    * bewirkt, dass der Text beim Oeffnen vorgelesen wird, und nicht erst,
    * wenn der Fokus ihn erreicht.
    *
-   * Der Titel ist ueberschreibbar (`data-confirm-titel`), denn „Bestaetigen"
-   * ist richtig, aber allgemein; wo eine Seite es genauer sagen kann, soll
-   * sie es tun. Der unlock-Dialog macht es seit jeher so
+   * Der Titel ist ueberschreibbar (`data-confirm-titel`), denn
+   * „Bestaetigen" ist richtig, aber allgemein; wo eine Seite es genauer
+   * sagen kann, soll sie es tun. Der unlock-Dialog macht es so
    * (assets/unlock.js: „Geschuetzte Angaben entsperren"). */
   function build(titel) {
     const dlg = document.createElement('dialog');
@@ -214,11 +212,11 @@
 
   window.edConfirm = ask;      // für eigene Aufrufe
 
-  /* EIN KLICK NEBEN EIN POPUP SCHLIESST ES (seit Web 24.9.3, Rückmeldung der
-   * Betreiberin) — fuer jedes modale <dialog> der Anwendung, auch die aus
-   * `dialog.js`, `ortswahl.js`, `import_ui.js`. Er wirkt wie Esc: zuerst
-   * `cancel`, und nur wenn niemand widerspricht (`preventDefault()` — etwa
-   * die Konto-Rückfrage im letzten Schritt oder das Entsperren, solange es
+  /* EIN KLICK NEBEN EIN POPUP SCHLIESST ES (Rückmeldung der Betreiberin) —
+   * fuer jedes modale <dialog> der Anwendung, auch die aus `dialog.js`,
+   * `ortswahl.js`, `import_ui.js`. Er wirkt wie Esc: zuerst `cancel`, und
+   * nur wenn niemand widerspricht (`preventDefault()` — etwa die
+   * Konto-Rückfrage im letzten Schritt oder das Entsperren, solange es
    * rechnet), schliesst er.
    *
    * NICHT bei `data-dialog-fest`: die Schlüssel-Dialoge (neuer

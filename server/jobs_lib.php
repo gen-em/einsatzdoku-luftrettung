@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Hintergrundarbeit in Haeppchen — der Rahmen.
  *
  * WOFUER. Diese Anwendung hat bewusst keinen Cron: Sie soll auf einfachem
- * Webspace laufen, und dort gibt es oft keinen. Der einzige Zeitgeber war
- * bislang `run_cleanup_if_due()` — huckepack auf der Anfrage der ersten
- * Nutzerin des Tages. Das trug, solange die Arbeit klein war.
+ * Webspace laufen, und dort gibt es oft keinen. `run_cleanup_if_due()`
+ * allein waere ein schwacher Zeitgeber — huckepack auf der Anfrage der
+ * ersten Nutzerin des Tages. Das trug, solange die Arbeit klein war.
  *
  * Das bleibt sie nicht: Millionen Punkte verdichten und
  * ausduennen laesst sich nicht in einer Webanfrage erledigen. Gemessen hat
@@ -25,10 +25,10 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  *    Token; und wo auch das nicht geht, laeuft es weiter huckepack. Damit
  *    bleibt die Hosterwahl offen, und die Anwendung bleibt in allen drei
  *    Faellen dieselbe.
- * 3. **Sichtbarkeit.** Die Wartungsseite zeigt je Job den letzten Lauf, den
- *    Ausloeser, den Rueckstand und den letzten Fehler. Ein Job, der
- *    dauerhaft scheitert, war bisher von einem laufenden nicht zu
- *    unterscheiden.
+ * 3. **Sichtbarkeit.** Die Wartungsseite zeigt je Job den letzten
+ *    Lauf, den Ausloeser, den Rueckstand und den letzten Fehler.
+ *    Ein Job, der dauerhaft scheitert, waere sonst von einem
+ *    laufenden nicht zu unterscheiden.
  *
  * WAS HIER NICHT STEHT: die Jobs selbst. Dieser Rahmen kennt sie ueber
  * `jobs_katalog()` und sonst gar
@@ -96,7 +96,7 @@ const JOB_SPERRE_VERFALL_S = 3600;
  * einzelnes Konto kostet beim 5000er-Bestand 24 MB, und das ist die Groesse,
  * an der es klemmt, nicht die Sekunde.
  *
- * 48 von 64 MB (Z3): Was darueber liegt, reicht fuer ein weiteres Konto
+ * 48 von 64 MB: Was darueber liegt, reicht fuer ein weiteres Konto
  * womoeglich nicht mehr — und ein Abbruch mitten im Bau kostet mehr als ein
  * Haeppchen, das eines frueher aufhoert. Gemessen wird `true` (der vom System
  * belegte Block), denn das ist die Zahl, gegen die `memory_limit` prueft.
@@ -116,8 +116,8 @@ const JOB_TOKEN_SCHLUESSEL = 'jobs_token';
  * Auslieferungskette. */
 const KETTE_TOKEN_SCHLUESSEL = 'kette_token';
 
-/** Schluessel des Health-Tokens in `app_state`.
- * Bis dahin stand es nur in `config.php` (`betrieb.health_token`). */
+/** Schluessel des Health-Tokens in `app_state`. Es steht nicht nur in
+ * `config.php` (`betrieb.health_token`). */
 const HEALTH_TOKEN_SCHLUESSEL = 'health_token';
 
 /**
@@ -186,9 +186,9 @@ function jobs_pause_bis(): ?string
  *   titel        fuer die Wartungsseite
  *   beschreibung was er tut, in EINEM kurzen Satz ohne Punkt — er steht als
  *                Kleinzeile unter dem Titel (Betrieb -> Hintergrundjobs und
- *                Statusseite, Konzept OF, E-OF-21). Was ein Job im Einzelnen
- *                tut und warum, steht im Handbuch 12.4 und in Technik 4.7,
- *                nicht hier: Die Zeile war bis Web 24 drei Zeilen lang.
+ *                Statusseite, Konzept OF). Was ein Job im Einzelnen tut und
+ *                warum, steht im Betreiberhandbuch und in Technik 10.2, nicht
+ *                hier:
  *   taeglich     true  = hoechstens einmal je Kalendertag (Aufraeumarbeiten)
  *                false = laeuft, solange es Rueckstand gibt
  *   rueckstand   fn(PDO, array $zustand): ?int — wie viel steht aus?
@@ -231,14 +231,11 @@ function jobs_katalog(): array
         ],
         'aufraeumen' => [
             'titel'        => 'Aufräumen',
-            /* KEINE AUFZAEHLUNG DER SCHRITTE MEHR. Seit Web 20.26.0 wurde
-             * die Zeile aus `array_keys(job_aufraeumen_schritte())` erzeugt,
-             * weil eine von Hand gefuehrte Liste den Schritten hinterherhinkte
-             * — erzeugt war sie richtig, aber achtzehn Namen lang, und ein
-             * Satz je Zeile (E-OF-21) traegt keine achtzehn. Dieser Satz
-             * nennt Beispiele und keine Vollstaendigkeit; er kann deshalb
-             * nicht hinterherhinken. Die Schritte zaehlt das Jobregister
-             * gegen Technik 4.7. */
+            /* KEINE AUFZAEHLUNG DER SCHRITTE MEHR. Ein Satz je Zeile, nicht
+             * die Namen aller Schritte aus `job_aufraeumen_schritte()`.
+             * Dieser Satz nennt Beispiele und keine Vollstaendigkeit; er
+             * kann deshalb nicht hinterherhinken. Die Schritte zaehlt das
+             * Jobregister gegen Technik 10.2. */
             'beschreibung' => 'Abgelaufene Sitzungen, Sperren und Zähler entfernen',
             'taeglich'     => true,
             'rueckstand'   => fn(PDO $pdo, array $z): ?int => null,
@@ -496,15 +493,11 @@ function jobs_einen_lauf(string $name, array $job, string $ausloeser,
          * Job und verschwindet auf dem Weg zur Ausgabe. */
         $geloeschtDateien = (int)($e['geloescht_dateien'] ?? 0);
     } catch (Throwable $ex) {
-        /* NUR DIE MELDUNG, BEREINIGT (Backlog Nr. 357, E-BR5-16). Bis
-         * Web 23.6.3 stand hier `get_class($ex) . ': ' . …` — und das ging
-         * nach `letzter_fehler`, in den Verlauf und in den Bericht, also auf
-         * die Karten „Jobs" und „Schlüssel des Servers": „RuntimeException:
-         * …" ist Technik, keine Auskunft, und eine PDOException traegt den
-         * Datenbanknamen. Die Klasse samt Datei und Zeile steht jetzt im
-         * Reiter System — dorthin geht die AUSNAHME, nicht mehr ihr Text;
-         * bis dahin stand sie nirgends, weil `system_melden()` aus einem Text
-         * keine Klasse lesen kann (F-BR5-03). */
+        /* NUR DIE MELDUNG, BEREINIGT. Nicht `get_class($ex) . ': ' . …` —
+         * das ginge nach `letzter_fehler`, in den Verlauf und in den
+         * Bericht, also auf die Karten „Jobs" und „Schlüssel des Servers":
+         * „RuntimeException: …" ist Technik, keine Auskunft, und eine
+         * PDOException traegt den Datenbanknamen. */
         $fehler = system_bereinigen($ex->getMessage());
         if ($fehler === '') { $fehler = 'ohne Meldung abgebrochen'; }
         // Still gegenueber der Anfrage — die Wartung darf keine Seite
@@ -515,11 +508,12 @@ function jobs_einen_lauf(string $name, array $job, string $ausloeser,
     /* Rueckstand fuer die Anzeige — MIT DEM FRISCHEN ZUSTAND.
      *
      * Die erste Fassung rief `rueckstand($pdo)` und liess die Funktion den
-     * Zustand aus der Tabelle lesen. Dort stand aber noch der ALTE: Geschrieben
-     * wird er erst zwei Zeilen weiter unten. Der Waisenjob meldete deshalb
-     * direkt nach einem vollstaendigen Durchlauf „Rueckstand 33093" — die
-     * ganze Tabelle als ausstehend, obwohl er gerade fertig geworden war.
-     * Derselbe Reihenfolgefehler wie in der Serverprobe des Messstands. */
+     * Zustand aus der Tabelle lesen. Dort stuende sonst der ALTE:
+     * Geschrieben wird er erst zwei Zeilen weiter unten. Der Waisenjob
+     * meldete deshalb direkt nach einem vollstaendigen Durchlauf
+     * „Rueckstand 33093" — die ganze Tabelle als ausstehend, obwohl er
+     * gerade fertig geworden war. Derselbe Reihenfolgefehler wie in der
+     * Serverprobe des Messstands. */
     $rueckstand = null;
     if (is_callable($job['rueckstand'] ?? null)) {
         try { $rueckstand = ($job['rueckstand'])($pdo, $zustand); }
@@ -599,11 +593,8 @@ function jobs_zustand(): array
 
 /* ---- Die drei Tokens: gehasht gespeichert, einmal gezeigt ----------------
  *
- * SEIT WEB 24.12.0 (KA-03, F-KA-19, E-KA-10). Bis dahin lagen Job-, Ketten-
- * und Health-Token im Klartext in `app_state` und standen bei jedem Aufruf
- * von Betrieb → Hintergrundjobs auf der Seite; nur das Erneuern verlangte den
- * frischen Code. Eine uebernommene Sitzung kopierte das Kettentoken und
- * schaltete danach ohne Sitzung Wartung und Pause.
+ * Eine uebernommene Sitzung kopierte das Kettentoken und schaltete
+ * danach ohne Sitzung Wartung und Pause.
  *
  * JETZT: Gespeichert wird `sha256:` und der Hash; gezeigt wird ein Token genau
  * einmal, in der Antwort, die es erzeugt hat (`…_neu()` gibt es zurueck). Wer
@@ -626,14 +617,14 @@ function token_hash(string $token): string
 
 /**
  * Der gespeicherte Wert eines Schluessels — als Hash. '' = keiner.
- * Ein Klartextwert von vor Web 24.12.0 wird dabei umgeschrieben; scheitert
+ * Ein Klartextwert wird dabei umgeschrieben; scheitert
  * das Schreiben, gilt der gelesene Wert fuer diesen Aufruf trotzdem.
  */
 function token_gespeichert(string $schluessel): string
 {
     /* EIN EIGENES SELECT, NICHT `app_state_lesen()` — GERAETEVERTRAG: Der
      * Helfer faengt einen Datenbankfehler und liefert null, und `jobs.php`
-     * machte daraus „Token falsch" statt 500 `datenbank` (AP4-c). Hier wirft
+     * machte daraus „Token falsch" statt 500 `datenbank`. Hier wirft
      * er, und der Aufrufer entscheidet. */
     $st = db()->prepare('SELECT v FROM app_state WHERE k = ?');
     $st->execute([$schluessel]);
@@ -697,13 +688,11 @@ function jobs_token_neu(): string
  * nicht. Es kommt NUR im Rumpf einer POST-Anfrage an. In GitHub liegt es als
  * Geheimnis `JOBS_TOKEN` der Umgebungen `staging` und `produktion`.
  *
- * KEIN UEBERGANG MEHR VOM JOB-TOKEN (seit Web 24.12.0, KA-03, E-KA-16). Bis
- * dahin uebernahm ein fehlendes Kettentoken beim ersten Lesen den Wert des
- * Job-Tokens — fuer das Update auf Web 23.1.0, nach dem es das Kettentoken
- * erst gab. Mit gehashten Tokens haette dieselbe Regel auf einer neuen
- * Anlage beide gleich gemacht, sobald das Job-Token zuerst entsteht. Jede
- * bestehende Anlage hat ihr Kettentoken seit Web 23.1.0; fehlt es, ist der
- * Weg aus, bis es erzeugt wird.
+ * KEIN UEBERGANG VOM JOB-TOKEN. Fehlt das Kettentoken, uebernimmt es
+ * nicht den Wert des Job-Tokens. Mit gehashten Tokens haette
+ * dieselbe Regel auf einer neuen Anlage beide gleich gemacht, sobald
+ * das Job-Token zuerst entsteht. Jede bestehende Anlage hat ihr
+ * Kettentoken; fehlt es, ist der Weg aus, bis es erzeugt wird.
  */
 function kette_token_gespeichert(): string
 {
@@ -765,7 +754,7 @@ function health_token_aus(): void
  * WOGEGEN. Stuende diese Liste im Rumpf von `job_aufraeumen()`, braeuchte
  * es daneben ZWEI von Hand gefuehrte Aufzaehlungen derselben Schritte: die
  * sichtbare `beschreibung` im Katalog und die Registerzeile in
- * `docs/Technik.md` 4.7. Beide hinkten. Gemessen am 20.09.2026, vor dieser Liste: 16 Schritte
+ * `docs/Technik.md` 10.2. Beide hinkten. Gemessen am 20.09.2026, vor dieser Liste: 16 Schritte
  * im Code, 15 in der sichtbaren Beschreibung („Sperrliste geloeschter
  * Kennungen" fehlte), „dreizehn" in der Registerzeile; der Jobkatalog selbst
  * fuehrt 11 Jobs, das Register nannte 9 (`mail` und `konto_verfall` fehlten).
@@ -1088,8 +1077,7 @@ function job_aufraeumen_schritte(array &$zahlen = []): array
 }
 
 /**
- * Aufraeumen — die taeglichen Schritte, die bisher in `run_cleanup_if_due()`
- * standen.
+ * Aufraeumen — die taeglichen Schritte.
  *
  * Jeder Schritt hat weiterhin seinen eigenen Fehlerblock: Einer, der
  * scheitert, haelt die anderen nicht auf. Der Unterschied zu vorher ist, dass
@@ -1431,8 +1419,8 @@ function job_adminbackup_rueckstand(PDO $pdo, array $zustand): ?int
  * Huckepack-Weg (JOB_BUDGET_ANFRAGE = 3 s) mehr als da ist — dort fängt der
  * Job gar nicht erst an. Ein SFTP-Verbindungsaufbau kostet in reinem PHP je
  * nach Schlüssellänge über eine Sekunde, und danach soll wenigstens eine
- * Datei hinausgehen. Bis Web 23.6.1 waren es fest 25 s, und am Adress-Abruf
- * fing der Job nie an (Backlog Nr. 453).
+ * Datei hinausgehen. Feste 25 s waeren zu viel: Am Adress-Abruf finge der
+ * Job nie an.
  */
 function job_versand(PDO $pdo, array $zustand, callable $zeitLinks): array
 {

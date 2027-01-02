@@ -3,8 +3,7 @@
  * Anlass: Nr. 563 — mit umgelegter Weiche zeigte ein Demo-Bestand der
  * Fassung 1 Gerätedaten ohne Herkunftsnachweis (Konzept KA, KA-13, F-KA-104).
  *
- * WAS ES MISST. Nach einem Demo-Reset und der Anmeldung als Demo-Konto (bis
- * Web 25 mit der Weiche AN, nur im Browser dieser Probe):
+ * WAS ES MISST. Nach einem Demo-Reset und der Anmeldung als Demo-Konto:
  *
  *   1. Jeder Einsatz und jedes Ruhesegment des Bestands geht auf — über
  *      dieselben Funktionen wie die Ansichten (`EdOrtsdaten.fuerAnsicht()`,
@@ -16,14 +15,13 @@
  *   3. Das Ansehen schreibt kein Blatt: Die 17 Versionen in
  *      `stand_blaetter` sind danach dieselben — auch nach der Geräteseite,
  *      deren Abgleich einen Bucheintrag ohne Gerät austrüge.
- *   4. Kein Block im alten Format (bis Web 26 dazu: keine Anfrage an
- *      `api/format_anheben.php`; den Anhebelauf gibt es seit KA-07 nicht mehr).
+ *   4. Kein Block im alten Format.
  *   5. `--zweimal`: Im SELBEN Browser (mit seinem Anker in IndexedDB) einen
  *      Einsatz speichern, zurücksetzen, neu anmelden — wieder geht alles auf.
  *      Das ist die BesucherIn, die nach dem Reset wiederkommt.
  *
  * Dazu, ohne Wertung: welche `POST` das bloße Ansehen auslöst und ob danach
- * die Änderungsmarke des Demo-Kontos steht (Nr. 459).
+ * die Änderungsmarke des Demo-Kontos steht.
  *
  * Aufruf: node demo_fassung2.mjs [basis] [--zweimal] [--ohne-reset]
  *              [--wurzel SERVER] [--motor chromium|firefox|webkit]
@@ -35,6 +33,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { anmelden, kontextMachen, motorWahl, starten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -48,7 +47,7 @@ const ZWEIMAL = arg.includes('--zweimal');
 const OHNE_RESET = arg.includes('--ohne-reset');
 const WURZEL = wert('--wurzel');
 const demo = process.env.DEMO_EMAIL || 'demo@gen-em.org';
-const demoPw = process.env.DEMO_PASSWORT || 'nadokudemo0815';
+const demoPw = process.env.DEMO_PASSWORT || DEMO_PASSWORT;
 const HIER = new URL('.', import.meta.url).pathname;
 const FIXTURE = process.env.DEMO_FIXTURE
   || (WURZEL ? WURZEL + '/demo/fixture.json.gz'
@@ -83,7 +82,7 @@ const SOLL = {
   geraete: new Set(fx.geraete.map((g) => g.device_id)),
 };
 
-/* ---- Browser (die Weiche ist seit Web 26.0.0 zurückgebaut, 06e) --------- */
+/* ---- Browser --------- */
 const browser = await starten(PW, MOTOR);
 const kontext = await kontextMachen(browser, { basis, optionen: { viewport: { width: 1400, height: 1000 } } });
 const seite = await kontext.newPage();
@@ -228,7 +227,7 @@ try {
   const zaehl = {};
   for (const p of posts) { if (p !== 'login.php') { zaehl[p] = (zaehl[p] || 0) + 1; } }
   melde(`  Hinweis: POST beim bloßen Ansehen: ${JSON.stringify(zaehl)}; Änderungsmarke `
-      + `${nach.geaendert ? 'GESETZT — der Reset käme in 30 Minuten (Nr. 459)' : 'nicht gesetzt'}`);
+      + `${nach.geaendert ? 'GESETZT — der Reset käme in 30 Minuten' : 'nicht gesetzt'}`);
 
   if (ZWEIMAL) {
     /* Einen Einsatz im Formular speichern (Block und Blatt steigen), dann

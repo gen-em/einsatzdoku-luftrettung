@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Die APK-Dateien der Android-Apps.
  *
@@ -64,9 +64,9 @@ function apk_liste(): array
             'geraet'  => apk_geraet($name),
         ];
     }
-    /* HANDY VOR UHR VOR REST, innerhalb nach Ablagezeit (Nr. 361). Bis
-     * Web 23.7.2 nur nach Ablagezeit — und weil die Kette die Uhr-APK
-     * zuletzt ablegt, stand sie oben: Wer auf den ersten Knopf tippte, lud
+    /* HANDY VOR UHR VOR REST, innerhalb nach Ablagezeit. Nach
+     * Ablagezeit allein stuende die Uhr-APK oben, weil die Kette
+     * sie zuletzt ablegt: Wer auf den ersten Knopf tippt, luede
      * aufs Handy die Wear-OS-App. */
     $rang = ['handy' => 0, 'uhr' => 1];
     usort($aus, static fn($a, $b) => [$rang[$a['geraet']] ?? 2, $b['stand']]
@@ -89,7 +89,7 @@ function apk_geraet(string $datei): ?string
     return null;
 }
 
-/** Die Beschriftung einer APK-Zeile (Nr. 361, 432, E-BR5-09). */
+/** Die Beschriftung einer APK-Zeile. */
 function apk_titel(array $apk): string
 {
     return match ($apk['geraet'] ?? null) {

@@ -1,10 +1,10 @@
 /* Wege der Seite Betrieb → Hintergrundjobs (`betrieb_jobs.php`).
  * ===========================================================================
  *
- * Pausieren und Aufheben leiten in die
- * Karte „Zustand" um; Neuladen setzt die Pause nicht ein zweites Mal. Der
- * Pausenhinweis der Karte sagt dasselbe wie die Meldung („… pausiert bis", bis Web 24.6 „angehalten"),
- * solange die Pause gilt — `neuladenPruefen()` zählt deshalb Treffer.
+ * Pausieren und Aufheben leiten in die Karte „Zustand" um; Neuladen setzt
+ * die Pause nicht ein zweites Mal. Der Pausenhinweis der Karte sagt
+ * dasselbe wie die Meldung („… pausiert bis"), solange die Pause gilt —
+ * `neuladenPruefen()` zählt deshalb Treffer.
  *
  * DER STAND DAVOR KOMMT ZURÜCK, wörtlich: Hält ein anderer Lauf die Jobs an
  * (der Kreislauf tut es), bleibt seine Pause stehen.
@@ -31,8 +31,8 @@ export const wege = [
         php('app_state_loeschen("jobs_pause_bis");');
         const an = await neuladenPruefen(k, {
           name: 'betrieb-jobs-an', seite: SEITE(k),
-          /* „Pausieren" fragt zurück (`data-confirm`) — erst „Pausieren"
-           * im Dialog schickt ab (bis Web 24.6 „Jobs anhalten", E-OF-10). */
+          /* „Pausieren" fragt zurück (`data-confirm`) — erst „Pausieren" im
+           * Dialog schickt ab. */
           async absenden(k) {
             await k.seite.getByRole('button', { name: 'Pausieren', exact: true }).click();
             await k.seite.waitForSelector('dialog[open]', { timeout: 4000 });

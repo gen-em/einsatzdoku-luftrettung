@@ -19,20 +19,19 @@
 # Vielfaches. Deshalb -nodpi: EINE Datei fuer alle Dichten, statt fuenf
 # Ableitungen derselben Ableitung.
 #
-# WELCHE FASSUNG WOFUER (Design.md 2.3, E-S4-22b):
-#   *_farbig   auf hellem Grund -- Startseite und Erklaerflaechen des Handys
-#   *_weiss    auf Dunkel -- der dunkelblaue Kopf des Handys UND die Uhr
+# WELCHE FASSUNG WOFUER (Design.md 2.3): *_farbig auf hellem Grund --
+#   Startseite und Erklaerflaechen des Handys *_weiss auf Dunkel -- der
+#   dunkelblaue Kopf des Handys UND die Uhr
 #              (dort heisst dieselbe Fassung "Dunkelgrund-Fassung": nur die
 #              farbtragenden Elemente, der dunkle Korpus wird weiss). Es sind
 #              dieselben Vorlagen, aus denen die Garmin-Uhr seit 1.10.3 ihre
 #              logo_luft.png / logo_boden.png rastert.
 #
-# SEIT SCHRITT 26 (Konzept MA) sind die Quellen die Produktmarke NAdoku aus
-# dem Branding-Repo (Grundform Dunkelblau, Markenfarben exakt; Backlog
-# Nr. 62). Die Fassung, die die App "weiss" nennt, heisst dort
-# "farbig-negativ" (Grundform Schnee, Federfarben bleiben) -- dieselbe
-# Aussage wie vorher. Die PNG erzeugt tools/erzeugen/logos.mjs. Bis dahin
-# stand hier der offene Fund B-S4-01 (alte Farbwerte in den Vorlagen).
+# Die Quellen sind die Produktmarke NAdoku aus dem Branding-Repo
+# (Grundform Dunkelblau, Markenfarben exakt). Die Fassung, die die App
+# "weiss" nennt, heisst dort "farbig-negativ" (Grundform Schnee,
+# Federfarben bleiben) -- dieselbe Aussage wie vorher. Die PNG erzeugt
+# tools/erzeugen/logos.mjs.
 #
 # Aufruf:  werkzeuge/bildmarken.sh          # holen und Pruefsummen nennen
 #          werkzeuge/bildmarken.sh pruefen  # nur pruefen, nichts schreiben

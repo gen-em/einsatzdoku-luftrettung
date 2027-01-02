@@ -180,7 +180,7 @@ pruefe('edka2: mit Kennung wird gelesen',
        huelle_anteil_kennung('edka2:ab12cd34:AAAA'), 'ab12cd34');
 pruefe('edk2: traegt keine Anteil-Kennung',
        huelle_anteil_kennung('edk2:AAAA'), null);
-/* Seit KA-07 (Web 27) liest der Server das alte Praefix gar nicht mehr. */
+/* */
 pruefe('edka1: wird nicht mehr gelesen',
        huelle_anteil_kennung('edka1:ab12cd34:AAAA'), null);
 pruefe('Huelle ohne Praefix traegt keine', huelle_anteil_kennung('AAAA'), null);
@@ -195,7 +195,7 @@ pruefe('Grossbuchstaben sind keine Kennung',
 pruefe('ohne zweiten Doppelpunkt keine Kennung',
        huelle_anteil_kennung('edka2:ab12cd34AAAA'), null);
 
-teil('A3. WRAP_RE nimmt nur die gebundenen Fassungen (seit KA-07)');
+teil('A3. WRAP_RE nimmt nur die gebundenen Fassungen');
 
 require_once $wurzel . '/validate_lib.php';
 $b64 = str_repeat('A', 40);
@@ -216,7 +216,7 @@ pruefe('pruef_pat_blob nimmt edka2: NICHT',
 
 /* ---- B. Die fuenf Lagen -------------------------------------------------- */
 
-teil('B. Die fuenf Lagen aus E-S10-09');
+teil('B. Die fuenf Lagen');
 
 /* 1. nicht eingerichtet — kein Wert, keine Marke. Der Zustand jeder
  *    Installation, die den Anteil noch nie hatte. */
@@ -306,9 +306,9 @@ stelle(A_HEX, null); marke($kA);
 pruefe('(8) ohne alten Wert ist es schlicht bereit',
        anteil_zustand(true)['stand'], 'bereit');
 
-/* DERSELBE WERT ZWEIMAL IST EINE WAISE, KEINE ROTATION — eine Rotation, die zwischen ihren beiden Schreibschritten
- * abbrach. Bis dahin hiess sie „Rotation" mit sich selbst und sperrte den
- * Wechsel des Serverschluessels. */
+/* DERSELBE WERT ZWEIMAL IST EINE WAISE, KEINE ROTATION — eine Rotation,
+ * die zwischen ihren beiden Schreibschritten abbrach. Eine Rotation mit
+ * sich selbst sperrte den Wechsel des Serverschluessels. */
 stelle(A_HEX, A_HEX); marke($kA);
 $zw = anteil_zustand(true);
 pruefe('(8a) kdf_anteil_alt = kdf_anteil: bereit, ohne alte Kennung',
@@ -440,7 +440,7 @@ if ($schreib) {
  *   F4  Anteil zurueck: dasselbe Konto meldet sich ohne Reset wieder an.
  * Ohne Anteil prueft der Server das Token gar nicht; deshalb geht das ohne
  * Browser, mit einem bekannten Token (Muster Sitzungsprobe). */
-teil('F. Anmeldung mit Pfeffer ueber HTTP (R17-20)');
+teil('F. Anmeldung mit Pfeffer ueber HTTP');
 require_once $wurzel . '/ratelimit_lib.php';
 $basis = rtrim((string)(getenv('NADOKU_BASIS') ?: 'http://127.0.0.1:8080'), '/');
 $fMail = 'anteilprobe-anmeldung@probe.invalid';

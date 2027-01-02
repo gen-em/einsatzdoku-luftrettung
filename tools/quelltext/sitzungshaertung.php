@@ -15,12 +15,11 @@ declare(strict_types=1);
  * Sitzungskennung, die der Browser mitbringt, auch wenn es sie nie vergeben
  * hat — Session-Fixation, und der Schutz hing an der `php.ini` des Hosters.
  *
- * WOGEGEN, ZWEITER TEIL. Es gibt
- * in `server/` genau EINEN `session_start()`, und er steht in
- * `sitzung_lib.php` in `sitzung_starten()`. Vorher waren es neun in vier
- * Fassungen, und der Unterschied zwischen ihnen stand nirgends. Diese Probe
- * prueft deshalb nicht mehr nur „ist jeder Aufruf gehaertet", sondern
- * schaerfer:
+ * WOGEGEN, ZWEITER TEIL. Es gibt in `server/` genau EINEN
+ * `session_start()`, und er steht in `sitzung_lib.php` in
+ * `sitzung_starten()`. Mehrere Fassungen nebeneinander haetten
+ * Unterschiede, die nirgends stehen. Diese Probe prueft deshalb nicht
+ * mehr nur „ist jeder Aufruf gehaertet", sondern schaerfer:
  *
  *   (a) es gibt GENAU EINEN Aufruf,
  *   (b) er steht in `sitzung_lib.php`,

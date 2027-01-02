@@ -130,14 +130,13 @@ def vorhanden(server: str, zielpfad: str, zustandspfad: str,
     Und **keine Datenverbindung**, also auch kein Datenkanal, der sterben
     koennte.
 
-    AUFGELISTET WIRD NICHT MEHR, UND DAS IST EINE BEHEBUNG (20.09.2026).
-    Die erste Fassung fragte per `--list-only`, also `NLST` -- und **`NLST`
-    zeigt Punktdateien nicht**. Die Zustandsdatei heisst
-    `.deploy-state-…json` und faengt mit einem Punkt an. Die Folge waere
-    nicht bloss ein Fehlalarm gewesen: Das Werkzeug haette auf dem
-    Produktivserver **immer** „fehlt" gemeldet, auch wenn die Datei liegt --
-    und sie dann ueberschrieben. Genau der Schaden, vor dem Vorsicht 1
-    schuetzen soll. Gefunden hat es die Nachmessung.
+    AUFGELISTET WIRD NICHT. Die erste Fassung fragte per `--list-only`,
+    also `NLST` -- und **`NLST` zeigt Punktdateien nicht**. Die
+    Zustandsdatei heisst `.deploy-state-…json` und faengt mit einem Punkt
+    an. Die Folge waere nicht bloss ein Fehlalarm gewesen: Das Werkzeug
+    haette auf dem Produktivserver **immer** „fehlt" gemeldet, auch wenn
+    die Datei liegt -- und sie dann ueberschrieben. Genau der Schaden, vor
+    dem Vorsicht 1 schuetzen soll. Gefunden hat es die Nachmessung.
 
     `None` heisst: nicht feststellbar. Dann wird NICHT angelegt, denn eine
     vorhandene Datei zu ueberschreiben waere schlimmer als gar nichts zu tun.
@@ -177,7 +176,7 @@ def anlegen(server: str, zielpfad: str, zustandspfad: str,
         return 0
 
     a("  FEHLT. Ohne sie sendet die Aktion `RETR` auf einen Namen, den es "
-      "nicht gibt, und die Verbindung stirbt (F-KH-U-25).")
+      "nicht gibt, und die Verbindung stirbt.")
     if trocken:
         a("  TROCKENLAUF — es wird nichts geschrieben.")
         return 0
@@ -404,9 +403,8 @@ def main(argv: list[str]) -> int:
                    help="nur prüfen und sagen, nichts schreiben")
     p.add_argument("--selbstprobe", action="store_true")
     a = p.parse_args(argv)
-    # DAS PASSWORT KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN (KA-01,
-    # F-KA-37): Die Befehlszeile sieht jeder Prozess desselben Läufers.
-    # Bis KA-01 hieß das `--ftp-pass`.
+    # DAS PASSWORT KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN:
+    # Die Befehlszeile sieht jeder Prozess desselben Läufers.
     a.ftp_pass = os.environ.get("FTP_PASSWORD", "")
 
     if a.selbstprobe:

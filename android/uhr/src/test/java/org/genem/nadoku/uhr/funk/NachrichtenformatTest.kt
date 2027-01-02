@@ -75,10 +75,10 @@ class NachrichtenformatTest {
     }
 
     /**
-     * Die Standmeldung waechst um **zwei** Schluessel — `ortung` und, seit
-     * Android 0.23.0, `gekoppelt` (KA-04, E-KA-27) —, und um welche, steht
-     * hier. Der Fall ist das Gegenstueck zu [keineZugangsdatenImFormat]: Dort
-     * wird gezaehlt, was die Uhr sendet, hier, was sie empfaengt.
+     * Die Standmeldung waechst um **zwei** Schluessel — `ortung` und,,
+     * `gekoppelt` —, und um welche, steht hier. Der Fall ist das
+     * Gegenstueck zu [keineZugangsdatenImFormat]: Dort wird gezaehlt, was
+     * die Uhr sendet, hier, was sie empfaengt.
      */
     @Test fun dieStandmeldungTraegtGenauZweiSchluesselMehr() {
         val mit = JSONObject(

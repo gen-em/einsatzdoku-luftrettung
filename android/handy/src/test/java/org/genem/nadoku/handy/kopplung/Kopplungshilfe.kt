@@ -62,11 +62,11 @@ object Kopplungshilfe {
      * Dem Prüfkonto ein Schlüsselpaar geben, falls es keines hat — einmal je
      * Lauf, vor der ersten Kopplung.
      *
-     * DER ZWEITE SCHRITT, DEN SONST EIN MENSCH IM BROWSER TUT (Nr. 491). Seit
-     * S11 verschließt das Handy mit dem öffentlichen Schlüssel des Kontos und
-     * sendet ohne ihn nichts; den Schlüssel bringt die Kopplung mit. Konto 1
-     * einer frischen örtlichen Anlage hat keinen, weil ihn erst ein Browser
-     * nach der Anmeldung anlegt — die Sende-Rundläufe meldeten dann „0
+     * DER ZWEITE SCHRITT, DEN SONST EIN MENSCH IM BROWSER TUT. Das Handy
+     * verschließt mit dem öffentlichen Schlüssel des Kontos und sendet ohne
+     * ihn nichts; den Schlüssel bringt die Kopplung mit. Konto 1 einer
+     * frischen örtlichen Anlage hat keinen, weil ihn erst ein Browser nach
+     * der Anmeldung anlegt — die Sende-Rundläufe meldeten dann „0
      * Anfragen", obwohl die App richtig handelte.
      *
      * Angelegt wird über `api/kontopaar.php`, wie im Browser; das Skript

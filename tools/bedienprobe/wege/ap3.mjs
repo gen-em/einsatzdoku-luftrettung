@@ -1,11 +1,10 @@
 /* Wege der Gruppe `AP3` — Karte und Zeichen.
  * ===========================================================================
  *
- *   P-08  Schildmasse nachgemessen              Soll 32/32/32/38/28/14/20 px
- *   P-10  Pfeile zeigen in Spurrichtung         Soll 12 von 12 auf 0,1 Grad
- *   P-12  Wording „GPS-Daten"                   Soll 0 sichtbare „Spur"
- *   Nr.153 Der Abfahrtort-Punkt hat einen Kasten
- *   E-S9-13 Artzeichen: sechs Zeichen, ein Satz
+ *   P-08 Schildmasse nachgemessen Soll 32/32/32/38/28/14/20 px P-10 Pfeile
+ *   zeigen in Spurrichtung Soll 12 von 12 auf 0,1 Grad P-12 Wording
+ *   „GPS-Daten" Soll 0 sichtbare „Spur" · Der Abfahrtort-Punkt hat einen
+ *   Kasten · Artzeichen: sechs Zeichen, ein Satz
  *
  * WARUM DIE SCHILDER HIER GEMESSEN WERDEN UND NICHT IM BILDERLAUF: Der
  * fotografiert Seiten und misst Ueberlauf, Konsolenfehler und Knopfhoehen.
@@ -33,12 +32,11 @@ async function einsaetze(k) {
   await k.gehZu(k.kennung.tagesuebersicht || (k.basis + '/index.php'));
   await k.seite.waitForFunction(
     () => typeof dayMissions !== 'undefined' && dayMissions.length, null, { timeout: 20000 });
-  /* DIE SPUREN ÖFFNET DER BROWSER NACH DER LISTE:
-   * `dayMissions` steht, bevor die Hüllen offen sind, und `m.track` füllt
-   * `EdOrtsdaten` erst danach. In Chromium war das zur Stelle, in Firefox und
-   * WebKit nicht — die Wege meldeten „kein Einsatz mit Aufzeichnung" an einem
-   * Bestand, der einen hat. Gewartet wird bis 20 s; kommt keiner, sagt die
-   * Meldung darunter es, wie bisher. */
+  /* DIE SPUREN ÖFFNET DER BROWSER NACH DER LISTE: `dayMissions` steht, bevor
+   * die Hüllen offen sind, und `m.track` füllt `EdOrtsdaten` erst danach. In
+   * Chromium war das zur Stelle, in Firefox und WebKit nicht — die Wege
+   * meldeten „kein Einsatz mit Aufzeichnung" an einem Bestand, der einen hat.
+   * Gewartet wird bis 20 s; kommt keiner, sagt die Meldung darunter es. */
   await k.seite.waitForFunction(
     () => dayMissions.some(m => (m.track || []).length > 1), null, { timeout: 20000 }).catch(() => {});
   const l = await k.seite.evaluate(() => ({
@@ -62,11 +60,11 @@ async function einsaetze(k) {
  * messen.
  *
  * GENAU DAS IST MIT DEM DEMO-AUSBAU EINGETRETEN. Der Standort
- * „Notarztstandort Talwang" fuehrte bis dahin bewusst KEINE Koordinaten;
- * seine Bodeneinsaetze hatten deshalb kein Standort-Schild und
- * immer einen freistehenden Ring am Spuranfang. Heute hat er welche,
- * das Schild steht da, und der Ring faellt weg — richtig so, und fuer diesen
- * Weg der Grund, warum er nicht mehr den erstbesten Einsatz nehmen darf.
+ * „Notarztstandort Talwang" fuehrt Koordinaten, sonst haetten seine
+ * Bodeneinsaetze kein Standort-Schild und immer einen freistehenden Ring
+ * am Spuranfang. Heute hat er welche, das Schild steht da, und der Ring
+ * faellt weg — richtig so, und fuer diesen Weg der Grund, warum er nicht
+ * mehr den erstbesten Einsatz nehmen darf.
  *
  * Gesucht wird ueber `api/day.php`, nicht durch Anklicken: Der Weg misst ein
  * MASS, nicht einen Bedienpfad, und eine Suche ueber zwanzig Diensttage im
@@ -155,7 +153,7 @@ export const wege = [
   {
     name: 'ap3-schildmasse',
     paket: 'AP3', punkt: 'P-08', rolle: 'demo',
-    was: 'Die Kartenzeichen nach M-S9-01 V1 — Außenmaß einschließlich der Ringe',
+    was: 'Die Kartenzeichen — Außenmaß einschließlich der Ringe',
     soll: 'ohne 32 · Start 32 · Ende 32 · beide 38 · Kreis 28 · Ringpunkt 14 · Ring beide 20 px',
     async fahren(k) {
       await karteSeite(k);
@@ -196,11 +194,9 @@ export const wege = [
       /* WIE DER WINKEL GEMESSEN WIRD — und warum nicht mehr mit
          `getScreenCTM()`.
 
-         Bis zum 14.09.2026 las dieser Weg die Drehung aus der
-         Bildschirmmatrix des inneren `<svg>`. Das ist in Chromium und Gecko
-         richtig und in WebKit falsch: WebKit rechnet die CSS-Transformation
-         eines HTML-Vorfahren NICHT in die Matrix des SVG hinein. Gemessen,
-         fuenf Winkel, drei Motoren:
+         Das ist in Chromium und Gecko richtig und in WebKit falsch: WebKit
+         rechnet die CSS-Transformation eines HTML-Vorfahren NICHT in die
+         Matrix des SVG hinein. Gemessen, fuenf Winkel, drei Motoren:
 
              chromium/firefox   30° → getScreenCTM 30 · computed 30
              webkit             30° → getScreenCTM  0 · computed 30
@@ -484,10 +480,7 @@ export const wege = [
                    gps: (t.match(/GPS-Daten/g) || []).length };
         });
         gps += r.gps;
-        /* Bis Web 24.8.0 war auf der Seite „GPS-Daten des Tages" ein „Spur"
-         * erlaubt („jede Aufzeichnung bleibt darin eine eigene Spur", der
-         * Aufbau der GPX-Datei). Der Satz ist mit OF-07 gegangen, die
-         * Ausnahme mit ihm; jetzt gilt die Regel auf allen vier Seiten. */
+        /* Die Regel gilt auf allen vier Seiten. */
         if (r.spur.length) { funde.push(name + ': ' + r.spur.join(', ')); }
       }
       await k.bild('ap3-wording-gps-daten');

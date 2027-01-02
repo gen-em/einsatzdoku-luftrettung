@@ -48,11 +48,11 @@ class KopplungTest {
     )
 
     /*
-     * MIT GERÄTESCHLÜSSEL (seit Android 0.27.0, KA-21): Ohne ihn bricht
-     * `starten()` ab, bevor eine Anfrage hinausgeht — Web 26.0.0 nimmt
-     * `start` ohne Block `schluessel` nicht mehr an. Diese Fälle prüfen
-     * den Ablauf ohne Vergleichswert (der Prüfserver schickt kein `n_b`);
-     * das Paar wird gebraucht, nicht benutzt.
+     * MIT GERÄTESCHLÜSSEL: Ohne ihn bricht `starten()` ab, bevor eine
+     * Anfrage hinausgeht — der Server nimmt `start` ohne Block
+     * `schluessel` nicht an. Diese Fälle prüfen den Ablauf ohne
+     * Vergleichswert (der Prüfserver schickt kein `n_b`); das Paar
+     * wird gebraucht, nicht benutzt.
      */
     private fun dienst() = Kopplungsdienst(
         HttpNetzweg(), tresor, server.basis,
@@ -334,7 +334,7 @@ class KopplungTest {
 
         assertTrue(dienst().trennen() is Trennergebnis.Getrennt)
         assertNull(tresor.lesen())
-        assertEquals("Mit der Kopplung gehen die abgewiesenen Pakete (Nr. 114)", 1, geraeumt)
+        assertEquals("Mit der Kopplung gehen die abgewiesenen Pakete", 1, geraeumt)
 
         val a = server.anfragen.single()
         assertEquals("trennen", JSONObject(a.koerper).getString("aktion"))
@@ -349,7 +349,7 @@ class KopplungTest {
         val e = dienst().trennen() as Trennergebnis.NurLokal
         assertEquals(Abweisung.KEINE_VERBINDUNG, e.grund)
         assertNull(tresor.lesen())
-        assertEquals("geräumt wird auch dann (Nr. 114)", 1, geraeumt)
+        assertEquals("geräumt wird auch dann", 1, geraeumt)
     }
 
     /** Die Rückstandssperre: NICHTS geschieht. */
@@ -361,10 +361,10 @@ class KopplungTest {
         assertEquals(3, e.pakete)
         assertNotNull("Die Kopplung muss stehen bleiben", tresor.lesen())
         assertTrue("Es darf nichts hinausgegangen sein", server.anfragen.isEmpty())
-        assertEquals("und nichts geräumt (Nr. 114)", 0, geraeumt)
+        assertEquals("und nichts geräumt", 0, geraeumt)
     }
 
-    /** Im laufenden Dienst trennt der Dienst selbst nicht (KA-04, F-KA-06). */
+    /** Im laufenden Dienst trennt der Dienst selbst nicht. */
     @Test fun trennenImDienstTutNichts() {
         tresor.speichern(Zugangsdaten("dev-1", "k1"))
         val d = Kopplungsdienst(
@@ -400,10 +400,9 @@ class KopplungTest {
     )
 
     /**
-     * Ohne Abmeldung bleibt die Sperre, wie sie war — solange die Herkunft
-     * nicht fehlt. Seit Android 0.27.0 (KA-21) fehlt sie auch ohne
-     * `huelle: 2`; der Fall braucht deshalb `huelle: 2` und ein gültiges Paar
-     * (bis dahin: eine Kopplung ohne beides).
+     * Ohne Abmeldung bleibt die Sperre, wie sie war — solange die
+     * Herkunft nicht fehlt. Ohne `huelle: 2` fehlt sie ebenso; der Fall
+     * braucht deshalb `huelle: 2` und ein gültiges Paar.
      */
     @Test fun rueckstandOhneAbmeldungSperrtWeiter() {
         tresor.speichern(Zugangsdaten("dev-1", "k1", "SCHLUESSEL-A", huelle2 = true))
@@ -464,8 +463,8 @@ class KopplungTest {
     }
 
     /**
-     * Eine neue Kopplung bindet vorgefundenen Bestand als fremd (KA-04,
-     * F-KA-06): Er geht an kein Konto — auch nicht an das neue.
+     * Eine neue Kopplung bindet vorgefundenen Bestand als fremd: Er
+     * geht an kein Konto — auch nicht an das neue.
      */
     @Test fun neueKopplungBindetVorgefundenenBestand() {
         val b = bindung()

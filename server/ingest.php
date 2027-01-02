@@ -109,17 +109,16 @@ const INGEST_ANLAEUFE = 3;
  * Die Antwort, wenn ein Anlauf endgueltig scheitert — die eine Stelle fuer
  * beide Wiederholungsrahmen und die Arbeit danach.
  *
- * GEDRAENGEL ZUERST. `ingest.php` gibt seine 500 selbst
- * aus und geht nicht ueber `json_fehler()` — die Unterscheidung muss deshalb
- * hier ein zweites Mal stehen. Ein Gedraengel ist nach dem LETZTEN Anlauf
- * eine 503 wie an der Verbindungsgrenze, und erst dann steht es im
- * Fehlerprotokoll (bis dahin schon nach dem ersten).
+ * GEDRAENGEL ZUERST. `ingest.php` gibt seine 500 selbst aus und geht
+ * nicht ueber `json_fehler()` — die Unterscheidung muss deshalb hier ein
+ * zweites Mal stehen. Ein Gedraengel ist nach dem LETZTEN Anlauf eine 503
+ * wie an der Verbindungsgrenze, und erst dann steht es im
+ * Fehlerprotokoll.
  *
- * KENNUNG STATT SCHWEIGEN. Die Uhr zeigt nur, DASS der Upload
- * scheiterte — mehr braucht sie auch nicht. Wer der Ursache nachgehen will,
- * hat eine: Der Text steht unter dieser Kennung im Protokoll, Reiter System
- * (bis dahin im Fehlerprotokoll des Webspace). Die Antwortform
- * bleibt — `JSON-Vertrag.md` 5.
+ * KENNUNG STATT SCHWEIGEN. Die Uhr zeigt nur, DASS der Upload scheiterte —
+ * mehr braucht sie auch nicht. Wer der Ursache nachgehen will, hat eine:
+ * Der Text steht unter dieser Kennung im Protokoll, Reiter System. Die
+ * Antwortform bleibt — `JSON-Vertrag.md` 5.
  */
 function ingest_scheitern(Throwable $ex): never
 {
@@ -150,7 +149,7 @@ function ingest_scheitern(Throwable $ex): never
  * Phasennummern. Eine erneut gesetzte Phase ist eine Korrektur und damit eine
  * Information (JSON-Vertrag, Abschnitt 3).
  *
- * ZUORDNUNG ZUM DIENSTTAG (JSON-Vertrag 4.4). Einsaetze und
+ * ZUORDNUNG ZUM DIENSTTAG (JSON-Vertrag 2.1). Einsaetze und
  * Ruhe-Segmente haengen an `days.id`, nicht mehr am Datum. Zwei Wege fuehren
  * dorthin, und BEIDE bleiben:
  *
@@ -160,9 +159,8 @@ function ingest_scheitern(Throwable $ex): never
  *      aufgenommen wurde. Kein Treffer legt einen neuen Diensttag an.
  *   2. `(user_id, day)` als RUECKFALLEBENE fuer Uhr-Fassungen ohne `day_ref`.
  *      Sie ist nicht als Uebergang gedacht, sondern dauerhaft: Ein Update des
- *      Webs darf eine Uhr nicht ausser Betrieb setzen, die niemand aktualisiert
- *      hat. Der JSON-Vertrag steigt erst mit Etappe 4 auf 1.3; bis dahin
- *      schickt keine Uhr eine Kennung, und dieser Weg ist der einzige.
+ *      Webs darf eine Uhr nicht ausser Betrieb setzen, die niemand
+ *      aktualisiert hat.
  *
  * Der Diensttag ist dabei immer NEUTRAL: Die Uhr kennt die Einsatzart
  * nicht und traegt weder Standort noch Rettungsmittel bei. Beides wird im
@@ -177,12 +175,10 @@ if (strlen($raw) > (int)konfig('app.max_body_bytes')) json_out(['error' => 'too_
 
 /* --- Geraet authentifizieren -------------------------------------------------
  *
- * ANTWORTZEIT: Bei unbekannter Gerätekennung kam die Abweisung frueher
- * sofort, bei bekannter lief erst eine Pruefung des Schluessels. Der
- * Unterschied ist ohne jede Zugangsdaten messbar und beantwortet die Frage,
- * welche Geraetekennungen es gibt — und die Kennung ist die Haelfte dessen,
- * was ein Upload braucht. Deshalb laeuft auch der unbekannte Zweig gegen einen
- * festen Vergleichswert.
+ * ANTWORTZEIT: Der Unterschied ist ohne jede Zugangsdaten messbar und
+ * beantwortet die Frage, welche Geraetekennungen es gibt — und die Kennung
+ * ist die Haelfte dessen, was ein Upload braucht. Deshalb laeuft auch der
+ * unbekannte Zweig gegen einen festen Vergleichswert.
  *
  * DER SCHLUESSEL IST SHA-256, NICHT BCRYPT (die Verfahrenswahl steht in
  * db.php bei GERAET_VERGLEICHSWERT). Der
@@ -261,8 +257,8 @@ if ($rateSperre !== null) {
  * durch, bis jemand die Wartungsseite oeffnet. Dasselbe Fenster hat
  * schon einmal ein Statement geteilt (`ratelimit_lib.php`). */
 $devSpalten = 'id, user_id, api_key_hash, active, geraet_art, geraet_modell';
-/* Geraeteschluessel und Herkunft (seit Web 24.18.0, KA-06d) — erst nach der
- * Migration; davor nimmt der Eingang keine Fassung 2 von Geraeten an. */
+/* Geraeteschluessel und Herkunft — erst nach der Migration; davor nimmt der
+ * Eingang keine Fassung 2 von Geraeten an. */
 if (db_hat_spalte(db(), 'devices', 'herkunft')) { $devSpalten .= ', spk, herkunft'; }
 $devVermerk = true;
 try {
@@ -350,8 +346,8 @@ if ($kontoStatus !== 'aktiv') {
  * ausschliesslich hier und im Import. Wer sie erreicht, muss aufraeumen
  * koennen; eine Grenze, die auch das Loeschen sperrt, ist eine Falle. */
 require_once __DIR__ . '/konten_einstellungen_lib.php';
-/* Seit Web 24.13.0 dieselbe Prüfung wie an den Web-Wegen
- * (`konto_anlegen_pruefen()`, KA-05) — die Antwort ist byteweise dieselbe. */
+/* Dieselbe Prüfung wie an den Web-Wegen (`konto_anlegen_pruefen()`) — die
+ * Antwort ist byteweise dieselbe. */
 if (($voll = konto_anlegen_pruefen((int)$dev['user_id'])) !== null) {
     json_out(['error' => 'kontingent', 'grund' => $voll], 507);
 }
@@ -409,7 +405,7 @@ $clientRef = pruef_text($b['client_ref'] ?? null, 64, 'client_ref', $pruef);
 $day       = pruef_kalendertag($b['day'] ?? null, 'day', $pruef);
 $startedAt = pruef_utc($b['started_at'] ?? null, 'started_at', $pruef);
 
-/* Dienstkennung, falls die Uhr eine schickt (JSON-Vertrag 4.4). Sie ist
+/* Dienstkennung, falls die Uhr eine schickt (JSON-Vertrag 2.1). Sie ist
  * OPTIONAL und bleibt es: Fehlt sie, greift die Rueckfallebene ueber
  * (user_id, day). Geprueft wird sie wie `client_ref` — gleiches Muster, gleiche
  * Laenge, gleiche Idempotenz-Eigenschaft. Ein unbrauchbarer Wert verwirft den
@@ -493,11 +489,11 @@ if ($klartext) {
 
 /* ---- DAS SPURSTUECK (SPUR2) --------------------------------
  *
- * `track` traegt keine Punkte, sondern ein verschlossenes
- * Stueck: `seq_from`, `punkte`, `ts_von`, `ts_bis` im Klartext und `huelle`
- * (Base64). Ein kaputtes Stueck bricht die Anfrage ab — anders als ein
- * einzelner krummer Punkt frueher: Ein Stueck ist eine Einheit, und eine
- * Quittung ohne Ablage loeschte es auf dem Geraet. */
+ * `track` traegt keine Punkte, sondern ein verschlossenes Stueck:
+ * `seq_from`, `punkte`, `ts_von`, `ts_bis` im Klartext und `huelle`
+ * (Base64). Ein kaputtes Stueck bricht die Anfrage ab : Ein Stueck ist
+ * eine Einheit, und eine Quittung ohne Ablage loeschte es auf dem
+ * Geraet. */
 $stueck = null;
 $seqFrom = 0;
 if (isset($b['track']) && $b['track'] !== null) {
@@ -524,7 +520,7 @@ if ($kind === 'mission' && ($b['ort_huelle'] ?? null) !== null) {
     }
 }
 
-/* ---- DER ABSENDER DER HUELLEN (KA-06d) ---------------------------------
+/* ---- DER ABSENDER DER HUELLEN ---------------------------------
  * Fassung 2 nur von einem Geraet mit bestaetigtem Geraeteschluessel und
  * unter seiner eigenen SID (`pruef_huelle_absender()`). */
 foreach (['track' => $stueck['huelle'] ?? null, 'ort_huelle' => $ortHuelle] as $hFeld => $hRoh) {
@@ -571,10 +567,10 @@ $pdo = db();
  * andere, was die Antwort liest (`$ownerId`, `$ownerType`, `$nextSeq`, `$dayId`,
  * `$fensterZu`), setzt der Rumpf auf jedem Weg neu.
  *
- * WIEDERHOLT WIRD NUR, WAS NICHT BESTAETIGT IST. Die zwei frueheren
- * `commit()` der Dublettenzweige beenden die Anfrage; nach dem Commit am Ende
- * ist `$bestaetigt` wahr, und eine Ausnahme danach ist keine Aufforderung
- * mehr, den Rumpf noch einmal zu fahren. */
+ * WIEDERHOLT WIRD NUR, WAS NICHT BESTAETIGT IST. Die zwei vorgezogenen
+ * `commit()` der Dublettenzweige beenden die Anfrage; nach dem Commit am
+ * Ende ist `$bestaetigt` wahr, und eine Ausnahme danach ist keine
+ * Aufforderung mehr, den Rumpf noch einmal zu fahren. */
 $pruefVorher = clone $pruef;
 for ($anlauf = 1; ; $anlauf++) {
     $pruef = clone $pruefVorher;
@@ -591,8 +587,8 @@ for ($anlauf = 1; ; $anlauf++) {
     try {
         /* ---- Sperrliste und Papierkorb: fuer BEIDE Arten ----------------------
          *
-         * Diese beiden Pruefungen standen frueher INNERHALB des Einsatz-Zweigs und
-         * galten damit nur fuer Einsaetze. Zwei Luecken auf dem Ruhe-Weg:
+         * Diese beiden Pruefungen stehen nicht INNERHALB des Einsatz-Zweigs, sonst
+         * gaelten sie nur fuer Einsaetze. Zwei Luecken auf dem Ruhe-Weg:
          *
          *   1. Ein endgueltig geloeschtes Ruhe-Segment wurde von der naechsten
          *      Nachlieferung wieder angelegt — und beim erneuten Loeschen wieder.
@@ -674,15 +670,14 @@ for ($anlauf = 1; ; $anlauf++) {
          * `2026_09_07_rest_segments_created_at` nicht gelaufen ist -- und auch
          * dann nie spaeter als jetzt.
          *
-         * Innerhalb des Fensters bleibt alles wie bisher, damit eine Nachlieferung
-         * nach einem Funkloch ankommt. Danach: `ok` ohne Ersetzen, ohne Anhaengen,
-         * ohne Fehler -- die Uhr wiederholte sonst endlos. Was uebergangen wurde,
-         * steht in der Antwort (`kept_*`).
+         * Danach: `ok` ohne Ersetzen, ohne Anhaengen, ohne Fehler -- die Uhr
+         * wiederholte sonst endlos. Was uebergangen wurde, steht in der Antwort
+         * (`kept_*`).
          *
          * NEUE Datensaetze sind nicht betroffen: `$existing` ist dann null. Eine
          * verlorene Uhr kann also weiterhin Einsaetze ANLEGEN -- die sind sichtbar
          * und loeschbar und ueberschreiben nichts. Der Weg dagegen ist das Trennen
-         * des Geraets (Handbuch 12). */
+         * des Geraets (Betreiberhandbuch). */
         $fensterZu = false;
         if ($existing) {
             $lies = static function (?string $wert): ?int {
@@ -707,7 +702,7 @@ for ($anlauf = 1; ; $anlauf++) {
             $fensterZu = $anker !== null && (time() - $anker) > INGEST_ERSETZFENSTER_H * 3600;
         }
 
-        /* ---- Diensttag bestimmen (JSON-Vertrag 4.4) ---------------------------
+        /* ---- Diensttag bestimmen (JSON-Vertrag 2.1) ---------------------------
          *
          * VOR der Fallunterscheidung, weil beide Arten ihn brauchen — und nach den
          * Pruefungen oben, damit ein verworfener Upload keinen leeren Diensttag
@@ -812,11 +807,12 @@ for ($anlauf = 1; ; $anlauf++) {
              * Anstieg. Kein Fehler, keine Meldung, die Antwort lautete "ok".
              *
              * DASS DAS VORKOMMT, IST KEIN GEDANKENSPIEL: Jede Wiederholung eines
-             * frueheren Teilstuecks ist so ein Paket. Die Ingestprobe schickt
-             * genau das (Teil 3, "Wiederholung unterhalb n_original"). Mit
-             * dem Nachsende-Speicher der Handy-App wird die Reihenfolge vollends
-             * unzuverlaessig: Was beim Funkabriss liegenblieb, geht hinterher
-             * heraus, und zwar nach dem, was inzwischen gesendet wurde.
+             * schon gelieferten Teilstuecks ist so ein Paket. Die Ingestprobe
+             * schickt genau das (Teil 3, "Wiederholung unterhalb n_original").
+             * Mit dem Nachsende-Speicher der Handy-App wird die Reihenfolge
+             * vollends unzuverlaessig: Was beim Funkabriss liegenblieb, geht
+             * hinterher heraus, und zwar nach dem, was inzwischen gesendet
+             * wurde.
              *
              * COALESCE(VALUES(x), x) heisst: Ein Wert ueberschreibt, ein NULL
              * laesst stehen. Eine Berichtigung bleibt damit moeglich (die Uhr
@@ -1049,7 +1045,7 @@ for ($anlauf = 1; ; $anlauf++) {
         $storedBytes = 0;
         $verworfen = 0;
         $gesperrt = 0;
-        $kollidiert = false;   // KA-04: das Stueck lag schon (unten)
+        $kollidiert = false;   // Das Stueck lag schon (unten)
         /* ---- Ersetzfenster: auch keine Punkte mehr ---------
          *
          * ANDERS ALS BEI `uhr_gesperrt`. Dort werden Punkte weiter angehaengt,
@@ -1062,9 +1058,9 @@ for ($anlauf = 1; ; $anlauf++) {
          * senden, nicht in einer Schleife haengen bleiben. Was uebergangen wurde,
          * steht als `kept_points` in der Antwort -- ein stiller Verlust waere
          * genau der Fehler, gegen den die uebrigen `kept_*`-Felder gebaut sind. */
-        /* DAS STUECK ABLEGEN (SPUR2). Dieselben Regeln wie frueher je
-         * Punkt, jetzt je Stueck — der Server sieht nur Platz und Zeitraum
-         * (Kopf von spur_lib.php, Abschnitt SPUR2):
+        /* DAS STUECK ABLEGEN (SPUR2). Die Regeln gelten je Stueck —
+         * der Server sieht nur Platz und Zeitraum (Kopf von
+         * spur_lib.php, Abschnitt SPUR2):
          *
          *   unter der Marke   seq_from + punkte <= n_original: Wiederholung, still
          *   ausgeduennt       Stufe 3: den Teil oberhalb der Marke verwerfen, zaehlen
@@ -1082,7 +1078,7 @@ for ($anlauf = 1; ; $anlauf++) {
                 // Wiederholung: das ganze Stueck liegt schon im zusammengefuegten.
             } elseif (spur_ist_ausgeduennt($stand)) {
                 /* Nur der Teil OBERHALB der Marke zaehlt als verworfen — der
-                 * Teil darunter ist eine Wiederholung (wie frueher je Punkt). */
+                 * Teil darunter ist eine Wiederholung. */
                 $verworfen += $ende - max($stueck['seq_from'], $stand['n_original']);
             } elseif ($schnitte && schnitt_bereich_gesperrt($schnitte, $stueck['ts_von'], $stueck['ts_bis'])) {
                 $gesperrt += $stueck['punkte'];
@@ -1095,10 +1091,10 @@ for ($anlauf = 1; ; $anlauf++) {
                                                       $stueck['punkte'], $stueck['ts_von'],
                                                       $stueck['ts_bis'], $stueck['huelle']);
                 /* NICHTS ABGELEGT HEISST: An dieser Stelle liegt schon ein
-                 * Stueck — eine Wiederholung, oft mit ANDERER Groesse, weil die
-                 * Antwort auf den ersten Versuch verlorenging und das Geraet
-                 * inzwischen mehr Punkte hat (KA-04, F-KA-07). Dann quittiert
-                 * der Server nur, was liegt (unten). */
+                 * Stueck — eine Wiederholung, oft mit ANDERER Groesse, weil
+                 * die Antwort auf den ersten Versuch verlorenging und das
+                 * Geraet inzwischen mehr Punkte hat. Dann quittiert der
+                 * Server nur, was liegt (unten). */
                 $kollidiert = $neuAbgelegt === 0;
                 $stored += $neuAbgelegt * $stueck['punkte'];
                 $storedBytes += $neuAbgelegt * strlen($stueck['huelle']);
@@ -1150,13 +1146,13 @@ for ($anlauf = 1; ; $anlauf++) {
          * Punkte, die er nie gesehen hat. */
         $nextSeq = max(spur_naechste_seq($pdo, $ownerType, $ownerId),
                        $seqFrom + $nGesendet);
-        /* AUSNAHME: DAS STUECK KOLLIDIERTE (seit Web 24.12.1, KA-04, F-KA-07).
-         * Die Uhr sendet 0:120, der Server legt ab, die Antwort geht verloren;
-         * der naechste Versuch bringt 0:300. Der Insert kollidiert, nichts wird
-         * abgelegt — und mit der Untergrenze darueber quittierte der Server
-         * 300: Die Punkte 120 bis 299 lagen nirgends, und bei einem
-         * abgeschlossenen Einsatz loeschte das Geraet sie. Jetzt nennt die
-         * Marke nur, was liegt, und das Geraet sendet ab dort nach. */
+        /* AUSNAHME: DAS STUECK KOLLIDIERTE. Die Uhr sendet 0:120, der Server
+         * legt ab, die Antwort geht verloren; der naechste Versuch bringt
+         * 0:300. Der Insert kollidiert, nichts wird abgelegt — und mit der
+         * Untergrenze darueber quittierte der Server 300: Die Punkte 120 bis
+         * 299 lagen nirgends, und bei einem abgeschlossenen Einsatz loeschte
+         * das Geraet sie. Deshalb nennt die Marke nur, was liegt, und das
+         * Geraet sendet ab dort nach. */
         if ($kollidiert) {
             $nextSeq = spur_naechste_seq($pdo, $ownerType, $ownerId);
         }
@@ -1181,7 +1177,7 @@ for ($anlauf = 1; ; $anlauf++) {
     }
 }
 
-/* ---- Zeitraum des Diensttags fortschreiben (JSON-Vertrag 4.4) ---------
+/* ---- Zeitraum des Diensttags fortschreiben (JSON-Vertrag 2.1) ---------
  *
  * HINTER DEM COMMIT, zusammen mit
  * `last_seen` des Geraets: die zwei Zeilen, die alle Pakete eines

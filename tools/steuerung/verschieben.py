@@ -14,12 +14,11 @@ ist: Die Kopfzeile bleibt, `Stand:` wird
 Folgezeile, eingerückt mit fünf Leerzeichen. Von Hand sind das drei Stellen
 in zwei Dateien je Punkt — und eine Runde verschiebt Dutzende.
 
-VERWORFEN (E-BE-01, 02.11.2026): Ein Punkt, der entschieden nicht gebaut
-wird, verlässt die offene Liste ebenso — mit `--stand verworfen` und einem
-Schlusssatz, der den Grund nennt. Die Nummer bleibt auflösbar, weil Code
-und Dokumente auf sie verweisen; was sich danach ändert, ist ein neuer
-Punkt. Bis dahin blieb ein solcher Punkt als `nicht umsetzen` in
-`Backlog.md` stehen und nahm dort Platz, ohne dass je etwas geschah.
+VERWORFEN: Ein Punkt, der entschieden nicht gebaut wird, verlässt die
+offene Liste ebenso — mit `--stand verworfen` und einem Schlusssatz,
+der den Grund nennt. Die Nummer bleibt auflösbar, weil Code und
+Dokumente auf sie verweisen; was sich danach ändert, ist ein neuer
+Punkt.
 
 Der Schlusssatz wird umbrochen; keine Zeile beginnt dabei mit Zahl und Punkt
 (der Bestandsriegel läse dort eine Nummer, Kopf von `docs/Backlog.md`).

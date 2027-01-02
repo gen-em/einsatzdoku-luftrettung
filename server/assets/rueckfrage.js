@@ -178,7 +178,7 @@
        * Bildschirm und nirgends sonst — deshalb erst zeigen, dann melden. */
       codeFeld.textContent = code;
       /* An den Druckknopf, nicht in ein Formular: Er reicht den Wert von
-       * Fenster zu Fenster weiter, nie über das Netz (KA-02). */
+       * Fenster zu Fenster weiter, nie über das Netz. */
       if (druckWert) { druckWert.dataset.blattCode = code; }
       if (feldPw) { feldPw.value = ''; }
       festgehalten = true;
@@ -204,9 +204,9 @@
     });
   }
 
-  /* Esc geht durch `cancel` und wird in Abschnitt 3 abgewiesen. Ein Klick
-   * daneben schliesst diesen Dialog gar nicht (`data-dialog-fest`, seit Web
-   * 24.9.3; bis dahin stand hier, er gehe durch `cancel` — es gab ihn nicht). */
+  /* Esc geht durch `cancel` und wird in Abschnitt 3 abgewiesen. Ein
+   * Klick daneben schliesst diesen Dialog gar nicht
+   * (`data-dialog-fest`). */
   dlg.addEventListener('cancel', function (ev) {
     if (festgehalten) { ev.preventDefault(); }
   });

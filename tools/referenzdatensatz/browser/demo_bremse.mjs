@@ -9,6 +9,7 @@
  */
 /* Der Code-Schritt des Zweitfaktors steht EINMAL, in motor.mjs. */
 import { codeSchritt, motorWahl, starten, istOertlich } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -47,7 +48,7 @@ async function versuch(mail, pw) {
 
 let ersteSperre = null;
 for (let i = 1; i <= grenze + 3; i++) {
-  const r = await versuch('demo@gen-em.org', 'nadokudemo0815');
+  const r = await versuch('demo@gen-em.org', DEMO_PASSWORT);
   if (!r.drin && ersteSperre === null) {
     ersteSperre = i;
     console.log(`  Anmeldung ${i}: abgewiesen — ${r.text.slice(0, 120)}`);

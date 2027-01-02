@@ -36,6 +36,7 @@
 import { execFileSync } from 'node:child_process';
 import { php, probekontoRaeumen, eigenerKontext, passwortSchicken, passwortSetzen, WURZEL }
   from '../probekonto.mjs';
+import { DEMO_PASSWORT } from '../../referenzdatensatz/demo-zugang.mjs';
 
 const ADRESSE  = 'bedienprobe-rueckweg@probe.pruefung';
 /* Das Passwort des Demo-Kontos ist öffentlich; der Läufer nimmt es aus
@@ -45,7 +46,7 @@ const ADRESSE  = 'bedienprobe-rueckweg@probe.pruefung';
    ungeprüft da. */
 const DEMO_PW  = (() => {
   const i = process.argv.indexOf('--demo-pw');
-  return i > 0 ? process.argv[i + 1] : 'nadokudemo0815';
+  return i > 0 ? process.argv[i + 1] : DEMO_PASSWORT;
 })();
 const PASSWORT = 'Bedienprobe-Rueckweg-Flint-Stern-7';
 
@@ -94,10 +95,10 @@ function anfrage(s, art, passwort) {
     } else if (art === 'falsch') {
       k.token = '0'.repeat(64);
     }
-    /* `ohne` ERSETZT: Seit Web 23.7.0 gilt nach der Anmeldung zehn Minuten
-     * die Anlege-Marke (E-BR5-08), und ein Anlegen ohne Token kommt damit
-     * durch — bei vorhandenem Paar mit 409. Abgewiesen wird ohne Token das,
-     * was die Marke nie erlaubt: das Ersetzen (403). */
+    /* `ohne` ERSETZT: Nach der Anmeldung gilt zehn Minuten die
+     * Anlege-Marke, und ein Anlegen ohne Token kommt damit durch — bei
+     * vorhandenem Paar mit 409. Abgewiesen wird ohne Token das, was die
+     * Marke nie erlaubt: das Ersetzen (403). */
     if (art === 'ohne' || art === 'falsch' || art === 'fremdeKurve' || art === 'ersetzen') { k.ersetzen = 1; }
     const a = await EdApi.postJson('api/rueckweg_anlegen.php', k);
     return a.status;
@@ -133,7 +134,7 @@ export const wege = [
         merke(!st0.rw_oeffentlich && !!st1.rw_oeffentlich && st1.angelegt === 1 && st1.mails === 0,
           `Paar ${st0.rw_oeffentlich ? 1 : 0} → ${st1.rw_oeffentlich ? 1 : 0} (RW_STAND „${standSeite}"), `
           + `angelegt +${st1.angelegt}, Mails +${st1.mails}`);
-        /* `edk2:` seit Web 25.0.0 (Weiche an, KA-14); bis dahin `edk1:`. */
+        /* `edk2:`. */
         merke(/^edk2:/.test(st1.rw_privat || ''), 'privater Teil ' + String(st1.rw_privat || '').slice(0, 5));
 
         /* 3. Zweite Anmeldung: unverändert, und RW_STAND sagt „da". */
@@ -180,15 +181,15 @@ export const wege = [
                      { cwd: WURZEL, stdio: 'ignore' });
         await s.goto(`${k.basis}/einstellungen.php?t=profil`, { waitUntil: 'domcontentloaded' });
         const zeile = s.locator('#k-zweitfaktor .zeile', { hasText: 'Rückweg mit dem Wiederherstellungsschlüssel' });
-        /* Seit Web 24.5 (E-OF-19) steht der Zustand in der Kleinzeile der
-           Zeile, ohne Plakette, und der Knopf heisst „Erneuern". */
+        /* Der Zustand steht in der Kleinzeile der Zeile, ohne
+           Plakette, und der Knopf heisst „Erneuern". */
         const plakette = ((await zeile.locator('.zeile-klein').textContent().catch(() => '')) || '')
           .trim().split(' ')[0];
         const knopf = await s.locator('#k-zweitfaktor [data-rueckweg-auf]').count();
         merke(plakette === 'eingerichtet' && knopf === 1, `Karte „${plakette}", Knopf ${knopf}`);
 
-        /* 7. Erneuern: zuerst mit falschem Passwort, dann mit dem richtigen.
-              Seit Web 24.10.0 steht „Erneuern" im Dialog „Zweitfaktor
+        /* 7. Erneuern: zuerst mit falschem Passwort, dann mit dem
+              richtigen. „Erneuern" steht im Dialog „Zweitfaktor
               verwalten" — erst öffnen. */
         await s.click('#k-zweitfaktor [data-dialog="zf-verwalten"]');
         await s.click('#k-zweitfaktor [data-rueckweg-auf]');

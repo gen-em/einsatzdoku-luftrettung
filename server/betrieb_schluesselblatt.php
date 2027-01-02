@@ -197,7 +197,7 @@ kopfzeilen_seite();
          Der Rückfall — die Umgebungszeile in den Kopf — half
          dort nicht: Neben einem langen Kurznamen wird die rechte Kopfspalte
          dadurch höher, nicht kürzer (1051 px). */ ?>
-<p><strong>Mehr.</strong> Handbuch: <?= $h($ohneSchema !== '' ? $ohneSchema : '…') ?>/hilfe.php#das-schluesselblatt — ohne Server: <code>docs/Handbuch.md</code> auf github.com/gen-em/einsatzdoku-luftrettung.</p>
+<p><strong>Mehr.</strong> <?= $h($ohneSchema !== '' ? $ohneSchema : '…') ?>/betreiberhandbuch.php#das-schluesselblatt — ohne Server: <code>docs/Betreiberhandbuch.md</code> auf github.com/gen-em/einsatzdoku-luftrettung.</p>
 <?php endif; ?>
 <footer class="blatt-fuss"><span>Schlüsselblatt · <?= $h(instanz_kurz()) ?> · Web <?= $h(WEB_VERSION) ?></span><span>Seite 1 von 1</span></footer>
 <?php /* NUR AM BILDSCHIRM. Zwei Knöpfe auf einem Ausdruck sind zwei Kästen,

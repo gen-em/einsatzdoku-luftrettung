@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Impressum und Datenschutzerklärung — Ablage und Darstellung.
  *
@@ -116,9 +116,9 @@ const RT_EINWILLIGUNG = [
      *
      * WARUM DER SATZ IM PRAESENS STEHT. „Ich habe die Nutzungsbedingungen
      * angenommen." waere die Aussage ueber eine Vergangenheit, die es nicht
-     * gibt — angenommen wird in dem Augenblick, in dem der Haken gesetzt und
-     * das Formular abgeschickt wird. Eine Erklaerung, die sich auf einen
-     * frueheren Zeitpunkt beruft, erklaert nichts.
+     * gibt — angenommen wird in dem Augenblick, in dem der Haken gesetzt
+     * und das Formular abgeschickt wird. Eine Erklaerung, die sich auf
+     * einen zurueckliegenden Zeitpunkt beruft, erklaert nichts.
      *
      * UND WARUM ER HIER STEHT UND NICHT IM MARKUP: Er steht an ZWEI
      * Stellen — auf der Registrierungsseite und am Einwilligungstor. Zwei

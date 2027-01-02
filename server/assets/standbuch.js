@@ -7,13 +7,13 @@
  * Beide liegen unter dem Inhaltsschlüssel (`edk2:`, inhalt2.js). Format und
  * Prüfvektoren: `tools/proben/huelle/referenz_inhalt.py`.
  *
- * WAS DAS PROBLEM WAR (F-KA-04). Die Bindung allein (inhalt2.js) verhindert
- * das Vertauschen, nicht das Zurücklegen: Der Block von gestern gehört an
+ * WAS DAS PROBLEM WAR. Die Bindung allein (inhalt2.js) verhindert das
+ * Vertauschen, nicht das Zurücklegen: Der Block von gestern gehört an
  * dieselbe Stelle wie der von heute. Dagegen hilft nur ein Stand, den der
- * Server nicht fälschen kann — und die erste Entwurfsfrage war, wo er liegt
- * (KA-M5, 11.11.2026): IM BROWSER (IndexedDB, je Konto, übersteht das
- * Abmelden); der Server hält eine verschlossene Abschrift in 16 Blättern,
- * damit der nächste Browser nicht bei null anfängt.
+ * Server nicht fälschen kann — und die erste Entwurfsfrage war, wo er
+ * liegt: IM BROWSER (IndexedDB, je Konto, übersteht das Abmelden); der
+ * Server hält eine verschlossene Abschrift in 16 Blättern, damit der
+ * nächste Browser nicht bei null anfängt.
  *
  *     Hash = SHA-256("nadoku-stand-1" ‖ client_ref)
  *     Blatt eines Datensatzes = Hash[0] >> 4     (fest, nicht vom Server)
@@ -24,19 +24,18 @@
  *       p  Zähler des Patientenblocks
  *       o  Zähler der zuletzt abgenommenen Einsatzhülle;  k: 1 = vom Konto
  *       a  sonst: die SID (16 Hex-Zeichen) des GERÄTS, dessen Hülle `o`
- *          gesetzt hat (KA-09/-10, E-KA-70, -88). `k` und `a` schließen
- *          einander aus; stehen doch beide, gilt `k`. Fehlt an einem Blatt
- *          von vor KA-09.
+ *          gesetzt hat. `k` und `a` schließen einander aus; stehen doch
+ *          beide, gilt `k`. Fehlt an einem aelteren Blatt.
  *       f  1 = eine Einsatzhülle mit `schluss: true` war schon abgenommen —
- *          haftet, wird nie gelöscht (KA-06f, E-KA-69, -76)
+ *          haftet, wird nie gelöscht
  *       u  Vermerke [[z_v, "<sid>", t], …], nach SID sortiert, je Absender
  *          höchstens einer: Der Stand z_v dieses Geräts ist zur Zeit t
  *          bewusst verworfen worden („diesen Stand übernehmen")
  *       s  [gedeckt bis, Stufe] der abgenommenen Spur
  *       d  Versatz in Sekunden (Umdatierung): Klartextzeit − Zeit in der Hülle
  *       x  Löschvermerke [[von, bis], …] in der Zeit der Hülle
- *     zu   bis Web 26.x: der Anhebelauf war durch (wird gelesen und
- *          ignoriert; Fassung 1 ist seit Web 27.0.0 überall `altformat`)
+ *     zu altes Feld, wird gelesen und ignoriert (Fassung 1 ist
+ *          überall `altformat`)
  *     Gerätebuch = edk2, Zweck "geraete", Bezug leer, Z = seine Version
  *              { "fassung": 1, "geraete": [ { sid, spk, geraet, seit, bis } ] }
  *
@@ -45,7 +44,7 @@
  *                        als dieser Browser schon gesehen hat (der Anker)
  *   buch-zurueckgelegt   dasselbe am Gerätebuch
  *   zurueckgelegt        Z des Blocks < p
- *   altformat            ein Block der ersten Fassung (`edk1:`, seit Web 27.0.0)
+ *   altformat            ein Block der ersten Fassung (`edk1:`)
  *   Z > p oder kein Eintrag ist KEIN Fehler: Das Blatt hinkt (ein verlorener
  *   Schreibvorgang), der Browser trägt nach. Fälschen kann das niemand — ein
  *   höheres Z entsteht nur mit dem Schlüssel.
@@ -75,7 +74,7 @@
  *       UND `version` > `version_alt`. Sonst Konflikt, mit SEINEM Blatt.
  *       Alles andere (Netz, 400, 500) WIRFT.
  *
- * DER ENDPUNKT, den `apiTransport()` erwartet (zu bauen, KA-06d) —
+ * DER ENDPUNKT, den `apiTransport()` erwartet (zu bauen) —
  * `api/standbuch.php`, POST, JSON, CSRF wie überall:
  *
  *   { "aktion": "stand" }
@@ -120,10 +119,10 @@ const EdStandbuch = (() => {
 
   /* ---- Blatt und Kennung eines Datensatzes ----------------------------- */
 
-  /* JE KENNUNG EINMAL GERECHNET (Rest von Nr. 569). `eintrag()` fragte
-     `blattNr()` und `kennung()` und rechnete denselben Hash zweimal; eine
-     Sicherung tut das Tausende Male. Gemerkt im Speicher der Seite,
-     höchstens 4096 Kennungen — der Hash ist öffentlich (keine Geheimnisse). */
+  /* JE KENNUNG EINMAL GERECHNET . `eintrag()` fragte `blattNr()` und
+     `kennung()` und rechnete denselben Hash zweimal; eine Sicherung tut
+     das Tausende Male. Gemerkt im Speicher der Seite, höchstens 4096
+     Kennungen — der Hash ist öffentlich (keine Geheimnisse). */
   const hashFach = new Map();
   function hash(ref) {
     const k = String(ref);
@@ -171,22 +170,21 @@ const EdStandbuch = (() => {
    * `stand_zusammenfuehren()` in `referenz.py`, Kopf „ZWEI BLÄTTER
    * ZUSAMMENFÜHREN".
    *
-   * WARUM NICHT „DER HÖHERE ZÄHLER" (bis KA-10): Seit E-KA-70 kann ein Stand
-   * bewusst SINKEN („diesen Stand übernehmen"). Das veraltete Blatt eines
-   * zweiten Browsers höbe ihn still wieder an. Die Regel, in dieser Folge:
+   * WARUM NICHT „DER HÖHERE ZÄHLER": Ein Stand kann bewusst SINKEN
+   * („diesen Stand übernehmen"). Das veraltete Blatt eines zweiten
+   * Browsers höbe ihn still wieder an. Die Regel, in dieser Folge:
    *   1. Führt genau EINE Seite den Stand der anderen als verworfen (ein
    *      Vermerk für deren `a` mit z_v ≥ deren `o`), gewinnt sie mit `o`, `a`.
    *   2. Sonst die Seite mit `k`, auch gegen einen höheren `o` — `k` HAFTET
-   *      wie `f` (E-KA-94): Ein Gerätestand, den nur der andere Browser
-   *      kannte, kam nach dem Konto und bleibt abgewiesen. Haben beide oder
-   *      keine `k`, der höhere `o`; dann die Seite mit `a`, dann die
-   *      kleinere SID.
+   *      wie `f`: Ein Gerätestand, den nur der andere Browser kannte, kam
+   *      nach dem Konto und bleibt abgewiesen. Haben beide oder keine `k`,
+   *      der höhere `o`; dann die Seite mit `a`, dann die kleinere SID.
    *   3. `f`: einer hat es. `u`: beide vereinigt, je Absender der höhere z_v
    *      (bei Gleichstand das spätere t), ohne den Absender des Siegers; mit
    *      `k` am Sieger entfallen `a` und `u`.
-   * Symmetrisch: (x, y) und (y, x) ergeben dasselbe.
-   * Bis Web 25.x gewann der höhere `o`, und `k` ging verloren (F-KA-119):
-   * Danach kam ein Gerät nach dem Konto wieder durch.
+   * Symmetrisch: (x, y) und (y, x) ergeben dasselbe. Gewänne
+   * der höhere `o`, ginge `k` verloren: Danach käme ein Gerät
+   * nach dem Konto wieder durch.
    */
   function standZusammenfuehren(x, y) {
     x = x || {}; y = y || {};
@@ -197,7 +195,7 @@ const EdStandbuch = (() => {
       return !!v && v[0] >= t.o;
     };
     const gehtVor = (s, t) => {
-      if (!!s.k !== !!t.k) { return !!s.k; }        // `k` haftet (E-KA-94)
+      if (!!s.k !== !!t.k) { return !!s.k; }        // `k` haftet
       const so = s.o || 0, to = t.o || 0;
       if (so !== to) { return so > to; }
       const sa = s.k ? '' : (s.a || ''), ta = t.k ? '' : (t.a || '');
@@ -257,8 +255,8 @@ const EdStandbuch = (() => {
 
   /**
    * EINEN PATIENTENBLOCK GEGEN SEIN (schon geöffnetes) BLATT LESEN.
-   * `blatt` darf null sein (es gibt noch keins). Ein Block der ersten Fassung
-   * (`edk1:`) ist seit Web 27.0.0 `altformat` (KA-07).
+   * `blatt` darf null sein (es gibt noch keins). Ein Block der
+   * ersten Fassung (`edk1:`) ist `altformat`.
    * @returns {Promise<{nutzlast: Uint8Array, z: number, gebunden: boolean,
    *                    blatt_hinkt: boolean}>}
    *   `blatt_hinkt`      der Block ist weiter als das Blatt: nachtragen
@@ -446,12 +444,10 @@ const EdStandbuch = (() => {
    *
    * WAS DIESER BROWSER WEISS, VERGISST ER NICHT. Kommt vom Server ein
    * neueres Blatt, wird es übernommen — aber `p`, `o` und `s` eines
-   * Eintrags fallen dabei nie: Es gilt je Feld der höhere Wert. Was der
-   * Browser dann mehr weiß als die Abschrift, merkt er als `offen` und
-   * trägt es nach (`nachtragen()`). `d` und `x` sind keine Zähler; sie
-   * kommen aus dem neueren Blatt.
-   * (Bis Web 25.x schrieb das Buch mit ausgeschalteter Weiche nichts an
-   * den Server; die Weiche ist seit Web 26.0.0 zurückgebaut.) */
+   * Eintrags fallen dabei nie: Es gilt je Feld der höhere Wert. Was
+   * der Browser dann mehr weiß als die Abschrift, merkt er als `offen`
+   * und trägt es nach (`nachtragen()`). `d` und `x` sind keine Zähler;
+   * sie kommen aus dem neueren Blatt.) */
   function oeffnen(o) {
     const ck = o.schluessel, transport = o.transport, lager = o.ablage || ablage();
     const id = wer => o.konto + '|' + wer;
@@ -578,7 +574,7 @@ const EdStandbuch = (() => {
           await uebernehmen(wer, srv);
         } catch (e) {
           /* EIN GERÄTEBUCH, DAS NICHT AUFGEHT, REPARIERT DIESER BROWSER SELBST
-           * (Backlog Nr. 568, E-KA-92) — sonst sperrte es jede Kopplung. */
+           * — sonst sperrte es jede Kopplung. */
           if (wer === BUCH && buchUnlesbar(e)) {
             try {
               const art = await buchReparieren();
@@ -644,11 +640,11 @@ const EdStandbuch = (() => {
      * nicht den eigenen Stand darüberlegen. Vier Versuche; danach ist es
      * kein Zufall mehr, und der Aufrufer erfährt es. */
     async function schreibe(wer, aendern) {
-      /* EIN SCHREIBEN JE BLATT ZUR ZEIT (KA-14, F-KA-122, -124). Zwei
-       * Schreibvorgänge dieser Seite am selben Blatt gingen sonst von
-       * derselben Version aus, und der zweite liefe sicher in ein 409 —
-       * beim Öffnen vieler Einsätze waren das Hunderte, jeder mit Übernehmen
-       * und neuem Versiegeln, und nach vier Versuchen blieb es liegen. */
+      /* EIN SCHREIBEN JE BLATT ZUR ZEIT. Zwei Schreibvorgänge dieser
+       * Seite am selben Blatt gingen sonst von derselben Version aus, und
+       * der zweite liefe sicher in ein 409 — beim Öffnen vieler Einsätze
+       * waren das Hunderte, jeder mit Übernehmen und neuem Versiegeln,
+       * und nach vier Versuchen blieb es liegen. */
       const vorher = reihe.get(wer) || Promise.resolve();
       const dran = vorher.catch(() => {}).then(() => schreibeJetzt(wer, aendern));
       reihe.set(wer, dran.catch(() => {}));
@@ -669,7 +665,7 @@ const EdStandbuch = (() => {
           await uebernehmen(wer, { version: a.version, text: a.text });
         } catch (e) {
           if (wer !== BUCH || !buchUnlesbar(e)) { throw e; }
-          await buchReparieren();                 // Nr. 568: dann noch einmal
+          await buchReparieren();                 // Dann noch einmal
         }
       }
       const e = fehler('konflikt');
@@ -738,24 +734,24 @@ const EdStandbuch = (() => {
     }
 
     /**
-     * FORTSCHREIBEN, GESAMMELT — für das, was beim LESEN anfällt (KA-14,
-     * F-KA-124). Wer eine Einsatzhülle öffnet, deren Stand das Buch noch
-     * nicht kennt, trägt ihn ein; ein Export oder eine Liste öffnet aber
-     * Tausende. Einzeln geschrieben hieß das ein Schreiben je Einsatz, alle
-     * zugleich auf 16 Blättern, und eine Flut von 409. Gesammelt wird, bis
-     * `SAMMELN_RUHE` lang nichts dazukam, höchstens `SAMMELN_HOECHSTENS`;
-     * dann je Blatt ein Schreiben mit allen Änderungen. Das Versprechen
-     * erfüllt sich mit der Version, sobald der Eintrag steht — wer nicht
-     * wartet, verliert nichts: Was nicht ankam, steht beim nächsten Lesen
-     * wieder an. `festschreiben()` schreibt sofort, was wartet.
+     * FORTSCHREIBEN, GESAMMELT — für das, was beim LESEN anfällt. Wer eine
+     * Einsatzhülle öffnet, deren Stand das Buch noch nicht kennt, trägt
+     * ihn ein; ein Export oder eine Liste öffnet aber Tausende. Einzeln
+     * geschrieben hieß das ein Schreiben je Einsatz, alle zugleich auf 16
+     * Blättern, und eine Flut von 409. Gesammelt wird, bis `SAMMELN_RUHE`
+     * lang nichts dazukam, höchstens `SAMMELN_HOECHSTENS`; dann je Blatt
+     * ein Schreiben mit allen Änderungen. Das Versprechen erfüllt sich mit
+     * der Version, sobald der Eintrag steht — wer nicht wartet, verliert
+     * nichts: Was nicht ankam, steht beim nächsten Lesen wieder an.
+     * `festschreiben()` schreibt sofort, was wartet.
      *
-     * WARUM ÜBERHAUPT SCHREIBEN, WENN NUR GELESEN WIRD (E-KA-70, -88): Das
-     * Buch soll wissen, welche Hülle dieser Browser schon als gültig
-     * genommen hat (`o`), von wem (`k`/`a`) und ob sie abgeschlossen war
-     * (`f`). Ein Export nimmt sie genauso als gültig wie die Einzelansicht
-     * — legte der Server danach die ältere zurück, fiele es sonst nicht
-     * auf, und der Hinweis „Uhrzeit prüfen" entschiede gegen einen Stand,
-     * den der Browser längst gesehen hat.
+     * WARUM ÜBERHAUPT SCHREIBEN, WENN NUR GELESEN WIRD: Das Buch soll
+     * wissen, welche Hülle dieser Browser schon als gültig genommen hat
+     * (`o`), von wem (`k`/`a`) und ob sie abgeschlossen war (`f`). Ein
+     * Export nimmt sie genauso als gültig wie die Einzelansicht — legte
+     * der Server danach die ältere zurück, fiele es sonst nicht auf, und
+     * der Hinweis „Uhrzeit prüfen" entschiede gegen einen Stand, den der
+     * Browser längst gesehen hat.
      */
     async function fortschreibenGesammelt(ref, aendern) {
       /* Die Blattnummer kommt asynchron; bis sie da ist, zählt der Posten
@@ -818,10 +814,11 @@ const EdStandbuch = (() => {
     }
 
     /**
-     * VIELE DATENSÄTZE IN EINER ANFRAGE (KA-06b-3): Import, Einspielen,
-     * Notizen-Anhebung. Je Blatt EINE Vormerkung, in der alle Änderungen an
-     * diesem Blatt stehen — zwei Vormerkungen desselben Blatts nennten
-     * dieselbe `version_alt`, und die zweite verlöre die erste.
+     * VIELE DATENSÄTZE IN EINER ANFRAGE: Import, Einspielen,
+     * Notizen-Anhebung. Je Blatt EINE Vormerkung, in der alle
+     * Änderungen an diesem Blatt stehen — zwei Vormerkungen desselben
+     * Blatts nennten dieselbe `version_alt`, und die zweite verlöre die
+     * erste.
      * @param liste  [{ ref, aendern(e) }]
      * @returns {Promise<Array|null>} je Blatt { wer, version_alt, version,
      *          text, refs, bestaetigen() }; null, solange die Weiche aus steht
@@ -869,15 +866,15 @@ const EdStandbuch = (() => {
     }
 
     /**
-     * DAS GERÄTEBUCH REPARIEREN (Backlog Nr. 568, E-KA-92, Mockup M-KA-04).
-     * Hat dieser Browser eine eigene Fassung, legt er sie mit einer Version
-     * über der des Servers zurück ('zurueck') — still. Hat er keine, legt er
-     * ein neues, LEERES Buch an ('neu'): Nichts kommt vom Server, denn das
-     * Buch ist gerade der Schutz dagegen, dass jemand, der den Server
-     * beschreibt, einen Geräteschlüssel unterschiebt. Dann müssen die
-     * Geräte neu gekoppelt werden; die Geräteseite sagt es („Geräte neu
-     * verbinden“), und ein Merker in der Ablage dieses Browsers lässt es die
-     * Startseite sagen, bis die Geräteseite keinen Rückstand mehr sieht.
+     * DAS GERÄTEBUCH REPARIEREN. Hat dieser Browser eine eigene Fassung,
+     * legt er sie mit einer Version über der des Servers zurück ('zurueck')
+     * — still. Hat er keine, legt er ein neues, LEERES Buch an ('neu'):
+     * Nichts kommt vom Server, denn das Buch ist gerade der Schutz dagegen,
+     * dass jemand, der den Server beschreibt, einen Geräteschlüssel
+     * unterschiebt. Dann müssen die Geräte neu gekoppelt werden; die
+     * Geräteseite sagt es („Geräte neu verbinden“), und ein Merker in der
+     * Ablage dieses Browsers lässt es die Startseite sagen, bis die
+     * Geräteseite keinen Rückstand mehr sieht.
      */
     async function buchReparieren() {
       const hier = await lade(BUCH);
@@ -961,7 +958,7 @@ const EdStandbuch = (() => {
   }
 
   /* ====================================================================
-   * FÜR DIE VERBRAUCHER — ein Buch je Seite (KA-06b-3)
+   * FÜR DIE VERBRAUCHER — ein Buch je Seite
    * ====================================================================
    *
    * Kein Verbraucher ruft `oeffnen()` selbst. Zwei Bücher desselben Kontos
@@ -982,9 +979,9 @@ const EdStandbuch = (() => {
   const buecher = new Map();          // Kennung → Versprechen auf das Buch
 
   /** Die Kennung des Kontos für die Ablage — aus dem Inhaltsschlüssel. */
-  /* Je Inhaltsschlüssel einmal (Rest von Nr. 569): `patOeffnen()` fragt sie je
-     Block über `seitenbuch()`. Ein `CryptoKey` hängt in einer WeakMap, ein
-     Schlüssel als Text in einer Map — beides nur im Speicher der Seite. */
+  /* Je Inhaltsschlüssel einmal : `patOeffnen()` fragt sie je Block über
+     `seitenbuch()`. Ein `CryptoKey` hängt in einer WeakMap, ein Schlüssel
+     als Text in einer Map — beides nur im Speicher der Seite. */
   const kennungFach = new WeakMap(), kennungFachText = new Map();
   function kontoKennung(ck) {
     const fach = (ck && typeof ck === 'object') ? kennungFach : kennungFachText;
@@ -1005,10 +1002,10 @@ const EdStandbuch = (() => {
   }
 
   /**
-   * DAS BUCH DIESER SEITE für diesen Inhaltsschlüssel, über `apiTransport()`.
-   * Steht die Weiche an, gleicht es beim ersten Öffnen mit dem Server ab;
-   * die Befunde stehen in `buch.befunde` (der Knopf „zurückschreiben" kommt
-   * mit E-KA-50 und braucht ein Mockup).
+   * DAS BUCH DIESER SEITE für diesen Inhaltsschlüssel, über
+   * `apiTransport()`. Steht die Weiche an, gleicht es beim ersten Öffnen
+   * mit dem Server ab; die Befunde stehen in `buch.befunde` (der Knopf
+   * „zurückschreiben" fehlt noch).
    */
   /** Steht für dieses Konto „Geräte neu verbinden“ an (Merker aus
    *  `buchReparieren()`)? Und: der Merker fällt, wenn nichts mehr fehlt. */
@@ -1072,10 +1069,10 @@ const EdStandbuch = (() => {
     const vm = await buch.vormerkenViele(posten
       .map((p, i) => ({ ref: p.ref, aendern: (e) => { e.p = z[i]; } }))
       .filter(x => !ohne.has(x.ref)));
-    /* KEIN LEERES FELD (KA-14, F-KA-123): Hat der Server alle Einsätze
-       übersprungen (zweites Einspielen), hebt kein Blatt etwas. `[]` ginge
-       als Feld mit — ein leeres Array ist in JS wahr —, und der Server weist
-       eine leere Liste mit 400 `blaetter` ab. Dann geht keins mit. */
+    /* KEIN LEERES FELD: Hat der Server alle Einsätze übersprungen (zweites
+       Einspielen), hebt kein Blatt etwas. `[]` ginge als Feld mit — ein
+       leeres Array ist in JS wahr —, und der Server weist eine leere Liste
+       mit 400 `blaetter` ab. Dann geht keins mit. */
     return {
       texte: texte,
       blaetter: vm.length ? vm.map(b => ({ wer: b.wer, version_alt: b.version_alt, version: b.version,
@@ -1118,7 +1115,7 @@ const EdStandbuch = (() => {
   return { blattNr, kennung, blattBauen, blattOeffnen, patLesen, standZusammenfuehren,
            geraetebuchBauen, geraetebuchOeffnen,
            oeffnen, ablage, speicherTransport, apiTransport,
-           /* für die Verbraucher (KA-06b-3) */
+           /* für die Verbraucher */
            seitenbuch, kontoKennung, neuVerbinden, neuVerbundenQuittieren, patOeffnen, patVerschliessenViele, patSchreibenViele,
            BLAETTER, BUCH };
 })();

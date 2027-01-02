@@ -49,8 +49,8 @@ $userId = (int)$_SESSION['user_id'];
  * KEINE UEBERNAHME ALTER SITZUNGEN, und das ist Absicht: Eine
  * aeltere Sitzung ohne Hash sieht aus wie eine gelesene Datei. Wer sie weiter
  * gelten liesse, liesse auch die Datei gelten. Nach
- * dem Ausrollen meldet sich deshalb jede Angemeldete einmal neu an (Runbook,
- * `docs/Technik.md` 13). Die Sitzung wird dabei auf dem Server BEENDET, nicht
+ * dem Ausrollen meldet sich deshalb jede Angemeldete einmal neu an.
+ * Die Sitzung wird dabei auf dem Server BEENDET, nicht
  * nur abgewiesen: Eine Kennung, zu der jemand ohne Cookie kommt, gilt als
  * gelesen. */
 if (!sitzung_bindung_ok()) {
@@ -144,16 +144,17 @@ function sitzung_beenden_passend(string $grund): never {
 if (isset($_SESSION['last_seen']) && (time() - (int)$_SESSION['last_seen']) > SESSION_TIMEOUT_S) {
     /* ABGELAUFENE SITZUNG: ueber den gemeinsamen Weg beenden.
      *
-     * Frueher stand hier eine reine Weiterleitung per Kopfzeile. Die fuehrt
+     * Eine reine Weiterleitung per Kopfzeile genuegt hier nicht. Die fuehrt
      * NIE JavaScript aus — Daten- und Inhaltsschluessel blieben also im
-     * sessionStorage des Tabs liegen, obwohl die Sitzung abgelaufen war. Wer
-     * seinen Rechner nach der Frist stehen laesst, hatte eine abgelaufene
-     * Sitzung und einen liegengebliebenen Schluessel.
+     * sessionStorage des Tabs liegen, obwohl die Sitzung abgelaufen war.
+     * Wer seinen Rechner nach der Frist stehen laesst, hatte eine
+     * abgelaufene Sitzung und einen liegengebliebenen Schluessel.
      *
-     * Der Abmeldeweg loeste dasselbe Problem bereits richtig; session_lib.php
-     * ist die eine Fassung fuer beide, damit sie nicht wieder auseinander-
-     * laufen. Sie nennt ausserdem den GRUND: Der frueher angehaengte
-     * Parameter ?timeout=1 wurde von der Anmeldeseite gar nicht ausgewertet.
+     * Der Abmeldeweg loeste dasselbe Problem bereits richtig;
+     * session_lib.php ist die eine Fassung fuer beide, damit sie nicht
+     * wieder auseinander- laufen. Sie nennt ausserdem den GRUND: Ein
+     * Parameter ?timeout=1 wird nicht angehaengt, die Anmeldeseite wertet
+     * keinen aus.
      */
     sitzung_beenden_passend('abgelaufen');
 }
@@ -271,10 +272,10 @@ if (!isset($_SESSION['epoch'])) {
  * durch eine Anwendung, die ihm nicht mehr offensteht, bis die halbe Stunde
  * Untaetigkeit abgelaufen ist.
  *
- * DIE SELBSTLOESCHUNG IST DIE AUSNAHME: Waehrend der Karenz ist
- * das Konto `gesperrt`, aber die Anmeldung IST der Rueckzug. Wer sich
- * anmeldet, nimmt die Loeschung zurueck — deshalb darf diese Pruefung ihn
- * nicht hinauswerfen. `login.php` erledigt die Ruecknahme; bis dahin laesst
+ * DIE SELBSTLOESCHUNG IST DIE AUSNAHME: Waehrend der Karenz ist das Konto
+ * `gesperrt`, aber die Anmeldung IST der Rueckzug. Wer sich anmeldet,
+ * nimmt die Loeschung zurueck — deshalb darf diese Pruefung ihn nicht
+ * hinauswerfen. `login.php` erledigt die Ruecknahme; so lange laesst
  * dieser Zweig ihn durch.
  *
  * WARUM `status` UND NICHT `gesperrt_seit IS NOT NULL`: Der Status ist die
@@ -398,12 +399,10 @@ $userRole = rolle_normieren($row['role'] ?? null);
 /**
  * Die EINE Rollenpruefung.
  *
- * Vorher gab es drei Schreibweisen fuer dieselbe Frage: require_admin() in
- * drei Dateien, eine handgeschriebene Pruefung mit eigener Meldung in
- * admin_user.php und zwei Vergleiche in ui.php fuer die Anzeige. Eine
- * Rollenpruefung, die an fuenf Stellen unabhaengig formuliert ist, wird beim
- * naechsten Zusatz — etwa einer dritten Rolle — an vier Stellen richtig
- * geaendert.
+ * Eine Stelle fuer diese Frage, statt einer eigenen Pruefung mit eigener
+ * Meldung je Datei. Eine Rollenpruefung, die an fuenf Stellen unabhaengig
+ * formuliert ist, wird beim naechsten Zusatz — etwa einer dritten Rolle —
+ * an vier Stellen richtig geaendert.
  *
  * DIE DRITTE ROLLE IST DA, und der Satz oben hat sich
  * bewahrheitet: Weil die Frage an einer Stelle steht, kostete sie hier eine
@@ -575,9 +574,9 @@ function passwort_nachweis_json(int $userId, string $token, string $fehler = 'pa
 }
 
 /**
- * Der Nachweis fuer das ANLEGEN von Kontopaar und Rueckweg: das Anmelde-Token
- * — oder, ohne Token, die Anlegemarke dieser Sitzung (Nr. 392, E-BR5-08,
- * `sitzung_lib.php`). Antwortet selbst und beendet, wenn keines von beiden
+ * Der Nachweis fuer das ANLEGEN von Kontopaar und Rueckweg: das
+ * Anmelde-Token — oder, ohne Token, die Anlegemarke dieser Sitzung
+ * (`sitzung_lib.php`). Antwortet selbst und beendet, wenn keines von beiden
  * traegt. Ein fehlender Nachweis zaehlt nicht im Topf `login`: Es wurde kein
  * Passwort geraten.
  *
@@ -779,12 +778,12 @@ run_cleanup_if_due();   // taegliche Wartung, huckepack auf Web-Anfragen
 require_once __DIR__ . '/demo_lib.php';
 if (demo_ist_demo($userId)) {
     demo_reset_wenn_faellig();
-    /* DIE AENDERUNGSMARKE: Jede POST des
-     * Demo-Kontos mit gueltigem Formular-Token zaehlt als Aenderung — NACH
-     * dem Reset, damit sie zum neuen Fenster gehoert. `csrf_ok()` liest nur;
-     * abweisen tut jede Seite selbst mit `csrf_check()`, und die kommt erst
-     * nach dieser Datei. Ohne Marke kein Reset (`demo_lib.php`).
-     * Ausgenommen sind die POSTs in `DEMO_POST_OHNE_MARKE` — gemessen
-     * lesende, sonst setzte schon das Ansehen die Marke (Nr. 459). */
+    /* DIE AENDERUNGSMARKE: Jede POST des Demo-Kontos mit gueltigem
+     * Formular-Token zaehlt als Aenderung — NACH dem Reset, damit sie zum
+     * neuen Fenster gehoert. `csrf_ok()` liest nur; abweisen tut jede Seite
+     * selbst mit `csrf_check()`, und die kommt erst nach dieser Datei. Ohne
+     * Marke kein Reset (`demo_lib.php`). Ausgenommen sind die POSTs in
+     * `DEMO_POST_OHNE_MARKE` — gemessen lesende, sonst setzte schon das
+     * Ansehen die Marke. */
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && csrf_ok() && demo_post_aendert(demo_skript_hier())) { demo_aenderung_vermerken(); }
 }

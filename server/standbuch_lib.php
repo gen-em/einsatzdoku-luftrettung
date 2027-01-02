@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 
 /*
- * Gen-EM NAdoku — die Abschrift des Standbuchs auf dem Server (KA-06b-2).
+ * Gen-EM NAdoku — die Abschrift des Standbuchs auf dem Server.
  *
  * WOZU. Der Browser hält je Konto einen Zählerstand für jeden verschlossenen
- * Datensatz (`assets/standbuch.js`, Technik 4.42): Mit ihm erkennt er, ob
+ * Datensatz (`assets/standbuch.js`, Technik 5.9): Mit ihm erkennt er, ob
  * jemand einen alten Block zurückgelegt hat. Damit ein zweiter Browser
  * dasselbe weiß, liegt eine Abschrift hier — in 16 Blättern und einem
  * Gerätebuch je Konto, jedes verschlossen unter dem Inhaltsschlüssel
@@ -124,7 +124,7 @@ function sb_ablage_pruefen(mixed $alt, mixed $neu, mixed $text): ?string
 }
 
 /* ====================================================================
- * DATENSATZ UND BLATT IN EINER ANFRAGE (KA-06b-3)
+ * DATENSATZ UND BLATT IN EINER ANFRAGE
  * ====================================================================
  *
  * Wer einen Patientenblock der Fassung 2 schreibt, schickt die Blätter mit,

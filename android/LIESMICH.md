@@ -9,7 +9,7 @@ Phasenknöpfe.
 Grundlage ist `docs/konzepte/Konzept-S4-Handy-Uhr-Client.md`; der Vertrag, gegen den
 gebaut wird, steht in `docs/JSON-Vertrag.md` und ist die führende Quelle.
 
-> **Stand: Android 0.27.1 (Schritt 28, KA-27, 19.11.2026; nur noch Fassung 2, die Fassung 1 ist aus dem Quelltext gestrichen; ohne `huelle: 2` oder Geräteschlüssel „neu koppeln“).** Das Handy
+> **Stand: Android 0.27.2 (nur Gerätehülle der Fassung 2; ohne `huelle: 2` oder Geräteschlüssel „neu koppeln“).** Das Handy
 > koppelt sich mit Vergleichswert, zeichnet auf, dokumentiert Phasen und
 > Einsätze und sendet alles nach dem JSON-Vertrag — Spur und Phasenorte
 > verschlossen (S11-09), mit Herkunftsnachweis in Fassung 2 (KA-06c); der
@@ -42,7 +42,7 @@ android/
 
 Ein Push auf `main` mit Änderungen **unter `android/`** löst **kein Deploy**
 der App aus — ausgeliefert wird sie nur über einen Tag `android-vX.Y.Z`
-(seit PK-08; CLAUDE.md 3, `docs/Technik.md` 4.13 und 12.1). Das ist der
+(seit PK-08; CLAUDE.md 3, `docs/Technik.md` 8.3 und 16.1). Das ist der
 Grund, warum die Blöcke B und C parallel zu S2/S3 laufen können.
 
 ## 2. Bauen
@@ -837,7 +837,7 @@ auch das APK austauschen kann.
 reist nur über HTTPS (E-S4-14, Nr. 142), folgt keiner Umleitung (Android
 0.13.0), und der Server kennt ihn nur als SHA-256 (E-S5-42). Wer die
 Verbindung trotz allem mitliest, hat ein Gerät in der Hand — und dann trennt
-die Kontoinhaberin es im Web (Handbuch 10), was den Schlüssel ungültig macht.
+die Kontoinhaberin es im Web (Handbuch, „Uhr oder Handy verloren"), was den Schlüssel ungültig macht.
 
 **Wann das neu zu entscheiden wäre:** wenn die App mit Installationen
 spricht, deren Betreiber die App nicht selbst bauen, oder wenn der Betreiber
@@ -1178,7 +1178,7 @@ in den Signaturjob und werden dort gegen die Prüfsummen des Baus gehalten. Bis 
 („signiert wird außerhalb der CI"); die Kommentare in beiden
 `build.gradle.kts` nennen es noch — sie ändern hieße eine Android-Stufe ohne
 eine Zeile am APK (F-PK-49). Das Werkzeug ist `tools/kette/appbau.sh`, der
-Weg steht in `docs/Technik.md` 4.13.
+Weg steht in `docs/Technik.md` 8.3.
 
 **Jede spätere Fassung muss mit demselben Schlüssel signiert sein.** Android
 erkennt eine App an Paketname **und** Signatur; ein Wechsel bedeutet für
@@ -1533,7 +1533,7 @@ so, wie `tools/uhr-pruefstand/` Stufe II für die Garmin-Uhr ist. Werkzeug:
   und die Zustellung klemmt, liegt es an der Kopplung.
 - **Die Uhr-App ist blind gebaut.** Rundung, Schriftgrößen, Berührziele,
   Haltedauer und Sperrfrist sind gewählt und am Gerät nachzumessen; sie
-  gehören danach in den Wear-Teil von `docs/Geraete-Eingabe.md`. Geprüft ist
+  gehören danach in den Wear-Teil von `tools/uhr-pruefstand/geraete.md`. Geprüft ist
   seit C1 die Schicht darunter: `Uhrbedienung` ist eine reine
   Zustandsmaschine ohne Compose-Bezug, und ihre 21 Fälle schreiben das
   Bedienbild fest, bevor es jemand gesehen hat. Ungeprüft bleibt alles

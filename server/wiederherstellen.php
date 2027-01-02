@@ -38,7 +38,7 @@ declare(strict_types=1);
  * Ausführen ein Knopf und eine angemeldete AdministratorIn. Eine Seite ohne
  * Anmeldung, die sie nebenbei mitlaufen liesse, nähme genau diese Absicherung
  * heraus. Stattdessen sagt die Seite am Ende, ob der Dump aus einer anderen
- * Fassung stammt, und schickt zur Wartung. Im Runbook steht derselbe Schritt.
+ * Fassung stammt, und schickt zur Wartung. Im Betreiberhandbuch steht derselbe Schritt.
  *
  * DER ABLAUF IN ZWEI GÄNGEN, beide wiederaufnehmbar:
  *   A  Auspacken   `.edk` entsiegeln und entpacken -> `eingang/.arbeit/dump.sql`
@@ -160,7 +160,7 @@ try {
      * PDO-Ausnahme nennt Rechnernamen, oft den Datenbanknutzer und manchmal den
      * Pfad; das ist eine Auskunft an jeden Besucher ueber eine Installation, die
      * gerade nicht laeuft. Die Kennung steht dafuer im Fehlerprotokoll des
-     * Webspace -- dieselbe Bauart wie ueberall sonst (Handbuch 3.1). */
+     * Webspace -- dieselbe Bauart wie ueberall sonst (Handbuch, „Meldungen bei der Anmeldung"). */
     $dbFehler = fehler_kennung($ex, 'wiederherstellen');
 }
 
@@ -592,7 +592,7 @@ ui_kopf(['menue' => false]);
       'titel' => 'Installation wiederherstellen',
       'unter' => 'Ein Komplett-Backup in eine <strong>leere</strong> Datenbank '
                . 'einspielen. Diese Seite arbeitet nur, solange es noch kein Konto gibt; '
-               . 'die Reihenfolge steht im <a href="hilfe.php#der-wiederanlauf">Handbuch</a>.',
+               . 'die Reihenfolge steht im <a href="betreiberhandbuch.php#der-wiederanlauf">Betreiberhandbuch</a>.',
   ]); ?>
 
   <?php ui_meldung($notice, $error, 'info', '  '); ?>
@@ -694,7 +694,7 @@ ui_kopf(['menue' => false]);
                   'klein' => zahl_text((int)$stand['statements'], 0)
                            . ' Anweisungen ausgeführt',
                   'plaketten' => ui_plakette($anteil . ' %',
-                                             ['ton' => $anteil >= 100 ? 'gruen' : 'orange'])]);
+                                             ['ton' => $anteil >= 100 ? 'gruen' : 'orange', 'schlicht' => true])]);
         if (!($stand['endmarke'] ?? false)) {
             ui_zeile(['text' => 'Keine Endmarke',
                       'klein' => 'Die Datei stammt nicht aus dieser Anwendung (etwa aus '
@@ -799,11 +799,10 @@ ui_kopf(['menue' => false]);
 
     <?php /* Die Erklaerung — Reihenfolge, Serverschluessel und „es wird
              nichts zurueckgenommen" — steht
-             im Handbuch 12.6, „Der Wiederanlauf"; die Unterzeile verweist
-             dorthin. `hilfe.php` braucht weder Anmeldung noch Tabellen —
-             gemessen am 27.09.2026 an einer leeren Datenbank: HTTP 200, das
-             ganze Handbuch. Der Verweis traegt also auch hier, wo sonst nichts
-             steht. */ ?>
+             im Betreiberhandbuch, „Der Wiederanlauf"; die Unterzeile
+             verweist dorthin. `betreiberhandbuch.php` braucht weder Anmeldung
+             noch Tabellen, der Verweis traegt also auch an einer leeren
+             Datenbank, wo sonst nichts steht. */ ?>
   <?php endif; ?>
 
   </main>

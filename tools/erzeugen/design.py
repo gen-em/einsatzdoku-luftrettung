@@ -19,15 +19,12 @@ Abschnitte.
     python3 tools/erzeugen/design.py alle
     python3 tools/erzeugen/design.py schreiben   # ersetzt die vier in Design.md
 
-SCHREIBEN. Die Tabellen waren von Anfang an zum
-Einfügen gedacht, und eingefügt hat sie lange niemand: Als der Bestandsriegel
-sie an diesen Erzeuger hielt, waren alle vier veraltet. Seither ist
-Stufe 1 rot, sobald eine Funktion in ui.php, eine Regel in style.css oder ein
-Symbol dazukommt — und vier Blöcke von Hand zu ersetzen, jedes Mal, ist genau
-die Arbeit, die dann unterbleibt. `schreiben` ersetzt jeden Block von seiner
-Marke bis vor die nächste Überschrift; die Leerzeilen davor bleiben. Die
-Reihenfolge ist die der Kapitel (4, 7, 8, 9). Danach steht jede Ausgabe genau
-einmal im Dokument, oder der Befehl endet mit 1 und schreibt nichts.
+SCHREIBEN. Die Tabellen waren von Anfang an zum Einfügen gedacht, und
+eingefügt hat sie lange niemand: Als der Bestandsriegel sie an diesen
+Erzeuger hielt, waren alle vier veraltet. `schreiben` ersetzt jeden Block von
+seiner Marke bis vor die nächste Überschrift; die Leerzeilen davor bleiben.
+Die Reihenfolge ist die der Kapitel (4, 7, 8, 9). Danach steht jede Ausgabe
+genau einmal im Dokument, oder der Befehl endet mit 1 und schreibt nichts.
 
 GRENZE: Es erzeugt Tabellen, keine Prosa. Was ein Token BEDEUTET, steht als
 Kommentar im Stylesheet und wird uebernommen, wenn einer da ist; wo keiner
@@ -164,15 +161,14 @@ def tabelle_schwellen() -> str:
     """Die Medienabfragen mit einer Breite — die ganze Abfrage, nicht nur ihr
     Breitenteil.
 
-    WARUM DIE GANZE ABFRAGE. Ein frueherer Ausdruck suchte nach einer
-    Klammer unmittelbar hinter `@media`, die eine Breite enthaelt. Eine
-    zusammengesetzte Abfrage wie
-    `@media (hover: hover) and (pointer: fine) and (min-width:1024px)`
-    (die zweite Bedienhoehe) faengt aber mit `(hover: hover)` an —
-    sie fiel damit aus der Tabelle heraus, und die Tabelle behauptete
-    Vollstaendigkeit, die sie nicht hatte. Jetzt wird die Abfrage bis zur
-    geschweiften Klammer gelesen und aufgenommen, sobald irgendwo darin eine
-    Breite steht.
+    WARUM DIE GANZE ABFRAGE. Ein Ausdruck, der nach einer Klammer
+    unmittelbar hinter `@media` sucht, findet nicht jede Breite. Eine
+    zusammengesetzte Abfrage wie `@media (hover: hover) and (pointer:
+    fine) and (min-width:1024px)` (die zweite Bedienhoehe) faengt aber
+    mit `(hover: hover)` an — sie fiel damit aus der Tabelle heraus,
+    und die Tabelle behauptete Vollstaendigkeit, die sie nicht hatte.
+    Deshalb wird die Abfrage bis zur geschweiften Klammer gelesen und
+    aufgenommen, sobald irgendwo darin eine Breite steht.
     """
     # KOMMENTARE ZUERST HERAUS. Der Stylesheet-Kopf erklaert die Schwellen in
     # Prosa und schreibt dabei „@media-Abfragen" — der Ausdruck fand das und
@@ -277,7 +273,7 @@ def bausteine_lesen() -> list[dict]:
         'ui_geruest_ende': 'inhalt',
         'ui_leiste_diensttage': 'leiste-liste',
         'ui_leiste_einstellungen': 'leiste-liste',
-        # `.uebersicht-block` ist entfallen; die Hülle ist das Raster,
+        # Die Hülle ist das Raster,
         # die Bereiche sind Karten (`.karte-bereich`, Design.md 9.1).
         'ui_einstellungen_uebersicht': 'uebersicht-raster',
         'ui_ortsfeld': 'ortsfeld-zeile',

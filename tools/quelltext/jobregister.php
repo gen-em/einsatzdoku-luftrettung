@@ -5,7 +5,7 @@ declare(strict_types=1);
  * DAS JOBREGISTER — steht in `docs/Technik.md` noch, was im Code steht?
  *
  * WOGEGEN. Der Jobkatalog in `server/jobs_lib.php` ist die Quelle; das
- * Register in `docs/Technik.md` 4.7 ist eine von Hand gefuehrte
+ * Register in `docs/Technik.md` 10.2 ist eine von Hand gefuehrte
  * Aufzaehlung daneben. Sie ist dreimal hinterhergehinkt —
  * zuletzt am 20.09.2026, gemessen: 11 Jobs im Code gegen 9 im Register
  * (`mail` und `konto_verfall` fehlten), 16 Raeumschritte gegen „dreizehn".
@@ -13,11 +13,10 @@ declare(strict_types=1);
  * Abstand wieder. Verlangt ist deshalb ausdruecklich ein PRUEFMITTEL —
  * „sonst wandert das Problem nur eine Ebene weiter".
  *
- * DIE SICHTBARE BESCHREIBUNG WURDE VON WEB 20.26.0 BIS 24.6 ERZEUGT
- * (`jobs_katalog()` aus `array_keys(job_aufraeumen_schritte())`); seit Web
- * 24.7 ist sie ein kurzer Satz mit Beispielen (Konzept OF, E-OF-21), und die
- * Schritte zaehlt nur noch dieses Register. Die Registerzeile in der Dokumentation bleibt Prosa,
- * weil sie mehr sagt als eine Liste — sie wird ab jetzt nachgezaehlt.
+ * DIE SICHTBARE BESCHREIBUNG ist ein kurzer Satz mit Beispielen; die
+ * Schritte zaehlt dieses Register. Die Registerzeile in der
+ * Dokumentation bleibt Prosa, weil sie mehr sagt als eine Liste — sie
+ * wird hier nachgezaehlt.
  *
  * MIT DEM TOKENIZER, NICHT MIT `grep` — und nicht durch Ausfuehren.
  * `jobs_lib.php` laedt in Zeile 37 `db.php` und damit `config.php`; in Stufe
@@ -122,7 +121,7 @@ function jr_schluessel(string $quelle, string $funktion, string $start): array
     return $raus;
 }
 
-/** Die Jobnamen aus der Registertabelle in `docs/Technik.md` 4.7. */
+/** Die Jobnamen aus der Registertabelle in `docs/Technik.md` 10.2. */
 function jr_register(string $md): array
 {
     $pos = strpos($md, '#### Der Katalog');
@@ -230,7 +229,7 @@ if ($schritte === []) {
 }
 foreach (array_diff($jobs, $regJobs) as $fehlt) {
     $befunde[] = "Der Job `$fehlt` steht im Katalog, aber nicht im Register "
-               . '(docs/Technik.md 4.7, „Der Katalog").';
+               . '(docs/Technik.md 10.2, „Der Katalog").';
 }
 foreach (array_diff($regJobs, $jobs) as $zuviel) {
     $befunde[] = "Der Job `$zuviel` steht im Register, aber nicht im Katalog.";

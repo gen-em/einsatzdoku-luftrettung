@@ -2,12 +2,12 @@
 /* Ausdünnen von der Kommandozeile — die PHP-Referenz für Werkzeuge, die nicht
  * in PHP geschrieben sind.
  *
- * Anlass: Nr. 500 — das Einspielwerkzeug des Referenzbestands bringt Spuren
- * über den regulären Wartungslauf (`api/wartungslauf.php`) auf Stufe 3 und
- * muss dafür so ausdünnen wie der Browser (`EdWartungslauf.ausduennen()`).
- * Die Regel steht in `spur_lib.php` (`spur_ausduennen()`, dazu die Prüfung
- * `spur_ausduennung_pruefen()`); eine dritte Fassung in Python gibt es mit
- * Absicht nicht (Konzept RD, RD-03).
+ * Anlass: Nr. 500 — das Einspielwerkzeug des Referenzbestands bringt
+ * Spuren über den regulären Wartungslauf (`api/wartungslauf.php`) auf
+ * Stufe 3 und muss dafür so ausdünnen wie der Browser
+ * (`EdWartungslauf.ausduennen()`). Die Regel steht in `spur_lib.php`
+ * (`spur_ausduennen()`, dazu die Prüfung `spur_ausduennung_pruefen()`);
+ * eine dritte Fassung in Python gibt es mit Absicht nicht .
  *
  * Eingabe (stdin):  {"punkte": [[seq, lat, lon, ele|null, ts], …], "zeiten": [ts, …]}
  * Ausgabe (stdout): {"behalten": [Index, …]} — oder Rückgabe 1 mit der

@@ -14,10 +14,10 @@
 # lang 1,6 s); nach jedem Schritt vergleicht das Skript, was dazukam, mit dem
 # Soll.
 #
-# WAS SIE NICHT ZEIGT: den Fehler, dass kurz UP/DOWN nach einem Seitenwechsel
-# buchte (F-KG-01). Er haengt an der Reihenfolge von Tastenereignis und
+# WAS SIE NICHT ZEIGT: den Fehler, dass kurz UP/DOWN nach einem
+# Seitenwechsel buchte. Er haengt an der Reihenfolge von Tastenereignis und
 # Ansichtswechsel auf dem Geraet; der Simulator erzeugt ihn nicht
-# (Geraete-Eingabe.md 6). Belegt ist hier nur, dass die Seite waehrend einer
+# (tools/uhr-pruefstand/geraete.md 6). Belegt ist hier nur, dass die Seite waehrend einer
 # Rea nicht mehr blaettert.
 #
 # GEGENPROBE: REA_WATCH=<verzeichnis> nimmt einen anderen Stand von watch/,
@@ -49,10 +49,10 @@ sed -i 's|^        index = (index + delta + PAGES.size()) % PAGES.size();$|&\n  
 sed -i 's|^        if (index < 0) { index = 0; }$|&\n        ReaProbe.seite(index.toString());|' "$S/Nav.mc"
 sed -i 's|^        var v = new CprMenuView();$|&\n        ReaProbe.menue(CprMenuView.ITEMS[v.index][0] as Lang.String);|' "$S/CprView.mc"
 sed -i 's|^        var v = new ResusOverviewView();$|&\n        ReaProbe.uebersicht();|' "$S/CprView.mc"
-# Schnellmenue der Hauptanzeige (KG-07): Oeffnen und jede Auswahl darin.
+# Schnellmenue der Hauptanzeige: Oeffnen und jede Auswahl darin.
 sed -i 's|^        var v = new QuickMenuView();$|&\n        ReaProbe.menue("SCHNELLMENUE");|' "$S/ClockView.mc"
-# Der Haken sitzt dort, wo wirklich gewaehlt wird -- seit KG-08 verwirft
-# onSelect davor das Loslassen des oeffnenden Drucks.
+# Der Haken sitzt dort, wo wirklich gewaehlt wird -- onSelect verwirft
+# davor das Loslassen des oeffnenden Drucks.
 sed -i 's|^        var id = _v.items\[_v.index\]\[2\];$|&\n        ReaProbe.menue("SCHNELL-AUSWAHL");|' "$S/ClockView.mc"
 sed -i 's|        return \[new StartView(), new StartDelegate()\];|        Nav.index = 4;\n        return [new CprView(), new CprDelegate()];|' "$S/NAdokuApp.mc"
 sed -i 's|^    const CPR_CYCLE_S = 120;|    const CPR_CYCLE_S = 40; |' "$S/Const.mc"
@@ -78,8 +78,8 @@ druck() {   # druck <taste> <sekunden>
 }
 kurz() { druck "$1" 0.15; }
 lang() { druck "$1" 1.6; }
-# Halten, waehrend des Haltens pruefen, dann loslassen (seit KG-08: das Menue
-# oeffnet nach 1 s, START ist dann noch unten).
+# Halten, waehrend des Haltens pruefen, dann loslassen (das Menue oeffnet
+# nach 1 s, START ist dann noch unten).
 halte() { xdotool windowfocus "$WID"; sleep 0.3; xdotool keydown "$1"; sleep 1.6; }
 lass()  { xdotool keyup "$1"; sleep 1.2; }
 konsole() { bash "$P" konsole | grep '^REA' || true; }
@@ -127,8 +127,7 @@ L1="REAVIB 2000 @100"
 L2="REAVIB 2000,600,2000 @100"
 L3="REAVIB 2000,600,2000,600,2000 @100"
 
-# Ohne Rea blaettert die Seite, und zwar genau eine Seite (F-KG-09: in
-# Uhr 4.4.0 im Simulator zwei).
+# Ohne Rea blaettert die Seite, und zwar genau eine Seite .
 kurz Up;     schritt "ohne Rea: kurz UP blaettert eine Seite" kurz "REANAV 3"
 kurz Down;   schritt "ohne Rea: kurz DOWN zurueck, eine Seite" kurz "REANAV 4"
 
@@ -136,10 +135,10 @@ kurz Down;   schritt "ohne Rea: kurz DOWN zurueck, eine Seite" kurz "REANAV 4"
 kurz Return; schritt "kurz START ohne Rea beginnt" kurz "$K2"
 kurz Return; schritt "kurz START gleich danach: Sperre" kurz ""
 kurz Return; schritt "kurz START danach: Rhythmuskontrolle" kurz "REAEVENT rhythmuskontrolle|$K2"
-# Die Sperre dauert seit Uhr 4.6.0 5 s (E-KG-29). Der zweite UP-Druck kommt
-# gut 6 s nach dem ersten, gemessen an der Uhr des Skripts -- unter der alten
-# Sperre von 10 s waere er verschluckt worden. Kommt er spaeter als 9 s,
-# unterscheidet der Schritt die beiden nicht mehr: dann rot.
+# Die Sperre dauert 5 s. Der zweite UP-Druck kommt gut 6 s nach dem ersten,
+# gemessen an der Uhr des Skripts -- unter der alten Sperre von 10 s waere
+# er verschluckt worden. Kommt er spaeter als 9 s, unterscheidet der
+# Schritt die beiden nicht mehr: dann rot.
 TA=$(date +%s.%N)
 kurz Up;     schritt "kurz UP: Adrenalin, kein Blaettern" kurz "REAEVENT adrenalin|$K1"
 kurz Down;   schritt "kurz DOWN: Defibrillation, kein Blaettern" kurz "REAEVENT defibrillation|$K2"
@@ -172,8 +171,8 @@ kurz Up;     schritt "pausiert: UP bucht nichts, blaettert nicht" kurz ""
 kurz Return; schritt "pausiert: kurz START oeffnet die Uebersicht" kurz "REAUEBERSICHT"
 kurz Escape
 kurz Escape; schritt "BACK: Hauptanzeige" kurz "REANAV 0"
-# Schnellmenue der Hauptanzeige: oeffnet seit KG-08 schon beim Halten
-# (F-KG-18), das Loslassen waehlt nichts (F-KG-08).
+# Schnellmenue der Hauptanzeige: oeffnet schon beim Halten, das
+# Loslassen waehlt nichts.
 halte Return; schritt "Hauptanzeige: lang START oeffnet das Schnellmenue beim Halten" kurz "REAMENU SCHNELLMENUE"
 lass Return;  schritt "Schnellmenue: Loslassen waehlt nichts" kurz ""
 kurz Escape

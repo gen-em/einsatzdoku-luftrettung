@@ -10,13 +10,12 @@ byteweise gleich, und das ist kein Fehler:
   Trackdateinamen    tragen die interne Einsatz-ID
   deleted_at         Zeitpunkt des Loeschens — der Zustand bleibt vergleichbar
 
-`created_at` STAND HIER BIS WEB 7.3.1 und steht nicht mehr hier: Seit Web
-8.0.0 wird der Anlegezeitpunkt eines Einsatzes wieder eingespielt,
-also ist er kein fluechtiger Anteil mehr, sondern eine Angabe wie jede andere.
-Genau diese Normalisierung hatte den Verlust jahrelang verdeckt — der
-Kreislauf sah ihn nicht, weil das Werkzeug wegsah. Die Kopfangabe `created_at`
-der DATEI (Zeitpunkt des Exports) bleibt normalisiert; sie ist tatsaechlich
-fluechtig.
+`created_at` STEHT NICHT HIER: Der Anlegezeitpunkt eines Einsatzes wird
+wieder eingespielt, also ist er kein fluechtiger Anteil, sondern eine
+Angabe wie jede andere. Genau diese Normalisierung hatte den Verlust
+jahrelang verdeckt — der Kreislauf sah ihn nicht, weil das Werkzeug wegsah.
+Die Kopfangabe `created_at` der DATEI (Zeitpunkt des Exports) bleibt
+normalisiert; sie ist tatsaechlich fluechtig.
 
 `deleted_at` DAGEGEN WIRD NORMALISIERT, ABER NICHT WEGGENOMMEN. Beim
 Einspielen entsteht der Papierkorbeintrag neu und bekommt den
@@ -53,14 +52,14 @@ MARKE_KONTO = "<KONTO>"
 RE_TRACKNAME = re.compile(r"^(tracks/(?:mission|rest)_)(\d+)(_.*\.gpx)$")
 RE_GPX_ZEIT = re.compile(r"(<metadata><time>)[^<]*(</time></metadata>)")
 RE_GPX_NAME = re.compile(r"(<name>(?:Einsatz|Ruhezeit|Ruhe) )(\d+)( )")
-# `creator` TRAEGT SEIT WEB 20.8.0 DIE FASSUNG: `Gen-EM NAdoku 20.8.0`. Der
-# NAME bleibt verglichen — er ist die Aussage „diese Software hat die Datei
-# geschrieben" (Weg B, siehe den Kopf von server/assets/gpx.js). Die FASSUNG
-# wird maskiert, genau wie `App-Version:` in der LIESMICH: Sie steigt bei
-# jeder Auslieferung, und der Referenz-Export enthaelt ueber 200 GPX-Dateien
-# (211). Ohne diese Zeile meldete der Kreislauf bei JEDER
-# Auslieferung ebenso viele Unterschiede — und ein Werkzeug, das bei jeder
-# Auslieferung rauscht, wird abgeschaltet.
+# `creator` TRAEGT DIE FASSUNG: `Gen-EM NAdoku 20.8.0`. Der NAME bleibt
+# verglichen — er ist die Aussage „diese Software hat die Datei geschrieben"
+# (Weg B, siehe den Kopf von server/assets/gpx.js). Die FASSUNG wird
+# maskiert, genau wie `App-Version:` in der LIESMICH: Sie steigt bei jeder
+# Auslieferung, und der Referenz-Export enthaelt ueber 200 GPX-Dateien
+# (211). Ohne diese Zeile meldete der Kreislauf bei JEDER Auslieferung
+# ebenso viele Unterschiede — und ein Werkzeug, das bei jeder Auslieferung
+# rauscht, wird abgeschaltet.
 #
 # Die Fassung ist OPTIONAL im Muster, damit aeltere Referenzstaende (ohne
 # Fassung im creator) auf denselben Wert normalisieren. Sonst waere der
@@ -212,7 +211,7 @@ def edbak(b: dict) -> dict:
     # Zeilen mit demselben `name` in jeder Reihenfolge zurueckgeben, und nach
     # einem Umlauf in ein frisches Konto tut es das auch.
     #
-    # BEIDE FAELLE STEHEN SEIT DEM DEMO-AUSBAU IM BESTAND:
+    # BEIDE FAELLE STEHEN IM BESTAND:
     #   - `Bergwacht Sonnenau` gibt es an ZWEI Standorten. Stammdaten sind je
     #     Standort, Dubletten ueber Standorte hinweg sind zulaessig --
     #     und im Bestand gewollt.

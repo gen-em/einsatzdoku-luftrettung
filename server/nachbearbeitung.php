@@ -127,7 +127,7 @@ $sdOffen = array_sum(array_map('count', $offeneSd));
 
 ui_seite_start(['titel' => 'Zuordnung nachtragen']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage']); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#zuordnung-offen', 'aktiv' => 'start', 'leiste' => 'diensttage']); ?>
 
   <?php ui_titelzeile(['titel' => 'Zuordnung nachtragen']); ?>
   <?php ui_meldung($notice, $error, 'ok', '  '); ?>
@@ -154,9 +154,9 @@ ui_seite_start(['titel' => 'Zuordnung nachtragen']);
 
     <?php /* ---------------------------------------------------------- 1 --
              DIENSTTAGE. Die Tabelle davor hatte fuenf Spalten, darunter zwei
-             Auswahlfelder und einen Knopf in EINER Zelle — bei 360 px lief sie
-             waagerecht aus dem Bild, und die Auswahl war praktisch nicht zu
-             treffen. Jetzt je Diensttag ein Formularblock aus dem
+             Auswahlfelder und einen Knopf in EINER Zelle — bei 360 px lief
+             sie waagerecht aus dem Bild, und die Auswahl war praktisch nicht
+             zu treffen. Deshalb je Diensttag ein Formularblock aus dem
              Listenbaustein: Ueberschrift, Kennzeile, zwei Felder (ab 720 px
              nebeneinander), ein Knopf. */ ?>
     <?php /* KURZER KARTENTITEL. „Diensttage ohne Standort oder Rettungsmittel"
@@ -315,7 +315,7 @@ ui_seite_start(['titel' => 'Zuordnung nachtragen']);
         <?php foreach ($sdGesamt as $tab => $n): ?>
           <?php ui_zeile([
               'text' => NB_STAMMDATEN[$tab] ?? (string)$tab,
-              'plaketten' => ui_plakette((string)(int)$n, ['ton' => 'orange']),
+              'plaketten' => ui_plakette((string)(int)$n, ['ton' => 'orange', 'schlicht' => true]),
           ]); ?>
         <?php endforeach; ?>
         <p class="feld-hinweis">Solange davon etwas offen ist, bleibt die Spalte
@@ -368,7 +368,7 @@ ui_seite_start(['titel' => 'Zuordnung nachtragen']);
 <?php /* confirm.js kommt aus ui_geruest_ende() (ui.php) — eine zweite Einbindung
          haette den Rueckfragedialog doppelt geoeffnet. */ ?>
 <script<?= kopf_nonce_attr() ?>>
-/* Standort und Rettungsmittel gehören zusammen (E15): Die Auswahl eines
+/* Standort und Rettungsmittel gehören zusammen: Die Auswahl eines
    Rettungsmittels zieht seinen Standort nach. Ohne Standort am Rettungsmittel
    (selbst noch nicht nachbearbeitet) bleibt der gewählte stehen. */
 document.querySelectorAll('select.nb-veh').forEach(function (veh) {

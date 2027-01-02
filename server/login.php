@@ -28,7 +28,7 @@ if (!empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
 
 /* Grund des Sitzungsendes anzeigen.
  *
- * Wer nach Ablauf der Frist weiterarbeiten wollte, landete bisher OHNE JEDE
+ * Wer nach Ablauf der Frist weiterarbeiten wollte, landete sonst OHNE JEDE
  * ERKLAERUNG auf dieser Seite: Der Ablaufpfad haengte ?timeout=1 an, und diese
  * Seite wertete den Parameter nicht aus. Aus Sicht der NutzerIn verschwand die
  * Anwendung einfach. Der alte Parametername wird weiter erkannt, damit ein
@@ -112,9 +112,7 @@ if ($halb !== null && (isset($_GET['abbrechen']) || (int)($halb['bis'] ?? 0) < t
  * worden sein. Zwei Abschriften derselben Pruefung laufen auseinander; eine
  * Funktion nicht. */
 
-/* Die Kontozeile: `anmelde_konto()` in `db.php` — seit Web 23.6.6 fuer
- * Anmeldung und Notzugang gemeinsam (Nr. 358; bis dahin `login_zeile()` hier
- * und `notweg_konto()` als gekuerzte Kopie). */
+/* Die Kontozeile: */
 
 /**
  * Darf dieses Konto jetzt hinein? Bricht mit einer eigenen Seite ab, wenn
@@ -234,23 +232,23 @@ function anmeldung_vollenden(array $u, bool $istDemoAdresse): void
      * Passwortwechsel erhoeht ihn und beendet damit alle Sitzungen,
      * die noch den alten Stand tragen. */
     $_SESSION['epoch']   = (int)($u['session_epoch'] ?? 0);
-    /* Die Rolle wird NICHT mehr hier abgelegt. Sie kam
-     * frueher aus dieser einen Zeile und wurde nie wieder geprueft —
-     * ein Rollenentzug wirkte erst nach dem naechsten Anmelden.
-     * auth_guard.php liest sie jetzt bei jeder Anfrage aus der
-     * Nutzerzeile, die dort ohnehin gelesen wird. */
+    /* Die Rolle wird NICHT hier abgelegt. Kaeme sie nur aus
+     * dieser einen Zeile, wirkte ein Rollenentzug erst nach dem
+     * naechsten Anmelden. auth_guard.php liest sie deshalb bei
+     * jeder Anfrage aus der Nutzerzeile, die dort ohnehin
+     * gelesen wird. */
     // Alte Sitzungsbremse aufraeumen: Auf Rechnern, die vor dieser
     // Fassung angemeldet waren, liegen die beiden Werte noch herum.
     unset($_SESSION['login_fails'], $_SESSION['login_last'], $_SESSION['role']);
-    /* DER FRISCHE CODE BEGINNT BEI NULL. Nur der
-     * Code-Schritt setzt ihn, NACH dieser Funktion; eine Anmeldung ueber ein
-     * gemerktes Geraet oder den Rueckweg erbt keine Frist aus einer frueheren
-     * Anmeldung in derselben Sitzungsdatei. */
+    /* DER FRISCHE CODE BEGINNT BEI NULL. Nur der Code-Schritt setzt ihn,
+     * NACH dieser Funktion; eine Anmeldung ueber ein gemerktes Geraet oder
+     * den Rueckweg erbt keine Frist aus der vorigen Anmeldung in derselben
+     * Sitzungsdatei. */
     unset($_SESSION['zf_frisch_bis']);
-    /* DIE ANLEGEMARKE (Nr. 392): Jeder Weg hierher beginnt mit dem
-     * geprueften Passwort. Sie laesst die Seiten der naechsten zehn Minuten
-     * ein fehlendes Kontopaar und einen fehlenden Rueckweg anlegen, auch
-     * wenn das Token aus dem Vormerkfach schon fort ist (`sitzung_lib.php`). */
+    /* DIE ANLEGEMARKE: Jeder Weg hierher beginnt mit dem geprueften
+     * Passwort. Sie laesst die Seiten der naechsten zehn Minuten ein
+     * fehlendes Kontopaar und einen fehlenden Rueckweg anlegen, auch wenn
+     * das Token aus dem Vormerkfach schon fort ist (`sitzung_lib.php`). */
     anlege_marke_setzen((int)$u['id']);
     /* DIE ANKUENDIGUNG KOMMT MIT JEDER ANMELDUNG WIEDER. Wer sie auf DIESER
      * Seite geschlossen hat, schloss sie
@@ -312,20 +310,19 @@ function login_code_sperre(array $merkmale): array
 
 /* ---- Anmeldung ------------------------------------------------------------
  *
- * DIE BREMSE LAG FRUEHER IN DER SITZUNG DES AUFRUFERS. Fuenf Fehlversuche,
- * dann dreissig Sekunden Pause — gezaehlt in $_SESSION. Wer das Cookie
- * wegwarf, hatte wieder fuenf Versuche frei; ein Skript, das gar kein Cookie
- * annimmt, hatte nie eines verbraucht. Das war keine Bremse, sondern eine
- * Bequemlichkeit gegen Vertippen. Gezaehlt wird jetzt in der Datenbank, je
- * Kontokennung UND je IP-Adresse (ratelimit_lib.php).
+ * DIE BREMSE ZAEHLT IN DER DATENBANK, je Kontokennung UND je IP-Adresse
+ * (ratelimit_lib.php), nicht in $_SESSION: Wer das Cookie wegwirft, haette
+ * dort wieder alle Versuche frei, und ein Skript, das kein Cookie annimmt,
+ * verbrauchte nie einen.
  *
  * ZWEI EIGENSCHAFTEN, DIE HIER DIE ARBEIT MACHEN
  *   1. Die Sperre greift VOR der Abfrage und vor bcrypt. Sonst kann ein
  *      Gesperrter den Server weiter rechnen lassen.
- *   2. Der Fehlerzweig dauert immer gleich lang. Bei unbekannter Adresse lief
- *      frueher gar keine Passwortpruefung, bei bekannter eine bcrypt-Pruefung
- *      — der Unterschied sagte, welche Adressen es gibt. Deshalb der
- *      Vergleich gegen einen festen Wert plus rate_gleiche_dauer().
+ *   2. Der Fehlerzweig dauert immer gleich lang. Liefe bei unbekannter
+ *      Adresse gar keine Passwortpruefung und bei bekannter eine
+ *      bcrypt-Pruefung, sagte der Unterschied, welche Adressen es gibt.
+ *      Deshalb der Vergleich gegen einen festen Wert plus
+ *      rate_gleiche_dauer().
  *
  * BEWUSST IN KAUF GENOMMEN: Wer eine Adresse kennt, kann das Konto durch
  * Fehlversuche zeitweise sperren. Die Sperre ist kurz und die Meldung nennt
@@ -534,9 +531,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
                 anmeldung_vollenden($u, !empty($halb['demo']));
                 totp_abschalten($kontoId, 'schluessel');
                 require_once __DIR__ . '/mail_lib.php';
-                /* Die Adresse aus dem halben Stand — es ist dieselbe, mit der
-                 * angemeldet wurde. (`anmelde_konto()` liest sie seit Web
-                 * 23.6.6 mit; bis dahin tat `login_zeile()` das nicht.) */
+                /* Die Adresse aus dem halben Stand — es ist dieselbe, mit
+                 * der angemeldet wurde. (`anmelde_konto()` liest sie
+                 * mit.) */
                 $rwZustellung = mail_einreihen('totp_zurueckgesetzt', (string)$halb['email'],
                                                ['link' => app_url('/login.php'), 'weg' => 'schluessel']);
                 if (rolle_braucht_zweitfaktor($u['role'] ?? null)) {
@@ -579,12 +576,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
         $halb = is_array($_SESSION['totp_halb'] ?? null) ? $_SESSION['totp_halb'] : null;
     }
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    /* Eine Schreibweise fuer alle Stellen (email_lib.php). Hier stand
-     * bisher nur trim(): Dass die Anmeldung trotzdem funktionierte, lag allein
-     * an der Sortierregel der Datenbank. Nebenbei behoben: rate_erfolg('salt',
+    /* Eine Schreibweise fuer alle Stellen (email_lib.php). trim() allein
+     * genuegt nicht: Dass die Anmeldung trotzdem funktionierte, lag allein an
+     * der Sortierregel der Datenbank. Nebenbei behoben: rate_erfolg('salt',
      * ...) unten meldete den Erfolg mit der Adresse WIE GETIPPT, waehrend
-     * auth_salt.php unter der kleingeschriebenen zaehlt — wer "Max@..." tippte,
-     * leerte seinen Salz-Zaehler nie. */
+     * auth_salt.php unter der kleingeschriebenen zaehlt — wer "Max@..."
+     * tippte, leerte seinen Salz-Zaehler nie. */
     $email = email_normalisieren(post_text('email'));
 
     /* Mengenbremse des Demo-Kontos.
@@ -611,10 +608,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
     } elseif (!($geraetGemerkt = zweitfaktor_geraet_fuer_adresse($email))
                   && !rate_erlaubt('login', null, rate_nur_konto($email))
               || !rate_erlaubt('login_ip', null)) {
-        /* EIN GEMERKTES GERAET DIESES KONTOS GEHT AN DER KONTOSPERRE VORBEI
-         * (seit Web 24.12.0, KA-03, F-KA-42) — die Sperre trifft dann den,
-         * der die Adresse raet, nicht die Inhaberin an ihrem Geraet. Die
-         * Sperre je Anschluss gilt fuer alle. */
+        /* EIN GEMERKTES GERAET DIESES KONTOS GEHT AN DER KONTOSPERRE
+         * VORBEI — die Sperre trifft dann den, der die Adresse raet, nicht
+         * die Inhaberin an ihrem Geraet. Die Sperre je Anschluss gilt fuer
+         * alle. */
         /* ZWEI TOEPFE, EINE MELDUNG — aber die Meldung sagt, WELCHER greift.
          * „Für diesen Namen gesperrt" waere schlicht falsch, wenn
          * in Wahrheit die Adresssperre haelt, und wer den Unterschied nicht
@@ -694,20 +691,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
          */
         $tokenNach = anmelde_tokens_lesen(post_text('tokens'));
         if (isset($_POST['token']) && preg_match('/^[0-9a-f]{64}\z/', post_text('token'))) {
-            /* Altes Feld: es galt immer die frueher fest verdrahtete Zahl.
-             * Gemessen am 03.11.2026 (BR5-04): Kein Werkzeug im
-             * Repositorium schickt es mehr; es bleibt fuer einen Reiter, der
-             * die alte Seite noch offen hat. */
+            /* Altes Feld: es gilt die fest verdrahtete Zahl. Gemessen am
+             * 03.11.2026: Kein Werkzeug im Repositorium schickt es mehr;
+             * es bleibt fuer einen Reiter, der die alte Seite noch offen
+             * hat. */
             $tokenNach[310000] = $tokenNach[310000] ?? post_text('token');
         }
 
-        /* DREI AUSGAENGE STATT ZWEI. `anteil_fehlt` heisst:
-         * Der Hash ist gepfeffert, und `config.php` traegt den Anteil nicht
-         * mehr, zu dem er gehoert. Das Passwort kann richtig sein — die Seite
-         * darf deshalb nicht „Passwort pruefen" sagen. Die Pruefung selbst
-         * — samt Blindvergleich ohne Konto, eine bcrypt-Rechnung auf jedem
-         * Weg — steht seit Web 23.6.6 in `anmelde_token_pruefen()` (`db.php`),
-         * fuer Anmeldung und Notzugang gemeinsam (Nr. 358). */
+        /* DREI AUSGAENGE STATT ZWEI. `anteil_fehlt` heisst: Der Hash ist
+         * gepfeffert, und `config.php` traegt den Anteil nicht mehr, zu dem
+         * er gehoert. Das Passwort kann richtig sein — die Seite darf deshalb
+         * nicht „Passwort pruefen" sagen. Die Pruefung selbst — samt
+         * Blindvergleich ohne Konto, eine bcrypt-Rechnung auf jedem Weg —
+         * steht in `anmelde_token_pruefen()` (`db.php`), fuer Anmeldung und
+         * Notzugang gemeinsam. */
         [$pruef, $token] = anmelde_token_pruefen($u ?: null, $tokenNach);
         $ok          = ($pruef === 'ok');
         $anteilFehlt = ($pruef === 'anteil_fehlt');
@@ -715,25 +712,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
         if ($ok) {
             /* ---- Zaehler leeren, BEVOR ueber den Zugang entschieden wird ----
              *
-             * Beide Aufrufe standen bisher weiter unten. Sie stehen jetzt hier
-             * oben, weil der Wartungsmodus gleich darunter abbrechen kann und
-             * das Passwort trotzdem RICHTIG war: Wer waehrend einer Wartung
-             * dreimal richtig tippt, darf sich danach nicht ausgesperrt finden.
-             * Der Demo-Zaehler bleibt unten — er zaehlt die
-             * NUTZUNG des Demo-Kontos, und wer sofort wieder abgemeldet wird,
-             * hat es nicht benutzt. */
+             * Beide Aufrufe muessen vor allem Weiteren stehen. Sie stehen
+             * hier oben, weil der Wartungsmodus gleich darunter abbrechen
+             * kann und das Passwort trotzdem RICHTIG war: Wer waehrend
+             * einer Wartung dreimal richtig tippt, darf sich danach nicht
+             * ausgesperrt finden. Der Demo-Zaehler bleibt unten — er
+             * zaehlt die NUTZUNG des Demo-Kontos, und wer sofort wieder
+             * abgemeldet wird, hat es nicht benutzt. */
             rate_erfolg('login', null, rate_nur_konto($email));
             // Auch den Zaehler des Salz-Endpunkts leeren — jede Anmeldung
             // verbraucht dort einen Versuch, und wer sich erfolgreich
             // anmeldet, soll sich nicht selbst aussperren.
             rate_erfolg('salt', $email);
-            /* UND DEN ADRESSTOPF. `login_ip` zaehlt 50 Fehlversuche
-             * je Adresse — hinter einem Klinik-NAT teilen sich viele eine.
+            /* UND DEN ADRESSTOPF. `login_ip` zaehlt 50 Fehlversuche je
+             * Adresse — hinter einem Klinik-NAT teilen sich viele eine.
              * Ohne diese Zeile liefe eine Praxis ueber den Tag in ihre 50
              * hinein, ohne dass irgendjemand etwas falsch gemacht haette:
-             * Jede gelungene Anmeldung ist der Beweis, dass die Adresse kein
-             * Angreifer ist, und genau dafuer gibt es `rate_erfolg()` seit
-             * jeher auch fuer die IP. */
+             * Jede gelungene Anmeldung ist der Beweis, dass die Adresse
+             * kein Angreifer ist, und genau dafuer gibt es `rate_erfolg()`
+             * auch fuer die IP. */
             rate_erfolg('login_ip', null);
 
             /* ---- DIE STILLE UMSTELLUNG ------------------
@@ -786,7 +783,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
                 $_SESSION['totp_halb'] = ['konto' => (int)$u['id'], 'email' => $email,
                                           'bis' => time() + TOTP_HALB_FRIST_S,
                                           'demo' => $istDemoAdresse];
-                sitzung_binden();   // SR-01: auch der halbe Stand (Kopf der Datei)
+                sitzung_binden();   // Auch der halbe Stand (Kopf der Datei)
                 header('Location: login.php', true, 303); exit;
             }
             [$error, $sperreRest] = login_code_sperre($merkmale);
@@ -805,8 +802,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
             rate_misserfolg('login_ip', null);
             rate_global_misserfolg();
             system_melden('login', 'Anmeldung ohne Server-Anteil — ein Anmeldehash '
-                        . 'nennt einen Anteil, den config.php nicht trägt (Runbook: '
-                        . '„Der Server-Anteil fehlt")');
+                        . 'nennt einen Anteil, den config.php nicht trägt (Betreiberhandbuch: '
+                        . '„Was tun, wenn die Anmeldung Server-Anteil fehlt sagt")');
             $error = 'Die Anmeldung ist gerade nicht möglich: Dieser Installation fehlt '
                    . 'der Server-Anteil, mit dem die Anmeldedaten geschützt sind. Die '
                    . 'BetreiberIn ist informiert. Mit „Passwort vergessen?" und dem '
@@ -822,7 +819,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_ok()) {
              * `login` zaehlt NUR das Konto. Zaehlte der Topf BEIDE Merkmale,
              * sperrten zehn Fehlversuche an zehn verschiedenen Konten den
              * ganzen Anschluss, lange bevor `login_ip` mit seinen 50 je griffe.
-             * 10 je Konto, 50 je Adresse steht in Technik.md 10.2. */
+             * 10 je Konto, 50 je Adresse steht in Technik.md 12.6. */
             rate_misserfolg('login', null, rate_nur_konto($email));
             rate_misserfolg('login_ip', null);
             rate_global_misserfolg();
@@ -962,7 +959,7 @@ ui_seite_start(['titel' => 'Anmelden', 'klasse' => 'anmeldung-body']);
     <p class="feld-hinweis">Angemeldet als <strong><?= e((string)$halb['email']) ?></strong> — <?=
       $rc ? 'kein Handy zur Hand?' : 'es fehlt noch der Code aus deiner App.' ?></p>
     <?php ui_meldung(null, $error, 'info', '    ', ['auftakt_fehler' => $fehlerAuftakt]); ?>
-    <?php if ($pkLogin !== null): /* SR-09: verborgen, bis passkey.js den Browser kennt */ ?>
+    <?php if ($pkLogin !== null): /* Verborgen, bis passkey.js den Browser kennt */ ?>
     <div data-passkey-bestaetigen hidden data-pk-formular="passkeyform"
          data-pk-herausforderung="<?= e($pkLogin['herausforderung']) ?>"
          data-pk-rp-id="<?= e($pkLogin['rp_id']) ?>"
@@ -1171,22 +1168,22 @@ document.getElementById('loginform').addEventListener('submit', async ev => {
   const state = document.getElementById('loginstate');
   try {
     state.textContent = 'Schlüssel wird abgeleitet…';
-    // Schluessel einer frueheren Sitzung verwerfen — sonst wuerde ein alter
+    // Schluessel einer alten Sitzung verwerfen — sonst wuerde ein alter
     // Inhaltsschluessel weiterverwendet (etwa nach Kontowechsel im selben
-    // Browser). Seit R17-25 liegt er in IndexedDB, und das Loeschen ist erst
-    // fertig, wenn die Datenbank es bestaetigt: abwarten, bevor gesendet wird.
+    // Browser). Er liegt in IndexedDB, und das Loeschen ist erst fertig,
+    // wenn die Datenbank es bestaetigt: abwarten, bevor gesendet wird.
     await EdCrypto.clearSession();
     const email = f.elements['email'].value.trim().toLowerCase();
     const pw = f.elements['password'].value;
-    /* SALZ UND ABLEITUNG STEHEN IN `EdCrypto.anmeldeTokens()` (Nr. 358) —
-     * dieselben Zeilen brauchte der Notzugang als zweite Kopie. Die Texte
-     * bleiben hier. Der Salz-Endpunkt hat seit Web 4.4.0 einen Ratenschutz;
-     * ohne die 429-Abfrage lief eine Sperre in den catch-Zweig und meldete
-     * „Dieser Browser unterstuetzt die noetige Verschluesselung nicht" — eine
-     * Auskunft, die nicht nur unbrauchbar, sondern falsch ist.
+    /* SALZ UND ABLEITUNG STEHEN IN `EdCrypto.anmeldeTokens()` — dieselben
+     * Zeilen brauchte der Notzugang als zweite Kopie. Die Texte bleiben
+     * hier. Der Salz-Endpunkt hat einen Ratenschutz; ohne die 429-Abfrage
+     * lief eine Sperre in den catch-Zweig und meldete „Dieser Browser
+     * unterstuetzt die noetige Verschluesselung nicht" — eine Auskunft, die
+     * nicht nur unbrauchbar, sondern falsch ist.
      *
-     * WAS MEHRERE RUNDENZAHLEN KOSTEN (M2-01): Der Endpunkt nennt jeder
-     * Adresse dieselbe Liste, der Browser rechnet fuer alle. Solange sie zwei
+     * WAS MEHRERE RUNDENZAHLEN KOSTEN: Der Endpunkt nennt jeder Adresse
+     * dieselbe Liste, der Browser rechnet fuer alle. Solange sie zwei
      * Eintraege hat, dauert die Anmeldung doppelt so lange — der
      * Uebergangszustand waehrend einer Anhebung. Deshalb die Zwischenmeldung:
      * Ohne sie wirkt die Seite in dieser Zeit eingefroren. */
@@ -1207,27 +1204,26 @@ document.getElementById('loginform').addEventListener('submit', async ev => {
     }
     document.getElementById('toks').value = JSON.stringify(tokens);
 
-    /* ---- IMMER ins Vormerkfach, seit S10 (E-S10-07) ---------------------
+    /* ---- IMMER ins Vormerkfach ---------------------
      *
-     * Diese Seite setzt den Datenschlüssel NICHT MEHR SELBST, und zwar auch
+     * Diese Seite setzt den Datenschlüssel NICHT SELBST, und zwar auch
      * dann nicht, wenn nur eine Rundenzahl in Frage kommt.
      *
-     * WARUM SIE ES NICHT MEHR KANN. Bis Web 19.7.0 fehlte ihr nur EINE
-     * Angabe: welche Rundenzahl für dieses Konto gilt. Bei einer einzigen Zahl
-     * gab es nichts zu entscheiden, und sie setzte den Schlüssel sofort. Seit
-     * S10 fehlt ihr eine zweite: Ob die Hülle dieses Kontos den Server-Anteil
-     * braucht, steht im PRÄFIX der Hülle — und die kennt erst die angemeldete
-     * Seite (`PAT_WRAP` aus auth_guard.php). Eine Anmeldeseite, die den
-     * Datenschlüssel setzt, ohne die Hülle gesehen zu haben, rät.
+     * WARUM SIE ES NICHT KANN. Ihr fehlen zwei Angaben: welche
+     * Rundenzahl für dieses Konto gilt, und ob die Hülle dieses Kontos den
+     * Server-Anteil braucht. Das steht im PRÄFIX der Hülle — und die kennt erst die angemeldete Seite (`PAT_WRAP`
+     * aus auth_guard.php). Eine Anmeldeseite, die den Datenschlüssel setzt,
+     * ohne die Hülle gesehen zu haben, rät.
      *
-     * WAS DAS KOSTET: Das Fach liegt jetzt nach jeder Anmeldung einen
-     * Seitenwechsel lang im sessionStorage statt gar nicht. Geräumt wird es
-     * von der ersten angemeldeten Seite (unlock.js), beim Abmelden, bei
-     * jedem Anmeldeversuch und nach sechs Minuten von selbst (F-KA-16).
+     * WAS DAS KOSTET: Das Fach liegt nach jeder Anmeldung einen
+     * Seitenwechsel lang im sessionStorage statt gar nicht. Geräumt
+     * wird es von der ersten angemeldeten Seite (unlock.js), beim
+     * Abmelden, bei jedem Anmeldeversuch und nach sechs Minuten von
+     * selbst.
      *
      * Die Ablage im Vormerkfach ist dasselbe Verfahren, das der
-     * Passwortwechsel seit Web 4.5.0 benutzt (M2-07): Der neue Stand liegt
-     * bereit, wird aber erst übernommen, wenn der Server ihn bestätigt hat. */
+     * Passwortwechsel benutzt: Der neue Stand liegt bereit, wird aber erst
+     * übernommen, wenn der Server ihn bestätigt hat. */
     EdCrypto.merkeAbleitungen(haelften, tokens);
     f.elements['password'].value = '';               // verlaesst den Browser nie
     f.dataset.ready = '1';

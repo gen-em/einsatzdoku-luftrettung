@@ -5,7 +5,7 @@ require_once __DIR__ . '/../kopplung_lib.php';
 
 /**
  * POST api/kopplung_wert.php — die Antwort der Webseite auf den
- * Vergleichswert der Kopplung (KA-06d, Mockup M-KA-01 C und E).
+ * Vergleichswert der Kopplung.
  *
  *   {"antwort": "ja", "im_buch": true|false}
  *       „Wert stimmt“. `im_buch`: Der Browser hat das Gerät ins Gerätebuch

@@ -16,7 +16,7 @@ declare(strict_types=1);
  * Eine Zählung ohne Sollmaß bestätigt ihre eigene Liste.
  *
  * WAS SIE MISST. Das Sollmaß steht in `kennzeichnung-soll.md`: je
- * verschlüsseltem Feld (`CLAUDE.md` 4, `docs/Technik.md` 4.14) die Stelle im
+ * verschlüsseltem Feld (`CLAUDE.md` 4, `docs/Technik.md` 5.5) die Stelle im
  * Formular (`einsatz_form.php`) und in der Leseansicht (`einsatz.php`), an
  * der das Schloss stehen muss, in fünf Formen:
  *
@@ -153,8 +153,8 @@ function kz_pruefen(string $form, string $lese, string $ui, array $katalog, stri
                                  preg_match("~'titel'\s*=>\s*'" . preg_quote($wert, '~') . "'~", $a)
                                  && preg_match("~'geschuetzt'\s*=>\s*true~", $a)),
                 'dt'      => (bool)preg_match('~\bzeile\([^;]*?\bdtGeschuetzt\(\s*\'' . preg_quote($wert, '~') . '\'\s*\)~s', $text),
-                /* Seit S11-05b (Anlass: Nr. 43): das Ortsfeld eines Katalogfelds
-                 * im Blob — das Formular zeichnet es mit Variablen
+                /* Anlass: Nr. 43: das Ortsfeld eines Katalogfelds im
+                 * Blob — das Formular zeichnet es mit Variablen
                  * (`'geschuetzt' => $pat`), nicht mit einem Literal. */
                 'katalogort' => ($katalog[$wert]['store'] ?? null) === 'pat'
                              && ($katalog[$wert]['type'] ?? '') === 'loc'

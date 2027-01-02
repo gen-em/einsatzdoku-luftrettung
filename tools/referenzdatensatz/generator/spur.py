@@ -244,7 +244,7 @@ def halt(punkt, t0: int, t1: int, takt: int, saat: str) -> list[tuple]:
 def luecke(punkte: list[tuple], art: str, t_ab: int, t_bis: int) -> tuple[list[tuple], list[int]]:
     """Eine Luecke in eine fertige (ausgeduennte) Spur legen — ohne Zufall.
 
-    Zwei Arten, und sie messen verschiedene Stellen (Konzept RD, E-RD-14):
+    Zwei Arten, und sie messen verschiedene Stellen:
 
       `zeit`     Das Geraet hat pausiert: Im Zeitraum entsteht kein Punkt, die
                  Nummern laufen danach lueckenlos weiter. Die Punkte fallen

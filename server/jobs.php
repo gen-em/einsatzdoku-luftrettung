@@ -44,8 +44,8 @@ declare(strict_types=1);
  * dafür einen Parameter `aktion` — NUR im Rumpf einer POST-Anfrage und NUR
  * mit dem Kettentoken:
  *
- *   (ohne)        wie bisher — alle fälligen Jobs, ein Häppchen
- *   komplett      NUR das Komplett-Backup, und zwar mit Auftrag: Steht keiner
+ *   (ohne) alle fälligen Jobs, ein Häppchen komplett NUR das Komplett-Backup,
+ *   und zwar mit Auftrag: Steht keiner
  *                 an, legt dieser Aufruf einen an. Ohne das täte der Aufruf
  *                 bei Plan „Nur von Hand" nichts und meldete sofort `fertig`
  *                 — das Tor stünde offen, ohne dass ein Backup entstanden
@@ -206,20 +206,20 @@ if ($aktionInAdresse !== null && $aktionInAdresse !== '') {
 
 $aktion = post_text('aktion');
 
-/* WELCHES TOKEN, HAENGT AN DER AKTION. Mit Aktion zaehlt nur das Kettentoken
- * aus dem Rumpf — ein Token in der Adresse neben einer Aktion im Rumpf
- * waere genau das Protokollleck, gegen das die Trennung steht. Ohne Aktion
- * das Job-Token, per GET oder POST wie bisher. */
+/* WELCHES TOKEN, HAENGT AN DER AKTION. Mit Aktion zaehlt nur das
+ * Kettentoken aus dem Rumpf — ein Token in der Adresse neben einer Aktion
+ * im Rumpf waere genau das Protokollleck, gegen das die Trennung steht.
+ * Ohne Aktion das Job-Token, per GET oder POST. */
 $token = $aktion !== ''
     ? post_text('token')
     : get_text('token', post_text('token'));
 
 $passt = false;
 try {
-    /* Seit Web 24.12.0 liegen die Tokens gehasht (KA-03); verglichen wird in
-     * fester Zeit (`token_passt()`, `hash_equals`). Mit Aktion das
-     * Kettentoken, ohne Aktion das Job-Token. Keines wird hier angelegt:
-     * Ohne Eintrag ist der Weg aus. */
+    /* Die Tokens liegen gehasht; verglichen wird in fester Zeit
+     * (`token_passt()`, `hash_equals`). Mit Aktion das Kettentoken,
+     * ohne Aktion das Job-Token. Keines wird hier angelegt: Ohne
+     * Eintrag ist der Weg aus. */
     $passt = $aktion !== '' ? kette_token_pruefen($token) : jobs_token_pruefen($token);
 } catch (Throwable $ex) {
     rate_gleiche_dauer($t0);
@@ -413,7 +413,7 @@ if ($aktion !== '') {
                               . 'wartung_an, wartung_aus, zustand.'], 400);
 }
 
-/* ---- 2c. Ohne Aktion: wie bisher alle fälligen Jobs ---------------------- */
+/* ---- 2c. Ohne Aktion: alle fälligen Jobs ---------------------- */
 
 $bericht = jobs_lauf('token');
 kette_antwort(['ok' => true, 'jobs' => $bericht]);

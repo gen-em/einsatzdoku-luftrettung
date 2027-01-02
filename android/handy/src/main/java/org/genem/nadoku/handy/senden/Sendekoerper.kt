@@ -18,30 +18,26 @@ import org.json.JSONObject
  * Einsatzhülle (`ort_huelle`) statt in `phases[]` ([Geraetehuelle]). Klartext
  * weist der Server mit `400 klartext` ab.
  *
- * NUR FASSUNG 2 (seit Android 0.27.0, KA-21). Seit Web 26.0.0 nimmt der
- * Server eine Gerätehülle der Fassung 1 nicht mehr an (E-KA-60); [Fassung2]
- * ist deshalb Pflicht, und ein Körper ohne Absender lässt sich gar nicht
- * mehr bauen. Bis 0.26.0 hieß `fassung2 = null` „Fassung 1 wie bisher"; bis
- * 0.27.0 standen die Funktionen der Fassung 1 noch als Referenz in
- * [Geraetehuelle], seit 0.27.1 gibt es sie nicht mehr (KA-27).
+ * NUR FASSUNG 2. Der Server nimmt eine Gerätehülle der Fassung 1 nicht
+ * an; [Fassung2] ist deshalb Pflicht, und ein Körper ohne Absender lässt
+ * sich gar nicht bauen.
  *
- * DER ZÄHLER DER EINSATZHÜLLE KOMMT AUS DEM PAKET (E-KA-69, seit KA-06f):
- * `paket.zaehler`, vergeben, als sich der Inhalt zuletzt änderte, und mit
- * ihm gespeichert ([Huellenzaehler],
- * [org.genem.nadoku.handy.puffer.Puffer]). Dieser Baustein vergibt nichts
- * und zählt nichts — zwei Anfragen aus demselben Paket und denselben Phasen
- * tragen dasselbe `z` und innen dieselben Bytes; nur EPK, IV, CT und TAG
- * unterscheiden sie. Bis KA-06f (E-KA-64) bekam er eine Zählfunktion und
- * rief sie JE ANFRAGE: Jeder Sendeversuch hob den Zähler, und ein alter,
- * unveränderter Stand gewann nach einer Übergabe gegen den Abschluss des
- * anderen Geräts.
+ * DER ZÄHLER DER EINSATZHÜLLE KOMMT AUS DEM PAKET: `paket.zaehler`,
+ * vergeben, als sich der Inhalt zuletzt änderte, und mit ihm gespeichert
+ * ([Huellenzaehler], [org.genem.nadoku.handy.puffer.Puffer]). Dieser
+ * Baustein vergibt nichts und zählt nichts — zwei Anfragen aus demselben
+ * Paket und denselben Phasen tragen dasselbe `z` und innen dieselben
+ * Bytes; nur EPK, IV, CT und TAG unterscheiden sie. Zählte er JE
+ * ANFRAGE, höbe jeder Sendeversuch den Zähler, und ein alter,
+ * unveränderter Stand gewönne nach einer Übergabe gegen den Abschluss
+ * des anderen Geräts.
  *
  * WAS DAS VORAUSSETZT: Paket und Phasen stammen aus EINEM Augenblick
  * (`Puffer.einsatzstand()`), sonst stünde eine neuere Phasenliste unter
- * einem älteren Zähler. Und: Der Zähler ordnet nach der Uhr des Geräts, das
- * geändert hat — eine vorauslaufende oder nachgehende Uhr und der
- * Gleichstand zweier Geräte (F-KA-112) sind seine Grenzen; sie stehen
- * ausgeführt am [Huellenzaehler].
+ * einem älteren Zähler. Und: Der Zähler ordnet nach der Uhr des Geräts,
+ * das geändert hat — eine vorauslaufende oder nachgehende Uhr und der
+ * Gleichstand zweier Geräte sind seine Grenzen; sie stehen ausgeführt
+ * am [Huellenzaehler].
  */
 object Sendekoerper {
 
@@ -53,8 +49,8 @@ object Sendekoerper {
      * @param paket für einen Einsatz in Fassung 2 MIT Zähler
      *   (`paket.zaehler`); fehlt er, entsteht keine Hülle (die Funktion
      *   wirft) — ein erfundener Zähler wäre schlimmer als keine Anfrage
-     * @param fassung2 der Absender (seit KA-06c); Pflicht seit 0.27.0 —
-     *   ohne ihn sendet der [Sender] nichts
+     * @param fassung2 der Absender; Pflicht seit 0.27.0 — ohne ihn
+     *   sendet der [Sender] nichts
      * @param letztesStueck trägt dieses Stück alle noch offenen Punkte? Nur
      *   dann bekommt es bei einem abgeschlossenen Paket den Merker SCHLUSS
      */
@@ -93,9 +89,9 @@ object Sendekoerper {
              * Phasenliste: Der Server ersetzt beide nach derselben Regel
              * (Vertrag 3.1), und eine Hülle, die zu einer anderen Liste
              * gehört, zeigte im Browser die falschen Orte. */
-            /* DAS `z` DES PAKETS, NICHT DER ANFRAGE (E-KA-69): Die Hülle wird
-             * bei jeder Anfrage neu verschlossen, der Zähler bleibt, solange
-             * der Inhalt bleibt. SCHLUSS trägt sie, sobald das Paket
+            /* DAS `z` DES PAKETS, NICHT DER ANFRAGE: Die Hülle wird bei
+             * jeder Anfrage neu verschlossen, der Zähler bleibt, solange der
+             * Inhalt bleibt. SCHLUSS trägt sie, sobald das Paket
              * abgeschlossen ist. */
             val z = checkNotNull(paket.zaehler) {
                 "Einsatz ${paket.clientRef} ohne Zähler — Puffer.einsatzstand() vergibt ihn"
@@ -164,11 +160,10 @@ object Sendekoerper {
 }
 
 /**
- * Was Fassung 2 zum Verschließen braucht (seit KA-06c): den Absender — den
- * Griff auf den Geräteschlüssel, nicht den Schlüssel (seit KA-06f). Die Uhr
- * nur für das leere Schlussstück eines Pakets ohne Endzeit. Den Zähler der
- * Einsatzhülle trägt seit KA-06f das Paket (E-KA-69), nicht mehr diese
- * Klasse.
+ * Was Fassung 2 zum Verschließen braucht: den Absender — den Griff
+ * auf den Geräteschlüssel, nicht den Schlüssel. Die Uhr nur für das
+ * leere Schlussstück eines Pakets ohne Endzeit. Den Zähler der
+ * Einsatzhülle trägt das Paket, nicht diese Klasse.
  */
 class Fassung2(
     val absender: Absender,

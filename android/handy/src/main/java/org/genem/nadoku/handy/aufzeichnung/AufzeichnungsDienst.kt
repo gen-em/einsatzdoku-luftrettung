@@ -282,11 +282,10 @@ class AufzeichnungsDienst : LifecycleService() {
     /**
      * Einen Rückruf unter einem **Token** einplanen.
      *
-     * WARUM NICHT `postDelayed(r, token, ms)`: Die gibt es erst ab API 28,
-     * `minSdk` war bis KA-06f 26 (Lint `NewApi`, gefunden im Baulauf; seither 31,
-     * Rückbau: Backlog Nr. 565). `postAtTime` mit
-     * Token gibt es seit API 1 und tut dasselbe — sie nimmt nur einen
-     * absoluten Zeitpunkt statt einer Spanne, und der Bezug dafür ist
+     * WARUM NICHT `postDelayed(r, token, ms)`: `minSdk` ist 31, der Umweg
+     * über die API 28 ließe sich zurückbauen. `postAtTime` mit Token gibt
+     * es seit API 1 und tut dasselbe — sie nimmt nur einen absoluten
+     * Zeitpunkt statt einer Spanne, und der Bezug dafür ist
      * `uptimeMillis()`, dieselbe Uhr, an der der Handler ohnehin hängt.
      */
     private fun spaeter(token: Any, inMs: Long, was: Runnable) {
@@ -325,7 +324,7 @@ class AufzeichnungsDienst : LifecycleService() {
     }
 
     private fun starteImVordergrund() {
-        // Seit minSdk 31 (KA-06f) gibt es den Typ auf jedem Handy der App.
+        // Seit minSdk 31 gibt es den Typ auf jedem Handy der App.
         ServiceCompat.startForeground(this, MELDUNG_ID, meldung(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
     }
 
@@ -604,11 +603,12 @@ class AufzeichnungsDienst : LifecycleService() {
     }
 
     /**
-     * „Dienst beenden" in einer Warnmeldung — **nur entsperrt** (seit
-     * Android 0.23.0, KA-04, F-KA-31). Bis dahin ließ sich der Dienst vom
-     * Sperrbildschirm aus beenden, von jedem, der das Handy in der Hand hat.
+     * „Dienst beenden" in einer Warnmeldung — **nur entsperrt**. Ohne
+     * diese Bestätigung ließe sich der Dienst vom Sperrbildschirm aus
+     * beenden, von jedem, der das Handy in der Hand hat.
      * `setAuthenticationRequired` wirkt ab API 31; darunter tut die
-     * Kompatibilitätsschicht nichts, und es bleibt beim alten Verhalten.
+     * Kompatibilitätsschicht nichts, und es bleibt beim alten
+     * Verhalten.
      */
     private fun dienstEndeAktion(anfrage: Int): NotificationCompat.Action =
         NotificationCompat.Action.Builder(
@@ -823,7 +823,7 @@ class AufzeichnungsDienst : LifecycleService() {
     // ---- Benachrichtigung --------------------------------------------------
 
     /**
-     * Kanäle gibt es ab Android 8.0 — und das war bis KA-06f unser minSdk (seither 31).
+     * Kanäle gibt es ab Android 8.0, `minSdk` ist 31.
      *
      * ZWEI KANÄLE, UND DAS IST DER PUNKT. Android überlässt die
      * Einstellungen eines Kanals nach dem Anlegen der NutzerIn; „Aufzeichnung"
@@ -1043,7 +1043,7 @@ class AufzeichnungsDienst : LifecycleService() {
          * dem anderen den Rückruf weg, und zwar ohne Fehlermeldung.
          *
          * Eingeplant wird über [spaeter] und nicht über `postDelayed` mit
-         * Token — die gibt es erst ab API 28, und `minSdk` war bis KA-06f 26.
+         * Token — der absolute Zeitpunkt hat denselben Bezug wie der Handler.
          */
         private val TOKEN_TAKT = Any()
         private val TOKEN_WAECHTER = Any()

@@ -27,7 +27,7 @@
 // angefangene Kopplung.
 // Deshalb merkt onKeyPressed jede gedrueckte Taste, auch die, die es dem
 // System ueberlaesst (_fremdKey). Am Geraet gemeldet am 03.09.2026; im
-// Simulator NICHT nachstellbar (Geraete-Eingabe.md 6: Tastensperren bildet er
+// Simulator NICHT nachstellbar (tools/uhr-pruefstand/geraete.md 6: Tastensperren bildet er
 // nicht ab), der Beleg ist die Uhr.
 //
 // Warum SELECT_LONG auf der Venu doppelt liegt: Das Handbuch der Venu 3 nennt
@@ -36,7 +36,7 @@
 // langen Action-Druck ab, bleibt die App ueber den langen Zurueck-Druck
 // bedienbar. Beide Wege sind gegeneinander entprellt.
 //
-// Gemessene Grundlage aller Zuordnungen: docs/Geraete-Eingabe.md
+// Gemessene Grundlage aller Zuordnungen: tools/uhr-pruefstand/geraete.md
 using Toybox.WatchUi;
 using Toybox.System;
 using Toybox.Timer;
@@ -63,7 +63,7 @@ module Input {
      * WOHER EIN BEHAVIOR KOMMT, SAGT CONNECT IQ NICHT. `onNextPage` entsteht
      * aus DOWN und aus dem Wischen, `onSelect` aus START und aus dem Tippen,
      * und das Roh-Ereignis einer belegten Geste wird gar nicht zugestellt
-     * (Geraete-Eingabe.md 4.2) -- abfangen laesst es sich also nicht. Was
+     * (tools/uhr-pruefstand/geraete.md 4.2) -- abfangen laesst es sich also nicht. Was
      * sich sehen laesst, ist die Taste: Jeder Delegate der App meldet jedes
      * Druecken und Loslassen hierher (`tasteGesehen`). Ein Behavior, vor dem
      * keine Taste unten war und keine in den letzten TASTE_FENSTER_MS
@@ -106,7 +106,7 @@ module Input {
 //
 // Lang-Druecke erkennt die App selbst: onKeyPressed startet einen Timer ueber
 // Const.LONG_PRESS_MS, der noch waehrend des Haltens feuert. Das ist auf allen
-// drei Geraeten gemessen und funktioniert (docs/Geraete-Eingabe.md).
+// drei Geraeten gemessen und funktioniert (tools/uhr-pruefstand/geraete.md).
 //
 // onKeyPressed gibt fuer verarbeitete Tasten TRUE zurueck und schluckt das
 // Ereignis damit. Wichtig auf Touchgeraeten: Sonst erzeugte das System
@@ -174,18 +174,17 @@ class ActionDelegate extends WatchUi.BehaviorDelegate {
     function actMarkB() as Lang.Boolean       { return true; }
     /* Kurzer UP/DOWN-Druck, den diese Seite selbst verfolgt (nur die
      * Reanimationsseite). Vorgabe: blaettern wie das Behavior. Die
-     * Reanimationsseite bucht damit waehrend einer Rea (seit Uhr 4.5.0,
-     * E-KG-05) -- getrennt vom Behavior, das bei derselben Taste auch kommt
-     * und dort nur blaettern darf. */
+     * Reanimationsseite bucht damit waehrend einer Rea -- getrennt vom
+     * Behavior, das bei derselben Taste auch kommt und dort nur
+     * blaettern darf. */
     /* Ist START in diesem Augenblick gedrueckt -- ruft also die Halte-Uhr
-     * gerade actSelectLong? Eine Seite, die dort ein Menue schiebt, sagt es
-     * dem Menue (TastenDelegate.startGehalten): Das Loslassen von START
-     * geht an das Menue und waehlte sonst den Eintrag unter dem Cursor
-     * (im Simulator gemessen: Amiodaron gebucht, F-KG-08). Seit Uhr 4.6.0
-     * oeffnet das Menue deshalb waehrend des Haltens und schluckt das eine
-     * Loslassen selbst; bis dahin wartete die Seite auf das Loslassen
-     * (4.5.0 bis 4.5.2), und das Menue kam spuerbar zu spaet (F-KG-18).
-     * Der lange Zurueck-Druck der Venu (onMenu) haelt START nicht: false. */
+     * gerade actSelectLong? Eine Seite, die dort ein Menue schiebt, sagt
+     * es dem Menue (TastenDelegate.startGehalten): Das Loslassen von START
+     * geht an das Menue und waehlte sonst den Eintrag unter dem Cursor (im
+     * Simulator gemessen: Amiodaron gebucht). Das Menue oeffnet deshalb
+     * waehrend des Haltens und schluckt das eine Loslassen selbst; wartete
+     * die Seite auf das Loslassen, kaeme das Menue spuerbar zu spaet. Der
+     * lange Zurueck-Druck der Venu (onMenu) haelt START nicht: false. */
     function startUnten() as Lang.Boolean { return _heldKey == WatchUi.KEY_ENTER; }
 
     function actUpKurz() as Lang.Boolean      { return actPagePrev(); }
@@ -194,11 +193,11 @@ class ActionDelegate extends WatchUi.BehaviorDelegate {
     /* DIE HALTE-UHR ABBRECHEN -- vor jedem Seitenwechsel aus dieser Seite.
      *
      * Wechselt die Seite, waehrend eine Taste unten ist, bekommt die NEUE
-     * Seite das Loslassen; diese hier erfaehrt nie davon, und ihre Halte-Uhr
-     * laeuft ab, als sei es ein langer Druck. Auf der Reanimationsseite
-     * buchte so jeder kurze UP/DOWN-Druck etwa 1 s nach dem Wechsel
-     * Adrenalin bzw. Rhythmuskontrolle (Fenix 6 Pro, 10.11.2026, F-KG-01;
-     * im Simulator nicht nachstellbar, Geraete-Eingabe.md 6). */
+     * Seite das Loslassen; diese hier erfaehrt nie davon, und ihre
+     * Halte-Uhr laeuft ab, als sei es ein langer Druck. Auf der
+     * Reanimationsseite buchte so jeder kurze UP/DOWN-Druck etwa 1 s nach
+     * dem Wechsel Adrenalin bzw. Rhythmuskontrolle (Fenix 6 Pro; im
+     * Simulator nicht nachstellbar, tools/uhr-pruefstand/geraete.md 6). */
     function halteAbbrechen() as Void {
         if (_timer != null) { _timer.stop(); }
         _heldKey = null;
@@ -331,12 +330,12 @@ class ActionDelegate extends WatchUi.BehaviorDelegate {
 // diesen Seiten fuer eine Beruehrung. `false` laesst die Taste beim System,
 // genau wie ohne diese Methoden.
 class TastenDelegate extends WatchUi.BehaviorDelegate {
-    /* EIN DRUCK AUF START WAEHLT -- AUCH OHNE onSelect (seit Uhr 6.0.2,
-     * Nr. 598). Auf einer Fenix 6 tat START im Schnellmenue gar nichts mehr
-     * (21.11.2026), waehrend es auf den Hauptseiten wirkte; die Reihenfolge
-     * von `onSelect` und den Tastenereignissen ist am Geraet nie gemessen
-     * (Geraete-Eingabe.md 6). Gewaehlt wird weiter ueber das `onSelect` des
-     * Systems. Zwei Rueckfallwege kommen dazu:
+    /* EIN DRUCK AUF START WAEHLT -- AUCH OHNE onSelect. Auf einer Fenix 6
+     * tat START im Schnellmenue gar nichts mehr (21.11.2026), waehrend es
+     * auf den Hauptseiten wirkte; die Reihenfolge von `onSelect` und den
+     * Tastenereignissen ist am Geraet nie gemessen (tools/uhr-pruefstand/geraete.md 6).
+     * Gewaehlt wird weiter ueber das `onSelect` des Systems. Zwei
+     * Rueckfallwege kommen dazu:
      *
      *   1. Der Merker des oeffnenden Drucks verfaellt nach START_HAENGT_MS.
      *      Kommt dessen Loslassen nie hier an, sperrte er das Menue sonst

@@ -1,15 +1,15 @@
-/* Wege aus Konzept KA, Paket KA-05 — Fremdbestandteile im Browser.
+/* Wege: Fremdbestandteile im Browser.
  * ===========================================================================
  *
  * Auf der Importseite, die SheetJS lädt und `EdHtml` benutzt:
  *
- *   - Die geladene SheetJS-Fassung ist 0.20.3 (F-KA-11). 0.18.5 hatte zwei
- *     bekannte Lücken beim Lesen fremder Dateien.
+ *   - Die geladene SheetJS-Fassung ist 0.20.3. 0.18.5 hatte zwei bekannte
+ *     Lücken beim Lesen fremder Dateien.
  *   - `EdHtml.meldung()` liest nur EIGENE Eigenschaften seiner Optionen.
- *     Gesetzt wird `knopf` und `roh` am Prototyp aller Objekte — der Weg, den
- *     eine solche Lücke öffnet —, dann eine Meldung mit leerem
- *     Optionsobjekt gebaut. Bis Web 24.12.1 stand das geerbte Markup in der
- *     Meldung. Die Lücke selbst stellt der Weg nicht nach, nur das Gadget.
+ *     Gesetzt wird `knopf` und `roh` am Prototyp aller Objekte — der Weg,
+ *     den eine solche Lücke öffnet —, dann eine Meldung mit leerem
+ *     Optionsobjekt gebaut. Die Lücke selbst stellt der Weg nicht nach, nur
+ *     das Gadget.
  */
 export const wege = [
   {

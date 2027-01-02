@@ -45,6 +45,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { downloadMitFortschritt } from './download_lib.mjs';
 import { motorWahl, starten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -57,7 +58,7 @@ const quelle  = process.argv[3] || 'umlauf-edbak@example.invalid';
 const ziel    = process.argv[4] || 'umlauf-misch@example.invalid';
 const kontoPw = process.env.UMLAUF_PASSWORT || 'umlaufpruefung2026';
 const zielPw  = process.env.ZIEL_PASSWORT || kontoPw;
-const bpw     = process.env.BACKUP_PASSWORT || 'nadokudemo0815';
+const bpw     = process.env.BACKUP_PASSWORT || DEMO_PASSWORT;
 const ordner  = process.env.AUSGABE || '/tmp/papierkorb-misch';
 
 for (const k of [quelle, ziel]) {
@@ -297,11 +298,11 @@ await seite.setInputFiles('#bfile', datei);
 await seite.fill('#ipw', bpw);
 await seite.click('#impbtn');
 await rueckfragen();
-/* Auf die MELDUNG warten, nicht auf einen Wortlaut. Begründung
-   ausführlich in kreislauf_edbak.mjs: Ein Fortschrittstext ist reiner Text,
-   ein Ergebnis ist `<div class="meldung meldung-…">`. Der frühere Ausdruck
-   kannte den Abbruch nicht und wartete dann 300 s auf einen Zustand, den es
-   längst gab. */
+/* Auf die MELDUNG warten, nicht auf einen Wortlaut. Begründung ausführlich
+   in kreislauf_edbak.mjs: Ein Fortschrittstext ist reiner Text, ein
+   Ergebnis ist `<div class="meldung meldung-…">`. Ein Ausdruck, der den
+   Abbruch nicht kennt, wartet 300 s auf einen Zustand, den es längst gibt.
+   */
 const impMeldung = seite.locator('#impstate .meldung');
 try {
   await impMeldung.first().waitFor({ state: 'attached', timeout: 900000 });

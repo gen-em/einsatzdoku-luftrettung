@@ -24,7 +24,8 @@ return [
         // traegt jede Seite den Titelvorsatz „[Staging]", eine orangefarbene
         // Kopfleiste und die Zeile „Staging — Testdaten, kein Echtbetrieb".
         // Nie abgeleitet: Weder Domain noch Zweig setzen es, nur diese Zeile.
-        // `farbe` ist eine geschlossene Liste, heute nur 'orange' (bis Web 23.8 'rot', das weiter gilt).
+        // `farbe` ist eine geschlossene Liste, heute nur 'orange' ('rot' gilt
+        // weiter und meint dasselbe).
         //
         //   'umgebung' => ['name' => 'Staging', 'farbe' => 'orange'],
     ],
@@ -66,16 +67,16 @@ return [
     ],
     // ---- Health-Endpunkt fuer das eigene Monitoring -----------------------
     //
-    // DAS TOKEN STEHT NICHT HIER: Es wird unter
-    // Betrieb -> Hintergrundjobs, Karte "Monitoring", erzeugt und liegt in
-    // der Datenbank. Eine Zeile 'betrieb' => ['health_token' => '<Wert>'] in
-    // einer bestehenden config.php wird beim ersten Abruf
-    // uebernommen und danach nicht mehr gelesen; sie kann dann entfallen.
+    // DAS TOKEN STEHT NICHT HIER: Es wird unter Betrieb ->
+    // Hintergrundjobs, Karte "Monitoring", erzeugt und liegt in der
+    // Datenbank. Eine Zeile 'betrieb' => ['health_token' => '<Wert>'] in
+    // einer bestehenden config.php wird beim ersten Abruf uebernommen und
+    // danach nicht gelesen; sie kann dann entfallen.
     // ---- Die zwei Geheimnisse des Servers -----------------------------
     // Beide 64 Hexzeichen. Der Installer wuerfelt sie; eine bestehende
     // Installation legt sie ueber Betrieb -> Servereinstellungen an, Karte
     // "Schluessel des Servers". Beide gehoeren ins Wiederanlaufpaket
-    // (docs/Technik.md, Runbook) — das Schluesselblatt druckt sie.
+    // (docs/Betreiberhandbuch.md) — das Schluesselblatt druckt sie.
     //
     // server_key versiegelt, was der Server ohne Browser lesen muss: die
     // Zugangsdaten der Backup-Ziele, die Geheimnisse des Zweitfaktors (TOTP),

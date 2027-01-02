@@ -106,11 +106,11 @@ class ClockDelegate extends ActionDelegate {
     }
 
     /* lang START: farbcodiertes Schnellmenue -- nach 1 s Halten, noch
-     * waehrend START unten ist (seit Uhr 4.6.0, F-KG-18). Das Loslassen
-     * schluckt das Menue selbst (TastenDelegate.startGehalten); von 4.5.2
-     * an wartete die Seite stattdessen auf das Loslassen (F-KG-08).
-     * halteAbbrechen: Dieser Delegate bleibt unter dem Menue am Leben und
-     * hielte sonst START fuer gedrueckt. */
+     * waehrend START unten ist. Das Loslassen schluckt das Menue selbst
+     * (TastenDelegate.startGehalten); von 4.5.2 an wartete die Seite
+     * stattdessen auf das Loslassen. halteAbbrechen: Dieser Delegate
+     * bleibt unter dem Menue am Leben und hielte sonst START fuer
+     * gedrueckt. */
     function actSelectLong() as Lang.Boolean {
         var gehalten = startUnten();
         halteAbbrechen();

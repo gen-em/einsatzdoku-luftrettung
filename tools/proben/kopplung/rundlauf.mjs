@@ -1,4 +1,4 @@
-/* Einsatzdoku — der Kopplungsrundlauf im Browser.
+/* Gen-EM NAdoku — der Kopplungsrundlauf im Browser.
  *
  * WOFUER, UND WARUM NEBEN probe.php. Die Kopplungsprobe daneben fragt den
  * Endpunkt: Antwortet `pair.php` richtig? Diese Datei fragt den WEG: Kann ein
@@ -31,6 +31,7 @@
  */
 import { mkdirSync } from 'node:fs';
 import { motorWahl, starten, istOertlich } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../../referenzdatensatz/demo-zugang.mjs';
 
 /* Denselben Neustart wie der Bilderlauf: Nodes fetch liest NODE_USE_ENV_PROXY
  * nur beim Prozessstart. Ohne Proxy geschieht hier nichts. */
@@ -51,7 +52,7 @@ const MOTOR = motorWahl(process.argv);
 const argv = process.argv.slice(2);
 const wert = (n, s) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : s; };
 const BASIS  = wert('--basis', 'https://127.0.0.1:8443');
-const DEMO   = { email: wert('--demo', 'demo@gen-em.org'), pw: wert('--demo-pw', 'nadokudemo0815') };
+const DEMO   = { email: wert('--demo', 'demo@gen-em.org'), pw: wert('--demo-pw', DEMO_PASSWORT) };
 const BILDER = wert('--bilder', '');
 const FINGER = argv.includes('--finger');
 const BREITE = Number(wert('--breite', '1280'));
@@ -61,13 +62,8 @@ const BREITE = Number(wert('--breite', '1280'));
  * Ein fest verdrahtetes `=== 44` reicht nicht: Es
  * gelten ZWEI Sollwerte: 44 px am Fingergeraet und
  * unter 1024 px, 36 px am Zeigergeraet ab 1024 px. Dieser Rundlauf oeffnet
- * seinen Browser mit 1280 px als Zeigergeraet, mass also zu Recht 36 px und
- * meldete sie als Fehler -- ROT SEIT DEM 06.09.2026, und aufgefallen ist es
- * erst am 13.09.2026, weil ein anderer Punkt dazu fuehrte, ihn zu fahren.
- *
- * Der Fehler lag im Pruefmittel, nicht in der Anwendung; belegt vom
- * Bilderlauf, der beide Sollwerte kennt und ueber 360 Aufnahmen 0 Knoepfe
- * falscher Hoehe meldet. Die Weiche ist jetzt dieselbe wie dort. */
+ * seinen Browser mit 1280 px als Zeigergeraet, misst dort also zu Recht 36 px.
+ * Die Weiche ist dieselbe wie im Bilderlauf. */
 const KNOPF_SOLL = (!FINGER && BREITE >= 1024) ? 36 : 44;
 const BROWSER = process.env.CHROMIUM_PFAD || '/opt/pw-browsers/chromium';
 
@@ -79,8 +75,8 @@ const pruefe = (ok, was, wert = '') => {
 
 /* ---- WAS NICHT ALS FEHLER ZAEHLT -----------------------------------------
  *
- * Hier stand bis zum 13.09.2026 EIN Ausdruck fuer alle drei Kanaele, geprueft
- * nur gegen den Text:
+ * EIN Ausdruck fuer alle drei Kanaele, geprueft nur gegen den Text, genuegt
+ * nicht:
  *
  *     /tile\.openstreetmap\.org|ERR_ABORTED|Failed to load resource/
  *
@@ -168,10 +164,10 @@ const SELBSTPROBE = [
     a: 'Failed to load resource: net::ERR_CONNECTION_RESET', b: 'https://beispiel.example/x.js' },
   { nr:  4, kanal: 'console', soll: 'fehler',   grund: 'eigener Server, Symbol zurueckgesetzt',
     a: 'Failed to load resource: net::ERR_CONNECTION_RESET', b: 'EIGEN/assets/images/symbole/haus.svg' },
-  { nr:  5, kanal: 'console', soll: 'fehler',   grund: 'eigener Server, HTTP 500 (Nr. 178)',
+  { nr:  5, kanal: 'console', soll: 'fehler',   grund: 'eigener Server, HTTP 500',
     a: 'Failed to load resource: the server responded with a status of 500 (Internal Server Error)',
     b: 'EIGEN/pair.php' },
-  { nr:  6, kanal: 'console', soll: 'fehler',   grund: 'eigener Server, HTTP 404 (Nr. 178)',
+  { nr:  6, kanal: 'console', soll: 'fehler',   grund: 'eigener Server, HTTP 404',
     a: 'Failed to load resource: the server responded with a status of 404 (Not Found)',
     b: 'EIGEN/assets/style.css' },
   { nr:  7, kanal: 'console', soll: 'fehler',   grund: 'Fundstelle nicht zuordenbar — wird gezaehlt',
@@ -261,8 +257,8 @@ const weiter = async () => {
                      seite.click('#koppeln .knopf-primaer')]);
   await seite.waitForLoadState('networkidle');
 };
-/* SEIT WEB 24.5 (Konzept OF, E-OF-25): die Geräte in zwei Karten nach Typ,
-   das Codefeld im Koppel-Dialog `#koppeln` (Garmin), der erst aufgeht. */
+/* Die Geräte stehen in zwei Karten nach Typ, das Codefeld im
+   Koppel-Dialog `#koppeln` (Garmin), der erst aufgeht. */
 const geraeteZahl = async () => seite.locator('#k-garmin .zeile, #k-android .zeile').count();
 const oeffnen = async () => {
   if (await seite.locator('dialog#koppeln[open]').count()) { return; }
@@ -291,7 +287,7 @@ await oeffnen();
 await seite.fill('#koppeln input[name="code"]', 'AB0K7Q');
 await weiter();
 pruefe((await seite.locator('.meldung-fehler').first().innerText()).includes('0, O, 1 und I'),
-       'Ein Code mit „0" -> eigene Meldung, kein Rateversuch (E-S5-17)');
+       'Ein Code mit „0" -> eigene Meldung, kein Rateversuch');
 await bild(seite, 'rundlauf-1b-formatfehler');
 
 await oeffnen();
@@ -307,9 +303,9 @@ const geraet = await seite.evaluate(async () => {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ aktion: 'start', geraet: { art: 'uhr', teil: '006-B4261-00' },
                                schluessel: await (async () => {
-                                 /* Seit Web 26.0.0 verlangt `start` den Geräteschlüssel (SPK und
-                                    Zusage, KA-17); ohne ihn 400 `schluessel`. Ein frisches Paar —
-                                    das Gerät sagt in diesem Lauf nie Ja. */
+                                 /* `start` verlangt den Geräteschlüssel (SPK und Zusage); ohne
+                                    ihn 400 `schluessel`. Ein frisches Paar — das Gerät sagt in
+                                    diesem Lauf nie Ja. */
                                  const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
                                  const b64 = (u) => btoa(String.fromCharCode(...u));
                                  return { spk: b64(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))),
@@ -371,7 +367,7 @@ const t0 = Date.now();
  * gar nicht. Was sich ändert, ist der Inhalt. */
 await seite.waitForSelector('.meldung-ok', { timeout: 20000 });
 await seite.waitForLoadState('networkidle');
-pruefe(true, 'Die Seite lädt von selbst nach (E-S5-53)',
+pruefe(true, 'Die Seite lädt von selbst nach',
        ((Date.now() - t0) / 1000).toFixed(1) + ' s nach dem Ja');
 pruefe((await seite.locator('.meldung-ok').innerText()).includes('jetzt mit deinem Konto verbunden'),
        'Vollzugsmeldung im Ton „ok"');

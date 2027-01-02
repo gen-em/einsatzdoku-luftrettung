@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * MIGRATIONEN — Katalog, Vorschau und Lauf.
  *
@@ -255,13 +255,13 @@ function migrationen_katalog(): array
         'id'    => '2026_07_18_manuelle_einsaetze',
         'web'   => '1.2',
         'label' => 'Manuelle Einsätze: Schutzmarker + Zusatzfelder (Einsatznummer, Notizen)',
-        /* ZWEI NAMEN, EINE SPALTE. Die Uhr-Sperre hiess
-         * frueher `manual` und heisst `uhr_gesperrt`.
-         * Diese Pruefung muss BEIDE Namen kennen, sonst legt sie auf einer
-         * bereits umbenannten Datenbank ohne Registereintrag die Spalte ein
-         * zweites Mal an -- leer, neben der vollen. Ein Fehler waere das
-         * nicht: `1060` steht in der Schluckliste weiter unten, der Lauf
-         * ginge weiter, und gelesen wuerde ab da die leere Spalte. */
+        /* ZWEI NAMEN, EINE SPALTE. Die Uhr-Sperre heisst `uhr_gesperrt`,
+         * in alten Zeilen `manual`. Diese Pruefung muss BEIDE Namen
+         * kennen, sonst legt sie auf einer bereits umbenannten Datenbank
+         * ohne Registereintrag die Spalte ein zweites Mal an -- leer,
+         * neben der vollen. Ein Fehler waere das nicht: `1060` steht in
+         * der Schluckliste weiter unten, der Lauf ginge weiter, und
+         * gelesen wuerde ab da die leere Spalte. */
         'skip'  => function (PDO $pdo): bool {
             $q = $pdo->query("SELECT COUNT(*) FROM information_schema.columns
                               WHERE table_schema = DATABASE()
@@ -513,12 +513,12 @@ function migrationen_katalog(): array
         'label' => 'Tageszuordnung: Tag = lokales Datum des Einsatz-/Segmentbeginns (Wechsel 0:00); Bestand wird neu zugeordnet',
         'run'   => function (PDO $pdo): void {
             /* MIT UMGESTELLT, OBWOHL GELAUFENE MIGRATIONEN SONST IN RUHE
-             * BLEIBEN: Hier stand `global $CFG`, und die Globale gibt es
-             * nicht. Stehen geblieben waere die Zeile nicht
-             * neutral — sie fiele auf `Europe/Berlin` zurueck, und zwar
-             * STILL. Auf einer Anlage mit anderer Zeitzone ordnete diese
-             * Migration die Tage dann falsch zu. Das waere eine
-             * Verhaltensaenderung, und die soll es nicht geben. */
+             * BLEIBEN: `global $CFG` gibt es hier nicht. Stehen
+             * geblieben waere die Zeile nicht neutral — sie fiele auf
+             * `Europe/Berlin` zurueck, und zwar STILL. Auf einer Anlage
+             * mit anderer Zeitzone ordnete diese Migration die Tage dann
+             * falsch zu. Das waere eine Verhaltensaenderung, und die
+             * soll es nicht geben. */
             $tz  = new DateTimeZone((string)konfig('app.timezone', 'Europe/Berlin'));
             $utc = new DateTimeZone('UTC');
             foreach (['missions', 'rest_segments'] as $tab) {
@@ -688,8 +688,8 @@ function migrationen_katalog(): array
             return (int)$q->fetchColumn() === 0;
         },
         'sql'   => [
-            // Seit der Umstellung auf Browser-Schluesselableitung gibt es nur
-            // noch einen Login-Weg; eine Versionskennung wird nicht gebraucht.
+            // Es gibt nur einen Login-Weg; eine Versionskennung wird nicht
+            // gebraucht.
             "ALTER TABLE users DROP COLUMN kdf_ver",
         ],
     ],
@@ -1085,10 +1085,9 @@ function migrationen_katalog(): array
          *
          * days.aircraft und days.base gehen NICHT verloren: Sie wandern unten
          * in die eingefrorenen Snapshot-Spalten vehicle_name/base_name, wenn
-         * die Stammdaten-Verknuepfung fehlt. Das ist zugleich der Ersatz fuer
-         * den Rueckfall, den api/suchindex.php bisher auf diese Altspalten
-         * hatte — Diensttage von vor der Stammdaten-Umstellung bleiben nach
-         * Standort und Rettungsmittel auffindbar.
+         * die Stammdaten-Verknuepfung fehlt. So bleiben Diensttage von vor
+         * der Stammdaten-Umstellung nach Standort und Rettungsmittel
+         * auffindbar.
          *
          * days.crew hat dagegen kein Ziel. Es ist das Freitextfeld aus der
          * Zeit VOR den Rollenspalten und enthaelt die ganze Besatzung in einer
@@ -1150,8 +1149,8 @@ function migrationen_katalog(): array
                 $pdo->exec('ALTER TABLE vehicles CHANGE registration name VARCHAR(64) NOT NULL');
             }
             if (!_hat_spalte($pdo, 'vehicles', 'kind')) {
-                // Alles Bestehende ist luftgebunden — die Anwendung konnte
-                // bisher nichts anderes abbilden.
+                // Alles Bestehende ist luftgebunden — etwas anderes gab es
+                // vor dieser Migration nicht.
                 $pdo->exec("ALTER TABLE vehicles
                             ADD COLUMN kind ENUM('air','ground') NOT NULL DEFAULT 'air' AFTER name");
                 $pdo->exec("ALTER TABLE vehicles ALTER COLUMN kind DROP DEFAULT");
@@ -1195,9 +1194,9 @@ function migrationen_katalog(): array
                 $pdo->exec('ALTER TABLE vehicles DROP COLUMN is_default');
             }
 
-            /* Schritt 2a: BEIDE Faehigkeiten fuer den Bestand.
-             * Bisher standen Winden- und Bergwachtfelder an JEDEM Hubschrauber
-             * zur Verfuegung. Ohne diesen Schritt verschwaende vorhandene
+            /* Schritt 2a: BEIDE Faehigkeiten fuer den Bestand. Vor dieser
+             * Migration stehen Winden- und Bergwachtfelder an JEDEM
+             * Hubschrauber. Ohne diesen Schritt verschwaende vorhandene
              * Dokumentation aus der Anzeige, sobald cap_gate greift. Das
              * Ausduennen auf die tatsaechlich zutreffenden Faehigkeiten ist
              * bewusste Nachpflege und betrifft dann nur neue Diensttage. */
@@ -1275,10 +1274,10 @@ function migrationen_katalog(): array
                               ON r.user_id = d.user_id AND r.day = d.day
                         ) WHERE d.ended_at IS NULL');
 
-            /* Schritt 3a: Snapshot-Spalten.
-             * COALESCE auf die Altspalten: Wo die Stammdaten-Verknuepfung fehlt, rettet sie den
-             * frueheren Freitext in den Snapshot, statt ihn beim Aufraeumen in
-             * Schritt 11 zu verlieren. */
+            /* Schritt 3a: Snapshot-Spalten. COALESCE auf die Altspalten: Wo
+             * die Stammdaten-Verknuepfung fehlt, rettet sie den alten Freitext
+             * in den Snapshot, statt ihn beim Aufraeumen in Schritt 11 zu
+             * verlieren. */
             $pdo->exec('UPDATE days d LEFT JOIN bases b ON b.id = d.base_id
                         SET d.base_name = COALESCE(b.name, d.base),
                             d.base_lat  = b.lat,
@@ -1639,7 +1638,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_08_31_spur_blobs',
         'web'   => '10.0',
-        'label' => 'Spurspeicherung: Tabelle track_blobs für SPUR1 (S2/AP1)',
+        'label' => 'Spurspeicherung: Tabelle track_blobs für SPUR1',
         'skip'  => function (PDO $pdo): bool {
             $q = $pdo->query("SELECT COUNT(*) FROM information_schema.tables
                               WHERE table_schema = DATABASE() AND table_name = 'track_blobs'");
@@ -1686,7 +1685,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_08_31_jobs',
         'web'   => '10.1',
-        'label' => 'Job-Einstieg: Tabelle jobs mit Fortsetzungszustand (S2/AP2)',
+        'label' => 'Job-Einstieg: Tabelle jobs mit Fortsetzungszustand',
         'skip'  => function (PDO $pdo): bool {
             $q = $pdo->query("SELECT COUNT(*) FROM information_schema.tables
                               WHERE table_schema = DATABASE() AND table_name = 'jobs'");
@@ -1731,7 +1730,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_01_letzter_punkt_am',
         'web'   => '10.2',
-        'label' => 'Verdichtung: Ankunftszeit des letzten Punktes je Spur (S2/AP3)',
+        'label' => 'Verdichtung: Ankunftszeit des letzten Punktes je Spur',
         'skip'  => function (PDO $pdo): bool {
             $q = $pdo->query("SELECT COUNT(*) FROM information_schema.columns
                               WHERE table_schema = DATABASE()
@@ -1777,7 +1776,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_01_sicherungsziele',
         'web'   => '12.1',
-        'label' => 'Backup-Ziele: Tabelle backup_targets für FTP, FTPS und SFTP (S2/AP7)',
+        'label' => 'Backup-Ziele: Tabelle backup_targets für FTP, FTPS und SFTP',
         'skip'  => function (PDO $pdo): bool {
             $q = $pdo->query("SELECT COUNT(*) FROM information_schema.tables
                               WHERE table_schema = DATABASE() AND table_name = 'backup_targets'");
@@ -2101,9 +2100,10 @@ function migrationen_katalog(): array
              *
              * NACHGEFUELLT WIRD NUR UEBER DEN NOCH STEHENDEN VERWEIS. Wo
              * `device_id` schon NULL ist, bleibt die Momentaufnahme NULL; es
-             * gibt keine zweite Quelle, aus der sie sich holen liesse. Deshalb
-             * laeuft diese Migration JETZT und nicht spaeter: Jedes Trennen bis
-             * dahin haette eine Zeile mehr unwiederbringlich leer gelassen.
+             * gibt keine zweite Quelle, aus der sie sich holen liesse.
+             * Deshalb laeuft diese Migration so bald wie moeglich: Jedes
+             * Trennen vor diesem Lauf haette eine Zeile mehr
+             * unwiederbringlich leer gelassen.
              *
              * NULL BLEIBT NULL, DAUERHAFT — dieselbe Begruendung wie an
              * `devices` (2026_09_02_geraetekennung, dort ausfuehrlich): Wer von
@@ -2148,11 +2148,11 @@ function migrationen_katalog(): array
             "UPDATE rest_segments r JOIN devices d ON d.id = r.device_id
                 SET r.geraet_art = d.geraet_art, r.geraet_modell = d.geraet_modell",
 
-            /* Die drei Praefixe, die bisher auf dem falschen Wert lagen.
+            /* Die drei Praefixe, die auf dem falschen Wert liegen.
              * Wortgleich mit herkunft_ableiten() (geraete_lib.php) — wer die
-             * eine Stelle aendert, sieht hier nach. `m-`/`r-` bleiben `watch`,
-             * `man-` bleibt `manual`, `imp-` bleibt `import`: Die trugen den
-             * richtigen Wert schon. */
+             * eine Stelle aendert, sieht hier nach. `m-`/`r-` bleiben
+             * `watch`, `man-` bleibt `manual`, `imp-` bleibt `import`: Die
+             * trugen den richtigen Wert schon. */
             "UPDATE missions SET origin = 'schnitt' WHERE client_ref LIKE 'cut-%'",
             "UPDATE missions SET origin = 'android' WHERE client_ref LIKE 'am-%'",
             "UPDATE missions SET origin = 'wear'    WHERE client_ref LIKE 'wm-%'",
@@ -2205,12 +2205,12 @@ function migrationen_katalog(): array
              * oder einen Fehler daraus — beides falsch, das erste still.
              * Dieselbe Falle wie bei 2026_09_04_herkunft_geraet.
              *
-             * WARUM ENUM UND NICHT VARCHAR wie bei `origin`: Dort war der
+             * WARUM ENUM UND NICHT VARCHAR wie bei `origin`: Dort ist der
              * Wertevorrat offen (jede neue Client-App ein Wert). Rollen sind
-             * das Gegenteil — sie werden bewusst und selten vergeben, und die
-             * Datenbank darf und soll ausschliessen, was der Code nicht
-             * kennt. Die vierte Rolle (Support) kostet dann eine
-             * Migration, und das ist richtig so.
+             * das Gegenteil — sie werden bewusst und selten vergeben, und
+             * die Datenbank darf und soll ausschliessen, was der Code nicht
+             * kennt. Die vierte Rolle (Support) kostet dann eine Migration,
+             * und das ist richtig so.
              *
              * KEIN `zerstoert`, KEIN `inhalt`: Es faellt nichts weg. Der
              * Rueckweg ist trotzdem keiner — waere das ENUM wieder
@@ -2224,7 +2224,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_07_rest_segments_created_at',
         'web'   => '15.6.0',
-        'label' => 'rest_segments.created_at — der serverseitige Anker des Ersetzfensters (Nr. 134)',
+        'label' => 'rest_segments.created_at — der serverseitige Anker des Ersetzfensters',
         /* ERLEDIGT IST SIE ERST, WENN ALLE DREI SCHRITTE DURCH SIND: Spalte da,
          * keine Zeile mehr NULL, Spalte NOT NULL. Nur zu fragen, ob die Spalte
          * existiert, genuegt nicht -- die existiert schon nach dem ersten
@@ -2242,12 +2242,12 @@ function migrationen_katalog(): array
             return (int)$pdo->query('SELECT COUNT(*) FROM rest_segments WHERE created_at IS NULL')->fetchColumn() === 0;
         },
         'run'   => function (PDO $pdo): void {
-            /* DER ANKER DES ERSETZFENSTERS (Nachbesserung 07.09.2026)
-             * ist der Augenblick, in dem der Server den Datensatz zum ersten
-             * Mal gesehen hat: `created_at`. missions traegt die Spalte seit
-             * jeher; rest_segments nicht -- ohne sie hinge das Fenster dort an
-             * der Uhr des Geraets, und eine falsch gestellte Uhr schloesse es
-             * im Augenblick des Anlegens.
+            /* DER ANKER DES ERSETZFENSTERS (Nachbesserung 07.09.2026) ist der
+             * Augenblick, in dem der Server den Datensatz zum ersten Mal
+             * gesehen hat: `created_at`. missions traegt die Spalte;
+             * rest_segments nicht -- ohne sie hinge das Fenster dort an der
+             * Uhr des Geraets, und eine falsch gestellte Uhr schloesse es im
+             * Augenblick des Anlegens.
              *
              * DIE VORHANDENEN ZEILEN BEKOMMEN IHR started_at, nicht "jetzt":
              * Mit dem Vorgabewert CURRENT_TIMESTAMP stuende an jedem alten
@@ -2285,7 +2285,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_07_adresssuche_konto',
         'web'   => '15.8.0',
-        'label' => 'Schalter „Adressvorschläge aus dem Internet" je Konto (E-S9-05, R79)',
+        'label' => 'Schalter „Adressvorschläge aus dem Internet" je Konto',
         'skip'  => function (PDO $pdo): bool {
             /* Gibt es die Spalte schon, ist die Migration gelaufen — oder die
              * Datenbank ist frisch aus schema.sql entstanden. Beide Faelle
@@ -2329,7 +2329,7 @@ function migrationen_katalog(): array
         'id'    => '2026_09_07_rettungsmittel_typ',
         'web'   => '16.0.0',
         'label' => 'Rettungsmittel bekommen Typ und Kurznamen, der Standort wird '
-                 . 'freiwillig; der Diensttag friert beides ein (E-S9-09)',
+                 . 'freiwillig; der Diensttag friert beides ein',
         'skip'  => function (PDO $pdo): bool {
             /* Gibt es die Spalte schon, ist die Migration gelaufen — oder die
              * Datenbank ist frisch aus schema.sql entstanden. Beide Faelle
@@ -2388,13 +2388,13 @@ function migrationen_katalog(): array
 
             /* DER STANDORT WIRD FREIWILLIG
              *
-             * Bis hier war `base_id` NOT NULL: Ohne Standort gab es kein
-             * Rettungsmittel. Fuer ein Standard-Rettungsmittel bleibt das so —
-             * die Vorschlagslisten haengen am Standort, und ohne ihn
+             * Vor dieser Migration ist `base_id` NOT NULL: Ohne Standort gab
+             * es kein Rettungsmittel. Fuer ein Standard-Rettungsmittel bleibt
+             * das so — die Vorschlagslisten haengen am Standort, und ohne ihn
              * waere die Tagesuebersicht leer. Die drei neuen Typen haben oft
              * keinen: Eine Bergwacht-Bereitschaft hat ein Einsatzgebiet, keine
-             * Wache; ein Sanitaetsdienst hat einen Veranstaltungsort, der jedes
-             * Mal woanders liegt.
+             * Wache; ein Sanitaetsdienst hat einen Veranstaltungsort, der
+             * jedes Mal woanders liegt.
              *
              * DIE PFLICHT WANDERT IN DIE PRUEFSCHICHT, NICHT AUS DER
              * ANWENDUNG. `validate_lib.php` verlangt den Standort weiterhin —
@@ -2418,10 +2418,10 @@ function migrationen_katalog(): array
 
             /* DER DIENSTTAG FRIERT AUCH DAS EIN
              *
-             * `days` haelt seit jeher eine Momentaufnahme des Rettungsmittels —
+             * `days` haelt eine Momentaufnahme des Rettungsmittels —
              * Bezeichnung, Betriebsart, Standort samt Koordinate. Der Grund ist
-             * derselbe wie bei der Geraete-Momentaufnahme: Der Verweis
-             * haelt nicht. Ein Rettungsmittel wird umbenannt, umgestellt oder
+             * derselbe wie bei der Geraete-Momentaufnahme: Der Verweis haelt
+             * nicht. Ein Rettungsmittel wird umbenannt, umgestellt oder
              * geloescht; ein Diensttag von vor drei Monaten darf davon nichts
              * merken. Typ und Kurzname sind Angaben derselben Art und gehoeren
              * deshalb in dieselbe Momentaufnahme.
@@ -2534,9 +2534,9 @@ function migrationen_katalog(): array
              * Endzustand.
              *
              * `text` faellt IMMER. Die Einladungs- und die Reset-Mail tragen
-             * einen GUELTIGEN Token im Rumpf; bisher lebte der nur in der
-             * Mail, in der Datenbank stand allein sein Hash. Er darf nicht 30
-             * Tage hier liegen und in jeder Komplettsicherung mitfahren.
+             * einen GUELTIGEN Token im Rumpf; sonst lebt der nur in der
+             * Mail, in der Datenbank steht allein sein Hash. Er darf nicht
+             * 30 Tage hier liegen und in jeder Komplettsicherung mitfahren.
              *
              * `empfaenger` und `betreff` fallen bei ZUGESTELLT. Die Anwendung
              * fuehrt kein Protokoll ueber Mailempfaenger (`smtp.php`), und
@@ -3018,7 +3018,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_16_konto_grenzen',
         'web'   => '20.21',
-        'label' => 'Mengengrenzen und Aufbewahrung je Konto (P5b/AP6, Nr. 37, 48)',
+        'label' => 'Mengengrenzen und Aufbewahrung je Konto',
         'skip'  => function (PDO $pdo): bool {
             $q = $pdo->query("SELECT COUNT(*) FROM information_schema.columns
                               WHERE table_schema = DATABASE()
@@ -3045,8 +3045,8 @@ function migrationen_katalog(): array
              *
              * Eine `0` gibt es auch hier nicht: Sie hiesse „kein Backup
              * aufheben", und die Verdraengung liesse dann beim naechsten
-             * Lauf nichts uebrig. `edbak_aufbewahrung()` behandelt 0 seit
-             * jeher als „nie gesetzt". */
+             * Lauf nichts uebrig. `edbak_aufbewahrung()` behandelt 0 als
+             * „nie gesetzt". */
             'ALTER TABLE users
                ADD COLUMN grenze_einsaetze INT UNSIGNED NULL,
                ADD COLUMN grenze_mb        INT UNSIGNED NULL,
@@ -3278,7 +3278,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_24_statistik_beginn',
         'web'   => '20.47',
-        'label' => 'Statistik: Indizes auf Beginn und Papierkorb der Einsätze (P5c/AP7, Nr. 191)',
+        'label' => 'Statistik: Indizes auf Beginn und Papierkorb der Einsätze',
         /* EINE ZAEHLUNG AB BEGINN DES EINSATZES. Die
          * Statistik der BetreiberIn zaehlt ueber alle Konten
          * nach `missions.started_at`, in fuenf Fenstern mit Unter- UND
@@ -3315,7 +3315,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_25_zentrale_stammdaten',
         'web'   => '21.0',
-        'label' => 'Stammdaten: jeder Eintrag gehört einem Konto, die Tabelle user_bases entfällt (P5c/AP8, R39, Nr. 168)',
+        'label' => 'Stammdaten: jeder Eintrag gehört einem Konto, die Tabelle user_bases entfällt',
         'zerstoert' => 'die Tabelle user_bases (Auswahl zentraler Standorte je Konto)',
         /* DER RUECKBAU ZENTRALER STAMMDATEN. Zentrale Stammdaten
          * (`user_id IS NULL`) gibt es in der Oberflaeche nicht. Stehen blieben
@@ -3385,7 +3385,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_25_ftp_entfernen',
         'web'   => '21.0',
-        'label' => 'Sicherungsziele: das Protokoll FTP fällt aus dem Schema (P5c/AP8, Nr. 46)',
+        'label' => 'Sicherungsziele: das Protokoll FTP fällt aus dem Schema',
         /* DER REST VON FTP. FTP ist
          * weder waehlbar noch wird es beschickt; das ENUM behielt den Wert,
          * und ein Ziel, das noch darauf stand, wurde uebergangen. Mit dem Wert
@@ -3415,7 +3415,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_25_tagesrettungsmittel_rollen',
         'web'   => '21.0',
-        'label' => 'Diensttage mit anderem Rettungsmittel: Rollen der Betriebsart nachtragen (P5c/AP8, Nr. 169)',
+        'label' => 'Diensttage mit anderem Rettungsmittel: Rollen der Betriebsart nachtragen',
         /* ROLLEN FUER DEN BESTAND. Ein Tag mit einem
          * Rettungsmittel NUR FUER DIESEN TAG bekommt beim
          * Zuordnen die Rollen seiner Betriebsart. Tage von vorher haben
@@ -3440,13 +3440,13 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_27_days_created_at',
         'web'   => '21.3',
-        'label' => 'days.created_at — der Anker, ob Geräte den Zeitraum eines Diensttags noch fortschreiben (Nr. 158)',
-        /* DER TAG BEKOMMT SEINEN EIGENEN ANKER.
-         * Ob Geraete den Zeitraum eines Diensttags noch fortschreiben, hing
-         * bis hierher am juengsten `created_at` seiner Einsaetze und
-         * Ruhesegmente (`ingest_tag_offen()`): eine Abfrage ueber zwei
-         * Tabellen, und ein Tag ohne Datensaetze hatte gar keinen Anker und
-         * galt als offen. Jetzt fragt sie den Tag.
+        'label' => 'days.created_at — der Anker, ob Geräte den Zeitraum eines Diensttags noch fortschreiben',
+        /* DER TAG BEKOMMT SEINEN EIGENEN ANKER. Ob Geraete den Zeitraum
+         * eines Diensttags noch fortschreiben, hing bis hierher am
+         * juengsten `created_at` seiner Einsaetze und Ruhesegmente
+         * (`ingest_tag_offen()`): eine Abfrage ueber zwei Tabellen, und ein
+         * Tag ohne Datensaetze hatte gar keinen Anker und galt als offen.
+         * Deshalb fragt sie den Tag.
          *
          * DASSELBE MUSTER WIE `2026_09_07_rest_segments_created_at`, aus
          * denselben Gruenden: drei Schritte, jeder fuer sich wiederholbar
@@ -3482,7 +3482,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_28_vertraute_geraete',
         'web'   => '21.8',
-        'label' => 'vertraute_geraete — „Gerät merken" beim Zweitfaktor (Schritt 18, SR-02); dazu der Wert des Notzugangs',
+        'label' => 'vertraute_geraete — „Gerät merken" beim Zweitfaktor; dazu der Wert des Notzugangs',
         /* GEMERKTE GERAETE. Eine Zeile je
          * gemerktem Browser: der SHA-256 des Cookies `EDGERAET`, das Konto,
          * wann gemerkt, wann zuletzt benutzt. KEIN User-Agent, KEIN
@@ -3527,7 +3527,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_09_28_passkeys',
         'web'   => '21.10',
-        'label' => 'passkeys — Passkeys als zweiter Faktor (Schritt 18, SR-09)',
+        'label' => 'passkeys — Passkeys als zweiter Faktor',
         /* PASSKEYS. Eine Zeile je
          * Authenticator: die Kennung (Base64url, ascii_bin) mit ihrem SHA-256
          * als eindeutigem Schluessel, die Adresse (`rp_id`), der oeffentliche
@@ -3595,11 +3595,11 @@ function migrationen_katalog(): array
         'id'    => '2026_10_13_ortshuellen',
         'web'   => '22.0',
         'label' => 'Spurstuecke und Einsatzhuelle als Geraetehuellen (S11-04a)',
-        /* DER SPEICHER FUER VERSCHLOSSENE ORTSDATEN. Eine
-         * neue Tabelle `track_stuecke` (Spurstuecke, SPUR2) und eine Spalte
-         * `missions.ort_huelle` (Phasenkoordinaten und Reanimation).
-         * Beide nehmen ab dieser Fassung auf, was `ingest.php` von Uhr und Handy
-         * bekommt; Klartext nimmt der Eingang nicht mehr an.
+        /* DER SPEICHER FUER VERSCHLOSSENE ORTSDATEN. Eine neue Tabelle
+         * `track_stuecke` (Spurstuecke, SPUR2) und eine Spalte
+         * `missions.ort_huelle` (Phasenkoordinaten und Reanimation). Beide
+         * nehmen ab dieser Fassung auf, was `ingest.php` von Uhr und Handy
+         * bekommt; Klartext nimmt der Eingang nicht an.
          *
          * NICHT ZERSTOEREND. `track_points`, `track_blobs`, die Koordinaten in
          * `mission_phases` und die Reanimationstabellen bleiben stehen, bis das
@@ -3633,7 +3633,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_10_15_loeschvermerk',
         'web'   => '22.2',
-        'label' => 'Sperrvermerk ohne Einsatz: ein geloeschtes Stueck (S11-05c, Nr. 161)',
+        'label' => 'Sperrvermerk ohne Einsatz: ein geloeschtes Stueck',
         /* EIN ZEITRAUM, DER GELOESCHT IST, BLEIBT GESPERRT. Es laesst
          * sich aus einem Ruhesegment ein Stueck loeschen: Der
          * Browser verschliesst die uebrigen Punkte neu, der Server ersetzt die
@@ -3718,7 +3718,7 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_11_07_darstellung',
         'web'   => '23.10',
-        'label' => 'Darstellung je Konto: System, hell oder dunkel (Schritt 26, MA-07)',
+        'label' => 'Darstellung je Konto: System, hell oder dunkel',
         /* DIE WAHL GEHOERT ZUM KONTO wie `logo_wahl`: Sie wird bei der
          * Anmeldung gelesen, gilt auf jedem Geraet und geht mit dem Konto.
          * Ein Schluessel in `app_state` je Konto haette keine dieser drei
@@ -3740,11 +3740,12 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_11_11_standbuch',
         'web'   => '24.15',
-        'label' => 'Standbuch: Abschrift des Zaehlerstands je Konto (Schritt 28, KA-06b-2)',
-        /* DER ZAEHLERSTAND GEGEN DAS ZURUECKLEGEN liegt im Browser; damit
-         * ein zweiter Browser dasselbe weiss, liegt eine verschlossene
-         * Abschrift hier (E-KA-43). 16 Blaetter und ein Geraetebuch je
-         * Konto; der Server haelt nur die Versionsregel.
+        'label' => 'Standbuch: Abschrift des Zaehlerstands je Konto',
+        /* DER ZAEHLERSTAND GEGEN DAS ZURUECKLEGEN liegt im Browser;
+         * damit ein zweiter Browser dasselbe weiss, liegt eine
+         * verschlossene Abschrift hier. 16 Blaetter und ein
+         * Geraetebuch je Konto; der Server haelt nur die
+         * Versionsregel.
          *
          * NICHT ZERSTOEREND: Es kommt eine Tabelle dazu. Bis sie steht,
          * antwortet `api/standbuch.php` mit 409 `migration`, und die Weiche
@@ -3767,11 +3768,11 @@ function migrationen_katalog(): array
     [
         'id'    => '2026_11_13_kopplung_herkunft',
         'web'   => '24.18',
-        'label' => 'Kopplung mit Vergleichswert: Geraeteschluessel und Zusage (Schritt 28, KA-06d)',
+        'label' => 'Kopplung mit Vergleichswert: Geraeteschluessel und Zusage',
         /* DIE HERKUNFT DER GERAETEDATEN beginnt bei der Kopplung: Das
          * Geraet schickt seinen oeffentlichen Schluessel (SPK) und eine
-         * Zusage, der Browser eine Zufallszahl, das Geraet legt seine offen,
-         * und beide zeigen denselben Vergleichswert (E-KA-44, -61).
+         * Zusage, der Browser eine Zufallszahl, das Geraet legt seine
+         * offen, und beide zeigen denselben Vergleichswert.
          * `pair_sessions` traegt den Ablauf, `devices` das Ergebnis:
          * `spk` und `herkunft` (im Geraetebuch des Browsers eingetragen —
          * nur dann sendet das Geraet Fassung 2).
@@ -3938,12 +3939,11 @@ function migrationen_register(PDO $pdo): void
 /**
  * Vorschau ODER Lauf — je nach $ausfuehren.
  *
- * Der zweistufige Ablauf ist der Kern dieser Seite und war frueher ihr
- * groesster Fehler: Der AUFRUF war bereits die Ausfuehrung. Wer sie
- * versehentlich oeffnete, aus dem Verlauf oder weil ein Vorschau-Abruf des
- * Browsers ihr folgte, hatte die Migrationen laufen lassen — darunter solche,
- * die Spalten LOESCHEN. Eine unwiderrufliche Handlung auf einen GET hin ist
- * immer falsch.
+ * Der zweistufige Ablauf ist der Kern dieser Seite : Der AUFRUF war bereits
+ * die Ausfuehrung. Wer sie versehentlich oeffnete, aus dem Verlauf oder
+ * weil ein Vorschau-Abruf des Browsers ihr folgte, hatte die Migrationen
+ * laufen lassen — darunter solche, die Spalten LOESCHEN. Eine
+ * unwiderrufliche Handlung auf einen GET hin ist immer falsch.
  *
  *   $ausfuehren = false   zeigt an, WAS anstuende. Aendert nichts.
  *   $ausfuehren = true    fuehrt aus. Der Aufrufer hat vorher das

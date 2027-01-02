@@ -29,15 +29,16 @@ declare(strict_types=1);
  *   Spurnummer taten das einmal. Beide muessen die eine Zeile
  *   beziehungsweise den einen Punkt kosten, nicht den Lauf.
  *
- *   TEIL 3 — KEIN WEG MEHR ZUM HALB SICHTBAREN EINSATZ. Aktiv an
- *   einem GELOESCHTEN Diensttag ist derselbe Zustand, den Teil 1 beim
- *   Einspielen ablehnt — und die Anwendung selbst konnte ihn herstellen: ueber
- *   das Zurueckholen im Papierkorb, ueber eine Uhr-Kennung in `day_refs` und
+ *   TEIL 3 — KEIN WEG ZUM HALB SICHTBAREN EINSATZ. Aktiv an einem
+ *   GELOESCHTEN Diensttag ist derselbe Zustand, den Teil 1 beim Einspielen
+ *   ablehnt — und die Anwendung selbst konnte ihn herstellen: ueber das
+ *   Zurueckholen im Papierkorb, ueber eine Uhr-Kennung in `day_refs` und
  *   ueber das endgueltige Loeschen, das ein Waisenkind zuruecklies.
  *
- *   TEIL 4 — SCHRITT 1 DER WIEDERERKENNUNG RAET NICHT MEHR. Der
- *   erste gefundene Einsatz bestimmte den Zieltag fuer den ganzen Datei-Tag.
- *   Jetzt zaehlen alle Kennungen; nur ein eindeutiges Ergebnis gilt.
+ *   TEIL 4 — SCHRITT 1 DER WIEDERERKENNUNG RAET NICHT. Der erste
+ *   gefundene Einsatz bestimmte den Zieltag fuer den ganzen
+ *   Datei-Tag. Deshalb zaehlen alle Kennungen; nur ein
+ *   eindeutiges Ergebnis gilt.
  *
  * Geprueft wird `edbak_restore()` unmittelbar — derselbe Weg, den
  * `api/backup_restore.php` und der Demo-Reset nehmen. NICHT geprueft ist der
@@ -109,13 +110,13 @@ $sag = function (string $was, bool $ok, string $ist) use (&$fehler, &$gesamt) {
     if (!$ok) { $fehler++; }
     printf("  [%s] %-62s %s\n", $ok ? 'ok ' : 'FEHL', $was, $ist);
 };
-/* DIE PROBEKONTEN GEHEN UEBER `konto_loeschen()`. Bis
- * dahin stand hier `DELETE FROM users`: Einsaetze und Tage gehen per Kaskade
- * mit, der Sperrvermerk aus Teil 5 (`deleted_refs`, Kennung „w-a") nicht —
- * die Tabelle hat keinen Fremdschluessel. Je Lauf blieb einer fuer ein Geraet
- * zurueck, das es nicht mehr gibt; gezaehlt am 27.09.2026: 6 von 6 Vermerken
- * der Anlage, einer je Pruefstandslauf. `konto_loeschen()` ist der Weg der
- * Verwaltung und raeumt Spur und Sperrliste mit ab. */
+/* DIE PROBEKONTEN GEHEN UEBER `konto_loeschen()`. `DELETE FROM users` allein
+ * genuegt nicht: Einsaetze und Tage gehen per Kaskade mit, der Sperrvermerk
+ * aus Teil 5 (`deleted_refs`, Kennung „w-a") nicht — die Tabelle hat keinen
+ * Fremdschluessel. Je Lauf bliebe einer fuer ein Geraet zurueck, das es
+ * nicht mehr gibt; gezaehlt am 27.09.2026: 6 von 6 Vermerken der Anlage,
+ * einer je Pruefstandslauf. `konto_loeschen()` ist der Weg der Verwaltung
+ * und raeumt Spur und Sperrliste mit ab. */
 /* Ein Patientenblock der Fassung 2 in der Form, die `pruef_pat_blob()`
  * verlangt: Groessenklasse 512, Inhalt beliebig — die Probe oeffnet ihn nie. */
 define('PROBE_PAT_BLOB', 'edk2:' . base64_encode(str_repeat("\0", 512 + 28)));
@@ -138,11 +139,10 @@ $konto = function (string $mail) use ($pdo, $kontoWeg): int {
     return $id;
 };
 /* DER EINE WEG. Diese Probe misst die Einspiellogik — Papierkorb,
- * Wiedererkennung, Pruefschicht — an Dateien ohne Ortsdaten. Sie wurden fuer
- * Nutzlast 7 bis 12 geschrieben; `edbak_restore()` nimmt seit Web 23 nur
- * Nutzlast 13, und seit KA-07 (Web 27) gibt es den Server-Weg nicht mehr,
- * der aeltere annahm. Die Huelle hebt die Nummer an — am Aufbau dieser
- * Dateien aendert Nutzlast 13 nichts, solange sie keinen Klartext tragen. */
+ * Wiedererkennung, Pruefschicht — an Dateien ohne Ortsdaten.
+ * `edbak_restore()` nimmt nur Nutzlast 13. Die Huelle hebt die Nummer an —
+ * am Aufbau dieser Dateien aendert Nutzlast 13 nichts, solange sie keinen
+ * Klartext tragen. */
 $restore = static function (int $uid, array $daten, ?array $karte = null, bool $offen = false): array {
     $daten['version'] = max((int)($daten['version'] ?? 0), EDBAK_NUTZLAST);
     return edbak_restore($uid, $daten, $karte, $offen);
@@ -168,7 +168,7 @@ echo "  Quelle: $server\n";
  * und weit auseinander: Die letzte Erwartung prueft, dass KEINER davon in die
  * Datenbank kommt.
  * ====================================================================== */
-echo "\n  Teil 1 — Papierkorb aus der Datei (E-S1-04 / E-S1-19)\n";
+echo "\n  Teil 1 — Papierkorb aus der Datei\n";
 $uid = $konto('probe-papierkorb@example.invalid');
 
 $stats = $restore($uid, [
@@ -252,7 +252,7 @@ $sag('r3 (aktiv, Zieltag im Papierkorb) wurde abgelehnt',
 $sag('Papierkorbliste zeigt genau m2 (Einzelloeschung, wiederherstellbar)',
      $refsImPapierkorb === ['p-m2'],
      'Liste = [' . implode(', ', $refsImPapierkorb) . ']');
-$sag('Loeschzeitpunkt stammt aus dem Lauf, nicht aus der Datei (E-S1-03)',
+$sag('Loeschzeitpunkt stammt aus dem Lauf, nicht aus der Datei',
      $m1 !== null && (string)$m1['deleted_at'] > '2026-06-01 10:00:00',
      'deleted_at=' . ($m1['deleted_at'] ?? '—'));
 $weg($uid);
@@ -266,11 +266,9 @@ $weg($uid);
  * ankommen — genau das war einmal nicht so: Beide Faelle loesten eine
  * Ausnahme aus, die ueber die Transaktion den ganzen Lauf zurueckrollte.
  * ====================================================================== */
-echo "\n  Teil 2 — kaputte Datei kostet nur sich selbst (Nr. 31)\n";
-/* Bis Web 26 trugen q-m1, q-m2 und q-r1 Spurlisten im Klartext, und der
- * Server-Weg verwarf doppelte Punktnummern (Nr. 35). Den Weg gibt es seit
- * KA-07 nicht mehr; Punkte kommen verschlossen ueber die Spurteile, und
- * doppelte Nummern prueft `pruef_spurstueck()`. */
+echo "\n  Teil 2 — kaputte Datei kostet nur sich selbst\n";
+/* Punkte kommen verschlossen ueber die Spurteile, und doppelte Nummern
+ * prueft `pruef_spurstueck()`. */
 $uid = $konto('probe-robust@example.invalid');
 
 $hin = true; $meldung = '';
@@ -301,7 +299,7 @@ try {
 
 $sag('Der Lauf ueberlebt die kaputte Stelle ueberhaupt',
      $hin, $hin ? 'keine Ausnahme' : $meldung);
-$sag('q-r2 (unbrauchbare Zeit) wurde uebersprungen, nicht geschrieben (Nr. 31)',
+$sag('q-r2 (unbrauchbare Zeit) wurde uebersprungen, nicht geschrieben',
      $hin && (int)($stats['rests_skipped'] ?? -1) === 1
           && (int)($stats['rests'] ?? -1) === 1 && (int)($stats['missions'] ?? -1) === 1,
      'missions=' . ($stats['missions'] ?? '—') . ' rests=' . ($stats['rests'] ?? '—')
@@ -309,7 +307,7 @@ $sag('q-r2 (unbrauchbare Zeit) wurde uebersprungen, nicht geschrieben (Nr. 31)',
 $weg($uid);
 
 /* ==========================================================================
- * TEIL 3 — DER HALB SICHTBARE EINSATZ HAT KEINEN WEG MEHR
+ * TEIL 3 — DER HALB SICHTBARE EINSATZ HAT KEINEN WEG
  *
  * Aktiv an einem GELOESCHTEN Diensttag — denselben Zustand, den Regel 2 aus Teil 1 beim
  * Einspielen ablehnt, konnte die Anwendung selbst herstellen. Drei Wege
@@ -322,7 +320,7 @@ $weg($uid);
  *   c) Und wenn der Zustand doch besteht (Altbestand): Das endgueltige
  *      Loeschen des Tages darf kein Waisenkind zuruecklassen.
  * ====================================================================== */
-echo "\n  Teil 3 — kein Weg mehr zum halb sichtbaren Einsatz (Nr. 33)\n";
+echo "\n  Teil 3 — kein Weg mehr zum halb sichtbaren Einsatz\n";
 $uid = $konto('probe-papierkorb-wege@example.invalid');
 
 require_once $server . '/diensttag_lib.php';
@@ -414,15 +412,15 @@ $sag('(c) und der aktive Einsatz ist fuer die Uhr gesperrt',
 $weg($uid);
 
 /* ==========================================================================
- * TEIL 4 — SCHRITT 1 DER WIEDERERKENNUNG RAET NICHT MEHR
+ * TEIL 4 — SCHRITT 1 DER WIEDERERKENNUNG RAET NICHT
  *
- * Im Ziel liegen zwei Einsaetze desselben Datei-Diensttags an VERSCHIEDENEN
- * Tagen (jemand hat einen verschoben). Schritt 1 nahm bisher den ersten
- * Treffer und verhaengte dessen Tag ueber den ganzen Datei-Tag. Jetzt gilt er
- * als ergebnislos, der Fingerabdruck entscheidet, und der Widerspruch wird
- * gezaehlt.
+ * Im Ziel liegen zwei Einsaetze desselben Datei-Diensttags an
+ * VERSCHIEDENEN Tagen (jemand hat einen verschoben). Schritt 1 darf
+ * nicht den ersten Treffer nehmen und dessen Tag ueber den ganzen
+ * Datei-Tag verhaengen. Deshalb gilt er als ergebnislos, der
+ * Fingerabdruck entscheidet, und der Widerspruch wird gezaehlt.
  * ====================================================================== */
-echo "\n  Teil 4 — Schritt 1 der Wiedererkennung (Nr. 34)\n";
+echo "\n  Teil 4 — Schritt 1 der Wiedererkennung\n";
 $uid = $konto('probe-wiedererkennung@example.invalid');
 
 // Ausgangslage im Ziel: zwei Tage, je ein Einsatz.
@@ -488,8 +486,8 @@ $sag('Die schon vorhandenen Einsaetze bleiben, wo sie sind',
      'v-1 und v-2 unveraendert');
 $weg($uid);
 
-/* Gegenprobe: EIN eindeutiger Kandidat -> Schritt 1 greift wie bisher. Ohne
- * sie belegte Teil 4 nur, dass die Wiedererkennung nichts mehr findet. */
+/* Gegenprobe: EIN eindeutiger Kandidat -> Schritt 1 greift. Ohne sie
+ * belegte Teil 4 nur, dass die Wiedererkennung nichts mehr findet. */
 $uid = $konto('probe-wiedererkennung2@example.invalid');
 $restore($uid, [
   'version' => 7,
@@ -545,7 +543,7 @@ $weg($uid);
  * zugehoerigen Einsatz", nachdem eine Anfrage an einer Mengengrenze
  * gescheitert war.
  * ====================================================================== */
-echo "\n  Teil 5 — Nutzlast 8: Spurkarte und Wiederaufnahme (S2/AP5)\n";
+echo "\n  Teil 5 — Nutzlast 8: Spurkarte und Wiederaufnahme\n";
 $uid = $konto('probe-spurkarte@example.invalid');
 
 $nutzlast8 = [
@@ -597,16 +595,16 @@ $sag('WIEDERAUFNAHME: und liefert dieselbe Spurkarte',
 $weg($uid);
 
 /* ---- Die Zahl, die den Fehler ausgeloest hat, an beiden Orten ---------- */
-echo "\n  Teil 6 — Eine Mengengrenze, zwei Orte (S2/AP5)\n";
+echo "\n  Teil 6 — Eine Mengengrenze, zwei Orte\n";
 
 /* WOFUER. Der Browser buendelt die Spurteile fuer den Rueckweg; der Endpunkt
  * deckelt, wie viele er je Anfrage annimmt. Der erste Entwurf buendelte NUR
  * nach Groesse — und scheiterte bei der Abnahme am 5000er-Bestand, weil in
  * 1,5 MB weit mehr als 500 kurze Ruhespuren passen.
  *
- * Die Zahl steht seither an zwei Orten, und das ist ein bekannter Mangel.
- * Diese Pruefung haelt sie zusammen: Laufen sie auseinander, faellt es hier
- * auf und nicht erst an einem grossen Bestand. */
+ * Die Zahl steht an zwei Orten, und das ist ein bekannter Mangel. Diese
+ * Pruefung haelt sie zusammen: Laufen sie auseinander, faellt es hier auf
+ * und nicht erst an einem grossen Bestand. */
 $endpunkt = file_get_contents(dirname(__DIR__, 3) . '/server/api/backup_spuren_restore.php');
 $browser  = file_get_contents(dirname(__DIR__, 3) . '/server/einstellungen.php');
 preg_match('/BACKUP_SPUREN_RESTORE_MAX\s*=\s*(\d+)/', $endpunkt, $mE);
@@ -634,9 +632,9 @@ $sag('Der Browser zaehlt nach, wie viele Eintraege ein Fenster brachte',
      (bool)preg_match('/statt \$\{soll\} Eintr/u', $browser),
      'Schranke gegen ein zu kurz geliefertes Fenster');
 
-/* Teil 7 — „Nutzlast 8 mit Punktlisten faellt auf" (F-S2-E) — entfiel mit
- * KA-07: Eine Punktliste im Eintrag weist `edbak_klartext_fund()` jetzt vor
- * dem ersten Schreiben ab, die Meldung kann nicht mehr entstehen. */
+/* Teil 7 — „Nutzlast 8 mit Punktlisten faellt auf" — das misst hier
+ * niemand: Eine Punktliste im Eintrag weist `edbak_klartext_fund()` jetzt
+ * vor dem ersten Schreiben ab, die Meldung kann nicht mehr entstehen. */
 
 /* ==========================================================================
  * Teil 8 — Das Adminpaket: Rundlauf und Siegel (Fassung 3)
@@ -648,12 +646,12 @@ $sag('Der Browser zaehlt nach, wie viele Eintraege ein Fenster brachte',
  *   1. Die Spuren. Ein Fassung-2-Kern traegt Nutzlast 8 — die Punkte stehen
  *      in eigenen Teilen. Wer ihn durch den einteiligen Weg schickt, bekommt
  *      jeden Einsatz und keine einzige Spur (91 208 Punkte).
- *   2. Die Sperre fuer geschuetzte Angaben. `edbak_paket_hat_geschuetzte()` sah frueher in die
- *      Einsatzliste des Pakets; die steht im gefensterten Kern nicht mehr.
- *      Ohne die Zahl im Manifest liefert sie still `false`, und ein Paket mit
- *      unlesbaren Angaben ginge als „direkt einspielbar" durch.
+ *   2. Die Sperre fuer geschuetzte Angaben. `edbak_paket_hat_geschuetzte()`
+ *      sieht nicht in die Einsatzliste des Pakets; die steht im gefensterten
+ *      Kern nicht. Ohne die Zahl im Manifest liefert sie still `false`, und
+ *      ein Paket mit unlesbaren Angaben ginge als „direkt einspielbar" durch.
  * ====================================================================== */
-echo "\n  Teil 8 — Adminpaket Fassung 3: Rundlauf und Siegel (S2/AP6, S10/AP4)\n";
+echo "\n  Teil 8 — Adminpaket Fassung 3: Rundlauf und Siegel\n";
 require_once $server . '/adminbackup_lib.php';
 require_once $server . '/format_lib.php';   // groesse_text()
 
@@ -662,9 +660,9 @@ $kennung = bin2hex(random_bytes(8));
 $pdo->prepare('UPDATE users SET account_key = ?, pat_key_check = ? WHERE id = ?')
     ->execute([$kennung, str_repeat('a', 32), $quelle]);
 
-/* Bestand ueber den regulaeren Rueckweg anlegen — Nutzlast 13, die Spuren
- * danach als Stuecke der Fassung 2, wie sie ein Geraet baut (seit KA-07; bis
- * dahin Nutzlast 7 mit Punktlisten ueber den Server-Weg). */
+/* Bestand ueber den regulaeren Rueckweg anlegen — Nutzlast 13, die
+ * Spuren danach als Stuecke der Fassung 2, wie sie ein Geraet baut.
+ * */
 require_once __DIR__ . '/../huelle/geraet.php';
 $st6 = $restore($quelle, [
   'version' => 13,
@@ -788,12 +786,11 @@ $sag('WIEDERAUFNAHME: ein zweiter Lauf legt nichts an und ueberschreibt nichts',
 
 /* Ein fehlendes Teil faellt auf, BEVOR etwas geschrieben wird.
  *
- * AM PAKET SELBST, NICHT AN EINER KOPIE. Hier wurde bis dahin
- * unter einem anderen Namen kopiert und aus der Kopie ein Teil geloescht.
- * Das Siegel bindet den PAKETNAMEN — die Kopie ist damit
- * schon deshalb unlesbar, und die Probe maesse den Namen statt das fehlende
- * Teil. Gearbeitet wird jetzt am Original, mit einer Sicherung ausserhalb
- * der Ablage; der Namensfall steht als eigene Erwartung darunter. */
+ * AM PAKET SELBST, NICHT AN EINER KOPIE. Das Siegel bindet den
+ * PAKETNAMEN — die Kopie ist damit schon deshalb unlesbar, und die Probe
+ * maesse den Namen statt das fehlende Teil. Gearbeitet wird am Original,
+ * mit einer Sicherung ausserhalb der Ablage; der Namensfall steht als
+ * eigene Erwartung darunter. */
 $pfad6 = edbak_ordner($kennung) . '/' . $datei6;
 $sicher6 = sys_get_temp_dir() . '/whprobe-' . bin2hex(random_bytes(4)) . '.zip';
 copy($pfad6, $sicher6);
@@ -859,11 +856,10 @@ copy($sicher7, $pfad6);
 
 /* EIN UNVERSIEGELTER TEIL IN EINEM FASSUNG-3-PAKET.
  *
- * Frueher entschied das Praefix je Teil: Wer einem Teil das Siegel
- * abnahm und seinen Klartext hinlegte, kam durch — die Bindung an Server,
- * Konto, Paket und Teilnamen fiel fuer diesen Teil weg. Jetzt gilt: Ist das
- * Manifest versiegelt, muss es jeder Teil sein. Gemessen auf beiden Wegen,
- * die einen Teil oeffnen: dem Einspielen und dem Teilweg des Browsers. */
+ * Entschiede das Praefix je Teil, kaeme durch, wer einem Teil das Siegel
+ * abnimmt und seinen Klartext hinlegt. Deshalb gilt: Ist das Manifest
+ * versiegelt, muss es jeder Teil sein. Gemessen auf beiden Wegen, die
+ * einen Teil oeffnen: dem Einspielen und dem Teilweg des Browsers. */
 $sicher8 = sys_get_temp_dir() . '/whprobe-' . bin2hex(random_bytes(4)) . '.zip';
 copy($pfad6, $sicher8);
 $zk = new ZipArchive(); $zk->open($pfad6);
@@ -875,18 +871,18 @@ $zk->addFromString('kopf.json', (string)$kopfKlar);
 $zk->close();
 $ziel12 = $konto('probe-adminoffen@example.invalid');
 [$okO, $grundO, ] = edbak_paket_einspielen($kennung, $datei6, $ziel12);
-$sag('(F-R17-35) Ein Teil ohne Siegel in einem versiegelten Paket wird abgewiesen',
+$sag(' Ein Teil ohne Siegel in einem versiegelten Paket wird abgewiesen',
      is_string($kopfKlar) && !sk_versiegelt($kopfKlar) && $okO === false
        && (int)$pdo->query("SELECT COUNT(*) FROM missions WHERE user_id = $ziel12")
                    ->fetchColumn() === 0,
      is_string($kopfKlar) ? substr((string)$grundO, 0, 62) : 'kopf.json nicht geoeffnet');
 $teilO = edbak_paket_teil_lesen($kennung, $datei6, 'kopf.json');
-$sag('(F-R17-35) ...und der Teilweg des Browsers gibt ihn nicht heraus',
+$sag(' ...und der Teilweg des Browsers gibt ihn nicht heraus',
      $teilO === null, $teilO === null ? 'null' : strlen($teilO) . ' Byte geliefert');
 copy($sicher8, $pfad6);
 @unlink($sicher8);
 $teilG = edbak_paket_teil_lesen($kennung, $datei6, 'kopf.json');
-$sag('(F-R17-35) Gegenprobe: derselbe Teil MIT Siegel geht auf',
+$sag(' Gegenprobe: derselbe Teil MIT Siegel geht auf',
      is_string($teilG) && is_array(json_decode($teilG, true)),
      is_string($teilG) ? strlen($teilG) . ' Byte' : 'null');
 $weg($ziel12);
@@ -924,7 +920,7 @@ $weg($ziel9); $weg($ziel6); $weg($ziel10); $weg($ziel11); $weg($quelle);
  * Die Marken liegen in app_state und gelten fuer die ganze Installation; sie
  * werden am Ende dieses Teils wieder auf ihren alten Wert gesetzt.
  * ====================================================================== */
-echo "\n  Teil 9 — Speichergrenze und Schwellen (S2/AP6)\n";
+echo "\n  Teil 9 — Speichergrenze und Schwellen\n";
 
 $markeVorher = static function (PDO $pdo, string $k): ?string {
     $st = $pdo->prepare('SELECT v FROM app_state WHERE k = ?');
@@ -982,7 +978,7 @@ $sag('Bei erreichter Grenze wird ABGELEHNT, nicht verdraengt',
      $okG === false && str_contains((string)$grundG, 'Speichergrenze'),
      substr((string)$grundG, 0, 58));
 $sag('...und die Meldung sagt ausdruecklich, dass nichts geloescht wurde',
-     str_contains((string)$grundG, 'NICHTS'), 'E-S2-14: nie still verdraengt');
+     str_contains((string)$grundG, 'NICHTS'), 'nie still verdraengt');
 $sag('...und es liegt kein halbes Paket herum',
      !is_dir(edbak_ordner($k9)) || count(edbak_pakete($k9)) === 0,
      'kein Paket im Kontoordner');
@@ -1029,7 +1025,7 @@ if (!smtp_eingerichtet()) {
 edbak_ordner_leeren($schwellRest); @rmdir($schwellRest);
 $sag('smtp_eingerichtet() unterscheidet „nicht eingerichtet" von „fehlgeschlagen"',
      function_exists('smtp_eingerichtet'),
-     'ohne sie kann E-S2-15 seine zwei Wege nicht auseinanderhalten');
+     'ohne sie kann der Auftrag seine zwei Wege nicht auseinanderhalten');
 
 foreach ($sicher as $k => $v) { $markeZurueck($pdo, $k, $v); }
 $c = &edbak_marken_speicher(); $c = [];
@@ -1041,11 +1037,10 @@ $weg($q9);
  *
  * DREI ZUSAGEN:
  *
- *   Jedes Konto genau einmal. Die frühere Fassung hatte keinen Merkzettel,
- *   sondern sortierte nach dem Alter des letzten Backups — gerechnet in
- *   TAGEN. Wer heute alle Konten sichert, hat danach lauter Nullen; bei
- *   Gleichstand ist die Reihenfolge beliebig, und die letzten Konten kommen
- *   nie dran.
+ *   Jedes Konto genau einmal. Ohne Merkzettel muesste nach dem Alter des
+ *   letzten Backups sortiert werden — gerechnet in TAGEN. Wer heute alle
+ *   Konten sichert, hat danach lauter Nullen; bei Gleichstand ist die
+ *   Reihenfolge beliebig, und die letzten Konten kommen nie dran.
  *
  *   Ein Abbruch verliert höchstens das laufende Konto. Der Zeiger wird nach
  *   JEDEM Konto fortgeschrieben.
@@ -1055,7 +1050,7 @@ $weg($q9);
  *   scheiterte, und weil `edbak_marke_setzen()` jeden Fehler schluckte,
  *   meldete die Schaltfläche „0 von 0 Konten gesichert".
  * ====================================================================== */
-echo "\n  Teil 10 — Der Auftrag \"Alle sichern\" (S2/AP6)\n";
+echo "\n  Teil 10 — Der Auftrag \"Alle sichern\"\n";
 
 $sicherAuftrag = $markeVorher($pdo, 'adminbackup_auftrag');
 $pdo->prepare('DELETE FROM app_state WHERE k = ?')->execute(['adminbackup_auftrag']);
@@ -1078,8 +1073,9 @@ foreach (['probe-auftrag-1@example.invalid', 'probe-auftrag-2@example.invalid'] 
 
 $a10 = edbak_auftrag_starten();
 $kontenMitKennung = (int)$pdo->query("SELECT COUNT(*) FROM users
-    WHERE account_key IS NOT NULL AND account_key <> ''")->fetchColumn();
-$sag('Der Auftrag umfasst alle Konten mit Kontokennung',
+    WHERE account_key IS NOT NULL AND account_key <> ''
+      AND " . edbak_ohne_demo_sql())->fetchColumn();
+$sag('Der Auftrag umfasst alle Konten mit Kontokennung ausser dem Demo-Konto',
      (int)$a10['ges'] === $kontenMitKennung,
      $a10['ges'] . ' von ' . $kontenMitKennung);
 
@@ -1091,9 +1087,9 @@ $sag('Die Marke steht wirklich in der Datenbank und passt in die Spalte',
 
 /* EINE UHR, DIE TICKT. Die erste Fassung dieser Pruefung gab eine KONSTANTE
  * zurueck (`fn() => 0.5`); damit war `$zeitLinks() < $reserve` nie wahr, der
- * Schub lief durch alle 31 Konten, und die Pruefung „hoert dann auf" bestand,
- * ohne irgendetwas zu pruefen. Jetzt zaehlt sie herunter: genug fuer ein
- * Konto, danach nicht mehr. */
+ * Schub lief durch alle 31 Konten, und die Pruefung „hoert dann auf"
+ * bestand, ohne irgendetwas zu pruefen. Deshalb zaehlt sie herunter: genug
+ * fuer ein Konto, danach nicht mehr. */
 $vorher10 = edbak_auftrag_offen($a10);
 $tick = 2;
 $uhr = static function () use (&$tick): float { return $tick-- > 0 ? 9.9 : 0.0; };
@@ -1104,10 +1100,8 @@ $sag('Ein knapper Schub sichert wenigstens ein Konto und hoert dann auf',
 
 /* WIEDERAUFNAHME: Der naechste Schub faengt NICHT von vorn an.
  *
- * DER ZWEITE SCHUB NIMMT GENAU EIN KONTO (14.09.2026). Hier stand
- * `$tick = 2`, und das war an die Installation von damals gebunden: Der
- * Kommentar oben spricht von „alle 31 Konten" — mit dem Pruefkonten-Bestand
- * blieb nach zwei mal zwei Konten reichlich offen. Der Referenzbestand hat
+ * DER ZWEITE SCHUB NIMMT GENAU EIN KONTO (14.09.2026). Ein fester Wert wie
+ * `$tick = 2` passt nicht zu jeder Installation: Der Referenzbestand hat
  * VIER Konten; zwei mal zwei raeumt die Warteschlange leer,
  * `edbak_auftrag_lesen()` gibt dann `null`, und drei Erwartungen meldeten
  * `cur 2 -> —`. Das sah wie ein Fehler der Anwendung aus und war die
@@ -1125,7 +1119,7 @@ $sag('Der Zeiger steht auf dem zuletzt gesicherten Konto',
 $offen11 = is_array($a11) ? edbak_auftrag_offen($a11) : 0;
 if ($offen11 < 2) {
     $sag('WIEDERAUFNAHME: NICHT GEMESSEN — zu wenige Konten offen', false,
-         $offen11 . ' offen, gebraucht werden 2 — Ueberspringen ist rot (E-PK-46)');
+         $offen11 . ' offen, gebraucht werden 2 — Ueberspringen ist rot');
 } else {
     $tick = 1;
     $e11 = edbak_auftrag_schub($uhr, 0.2);
@@ -1189,7 +1183,7 @@ $c = &edbak_marken_speicher(); $c = [];
  * edbak-Kreislauf des Referenzbestands. HIER stehen die Grenzfaelle, die der
  * Referenzbestand nicht zeigt, und die Momentaufnahme.
  * ====================================================================== */
-echo "\n  Teil 11 — Nutzlast 9: Momentaufnahme und Sperrvermerke (R64 / Nr. 63)\n";
+echo "\n  Teil 11 — Nutzlast 9: Momentaufnahme und Sperrvermerke\n";
 require_once $server . '/spur_lib.php';
 $uid11 = $konto('probe-schnitte@example.invalid');
 
@@ -1315,7 +1309,7 @@ $hole195 = function (string $tab, string $ref) use ($pdo, $uid195): array {
     return $st->fetch(PDO::FETCH_ASSOC) ?: [];
 };
 $a195 = $hole195('missions', 'art-195');
-$sag('Nr. 195: eine unbekannte Geraeteart landet als NULL, nicht als Text',
+$sag('Eine unbekannte Geraeteart landet als NULL, nicht als Text',
      array_key_exists('geraet_art', $a195) && $a195['geraet_art'] === null,
      json_encode($a195, JSON_UNESCAPED_UNICODE));
 $sag('...das MODELL daneben bleibt stehen — es ist Freitext und keine Liste',
@@ -1348,7 +1342,7 @@ $sag('Die Quelle zeigt auf das eingespielte Ruhesegment, nicht auf eine alte Ken
      count($v) === 1 ? ($v[0]['owner_type'] . ' ' . $v[0]['owner_id']) : '—');
 $stErst = $pdo->prepare('SELECT erstellt_am FROM track_cuts WHERE user_id = ?');
 $stErst->execute([$uid11]);
-$sag('Der urspruengliche Zeitpunkt reist mit (E-R64-12)',
+$sag('Der urspruengliche Zeitpunkt reist mit',
      (string)$stErst->fetchColumn() === '2026-08-03 09:31:07',
      'erstellt_am aus der Datei, nicht vom Einspielen');
 
@@ -1459,7 +1453,7 @@ $weg($uid11);
  * Platte nichts geschehen — anders als bei einem Prueflauf, der die Datei
  * schreibt und auf sein `finally` angewiesen ist.
  * ====================================================================== */
-echo "\n  Teil 12 — Der Rueckweg, wenn der Server-Anteil weg ist (S10/AP5)\n";
+echo "\n  Teil 12 — Der Rueckweg, wenn der Server-Anteil weg ist\n";
 require_once $server . '/serverkrypto_lib.php';
 require_once __DIR__ . '/../../sandbox/konfig_stellen.php';
 
@@ -1527,7 +1521,7 @@ if ($anteilVorher === null || ($standVorher['stand'] ?? '') !== 'bereit') {
         /* DIE ZUSAGE, und sie ist der Kern dieses Teils:
          * `pat_wrap_rc` haengt NICHT am Anteil. Der Verlust des Anteils ist
          * deshalb kein Datenverlust, sondern ein Passwort-Reset fuer alle. */
-        $sag('(4) Die Wiederherstellungs-Huelle bleibt offen (E-S10-04)',
+        $sag('(4) Die Wiederherstellungs-Huelle bleibt offen',
              huelle_rc_pruefen($huelleRc) === null,
              'huelle_rc_pruefen() = null — der Rueckweg steht');
 
@@ -1547,8 +1541,8 @@ if ($anteilVorher === null || ($standVorher['stand'] ?? '') !== 'bereit') {
         $blob12 = $g12->fetchColumn();
         $mid12 = (int)$pdo->query('SELECT id FROM missions WHERE user_id = ' . $uid12
                                   . " AND client_ref = 'anteil-1'")->fetchColumn();
-        /* Bis KA-07 trug der Einsatz hier eine Spur im Klartext; die kommt
-         * seither ueber die Spurteile und haengt nicht am Anteil. */
+        /* Die Spur kommt ueber die Spurteile und haengt nicht am Anteil.
+         * */
         $sag('(5) Ein Backup laesst sich TROTZDEM einspielen',
              (int)($st12['missions'] ?? 0) === 1
                && $blob12 === PROBE_PAT_BLOB,
@@ -1616,7 +1610,7 @@ if ($anteilVorher === null || ($standVorher['stand'] ?? '') !== 'bereit') {
  * UND DER RUECKWEG DER ZAHL: Die Sicherung desselben Kontos traegt danach
  * Nutzlast 12 und das Feld nicht mehr.
  * ====================================================================== */
-echo "\n  Teil 13 — Eine 11er-Datei mit der Standortauswahl (P5c/AP8, Nr. 168)\n";
+echo "\n  Teil 13 — Eine 11er-Datei mit der Standortauswahl\n";
 $uid13 = $konto('probe-standortauswahl@example.invalid');
 try {
     $ausnahme13 = null; $s13 = [];
@@ -1652,7 +1646,7 @@ try {
                            WHERE d.user_id = ?');
     $c13->execute([$uid13]);
     $crew13 = (int)$c13->fetchColumn();
-    $sag('(3) Der Tag mit Tagesrettungsmittel kommt wie in der Datei zurueck (E8, E-P5c-123)',
+    $sag('(3) Der Tag mit Tagesrettungsmittel kommt wie in der Datei zurueck (der Tag gilt)',
          $crew13 === 0, $crew13 . ' Rollenzeilen');
     $j13 = json_decode(edbak_build($uid13, true, ['kopf' => true]), true);
     /* `EDBAK_NUTZLAST` und nicht 12: Gemessen wird, dass die
@@ -1671,11 +1665,11 @@ try {
 /* ==========================================================================
  * Teil 14 — Ortsdaten nur verschlossen
  *
- * WOFUER. Der Rueckweg nimmt Orte, Reanimation und Spur nur
- * verschlossen an und weist Klartext ab, bevor etwas liegt. Dazu reisen die
- * Loeschvermerke und die Stuecke mit. Bis Web 26 gab es daneben den
- * Server-Weg des Demo-Resets, der Klartext selbst verschloss; seine Faelle
- * (3) und (8) fielen mit KA-07, (3) misst jetzt nur noch den Vermerk.
+ * WOFUER. Der Rueckweg nimmt Orte, Reanimation und Spur nur verschlossen
+ * an und weist Klartext ab, bevor etwas liegt. Dazu reisen die
+ * Loeschvermerke und die Stuecke mit. Einen Server-Weg, der Klartext
+ * selbst verschliesst, gibt es nicht; seine Faelle
+ * (3) misst nur den Vermerk.
  * ====================================================================== */
 echo "\n  Teil 14 — Ortsdaten nur verschlossen (S11-06)\n";
 $uid14 = $konto('probe-s11-06@example.invalid');
@@ -1749,7 +1743,7 @@ try {
     $sag('(3) Das Ruhesegment liegt', ($s14b['rests'] ?? 0) === 1, 'Ruhesegmente ' . ($s14b['rests'] ?? '—'));
     $rid14 = (int)$pdo->query("SELECT id FROM rest_segments WHERE user_id = $uid14 AND client_ref = 's-r1'")->fetchColumn();
     $lv = loeschvermerke_zu_quellen($pdo, $uid14, 'rest', [$rid14]);
-    $sag('(4) Der Loeschvermerk reist mit (F-S11-52)', count($lv[$rid14] ?? []) === 1
+    $sag('(4) Der Loeschvermerk reist mit', count($lv[$rid14] ?? []) === 1
          && ($lv[$rid14][0]['erstellt_am'] ?? '') === '2026-07-10 09:30:00',
          json_encode($lv[$rid14] ?? [], JSON_UNESCAPED_UNICODE));
     $kern = json_decode(edbak_build($uid14, true, ['ab' => 0, 'anzahl' => 50]), true);
@@ -1785,15 +1779,15 @@ try {
  *
  * DIE LAGE. Der Browser spielt eine Sicherung in Fenstern ein, und die
  * Sicherung schreibt alle Einsaetze vor allen Ruhesegmenten. Ein Vermerk,
- * dessen Quelle ein Segment ist, kam deshalb in einem Fenster an, in dem es
- * seine Quelle nicht gab, und wurde verworfen — am Messstand 147 von 147.
- * Jetzt kommt er als `schnitte_offen` zurueck, und
+ * dessen Quelle ein Segment ist, kam deshalb in einem Fenster an, in dem
+ * es seine Quelle nicht gab, und wurde verworfen — am Messstand 147 von
+ * 147. Deshalb kommt er als `schnitte_offen` zurueck, und
  * `edbak_schnitte_nachreichen()` loest ihn nach dem letzten Fenster auf.
  *
  * Gefahren wie der Browser: Kopf (Diensttage) allein, dann ein Fenster mit
  * den Einsaetzen, dann eins mit den Segmenten, dann das Nachreichen.
  * ====================================================================== */
-echo "\n  Teil 15 — Sperrvermerke ueber Fenstergrenzen (Nr. 386, R17-23)\n";
+echo "\n  Teil 15 — Sperrvermerke ueber Fenstergrenzen\n";
 $hatNachreichen = function_exists('edbak_schnitte_nachreichen');
 $fenster15 = function (int $u, array $p, bool $segmenteZuerst) use ($restore): array {
     $sK = $restore($u, ['version' => 9, 'days' => $p['days'], 'missions' => [], 'rest_segments' => []]);
@@ -1881,7 +1875,7 @@ try {
  * Koordinate ausserhalb des Bereichs blieb stehen, ein zu langer Name brach
  * im strikten SQL-Modus den Lauf. Jetzt: wie im Formular.
  * ====================================================================== */
-echo "\n  Teil 16 — Stammdaten durch die Pruefschicht (F-R17-34, R17-23)\n";
+echo "\n  Teil 16 — Stammdaten durch die Pruefschicht\n";
 $uid16 = $konto('probe-stammdaten34@example.invalid');
 try {
     $lang = str_repeat('Bereitschaft ', 12);                     // 156 Zeichen
@@ -1940,11 +1934,11 @@ try {
     $weg($uid16);
 }
 
-echo "\n  Teil 17 — Katalogspalten durch die Pruefschicht, keine Notiz im Klartext (KA-05, F-KA-22)\n";
-/* Bis Web 24.12.1 schrieb die Wiederherstellung Katalogspalten aus der Datei
- * ungeprueft und nahm `notes` als Klartextspalte an. Jetzt laufen sie durch
- * `pruef_katalogfeld()`: ein Wert ausserhalb der Liste wird NULL, ein
- * Haken 0/1, ein zu langer Text gekuerzt — und `notes` bleibt leer. */
+echo "\n  Teil 17 — Katalogspalten durch die Pruefschicht, keine Notiz im Klartext\n";
+/* Die Wiederherstellung darf Katalogspalten aus der Datei nicht ungeprueft
+ * schreiben und `notes` nicht als Klartextspalte annehmen. Deshalb laufen
+ * sie durch `pruef_katalogfeld()`: ein Wert ausserhalb der Liste wird NULL,
+ * ein Haken 0/1, ein zu langer Text gekuerzt — und `notes` bleibt leer. */
 $uid17 = $konto('probe-katalog-ka05@example.invalid');
 try {
     $tag17 = ['id' => 991, 'day' => '2026-07-11', 'kind' => 'air',
@@ -1970,11 +1964,11 @@ try {
     $weg($uid17);
 }
 
-echo "\n  Teil 18 — Fassung 2 ist unlesbar (KA-05, F-KA-40, E-KA-31)\n";
-/* Bis Web 24.12.1 las `edbak_teil_oeffnen()` einen Eintrag ohne `edsk1:` als
- * Fassung 2 unveraendert, und ein unversiegeltes Manifest machte das ganze
- * Paket lesbar; ebenso las `edbak_begleit_lesen()` eine unversiegelte
- * `konto.json`. Beides ist jetzt `null` bzw. `lesbar => false`. */
+echo "\n  Teil 18 — Fassung 2 ist unlesbar\n";
+/* `edbak_teil_oeffnen()` darf einen Eintrag ohne `edsk1:` nicht lesen,
+ * sonst machte ein unversiegeltes Manifest das ganze Paket lesbar;
+ * ebenso `edbak_begleit_lesen()` eine unversiegelte `konto.json`.
+ * Beides ist `null` bzw. `lesbar => false`. */
 $kenn18 = bin2hex(random_bytes(8));
 $ord18 = edbak_ordner($kenn18);
 @mkdir($ord18, 0700, true);
@@ -1982,7 +1976,7 @@ try {
     $datei18 = '2026-07-11T06-00-00Z_' . bin2hex(random_bytes(4)) . '.zip';
     $z18 = new ZipArchive();
     $z18->open($ord18 . '/' . $datei18, ZipArchive::CREATE);
-    $z18->addFromString('manifest.json', json_encode(['format' => 'einsatzdoku-adminsicherung',
+    $z18->addFromString('manifest.json', json_encode(['format' => EDBAK_PAKET_KENNUNG,
                                                        'version' => 2, 'teile' => []]));
     $z18->close();
     file_put_contents($ord18 . '/konto.json', json_encode(['email' => 'fremd@example.invalid']));
@@ -1996,9 +1990,9 @@ try {
     foreach (glob($ord18 . '/*') ?: [] as $f) { @unlink($f); }
     @rmdir($ord18);
 }
-/* (3) Die Passphrase des Komplett-Downloads braucht PW_MIN_LAENGE Zeichen
- * (E-KA-33, bis dahin 8). Geprüft vor allem anderen — der Name muss nur
- * die Form haben. */
+/* (3) Die Passphrase des Komplett-Downloads braucht PW_MIN_LAENGE
+ * Zeichen. Geprüft vor allem anderen — der Name muss nur die
+ * Form haben. */
 require_once $server . '/komplett_lib.php';
 $grund18 = '';
 try {
@@ -2015,6 +2009,114 @@ $sag('(4) Arbeitsordner des Protokollarchivs unter der Ablage, Rechte 0700, nich
        && (fileperms($arb18) & 0777) === 0700 && !str_starts_with($arb18, sys_get_temp_dir()),
      $arb18 . ' ' . decoct(fileperms($arb18) & 0777));
 protokoll_archiv_arbeit_weg($arb18);
+
+echo "\n  Teil 19 — Die Kennung entscheidet, nicht die Fassungsnummer\n";
+/* EIN ECHTES PAKET, DESSEN MANIFEST UMGESCHRIEBEN WIRD — neu versiegelt, wie
+ * der Erzeuger es tut. So unterscheidet sich ein altes Paket hier von einem
+ * beschaedigten nur in der Kennung, und genau das soll die Anwendung sagen. */
+$uid19 = $konto('probe-kennung19@example.invalid');
+$ziel19 = $konto('probe-kennungziel19@example.invalid');
+try {
+    $kenn19 = bin2hex(random_bytes(8));
+    $pdo->prepare('UPDATE users SET account_key = ? WHERE id = ?')->execute([$kenn19, $uid19]);
+    $pdo->prepare('INSERT INTO days (user_id, day) VALUES (?, ?)')->execute([$uid19, '2026-07-12']);
+    [$ok19, $grund19, $info19] = edbak_sicherung_erzeugen($uid19);
+    $datei19 = $ok19 ? (string)$info19['datei'] : '';
+    $pfad19 = edbak_ordner($kenn19) . '/' . $datei19;
+    $umschreiben = static function (array $neu) use ($kenn19, $datei19, $pfad19): void {
+        $z = new ZipArchive();
+        $z->open($pfad19);
+        $m = json_decode((string)edbak_teil_oeffnen((string)$z->getFromName('manifest.json'),
+                                                    $kenn19, $datei19, 'manifest.json'), true);
+        $z->addFromString('manifest.json', edbak_teil_siegeln(
+            (string)json_encode($neu + $m), $kenn19, $datei19, 'manifest.json'));
+        $z->close();
+    };
+    $konto19 = ['account_key' => $kenn19];
+    $karte19 = static fn(): array => edbak_stand_aus_karte($kenn19, edbak_staende());
+    $sag('(1) Ein frisches Paket zaehlt als aktuell, Kontoseite und Liste',
+         edbak_konto_stand($konto19)['stand'] === 'aktuell' && $karte19()['stand'] === 'aktuell',
+         edbak_konto_stand($konto19)['stand'] . ' / ' . $karte19()['stand']);
+
+    $umschreiben(['web_version' => '1.0.0']);
+    [$okA, $grundA] = edbak_paket_zurueckspielen($kenn19, $datei19, $ziel19);
+    $tage19 = static fn(): int => (int)$pdo->query("SELECT COUNT(*) FROM days WHERE user_id = $ziel19")->fetchColumn();
+    $sag('(2) Neue Kennung mit Fassung 1.0.0 im Kopf laesst sich einspielen',
+         $okA === true && $tage19() === 1, $okA ? $tage19() . ' Diensttag' : (string)$grundA);
+    $pdo->exec("DELETE FROM days WHERE user_id = $ziel19");
+
+    $umschreiben(['format' => 'einsatzdoku-adminsicherung', 'web_version' => '27.1.0']);
+    $kopf19 = edbak_paket_kopf_lesen($kenn19, $datei19);
+    $sag('(3) Ein Paket mit alter Kennung ist lesbar, aber zu alt — nicht beschaedigt',
+         is_array($kopf19) && edbak_paket_zu_alt($kopf19) === EDBAK_ALT_SATZ,
+         is_array($kopf19) ? (string)$kopf19['format'] : 'unlesbar');
+    [$okB, $grundB] = edbak_paket_zurueckspielen($kenn19, $datei19, $ziel19);
+    $sag('(4) Einspielen weist es mit demselben Satz ab und legt nichts an',
+         $okB === false && $grundB === EDBAK_ALT_SATZ && $tage19() === 0, (string)$grundB);
+    [$okC, $grundC] = edbak_freigabe_erteilen($kenn19, $datei19, $uid19, 'probe-kennung19@example.invalid');
+    $sag('(5) Freigeben ebenso, ohne eine Freigabe zu hinterlassen',
+         $okC === false && $grundC === EDBAK_ALT_SATZ
+           && empty(edbak_begleit_lesen($kenn19)['freigabe']), (string)$grundC);
+    $umschreiben(['format' => 'irgendetwas']);
+    $sag('(6) Eine fremde Kennung bleibt unlesbar',
+         edbak_paket_kopf_lesen($kenn19, $datei19) === null, 'Kopf null');
+
+    /* Der Vermerk in konto.json: Ohne ihn ist das Paket aus der Zeit davor. */
+    $b19 = edbak_begleit_lesen($kenn19);
+    foreach ($b19['sicherungen'] as &$e19) { unset($e19['kennung']); }
+    unset($e19);
+    edbak_begleit_schreiben($kenn19, $b19);
+    $s19 = edbak_konto_stand($konto19);
+    $sag('(7) Ohne Vermerk ist der Stand ueberfaellig, auf beiden Wegen',
+         $s19['stand'] === 'ueberfaellig' && $karte19()['stand'] === 'ueberfaellig',
+         edbak_stand_plakette($s19)[0] . ' / ' . edbak_stand_plakette($karte19())[0]);
+    $f19 = array_values(array_filter(edbak_faellige_konten(), static fn($k) => $k['id'] === $uid19));
+    $sag('(8) Und die Erinnerungsmail nennt das Konto mit dem Grund',
+         count($f19) === 1 && str_contains(edbak_erinnerung_text($f19), 'nur Backups im alten Format'),
+         count($f19) . ' Zeile');
+    $sag('(9) Geloescht wurde dabei kein Paket', is_file($pfad19), $datei19);
+} finally {
+    foreach (glob(edbak_ordner($kenn19) . '/*') ?: [] as $f) { @unlink($f); }
+    @rmdir(edbak_ordner($kenn19));
+    $weg($uid19);
+    $weg($ziel19);
+}
+
+/* ---- 20. Das Demo-Konto wird nicht gesichert (Anlass: Nr. 595) ------------
+ *
+ * Gemessen wird der Fall „nur das Demo-Konto hat kein Backup": Alle anderen
+ * Konten verlieren fuer die Dauer einer Transaktion ihre Kennung und fallen
+ * damit aus jeder Zaehlung. Was dann noch gemeldet wird, ist das Demo-Konto. */
+echo "\n20. Das Demo-Konto wird nicht gesichert\n";
+$demo20 = demo_id();
+if ($demo20 === null) {
+    $sag('Das Demo-Konto ist da', false, 'demo_id() ist null — die Messung braucht es');
+} else {
+    $kenn20 = (string)$pdo->query("SELECT account_key FROM users WHERE id = $demo20")->fetchColumn();
+    $pakete20 = count(edbak_pakete($kenn20));
+    $pdo->beginTransaction();
+    try {
+        $pdo->exec("UPDATE users SET account_key = NULL WHERE id <> $demo20");
+        $z20 = edbak_stand_zaehlen();
+        $sag('(1) Kacheln und Status: nichts ueberfaellig, nichts „nie"',
+             $z20['ueberfaellig'] === 0 && $z20['nie'] === 0 && $z20['aktuell'] === 0
+               && $z20['demo'] === true,
+             $z20['ueberfaellig'] . ' ueberfaellig, ' . $z20['nie'] . ' nie, von ' . $z20['konten']);
+        $sag('(2) Die Erinnerung nennt niemanden und plant keine Mail',
+             edbak_faellige_konten() === [] && edbak_erinnerung_planen() === 0, '0 Konten');
+        $a20 = edbak_auftrag_starten();
+        $e20 = edbak_auftrag_schub(static fn(): float => 99.0, 0.2);
+        $sag('(3) „Alle sichern" nimmt es nicht auf',
+             $a20['ges'] === 0 && $e20['erledigt'] === 0 && $e20['offen'] === 0,
+             $a20['ges'] . ' im Auftrag, ' . $e20['erledigt'] . ' erledigt');
+    } finally {
+        $pdo->rollBack();
+    }
+    [$ok20, $grund20] = edbak_sicherung_erzeugen($demo20);
+    $sag('(4) Auch einzeln entsteht kein Paket',
+         $ok20 === false && str_contains((string)$grund20, 'Demo-Konto')
+           && count(edbak_pakete($kenn20)) === $pakete20, (string)$grund20);
+}
 
 printf("\n  -> %d Erwartungen, %d nicht erfuellt\n", $gesamt, $fehler);
 exit($fehler === 0 ? 0 : 1);

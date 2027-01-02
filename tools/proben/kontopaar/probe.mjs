@@ -7,7 +7,7 @@
  * WAS SIE FÄHRT, gegen die örtliche Anlage:
  *   1. ein Wegwerfkonto über den Anlegeweg des Kreislaufs (`pruefkonto.py`)
  *   2. anmelden — das Paar entsteht still (`KP_STAND` fehlt → da); in der
- *      Datenbank: das Siegel (`edsk1:`), der private Teil `edk2:` (bis Web 24.x `edk1:`), ein
+ *      Datenbank: das Siegel (`edsk1:`), der private Teil `edk2:`, ein
  *      Eintrag `kontopaar_angelegt`
  *   2b. eine zweite Seite, aufgebaut WÄHREND das Paar entsteht (`KP_STAND`
  *      fehlt): `EdKontopaar.bereit()` holt den Schlüssel nach, und die Seite
@@ -104,13 +104,13 @@ try {
     if (/"aktion":"anlegen"/.test(r.request().postData() || '')) { await tor; }
     await r.continue();
   });
-  /* AUF DIE 200 WARTEN, nicht auf die erste Antwort: Seit Nr. 392 versucht
-     auch die zweite Seite anzulegen (Anlegemarke), beide Anfragen warten am
-     Tor, eine bekommt 200, die andere 409 — ein zweites Paar gibt es nicht
+  /* AUF DIE 200 WARTEN, nicht auf die erste Antwort: Auch die zweite Seite
+     versucht anzulegen (Anlegemarke), beide Anfragen warten am Tor, eine
+     bekommt 200, die andere 409 — ein zweites Paar gibt es nicht
      (`kp_ablegen()`; „Protokoll … einmal" unten). AM KONTEXT, nicht an der
-     Seite: Welche der beiden die 200 bekommt, entscheidet das Rennen am Tor —
-     in Chromium gewann sie einmal die zweite, und die Probe wartete an der
-     ersten vergeblich (F-BR5-30). */
+     Seite: Welche der beiden die 200 bekommt, entscheidet das Rennen am Tor
+     — in Chromium gewann sie einmal die zweite, und die Probe wartete an
+     der ersten vergeblich. */
   const anlage = kontext.waitForEvent('response', {
                    predicate: r => r.url().includes('/api/kontopaar.php')
                                    && /"aktion":"anlegen"/.test(r.request().postData() || '')
@@ -134,16 +134,16 @@ try {
   const r2b = await b.evaluate(async () => {
     const vorher = EdKontopaar.oeffentlich();
     await EdKontopaar.bereit();
-    /* Seit Web 25.0.0 (Weiche an, KA-14) verschließt das Konto in Fassung 2:
-       dafür braucht es den Inhaltsschlüssel (Standbuch) und den Beginn. */
+    /* Das Konto verschließt in Fassung 2: dafür braucht es den
+       Inhaltsschlüssel (Standbuch) und den Beginn. */
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
     const h = await EdOrtsdaten.einsatzVerschliessen({ fassung: 1, phasen: [], rea: [] }, 'imp-' + '0'.repeat(24),
                                                      { ck: ck, start: Math.floor(Date.now() / 1000) });
     return { vorher: vorher !== null, nachher: EdKontopaar.oeffentlich() !== null, huelle: h.length };
   }).catch(e => ({ fehler: String(e && e.message || e) }));
-  /* SEIT NR. 392 darf die zweite Seite das Paar selbst anlegen (Anlegemarke)
-     — dann kennt sie es schon vor `bereit()` (`vorher` true). Verlangt wird,
-     was zählt: Sie hielt „fehlt" beim Aufbau und verschließt danach. */
+  /* Die zweite Seite darf das Paar selbst anlegen (Anlegemarke) — dann kennt
+     sie es schon vor `bereit()` (`vorher` true). Verlangt wird, was zählt:
+     Sie hielt „fehlt" beim Aufbau und verschließt danach. */
   pruefe(vorB === 'fehlt' && r2b.nachher === true && r2b.huelle > 100,
          '2b Seite von vor dem Anlegen hat den Schlüssel danach (nachgeholt oder selbst angelegt) und verschließt',
          `${vorB} · ${JSON.stringify(r2b)}`);
@@ -158,7 +158,7 @@ try {
   }
   pruefe(stand === 'da', '2  KP_STAND da nach dem Entsperren', String(stand));
   const z = zeile(id);
-  /* `edk2:` seit Web 25.0.0 (KA-14); bis dahin `edk1:`. */
+  /* */
   pruefe(String(z.kp_oeffentlich).startsWith('edsk1:') && String(z.kp_privat).startsWith('edk2:')
          && z.kp_seit !== null,
          '2  Datenbank: Siegel edsk1:, privat edk2:, Zeitpunkt',
@@ -172,8 +172,7 @@ try {
     const priv = await EdKontopaar.privat(ck);
     const pub = EdKontopaar.oeffentlich();
     const klar = crypto.getRandomValues(new Uint8Array(500));
-    /* Fassung 2 (seit KA-07; bis dahin Fassung 1 über
-     * `EdCrypto.geraetehuelleVerschliessen`): Absender ist das Konto selbst. */
+    /* Fassung 2: Absender ist das Konto selbst. */
     const abs = { privat: priv, spk: pub };
     const h = await EdHuelle2.verschliessen2(klar, pub, abs, 'spur', 'w-probe', '0:35');
     const auf = (await EdHuelle2.oeffnen2(h, priv, pub, () => pub, 'spur', 'w-probe', '0:35')).klar;

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Farb-Token der App gegen die des Web abgleichen (E-S4-22a).
+"""Farb-Token der App gegen die des Web abgleichen.
 
-WOZU. E-S4-22a sagt: dieselben HEX-Werte wie ``:root`` im Web, kein eigener
-Farbwert.  Das ist eine Zusage, die von Hand nicht haelt -- siebzehn Werte an
-zwei Stellen laufen frueher oder spaeter auseinander, und niemand sieht es an,
-weil eine App und eine Webseite nie nebeneinander liegen.
+WOZU. Es gilt: dieselben HEX-Werte wie ``:root`` im Web, kein eigener
+Farbwert. Das ist eine Zusage, die von Hand nicht haelt -- siebzehn Werte an
+zwei Stellen laufen frueher oder spaeter auseinander, und niemand sieht es
+an, weil eine App und eine Webseite nie nebeneinander liegen.
 
 Dieses Skript liest beide Seiten und rechnet nach:
 
@@ -14,18 +14,18 @@ Dieses Skript liest beide Seiten und rechnet nach:
                android/gemeinsam/res/values/rollen.xml und
                values-night/rollen.xml (Rollen, hell und dunkel)
 
-ROLLEN (seit Android 0.22.0, Schritt 26, E-MA-29). Eine Farbe `rolle_x`
-gehoert zur Web-Rolle `--x` -- dieselben Namen, keine Zuordnungstabelle.
-Die helle Datei wird gegen das helle Web gehalten, `values-night` gegen
-das dunkle (`:root[data-theme="dark"]`, Block des Repos und Block der
-Anwendung). Eine Rolle, die es im Web nicht gibt, ist ein EIGENER Wert.
+ROLLEN. Eine Farbe `rolle_x` gehoert zur Web-Rolle `--x` -- dieselben
+Namen, keine Zuordnungstabelle. Die helle Datei wird gegen das helle
+Web gehalten, `values-night` gegen das dunkle
+(`:root[data-theme="dark"]`, Block des Repos und Block der Anwendung).
+Eine Rolle, die es im Web nicht gibt, ist ein EIGENER Wert.
 
 Gemeldet wird dreierlei, und jede Zahl gehoert ins Pruefprotokoll:
 
   ABWEICHUNG   Ein Token gibt es auf beiden Seiten, die Werte sind verschieden.
                Das ist immer ein Fehler.
-  EIGENER      Die App fuehrt einen Wert, den ``:root`` nicht kennt. Nach
-               E-S4-22a soll das die leere Menge sein.
+  EIGENER Die App fuehrt einen Wert, den ``:root`` nicht kennt. Das soll
+               die leere Menge sein.
   UNGENUTZT    Das Web fuehrt ein Token, das die App nicht uebernommen hat.
                Das ist KEIN Fehler -- die App braucht die Filterleisten-
                breiten nicht --, wird aber genannt, damit die Auswahl
@@ -58,9 +58,9 @@ ZUORDNUNG = {
     "marke_auf_dunkel":   "--auf-dunkel",
     "marke_linie":        "--linie",
     "marke_orange":       "--orange",
-    # Seit Schritt 26 (Konzept MA) gibt es im Web keine eigenen Tief- und
-    # Hellwerte mehr; die App zeigt auf die Tonstufen des Branding-Repos,
-    # die dort an derselben Stelle stehen.
+    # Im Web gibt es keine eigenen Tief- und Hellwerte; die App zeigt auf
+    # die Tonstufen des Branding-Repos, die dort an derselben Stelle
+    # stehen.
     "marke_orange_tief":  "--genem-orange-700",
     "marke_orange_hell":  "--genem-orange-100",
     "marke_blau":         "--blau",
@@ -76,13 +76,13 @@ ZUORDNUNG = {
 def web_token(dunkel: bool = False) -> dict[str, str]:
     """Alle Farbwerte aus den :root-Bloecken des Stylesheets, hell.
 
-    SEIT SCHRITT 26 ZWEI BLOECKE: der des Branding-Repos (`:root {`, die
-    Hexwerte) und der der Anwendung (`:root{`, Rollen und Leitwerte als
-    `var(--genem-…)`). Gelesen werden beide, Kommentare vorher heraus — bis
-    dahin suchte dieses Skript das erste `:root{` im Rohtext und fand es in
-    einem Kommentar. Verweise werden aufgeloest, damit `--gedaempft` seinen
-    Wert bekommt. Mit `dunkel` legt es die Bloecke `:root[data-theme="dark"]`
-    darueber -- seit Android 0.22.0 hat die App einen Dark Mode."""
+    ZWEI BLOECKE: der des Branding-Repos (`:root {`, die Hexwerte) und der
+    der Anwendung (`:root{`, Rollen und Leitwerte als `var(--genem-…)`).
+    Gelesen werden beide, Kommentare vorher heraus; das erste `:root{` im
+    Rohtext kann in einem Kommentar stehen. Verweise werden aufgeloest,
+    damit `--gedaempft` seinen Wert bekommt. Mit `dunkel` legt es die
+    Bloecke `:root[data-theme="dark"]` darueber -- die App hat einen Dark
+    Mode."""
     text = re.sub(r"/\*.*?\*/", "", STYLESHEET.read_text(encoding="utf-8"), flags=re.S)
     roh: dict[str, str] = {}
     muster = r':root\[data-theme="dark"\]\s*\{' if dunkel else r"(?<![\w\])]):root\s*\{"

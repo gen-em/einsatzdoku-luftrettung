@@ -15,9 +15,9 @@ declare(strict_types=1);
  * ihn — beide Richtungen, denn ein Riegel, der IMMER zuschlaegt, ist ebenso
  * kaputt wie einer, der es nie tut:
  *
- *   1. POSITIV — das Demo-Konto traegt eine Huelle ohne Anteil (`edk2:`;
- *      bis Web 26 auch `edk1:`), und `erzeugen.php` laeuft durch
- *      (Rueckgabe 0, eine Datei im Format 4 entsteht).
+ *   1. POSITIV — das Demo-Konto traegt eine Huelle ohne Anteil
+ *      (`edk2:`), und `erzeugen.php` laeuft durch (Rueckgabe 0,
+ *      eine Datei im Format 4 entsteht).
  *   2. NEGATIV — ein Konto mit `edka2:`-Huelle wird abgewiesen
  *      (Rueckgabe 2, Meldung nennt das gefundene Praefix, KEINE Datei).
  *
@@ -38,21 +38,19 @@ declare(strict_types=1);
  *     php tools/referenzdatensatz/fixture/riegelprobe.php
  *     php tools/referenzdatensatz/fixture/riegelprobe.php umlauf-csv@example.invalid
  *
- * Das Argument ist das Konto fuer den NEGATIVfall; es muss eine Huelle mit
- * Anteil tragen (`edka2:`) und die Rolle `user` haben — sonst
+ * Das Argument ist das Konto fuer den NEGATIVfall; es muss eine Huelle
+ * mit Anteil tragen (`edka2:`) und die Rolle `user` haben — sonst
  * schlaegt ein anderer Riegel vorher zu, und die Probe sagt das, statt
- * gruen zu melden. Die Rundenzahl spielt seit KA-13 keine Rolle mehr: Die
- * Fixture traegt `KDF_ITER_ZIEL` durch Bau (`erzeugen.php`, Kopf).
- * `NADOKU_SERVER` (Umgebung) nennt ein anderes `server/`.
+ * gruen zu melden. Die Rundenzahl spielt keine Rolle: Die Fixture traegt
+ * `KDF_ITER_ZIEL` durch Bau (`erzeugen.php`, Kopf). `NADOKU_SERVER`
+ * (Umgebung) nennt ein anderes `server/`.
  *
  * Erwartet: **11 von 11**, Rueckgabe 0.
  *
- * SEIT RD-01 (Nr. 388) LAEUFT DER POSITIVFALL WIEDER. Von Web 23 bis dahin
- * brach `erzeugen.php` vor jedem Riegel ab (Rueckgabe 2), und die Probe sah
- * 3 von 10 rot — und einen Fall gruen aus dem falschen Grund: Der
- * Negativfall erwartet Rueckgabe 2, und die kam vom allgemeinen Abbruch,
- * nicht vom Riegel. Fall 2b haelt das fest (die Meldung muss `edka2:`
- * nennen), und Fall 1c misst, dass die Fixture Format 3 mit Spurpunkten ist.
+ * DER NEGATIVFALL. Der Negativfall erwartet Rueckgabe 2, und die kann
+ * auch vom allgemeinen Abbruch kommen statt vom Riegel. Fall 2b haelt
+ * das fest (die Meldung muss `edka2:` nennen), und Fall 1c misst,
+ * dass die Fixture Format 3 mit Spurpunkten ist.
  *
  * DIE POSITIVE HAELFTE SCHREIBT EINE DATEI — in den Systemtempordner, nicht
  * nach `server/demo/`. Die echte Fixture wird von dieser Probe nie angefasst.
@@ -87,7 +85,7 @@ function lauf(string $erzeuge, string $konto, string $ziel): array
 }
 
 /* ---- Voraussetzungen, und zwar gemessen ---------------------------------- */
-echo "Riegelprobe — der Huellen-Riegel in fixture/erzeugen.php (S10/AP5, RD-01)\n\n";
+echo "Riegelprobe — der Huellen-Riegel in fixture/erzeugen.php\n\n";
 
 $st = db()->prepare('SELECT email, role, kdf_iter, LEFT(pat_wrap_pw, 7) AS praefix
                      FROM users WHERE email = ?');
@@ -132,8 +130,8 @@ pruef('1  Demo-Konto ohne Anteil laeuft durch', $a['rc'] === 0,
 pruef('1  ... und legt eine Fixture an', $a['datei'] > 0,
       $a['datei'] > 0 ? round($a['datei'] / 1024) . ' KB' : 'keine Datei');
 /* Die Datei muss Format 3 sein und Spurpunkte tragen. Eine Fixture ohne
- * Punkte war genau der stille Schaden, gegen den der Erzeuger seit Web 23
- * abbrach (Nr. 388). */
+ * Punkte war genau der stille Schaden, gegen den der Erzeuger abbrach.
+ * */
 $fx = $a['datei'] > 0 ? json_decode((string)gzdecode((string)file_get_contents($ziel)), true) : null;
 $punkte = 0;
 foreach ((array)($fx['spuren'] ?? []) as $e) {
@@ -236,7 +234,7 @@ try {
     copy($fxSicher, $fxPfad);
     $verbiegen('pat_wrap_rc');
     $r2 = $laden();
-    pruef('4  Auch eine `edka2:`-Wiederherstellungs-Huelle wird abgewiesen (E-S10-04)',
+    pruef('4  Auch eine `edka2:`-Wiederherstellungs-Huelle wird abgewiesen',
           str_contains($r2['aus'], 'ABGEWIESEN'),
           trim(mb_substr($r2['aus'], 0, 72)));
 
@@ -256,10 +254,10 @@ try {
      * wird nachgesehen, dass er `false` liefert und das Konto UNVERAENDERT
      * dasteht. Zurueckgestellt werden die Marken im selben Zug.
      *
-     * ZWEI MARKEN SEIT WEB 21.2.0: Faellig ist der Reset erst
-     * mit einer Aenderungsmarke. Nur den letzten Reset zurueckzuschieben
-     * hiesse jetzt, gar keinen Versuch auszuloesen — und die Probe meldete
-     * „0 Stoerungen", also rot, aber aus dem falschen Grund. */
+     * ZWEI MARKEN: Faellig ist der Reset erst mit einer Aenderungsmarke.
+     * Nur den letzten Reset zurueckzuschieben hiesse jetzt, gar keinen
+     * Versuch auszuloesen — und die Probe meldete „0 Stoerungen", also
+     * rot, aber aus dem falschen Grund. */
     $r3 = (static function () use ($server): string {
         $d = [1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
         $p = proc_open(['php', '-r',

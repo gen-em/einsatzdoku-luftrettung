@@ -113,7 +113,7 @@ class Einstellungen(kontext: Context) {
         const val AKKU = "akku_hinweis"
         const val VERBRAUCH = "verbrauch_hinweis"
         const val ZAEHLER = "kennungszaehler"
-        /** Der Schlüssel einer früher gespeicherten Serveradresse; nur noch zum Entfernen. */
+        /** Der Schlüssel einer gespeicherten Serveradresse; nur zum Entfernen. */
         const val ALT_SERVER_BASIS = "server_basis"
     }
 }

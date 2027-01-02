@@ -68,7 +68,7 @@
     /* Der Aufschub nach `blur` gibt einem `mousedown` Zeit, noch
      * durchzukommen, und er darf nicht zuschlagen, wenn der Fokus
      * zurueckkehrt (der Lupen-Knopf des Ortsfelds nimmt ihn und gibt ihn
-     * zurueck). Dieselbe Zahl und dieselbe Wache wie bisher in ortsfeld.js —
+     * zurueck). Dieselbe Zahl und dieselbe Wache wie in ortsfeld.js —
      * dort steht die Begruendung ausfuehrlich (F-P3-AJ). */
     var BLUR_MS = 150;
 

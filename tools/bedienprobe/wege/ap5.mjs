@@ -2,11 +2,10 @@
  * Artzeichen, angesprungene Zeile.
  * ===========================================================================
  *
- *   E-S9-14 / Nr. 44   Sprungliste ab sechs Einträgen, Pille mit Artzeichen
- *   E-S9-18            Filterfeld in den langen Listen, filtert im Browser
- *   F-S9-K-04          Artzeichen in der Rettungsmittel-Zeile
- *   M-S9-05            Die angesprungene Zeile trägt die Auswahl (`:target`;
- *                      bis Schritt 26 orange)
+ *   Sprungliste ab sechs Einträgen, Pille mit Artzeichen · Filterfeld in
+ *   den langen Listen, filtert im Browser · Artzeichen in der
+ *   Rettungsmittel-Zeile · Die angesprungene Zeile trägt die Auswahl
+ *   (`:target`;
  *
  * WARUM DIESE WEGE UND KEIN BILD. Die Abnahme des Konzepts verlangt für die
  * Schwelle „ab sechs" ein Bild („5 → nein, 6 → ja"). Am Referenzbestand ist
@@ -46,16 +45,16 @@ async function ersterStandort(k) {
  *
  * WARUM NICHT DER ERSTE. Die Besatzungspflege zeigt nur die Rollen, die es am
  * Standort gibt — eine Rolle erscheint, sobald ein Rettungsmittel dieses
- * Standorts sie fuehrt (Handbuch 9.1). Ein Standort, an dem ausschliesslich
+ * Standorts sie fuehrt (Handbuch, „Standorte und Rettungsmittel"). Ein Standort, an dem ausschliesslich
  * ein Rettungsmittel vom Typ BERGWACHT steht, hat gar keine: Der Typ fuehrt
  * keine Rollen-Vorlagen. Seine Karte traegt dann weder Zeilen noch
  * einen Anlegen-Knopf.
  *
- * SEIT DEM DEMO-AUSBAU IST DAS DER ERSTE STANDORT DER LISTE:
- * „Bergwachtstation Sonnenau" steht alphabetisch vor „Luftrettungsstation
- * Hochkreuth", und dort steht nur der Bergwachtnotarzt. Zwei Wege sind
- * daraufhin gescheitert und haben auf ein Formular gezeigt, das es an dieser
- * Stelle bauartbedingt nicht gibt.
+ * DAS IST DER ERSTE STANDORT DER LISTE: „Bergwachtstation Sonnenau" steht
+ * alphabetisch vor „Luftrettungsstation Hochkreuth", und dort steht nur
+ * der Bergwachtnotarzt. Zwei Wege sind daraufhin gescheitert und haben
+ * auf ein Formular gezeigt, das es an dieser Stelle bauartbedingt nicht
+ * gibt.
  */
 async function standortMitBesatzung(k) {
   await k.gehZu(LISTE(k));
@@ -239,8 +238,7 @@ export const wege = [
           };
         });
         await k.bild('ap5-sprung-faerbt-die-zeile');
-        /* --auswahl-flaeche ist blau 100, #D9ECFD = rgb(217, 236, 253) (bis
-         * Schritt 26 --orange-hell, rgb(255, 235, 214)). */
+        /* --auswahl-flaeche ist blau 100, #D9ECFD = rgb(217, 236, 253). */
         const auswahl = /rgb\(217,\s*236,\s*253\)/.test(mass.flaeche || '');
         const ok = /^#veh-\d+$/.test(mass.hash) && mass.zeileDa && auswahl
                 && mass.oben !== null && mass.oben >= mass.kopf;
@@ -425,9 +423,9 @@ export const wege = [
             gefunden: !!z,
             text: z ? z.textContent.replace(/\s+/g, ' ').trim() : '',
             flaeche: z ? getComputedStyle(z).backgroundColor : '',
-            /* NUR SICHTBARE: Seit Web 24.4 liegt am Ortsfeld eine verborgene
-             * Meldung im Tooltip zur Adresssuche (E-OF-07) — sie steht nicht
-             * am Seitenkopf. */
+            /* NUR SICHTBARE: Am Ortsfeld liegt eine verborgene
+             * Meldung im Tooltip zur Adresssuche — sie steht nicht am
+             * Seitenkopf. */
             meldungen: Array.from(document.querySelectorAll('.meldung'))
               .filter(m => m.getClientRects().length > 0).length,
           };
@@ -443,7 +441,7 @@ export const wege = [
              + `Adresse „${mass.hash}", Zeile gefunden: ${mass.gefunden}, `
              + `Fläche ${mass.flaeche || '—'}, Meldungen am Seitenkopf: ${mass.meldungen}`,
           ok,
-          bemerkung: ok ? '' : 'Die Landung nach dem Anlegen stimmt nicht (E-S9-19)',
+          bemerkung: ok ? '' : 'Die Landung nach dem Anlegen stimmt nicht',
         };
       } finally {
         await loeschenAllg(k, bid, NAME, 'td_del');
@@ -547,7 +545,7 @@ export const wege = [
            + `${veranstaltung.bodenAn}, ${veranstaltung.rollen} Rollen, Fähigkeiten `
            + `${veranstaltung.caps}, Standortauswahl ${veranstaltung.standortWahl}`,
         ok,
-        bemerkung: ok ? '' : 'Die Umschaltung nach Typ stimmt nicht (E-S9-09)',
+        bemerkung: ok ? '' : 'Die Umschaltung nach Typ stimmt nicht',
       };
     },
   },
@@ -624,15 +622,9 @@ export const wege = [
     was: 'Eine Besatzungs-Vorbelegung lässt sich mit Rolle anlegen und landet auf ihrer Zeile',
     soll: 'Landung auf #crew-<id>, Zeile in der Auswahlfläche, 0 Fehlermeldungen',
     async fahren(k) {
-     /* DIESER WEG FUHR FRUEHER UEBER DIE VERWALTUNG (`admin_stammdaten.php`:
-        systemweite Besatzungs-Vorbelegungen ließen sich dort nicht
-        anlegen). Die Seite ist gestrichen, der Punkt
-         damit gegenstandslos — der WEG aber nicht: Das Anlegen einer
-         Besatzungs-Vorbelegung war auf der Kontoseite von keinem Prüffall
-         berührt, weil der alte Fehler sie nicht betraf. Ihn ersatzlos zu
-         streichen hieße, mit der Seite auch die Messung zu verlieren. Er misst
-         jetzt dieselbe Zusage (Anlegen im Dialog landet auf der neuen
-         Zeile) am eigenen Bestand — und räumt hinterher auf. */
+     /* DIESER WEG MISST DAS ANLEGEN am eigenen Bestand: Anlegen im
+        Dialog landet auf der neuen Zeile. Kein anderer Prüffall berührt
+        es. Er räumt hinterher auf. */
       const NAME = 'KP Prüfperson';
       const bid = await standortMitBesatzung(k);
       try {
@@ -662,7 +654,7 @@ export const wege = [
           ist: `Adresse „${mass.hash}", Zeile gefunden: ${mass.gefunden}, `
              + `Fläche ${mass.flaeche || '—'}, Fehlermeldungen ${mass.fehler}`,
           ok,
-          bemerkung: ok ? '' : 'Das Anlegen im Dialog landet nicht auf der Zeile (E-S9-19)',
+          bemerkung: ok ? '' : 'Das Anlegen im Dialog landet nicht auf der Zeile',
         };
       } finally {
         await loeschenAllg(k, bid, NAME, 'crew_del');

@@ -17,6 +17,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { downloadMitFortschritt } from './download_lib.mjs';
 import { motorWahl, starten } from '../../motor.mjs';
+import { DEMO_PASSWORT } from '../demo-zugang.mjs';
 /* Kontrollkästchen und Segmenttasten sind seit dem Redesign unsichtbar; bedient
  * wird die Beschriftung. Warum und wie: bedienen.mjs. */
 const { ankreuzen, abwaehlen } = await import(
@@ -30,9 +31,9 @@ const MOTOR = motorWahl(process.argv);
 
 const basis    = process.argv[2] || 'https://127.0.0.1:8443';
 const email    = process.argv[3] || 'demo@gen-em.org';
-const passwort = process.argv[4] || 'nadokudemo0815';
+const passwort = process.argv[4] || DEMO_PASSWORT;
 const ziel     = process.argv[5] || new URL('../referenz', import.meta.url).pathname;
-const edbakPw  = process.argv[6] || 'nadokudemo0815';
+const edbakPw  = process.argv[6] || DEMO_PASSWORT;
 mkdirSync(ziel, { recursive: true });
 
 const KACHELFEHLER = /ERR_TUNNEL_CONNECTION_FAILED|ERR_NAME_NOT_RESOLVED|tile\.|opentopomap|arcgisonline/i;
@@ -72,8 +73,8 @@ pruefe(!seite.url().includes('login.php'), 'Anmeldung gescheitert');
 await seite.goto(`${basis}/import.php`, { waitUntil: 'domcontentloaded' });
 await seite.waitForTimeout(1500);
 schritt(2, 'Einstellungen → Import / Export öffnen');
-/* SEIT WEB 24.5.0 (Konzept OF, E-OF-26): erst waehlen, dann fuellen — das
-   Exportformular steht verborgen hinter der Wahlkarte „Liste ausgeben". */
+/* Erst waehlen, dann fuellen — das Exportformular steht verborgen hinter
+   der Wahlkarte „Liste ausgeben". */
 await seite.evaluate(() => {
   const r = document.querySelector('input[name="iewahl"][value="export"]');
   if (r && !r.checked) { r.click(); }

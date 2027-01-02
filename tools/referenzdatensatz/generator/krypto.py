@@ -31,9 +31,8 @@ WELCHE HUELLE WELCHEN SCHLUESSEL BRAUCHT, steht in ihrem Praefix:
   `edka2:<kennung>:…`  ->  HKDF mit dem Anteil zu <kennung>
   `edk2:…`             ->  die Haelfte unveraendert (Demo-Konto, ohne Anteil)
 
-NUR FASSUNG 2 (seit KA-07, Web 27.0.0). Bis dahin schrieb dieses Modul
-`edk1:` und `edka1:` und las beide Fassungen; der Server nimmt die erste seit
-Web 26 nicht mehr an, und seit Web 27 liest sie niemand. Das Format steht in
+NUR FASSUNG 2. `edk1:` und `edka1:` kennt dieses Modul nicht; der Server
+nimmt sie nicht an. Das Format steht in
 `tools/proben/huelle/referenz_inhalt.py`, und von dort wird es gerufen,
 nicht nachgebaut.
 """
@@ -64,7 +63,7 @@ def ableiten(passwort: str, salt_hex: str, runden: int) -> tuple[str, str]:
         # vergessene Aufrufstelle stillschweigend falsch rechnen.
         raise ValueError(f"Rundenzahl fehlt oder ist unbrauchbar: {runden!r}")
     if runden >= ABLEITUNG2_AB:
-        # Ableitung 2: Rundenzahl und Fassung wechseln zusammen (F-KA-29).
+        # Ableitung 2: Rundenzahl und Fassung wechseln zusammen.
         _, haelfte, token = referenz_inhalt.ableitung2(passwort, bytes.fromhex(salt_hex), runden)
         return haelfte.hex(), token.hex()
     bits = hashlib.pbkdf2_hmac("sha256", passwort.encode("utf-8"),

@@ -6,12 +6,11 @@
  * Standort wie Zielklinik waeren nur als farbige Pins zu ahnen. Dieses Modul
  * definiert den Satz einmal:
  *
- *   Standort      Haus im weissen, dunkelblau umrandeten Schild + Namensschild
- *   Zielklinik    Klinik im selben Schild + Namensschild
- *   Einsatzort    dunkelblauer Kreis mit Pin in Schnee (bis Schritt 26 orange)
- *   Start         blauer Ring UM das Schild des Ortes, an dem die Spur beginnt
- *   Ende          roter Ring; beides am selben Ort ein Doppelring
- *   Pfeile        Richtungspfeile auf der Spur, erst ab einer Zoomstufe, bei
+ *   Standort Haus im weissen, dunkelblau umrandeten Schild + Namensschild
+ *   Zielklinik Klinik im selben Schild + Namensschild Einsatzort dunkelblauer
+ *   Kreis mit Pin in Schnee Start blauer Ring UM das Schild des Ortes, an dem
+ *   die Spur beginnt Ende roter Ring; beides am selben Ort ein Doppelring
+ *   Pfeile Richtungspfeile auf der Spur, erst ab einer Zoomstufe, bei
  *                 der sie nicht gedraengt stehen
  *
  * FARBEN AUS DEN TOKEN. Die Spurfarben stehen in :root (--spur-1..8,

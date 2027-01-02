@@ -5,7 +5,7 @@ require_once __DIR__ . '/validate_lib.php';
 require_once __DIR__ . '/einsatz_lib.php';
 require_once __DIR__ . '/mission_fields_lib.php';
 require_once __DIR__ . '/diensttag_lib.php';
-require_once __DIR__ . '/standbuch_lib.php';    // Blätter mit dem Block (KA-06b-3)
+require_once __DIR__ . '/standbuch_lib.php';    // Blätter mit dem Block
 /* `heute_lokal()` — AUSDRUECKLICH, nicht ueber `db.php` geerbt. */
 require_once __DIR__ . '/format_lib.php';
 $FIELDS = require __DIR__ . '/mission_fields.php';
@@ -42,13 +42,14 @@ $dayBaseId = $tag['base_id'] !== null ? (int)$tag['base_id'] : null;
  * den bereits belegten.
  *
  * EIN TAG MIT RETTUNGSMITTEL NUR FUER DEN TAG FUEHRT DIE ROLLEN SEINER
- * BETRIEBSART. Genau DIESE, nicht die ganze Zeilenmenge: `dt_rollensatz_einfrieren()`
- * loescht beim Wechsel nur LEERE Rollen, damit ein versehentlicher Wechsel
- * keine Eingabe kostet — benannte Zeilen eines frueheren Rettungsmittels
- * bleiben stehen. Ohne den Filter haetten zwei Adhoc-Tage derselben Art
- * verschiedene Rollen. Gefragt ist der DIENST. Die Namen selbst bleiben
- * unangetastet in `day_crew` und in der Leseansicht des Tages sichtbar; was
- * an einem Einsatz bereits eingetragen ist, bleibt es ebenfalls ($belegt). */
+ * BETRIEBSART. Genau DIESE, nicht die ganze Zeilenmenge:
+ * `dt_rollensatz_einfrieren()` loescht beim Wechsel nur LEERE Rollen, damit
+ * ein versehentlicher Wechsel keine Eingabe kostet — benannte Zeilen des
+ * alten Rettungsmittels bleiben stehen. Ohne den Filter haetten zwei
+ * Adhoc-Tage derselben Art verschiedene Rollen. Gefragt ist der DIENST. Die
+ * Namen selbst bleiben unangetastet in `day_crew` und in der Leseansicht des
+ * Tages sichtbar; was an einem Einsatz bereits eingetragen ist, bleibt es
+ * ebenfalls ($belegt). */
 $dayRoles = dt_crew($dayId);
 if (dt_ist_tagesrettungsmittel($tag)) {
     $dayRoles = array_intersect_key($dayRoles, array_flip(
@@ -176,10 +177,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      * das Muster allein liess den 30. Februar durch, und die Phasenzeiten
      * eines ganzen Einsatzes lagen danach am 2. Maerz. */
     if (pruef_kalendertag($day, 'Datum') === null) { $error = 'Ungültiges Datum.'; }
-    /* DIE MENGENGRENZE (seit Web 24.13.0, KA-05, F-KA-10) — nur beim
-     * Anlegen; Bearbeiten bleibt frei. Hier vorn, damit sie keine andere
-     * Meldung verdeckt und nichts davor geprüft wird, was ohnehin nicht
-     * gespeichert würde. */
+    /* DIE MENGENGRENZE — nur beim Anlegen; Bearbeiten bleibt frei. Hier
+     * vorn, damit sie keine andere Meldung verdeckt und nichts davor
+     * geprüft wird, was ohnehin nicht gespeichert würde. */
     if (!$editing && !$error) {
         require_once __DIR__ . '/konten_einstellungen_lib.php';
         $error = konto_anlegen_pruefen($userId);
@@ -445,15 +445,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($pb !== '') {
                 /* MUSTERVERLETZUNG MELDEN STATT UEBERGEHEN.
                  *
-                 * Frueher wurde die Spalte bei einem unpassenden Wert einfach
-                 * nicht in die Aktualisierung aufgenommen: kein Fehler, keine
-                 * Meldung, der bisherige Block blieb stehen. Wer eine Diagnose
-                 * korrigiert und "gespeichert" liest, hatte danach die ALTE
-                 * Diagnose in der Datenbank — und keinen Anhaltspunkt dafuer.
+                 * Die Spalte bei einem unpassenden Wert still auszulassen
+                 * hiesse: kein Fehler, keine Meldung, der bestehende Block
+                 * bleibt stehen. Wer eine Diagnose korrigiert und
+                 * "gespeichert" liest, hatte danach die ALTE Diagnose in der
+                 * Datenbank — und keinen Anhaltspunkt dafuer.
                  *
-                 * Dieselbe Stelle ist beim Passwortwechsel bereits so geloest;
-                 * dort steht das stille Uebergehen ausdruecklich als frueherer
-                 * Fehler im Kommentar. Hier war es noch drin.
+                 * Der Passwortwechsel haelt es ebenso.
                  *
                  * Grenzen jetzt aus validate_lib.php (40…60000 statt 16…8000):
                  * Die Untergrenze ist hergeleitet, nicht geschaetzt — kuerzer
@@ -497,9 +495,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!$error) { $fieldCols[] = 'ort_huelle'; $fieldVals[] = $ortHuelle; }
 
-        /* DIE BLÄTTER DES STANDBUCHS (KA-06b-3). Nur mit der Weiche im
-         * Browser an (`inhalt2.js`) kommt das Feld; es trägt das Blatt, dessen
-         * Zähler der neue Block hebt. Geschrieben wird es in DERSELBEN
+        /* DIE BLÄTTER DES STANDBUCHS. Nur mit der Weiche im Browser an
+         * (`inhalt2.js`) kommt das Feld; es trägt das Blatt, dessen Zähler
+         * der neue Block hebt. Geschrieben wird es in DERSELBEN
          * Transaktion wie der Einsatz (`sb_blaetter_schreiben()`), und ein
          * Konflikt am Blatt speichert nichts. */
         $blaetter = [];
@@ -522,23 +520,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$error) {
 
         try {
-            /* DER RAHMEN ENDET HIER, NICHT ERST AM `catch`.
-             * Hinter dem frueheren `commit()` standen noch die Hoehenermittlung
-             * und die Rettungsmittel-Zeilen — INNERHALB desselben `try`, dessen
-             * `catch` ein unbedingtes `$pdo->rollBack()` hatte. Warf eine der
-             * beiden, rollte der `catch` eine BEREITS BESTAETIGTE Transaktion
-             * zurueck: Das wirft seinerseits, und die urspruengliche Ausnahme
-             * ging verloren. `db_transaktion()` schliesst den Rahmen dort, wo er
-             * hingehoert; was danach kommt, laeuft ohne ihn. */
+            /* DER RAHMEN ENDET HIER, NICHT ERST AM `catch`. Nach einem
+             * `commit()` darf hier nichts mehr INNERHALB desselben `try`
+             * stehen, dessen `catch` ein unbedingtes `$pdo->rollBack()` hat.
+             * Warf eine der beiden, rollte der `catch` eine BEREITS BESTAETIGTE
+             * Transaktion zurueck: Das wirft seinerseits, und die eigentliche
+             * Ausnahme ginge verloren. `db_transaktion()` schliesst den Rahmen
+             * dort, wo er hingehoert; was danach kommt, laeuft ohne ihn. */
             $id = db_transaktion(db(), function (PDO $pdo) use ($blaetter, $crewVals, $dayId, $editing,
                                                                $endedAt, $fieldCols, $fieldVals,
                                                                $id, $neuRefPost, $patTexte,
                                                                $rows, $startedAt, $userId): int {
                 if ($editing) {
                     $set = 'started_at = ?, ended_at = ?, uhr_gesperrt = 1, edited = 1';
-                    /* Katalognamen in Backticks ueber `mf_bezeichner()` — die
-                     * eine Stelle dafuer; bis dahin
-                     * standen sie hier von Hand. */
+                    /* Katalognamen in Backticks ueber
+                     * `mf_bezeichner()` — die eine Stelle
+                     * dafuer. */
                     foreach ($fieldCols as $c) { $set .= ', ' . mf_bezeichner($c) . ' = ?'; }
                     $pdo->prepare("UPDATE missions SET $set WHERE id = ? AND user_id = ?")
                         ->execute(array_merge([$startedAt, $endedAt], $fieldVals, [$id, $userId]));
@@ -574,7 +571,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 einsatz_besatzung_ersetzen($pdo, $id, $besatzung);
 
-                /* Der Diensttag muss den Einsatz umschliessen (JSON-Vertrag 4.4).
+                /* Der Diensttag muss den Einsatz umschliessen (JSON-Vertrag 2.1).
                  * Ein nachgetragener Einsatz um 00:40 verlaengert den Dienst bis
                  * dahin; ohne das laege er ausserhalb des Zeitraums seines eigenen
                  * Dienstes. */
@@ -701,13 +698,13 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
                 'karte' => true]);
 ?>
 
-<?php ui_geruest_start(['hilfe' => 'hilfe.php#4-3-einsaetze-nachtragen-und-bearbeiten', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#einen-einsatz-bearbeiten', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $dayId]); ?>
   <?php
-    /* Titelzeile: Rueckweg dorthin, wo man herkam —
-       beim Bearbeiten zum Einsatz, beim Nachtragen zum Diensttag. Der Titel
-       nennt beim Bearbeiten die Tagesnummer des Einsatzes; die Unterzeile
-       traegt, was frueher die Zeile "Diensttag: ..." sagte, samt der beiden
-       Sonderfaelle (abweichendes Einsatzdatum, Tag ohne Zuordnung). */
+    /* Titelzeile: Rueckweg dorthin, wo man herkam — beim Bearbeiten zum
+       Einsatz, beim Nachtragen zum Diensttag. Der Titel nennt beim
+       Bearbeiten die Tagesnummer des Einsatzes; die Unterzeile traegtden
+       Diensttag samt der beiden Sonderfaelle (abweichendes Einsatzdatum,
+       Tag ohne Zuordnung). */
     $wtage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
     $tagKurz = $wtage[(int)date('w', strtotime((string)$tag['day']))]
              . ', ' . dt_datum_lesbar((string)$tag['day']);
@@ -755,10 +752,8 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
         endif; ?>
   <?php ui_meldung(null, $error); ?>
 
-  <?php /* `formcol` ist ersatzlos gestrichen: Die Klasse hatte seit dem
-           Neubau des Stylesheets keine Regel mehr — sie setzte frueher
-           `display:flex;flex-direction:column`, was der normale Fluss ohnehin
-           tut. */ ?>
+  <?php /* `formcol` ist ersatzlos gestrichen: Eine eigene Klasse
+           braucht es dafuer nicht, der normale Fluss tut es ohnehin. */ ?>
   <form method="post" id="missionform" data-dirty-track data-submit-on-ctrl-enter>
     <?= csrf_field() ?>
     <?php if ($editing): ?><input type="hidden" name="id" value="<?= $id ?>"><?php endif; ?>
@@ -951,23 +946,20 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
 
       /* ---- Eine Folge von Feldern ausgeben ---------------------------
        *
-       * EINE STELLE FUER GRUPPE UND UNTERFELDER (OF-07, E-OF-33). Bis dahin
-       * fasste nur die Gruppe 'nebeneinander' zu einer Zeile zusammen, und die
-       * Unterfelder liefen in drei gleichlautenden Schleifen (Auswahl,
-       * Ortsfeld, Text) ohne diese Faehigkeit. Die Transportfelder brauchen
-       * sie aber gerade dort: NA-Begleitung und Schockraum stehen als Kinder
-       * der Transportart nebeneinander.
+       * EINE STELLE FUER GRUPPE UND UNTERFELDER. Jede Gruppe kann ihre
+       * Unterfelder zu einer Zeile zusammenfassen, nicht nur
+       * 'nebeneinander'. Die Transportfelder brauchen sie aber gerade dort:
+       * NA-Begleitung und Schockraum stehen als Kinder der Transportart
+       * nebeneinander.
        *
        * 'nebeneinander' fasst unmittelbar aufeinanderfolgende Felder mit
        * diesem Schluessel in EINE Zeile (`.fld-reihe`). Es sind bewusst nur
        * unmittelbare Nachbarn: Sonst haenge die Anordnung davon ab, was
        * dazwischen steht — und das ist beim Lesen des Katalogs nicht zu sehen.
        *
-       * SCHALTER DUERFEN SEIT E-OF-33 IN DIE REIHE. Bis dahin standen sie
-       * immer untereinander („ein Griff neben einem Griff in halber Breite
-       * waere zum Tippen zu eng"); die Betreiberin hat die Zweierreihe mit
-       * Mockup freigegeben (OF-P32), und die Trefferflaeche bleibt die ganze
-       * Beschriftung der halben Zeile.
+       * SCHALTER DUERFEN IN DIE REIHE. Sie stehen zu zweit
+       * nebeneinander; die Trefferflaeche bleibt die ganze Beschriftung
+       * der halben Zeile.
        *
        * Mit $elternCol bekommt jedes Feld seinen 'show_if'-Rahmen; ohne ihn
        * (Gruppe, Kinder eines Hakens) nicht — dort haengt nichts an einem
@@ -1016,11 +1008,11 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
           $hide = !$belegt && !mf_gates_erfuellt($f, $dayRoles, $dayKind, $dayCaps);
           $hideAttr = $hide ? ' hidden' : '';
           if ($type === 'resources') { ?>
-            <?php /* CHIPS IM FELD. Die bereits gewählten
-                     Rettungsmittel standen als eigene Zeile ÜBER dem
-                     Eingabefeld — man tippte unten und sah oben, was schon da
-                     war. Jetzt sitzen sie im Feld selbst und die Eingabe läuft
-                     rechts daneben weiter, wie bei den Empfängern eines
+            <?php /* CHIPS IM FELD. Die bereits gewählten Rettungsmittel
+                     standen als eigene Zeile ÜBER dem Eingabefeld — man
+                     tippte unten und sah oben, was schon da war. Deshalb
+                     sitzen sie im Feld selbst und die Eingabe läuft rechts
+                     daneben weiter, wie bei den Empfängern eines
                      Mailprogramms. Der Rahmen liegt deshalb um `.rmfeld` und
                      nicht mehr um das <input>; das Eingabefeld selbst hat
                      keinen eigenen mehr (style.css). */ ?>
@@ -1087,11 +1079,11 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
               if (isset($f['options_src']) && $val !== '' && !array_key_exists($val, $opts)) {
                   $opts = [$val => $val] + $opts;
               }
-              /* ---- SEGMENTWAHL ('darstellung' => 'segment', E-OF-33) ----
-               * Derselbe Feldname, dieselben Werte: Die Radios heissen
-               * `f_<spalte>` wie das Dropdown, und „keine Wahl" sendet wie
-               * dessen „–" den leeren Wert (verborgenes Radio `.segment-leer`
-               * aus ui_segment()). Die Speicherlogik oben merkt keinen
+              /* ---- SEGMENTWAHL ('darstellung' => 'segment') ---- Derselbe
+               * Feldname, dieselben Werte: Die Radios heissen `f_<spalte>`
+               * wie das Dropdown, und „keine Wahl" sendet wie dessen „–" den
+               * leeren Wert (verborgenes Radio `.segment-leer` aus
+               * ui_segment()). Die Speicherlogik oben merkt keinen
                * Unterschied. Nur mit festen 'options' — eine Stammdatenliste
                * ist fuer eine Zeile Tasten zu lang.
                *
@@ -1152,10 +1144,10 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
                   'max'         => (int)($f['max'] ?? 190),
                   'platzhalter' => (string)($f['placeholder'] ?? ''),
                   'wert'        => $pat ? '' : $val,
-                  /* Das fruehere zweite Suchfeld („Lokalisation …",
-                   * Katalogschluessel 'such_label') ist dem Lupen-Knopf
-                   * gewichen; die getrennte Uebernahme — nur die
-                   * Koordinaten, nie der Name — bleibt in ortsfeld.js. */
+                  /* Ein zweites Suchfeld gibt es nicht, der Lupen-Knopf
+                   * ersetzt es; die getrennte Uebernahme — nur die
+                   * Koordinaten, nie der Name — steht in ortsfeld.js.
+                   * */
                   'lat_name'    => $pat ? null : 'f_' . $col . '_lat',
                   'lon_name'    => $pat ? null : 'f_' . $col . '_lon',
                   'versteckt'   => $hide,
@@ -1359,12 +1351,10 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
                   'platzhalter' => 'tippen für Vorschläge — auch Koordinaten oder Plus Code',
                   'ortswahl'    => true,
               ]); ?>
-        <?php /* Der Zusatz steht UNTER dem Feld, nicht zwischen Beschriftung
-                 und Eingabe. Bis dahin hielt ihn `label .muted` mit
-                 `display:block` in einer eigenen Zeile — eine Regel der
-                 Uebergangsschicht, die mit ihr gefallen ist. Statt sie unter
-                 neuem Namen wiederaufzubauen, steht der Zusatz jetzt dort, wo
-                 ihn `ui_feld()` auch hinsetzt: als `.feld-klein` hinter dem
+        <?php /* Der Zusatz steht UNTER dem Feld, nicht zwischen
+                 Beschriftung und Eingabe. Statt sie unter neuem Namen
+                 wiederaufzubauen, steht der Zusatz dort, wo ihn
+                 `ui_feld()` auch hinsetzt: als `.feld-klein` hinter dem
                  Feld. */ ?>
         <label>Beschreibung Einsatzort<?= $SCHLOSS ?>
           <input type="text" id="pat_site_desc" maxlength="190" autocomplete="off">
@@ -1428,18 +1418,17 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
       </div>
     <?php ui_karte_ende(); ?>
 
-    <?php /* ---- Karte „Einsatz und Transport" (OF-07, E-OF-33) ------------
-             EINE Karte statt zwei: „Einsatz" mit zwei Schaltern und darunter
-             „Transport" mit einer Auswahlliste und eingerückten Unterfeldern
-             waren zwei Überschriften für eine Sache. Was in welcher Folge
-             steht und was wovon abhängt, sagt der Katalog (Gruppe 'einsatz':
-             die zwei Schalter nebeneinander, die Transportart als
-             Segmentwahl, darunter ohne Einzug Ziel und die zwei Transport-
-             Schalter; „Ambulant" blendet sie aus, und der Server LEERT sie
-             dann auch).
+    <?php /* ---- Karte „Einsatz und Transport" ------------ EINE Karte statt
+             zwei: „Einsatz" mit zwei Schaltern und darunter „Transport" mit
+             einer Auswahlliste und eingerückten Unterfeldern waren zwei
+             Überschriften für eine Sache. Was in welcher Folge steht und was
+             wovon abhängt, sagt der Katalog (Gruppe 'einsatz': die zwei
+             Schalter nebeneinander, die Transportart als Segmentwahl,
+             darunter ohne Einzug Ziel und die zwei Transport- Schalter;
+             „Ambulant" blendet sie aus, und der Server LEERT sie dann auch).
 
-             DIE BERGRETTUNG STEHT DARUNTER, wie bisher in derselben Karte wie
-             die zwei Schalter. Sie hängt an Fähigkeiten des Diensttags —
+             DIE BERGRETTUNG STEHT DARUNTER, in derselben Karte wie die
+             zwei Schalter. Sie hängt an Fähigkeiten des Diensttags —
              fehlen sie und ist nichts belegt, fällt sie weg. */ ?>
     <?php ui_karte_start(['titel' => 'Einsatz und Transport', 'klasse' => 'form-block-einsatz']); ?>
       <?php $gruppeRendern('einsatz'); ?>
@@ -1494,12 +1483,12 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
     <?php endif; ?>
 
     <?php /* ---- GRUPPE 8: Einsatzphasen --------------------------------------
-             NACH UNTEN GEWANDERT. Die Phasen standen ganz oben, vor
-             den PatientInnendaten — an der Stelle, an der man sie beim
-             Nachtragen zuerst braucht. Beim BEARBEITEN, dem häufigeren Fall,
-             stehen sie meist schon vollständig da und schoben alles andere nach
-             unten. Jetzt stehen sie dort, wo sie hingehören: bei den
-             Zeitangaben, unmittelbar über der Reanimation. */ ?>
+             NACH UNTEN GEWANDERT. Die Phasen standen ganz oben, vor den
+             PatientInnendaten — an der Stelle, an der man sie beim Nachtragen
+             zuerst braucht. Beim BEARBEITEN, dem häufigeren Fall, stehen sie
+             meist schon vollständig da und schoben alles andere nach unten.
+             Deshalb stehen sie dort, wo sie hingehören: bei den Zeitangaben,
+             unmittelbar über der Reanimation. */ ?>
     <?php /* KEIN Hinweistext mehr: Die Liste sortiert sich sofort
              beim Verlassen eines Zeitfelds — was sich selbst ordnet, muss
              nicht erklaeren, in welcher Reihenfolge man es eintraegt. Der
@@ -1520,12 +1509,12 @@ ui_seite_start(['titel' => $editing ? 'Einsatz bearbeiten' : 'Einsatz nachtragen
              Formularfeld an den Server, sondern in die Huelle. Was in der
              Huelle steht, zaehlt der Browser nach dem Entsperren nach. */ ?>
     <?php ui_karte_start(['titel' => 'Reanimation',
-                          /* „keine" NUR OHNE HUELLE (Nr. 456, E-BR5-10): Das
-                             weiss der Server. Mit Huelle steht hier zunaechst
-                             nichts; der Browser setzt die Zahl, „gesperrt“
-                             oder „nicht lesbar“. Bis Web 23.7.0 stand „keine“
-                             auch im gesperrten Formular eines Einsatzes mit
-                             Reanimation. */
+                          /* „keine" NUR OHNE HUELLE: Das weiss der Server.
+                             Mit Huelle steht hier zunaechst nichts; der
+                             Browser setzt die Zahl, „gesperrt“ oder „nicht
+                             lesbar“. „keine“ darf im gesperrten Formular
+                             eines Einsatzes mit Reanimation nicht stehen.
+                             */
                           'stand' => $ortHuelleB64 !== null ? '' : 'keine',
                           'offen' => false,
                           'geschuetzt' => true,
@@ -1585,7 +1574,7 @@ const DIENSTBEGINN_MIN = <?= !empty($tag['started_at'])
       + (int)substr(fmt_local((string)$tag['started_at']), 3, 2)
     : 'null' ?>;
 const REA_ARTEN = <?= json_js($REA_ARTEN, JSON_UNESCAPED_UNICODE) ?>;
-/* Die Einsatzhuelle und was zu ihr gehoert (S11-05b, siehe oben im PHP). */
+/* Die Einsatzhuelle und was zu ihr gehoert (siehe oben im PHP). */
 const ORT = <?= json_js([
     'huelle'  => $ortHuelleB64,
     'beginn'  => $ortBeginn,
@@ -1606,21 +1595,8 @@ function wegKnopf(titel, ziel) {
   rm.type = 'button';
   rm.className = 'knopf knopf-symbol knopf-gefahr zeile-weg';
   rm.title = titel;
-  /* KEIN RUECKFALL MEHR, und der Grund gehoert dazu (Nr. 42, Web 19.4.2).
-   *
-   * Hier stand `(typeof edSymbol === 'function') ? edSymbol(...)` mit dem
-   * Malkreuz als Rueckfall und dem Vermerk, `symbol.js` lade „erst am
-   * Seitenende (ui_seite_ende)".
-   * Der Vermerk war FALSCH: `symbol.js` kommt aus `ui_geruest_ende()`
-   * (Zeile 1570) und damit als erstes Skript der Seite — dieser Aufbau steht
-   * ab Zeile 1593, also danach. Nachgemessen am 14.09.2026 am laufenden
-   * Formular: `typeof edSymbol` ist `function`, und alle acht
-   * Entfernen-Knoepfe tragen ein SVG; KEINER das Zeichen. Der Zweig war seit
-   * seiner Entstehung tot.
-   *
-   * Ein toter Zweig mit falscher Begruendung ist schlimmer als keiner: Die
-   * naechste Person liest den Vermerk und glaubt ihn — das Konzept der
-   * Mockup-Runde hat ihn geglaubt und eine Ausnahme dafuer vorgesehen. */
+  /* KEIN RUECKFALL, falls `edSymbol` fehlt: `symbol.js` kommt aus
+   * `ui_geruest_ende()` und damit als erstes Skript der Seite. */
   rm.innerHTML = edSymbol('schliessen', '', titel);
   rm.addEventListener('click', () => {
     ziel().remove();
@@ -1635,9 +1611,10 @@ function addRow(no, time) {
   div.className = 'phasen-eingabe';
   const sel = document.createElement('select');
   sel.name = 'ph_no[]';
-  // Die Zeile hat keine sichtbare Beschriftung je Feld — der Kopf der Karte
-  // sagt „Phasen". Ohne Namen las ein Screenreader „Auswahl" und
-  // „Eingabefeld" (axe `select-name`, `label-title-only`, F-MA-22).
+  // Die Zeile hat keine sichtbare Beschriftung je Feld — der Kopf
+  // der Karte sagt „Phasen". Ohne Namen las ein Screenreader
+  // „Auswahl" und „Eingabefeld" (axe `select-name`,
+  // `label-title-only`).
   sel.setAttribute('aria-label', 'Phase');
   for (let p = 2; p <= 9; p++) {
     const o = document.createElement('option');
@@ -1646,7 +1623,7 @@ function addRow(no, time) {
     sel.appendChild(o);
   }
   const t = document.createElement('input');
-  // Textfeld statt type="time" (E1): Native Zeitfelder zeigen je nach
+  // Textfeld statt type="time": Native Zeitfelder zeigen je nach
   // Systemsprache 12 Stunden mit AM/PM. Format und Maske sichert
   // assets/zeitfeld.js — die Klasse genuegt, das Feld wird auch nachtraeglich
   // erfasst. Serverseitig prueft weiterhin local_to_utc().
@@ -1658,7 +1635,7 @@ function addRow(no, time) {
   return sel;
 }
 
-/* ---- Sofort sortieren (E-P3-34, Funktionsaenderung b) ---------------------
+/* ---- Sofort sortieren (Funktionsaenderung b) ---------------------
  *
  * Die Liste ordnet sich, sobald ein Zeitfeld verlassen wird — kein
  * Hinweistext mehr. Zeilen ohne Zeit bleiben hinten in Eingabereihenfolge.
@@ -1699,18 +1676,16 @@ document.getElementById('phaserows').addEventListener('focusout', ev => {
   }
 });
 
-/* ---- Reanimationen (A4.3) ------------------------------------------------
+/* ---- Reanimationen ------------------------------------------------
  * Aufbau wie bei den Phasen: Die Zeilen entstehen im Browser, die Zeitfelder
  * tragen die Klasse 'zeitfeld' — assets/zeitfeld.js erfasst sie ueber
  * seinen Beobachter, ohne dass hier etwas davon zu wissen ist.
  *
- * KEINE NAMEN MEHR (S11-05b). Bis Web 22.0.4 hiessen die Felder
- * rea[<n>][ev][<m>]… und gingen als Formularfelder an den Server. Seit die
- * Reanimation in der Einsatzhuelle liegt, liest `reaEinsammeln()` sie beim
- * Absenden aus dem Baum, in der Reihenfolge, in der sie dastehen; die
- * Klassen `rea-start`, `rea-art`, `rea-zeit` sind die Anker dafuer. Ein Feld
- * mit `name` ginge im Klartext mit — das ist der Fehler, den dieser Umbau
- * behebt (F-S11-41).
+ * KEINE NAMEN. Die Reanimation liegt in der Einsatzhuelle:
+ * `reaEinsammeln()` liest sie beim Absenden aus dem Baum, in der
+ * Reihenfolge, in der sie dastehen; die Klassen `rea-start`, `rea-art`,
+ * `rea-zeit` sind die Anker dafuer. Ein Feld mit `name` ginge im
+ * Klartext mit — das darf nicht sein.
  */
 let reaZaehler = 0;
 
@@ -1744,13 +1719,11 @@ function reaSitzung(daten) {
   box.dataset.nr = n;
 
   const kopf = document.createElement('div');
-  /* Nur `phasen-eingabe`. Bis Web 19.3.1 stand hier zusaetzlich `rea-kopf`
-     und am <label> darunter `rea-beginn` — zwei Klassen ohne Regel, ohne
-     Leser und ohne Wirkung (Backlog Nr. 41, entschieden am 12.09.2026). Das
-     Aussehen kam von `phasen-eingabe` beziehungsweise von der Elementregel
-     fuer `label`; die Kopfzeile einer Reanimationssitzung soll sich von einer
-     Phasenzeile NICHT abheben. Wer das aendern will, braucht ein Mockup und
-     eine Freigabe (Design.md 1) — und dann erst die Klasse. */
+  /* Nur `phasen-eingabe`. Das Aussehen kam von `phasen-eingabe`
+     beziehungsweise von der Elementregel fuer `label`; die Kopfzeile einer
+     Reanimationssitzung soll sich von einer Phasenzeile NICHT abheben. Wer
+     das aendern will, braucht ein Mockup und eine Freigabe (Design.md 1) —
+     und dann erst die Klasse. */
   kopf.className = 'phasen-eingabe';
   const lab = document.createElement('label');
   lab.textContent = 'Reanimationsbeginn';
@@ -1781,14 +1754,13 @@ function reaSitzung(daten) {
   return start;
 }
 
-/* ---- DIE EINSATZHUELLE IM FORMULAR (S11-05b, E-S11-45) -------------------
+/* ---- DIE EINSATZHUELLE IM FORMULAR -------------------
  *
  * Phasenorte und Reanimation liegen verschlossen; das Formular oeffnet die
- * Huelle nach dem Entsperren, fuellt die Reanimationskarte und merkt sich die
- * Orte der Phasen. Beim Speichern rechnet `EdOrtsdaten.einsatzZeiten()` die
- * Zeiten wie der Server, legt Orte und Reanimation in eine neue Huelle und
- * verschliesst sie. (Bis Web 22.7.0 kamen Orte und Reanimation des
- * Altbestands aus den Klartextspalten, `ORT.alt` und `REA_START`.)
+ * Huelle nach dem Entsperren, fuellt die Reanimationskarte und merkt sich
+ * die Orte der Phasen. Beim Speichern rechnet `EdOrtsdaten.einsatzZeiten()`
+ * die Zeiten wie der Server, legt Orte und Reanimation in eine neue Huelle
+ * und verschliesst sie.
  *
  * GEHT DIE HUELLE NICHT AUF, WIRD NICHT GESPEICHERT. Sonst ersetzte das
  * Speichern eine Huelle, die niemand lesen konnte, durch eine ohne Orte und
@@ -1837,7 +1809,7 @@ async function ortOeffnen(ck) {
     reaVorschau();
   } catch (e) {
     EdOrtsdaten.melden(e, 'einsatz', ORT.einsatz);
-    reaVorschau('nicht lesbar');   // Nr. 456: nicht „keine" — es weiss niemand
+    reaVorschau('nicht lesbar');   // Nicht „keine" — es weiss niemand
     ORT_GESPERRT = e && e.grund === 'kein_paar'
       ? 'Für dieses Konto ist noch kein Schlüssel für Uhr und Handy eingerichtet — '
         + 'Phasenorte und Reanimation lassen sich nicht verschlüsseln. Einrichten: Einstellungen → Geräte.'
@@ -1895,17 +1867,17 @@ let PAT_CK = null;
 
 /* ---- ORTSFELDER (assets/ortsfeld.js) -------------------------------------
  *
- * Hier standen bis Web 6.0.0 rund 180 Zeilen: Photon-Abfrage,
- * Plus-Code-Erkennung, Chip, Zustandszeile, Platzhalterwechsel — alles fest an
- * die Kennungen `locaddr`, `loclat`, `loclon`, `locstate` gebunden
- * (Vorpruefung V8). Mit dem Abfahrtort und der Zielklinik waeren daraus drei
- * fast gleiche Faelle auf DIESER Seite geworden und drei weitere in der
- * Stammdatenpflege. Sie sind jetzt eine Komponente; hier steht nur noch, WELCHE
- * Verwendungen es gibt und wie sie sich unterscheiden.
+ * Hier fest verdrahtet stuende alles: Photon-Abfrage, Plus-Code-Erkennung,
+ * Chip, Zustandszeile, Platzhalterwechsel — alles fest an die Kennungen
+ * `locaddr`, `loclat`, `loclon`, `locstate` gebunden (Vorpruefung V8). Mit
+ * dem Abfahrtort und der Zielklinik waeren daraus drei fast gleiche Faelle
+ * auf DIESER Seite geworden und drei weitere in der Stammdatenpflege. Deshalb
+ * ist es eine Komponente; hier steht nur, WELCHE Verwendungen es gibt und wie
+ * sie sich unterscheiden.
  */
 
 // Einsatzort: das Textfeld ist zugleich das Suchfeld — die Adresse IST hier die
-// Bezeichnung. Unveraendertes Verhalten seit Web 3.x.
+// Bezeichnung.
 const ortEinsatz = EdOrtsfeld.init({
   praefix: 'loc',
   bezeichnungPlatzhalter: 'Bezeichnung des Einsatzortes'
@@ -1917,17 +1889,16 @@ const ortStart = EdOrtsfeld.init({
   bezeichnungPlatzhalter: 'Bezeichnung des Abfahrtortes'
 });
 
-/* ---- Die aufgezeichnete Spur fuer den Kartendialog (S9/AP2, E-S9-06 b) ----
+/* ---- Die aufgezeichnete Spur fuer den Kartendialog ----
  *
- * WER DEN EINSATZORT NACHTRAEGT, HAT DIE SPUR — und der Ort liegt fast immer
- * auf ihr. Der Dialog zeichnet sie deshalb, und bei leerem Feld oeffnet die
- * Karte gleich darauf (Backlog Nr. 147, PS-11).
+ * WER DEN EINSATZORT NACHTRAEGT, HAT DIE SPUR — und der Ort liegt fast
+ * immer auf ihr. Der Dialog zeichnet sie deshalb, und bei leerem Feld
+ * oeffnet die Karte gleich darauf.
  *
- * GEHOLT WIRD UEBER `api/mission.php`, NICHT EINGEBETTET. Das ist die Vorgabe
- * aus E-S9-06 b, und der Grund liegt in S11: Wenn die Spur eines Tages
- * verschluesselt reist, aendert sich nur der Abholweg — die Seite bliebe, wie
- * sie ist. Eine in das Formular eingebettete Spur waere dagegen eine zweite
- * Stelle, an der Ortsdaten im Klartext stehen.
+ * GEHOLT WIRD UEBER `api/mission.php`, NICHT EINGEBETTET. Der Grund: Wenn die
+ * Spur eines Tages verschluesselt reist, aendert sich nur der Abholweg — die
+ * Seite bliebe, wie sie ist. Eine in das Formular eingebettete Spur waere
+ * dagegen eine zweite Stelle, an der Ortsdaten im Klartext stehen.
  *
  * ERST BEIM OEFFNEN, UND NUR EINMAL. Das Konzept sagt „holt sie beim Laden";
  * gebaut ist es als Funktion, die beim ERSTEN Oeffnen des Dialogs abruft und
@@ -1939,12 +1910,10 @@ const ortStart = EdOrtsfeld.init({
  * seinen Ausschnitt. */
 const SPUR_EINSATZ = <?= $editing ? json_encode((string)$id) : 'null' ?>;
 let spurVersprechen = null;
-/* SEIT S11-05b GEOEFFNET IM BROWSER. Bis dahin las diese Funktion `d.track`,
- * und das liefert `api/mission.php` seit S11-04c nicht mehr — der Dialog zeigte
- * still keine Spur (F-S11-42). Jetzt kommen die Stuecke und werden mit dem
- * Kontoschluessel geoeffnet, wie in der Einsatzansicht. Ohne Schluessel gibt
- * es keine Spur; das Versprechen wird dann NICHT behalten, damit ein Oeffnen
- * nach dem Entsperren sie doch zeigt. */
+/* GEOEFFNET IM BROWSER. Es kommen die Stuecke und werden mit dem
+ * Kontoschluessel geoeffnet, wie in der Einsatzansicht. Ohne Schluessel
+ * gibt es keine Spur; das Versprechen wird dann NICHT behalten, damit ein
+ * Oeffnen nach dem Entsperren sie doch zeigt. */
 /* EINE ANTWORT FUER BEIDE: Kartendialog und Speichern brauchen dieselbe
  * Einsatzzeile samt Stuecken. Gehalten wird nur eine gelungene Antwort; eine
  * gescheiterte holt der naechste Aufruf neu. */
@@ -1987,7 +1956,7 @@ async function ortSpurPunkte() {
            duenn: d.spur_stuecke.some(st => st.stufe === 3) };
 }
 
-// Pin-Blatt (Geolocation, Kartendialog) an beide Felder haengen (E-P3-34).
+// Pin-Blatt (Geolocation, Kartendialog) an beide Felder haengen.
 EdOrtswahl.registriere('loc', ortEinsatz, { spur: spurHolen });
 EdOrtswahl.registriere('start', ortStart, { spur: spurHolen });
 
@@ -1995,25 +1964,24 @@ EdOrtswahl.registriere('start', ortStart, { spur: spurHolen });
  * NAMEN und daneben eine Koordinate, deshalb getrennte Suche: „Klinikum
  * Talwang" ist keine Adresse, und eine Adresssuche im selben Feld schriebe den
  * Namen weg. Trifft die Eingabe einen Stammdatensatz, kommen dessen Koordinaten
- * mit und bleiben ueberschreibbar (A13l). */
+ * mit und bleiben ueberschreibbar. */
 const LOC_FELDER = <?= json_js($LOC_FELDER, JSON_UNESCAPED_UNICODE) ?>;
-/* Verschluesselte Ortsfelder des Katalogs (S11-05b): Feldname -> Komponente.
- * Gefuellt und eingesammelt werden sie wie die uebrigen Blobfelder, nur ueber
+/* Verschluesselte Ortsfelder des Katalogs: Feldname -> Komponente. Gefuellt
+ * und eingesammelt werden sie wie die uebrigen Blobfelder, nur ueber
  * `setzen()`/`werte()` statt ueber `value`. */
 const ORTSFELD_PAT = {};
 
 /* ---- Textfelder mit Vorschlagsliste (Katalog `suggest_src`) ---------------
  *
- * Bis Web 15.5.2 hingen hier native `<datalist>`-Listen am Feld — an den
- * Besatzungsfeldern die einzige Vorschlagsquelle, und auf dem Handy zeigte
- * der Browser sie oft gar nicht (Backlog 68). Jetzt zeichnet derselbe
- * Baustein, der auch am Ortsfeld haengt (E-S9-07): eine Liste unter dem Feld,
- * mit Gruppenzeile, Tastatur und Uebernahme auf `mousedown`.
+ * Native `<datalist>`-Listen hingen hier nicht: Auf dem Handy zeigt der
+ * Browser sie oft gar nicht. Deshalb zeichnet derselbe Baustein, der
+ * auch am Ortsfeld haengt: eine Liste unter dem Feld, mit Gruppenzeile,
+ * Tastatur und Uebernahme auf `mousedown`.
  *
  * DIE GRUPPENZEILE STEHT AUCH BEI EINER EINZIGEN GRUPPE — anders als am
  * Einsatzort. Sie sagt, woher die Namen kommen („Vorlagen des Standorts") und
  * damit zugleich, dass ein Name daneben erlaubt ist: Wer aushilft, steht oft
- * nicht in den Stammdaten (E8). Ohne die Zeile saehe die Liste wie eine
+ * nicht in den Stammdaten. Ohne die Zeile saehe die Liste wie eine
  * Auswahl aus, und genau das ist sie nicht. */
 const SUGGEST_FELDER = <?= json_js($SUGGEST_FELDER, JSON_UNESCAPED_UNICODE) ?>;
 
@@ -2068,24 +2036,24 @@ const ORTSFELDER = LOC_FELDER.map(lf => {
     vorschlaege: lf.vorschlaege,
     bezeichnungPlatzhalter: 'Bezeichnung'
   });
-  /* Der Pin-Knopf haengt am Katalogfeld (E-S9-06 d) — heute ist das genau
-   * das Transportziel. Dieselbe Spur wie am Einsatzort: Es ist derselbe
+  /* Der Pin-Knopf haengt am Katalogfeld — heute ist das genau das
+   * Transportziel. Dieselbe Spur wie am Einsatzort: Es ist derselbe
    * Einsatz, und das Ziel liegt an ihrem Ende. */
   if (steuer && lf.ortswahl) { EdOrtswahl.registriere(lf.praefix, steuer, { spur: spurHolen }); }
   if (steuer && lf.pat) { ORTSFELD_PAT[lf.pat] = { steuer, praefix: lf.praefix }; }
   return steuer;
 }).filter(Boolean);
 
-/* ---- Abfahrtort: Regel waehlen, manuelles Feld ein-/ausblenden (E34) ------
+/* ---- Abfahrtort: Regel waehlen, manuelles Feld ein-/ausblenden ------
  *
  * Der manuelle Ort bleibt beim Umschalten STEHEN und wird nur verborgen. Er
  * wandert erst beim Speichern in den Blob, und auch das nur bei gewaehlter
  * Regel „Manueller Ort" — wer versehentlich umschaltet, verliert seine Eingabe
  * also nicht, und wer bewusst umschaltet, laesst keine Angabe zurueck, die
  * nirgends mehr gilt. */
-/* BEIDE ELEMENTE KOENNEN FEHLEN (Web 7.0.0): Hat der Einsatz eine
- * GPS-Aufzeichnung, gibt das Formular den ganzen Block gar nicht erst aus. Das
- * Skript darf daran nicht scheitern — alles Weitere unten fragt deshalb
+/* BEIDE ELEMENTE KOENNEN FEHLEN: Hat der Einsatz eine GPS-Aufzeichnung,
+ * gibt das Formular den ganzen Block gar nicht erst aus. Das Skript
+ * darf daran nicht scheitern — alles Weitere unten fragt deshalb
  * `startSel` ab, statt seine Existenz vorauszusetzen. */
 const startSel = document.getElementById('start_src');
 const startBox = document.getElementById('startfields');
@@ -2095,7 +2063,7 @@ if (startSel && startBox) {
   });
 }
 
-/* ---- Wertabhaengige Unterfelder (V4, A5) ---------------------------------
+/* ---- Wertabhaengige Unterfelder ---------------------------------
  *
  * Gegenstueck zu `show_if` im Feldkatalog. Der Anfangszustand kommt vom Server;
  * hier wird nur nachgezogen, was sich waehrend des Ausfuellens aendert.
@@ -2103,13 +2071,12 @@ if (startSel && startBox) {
  * Anders als bei den Filtern (`role_gate` und Geschwister) wird hier nicht nur
  * versteckt: Der Server LEERT ein ausgeblendetes Unterfeld beim Speichern.
  * Deshalb ist die Aenderung sichtbar, bevor sie wirkt — das Feld verschwindet
- * vor dem Absenden und nicht danach (A5). */
-/* WERT EINES KATALOGFELDS, AUCH ALS SEGMENTWAHL (OF-07, E-OF-33). Seit die
- * Transportart drei Radios statt eines Dropdowns ist, traegt der Name
- * `f_<spalte>` mehrere Elemente, und das erste davon ist das verborgene
- * Radio ohne Wert — `querySelector(…).value` laese immer „". Gefragt wird
- * deshalb das GEWAEHLTE Radio; ein Dropdown oder Textfeld liefert seinen
- * Wert wie bisher. */
+ * vor dem Absenden und nicht danach. */
+/* WERT EINES KATALOGFELDS, AUCH ALS SEGMENTWAHL. Die Transportart
+ * besteht aus drei Radios: Der Name `f_<spalte>` traegt
+ * mehrere Elemente, und das erste davon ist das verborgene Radio ohne
+ * Wert — `querySelector(…).value` laese immer „". Gefragt wird deshalb
+ * das GEWAEHLTE Radio; ein Dropdown oder Textfeld liefert seinen Wert. */
 function katalogQuellen(spalte) {
   return [...document.querySelectorAll('[name="f_' + spalte + '"]')];
 }
@@ -2138,18 +2105,18 @@ document.querySelectorAll('.showif').forEach(box => {
  * Entsperrdialog an; wird er abgebrochen, bleibt es beim bisherigen Verhalten
  * (Hinweis sichtbar, Felder gesperrt) — und damit auch beim Schutz aus
  * speicherePat(): ohne PAT_CK wird der vorhandene Blob nicht angefasst. */
-/* WAS DER RIEGEL SPERRT: alles, was im pat_blob landet. Das sind seit dem
- * Umbau in Gruppen (Web 7.0.0) zwei getrennte Bereiche der Seite — die
- * PatientInnendaten (`#patfields`) und der Ortsteil der Gruppe „Einsatz"
- * (`#patort`: Einsatzort, Beschreibung, manueller Abfahrtort).
+/* WAS DER RIEGEL SPERRT: alles, was im pat_blob landet. Das sind zwei
+ * getrennte Bereiche der Seite — die PatientInnendaten (`#patfields`)
+ * und der Ortsteil der Gruppe „Einsatz" (`#patort`: Einsatzort,
+ * Beschreibung, manueller Abfahrtort).
  *
  * NICHT gesperrt wird die Auswahl des Abfahrtorts daneben: Sie speichert eine
  * REGEL im Klartext und bleibt bedienbar. Sie ist ein <select> und faellt schon
  * deshalb nicht unter diesen Selektor — die Auswahl ist trotzdem ausdruecklich
  * gemeint und keine Nachlaessigkeit. */
-/* DER RIEGEL FASST AUCH `textarea`, seit die Notizen im Blob liegen (S9/AP7).
- * Bis dahin stand hier nur `input` — richtig, solange jedes verschluesselte
- * Feld einzeilig war. Die Notiz ist das einzige mehrzeilige Feld des
+/* DER RIEGEL FASST AUCH `textarea`, weil die Notizen im Blob liegen.
+ * `input` allein waere nur richtig, solange jedes verschluesselte
+ * Feld einzeilig ist. Die Notiz ist das einzige mehrzeilige Feld des
  * Formulars; ohne die Erweiterung waere sie bei gesperrtem Schluessel
  * bedienbar geblieben, und was jemand hineingeschrieben haette, waere beim
  * Speichern spurlos verschwunden (`if (!PAT_CK) return;` unten). */
@@ -2166,16 +2133,17 @@ function ortsfeldPatSperren(zu) {
   });
 }
 
-/* FERTIG-MARKE AM FORMULAR (Web 23.5.1, Backlog Nr. 407).
+/* FERTIG-MARKE AM FORMULAR.
  *
  * patLaden() laeuft asynchron: Erst nach dem Entschluesseln setzt es die
  * Ortschips von Einsatz- und Abfahrtort. Wer vorher am Ortsfeld arbeitet,
  * dem setzt es den alten Ort hinterher wieder hinein — die Bedienprobe hat
- * das in WebKit jeden dritten Lauf gezeigt (F-R17-79), ein Mensch, der
- * schneller tippt, als der Browser entschluesselt, ebenso. Die Marke
+ * das in WebKit jeden dritten Lauf gezeigt, ein Mensch, der schneller
+ * tippt, als der Browser entschluesselt, ebenso. Die Marke
  * `data-pat-geladen` sagt, wann das vorbei ist: `offen` nach dem
- * Entschluesseln, `gesperrt`, wenn der Schluessel fehlt. Sie wird zu Beginn
- * jedes Laufs geloescht, weil „Entsperren" ihn ein zweites Mal startet. */
+ * Entschluesseln, `gesperrt`, wenn der Schluessel fehlt. Sie wird zu
+ * Beginn jedes Laufs geloescht, weil „Entsperren" ihn ein zweites Mal
+ * startet. */
 const PAT_FORM = document.getElementById('missionform');
 async function patLaden(){
   delete PAT_FORM.dataset.patGeladen;
@@ -2185,7 +2153,7 @@ async function patLaden(){
     document.querySelectorAll(PAT_INPUTS).forEach(i => i.disabled = true);
     ortsfeldPatSperren(true);
     reaSperren(true);
-    if (ORT.huelle) { reaVorschau('gesperrt'); }   // Nr. 456
+    if (ORT.huelle) { reaVorschau('gesperrt'); }
     PAT_FORM.dataset.patGeladen = 'gesperrt';
     return;
   }
@@ -2204,7 +2172,7 @@ async function patLaden(){
     if (o.dx != null) document.getElementById('pat_dx').value = o.dx;
     if (o.site_desc != null) document.getElementById('pat_site_desc').value = o.site_desc;
     if (o.age != null) document.getElementById('pat_age').value = o.age;
-    /* KATALOGFELDER MIT 'store' => 'pat' (S9/AP7). Reihenfolge: Blob zuerst,
+    /* KATALOGFELDER MIT 'store' => 'pat'. Reihenfolge: Blob zuerst,
        Spalte nur als Rueckfall — ein bereits angehobener Einsatz hat beides,
        und der Blob ist der neuere Stand. */
     for (const col of Object.keys(PAT_KAT)) {
@@ -2223,8 +2191,8 @@ async function patLaden(){
     ortshoeheAlt = o.ortshoehe != null ? Number(o.ortshoehe) : null;
     if (o.loc) {
       // addr steht unveraendert im Textfeld — auch dann, wenn dort noch eine
-      // Zahlendarstellung aus einem Altdatensatz liegt (E11, kein stilles
-      // Umschreiben). Erst beim naechsten Speichern verlangt E4 eine Bezeichnung.
+      // Zahlendarstellung aus einem Altdatensatz liegt (kein stilles
+      // Umschreiben). Erst beim naechsten Speichern verlangt die Regel eine Bezeichnung.
       ortEinsatz.setzen(o.loc);
     }
     // Manueller Abfahrtort, analog zum Einsatzort (Konzept 4.6.1). Er bleibt
@@ -2243,8 +2211,8 @@ document.getElementById('unlockbtn').addEventListener('click', () => patLaden())
 // Geburtsdatum gesetzt ist. Ohne Geburtsdatum (unbekannte Person) bleibt es
 // von Hand eintragbar.
 function zeigeAlter(){
-  /* Das Feld zeigt TT.MM.JJJJ (Konzept OF, E-OF-44); gerechnet wird mit ISO.
-     Die Umrechnung steht hier im Browser, weil das Geburtsdatum
+  /* Das Feld zeigt TT.MM.JJJJ; gerechnet wird mit ISO. Die
+     Umrechnung steht hier im Browser, weil das Geburtsdatum
      verschluesselt wird und den Server nie im Klartext erreicht. */
   const dob = EdFormat.datumLesen(document.getElementById('pat_dob').value)
            || document.getElementById('pat_dob').value.trim();
@@ -2262,9 +2230,7 @@ function zeigeAlter(){
 }
 // Zweistellige Jahreszahlen (z. B. "23.04.33"): gleitende Fensterregel —
 // zunaechst 2000+JJ; laege das Datum damit in der Zukunft, stattdessen
-// 1900+JJ. Bis Web 24.3 korrigierte das hier, was der native Kalender aus
-// "33" machte ("0033-04-23"); seit dem Datumsfeld TT.MM.JJJJ (Konzept OF,
-// E-OF-44) greift sie auf die deutsche Form und erst beim VERLASSEN des
+// 1900+JJ. Sie greift auf die deutsche Form und erst beim VERLASSEN des
 // Feldes (`change`) — beim Tippen von "19…" fuhre sie sonst dazwischen.
 function korrigiereZweistelligesJahr(){
   const feld = document.getElementById('pat_dob');
@@ -2295,14 +2261,14 @@ document.getElementById('missionform').addEventListener('submit', async ev => {
     if (!feld.pruefe(BEZ_FEHLT)) { ev.preventDefault(); return; }
   }
 
-  /* OHNE SCHLUESSEL KEIN SPEICHERN (S11-05b). Bis Web 22.0.4 ging das
-   * Formular gesperrt ab, und der Blob blieb, wie er war. Seit Phasenorte und
-   * Reanimation in der Einsatzhuelle liegen, muss sie bei jedem Speichern neu
-   * verschlossen werden — die Phasenzeiten koennten sich geaendert haben. */
+  /* OHNE SCHLUESSEL KEIN SPEICHERN. Gesperrt geht das Formular nicht ab.
+   * Phasenorte und Reanimation liegen in der Einsatzhuelle, und die muss
+   * bei jedem Speichern neu verschlossen werden — die Phasenzeiten koennten
+   * sich geaendert haben. */
   ev.preventDefault();
   if (!PAT_CK) { await patLaden(); if (!PAT_CK) { return; } }
   if (ORT_GESPERRT) { ortFehler(ORT_GESPERRT); return; }
-  // E4: Koordinaten ohne Bezeichnung ergaeben in den Listen wieder ein
+  // BEZEICHNUNG: Koordinaten ohne Bezeichnung ergaeben in den Listen wieder ein
   // Zahlenfragment. Die Pruefung steht VOR dem Verschluesseln, damit erst gar
   // kein Blob entsteht — und hinter dem PAT_CK-Riegel oben: bei gesperrter
   // Verschluesselung sind die Felder leer und gesperrt, dort waere die
@@ -2313,8 +2279,8 @@ document.getElementById('missionform').addEventListener('submit', async ev => {
   const missionNo = document.getElementById('pat_mission_no').value.trim();
   const last  = document.getElementById('pat_last').value.trim();
   const first = document.getElementById('pat_first').value.trim();
-  /* TT.MM.JJJJ im Feld, ISO im Blob (E-OF-44); ein Wert, der kein Tag ist,
-     haelt das Datumsfeld schon an (`setCustomValidity`, datumsfeld.js). */
+  /* TT.MM.JJJJ im Feld, ISO im Blob; ein Wert, der kein Tag ist, haelt das
+     Datumsfeld schon an (`setCustomValidity`, datumsfeld.js). */
   const dobFeld = document.getElementById('pat_dob').value.trim();
   const dob   = dobFeld === '' ? '' : EdFormat.datumLesen(dobFeld);
   if (dobFeld !== '' && dob === '') {
@@ -2330,21 +2296,20 @@ document.getElementById('missionform').addEventListener('submit', async ev => {
   if (dob !== '')   o.dob   = dob;
   if (dx !== '')    o.dx    = dx;
   // Eigener Schluessel auf oberster Ebene, NICHT in loc: 'loc' entsteht nur bei
-  // gefuellter Adresse, eine Beschreibung ohne Ortsangabe ginge sonst verloren (E5).
+  // gefuellter Adresse, eine Beschreibung ohne Ortsangabe ginge sonst verloren.
   if (siteDesc !== '') o.site_desc = siteDesc;
-  /* KATALOGFELDER MIT 'store' => 'pat' (S9/AP7). Ein leeres Feld erzeugt
+  /* KATALOGFELDER MIT 'store' => 'pat'. Ein leeres Feld erzeugt
      KEINEN Schluessel — dieselbe Regel wie oben: Der Blob traegt nur, was
      dasteht. Die Laengengrenze steht am `maxlength` des Feldes; der Server
      kann sie nicht mehr pruefen, weil er den Inhalt nicht sieht. Das gilt
      fuer jedes verschluesselte Feld und ist der Preis der Zusage. */
   for (const col of Object.keys(PAT_KAT)) {
     if (ORTSFELD_PAT[col]) {
-      /* Ortsfeld: {addr, lat, lon} wie `loc`; nur mit Bezeichnung (E4), die
+      /* Ortsfeld: {addr, lat, lon} wie `loc`; nur mit Bezeichnung, die
        * Pruefung oben (`ORTSFELDER`) hat Koordinaten ohne Namen abgewiesen.
-       * AUSGEBLENDET HEISST LEER (V4, A5) — bis S11-05b leerte der Server ein
-       * Feld, dessen `show_if` nicht galt („ambulant" mit Zielklinik waere ein
-       * Widerspruch). Den Wert sieht er jetzt nicht mehr; die Regel gilt
-       * deshalb hier. */
+       * AUSGEBLENDET HEISST LEER — ein Feld, dessen `show_if` nicht gilt,
+       * geht leer hinaus („ambulant" mit Zielklinik waere ein Widerspruch).
+       * Den Wert sieht der Server nicht; die Regel gilt deshalb hier. */
       const adresse = document.getElementById(ORTSFELD_PAT[col].praefix + 'addr');
       if (adresse && adresse.closest('[hidden]')) { continue; }
       const w = ORTSFELD_PAT[col].steuer.werte();
@@ -2394,13 +2359,12 @@ document.getElementById('missionform').addEventListener('submit', async ev => {
     return;
   }
   document.getElementById('ort_phasen').value = JSON.stringify(zeiten.phasen);
-  /* DIE HOEHE DES EINSATZORTS (S11-05b) — bis dahin rechnete sie der Server
-   * nach dem Speichern (`compute_site_elevation()`), aus der Klartextspur.
-   * Jetzt rechnet sie der Browser aus der geoeffneten Spur und den eben
-   * gerechneten Phasenzeiten und legt sie in den Blob (`ortshoehe`). Ein
-   * vorhandener Wert bleibt, wenn keine Spur zu haben ist oder sie
-   * ausgeduennt ist (Stufe 3) — dieselbe Regel wie bisher am Server: Wer an
-   * einem alten Einsatz eine Zeit berichtigt, verliert die Hoehe nicht. */
+  /* DIE HOEHE DES EINSATZORTS rechnet der Browser; die Spur ist fuer den
+   * Server nicht lesbar. Deshalb rechnet sie der Browser aus der
+   * geoeffneten Spur und den eben gerechneten Phasenzeiten und legt sie
+   * in den Blob (`ortshoehe`). Ein vorhandener Wert bleibt, wenn keine
+   * Spur zu haben ist oder sie ausgeduennt ist (Stufe 3): Wer an einem
+   * alten Einsatz eine Zeit berichtigt, verliert die Hoehe nicht. */
   const hoeheAlt = ortshoeheAlt;
   let hoehe = null, spurDa = false, duenn = false;
   try {
@@ -2409,10 +2373,10 @@ document.getElementById('missionform').addEventListener('submit', async ev => {
   } catch (e) { spurDa = false; }
   if (hoehe === null && (!spurDa || duenn)) { hoehe = hoeheAlt; }
   if (hoehe !== null) { o.ortshoehe = hoehe; }
-  /* Über das Standbuch (KA-06b-3): Mit der Weiche an entsteht `edk2:` mit
-     dem nächsten Zähler, und das Blatt fährt im Feld `blaetter` mit — das
-     Feld entsteht nur dann; mit der Weiche aus bleibt die Anfrage, wie sie
-     war. Ein Konflikt am Blatt kommt als Fehlerseite zurück (409). */
+  /* Über das Standbuch: Mit der Weiche an entsteht `edk2:` mit dem
+     nächsten Zähler, und das Blatt fährt im Feld `blaetter` mit — das
+     Feld entsteht nur dann; mit der Weiche aus bleibt die Anfrage, wie
+     sie war. Ein Konflikt am Blatt kommt als Fehlerseite zurück (409). */
   const altBlaetter = f.querySelector('input[name="blaetter"]');
   if (altBlaetter) { altBlaetter.remove(); }
   if (Object.keys(o).length === 0) {
@@ -2438,7 +2402,7 @@ document.querySelectorAll('.parentcheck').forEach(cb => {
   });
 });
 
-/* ---- Vorbelegte Haken (Web 7.0.0, Katalogschlüssel 'vorbelegt_bei') -------
+/* ---- Vorbelegte Haken (Katalogschlüssel 'vorbelegt_bei') -------
  *
  * Anwendungsfall: NA-Begleitung bei luftgebundenem Transport. Ein Lufttransport
  * ohne Notarzt an Bord ist die Ausnahme — der Haken war deshalb der am
@@ -2451,8 +2415,8 @@ document.querySelectorAll('.parentcheck').forEach(cb => {
  * Umschalten auch dann, wenn vorher eine andere Transportart gewählt war.
  *
  * SIE HÄNGT AM `change`-EREIGNIS DER TRANSPORTART, nicht am Laden der Seite.
- * Deshalb gilt sie beim Bearbeiten genauso wie beim Nachtragen (Web 7.0.1):
- * Ein gespeicherter Wert wird nie beim Öffnen überschrieben — es passiert nur
+ * Deshalb gilt sie beim Bearbeiten genauso wie beim Nachtragen: Ein
+ * gespeicherter Wert wird nie beim Öffnen überschrieben — es passiert nur
  * etwas, wenn jemand die Transportart gerade umstellt. */
 document.querySelectorAll('input[data-vor-feld]').forEach(cb => {
   /* Die Quelle kann eine Segmentwahl sein (katalogWert() oben): Jedes ihrer
@@ -2479,8 +2443,8 @@ phasenSortieren();
 phasenZahl();
 document.getElementById('addrow').addEventListener('click', ev => {
   ev.preventDefault();
-  // Auswahlfelder AUS DEM PHASENBLOCK, nicht alle der Seite: Seit Web 5.5.0
-  // stehen weiter unten die Reanimationsereignisse, ebenfalls mit Auswahl.
+  // Auswahlfelder AUS DEM PHASENBLOCK, nicht alle der Seite: Weiter unten
+  // stehen die Reanimationsereignisse, ebenfalls mit Auswahl.
   const rows = document.querySelectorAll('#phaserows .phasen-eingabe select');
   const last = rows.length ? parseInt(rows[rows.length - 1].value) : 1;
   addRow(Math.min(last + 1, 9), '').focus();   // direkt per Tastatur bedienbar
@@ -2511,10 +2475,10 @@ document.getElementById('addrea').addEventListener('click', ev => {
       chip.appendChild(document.createTextNode(name));
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'rmx';
-      /* DASSELBE SYMBOL WIE AM KOORDINATEN-CHIP (Nr. 42, Fehlerfund 1 des
-         Konzepts): Hier stand dasselbe Malzeichen, nur als JS-Escape
-         geschrieben — und die Vollstaendigkeitspruefung sucht Zeichen, keine
-         Escape-Folgen, und hat diese Stelle deshalb nie gesehen. */
+      /* DASSELBE SYMBOL WIE AM KOORDINATEN-CHIP (Fehlerfund 1 des
+         Konzepts): Das Zeichen nicht als JS-Escape schreiben: Die
+         Vollstaendigkeitspruefung sucht Zeichen, keine Escape-Folgen.
+         */
       x.innerHTML = edSymbol('schliessen', '', name + ' entfernen');
       x.title = name + ' entfernen';
       x.addEventListener('click', () => { gewaehlt.splice(i, 1); zeichneChips(); suche(); });
@@ -2538,16 +2502,13 @@ document.getElementById('addrea').addEventListener('click', ev => {
     input.focus();
   }
 
-  /* ---- DIE TREFFERLISTE IST DER BAUSTEIN (S9/AP1, E-S9-08) ---------------
+  /* ---- DIE TREFFERLISTE IST DER BAUSTEIN ---------------
    *
-   * PS-2, und warum es ihn gab: Hier stand bis Web 15.5.2 eine eigene Liste
-   * aus Knoepfen (gestrichene Klasse `rmopt`), die auf `click` uebernahm —
-   * und daneben ein `blur`-Aufschub von 150 ms, der die Liste versteckte.
-   * Ein Mausklick ist
-   * `mousedown` -> `blur` -> `mouseup` -> `click`; wer die Taste laenger als
-   * 150 ms haelt, findet den Knopf beim `mouseup` schon `hidden`, und der
-   * Browser feuert kein `click`. Die Liste schloss, uebernommen wurde nichts.
-   * Am Finger fiel es nicht auf (ein Tipp ist kuerzer), an der Maus staendig.
+   * Ein Mausklick ist `mousedown` -> `blur` -> `mouseup` -> `click`; wer die
+   * Taste laenger als 150 ms haelt, findet den Knopf beim `mouseup` schon
+   * `hidden`, und der Browser feuert kein `click`. Die Liste schloss,
+   * uebernommen wurde nichts. Am Finger fiel es nicht auf (ein Tipp ist
+   * kuerzer), an der Maus staendig.
    *
    * Gemessen vor der Behebung mit tools/bedienprobe/ (300 ms gehaltene Maus):
    * 0 von 3 Uebernahmen — und im ersten Durchgang verschwand sogar ein
@@ -2587,9 +2548,9 @@ document.getElementById('addrea').addEventListener('click', ev => {
         art: 'frei', neu: true, wert: q
       });
     }
-    /* OHNE GRUPPENZEILE: Es gibt nur eine Sorte Vorbelegung, und die freie
-       Eingabe darunter ist keine zweite Gruppe, sondern eine Handlung
-       (M-S9-03, Anmerkung 5). */
+    /* OHNE GRUPPENZEILE: Es gibt nur eine Sorte Vorbelegung, und die
+       freie Eingabe darunter ist keine zweite Gruppe, sondern eine
+       Handlung (Anmerkung 5). */
     steuer.zeige([{ titel: null, eintraege: zeilen }], q);
   }
 

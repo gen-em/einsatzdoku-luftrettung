@@ -5,10 +5,10 @@ import kotlin.random.Random
 /**
  * Die Client-Kennungen (`client_ref`, `day_ref`) — JSON-Vertrag 8.
  *
- * DIE KENNUNG IST DER ANKER DER IDEMPOTENZ: Der Server erkennt an ihr, ob ein
- * Upload denselben Einsatz betrifft wie ein früherer. Sie muss auf **diesem
- * Gerät** eindeutig sein und darf sich niemals wiederholen — der eindeutige
- * Schlüssel auf dem Server lautet (Gerätekennung, `client_ref`).
+ * DIE KENNUNG IST DER ANKER DER IDEMPOTENZ: Der Server erkennt an ihr, ob
+ * ein Upload denselben Einsatz betrifft wie ein anderer. Sie muss auf
+ * **diesem Gerät** eindeutig sein und darf sich niemals wiederholen — der
+ * eindeutige Schlüssel auf dem Server lautet (Gerätekennung, `client_ref`).
  *
  * DIE BAUFORM IST DIE DER UHR: Präfix, fortlaufender Zähler im
  * Gerätespeicher, Zufallsanteil. **Kein Zeitstempel.** Ein Zeitstempel hätte

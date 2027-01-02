@@ -220,7 +220,7 @@ $abbildungen = [
      'day_id'     => 'Steht im Kopf des Aufrufs: der Diensttag wird vorher zugeordnet.',
      'started_at' => 'Steht im Kopf des Aufrufs: aus der Zeitpruefung der Datei.',
      'ended_at'   => 'Steht im Kopf des Aufrufs, wie started_at.',
-     'final'      => 'Steht im Kopf des Aufrufs: Dateiwert oder Bestandswert (Nr. 28).',
+     'final'      => 'Steht im Kopf des Aufrufs: Dateiwert oder Bestandswert.',
      'uhr_gesperrt' => 'Literal 1 im Satz — ein importierter Einsatz gilt wie ein von Hand angelegter.',
      'edited'     => 'Literal 1 im Satz.',
    ],
@@ -239,7 +239,7 @@ $abbildungen = [
      'dienst_day'   => 'Das Datum des Diensttags daneben, aus days.day.',
      'start_hhmm'   => 'Beginn in Ortszeit, aus started_at.',
      'start_sort'   => 'Chronologischer Sortierschluessel (Y-m-d H:i in '
-                     . 'Ortszeit), aus started_at — Schritt 15 AP9b, E-ZE-32. '
+                     . 'Ortszeit), aus started_at. '
                      . 'start_hhmm allein taugt nicht: Bei einem Dienst ueber '
                      . 'Mitternacht steht 01:10 als Zeichenkette vor 23:50.',
      'start_min'    => 'Minuten seit Mitternacht, aus start_hhmm.',
@@ -406,11 +406,12 @@ PHP;
         /* `export` mit einem Alias: Der Alias muss mitkommen, wenn er darf,
          * und wegbleiben, wenn nicht.
          *
-         * IN BACKTICKS, und die gehoeren zur Erwartung. `manual` ist auf MySQL 8.4.0 bis 8.4.10 auch als ALIAS
-         * ein reserviertes Wort; ohne die Backticks antwortete der Export
-         * dort mit 1064. Die Behebung lag einmal in
-         * `backup_lib.php` und `api/export_data.php`; seit das Register
-         * beide Listen liefert, steht sie in `mf_spalten()`.
+         * IN BACKTICKS, und die gehoeren zur Erwartung. `manual` ist auf
+         * MySQL 8.4.0 bis 8.4.10 auch als ALIAS ein reserviertes Wort;
+         * ohne die Backticks antwortet der Export dort mit 1064. Die
+         * Behebung lag einmal in `backup_lib.php` und
+         * `api/export_data.php`; seit das Register beide Listen liefert,
+         * steht sie in `mf_spalten()`.
          *
          * DIESE ZEILE IST DER RIEGEL DAVOR, dass sie wieder verschwindet.
          * Sie hat angeschlagen, als der Merge den Fix verschob, und das ist

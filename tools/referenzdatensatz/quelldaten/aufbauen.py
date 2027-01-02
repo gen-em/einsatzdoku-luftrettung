@@ -440,10 +440,10 @@ def main() -> int:
         ruhe_gesamt += len(segmente)
 
         # DIE LISTEN AM DIENST ZEIGEN AUF KENNUNGEN, die hier eben neu gebaut
-        # wurden (Konzept RD, F-RD-11). Sie sind deterministisch und bleiben bei
-        # gleichem Bestand dieselben — aendert sich ein Einsatz, kann ein Segment
-        # wegfallen oder eine andere Kennung bekommen. Dann zeigte ein Schnitt,
-        # eine Verdichtung oder eine Uebung ins Leere, und erst das Einspielen
+        # wurden. Sie sind deterministisch und bleiben bei gleichem Bestand
+        # dieselben — aendert sich ein Einsatz, kann ein Segment wegfallen oder
+        # eine andere Kennung bekommen. Dann zeigte ein Schnitt, eine
+        # Verdichtung oder eine Uebung ins Leere, und erst das Einspielen
         # braeche ab. Gemeldet wird hier, wo die Ursache liegt.
         seg_refs = {r["client_ref"] for r in segmente}
         ein_refs = {e["client_ref"] for e in d["einsaetze"] if e["client_ref"]}

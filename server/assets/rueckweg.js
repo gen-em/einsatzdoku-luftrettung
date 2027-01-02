@@ -68,7 +68,7 @@
                                                true, ['sign', 'verify']);
     const spki  = base64(await crypto.subtle.exportKey('spki', kp.publicKey));
     const pkcs8 = base64(await crypto.subtle.exportKey('pkcs8', kp.privateKey));
-    /* Zweck `rw`, ohne Bezug (KA-06b-3): `edk2:` — nie am Anteil. */
+    /* Zweck `rw`, ohne Bezug: `edk2:` — nie am Anteil. */
     return { oeffentlich: spki, privat: await EdInhalt.schreiben(ck, 'rw', '', pkcs8, 0) };
   }
 
@@ -119,10 +119,10 @@
    *   privat      `rw_privat` — der private Teil unter dem Inhaltsschlüssel
    *   nachricht   `RW_NACHRICHT`, gebaut von `rw_nachricht()` auf dem Server
    * @returns {Promise<string>} die Signatur, 64 Byte `r‖s`, Base64
-   * @throws {Error} `grund` 'form' (Tippfehler — die Meldung sagt welcher),
-   *   'passt' (der Zettel öffnet die Hülle nicht) oder 'paar' (die Hülle
-   *   geht auf, der private Teil nicht — ein Paar aus einer früheren
-   *   Einrichtung)
+   * @throws {Error} `grund` 'form' (Tippfehler — die Meldung sagt
+   *   welcher), 'passt' (der Zettel öffnet die Hülle nicht) oder 'paar'
+   *   (die Hülle geht auf, der private Teil nicht — ein Paar aus einer
+   *   alten Einrichtung)
    */
   async function signieren(o) {
     const p = EdCrypto.pruefeRecoveryCode(o.schluessel);

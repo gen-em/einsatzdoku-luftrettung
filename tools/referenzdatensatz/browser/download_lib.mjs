@@ -54,9 +54,9 @@ export async function downloadMitFortschritt(seite, warten, feld, konsole = []) 
   try {
     return await warten;
   } catch (fehler) {
-    /* HIER STEHT DER GANZE ZWECK DIESER DATEI. Der urspruengliche Fehler
-     * bleibt in der Meldung — er sagt die Zeitgrenze —, aber davor steht,
-     * was die Anlage zuletzt von sich gegeben hat. */
+    /* HIER STEHT DER GANZE ZWECK DIESER DATEI. Der eigentliche Fehler
+     * bleibt in der Meldung — er sagt die Zeitgrenze —, aber davor
+     * steht, was die Anlage zuletzt von sich gegeben hat. */
     const jetzt = await zustand();
     const fehlerZeile = String(fehler && fehler.message || fehler).split('\n')[0];
     throw new Error(

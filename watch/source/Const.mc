@@ -8,20 +8,12 @@ module Const {
      * und geht als "app" im geraet-Block an den Server.
      *
      * DIE HAUPTNUMMER steigt, wenn sich aendert, WAS die Uhr sendet oder wie
-     * sie koppelt: 4 verschloss Spur, Phasenorte und Reanimation (S11),
-     * 5 koppelte mit Vergleichswert und sendete Fassung 2 (KG-03b),
-     * 6 sendet NUR noch Fassung 2 (KA-22): Seit Web 26.0.0 nimmt der Server
-     * weder Huellen der Fassung 1 noch ein `start` ohne Geraeteschluessel an.
-     * Eine Uhr ohne `huelle: 2` aus der Kopplung sendet nichts mehr und sagt
-     * "Neu koppeln"; ohne Geraetepaar beginnt sie keine Kopplung. Bis 5.1.0
-     * fiel sie in beiden Faellen auf Fassung 1 zurueck. 6.0.1 traegt den
-     * Code der Fassung 1 auch nicht mehr mit (KA-28): Der Selbsttest misst
-     * die Byteordnung an einem Fall der Fassung 2. 6.0.2 laesst START in
-     * den Menues wieder waehlen (Nr. 598): Auf der Fenix 6 tat es dort
-     * nichts; der Merker des oeffnenden Drucks verfaellt jetzt, und ohne
-     * onSelect waehlt das Loslassen.
+     * sie koppelt. Sie sendet nur Fassung 2 und koppelt nur mit
+     * Geraeteschluessel und Vergleichswert: Eine Uhr ohne `huelle: 2` aus
+     * der Kopplung sendet nichts und sagt "Neu koppeln"; ohne Geraetepaar
+     * beginnt sie keine Kopplung.
      */
-    const APP_VERSION = "6.0.2";
+    const APP_VERSION = "6.0.3";
 
     /* Wie lange ein geparktes (dauerhaft abgewiesenes) Paket auf der Uhr
      * liegen bleibt, bevor ein Sendelauf es raeumt (wie auf dem Handy):

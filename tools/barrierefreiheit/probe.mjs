@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL || '/opt/node22/lib/node_modules/playwright/index.mjs';
 const PW = await import(MODUL.startsWith('/') ? 'file://' + MODUL : MODUL);
@@ -44,7 +45,7 @@ if (ist !== AXE_SHA256) {
 }
 
 const KONTEN = {
-  demo:  ['demo@gen-em.org', 'nadokudemo0815'],
+  demo:  ['demo@gen-em.org', DEMO_PASSWORT],
   admin: ['admin@example.invalid', 'pruefstandzugang2026'],
 };
 /* Die Seiten. TAG, EINSATZ und FORMULAR löst die Probe aus dem Bestand des
@@ -54,7 +55,7 @@ const SEITEN = [
   { rolle: null,    breiten: [1440, 390], dunkel: true, liste: [
     ['Anmeldung', 'login.php'], ['Registrierung', 'registrieren.php'],
     ['Passwort vergessen', 'reset_request.php'], ['Impressum', 'impressum.php'],
-    ['Datenschutz', 'datenschutz.php']] },
+    ['Datenschutz', 'datenschutz.php'], ['Betreiberhandbuch', 'betreiberhandbuch.php']] },
   { rolle: 'demo',  breiten: [1440, 390], dunkel: true, liste: [
     ['Startseite', 'index.php'], ['Tagesübersicht', 'TAG'], ['Einsatzansicht', 'EINSATZ'],
     ['Einsatzformular', 'FORMULAR'], ['Diensttag anlegen', 'diensttag_neu.php'],

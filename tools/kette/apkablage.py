@@ -388,9 +388,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("--zusammenfassung", help="Datei, an die eine Markdown-Tabelle angehängt wird")
     p.add_argument("--selbstprobe", action="store_true")
     a = p.parse_args(argv)
-    # DAS PASSWORT KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN (KA-01,
-    # F-KA-37): Die Befehlszeile sieht jeder Prozess desselben Läufers.
-    # Bis KA-01 hieß das `--ftp-pass`.
+    # DAS PASSWORT KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN:
+    # Die Befehlszeile sieht jeder Prozess desselben Läufers. Das
+    # Passwort steht nicht auf der Befehlszeile.
     a.ftp_pass = os.environ.get("FTP_PASSWORD", "")
     if a.selbstprobe:
         return selbstprobe()

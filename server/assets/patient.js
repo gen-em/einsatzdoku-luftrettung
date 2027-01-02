@@ -120,11 +120,11 @@
    * ZEICHENGLEICH, UND ZWAR NACHGESEHEN: `EdFormat.tag` prueft ohne
    * Dollarzeichen und nimmt deshalb auch einen ISO-Zeitstempel an, den der
    * alte Rumpf verworfen hat. An allen fuenf Aufrufstellen kann keiner
-   * ankommen -- `pat.dob` entsteht nur aus dem Datumsfeld (TT.MM.JJJJ, seit Web 24.4 ueber `EdFormat.datumLesen()` als ISO) oder
-   * aus dem Parser `dateFull`, `t.day` in import_ui.js nur aus `dateIso`,
-   * `dateNoYear` oder `dateFull`. Alle vier liefern zehn Zeichen oder gar
-   * nichts. Der Leerfall bleibt der Leerstring; den gibt `EdFormat.tag` ohne
-   * zweites Argument von selbst.
+   * ankommen -- `pat.dob` entsteht nur aus dem Datumsfeld (TT.MM.JJJJ, ueber
+   * `EdFormat.datumLesen()` als ISO) oder aus dem Parser `dateFull`, `t.day`
+   * in import_ui.js nur aus `dateIso`, `dateNoYear` oder `dateFull`. Alle
+   * vier liefern zehn Zeichen oder gar nichts. Der Leerfall bleibt der
+   * Leerstring; den gibt `EdFormat.tag` ohne zweites Argument von selbst.
    */
   function datumDe(iso) {
     return EdFormat.tag(iso);
@@ -181,14 +181,14 @@
    * nicht jede fuer sich ueberlegen, was ein Fehlschlag bedeutet.
    *
    * @param {string} ref  die client_ref des Einsatzes — ein gebundener Block
-   *                      (`edk2:`, KA-06) geht nur an seiner Stelle auf
+   *                      (`edk2:`) geht nur an seiner Stelle auf
    * @returns {Promise<{zustand:'ok'|'leer'|'unlesbar', daten:Object|null}>}
    */
   async function entschluessle(ck, blob, ref) {
     if (!blob || !ck) { return { zustand: 'leer', daten: null }; }
     try {
-      /* Über das Standbuch (KA-06b-3): Der Block wird gegen seinen
-         Zählerstand gehalten. Einer im alten Format ist `unlesbar`. */
+      /* Über das Standbuch: Der Block wird gegen seinen Zählerstand
+         gehalten. Einer im alten Format ist `unlesbar`. */
       return { zustand: 'ok', daten: JSON.parse(await EdStandbuch.patOeffnen(ck, blob, ref)) || {} };
     } catch (e) {
       return { zustand: 'unlesbar', daten: null };
@@ -208,12 +208,13 @@
     let el = document.getElementById('patwarn');
     if (!zahl || !zahl.unlesbar) { if (el) { el.remove(); } return; }
     if (!el) {
-      /* EIN LEERER BEHAELTER, gefuellt vom Meldungs-Baustein (`EdHtml.meldung()`,
-         Backlog Nr. 346): dasselbe Markup wie `ui_meldung_markup()` in PHP,
-         samt grossem Symbol — bis Web 23.7.0 ein Nachbau ohne Symbol.
-         `edSymbol()` steht hier sicher: `symbol.js` laedt als erstes Skript
-         der Immer-Liste, und `zeigeUnlesbar()` laeuft erst nach dem
-         Entschluesseln (nachgemessen 14.09.2026, siehe oben). */
+      /* EIN LEERER BEHAELTER, gefuellt vom Meldungs-Baustein
+         (`EdHtml.meldung()`): dasselbe Markup wie
+         `ui_meldung_markup()` in PHP, samt grossem Symbol.
+         `edSymbol()` steht hier sicher: `symbol.js` laedt als
+         erstes Skript der Immer-Liste, und `zeigeUnlesbar()`
+         laeuft erst nach dem Entschluesseln (nachgemessen
+         14.09.2026, siehe oben). */
       el = document.createElement('div');
       el.id = 'patwarn';
       main.insertBefore(el, main.firstChild);

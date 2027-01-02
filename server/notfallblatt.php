@@ -5,16 +5,14 @@ declare(strict_types=1);
  * DAS NOTFALLBLATT — der Wiederherstellungsschluessel auf Papier.
  *
  * ===========================================================================
- * DER SCHLUESSEL KOMMT NICHT HIERHER (seit Web 24.11.0, KA-02, F-KA-01)
+ * DER SCHLUESSEL KOMMT NICHT HIERHER
  * ===========================================================================
  *
- * Bis Web 24.10.1 kam er per POST aus dem Browser und ging in dieselbe
- * Antwort zurueck. Gespeichert wurde nichts — aber der Schluessel lief durch
- * das Netz und durch jedes Anfrageprotokoll dazwischen (WAF, Proxy,
+ * Per POST aus dem Browser ginge er in dieselbe Antwort zurueck und damit
+ * ueber den Server. Gespeichert wurde nichts — aber der Schluessel lief
+ * durch das Netz und durch jedes Anfrageprotokoll dazwischen (WAF, Proxy,
  * TLS-Inspektion, Hoster), und er oeffnet den Inhaltsschluessel ohne
- * Passwort und ohne Server-Anteil. Der Kopf hier sagte damals „Der Server
- * kennt diesen Schluessel nicht" — fuer die Ablage stimmte das, fuer den
- * Transport nicht.
+ * Passwort und ohne Server-Anteil.
  *
  * JETZT LIEFERT DIESE SEITE NUR DAS LEERE BLATT. Den Code setzt
  * `assets/blatt-uebergabe.js` im Browser ein, per `textContent`, aus dem
@@ -63,8 +61,8 @@ header('X-Robots-Tag: noindex, nofollow, noarchive');
 
 /* ---- Nichts annehmen -----------------------------------------------------
  *
- * EIN POST WIRD ABGEWIESEN, NICHT GELESEN (KA-02). Kein Feld wird ausgewertet
- * und nichts protokolliert — auch nicht, dass einer kam. */
+ * EIN POST WIRD ABGEWIESEN, NICHT GELESEN. Kein Feld wird ausgewertet und
+ * nichts protokolliert — auch nicht, dass einer kam. */
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     http_response_code(400);
     header('Content-Type: text/plain; charset=utf-8');
@@ -157,7 +155,7 @@ kopfzeilen_seite();
 <h2>So benutzt du es</h2>
 <ol><li>Anmeldeseite → „Passwort vergessen?" → Adresse eintragen.</li><li>Den Link aus der Mail öffnen und den Schlüssel von diesem Blatt eintippen.</li><li>Neues Passwort setzen. Du bekommst einen <strong>neuen</strong> Schlüssel und ein neues Blatt — dieses ist dann ungültig.</li></ol>
 <h2>Wann es ungültig wird</h2>
-<p>Sobald du unter Einstellungen → Profil den Schlüssel erneuerst, oder nach einer Wiederherstellung. Mehr im Handbuch, Kapitel „Verschlüsselung der Patientendaten": <?= $h($ohneSchema !== '' ? $ohneSchema : '…') ?>/hilfe.php#5-verschluesselung-der-patientendaten-pflicht</p>
+<p>Sobald du unter Einstellungen → Profil den Schlüssel erneuerst, oder nach einer Wiederherstellung. Mehr im Handbuch, Kapitel „Verschlüsselung": <?= $h($ohneSchema !== '' ? $ohneSchema : '…') ?>/hilfe.php#verschluesselung</p>
 </div>
 <footer class="blatt-fuss"><span>Notfallblatt · <?= $h(instanz_kurz()) ?> · Web <?= $h(WEB_VERSION) ?> · freie Software (AGPL v3)</span><span>Seite 1 von 1</span></footer>
 <?php /* NUR AM BILDSCHIRM: Druckknopf und Rückweg — derselbe Knopf und

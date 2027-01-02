@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * Backup: Serialisierung und Wiederherstellung aller Daten einer NutzerIn.
  * Format-Doku: docs/Backup-Format.md
@@ -58,6 +58,30 @@ const EDBAK_FENSTER = 500;
  */
 const EDBAK_NUTZLAST = 13;
 
+/* ---- Die Kennungen der Backup-Dateien ----------------------------------
+ *
+ * Woran eine Datei erkannt wird, steht hier und sonst nirgends; der Browser
+ * bekommt dieselben Werte von `einstellungen.php`. Die Kennung trägt auch die
+ * Altersprüfung: Was `nadoku-…` heißt, ist jung genug, gleich welche
+ * Fassungsnummer daneben steht.
+ *
+ * DIE ALTE KENNUNG WIRD ERKANNT, NICHT GELESEN. Ohne sie hieße eine alte
+ * Datei „beschädigt", und wer sie vor sich hat, suchte den Fehler am
+ * falschen Ort. Jeder Weg sagt deshalb denselben Satz. */
+const EDBAK_KENNUNG          = 'nadoku-backup';
+const EDBAK_MANIFEST_KENNUNG = 'nadoku-backup-manifest';
+const EDBAK_PAKET_KENNUNG    = 'nadoku-adminsicherung';
+const EDBAK_KENNUNG_ALT      = 'einsatzdoku-';
+const EDBAK_ALT_SATZ =
+    'Dieses Backup stammt aus einer älteren Fassung und hat ein Format, das sich nicht mehr '
+    . 'einspielen lässt. Lege ein neues Backup an. Es wurde nichts geändert.';
+
+/** Trägt die Datei eine Kennung aus der Zeit vor „nadoku"? */
+function edbak_kennung_alt(mixed $format): bool
+{
+    return is_string($format) && str_starts_with($format, EDBAK_KENNUNG_ALT);
+}
+
 /**
  * Inneres Backup-JSON aufbauen.
  *
@@ -80,12 +104,12 @@ const EDBAK_NUTZLAST = 13;
  * (Admin-Tabelle, Freigabe-Hinweis, `umfang.papierkorb` des Admin-Backups),
  * wie viel davon im Papierkorb liegt.
  *
- * Die Spalten `deleted_at` und `deleted_with_day` standen schon vorher in der
- * Datei — bisher stets `null` beziehungsweise `0`. Seit Nutzlast 7 tragen sie
- * einen Zustand, und `edbak_restore()` wertet ihn aus: Was hier geloescht ist,
- * kommt als Papierkorbeintrag zurueck. Der ZEITPUNKT wandert dabei nicht mit
- * — der Eintrag entsteht in der Zielinstallation neu und bekommt volle
- * 90 Tage (docs/Backup-Format.md 2 und 3).
+ * Die Spalten `deleted_at` und `deleted_with_day` stehen auch in aelteren
+ * Dateien, dort stets als `null` beziehungsweise `0`. Seit Nutzlast 7 tragen
+ * sie einen Zustand, und `edbak_restore()` wertet ihn aus: Was hier geloescht
+ * ist, kommt als Papierkorbeintrag zurueck. Der ZEITPUNKT wandert dabei nicht
+ * mit — der Eintrag entsteht in der Zielinstallation neu und bekommt volle 90
+ * Tage (docs/Backup-Format.md 2 und 3).
  *
  * `$ohneSpuren` IST DER KERN DER FASSUNG 4. Statt der
  * Punktlisten traegt jedes spurtragende Objekt dann eine fortlaufende
@@ -175,9 +199,8 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
     $missions = [];
     /* SPALTEN AUFZAEHLEN, NICHT ALLE NEHMEN.
      *
-     * Vorher stand hier SELECT * und darunter ein unset() fuer die drei
-     * internen Spalten. Das FORMAT des Backups war damit nicht definiert,
-     * sondern ERGAB SICH: Was in der Tabelle stand, landete in der Datei.
+     * Das FORMAT des Backups war damit nicht definiert, sondern ERGAB
+     * SICH: Was in der Tabelle stand, landete in der Datei.
      *
      * Zwei Folgen, beide unangenehm:
      *  - Jede neue Spalte war automatisch in jedem Backup — auch eine,
@@ -191,13 +214,12 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
      * hier einzutragen — und genau das ist der Punkt: Es ist eine
      * Entscheidung, keine Nebenwirkung. */
     /* `uhr_gesperrt AS manual` — DER ALIAS IST PFLICHT, NICHT KOSMETIK.
-     * Die Spalte heisst `uhr_gesperrt`, der
-     * SCHLUESSEL IN DER DATEI bleibt `manual`: Jede bisher ausgelieferte
-     * Sicherung traegt ihn, der Demo-Bestand ist selbst eine solche Datei,
-     * und `edbak_restore()` weiter unten liest ihn unter diesem Namen.
-     * Ohne den Alias hiesse der Schluessel in jeder NEUEN Datei still
-     * `uhr_gesperrt` — und das Einspielen faende das Feld nicht mehr, ohne
-     * eine einzige Fehlermeldung. */
+     * Die Spalte heisst `uhr_gesperrt`, der SCHLUESSEL IN DER DATEI bleibt
+     * `manual`: Jede ausgelieferte Sicherung traegt ihn, der Demo-Bestand
+     * ist selbst eine solche Datei, und `edbak_restore()` weiter unten
+     * liest ihn unter diesem Namen. Ohne den Alias hiesse der Schluessel
+     * in jeder NEUEN Datei still `uhr_gesperrt` — und das Einspielen
+     * faende das Feld nicht mehr, ohne eine einzige Fehlermeldung. */
     /* AUS DEM REGISTER. Die Liste stand hier von
      * Hand; die Gruende, warum id, user_id, device_id und die tote
      * other_resources fehlen, stehen jetzt in `mf_missions_gruende()` und
@@ -217,27 +239,23 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
      *                            Datenbank; ein Backup soll sich auch in
      *                            eine andere einspielen lassen.
      *
-     *   other_resources          TOTE ALTSPALTE. Seit der Migration
-     *                            2026_07 liegen die weiteren Rettungsmittel
-     *                            als einzelne Zeilen in mission_resources
-     *                            (dort einzeln entfernbar) und werden unten
-     *                            als 'resources' mitgesichert. Die Spalte
-     *                            wurde damals nur nicht geloescht. Mit
-     *                            SELECT * ging sie trotzdem in jede
-     *                            Backup — ein Feld, das seit Monaten
-     *                            niemand mehr fuellt und das beim
-     *                            Einspielen verworfen wird.
+     *   other_resources TOTE ALTSPALTE. Seit der Migration 2026_07 liegen
+     *                            die weiteren Rettungsmittel als einzelne
+     *                            Zeilen in mission_resources (dort einzeln
+     *                            entfernbar) und werden unten als
+     *                            'resources' mitgesichert. Mit SELECT *
+     *                            ging sie trotzdem in jede Backup — ein
+     *                            Feld, das seit Monaten niemand mehr fuellt
+     *                            und das beim Einspielen verworfen wird.
      *
      * DIE EINSATZORT-HOEHE reist im `pat_blob` (`ortshoehe`) — eine
      * Spalte dafuer gibt es nicht. */
     /* IN FENSTERN, NICHT AUF EINMAL.
      *
-     * WARUM. Hier standen vier Abfragen ueber ALLE Einsaetze eines Kontos —
-     * Phasen, Rettungsmittel, Reanimation, abweichende Besatzung —, und ihre
-     * Ergebnisse lagen gleichzeitig im Speicher. Am 5000er-Bestand gemessen:
-     * 92 MB Spitze gegen ein Budget von 64 MB (Z3). Mit `memory_limit=64M`
-     * bricht der Lauf ab; das Backup eines grossen Kontos scheitert also
-     * auf genau der Sorte Webspace, fuer die diese Anwendung gebaut ist.
+     * WARUM. Am 5000er-Bestand gemessen: 92 MB Spitze gegen ein Budget von
+     * 64 MB. Mit `memory_limit=64M` bricht der Lauf ab; das Backup
+     * eines grossen Kontos scheitert also auf genau der Sorte Webspace, fuer
+     * die diese Anwendung gebaut ist.
      *
      * Die Abfragen bleiben gebuendelt — ein N+1 kommt nicht zurueck. Sie laufen
      * nur je Fenster statt je Konto: aus vier
@@ -318,9 +336,8 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
             $zeilen[(int)$r['id']] = $r;
         }
 
-        /* Abweichende Besatzung je Einsatz (`mission_crew`). Frueher waren es
-         * fuenf Spalten in `missions`; sie stehen deshalb im Format
-         * jetzt als Objekt role_code => name. */
+        /* Abweichende Besatzung je Einsatz (`mission_crew`). Im
+         * Format stehen sie als Objekt role_code => name. */
         $einsatzCrewNach = [];
         foreach (sql_in_bloecken($pdo,
                 'SELECT mission_id, role_code, name FROM mission_crew
@@ -351,9 +368,9 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
          *
          * EINE ABFRAGE JE FENSTER, ueber `spur_lib.php` — `track_cuts` ist
          * eine der drei Tabellen, an die nur diese Datei heranreicht
-         * (CLAUDE.md 4). Die Funktion loest die Quelle gleich zur `client_ref`
-         * auf: Eine Datenbankkennung gilt nur in DIESER Datenbank, und genau
-         * daran ist der Vermerk bisher gescheitert.
+         * (CLAUDE.md 4). Die Funktion loest die Quelle gleich zur
+         * `client_ref` auf: Eine Datenbankkennung gilt nur in DIESER
+         * Datenbank, der Vermerk kann sich deshalb nicht auf sie stuetzen.
          *
          * Sie zaehlt dabei Vermerke, deren Quelle sich nicht mehr aufloesen
          * laesst. Es kann sie nicht geben — `schnitte_loeschen_quelle()`
@@ -446,11 +463,11 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
      * Kennung auf die neu vergebene umgeschrieben.
      *
      * ANGEZEIGT UND GESICHERT WERDEN DIE SNAPSHOT-SPALTEN: `vehicle_name`,
-     * seit Nutzlast 10 auch `vehicle_typ` und `vehicle_kurz`,
-     * und `base_name` stehen im Diensttag selbst. Der frueher noetige Join auf
-     * `aircraft` und `bases` ist damit entfallen — und mit ihm die Luecke, dass
-     * ein geloeschtes Rettungsmittel ein Backup ohne Bezeichnung hinterliess.
-     * Die Verweise auf die Stammdaten werden zusaetzlich als NAMEN mitgefuehrt
+     * seit Nutzlast 10 auch `vehicle_typ` und `vehicle_kurz`, und `base_name`
+     * stehen im Diensttag selbst. Ein Join auf `aircraft` und `bases` ist
+     * nicht noetig — und mit ihm gaebe es die Luecke, dass ein geloeschtes
+     * Rettungsmittel ein Backup ohne Bezeichnung hinterlaesst. Die Verweise
+     * auf die Stammdaten werden zusaetzlich als NAMEN mitgefuehrt
      * (`vehicle_ref`, `base_ref`), damit das Einspielen sie wieder verknuepfen
      * kann; sie zeigen auf denselben Namen, koennen aber leer sein, wenn der
      * Stammdatensatz inzwischen fehlt.
@@ -606,7 +623,7 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
     }
 
     $data = [
-        'format' => 'einsatzdoku-backup',
+        'format' => EDBAK_KENNUNG,
         /* Nutzlastversion 7: Die Datei fuehrt jetzt den Papierkorb.
          * Der Container bleibt 3 und die Signatur `EDBAK2` unveraendert — nur
          * der INHALT hat sich geaendert.
@@ -620,9 +637,7 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
          * jenen Staenden stehen muessen. Es steht deshalb als Warnung in
          * docs/Backup-Format.md 4.
          *
-         * Umgekehrt bleiben Version-6-Dateien vollstaendig einspielbar: Sie
-         * enthalten keinen Papierkorb, `deleted_at` fehlt oder ist null, und
-         * der Rueckweg legt sie als aktiven Bestand an — genau wie bisher. */
+         * Umgekehrt bleiben Version-6-Dateien vollstaendig einspielbar: */
         /* NUTZLAST 9: wie 8, dazu die
          * Geraete-Momentaufnahme je Einsatz und Segment und die
          * Sperrvermerke des Schnitts je Einsatz (`schnitte`).
@@ -693,7 +708,7 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
          * Geschichte. */
         'version' => EDBAK_NUTZLAST,
         'created_at' => gmdate('c'),
-        'app' => 'einsatzdoku-notarzt',
+        'app' => 'nadoku-notarzt',
         'user' => ['email' => $u['email'], 'name' => $u['name']],
         /* Pruefsumme des Inhaltsschluessels dieses Kontos.
          *
@@ -769,10 +784,10 @@ function edbak_build(int $userId, bool $ohneSpuren = false,
  * das dort.
  *
  * DIE GERAETEART BLEIBT HIER NULL, und das ist kein Versehen: Die Sicherung
- * traegt `device_id` nicht (Backup-Format 4). Was sie ueber das Geraet weiss,
- * steht als Momentaufnahme in der Datei — nicht in einem Verweis, aus dem
- * sich eine Art nachschlagen liesse. Der Rueckfall ohne Praefix ist damit
- * `watch`, genau wie bisher.
+ * traegt `device_id` nicht (Backup-Format 4). Was sie ueber das Geraet
+ * weiss, steht als Momentaufnahme in der Datei — nicht in einem Verweis,
+ * aus dem sich eine Art nachschlagen liesse. Der Rueckfall ohne Praefix ist
+ * damit `watch`.
  */
 /**
  * Die Geraeteart auf dem Rueckweg — dieselbe Verengung wie beim Koppeln.
@@ -920,10 +935,6 @@ function edbak_verworfen_satz(array $bericht): string
  * (Fixture Format 4) gehen diesen Weg: Ihre Pakete tragen Huellen und
  * Stuecke, wie sie liegen.
  *
- * Bis Web 26.x gab es einen zweiten Weg, `'server'`: Der Demo-Reset aus einer
- * Fixture bis Format 3 lag im Klartext vor, und der Server verschloss Orte,
- * Reanimation und Spur selbst — als Geraetehuelle der Fassung 1. Er fiel mit
- * KA-07 (Web 27.0.0) samt dieser Fixture.
  */
 function edbak_restore(int $userId, array $data, ?array $dayMap = null,
                        bool $offenZurueck = false): array {
@@ -958,10 +969,10 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
      * braucht, wer eine Wiederherstellung beurteilen muss. */
     $grund = ['bereits_vorhanden' => 0, 'datum_oder_zeit' => 0, 'aufbau' => 0,
               'tag_im_papierkorb' => 0, 'tag_unbrauchbar' => 0,
-              /* NEU: Einsaetze und Ruhesegmente, deren Diensttag aus
-               * der Datei uebersprungen wurde. Sie liefen bisher unter
-               * `datum_oder_zeit` — irrefuehrend, denn an ihrem Datum ist
-               * nichts auszusetzen; es fehlt ihnen der Tag. Wer die Meldung
+              /* NEU: Einsaetze und Ruhesegmente, deren Diensttag aus der
+               * Datei uebersprungen wurde. Unter `datum_oder_zeit` waeren
+               * sie irrefuehrend gezaehlt, denn an ihrem Datum ist nichts
+               * auszusetzen; es fehlt ihnen der Tag. Wer die Meldung
                * liest, suchte den Fehler an der falschen Stelle. */
               'tag_uebersprungen' => 0,
               /* Die vier Gruende, aus denen ein Sperrvermerk verworfen wird
@@ -1061,9 +1072,9 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
 
     /* VERSCHACHTELUNGSFAEHIG.
      *
-     * Diese Funktion hat ihre Transaktion bisher bedingungslos geoeffnet. Das
-     * ging gut, solange sie genau einen Aufrufer hatte — api/backup_restore.php,
-     * das nichts weiter tut. Der Demo-Reset (demo_lib.php) muss aber MEHR in
+     * Die Transaktion wird nur geoeffnet, wenn keine laeuft. Das ging gut,
+     * solange sie genau einen Aufrufer hatte — api/backup_restore.php, das
+     * nichts weiter tut. Der Demo-Reset (demo_lib.php) muss aber MEHR in
      * dieselbe Klammer nehmen: Kontomaterial, Geraete und Bestand. Zerfiele das
      * in mehrere Transaktionen, koennte ein Fehler in der Mitte ein Konto mit
      * halbem Bestand hinterlassen — und ausgerechnet der Reset laeuft
@@ -1078,9 +1089,8 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
     if ($eigeneTransaktion) { $pdo->beginTransaction(); }
     try {
         /* Stammdaten (INSERT IGNORE ueber die Unique-Schluessel). Was nicht
-         * angelegt werden kann — kein Standort, eine Pruefung schlaegt an —,
-         * wird uebersprungen und gezaehlt (Backup-Format 6.3/8). Bis Web
-         * 20.47.0 zaehlte dort auch „systemweit schon vorhanden". */
+         * angelegt werden kann — kein Standort, eine Pruefung schlaegt an
+         * —, wird uebersprungen und gezaehlt (Backup-Format 2). */
         $sd = $data['stammdaten'] ?? [];
         /* Vorbereitete Anweisung, nicht eingesetzter Wert.
          *
@@ -1341,31 +1351,29 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
             $ref = (string)($mm['client_ref'] ?? '');
             if ($q > 0 && $ref !== '') { $refsJeQuelltag[$q][] = $ref; }
         }
-        /* SCHRITT 1 BELEGT, ER RAET NICHT MEHR.
+        /* SCHRITT 1 BELEGT, ER RAET NICHT.
          *
-         * Hier stand `… AND client_ref = ? AND day_id IS NOT NULL LIMIT 1`,
-         * abgefragt fuer eine Kennung nach der anderen, und der ERSTE Treffer
-         * bestimmte den Zieltag fuer ALLE Einsaetze und Ruhesegmente des
-         * Datei-Tags. Drei Dinge waren daran falsch:
+         * AND day_id IS NOT NULL LIMIT 1`, abgefragt fuer eine Kennung nach
+         * der anderen, und der ERSTE Treffer bestimmte den Zieltag fuer
+         * ALLE Einsaetze und Ruhesegmente des Datei-Tags. Drei Dinge waren
+         * daran falsch:
          *
          *  - Hat jemand im Ziel EINEN dieser Einsaetze auf einen anderen Tag
          *    verschoben, wanderte der ganze Datei-Tag mit — auch wenn er im
          *    Ziel unveraendert daneben lag.
-         *  - Fuehrte der Treffer auf einen Tag im PAPIERKORB, wurden seither
-         *    alle aktiven Eintraege des Datei-Tags abgelehnt. Richtig
-         *    gezaehlt, aber angekommen ist nichts.
+         *  Richtig gezaehlt, aber angekommen ist nichts.
          *  - `LIMIT 1` ohne `ORDER BY`, und `client_ref` ist nur je
          *    `device_id` eindeutig: Bei zwei Uhren kann derselbe Wert zweimal
          *    vorkommen, und welcher gewinnt, sagte niemand.
          *
-         * Jetzt werden ALLE Kennungen des Datei-Tags nachgeschlagen, und zwar
-         * nur auf AKTIVE Zieltage:
+         * Deshalb werden ALLE Kennungen des Datei-Tags nachgeschlagen, und
+         * zwar nur auf AKTIVE Zieltage:
          *
          *   genau ein Zieltag  -> benutzen (das bisherige Verhalten, belegt)
          *   mehrere Zieltage   -> Schritt 1 gilt als ergebnislos, der
          *                         Fingerabdruck entscheidet; der Widerspruch
          *                         wird als `tag_mehrdeutig` gezaehlt
-         *   keiner              -> Fingerabdruck wie bisher
+         *   keiner -> Fingerabdruck
          *
          * Die richtige Antwort auf „raten" ist nicht, anders zu raten, sondern
          * zu merken, dass man es nicht weiss. Der Fingerabdruck bleibt Schritt
@@ -1590,11 +1598,8 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
         /* Kein `$stueckeSchreiben`: Der Browserweg nimmt nur Nutzlast 13,
          * deren Spuren ueber `api/backup_spuren_restore.php` kommen. */
 
-        /* Bis Web 26 stand hier `$spurWiderspruch`: Eine Datei, die
-         * Nutzlast 8 oder hoeher nannte und trotzdem Punktlisten im Eintrag
-         * trug, bekam eine Meldung statt der Punkte. Seit KA-07 weist
-         * `edbak_klartext_fund()` jede Punktliste vor dem ersten Schreiben ab,
-         * und die Meldung konnte nicht mehr entstehen. */
+        /* Jede Punktliste weist `edbak_klartext_fund()` vor dem ersten
+         * Schreiben ab; eine Meldung dafuer braucht es hier nicht. */
         $FIELDS = require __DIR__ . '/mission_fields.php';
         /* WELCHE SPALTEN AUS DER DATEI UEBERNOMMEN WERDEN.
          *
@@ -1633,10 +1638,11 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
          * der Datei, Zeitpunkt und Bindung an den Tag aus diesem Lauf). Sie
          * stehen deshalb unten ausdruecklich im INSERT. */
         $extraCols = [];
-        /* JE SPALTE IHR KATALOGEINTRAG (seit Web 24.13.0, KA-05, F-KA-22):
-         * Beim Schreiben läuft jeder Wert durch `pruef_katalogfeld()` bzw.
-         * die Koordinatenprüfung — dieselbe Prüfschicht wie jeder andere
-         * Schreibweg. Bis dahin standen die Werte ungeprüft in der Zeile. */
+        /* JE SPALTE IHR KATALOGEINTRAG: Beim Schreiben läuft jeder
+         * Wert durch `pruef_katalogfeld()` bzw. die
+         * Koordinatenprüfung — dieselbe Prüfschicht wie jeder andere
+         * Schreibweg. Sonst stünden die Werte ungeprüft in der Zeile.
+         * */
         $katalogFeld = [];
         $ortArt = [];
         $collectCols = function (array $fs) use (&$collectCols, &$extraCols, &$katalogFeld, &$ortArt) {
@@ -1648,14 +1654,12 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
         };
         $collectCols($FIELDS);
         // Alt-Backups: loc_* wird ignoriert
-        /* `notes` STEHT NICHT MEHR HIER (seit Web 24.13.0, KA-05, F-KA-22,
-         * E-KA-16). Bis dahin wurde die Spalte weiter geschrieben, damit eine
-         * Sicherungsdatei mit Nutzlast 10 oder älter ihre Notiz im KLARTEXT
-         * behielt — eine Notiz des Einsatzes ist eine verschlüsselte Angabe
-         * (CLAUDE.md 4), und ein Weg, der sie im Klartext annimmt, war das
-         * Loch neben dem Formular und dem Import. Eine Datei ab Nutzlast 11
-         * trägt den Text im `pat`-Block. Wer eine 10er-Datei einspielt,
-         * verliert ihre Notizen; das ist entschieden. */
+        /* `notes` STEHT NICHT HIER. Die Spalte wird nicht geschrieben:
+         * Eine Notiz des Einsatzes ist eine verschlüsselte Angabe
+         * (CLAUDE.md 4), und ein Weg, der sie im Klartext annimmt, wäre
+         * das Loch neben dem Formular und dem Import. Eine Datei ab
+         * Nutzlast 11 trägt den Text im `pat`-Block. Wer eine 10er-Datei
+         * einspielt, verliert ihre Notizen; das ist entschieden. */
         /* `transport_dest` gibt es als Spalte nicht; das Transportziel kommt
          * im `pat_blob`. */
         $extraCols = array_merge($extraCols, ['start_src', 'pat_blob', 'created_at']);
@@ -1689,7 +1693,7 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
                 $stats['missions_skipped']++; $grund['bereits_vorhanden']++; continue;
             }
 
-            /* PRUEFUNG DIESES WEGES — sie fehlte bisher VOLLSTAENDIG.
+            /* PRUEFUNG DIESES WEGES.
              *
              * Das ist die auffaelligste Stelle des ganzen Reviews: Von den
              * neun Pruefungen, die der Import durchfuehrt, fand hier keine
@@ -1854,9 +1858,8 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
                     continue;
                 }
                 /* Der Patientenblock bekommt dieselbe Grenze wie überall
-                 * sonst; Katalogspalten, Koordinaten und `start_src` laufen
-                 * durch die Prüfschicht (KA-05, F-KA-22) — bis dahin stand
-                 * hier ein „gestutzt", und gestutzt wurde nichts. */
+                 * sonst; Katalogspalten, Koordinaten und `start_src`
+                 * laufen durch die Prüfschicht. */
                 if ($c === 'pat_blob') {
                     $wert = pruef_pat_blob($m[$c], 'pat_blob', $pruef);
                 } elseif (isset($katalogFeld[$c])) {
@@ -1964,10 +1967,9 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
 
         /* Ruhesegmente.
          *
-         * SIE ZAEHLEN IHRE GRUENDE JETZT MIT. Bisher erhoehte sich
-         * hier nur `rests_skipped`, und in einem Fall auch `datum_oder_zeit` —
-         * „bereits vorhanden" fiel unter den Tisch. Bei 95 Ruhesegmenten und
-         * einem wiederholten Einspielen ist das die haeufigste Ursache
+         * SIE ZAEHLEN IHRE GRUENDE MIT. Zaehlte hier nur `rests_skipped`,
+         * fiele „bereits vorhanden" unter den Tisch. Bei 95 Ruhesegmenten
+         * und einem wiederholten Einspielen ist das die haeufigste Ursache
          * ueberhaupt, und sie war die einzige, die nicht dastand. */
         $rexists = $pdo->prepare('SELECT id FROM rest_segments WHERE user_id = ? AND client_ref = ?');
         foreach (($data['rest_segments'] ?? []) as $r) {
@@ -1996,17 +1998,16 @@ function edbak_restore(int $userId, array $data, ?array $dayMap = null,
             /* PRUEFSCHICHT — SIE FEHLTE HIER VOLLSTAENDIG.
              *
              * `started_at` und `ended_at` gingen roh ins INSERT, `client_ref`
-             * ohne Laengengrenze. `rest_segments.started_at` ist
-             * DATETIME NOT NULL und `client_ref` VARCHAR(64) NOT NULL: Ein
-             * unbrauchbarer Zeitwert oder eine zu lange Kennung kostete damit
-             * nicht die eine Zeile, sondern ueber die Ausnahme die GANZE
+             * ohne Laengengrenze. `rest_segments.started_at` ist DATETIME NOT
+             * NULL und `client_ref` VARCHAR(64) NOT NULL: Ein unbrauchbarer
+             * Zeitwert oder eine zu lange Kennung kostete damit nicht die
+             * eine Zeile, sondern ueber die Ausnahme die GANZE
              * Wiederherstellung — der Aufrufer sah nur noch eine
-             * Fehlermeldung. Beim Einsatz war genau diese Richtung im Review
-             * ausdruecklich umgedreht worden (siehe Kommentar oben); die
-             * Ruhesegmente sind damals uebersehen worden.
+             * Fehlermeldung. Beim Einsatz gilt genau die umgekehrte Richtung
+             * (siehe Kommentar oben), und die Ruhesegmente folgen ihr.
              *
-             * Jetzt gilt hier dasselbe Muster: pruefen, im Zweifel die Zeile
-             * ueberspringen und den Grund zaehlen. */
+             * Deshalb gilt hier dasselbe Muster: pruefen, im Zweifel die
+             * Zeile ueberspringen und den Grund zaehlen. */
             $rRef = pruef_text($r['client_ref'] ?? null, 64, 'rest.client_ref', $pruef)
                     ?? ('bak-' . bin2hex(random_bytes(6)));
             $rStart = pruef_utc_oder_sql($r['started_at'] ?? null, 'rest.started_at', $pruef);

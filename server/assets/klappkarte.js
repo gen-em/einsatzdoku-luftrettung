@@ -1,12 +1,12 @@
 /* Gen-EM NAdoku — die Klappkarte öffnet sich, wenn man auf sie springt.
  * ===========================================================================
  *
- * WOFUER (Konzept OF, OF-02, E-OF-42). Status, Hintergrundjobs,
- * Servereinstellungen und Komplett-Backup tragen ihre Abschnitte als
- * Klappkarten (`<details class="karte karte-klappbar">`). Nach dem Speichern
- * leitet eine Seite auf die Karte um (`…#k-anmeldung`) — die Meldung steht
- * dann IN der Karte, und eine zugeklappte Karte verschluckte sie. Dasselbe
- * gilt für die Sprungmarken der Leiste und für jeden Verweis mit Anker.
+ * WOFUER. Status, Hintergrundjobs, Servereinstellungen und Komplett-Backup
+ * tragen ihre Abschnitte als Klappkarten (`<details class="karte
+ * karte-klappbar">`). Nach dem Speichern leitet eine Seite auf die Karte
+ * um (`…#k-anmeldung`) — die Meldung steht dann IN der Karte, und eine
+ * zugeklappte Karte verschluckte sie. Dasselbe gilt für die Sprungmarken
+ * der Leiste und für jeden Verweis mit Anker.
  *
  * DER SERVER KANN ES NICHT: Der Anker geht nie zum Server. Deshalb dieses
  * Skript, im Gerüst geladen, ohne Abhängigkeiten.

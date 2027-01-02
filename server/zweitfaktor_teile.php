@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DIE TEILE DER ZWEITFAKTOR-EINRICHTUNG — zwei
  * Verwender: das Einrichtungstor `zweitfaktor.php` (Anmeldehülle, Bild 4)
@@ -68,11 +68,10 @@ function zf_einrichtung(string $roh, string $konto): void
  * „gesichert" und dem Druckknopf fürs Codeblatt.
  *
  * DER DRUCKKNOPF STEHT IM CODEBLOCK und trägt die Codes in einem
- * Datenattribut; `assets/blatt-uebergabe.js` öffnet `codeblatt.php` in einem
- * neuen Fenster und reicht sie von Fenster zu Fenster (seit Web 24.11.0,
- * KA-02, F-KA-36 — bis dahin ein POST, und das Blatt gab jeden geschickten
- * Wert wieder). Die Codes gehören in keine Adresszeile, und die Seite mit
- * den Codes soll stehen bleiben. Die Seite muss das Skript einbinden.
+ * Datenattribut; `assets/blatt-uebergabe.js` öffnet `codeblatt.php` in
+ * einem neuen Fenster und reicht sie von Fenster zu Fenster. Die Codes
+ * gehören in keine Adresszeile, und die Seite mit den Codes soll stehen
+ * bleiben. Die Seite muss das Skript einbinden.
  *
  * @param list<string> $codes
  */

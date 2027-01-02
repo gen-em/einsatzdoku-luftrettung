@@ -21,15 +21,15 @@ Kommentar.
 
 WAS ALS KOPF GILT. Der erste Kommentarblock `/*! … */` am Dateianfang, mit
 einer Zeile `SHA-256: <64 Hexzeichen>`. Die Summe gilt für die Datei OHNE
-diesen Block (alles nach dem ersten `*/` samt Zeilenumbruch) — so stehen alle
-sechs Köpfe, und so sagt es der Kopf von `qrcode.js` seit jeher.
+diesen Block (alles nach dem ersten `*/` samt Zeilenumbruch) — so stehen
+alle sechs Köpfe, und so sagt es der Kopf von `qrcode.js`.
 
-SEIT KA-01 AUCH DIE ZWEI, DIE KEIN RIEGEL MASS (F-KA-26). Die Bibliotheken
-auf dem Server (`server/vendor/`) haben ihre Summen in zwei Listen
-(Lizenzen.md 3a); jede Zeile wird nachgerechnet, und jede Datei des
-Verzeichnisses muss in der Liste stehen — sonst schöbe man eine neue
-daneben. `Parsedown.php` trägt ihre Summe im Kopf, gerechnet nach dem Rezept
-in `server/vendor/HERKUNFT.md`. Die Wrapper-JAR von Gradle bestimmt, was der
+AUCH DIE ZWEI, DIE KEIN ANDERER RIEGEL MISST. Die Bibliotheken auf dem
+Server (`server/vendor/`) haben ihre Summen in zwei Listen (Lizenzen.md 3a);
+jede Zeile wird nachgerechnet, und jede Datei des Verzeichnisses muss in der
+Liste stehen — sonst schöbe man eine neue daneben. `Parsedown.php` trägt
+ihre Summe im Kopf, gerechnet nach dem Rezept in
+`server/vendor/HERKUNFT.md`. Die Wrapper-JAR von Gradle bestimmt, was der
 Bau lädt und damit die APK, die der Signaturjob unterschreibt; ihr Sollwert
 steht hier und in `android/LIESMICH.md`.
 
@@ -174,7 +174,7 @@ def messen(wurzel):
         if ist != soll:
             crlf = hashlib.sha256(rest.replace(b'\n', b'\r\n')).hexdigest() == soll
             befunde.append((rel, f'SHA-256 im Kopf {soll[:16]}…, gerechnet {ist[:16]}…'
-                                 + (' — passt nur mit Windows-Zeilenenden (F-R17-50)' if crlf else '')))
+                                 + (' — passt nur mit Windows-Zeilenenden' if crlf else '')))
         name = os.path.basename(rel)
         if name not in tabelle:
             befunde.append((rel, f'fehlt in der Prüfsummentabelle von {LIZENZEN}'))
@@ -219,11 +219,11 @@ def selbstprobe():
     faelle = [
         ('GEGENPROBE: Kopf, Datei und Lizenzen.md stimmen',
          {f'{VENDOR}/probe.css': datei(lf), LIZENZEN: lizenzen(lf)}, 0),
-        ('die Summe des Originals mit CRLF, abgelegt mit LF (F-R17-50)',
+        ('die Summe des Originals mit CRLF, abgelegt mit LF',
          {f'{VENDOR}/probe.css': datei(crlf), LIZENZEN: lizenzen(crlf)}, 1),
         ('ein veränderter Rumpf',
          {f'{VENDOR}/probe.css': datei(lf, rumpf + b'g{h:i}\n'), LIZENZEN: lizenzen(lf)}, 1),
-        ('eine Datei ohne Herkunftskopf (F-R17-51)',
+        ('eine Datei ohne Herkunftskopf',
          {f'{VENDOR}/probe.css': rumpf, LIZENZEN: lizenzen(lf)}, 1),
         ('Lizenzen.md nennt eine andere Summe',
          {f'{VENDOR}/probe.css': datei(lf), LIZENZEN: lizenzen(crlf)}, 1),
@@ -243,7 +243,7 @@ def selbstprobe():
         ok = ist == soll
         fehl += not ok
         print(f"  [{'ok  ' if ok else 'FEHL'}] {name}  (erwartet {soll}, gemessen {ist})")
-    # KA-01, F-KA-26: server/vendor/ und die Wrapper-JAR.
+    # server/vendor/ und die Wrapper-JAR.
     php = b'<?php\nclass A {}\n'
     liste = f'{hashlib.sha256(php).hexdigest()}  phpseclib3/A.php\n'.encode()
     ct = b'<?php\nclass B {}\n'
@@ -267,7 +267,7 @@ def selbstprobe():
     WRAPPER_SOLL = hashlib.sha256(jar).hexdigest()
     sfaelle = [
         ('GEGENPROBE: server/vendor/ und JAR stimmen', server(), 0),
-        ('server/vendor: eine Datei geändert (F-KA-26)',
+        ('server/vendor: eine Datei geändert',
          server(**{f'{sv}/phpseclib3/A.php': php + b'// x\n'}), 1),
         ('server/vendor: eine Datei neben der Liste',
          server(**{f'{sv}/phpseclib3/C.php': b'<?php\n'}), 1),
@@ -275,7 +275,7 @@ def selbstprobe():
          server(**{f'{sv}/ParagonIE/ConstantTime/B.php': None}), 1),
         ('Parsedown.php: Rumpf geändert',
          server(**{f'{sv}/{PARSEDOWN}': pd + b'// x\n'}), 1),
-        ('Wrapper-JAR getauscht (F-KA-26)', server(**{WRAPPER: jar + b'x'}), 1),
+        ('Wrapper-JAR getauscht', server(**{WRAPPER: jar + b'x'}), 1),
         ('Wrapper-JAR fehlt', server(**{WRAPPER: None}), 1),
     ]
     try:

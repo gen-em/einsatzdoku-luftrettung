@@ -2,12 +2,11 @@
 <!--
     Farbrollen der App, hell.
 
-    DIESELBEN ROLLEN WIE IM WEB (seit Android 0.22.0, Schritt 26, E-MA-29):
-    `rolle_x` ist die Rolle `x` aus server/assets/style.css (dort mit
-    zwei Bindestrichen davor), Wert fuer Wert.
-    Handeln ist Dunkelblau (`aktion`), die eine Hauptaktion Orange
-    (`aktion_haupt`, am Handy „Dienst beginnen"); ein Zustand in Ordnung ist
-    gruen, eine Eigenschaft blau, ein Fehler rot.
+    DIESELBEN ROLLEN WIE IM WEB: `rolle_x` ist die Rolle `x` aus
+    server/assets/style.css (dort mit zwei Bindestrichen davor), Wert fuer
+    Wert. Handeln ist Dunkelblau (`aktion`), die eine Hauptaktion Orange
+    (`aktion_haupt`, am Handy „Dienst beginnen"); ein Zustand in Ordnung
+    ist gruen, eine Eigenschaft blau, ein Fehler rot.
 
     ZWEI DATEIEN, EIN NAME: `values/rollen.xml` ist hell,
     `values-night/rollen.xml` dunkel. Android waehlt nach der

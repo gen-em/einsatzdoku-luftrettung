@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DER LEBENSZYKLUS EINES KONTOS.
  *
@@ -100,6 +100,29 @@ const KONTO_STATUS = [
     'aktiv'        => 'aktiv',
     'gesperrt'     => 'gesperrt',
 ];
+
+/**
+ * Was Kontenliste und Kontoseite zeigen: Schluessel => [Wort, Ton].
+ *
+ * EIN ZUSTAND MEHR ALS OBEN. „eingeladen" steht nicht in der Datenbank: Das
+ * Konto ist `aktiv`, nur hat noch niemand sein Passwort gesetzt. Die
+ * Reihenfolge ist die der Sortierung — was Aufmerksamkeit braucht, zuerst.
+ */
+const KONTO_STATUS_ANZEIGE = [
+    'gesperrt'     => ['gesperrt', 'rot'],
+    'wartet'       => ['wartet', 'orange'],
+    'unbestaetigt' => ['unbestätigt', 'neutral'],
+    'eingeladen'   => ['eingeladen', 'blau'],
+    'aktiv'        => ['aktiv', 'gruen'],
+];
+
+/** Der angezeigte Zustand eines Kontos, ein Schluessel von KONTO_STATUS_ANZEIGE. */
+function konto_anzeigestatus(?string $status, bool $passwortGesetzt): string
+{
+    $s = $status ?? 'aktiv';
+    if (!isset(KONTO_STATUS_ANZEIGE[$s])) { return 'aktiv'; }
+    return $s === 'aktiv' && !$passwortGesetzt ? 'eingeladen' : $s;
+}
 
 /**
  * Erlaubte Uebergaenge: von => [nach, ...].
@@ -228,13 +251,13 @@ function konto_anlegen(string $email, string $name, string $rolle,
  *
  * @return string der KLARTEXT-Token
  *
- * „EIN GUELTIGER TOKEN JE KONTO" GILT DAMIT AN ALLEN VIER STELLEN. Bisher
- * galt die Regel an zweien: `admin_user.php` und `reset_request.php`
- * entwerteten die Vorgaenger, `admin_users.php` und `install.php` nicht. Dort
- * war es unschaedlich, weil das Konto gerade erst entstand und keinen
- * Vorgaenger haben KANN — aber „unschaedlich, weil es den Fall nicht gibt"
- * ist eine Begruendung, die beim naechsten Umbau verfaellt. Jetzt tut es die
- * eine Funktion immer, und der Fall kann nicht mehr entstehen.
+ * „EIN GUELTIGER TOKEN JE KONTO" GILT DAMIT AN ALLEN VIER STELLEN. Die Regel
+ * gilt ueberall, nicht nur an zweien: `admin_user.php` und
+ * `reset_request.php` entwerteten die Vorgaenger, `admin_users.php` und
+ * `install.php` nicht. „Unschaedlich, weil ein neues Konto keinen Vorgaenger
+ * haben KANN" ist eine Begruendung, die beim naechsten Umbau verfaellt.
+ * Deshalb tut es die eine Funktion immer, und der Fall kann nicht mehr
+ * entstehen.
  */
 function reset_token_ausstellen(int $userId, int $laufzeitS, ?PDO $pdo = null): string
 {
@@ -845,10 +868,10 @@ function konto_warten_melden(): void
  *    absichtlich keinen Fremdschluessel auf `users`, aber der Urheber kommt
  *    aus der Sitzung, und die Zeile soll geschrieben sein, bevor irgendetwas
  *    schiefgehen kann.
- * 4. Dann erst `DELETE FROM users` — die Kaskade nimmt jede Tabelle mit, die
- *    ueber `user_id` an `users` haengt, samt deren Kindern. Hier stand
- *    „vierzehn Tabellen"; am 26.09.2026 waren es fuenfzehn. Nachzaehlen
- *    statt abschreiben: `grep -c "REFERENCES users" schema.sql`.
+ * 4. Dann erst `DELETE FROM users` — die Kaskade nimmt jede Tabelle
+ *    mit, die ueber `user_id` an `users` haengt, samt deren Kindern.
+ *    Nachzaehlen statt abschreiben: `grep -c "REFERENCES users"
+ *    schema.sql`.
  */
 function konto_loeschen(int $userId, bool $mitSicherungen, string $weg): array
 {
@@ -915,9 +938,10 @@ function konto_loeschen(int $userId, bool $mitSicherungen, string $weg): array
      * des alten vor — und stuende womoeglich sofort an seiner Grenze,
      * ohne einen einzigen Einsatz.
      *
-     * Gefunden am 16.09.2026 beim Pruefen der Mengengrenze: Ein Pruefkonto
-     * bekam beim ersten Upload einen Cache-Wert aus einem frueheren Lauf
-     * und wurde mit 507 abgewiesen, obwohl es leer war. */
+     * Gefunden am 16.09.2026 beim Pruefen der Mengengrenze: Ohne sie
+     * bekaeme ein neues Konto beim ersten Upload einen Cache-Wert aus
+     * einem alten Lauf und wuerde mit 507 abgewiesen, obwohl es leer
+     * ist. */
     /* GELOESCHT, nicht auf Leerstring gesetzt. Das Hausmuster für „Marke
      * zurücksetzen" ist `app_state_setzen($k, '')` — hier geht es aber
      * nicht um eine Marke, die wieder gebraucht wird, sondern um ein Konto,
@@ -928,14 +952,14 @@ function konto_loeschen(int $userId, bool $mitSicherungen, string $weg): array
     app_state_loeschen('mengen:' . $userId, 'mengen_gemeldet:' . $userId,
                        'adresse_offen:' . $userId, 'adresse_alt:' . $userId);
 
-    /* 6. DIE MAILWARTESCHLANGE DIESER ADRESSE. Der
-     *    Docblock von `mail_konto_entfernen()` verlangte diesen Aufruf bei
-     *    jeder Kontoloeschung — es gab keinen. Die Adresse eines geloeschten
+    /* 6. DIE MAILWARTESCHLANGE DIESER ADRESSE. Der Docblock von
+     *    `mail_konto_entfernen()` verlangte diesen Aufruf bei jeder
+     *    Kontoloeschung — es gab keinen. Die Adresse eines geloeschten
      *    Kontos blieb bis zu 30 Tage in der Warteschlange und in jeder
      *    Komplettsicherung dieser Zeit. NACH dem `DELETE`: Das Protokoll
      *    oben kann selbst noch eine Mail einreihen, und die soll mit weg.
-     *    Die Hinweismail an eine fruehere Adresse (`adresswechsel`) trifft
-     *    das nicht — sie geht an eine Adresse, die dem Konto nicht mehr
+     *    Die Hinweismail an die alte Adresse (`adresswechsel`) trifft das
+     *    nicht — sie geht an eine Adresse, die dem Konto nicht mehr
      *    gehoert, und ist gerade fuer diesen Fall da. */
     require_once __DIR__ . '/mail_lib.php';
     mail_konto_entfernen($pdo, $email);

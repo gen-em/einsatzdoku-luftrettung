@@ -34,6 +34,8 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parent
 sys.path.insert(0, str(HIER))
 sys.path.insert(0, str(WURZEL / "generator"))
@@ -54,25 +56,24 @@ TZ = ZoneInfo("Europe/Berlin")
 # Rettungsmittel zur Auswahl hat. Ohne diesen Schalter muesste sie das Konto
 # nachbauen -- und damit einen zweiten Weg pflegen.
 DEMO_EMAIL = "demo@gen-em.org"
-DEMO_PASSWORT = "nadokudemo0815"
 
 ALLE_STUFEN = ["konto", "stammdaten", "geraet", "ingest", "zuordnen",
                "nachtragen", "manuell", "papierkorb", "sperrliste", "schneiden",
                "loeschen", "verdichten"]
-# `loeschen` UND `verdichten` KOMMEN NACH `schneiden`, in dieser Folge
-# (Konzept RD, E-RD-15): erst schneiden, dann einen zweiten Zeitraum desselben
-# Segments loeschen, dann verdichten. So ist der Loeschvermerk juenger als der
-# Schnitt, und der Wartungslauf sieht ein Segment, das alle drei Zustaende
-# durchlaufen hat. Verdichtet wird zuletzt, weil ein Schnitt in einer
-# gepackten Spur andere Punkte faende als in den Geraetestuecken.
-# `schneiden` STEHT AM ENDE und nicht, wie das Konzept es zuerst vorsah,
-# zwischen `zuordnen` und `nachtragen`. Der Grund sind die drei
-# Stufen dazwischen: `nachtragen`, `papierkorb` und `sperrliste` suchen ihre
-# Einsaetze ueber `start_hhmm` -- die erste bricht bei zwei Treffern ab, die
-# zweite nimmt still `treffer[0]`. Ein geschnittener Einsatz waere ab der
-# Stufe ein zusaetzlicher Einsatz in derselben Liste. Am Ende gibt es diese
-# Ueberschneidung nicht, und der geschnittene Einsatz braucht ohnehin keine
-# der drei: Er bleibt bewusst leer (api/schneiden.php fuellt keine Felder).
+# `loeschen` UND `verdichten` KOMMEN NACH `schneiden`, in dieser Folge: erst
+# schneiden, dann einen zweiten Zeitraum desselben Segments loeschen, dann
+# verdichten. So ist der Loeschvermerk juenger als der Schnitt, und der
+# Wartungslauf sieht ein Segment, das alle drei Zustaende durchlaufen hat.
+# Verdichtet wird zuletzt, weil ein Schnitt in einer gepackten Spur andere
+# Punkte faende als in den Geraetestuecken. `schneiden` STEHT AM ENDE und
+# nicht, wie das Konzept es zuerst vorsah, zwischen `zuordnen` und
+# `nachtragen`. Der Grund sind die drei Stufen dazwischen: `nachtragen`,
+# `papierkorb` und `sperrliste` suchen ihre Einsaetze ueber `start_hhmm` --
+# die erste bricht bei zwei Treffern ab, die zweite nimmt still `treffer[0]`.
+# Ein geschnittener Einsatz waere ab der Stufe ein zusaetzlicher Einsatz in
+# derselben Liste. Am Ende gibt es diese Ueberschneidung nicht, und der
+# geschnittene Einsatz braucht ohnehin keine der drei: Er bleibt bewusst leer
+# (api/schneiden.php fuellt keine Felder).
 
 
 class Lauf:
@@ -104,10 +105,10 @@ def melde(text: str) -> None:
 
 
 def tagesversatz(tag: str, zeitstempel: str) -> int:
-    """0 oder 1: Liegt `zeitstempel` (lokal, „JJJJ-MM-TT hh:mm") am Diensttag
-    oder am Tag danach? Der Versatz steht nicht als Feld in den Quelldaten —
-    er folgt aus dem Datum (Konzept RD, E-RD-21), und `api/schneiden.php`
-    nimmt ihn als `beginn_tag`/`ende_tag` (F-RD-10)."""
+    """0 oder 1: Liegt `zeitstempel` (lokal, „JJJJ-MM-TT hh:mm") am
+    Diensttag oder am Tag danach? Der Versatz steht nicht als Feld in den
+    Quelldaten — er folgt aus dem Datum, und `api/schneiden.php` nimmt ihn
+    als `beginn_tag`/`ende_tag`."""
     from datetime import date
     d = (date.fromisoformat(zeitstempel[:10]) - date.fromisoformat(tag)).days
     if d not in (0, 1):
@@ -211,13 +212,12 @@ def stufe_stammdaten(lauf: Lauf) -> None:
         # Haken neben der Standortauswahl, und den hat der erste Eintrag der
         # Auswahlliste ersetzt -- mit Begruendung (der Haken "schlug eine
         # verborgene Standortkennung; wer ihn setzte, sah nicht, WAS er damit
-        # ueberschrieb"). Das Feld las seither niemand mehr, und weil daneben
-        # weiterhin eine echte Kennung stand, bekamen BEIDE Eintraege einen
-        # Standort. Aufgefallen ist es erst am Referenzbestand: 0 von 6 statt
-        # 2 von 6 ohne Standort. Heute sind es VIER von
-        # ZEHN -- der Demo-Ausbau hat zwei Veranstaltungs-Rettungsmittel ohne
-        # Standort dazugelegt. Wer die Zahl auf null fallen sieht,
-        # hat denselben Fehler wieder.
+        # ueberschrieb"). Steht daneben eine echte Kennung, bekommen BEIDE
+        # Eintraege einen Standort. Aufgefallen ist es erst am
+        # Referenzbestand: 0 von 6 statt 2 von 6 ohne Standort. Heute sind es
+        # VIER von ZEHN -- der Demo-Ausbau hat zwei
+        # Veranstaltungs-Rettungsmittel ohne Standort dazugelegt. Wer die
+        # Zahl auf null fallen sieht, hat denselben Fehler wieder.
         #
         # Die Lehre steht in der LIESMICH: Ein Sender, der ein Feld schickt,
         # das niemand liest, meldet keinen Fehler -- er wird still ignoriert.
@@ -273,8 +273,8 @@ def kennungen(s) -> dict:
         # stand nirgends: Es sah aus, als fehle ein Standort, der in der
         # Datenbank laengst lag.
         #
-        # Jetzt wird das oeffnende Tag als Ganzes gesucht und darin nach dem
-        # Namen gefragt. Damit ist die Reihenfolge der Attribute egal.
+        # Deshalb wird das oeffnende Tag als Ganzes gesucht und darin nach
+        # dem Namen gefragt. Damit ist die Reihenfolge der Attribute egal.
         block = re.search(r'<select\b[^>]*\bname="' + re.escape(feld)
                           + r'"[^>]*>.*?</select>', html, re.S)
         if not block:
@@ -291,8 +291,8 @@ def kennungen(s) -> dict:
             gefunden[aufbereiten(re.sub(r"\s+", " ", roh).strip())] = int(wert)
         return gefunden
 
-    # Der Standort steht schlicht da. Frueher konnte „ (zentral)"
-    # dahinter stehen; das schrieb diensttag_neu.php fuer zentrale Standorte.
+    # Der Standort steht schlicht da. „ (zentral)" kann dahinter nicht
+    # stehen.
     standorte = lesen("base_id", lambda x: x.strip())
     # Das Rettungsmittel traegt ein Artzeichen davor und den Standort dahinter:
     # „🚁 Alpenfalke 1 · Luftrettungsstation Hochkreuth". Beides gehoert zur
@@ -307,12 +307,12 @@ def _geraete_ids(s) -> set[str]:
     """Die internen Kennungen der echten Geraete des Kontos.
 
     UEBER DIE FORMULARKENNUNG, nicht ueber die Nachbarschaft der Felder. Die
-    Geraeteliste rendert je Geraet ein eigenes Loeschformular
-    `<form … id="f-devdel-<id>">`; die Knoepfe verweisen mit `form=` darauf.
-    Zwei aeltere Ausdruecke suchten nebeneinanderliegende
-    <input>-Felder und fanden seither NICHTS -- das Aufraeumen lief leer, und
-    jeder Wiederholungslauf hinterliess ein weiteres unbrauchbares Geraet,
-    bis die Grenze von fuenf je Konto erreicht war und `add` still scheiterte.
+    Geraeteliste rendert je Geraet ein eigenes Loeschformular `<form …
+    id="f-devdel-<id>">`; die Knoepfe verweisen mit `form=` darauf.
+    Nebeneinanderliegende <input>-Felder zu suchen findet hier NICHTS -- das
+    Aufraeumen liefe leer, und jeder Wiederholungslauf hinterliesse ein
+    weiteres unbrauchbares Geraet, bis die Grenze von fuenf je Konto erreicht
+    ist und `add` still scheitert.
     """
     return set(re.findall(r'id="f-devdel-(\d+)"', s.get("einstellungen.php?t=geraete").text))
 
@@ -375,10 +375,10 @@ def stufe_geraet(lauf: Lauf) -> None:
     entstehen AUSSCHLIESSLICH in `pair.php` im Ja-Zweig, und `ingest.php`
     kopiert beide an jeden Einsatz und jedes Segment (Momentaufnahme).
 
-    SEIT WEB 26 MIT GERAETESCHLUESSEL UND VERGLEICHSWERT (Nr. 567, KA-07).
-    Ein Geraet ohne Schluessel koppelt nicht mehr (`400 schluessel`), und
-    abgeschlossen wird erst, wenn das Ja am Geraet UND „Wert stimmt" im Web
-    vorliegen. Je Geraet, in dieser Reihenfolge (JSON-Vertrag 1a.7):
+    MIT GERAETESCHLUESSEL UND VERGLEICHSWERT. Ein Geraet ohne
+    Schluessel koppelt nicht (`400 schluessel`), und abgeschlossen wird
+    erst, wenn das Ja am Geraet UND „Wert stimmt" im Web vorliegen. Je
+    Geraet, in dieser Reihenfolge (JSON-Vertrag 1a.7):
 
       1. Geraet: `start` mit Block und `schluessel` {spk, zusage} -- der
          Schluessel ist der feste des Demo-Geraets (`geraet_schluessel()`),
@@ -573,13 +573,13 @@ def stufe_ingest(lauf: Lauf) -> None:
     messung: list[dict] = []
     fehler = 0
 
-    # SEIT WEB 22 VERSCHLOSSEN, seit Web 27 nur Fassung 2. Der Sendeplan
-    # liegt im alten Format vor (Punkte, Koordinaten und Reanimation im
-    # Klartext); `ingest.php` nimmt das nicht an. Umgebaut wird mit DERSELBEN
-    # Geraetehilfe wie in den Proben (`tools/proben/huelle/geraet.php`), ein
-    # Aufruf je Geraet, verschlossen mit dem Kontoschluessel des Demokontos
-    # und dem Schluessel des Geraets, das sendet -- der steht seit der
-    # Kopplung in `devices.spk`, und der Eingang haelt die SID dagegen.
+    # VERSCHLOSSEN, nur Fassung 2. Der Sendeplan liegt im alten Format vor
+    # (Punkte, Koordinaten und Reanimation im Klartext); `ingest.php` nimmt
+    # das nicht an. Umgebaut wird mit DERSELBEN Geraetehilfe wie in den
+    # Proben (`tools/proben/huelle/geraet.php`), ein Aufruf je Geraet,
+    # verschlossen mit dem Kontoschluessel des Demokontos und dem
+    # Schluessel des Geraets, das sendet -- der steht seit der Kopplung in
+    # `devices.spk`, und der Eingang haelt die SID dagegen.
     offen = [e for e in plan if e["datei"] not in bereits]
     sec1 = s.kontoschluessel()
     verschlossen: dict = {}
@@ -655,7 +655,7 @@ def stufe_zuordnen(lauf: Lauf) -> None:
         "beispiel": neutral[0] if neutral else None,
     }
     melde(f"  Neutraler Zustand beobachtet: {len(neutral)} von {len(tage)} "
-          f"Diensttagen ohne Art (E-P1-11).")
+          f"Diensttagen ohne Art.")
 
     ids = lauf.zustand.get("stammdaten_ids") or kennungen(s)
     zuordnung = {}
@@ -787,9 +787,10 @@ def formularfelder(daten: dict, s, bestand: dict | None = None) -> list:
                              "lat": o.get("lat") if o else None,
                              "lon": o.get("lon") if o else None})
     ref = bestand["client_ref"] if bestand is not None else "man-" + os.urandom(8).hex()
-    # FASSUNG 2, ABSENDER DAS KONTO, wie `EdOrtsdaten.einsatzVerschliessen()`:
-    # nach einer Geraetehuelle der naechste Zaehler, und `schluss` traegt das
-    # Konto weiter (E-KA-76); ein neuer Einsatz beginnt bei 1.
+    # FASSUNG 2, ABSENDER DAS KONTO, wie
+    # `EdOrtsdaten.einsatzVerschliessen()`: nach einer Geraetehuelle der
+    # naechste Zaehler, und `schluss` traegt das Konto weiter; ein neuer
+    # Einsatz beginnt bei 1.
     kopf = {"z": int(alt.get("z", 0)) + 1 if bestand is not None and alt else 1,
             "start": beginn, "schluss": bool(alt.get("schluss")) if bestand is not None and alt else False}
     liste.append(("ort_huelle", ortsdaten.einsatz_verschliessen(
@@ -1040,9 +1041,9 @@ def stufe_schneiden(lauf: Lauf) -> None:
             kennung = d["kennung"]
             liste, seg = segment_finden(lauf, s, kennung, d, sc["segment"])
             rest_id = seg["id"]
-            # DER TAGESVERSATZ (F-RD-10): Ein Schnitt nach Mitternacht in einem
-            # Segment ueber Mitternacht (D22) liegt am Folgetag. Bis RD-03
-            # stand hier immer 0, und der Bestand hatte keinen solchen Fall.
+            # DER TAGESVERSATZ: Ein Schnitt nach Mitternacht in einem
+            # Segment ueber Mitternacht (D22) liegt am Folgetag. Immer 0
+            # hieße, dass der Bestand keinen solchen Fall hat.
             bt = tagesversatz(liste["day"], sc["beginn"])
             et = tagesversatz(liste["day"], sc["ende"])
 
@@ -1083,8 +1084,7 @@ def stufe_schneiden(lauf: Lauf) -> None:
             getan.append({"dienst": kennung, "segment": sc["segment"], "rest_id": rest_id,
                           "mission_id": o.get("mission_id"), "genommen": o.get("genommen"),
                           "tag": bt, "phasen": len(sc["phasen"])})
-            # „geblieben" gibt es seit Web 22.2.0 nicht mehr: Die Punkte
-            # bleiben gesperrt im Segment (F-RD-17; hier stand „None geblieben").
+            # „geblieben" gibt es nicht:
             melde(f"  {kennung}: aus {sc['segment']} geschnitten — Einsatz "
                   f"{o.get('mission_id')}, {o.get('genommen')} Punkte genommen "
                   f"(im Segment gesperrt), {len(sc['phasen'])} Phasen"
@@ -1114,9 +1114,10 @@ def stufe_loeschen(lauf: Lauf) -> None:
     mit dem gelesenen Stand. Der Server tauscht nur, wenn sich nichts
     geaendert hat, und vermerkt den Zeitraum (`track_cuts` ohne Einsatz).
 
-    VORHER EINE PROBE AUFS EXEMPEL (F-RD-09): ein Versuch ueber die ganze
+    VORHER EINE PROBE AUFS EXEMPEL: ein Versuch ueber die ganze
     Aufzeichnung, ohne ein einziges Stueck. Der Endpunkt muss `409 alles`
-    antworten — dafuer ist der Papierkorb da. Die Antwort steht im Zustand.
+    antworten — dafuer ist der Papierkorb da. Die Antwort steht im
+    Zustand.
     """
     s = lauf.demo_sitzung()
     if lauf.zustand.get("loeschungen") is not None:
@@ -1144,7 +1145,7 @@ def stufe_loeschen(lauf: Lauf) -> None:
                     "content-type", "").startswith("application/json") else {}).get("error")}
                 if (probe["status"], probe["error"]) != (409, "alles"):
                     raise RuntimeError(f"{kennung}: Loeschen der ganzen Aufzeichnung antwortete "
-                                       f"{probe} — erwartet war 409 alles (F-RD-09)")
+                                       f"{probe} — erwartet war 409 alles")
                 melde(f"  Probe: die ganze Aufzeichnung loeschen → {probe['status']} {probe['error']}")
             bt, et = tagesversatz(liste["day"], x["beginn"]), tagesversatz(liste["day"], x["ende"])
             von, bis = ortsdaten.zeiten([(liste["day"], x["beginn"][11:16], bt),
@@ -1195,24 +1196,24 @@ def demo_kennzeichnung(aufheben: bool) -> None:
 
 def stufe_verdichten(lauf: Lauf) -> None:
     """Spuren auf Stufe 2 oder 3 bringen — ueber den regulaeren Wartungslauf
-    (`api/wartungslauf.php`), wie `assets/wartungslauf.js` es tut (Konzept RD,
-    E-RD-05): Liste holen, je Spur die Stuecke oeffnen (geschnittene Punkte
-    fallen dabei weg), fuer Stufe 3 ausduennen und die Ausduennung pruefen —
-    beides mit der PHP-Referenz (`ortsdaten.ausduennen()`) —, EIN gepacktes
-    Stueck bauen, zur Probe wieder oeffnen und vergleichen, dann tauschen.
+    (`api/wartungslauf.php`), wie `assets/wartungslauf.js` es tut: Liste
+    holen, je Spur die Stuecke oeffnen (geschnittene Punkte fallen dabei
+    weg), fuer Stufe 3 ausduennen und die Ausduennung pruefen — beides mit
+    der PHP-Referenz (`ortsdaten.ausduennen()`) —, EIN gepacktes Stueck
+    bauen, zur Probe wieder oeffnen und vergleichen, dann tauschen.
 
     WELCHE STUFE, SAGT DIE QUELLE. Der Wartungslauf nennt fuer jede Spur des
     Bestands Stufe 3 (sie sind alle aelter als 31 Tage); er nimmt aber jede
-    Stufe an, die nicht unter dem Bestand liegt (F-RD-07). Was nicht in einer
-    Liste `verdichten` steht, kommt auf die Auslassliste und bleibt Stufe 1.
+    Stufe an, die nicht unter dem Bestand liegt. Was nicht in einer Liste
+    `verdichten` steht, kommt auf die Auslassliste und bleibt Stufe 1.
 
     DIE DEMO-KENNZEICHNUNG RUHT WAEHRENDDESSEN. Das Referenzkonto ist auf
     dieser Anlage das Demo-Konto, und dem antwortet der Wartungslauf mit
-    leeren Listen und `409 demo` (Nr. 459, F-RD-20). Die Stufe hebt die
-    Kennzeichnung auf und setzt sie im `finally` wieder — mit neuer
-    Resetmarke wie beim ersten Kennzeichnen. Dazwischen arbeitet nur dieses
-    Werkzeug; im Browser meldet sich niemand an (die stille Umstellung der
-    Huelle auf `edka2:` liefe nur dort).
+    leeren Listen und `409 demo`. Die Stufe hebt die Kennzeichnung auf und
+    setzt sie im `finally` wieder — mit neuer Resetmarke wie beim ersten
+    Kennzeichnen. Dazwischen arbeitet nur dieses Werkzeug; im Browser
+    meldet sich niemand an (die stille Umstellung der Huelle auf `edka2:`
+    liefe nur dort).
     """
     if lauf.zustand.get("verdichtet") is not None:
         melde("  Verdichtung besteht bereits.")
@@ -1265,7 +1266,7 @@ def verdichten_eine(s, e: dict, stufe: int, sec1: bytes, priv) -> dict:
     art_h = "ruhe" if e["art"] == "rest" else "spur"
     punkte = ortsdaten.spur_oeffnen(e["stuecke"], art_h, e["ref"], e["sperren"], ortsdaten.leser(priv, s.buch))
     if not punkte:
-        raise RuntimeError(f"{e['ref']}: nach dem Ausblenden kein Punkt (F-RD-08)")
+        raise RuntimeError(f"{e['ref']}: nach dem Ausblenden kein Punkt")
     behalten = punkte
     if stufe == 3:
         zeiten = [int(datetime.strptime(p["occurred_at"], "%Y-%m-%d %H:%M:%S")

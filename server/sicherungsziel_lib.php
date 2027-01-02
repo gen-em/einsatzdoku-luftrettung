@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/serverkrypto_lib.php';
 
 /**
@@ -61,13 +61,13 @@ const SZ_ZEITLIMIT = 20;
 /**
  * Vorgabeports je Protokoll.
  *
- * `ftp` STEHT HIER NICHT MEHR. Diese Liste ist nicht bloss
- * eine Bequemlichkeit: `sz_pruefen_eingabe()` prüfte gegen SIE, nicht gegen
- * `SZ_PROTOKOLLE`. Wer das Protokoll nur aus dem Anzeigekatalog
- * gestrichen hätte, hätte gar nichts abgeschafft — es wäre weiter
- * speicherbar gewesen, nur nicht mehr wählbar. Geprüft wird ab jetzt gegen
- * `SZ_PROTOKOLLE`, und beide Listen tragen dieselben Schlüssel; eine
- * Gegenprobe darunter zählt das nach, damit sie es auch morgen tun.
+ * `ftp` STEHT HIER NICHT. Diese Liste ist nicht bloss eine Bequemlichkeit:
+ * `sz_pruefen_eingabe()` prüfte gegen SIE, nicht gegen `SZ_PROTOKOLLE`.
+ * Wer das Protokoll nur aus dem Anzeigekatalog gestrichen hätte, hätte gar
+ * nichts abgeschafft — es wäre weiter speicherbar gewesen, nur nicht mehr
+ * wählbar. Geprüft wird ab jetzt gegen `SZ_PROTOKOLLE`, und beide Listen
+ * tragen dieselben Schlüssel; eine Gegenprobe darunter zählt das nach,
+ * damit sie es auch morgen tun.
  */
 const SZ_PORTS = ['ftps' => 21, 'sftp' => 22];
 
@@ -524,7 +524,7 @@ final class ZielSftp implements Zielweg
         /* SOURCE_LOCAL_FILE liest die Datei häppchenweise. Ohne diese Angabe
          * würde phpseclib den ersten Parameter als INHALT nehmen — und ein
          * 25-MB-Paket läge als Zeichenkette im Speicher, gegen ein Budget von
-         * 64 MB (Z3). */
+         * 64 MB. */
         if (!$sftp->put(sz_pfad($this->grundpfad, $fern), $ortsdatei,
                         \phpseclib3\Net\SFTP::SOURCE_LOCAL_FILE)) {
             throw new ZielFehler('Die Datei „' . basename($fern) . '" liess sich '
@@ -932,7 +932,7 @@ function sz_verbindung_pruefen(array $ziel): array
 {
     $schritte = [];
     $name = 'edverbindungsprobe-' . bin2hex(random_bytes(6)) . '.txt';
-    $inhalt = "Verbindungsprobe der Einsatzdokumentation.\n"
+    $inhalt = "Verbindungsprobe von Gen-EM NAdoku.\n"
             . "Diese Datei darf gelöscht werden.\n";
     $tmp = tempnam(sys_get_temp_dir(), 'sz');
     if ($tmp === false) {
@@ -1015,10 +1015,9 @@ const SZ_VERSAND_RESERVE_MIN_S = 5.0;
  * von 25 s ist auf der Kommandozeile (300 s) richtig und am Abruf über die
  * Adresse (20 s) ein Verbot: Der Job fing dort nie an, und auf einer Anlage
  * ohne Kommandozeilen-Cron ging nichts hinaus — ohne Fehler, nur mit
- * wachsendem Rückstand (Backlog Nr. 453). Die Hälfte lässt am Adress-Abruf
- * rund zehn Sekunden zum Senden; eine Übertragung, die darüber
- * abbricht, schickt der nächste Lauf neu, weil der Versand nach Name und
- * Größe vergleicht.
+ * wachsendem Rückstand. Die Hälfte lässt am Adress-Abruf rund zehn Sekunden
+ * zum Senden; eine Übertragung, die darüber abbricht, schickt der nächste
+ * Lauf neu, weil der Versand nach Name und Größe vergleicht.
  *
  * NIE UNTER 5 s. Am Huckepack-Weg (3 s) fängt der Job damit weiter nicht an:
  * Ein Verbindungsaufbau nach draußen gehört nicht in eine Seitenanfrage.
@@ -1119,12 +1118,11 @@ function sz_versand_schub(callable $zeitLinks, float $reserve = SZ_VERSAND_RESER
 
         $weg = null;
         try {
-            /* OHNE GESPEICHERTEN HOSTSCHLUESSEL SENDET DER JOB NICHT (KA-03,
-             * F-KA-09). Bis Web 24.11.0 verband er sich dann trotzdem und
-             * schickte Passwort und Sicherungen an wen auch immer — gepinnt
-             * wurde nur, was jemand einmal von Hand mit „Verbindung pruefen"
-             * angesehen hatte. Uebernommen wird der Schluessel weiter nur
-             * dort, wo ein Mensch den Abdruck sieht. */
+            /* OHNE GESPEICHERTEN HOSTSCHLUESSEL SENDET DER JOB NICHT.
+             * Sich trotzdem zu verbinden hiesse, Passwort und Sicherungen
+             * an wen auch immer zu schicken. Uebernommen wird der
+             * Schluessel weiter nur dort, wo ein Mensch den Abdruck
+             * sieht. */
             if ((string)($z['protokoll'] ?? '') === 'sftp' && (string)($z['fingerabdruck'] ?? '') === '') {
                 throw new ZielFehler('Für dieses SFTP-Ziel ist noch kein Hostschlüssel gespeichert. '
                     . 'Erst unter Betrieb → Backup-Ziele „Verbindung prüfen" — dort wird der '

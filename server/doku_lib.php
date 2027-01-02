@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
- * HANDBUCH UND „WAS IST NADOKU" ALS SEITEN DER ANWENDUNG.
+ * HANDBUCH, BETREIBERHANDBUCH UND „WAS IST NADOKU" ALS SEITEN DER ANWENDUNG.
  *
- * Die Quelle bleibt Markdown im Repositorium — `docs/Handbuch.md` und
- * `docs/Was-ist-NAdoku.md`. Das ist die ganze Idee: auf GitHub editierbar,
+ * Die Quelle bleibt Markdown im Repositorium — `docs/Handbuch.md`,
+ * `docs/Betreiberhandbuch.md` und `docs/Was-ist-NAdoku.md`. Das ist die ganze Idee: auf GitHub editierbar,
  * die Wortliste laeuft darueber, das Prueftor prueft die Rendertauglichkeit,
  * und es gibt keine zweite Fassung in einer Datenbank, die auseinanderlaeuft.
  * Die Anwendung rendert zur Laufzeit.
@@ -17,7 +17,7 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  *
  *   1. `../docs/`   Selbsthosterinnen laden das Repositorium hoch; dann liegt
  *                   `docs/` neben `server/` und ist die frischeste Quelle.
- *   2. `doku/`      Die Auslieferungskette kopiert beide Dateien vor dem Sync
+ *   2. `doku/`      Die Auslieferungskette kopiert die Dateien vor dem Sync
  *                   nach `server/doku/`, weil der FTPS-Schritt nur `server/`
  *                   hochlaedt — auf dem Produktivserver gibt es kein `docs/`.
  *
@@ -34,12 +34,12 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * Er geht nicht, und er ist auch nicht noetig:
  *
  *   ES GEHT NICHT. `app_state.v` ist `VARCHAR(190)` (`APP_STATE_MAX` in
- *   `db.php`). Das gerenderte Handbuch ist **303 KB**. `app_state_setzen()`
+ *   `db.php`). Ein gerendertes Dokument hat 60 KB und mehr. `app_state_setzen()`
  *   haette den Wert abgelehnt und eine Zeile ins Fehlerprotokoll geschrieben
  *   — bei jedem Aufruf, still fuer die Nutzerin.
  *
- *   ES IST NICHT NOETIG. Gemessen am 17.09.2026 gegen `docs/Handbuch.md`
- *   (266 KB Markdown): **11 bis 12 ms** je Lauf, viermal nacheinander. Ein
+ *   ES IST NICHT NOETIG. Gemessen an einem Dokument mit 266 KB
+ *   Markdown, dem Vierfachen des Handbuchs: **11 bis 12 ms** je Lauf, viermal nacheinander. Ein
  *   Cache spart hier eine Zehntelsekunde nicht, sondern eine Hundertstel —
  *   und kostet dafuer einen Invalidierungsweg, einen beschreibbaren Ort und
  *   eine Fehlerquelle, die erst auffaellt, wenn jemand ein veraltetes
@@ -88,14 +88,47 @@ require_once __DIR__ . '/vendor/Parsedown.php';
  * Die Dokumente, die diese Anwendung rendert. Eine geschlossene Liste.
  *
  * SIE IST GESCHLOSSEN, WEIL DER NAME AUS DER ADRESSZEILE KOMMEN KOENNTE.
- * Heute tut er es nicht — `hilfe.php` und `ueber.php` setzen ihn fest —, aber
+ * Heute tut er es nicht — die drei Seiten in `DOKU_SEITEN` setzen ihn fest —, aber
  * eine Bibliothek, die einen Dateinamen entgegennimmt und daraus einen Pfad
  * baut, ist genau die Stelle, an der aus `../config.php` irgendwann ein
- * Einbruch wird. Wer ein drittes Dokument will, traegt es hier ein.
+ * Einbruch wird. Wer ein weiteres Dokument will, traegt es hier ein.
  */
 const DOKU_DATEIEN = [
-    'handbuch'       => 'Handbuch.md',
-    'was-ist-nadoku' => 'Was-ist-NAdoku.md',
+    'handbuch'          => 'Handbuch.md',
+    'betreiberhandbuch' => 'Betreiberhandbuch.md',
+    'was-ist-nadoku'    => 'Was-ist-NAdoku.md',
+];
+
+/**
+ * Welche Seite zeigt welches Dokument? Ein Verweis von einem Dokument auf das
+ * andere heisst im Markdown `Betreiberhandbuch.md#abschnitt`, damit er auf
+ * GitHub traegt; in der Anwendung wird daraus diese Seite.
+ */
+const DOKU_SEITEN = [
+    'handbuch'          => 'hilfe.php',
+    'betreiberhandbuch' => 'betreiberhandbuch.php',
+    'was-ist-nadoku'    => 'ueber.php',
+];
+
+/**
+ * Sprungmarken, die neben denen der Ueberschriften gelten muessen.
+ *
+ * DREI ADRESSEN STEHEN AUF PAPIER. Schluesselblatt, Codeblatt und Notfallblatt
+ * nennen eine Stelle der Hilfe, und ein gedrucktes Blatt laesst sich nicht
+ * nachziehen. Deshalb gilt jede gedruckte Marke dauerhaft weiter, auch wenn
+ * der Abschnitt anders heisst oder in das andere Dokument gewandert ist. Der
+ * Ankerpruefer haelt die drei Adressen als Sollliste.
+ *
+ * Ein Ziel ohne `#` davor ist eine andere Seite; `#marke` ist eine
+ * Ueberschrift desselben Dokuments.
+ */
+const DOKU_WEITERE_MARKEN = [
+    'handbuch' => [
+        'das-schluesselblatt' => ['betreiberhandbuch.php#das-schluesselblatt',
+                                  'Das Schlüsselblatt ist beschrieben im'],
+        '3-1f-zweitfaktor'    => ['#zweitfaktor', ''],
+        '5-verschluesselung-der-patientendaten-pflicht' => ['#verschluesselung', ''],
+    ],
 ];
 
 /** Die beiden Orte, in dieser Reihenfolge. Siehe Kopf. */
@@ -182,8 +215,7 @@ final class DokuMarkdown extends Parsedown
      * Ueberschriften bekommen eine Sprungmarke — und h2/h3 landen im
      * Inhaltsverzeichnis.
      *
-     * NUR h2 UND h3. Das Handbuch hat 13 h2, 54 h3 und 12 h4;
-     * mit den h4 haette das Verzeichnis 79 Eintraege und waere laenger als
+     * NUR h2 UND h3. Mit den h4 waere das Verzeichnis laenger als
      * mancher Abschnitt. Eine Marke bekommen die h4 trotzdem — verlinken
      * koennen soll man sie, nur nicht durch sie blaettern.
      */
@@ -234,7 +266,29 @@ final class DokuMarkdown extends Parsedown
         $ziel = (string)($L['element']['attributes']['href'] ?? '');
         if (preg_match('#^https?://#i', $ziel)) {
             $L['element']['attributes']['rel'] = 'noopener';
+            return $L;
         }
+
+        /* ZWEI SCHREIBWEISEN EINER MARKE. GitHub laesst Umlaute stehen und
+         * macht aus „A — B" zwei Striche; `doku_marke()` schreibt Umlaute aus.
+         * Im Markdown steht die Fassung von GitHub, hier wird sie umgerechnet
+         * — sonst truege jeder Querverweis nur an einem der beiden Orte. */
+        if (!preg_match('~^([A-Za-z0-9-]+\.md)?(?:#(.*))?$~D', $ziel, $m)) { return $L; }
+        $marke = ($m[2] ?? '') !== '' ? '#' . doku_marke(rawurldecode($m[2])) : '';
+        if (($m[1] ?? '') === '') {
+            $L['element']['attributes']['href'] = $marke !== '' ? $marke : $ziel;
+            return $L;
+        }
+        $name = array_search($m[1], DOKU_DATEIEN, true);
+        if ($name !== false) {
+            $L['element']['attributes']['href'] = DOKU_SEITEN[$name] . $marke;
+            return $L;
+        }
+
+        /* EIN DOKUMENT, DAS NICHT AUSGELIEFERT WIRD (`Technik.md`): Auf dem
+         * Server fuehrte der Link ins Leere. Der Text bleibt, der Link faellt. */
+        $L['element'] = ['name' => 'span', 'text' => $L['element']['text'] ?? '',
+                         'handler' => 'line'];
 
         return $L;
     }
@@ -311,6 +365,29 @@ final class DokuMarkdown extends Parsedown
 }
 
 /**
+ * Die weiteren Sprungmarken einsetzen (`DOKU_WEITERE_MARKEN`).
+ *
+ * Eine Marke im selben Dokument sitzt leer vor ihrer Ueberschrift; eine, die
+ * auf eine andere Seite zeigt, steht als Satz mit Link am Ende. `doku.js`
+ * folgt dem Link von selbst, ohne JavaScript liest man den Satz und klickt.
+ *
+ * @param array<string, array{0:string, 1:string}> $marken
+ */
+function doku_weitere_marken(string $html, array $marken): string
+{
+    foreach ($marken as $marke => [$ziel, $satz]) {
+        if (str_starts_with($ziel, '#')) {
+            $html = preg_replace('~<h[1-6] id="' . preg_quote(substr($ziel, 1), '~') . '"~',
+                '<span class="doku-umzug" id="' . $marke . '"></span>$0', $html, 1) ?? $html;
+            continue;
+        }
+        $html .= "\n" . '<p class="doku-umzug" id="' . $marke . '" data-ziel="' . $ziel . '">'
+               . $satz . ' <a href="' . $ziel . '">Betreiberhandbuch</a>.</p>';
+    }
+    return $html;
+}
+
+/**
  * Ein Dokument rendern.
  *
  * @return array{html: string, inhalt: array<int, array{stufe:int, text:string, marke:string}>, titel: ?string}|null
@@ -343,8 +420,8 @@ function doku_seite(string $name): ?array
 
     $html = $p->text($md);
 
-    /* ZWEI NACHBESSERUNGEN FUER BARRIEREFREIHEIT (F-MA-22, axe-core), am
-     * fertigen HTML statt in der vendorierten Bibliothek:
+    /* ZWEI NACHBESSERUNGEN FUER BARRIEREFREIHEIT (axe-core), am fertigen
+     * HTML statt in der vendorierten Bibliothek:
      *  - Eine LEERE KOPFZELLE (`| | Spalte |`) ist keine Kopfzelle; ein
      *    Screenreader kuendigt sonst eine Spalte ohne Namen an
      *    (`empty-table-header`). Sie wird eine gewoehnliche Zelle.
@@ -353,6 +430,8 @@ function doku_seite(string $name): ?array
      *    (`scrollable-region-focusable`). */
     $html = preg_replace('~<th(\s[^>]*)?>\s*</th>~', '<td$1></td>', $html) ?? $html;
     $html = str_replace(['<pre>', '<table>'], ['<pre tabindex="0">', '<table tabindex="0">'], $html);
+
+    $html = doku_weitere_marken($html, DOKU_WEITERE_MARKEN[$name] ?? []);
 
     return ['html' => $html, 'inhalt' => $p->inhalt, 'titel' => $titel];
 }

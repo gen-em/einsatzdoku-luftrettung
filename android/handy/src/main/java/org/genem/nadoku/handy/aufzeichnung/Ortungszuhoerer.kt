@@ -9,15 +9,14 @@ import android.os.Bundle
  * Der Zuhörer der Ortung — **ausgeschrieben, nicht als Lambda**.
  *
  * WARUM DAS EINE EIGENE KLASSE IST UND KEIN `LocationListener { … }`. Ein
- * SAM-Lambda setzt genau **eine** Methode der Schnittstelle um. Auf Android 8
- * bis 10 (API 26–29) — und `minSdk` war bis KA-06f 26 (seither 31, Rückbau:
- * Backlog Nr. 565) — hat `LocationListener` vier
- * abstrakte Methoden; die anderen drei bekamen ihre Vorgabe erst mit API 30.
- * Ruft das System dort `onProviderDisabled`, endet das in einem
- * `AbstractMethodError`: Der Vordergrunddienst stirbt in genau dem
- * Augenblick, in dem jemand den Standort ausschaltet. Abgeleitet aus der
- * Plattform-API, nicht beobachtet — es gibt in diesem Container kein solches
- * Gerät.
+ * SAM-Lambda setzt genau **eine** Methode der Schnittstelle um. `minSdk` ist
+ * 31, und die Umgehung ließe sich zurückbauen: Auf Android 8 bis 10 (API
+ * 26–29) hat `LocationListener` vier abstrakte Methoden; die anderen drei
+ * bekamen ihre Vorgabe erst mit API 30. Ruft das System dort
+ * `onProviderDisabled`, endet das in einem `AbstractMethodError`: Der
+ * Vordergrunddienst stirbt in genau dem Augenblick, in dem jemand den
+ * Standort ausschaltet. Abgeleitet aus der Plattform-API, nicht beobachtet —
+ * es gibt in diesem Container kein solches Gerät.
  *
  * `OrtungszuhoererTest` zählt per Reflexion nach, dass alle vier Methoden
  * hier **selbst deklariert** sind. Das ist der billigste Schutz gegen ein

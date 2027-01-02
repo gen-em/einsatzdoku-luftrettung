@@ -39,11 +39,11 @@
  *        [--admin-pw PASSWORT] [--admin-totp GEHEIMNIS] [--motor chromium|firefox|webkit]
  *        [--admin-pw-aus VAR] [--admin-totp-aus VAR]
  *   Die Kette nimmt die `-aus`-Schalter: Sie nennen die Umgebungsvariable,
- *   nicht den Wert — die Befehlszeile sieht jeder Prozess desselben Läufers
- *   (KA-01, F-KA-37). An `pruefkonto.py` geht das Geheimnis ebenso.
- *   (Vorgabe: die Sandbox, admin@example.invalid, ihr Passwort und ihr Geheimnis.
- *   BENANNTE SCHALTER und eine Menge `BEKANNT`, damit `tools/kettenaufrufe/`
- *   den Aufruf in Stufe 2 gegen die Schnittstelle halten kann.)
+ *   nicht den Wert — die Befehlszeile sieht jeder Prozess desselben Läufers.
+ *   An `pruefkonto.py` geht das Geheimnis ebenso. (Vorgabe: die Sandbox,
+ *   admin@example.invalid, ihr Passwort und ihr Geheimnis. BENANNTE SCHALTER
+ *   und eine Menge `BEKANNT`, damit `tools/kettenaufrufe/` den Aufruf in
+ *   Stufe 2 gegen die Schnittstelle halten kann.)
  *
  * Rückgabewert: 0 = alles erfüllt, 1 = mindestens eine Erwartung nicht,
  * 2 = nicht gelaufen.
@@ -101,8 +101,8 @@ const php = code => execFileSync('php', ['-r', 'require "server/db.php"; ' + cod
 const q = s => "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
 
 function konto(befehl, adresse, rolle, rcDatei) {
-  // Passwort und Zweitfaktor über die Umgebung, nicht über die Befehlszeile
-  // (KA-01, F-KA-37).
+  // Passwort und Zweitfaktor über die Umgebung, nicht über die
+  // Befehlszeile.
   const a = [KONTO, befehl, adresse, '--basis', BASIS, '--admin-email', ADMIN[0],
              '--admin-passwort-aus', 'RUECKWEG_ADMIN_PW'];
   if (ADMIN[2]) { a.push('--admin-totp-aus', 'RUECKWEG_ADMIN_TOTP'); }
@@ -192,9 +192,8 @@ async function weg(browser, rolle) {
       pruefe(st === 'da', 'nach dem Tor: das Paar entsteht still', `RW_STAND ${st}`);
     }
     const codes = await s.goto(`${BASIS}/einstellungen.php?t=profil`, { waitUntil: 'domcontentloaded' })
-      /* „Codes zur Wiederherstellung" seit Web 24.5.0 (Konzept OF, E-OF-70):
-         die Zeile steht in der Verwaltung des Zweitfaktors und hiess bis dahin
-         „Wiederherstellungscodes". Gezaehlt wird im DOM, auch zugeklappt. */
+      /* „Codes zur Wiederherstellung": die Zeile steht in der Verwaltung des
+         Zweitfaktors. Gezaehlt wird im DOM, auch zugeklappt. */
       .then(() => s.locator('#k-zweitfaktor .zeile', { hasText: 'Codes zur Wiederherstellung' }).count());
     pruefe(codes === 1, 'Zweitfaktor eingeschaltet', `${codes} Zeile Codes`);
 

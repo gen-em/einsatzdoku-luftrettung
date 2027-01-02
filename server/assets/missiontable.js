@@ -154,13 +154,53 @@ const EdMissionTable = (() => {
 
   /* ---- Bausteine der Zellen --------------------------------------------- */
 
-  /** Haken aus dem Symbolvorrat, dunkelblau. */
-  function HAKEN() { return edSymbol('haken', 'tabelle-haken', 'ja'); }
+  /* ---- Merkmale eines Einsatzes ------------------------------------------
+   *
+   * EINE LISTE FUER TABELLE UND KACHEL. Vier Hakenspalten statt der
+   * einen „Merkmale" naehmen ueber 300 px ein, waeren fast immer
+   * leer und schoeben die Kilometer aus dem Bild. Deshalb stehen
+   * dieselben Plaketten wie auf der Kachel in EINER Spalte
+   * „Merkmale".
+   *
+   * `schlicht`: Ein Merkmal sagt, was fuer ein Einsatz es war, und warnt
+   * nicht — deshalb Orange und Rot ohne Warnzeichen.
+   * `katalog` nennt das Feld mit 'day_col' in mission_fields.php, `cap` die
+   * Faehigkeit, an der es haengt (siehe Kopfkommentar der Spalten). */
+  const MERKMALE = [
+    { feld: 'winch',       text: 'Winde',       ton: 'orange', katalog: true, cap: 'winch' },
+    { feld: 'bergwacht',   text: 'Bergwacht',   ton: 'orange', katalog: true, cap: 'bergwacht' },
+    { feld: 'secondary',   text: 'Sekundär',    ton: 'blau',   katalog: true },
+    { feld: 'false_alarm', text: 'Fehleinsatz', ton: 'rot',    katalog: true }
+  ];
+
+  /** Die Merkmale, abgeglichen mit dem Feldkatalog: Ein Haken mit 'day_col',
+   *  den diese Datei nicht kennt, kommt von selbst als neutrale Plakette
+   *  dazu, ein gestrichener faellt weg. */
+  function merkmalSatz() {
+    const kat = katalogListe();
+    if (!kat) { return MERKMALE; }
+    const haken = kat.filter(d => d.art === 'check');
+    const im = new Set(haken.map(d => d.col));
+    const kennt = new Set(MERKMALE.map(k => k.feld));
+    return MERKMALE.filter(k => !k.katalog || im.has(k.feld)).concat(
+      haken.filter(d => !kennt.has(d.col))
+        .map(d => ({ feld: d.col, text: nurText(d.label || d.col), ton: 'neutral',
+                     katalog: true, cap: d.cap || undefined })));
+  }
+
+  /** Die zutreffenden Merkmale. `f` sind die Faehigkeiten der Ansicht; ohne
+   *  sie (Kachel, Seite ohne setFaehigkeiten) zaehlt allein der Einsatz. */
+  function merkmale(m, f) {
+    return merkmalSatz().filter(k => m[k.feld] && (!k.cap || !f || f[k.cap]));
+  }
+  function merkmalPlaketten(liste) {
+    return liste.map(k => EdHtml.plakette(k.text, k.ton, true)).join('');
+  }
 
   /** Dauer-Zelle: „kein Ende" ist eine rote Plakette, keine Zahl. */
   function zelleDauer(s) {
     return s == null
-      ? '<span class="plakette plakette-rot">kein Ende</span>'
+      ? EdHtml.plakette('kein Ende', 'rot')
       : fmtDur(s);
   }
 
@@ -220,14 +260,10 @@ const EdMissionTable = (() => {
     if (m.duration_s != null) { fuss.push(esc(fmtDur(m.duration_s))); }
     if (m._age != null && m._age !== '' && !m._patFehler) { fuss.push(esc(m._age) + ' J.'); }
     var plaketten = [];
-    function pl(ton, text) {
-      plaketten.push('<span class="plakette plakette-' + ton + '">' + text + '</span>');
-    }
-    if (m.winch)          { pl('orange', 'Winde'); }
-    if (m.bergwacht)      { pl('orange', 'Bergwacht'); }
-    if (m.secondary)      { pl('blau',   'Sekundär'); }
-    if (m.false_alarm)    { pl('rot',    'Fehleinsatz'); }
-    if (m.duration_s == null) { pl('rot', 'kein Ende'); }
+    const mk = merkmalPlaketten(merkmale(m, null));
+    if (mk) { plaketten.push(mk); }
+    /* „kein Ende" warnt und traegt deshalb das Zeichen. */
+    if (m.duration_s == null) { plaketten.push(EdHtml.plakette('kein Ende', 'rot')); }
     h += '<span class="kachel-fuss">'
        + fuss.join(' · ')
        + (fuss.length && plaketten.length ? ' ' : '')
@@ -268,20 +304,16 @@ const EdMissionTable = (() => {
    * Bestand ist, sagt die Seite mit setSpaltenBestand(); ohne diesen Aufruf
    * sind Bestand und Trefferliste dasselbe.
    *
-   * WINDE UND BERGWACHT FOLGEN DER FAEHIGKEIT, NICHT DEM BESTAND.
-   * `nurWenn` bekommt dafuer ein ZWEITES Argument: die
-   * Faehigkeiten der Ansicht, `{winch: bool, bergwacht: bool}`. Die Seite
-   * setzt sie mit setFaehigkeiten() -- WELCHE Tage sie zusammenfasst, ist
-   * ihre Sache und nicht die dieses Moduls: Die Zeitraumuebersicht zaehlt
-   * nur LUFT-Diensttage (api/range.php filtert auf `d.kind = 'air'`), die
-   * Suche zaehlt Luft UND Boden. Beides ist so entschieden.
+   * WINDE UND BERGWACHT FOLGEN DER FAEHIGKEIT, NICHT DEM EINSATZ. Die Seite
+   * setzt die Faehigkeiten der Ansicht, `{winch: bool, bergwacht: bool}`, mit
+   * setFaehigkeiten() -- WELCHE Tage sie zusammenfasst, ist ihre Sache: Die
+   * Zeitraumuebersicht zaehlt nur LUFT-Diensttage (api/range.php filtert auf
+   * `d.kind = 'air'`), die Suche Luft UND Boden. Fehlt die Faehigkeit, steht
+   * das Merkmal nicht in der Spalte; die Kachel zeigt es trotzdem.
    *
-   * OHNE setFaehigkeiten() GILT DER BESTAND. Das ist kein Vergessen,
+   * OHNE setFaehigkeiten() ZAEHLT DER EINSATZ. Das ist kein Vergessen,
    * sondern der Rueckfall: Eine Seite, die das Modul einbindet und die
-   * Faehigkeiten nicht kennt, soll ihre Spalten nicht stillschweigend
-   * verlieren. Der Unterschied zwischen beiden Regeln ist gerade der Fall
-   * „Faehigkeit ja, Einsatz nein" -- die Spalte steht dann leer da, statt zu
-   * fehlen, und wer nachtragen will, sieht, dass es sie gibt.
+   * Faehigkeiten nicht kennt, soll Merkmale nicht stillschweigend verlieren.
    */
   const SPALTEN = [
     /* Die Art als Symbolspalte. In der Tagesleiste steht sie am Namen des
@@ -297,12 +329,12 @@ const EdMissionTable = (() => {
        Suche und Tageskarte dieselbe Farbe. Nicht sortierbar im Sinn einer
        Ordnung, aber der Kopf bleibt anklickbar wie alle (er sortiert dann
        nach Farbe, was niemandem schadet). */
-    /* Der Kopf traegt ein Wort nur fuer den Screenreader: Eine leere
-       Kopfzelle kuendigt eine Spalte ohne Namen an (axe
-       `empty-table-header`, F-MA-22). `nurText()` liest es fuer das
+    /* Der Kopf traegt ein Wort nur fuer den Screenreader: Eine
+       leere Kopfzelle kuendigt eine Spalte ohne Namen an (axe
+       `empty-table-header`). `nurText()` liest es fuer das
        Sortierblatt mit. */
     { key: 'col',   kopf: '<span class="nur-vorlesen">Farbe</span>', thClass: 'streifen-spalte',
-      blatt: false,   // nicht im Sortierblatt — dort stand sie nie
+      blatt: false,   // nicht im Sortierblatt
       nurWenn: liste => liste.some(m => m._col),
       wert: m => m._col || '',
       zelle: m => '<td class="streifen-spalte"><span class="streifen"'
@@ -367,40 +399,19 @@ const EdMissionTable = (() => {
       zelle: (m, ctx) => zelleGeschuetzt(m, m._ort, ctx && ctx.hervor) },
     { key: 'age',   kopf: 'Alter',                 thClass: 'zahl-spalte', geschuetzt: true,
       wert: m => m._age == null ? -1 : m._age,
-      zelle: m => zelleGeschuetzt(m, m._age, null, 'zahl-spalte') },
+      zelle: m => zelleGeschuetzt(m, m._age, null, 'zahl-spalte umbruch-spalte') },
     { key: 'dx',    kopf: 'Diagnose',              thClass: '', geschuetzt: true,
       wert: m => (m._dx || '').toLowerCase(),
       zelle: (m, ctx) => zelleGeschuetzt(m, m._dx, ctx && ctx.hervor) },
-    /* Winde und Bergwacht sind FAEHIGKEITEN einzelner Rettungsmittel
-       — und genau das entscheidet ueber die Spalte, nicht der Bestand. Siehe den Kopfkommentar oben; `f` ist null, solange
-       die Seite keine Faehigkeiten gesetzt hat. */
-    { key: 'winch', kopf: 'Winde',                 thClass: 'haken-spalte',
-      katalog: 'winch',
-      nurWenn: (liste, f) => f ? !!f.winch : liste.some(m => m.winch),
-      wert: m => m.winch ? 1 : 0,
-      zelle: m => `<td class="haken-spalte">${m.winch ? HAKEN() : ''}</td>` },
-    { key: 'bw',    kopf: 'Bergwacht',             thClass: 'haken-spalte',
-      katalog: 'bergwacht',
-      nurWenn: (liste, f) => f ? !!f.bergwacht : liste.some(m => m.bergwacht),
-      wert: m => m.bergwacht ? 1 : 0,
-      zelle: m => `<td class="haken-spalte">${m.bergwacht ? HAKEN() : ''}</td>` },
-    /* WEICHES TRENNZEICHEN STATT <br>. „Sekundaertransport" ist EIN
-       Wort; ein hartes <br> trennte es ohne Bindestrich in zwei
-       („Sekundaer Transport"), und genau so laese es sich auch. `&shy;` laesst
-       den Browser entscheiden: Passt es in eine Zeile, steht es in einer;
-       muss er trennen, setzt er den Bindestrich dazu. Dasselbe bei
-       „Fehleinsatz". */
-    { key: 'sec',   kopf: 'Sekundär&shy;transport', thClass: 'haken-spalte',
-      katalog: 'secondary',
-      wert: m => m.secondary ? 1 : 0,
-      zelle: m => `<td class="haken-spalte">${m.secondary ? HAKEN() : ''}</td>` },
-    /* Fehleinsatz. Wie Winde und Bergwacht
-       datengetrieben: Der Haken steht beiden Arten offen, gesetzt ist er
-       selten, und eine Spalte voller leerer Zellen liest sich als Mangel. */
-    { key: 'fehl',  kopf: 'Fehl&shy;einsatz',       thClass: 'haken-spalte',
-      nurWenn: liste => liste.some(m => m.false_alarm),
-      wert: m => m.false_alarm ? 1 : 0,
-      zelle: m => `<td class="haken-spalte">${m.false_alarm ? HAKEN() : ''}</td>` },
+    /* DIE MERKMALE. Die Spalte steht immer da, auch leer: Sie kostet wenig,
+       und wer nachtragen will, sieht, dass es sie gibt. Sortiert wird nach
+       der Reihenfolge der Plaketten — absteigend stehen die Windeneinsaetze
+       oben, dann Bergwacht, und gleiche Kombinationen beieinander. */
+    { key: 'merkmale', kopf: 'Merkmale',           thClass: '',
+      wert: (m, f) => merkmalSatz()
+        .map(k => m[k.feld] && (!k.cap || !f || f[k.cap]) ? '1' : '0').join(''),
+      zelle: (m, ctx) => '<td><span class="merkmale">'
+        + merkmalPlaketten(merkmale(m, ctx && ctx.faehig)) + '</span></td>' },
     /* Neutral beschriftet, nicht „Flug km". Diese
        Tabelle wird von zeitraum.php UND suche.php gemeinsam erzeugt; in der
        Suche stehen luft- und bodengebundene Einsaetze NEBENEINANDER, ein
@@ -417,35 +428,17 @@ const EdMissionTable = (() => {
 
   /* ---- Der Feldkatalog behaelt seinen Griff auf die Tabelle -------------
    *
-   * Drei Spalten oben tragen `katalog`: Sie gehoeren zu einem Feld mit
-   * 'day_col' in mission_fields.php. Es gibt einen Erzeuger fuer alle drei
-   * Einsatztabellen -- und damit die Frage, wer ueber die Spalten bestimmt.
+   * Der KATALOG bestimmt, WELCHE Felder mit 'day_col' es gibt, auf allen drei
+   * Seiten: Ein Haken wird ein Merkmal (merkmalSatz()), ein Textfeld eine
+   * eigene Spalte (spaltenSatz()). DIESE DATEI bestimmt, WIE die bekannten
+   * aussehen und in welcher Reihenfolge sie stehen.
    *
-   * DIE ANTWORT IST GETEILT, und beide Haelften stehen hier:
+   * WAS DAS KOSTET: 'day_col' heisst „in JEDER Einsatztabelle", nicht nur in
+   * der Tagesuebersicht. Das ist die Folge davon, dass es nur einen Erzeuger
+   * gibt.
    *
-   *   Der KATALOG bestimmt, WELCHE Spalten es gibt. Faellt ein 'day_col'
-   *   weg, faellt die Spalte -- auf allen drei Seiten. Kommt eines hinzu,
-   *   erscheint die Spalte, ohne dass hier jemand etwas eintraegt
-   *   („Feldkatalog statt Sonderfall").
-   *
-   *   DIESE DATEI bestimmt, WIE sie aussehen und in welcher REIHENFOLGE sie
-   *   stehen: Beschriftung, Ausrichtung und
-   *   Hakenreihenfolge folgen dem Modul. Deshalb heisst die Spalte hier
-   *   „Sekundär&shy;transport" mit weichem Trennzeichen und nicht
-   *   „Sekundär<br>Transport" wie im Katalog, und deshalb stehen Winde und
-   *   Bergwacht VOR dem Sekundaertransport, obwohl der Katalog sie
-   *   dahinter fuehrt.
-   *
-   * WAS DAS KOSTET, und es gehoert gesagt: 'day_col' heisst „Spalte in
-   * JEDER Einsatztabelle", nicht „Spalte in der Tagesuebersicht". Wer den
-   * Schluessel an einem Feld entfernt, nimmt die Spalte auch aus Suche und
-   * Zeitraumuebersicht. Das ist die Folge davon, dass es nur einen
-   * Erzeuger gibt.
-   *
-   * OHNE `KATALOG_SPALTEN` bleibt alles, wie es ist. Eine Seite, die die
-   * Liste nicht setzt, bekommt die drei Spalten unveraendert -- derselbe
-   * benannte Rueckfall wie bei setFaehigkeiten(). Eine Zentrale, die bei
-   * fehlender Zuarbeit still etwas WEGLAESST, ist schlimmer als gar keine.
+   * OHNE `KATALOG_SPALTEN` bleibt alles, wie es hier steht. Eine Zentrale, die
+   * bei fehlender Zuarbeit still etwas WEGLAESST, ist schlimmer als gar keine.
    */
   function katalogListe() {
     return (typeof KATALOG_SPALTEN !== 'undefined' && Array.isArray(KATALOG_SPALTEN))
@@ -474,47 +467,32 @@ const EdMissionTable = (() => {
     return el.textContent.replace(/\s+/g, ' ').trim();
   }
 
-  /** Eine Spalte, die der Katalog kennt und diese Datei nicht: generisch. */
+  /** Ein Textfeld aus dem Katalog als eigene Spalte. */
   function katalogSpalte(d) {
-    const haken = d.art === 'check';
     return {
       key: 'dc:' + d.col,
       kopf: d.label || d.col,
-      thClass: (haken ? 'haken-spalte ' : '') + (d.klasse || ''),
-      katalog: d.col,
+      thClass: d.klasse || '',
       /* Haengt das Feld an einer Faehigkeit ('cap_gate'), folgt die Spalte
-         ihr -- genau wie Winde und Bergwacht oben. */
+         ihr -- wie Winde und Bergwacht. */
       nurWenn: d.cap
         ? (liste, f) => f ? !!f[d.cap] : liste.some(m => m[d.col])
         : null,
-      wert: m => haken ? (m[d.col] ? 1 : 0) : String(m[d.col] == null ? '' : m[d.col]).toLowerCase(),
+      wert: m => String(m[d.col] == null ? '' : m[d.col]).toLowerCase(),
       zelle: m => {
-        if (haken) {
-          return `<td class="haken-spalte ${d.klasse || ''}">${m[d.col] ? HAKEN() : ''}</td>`;
-        }
         const t = (m[d.col] == null || m[d.col] === '') ? '' : String(m[d.col]);
         return `<td class="${d.klasse || ''}${t ? '' : ' dash'}">${t ? esc(t) : '–'}</td>`;
       },
     };
   }
 
-  /** SPALTEN, abgeglichen mit dem Feldkatalog. */
+  /** SPALTEN samt den Textfeldern des Katalogs, hinter den Merkmalen: Die
+   *  Kilometer sind die Schlussspalte aller drei Tabellen. */
   function spaltenSatz() {
-    const kat = katalogListe();
-    if (!kat) { return SPALTEN; }
-    const bekannt = new Set(kat.map(d => d.col));
-    const behalten = SPALTEN.filter(sp => !sp.katalog || bekannt.has(sp.katalog));
-    const gedeckt = new Set(behalten.filter(sp => sp.katalog).map(sp => sp.katalog));
-    const neue = kat.filter(d => !gedeckt.has(d.col)).map(katalogSpalte);
-    if (!neue.length) { return behalten; }
-    /* Hinter die LETZTE gedeckte Katalogspalte, nicht ans Ende: Dort stuende
-       sie hinter „km", und die Kilometer sind die Schlussspalte aller drei
-       Tabellen. */
-    let i = behalten.length;
-    for (let k = behalten.length - 1; k >= 0; k--) {
-      if (behalten[k].katalog) { i = k + 1; break; }
-    }
-    return behalten.slice(0, i).concat(neue, behalten.slice(i));
+    const neue = (katalogListe() || []).filter(d => d.art !== 'check').map(katalogSpalte);
+    if (!neue.length) { return SPALTEN; }
+    const i = SPALTEN.findIndex(sp => sp.key === 'merkmale') + 1;
+    return SPALTEN.slice(0, i).concat(neue, SPALTEN.slice(i));
   }
 
   /**
@@ -586,8 +564,8 @@ const EdMissionTable = (() => {
      * ein Einsatz steht, auch wenn er nicht gezeichnet ist. */
     let letzte = [];
     /* null = „die Seite hat nichts gesagt" und NICHT `{}`: Ein leeres Objekt
-     * hiesse „keine Faehigkeit vorhanden" und liesse die beiden Spalten
-     * verschwinden. Der Unterschied ist der ganze Zweck des Rueckfalls. */
+     * hiesse „keine Faehigkeit vorhanden" und naehme Winde und Bergwacht aus
+     * den Merkmalen. Der Unterschied ist der ganze Zweck des Rueckfalls. */
     let faehig = null;
 
     let thead = table.tHead;
@@ -633,12 +611,9 @@ const EdMissionTable = (() => {
       anker.insertAdjacentElement('afterend', mehrZeile);
     }
 
-    /* Spalten, die diese Seite ausdruecklich NICHT fuehrt. Eine Liste mit
-     * heute genau einem Eintrag, und der steht in index.php: Die
-     * Tagesuebersicht zeigt den Fehleinsatz bewusst nicht (Handbuch 4.1 —
-     * „er steht im Einsatz selbst und auf der Kachel"). Alles andere
-     * entscheidet `nurWenn` von selbst: Die Nummer gibt es nur, wo `_no`
-     * gesetzt ist, das Datum nur bei mehreren, die Art nur bei mehreren. */
+    /* Spalten, die diese Seite ausdruecklich NICHT fuehrt: index.php nimmt
+     * das Datum heraus. Alles andere entscheidet `nurWenn` von selbst — die
+     * Nummer gibt es nur, wo `_no` gesetzt ist, die Art nur bei mehreren. */
     const ohne = new Set(opts.ohne || []);
 
     /** Die Spalten, die dieser Bestand rechtfertigt. */
@@ -682,7 +657,7 @@ const EdMissionTable = (() => {
       /* Der Kontext geht an JEDE Zelle und an jede Kachel: Er traegt heute
        * nur die Hervorhebung der Suchwoerter, aber er traegt sie an EINER
        * Stelle — sonst braeuchte jede neue Zeilenart ihren eigenen Weg. */
-      const ctx = { hervor: opts.hervor };
+      const ctx = { hervor: opts.hervor, faehig };
       /* Sortiert wird ueber ALLE Spalten, nicht nur die sichtbaren: Ein
        * geteilter Link kann nach einer Spalte sortieren, die der eigene
        * Bestand nicht zeigt. Die Reihenfolge stimmt dann trotzdem, nur der
@@ -699,7 +674,7 @@ const EdMissionTable = (() => {
        * Gleichstand, sie kehrt ihn nicht um. Wo es keine gibt (Suche,
        * Zeitraum), bleibt es bei der stabilen Sortierung. */
       const sortiert = daten.slice().sort((a, b) => {
-        const x = sp.wert(a), y = sp.wert(b);
+        const x = sp.wert(a, faehig), y = sp.wert(b, faehig);
         const r = (x > y) - (x < y);
         if (r !== 0) { return sortAsc ? r : -r; }
         if (a._no != null && b._no != null) { return a._no - b._no; }

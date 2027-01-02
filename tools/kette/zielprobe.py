@@ -8,17 +8,17 @@
 
 Rueckgabewert 0 = Rundlauf gelungen, 1 = nicht, 2 = Bedienfehler.
 
-WOGEGEN SIE GEBAUT IST
-Die Kette hat bis zum 20.09.2026 geglaubt, was ihr die FTP-Aktion sagte. Ein
-gruener Upload-Schritt heisst aber nur: Die Bibliothek hat keinen Fehler
-gemeldet. Er heisst NICHT, dass die Dateien unter der Adresse liegen, die
-`PRODUKTION_URL` nennt -- ein falscher Zielpfad, ein zweiter Webspace, ein
-Konto, das woandershin eingesperrt ist, sehen von innen genauso aus. Die
-Zielprobe schreibt deshalb eine Datei mit Zufallsnamen und Zufallsinhalt ins
-Zielverzeichnis, holt sie ueber HTTPS zurueck, vergleicht Byte fuer Byte,
-loescht sie und prueft das Loeschen (danach 404). Das belegt den **lebenden**
-Weg vom FTP-Konto bis zur oeffentlichen Adresse, und zwar in der Richtung,
-in der er im Ernstfall benutzt wird.
+WOGEGEN SIE GEBAUT IST Die Kette soll nicht glauben, was ihr die FTP-Aktion
+sagt, sondern es messen. Ein gruener Upload-Schritt heisst aber nur: Die
+Bibliothek hat keinen Fehler gemeldet. Er heisst NICHT, dass die Dateien
+unter der Adresse liegen, die `PRODUKTION_URL` nennt -- ein falscher
+Zielpfad, ein zweiter Webspace, ein Konto, das woandershin eingesperrt ist,
+sehen von innen genauso aus. Die Zielprobe schreibt deshalb eine Datei mit
+Zufallsnamen und Zufallsinhalt ins Zielverzeichnis, holt sie ueber HTTPS
+zurueck, vergleicht Byte fuer Byte, loescht sie und prueft das Loeschen
+(danach 404). Das belegt den **lebenden** Weg vom FTP-Konto bis zur
+oeffentlichen Adresse, und zwar in der Richtung, in der er im Ernstfall
+benutzt wird.
 
 WARUM `curl` UND NICHT DIE FREMD-AKTION
 `curl` liegt auf jedem GitHub-Laeufer. Das ist bequem, aber nicht der Grund:
@@ -47,12 +47,12 @@ mitgeschrieben, nach `SSL re-using`/`SSL reusing` durchsucht und **mit
 maskierten Geheimnissen** ausgegeben. Was nicht messbar war, sagt die Probe,
 statt es zu behaupten.
 
-WAS SIE HINTERLAESST: NICHTS
-Sie räumt Reste frueherer Proben weg (`NLST` auf das Zielverzeichnis, alles
-mit dem Praefix `.zielprobe-`), und sie loescht ihre eigene Datei **auch im
-Fehlerfall** -- sonst liegt nach dem dritten roten Lauf Muell im Webroot, den
-jeder abrufen kann. Servermeldungen gibt sie **wörtlich** aus: Eine
-umformulierte FTP-Antwort ist bei einer Fehlersuche wertlos.
+WAS SIE HINTERLAESST: NICHTS Sie räumt Reste alter Proben weg (`NLST` auf
+das Zielverzeichnis, alles mit dem Praefix `.zielprobe-`), und sie loescht
+ihre eigene Datei **auch im Fehlerfall** -- sonst liegt nach dem dritten
+roten Lauf Muell im Webroot, den jeder abrufen kann. Servermeldungen gibt
+sie **wörtlich** aus: Eine umformulierte FTP-Antwort ist bei einer
+Fehlersuche wertlos.
 
 WAS SIE NICHT KANN
 Sie misst den Weg fuer eine **statische** Datei. Ob PHP laeuft, ob die
@@ -106,10 +106,9 @@ CURL_BEDIENFEHLER = 2
 # DIE BEIDEN SCHALTER, UND WARUM SIE SO HEISSEN.
 #
 # `--ssl-reqd` steht IMMER dabei: Es verlangt TLS und bricht ab, wenn der
-# Server keines anbietet. Es hat mit der Wiederverwendung NICHTS zu tun --
-# bis zum 20.09.2026 stand es hier so, als waere es der Schalter fuer die
-# Betriebsart "mit". Das war falsch beschriftet: "Mit Wiederverwendung" ist
-# schlicht das Verhalten von `curl` ohne Zutun.
+# Server keines anbietet. Es hat mit der Wiederverwendung NICHTS zu tun.
+# Das war falsch beschriftet: "Mit Wiederverwendung" ist schlicht das
+# Verhalten von `curl` ohne Zutun.
 #
 # `--no-sessionid` schaltet sie ab ("Disable SSL session-ID reusing").
 #
@@ -118,19 +117,17 @@ CURL_BEDIENFEHLER = 2
 #
 #     curl: option --no-ssl-session-reuse: is unknown
 #
-# Der ganze Lauf hat damit NICHTS gemessen. Die Selbstprobe hatte geprueft,
-# dass die Zeichenkette im ausgefuehrten Befehl LANDET -- nicht, dass `curl`
-# sie kennt. Genau diese Fehlerklasse beschreibt `CLAUDE.md` 6 fuer die
-# Kette ("ein Schalter, der still verworfen wird"); hier war er wenigstens
-# laut. Deshalb gibt es jetzt `curl_kennt()`.
+# Der ganze Lauf hat damit NICHTS gemessen. Die Selbstprobe hatte
+# geprueft, dass die Zeichenkette im ausgefuehrten Befehl LANDET --
+# nicht, dass `curl` sie kennt. Deshalb gibt es `curl_kennt()`.
 SCHALTER_TLS_PFLICHT = "--ssl-reqd"
 SCHALTER_OHNE_SITZUNG = "--no-sessionid"
 
 # DER PRAEFIX HAT KEINEN FUEHRENDEN PUNKT -- UND DAS IST EINE BEHEBUNG.
 #
-# Bis zum 20.09.2026 hiess er `.zielprobe-`. Die Begruendung stand hier und
-# klang gut: `.htaccess` (Z. 64) antwortet auf jeden Pfad mit fuehrendem Punkt
-# mit 403, also laege eine vergessene Probedatei hinter einem zweiten Riegel.
+# Die Begruendung stand hier und klang gut: `.htaccess` (Z. 64) antwortet auf
+# jeden Pfad mit fuehrendem Punkt mit 403, also laege eine vergessene
+# Probedatei hinter einem zweiten Riegel.
 #
 # GEMESSEN (20.09.2026, 19:30 UTC) WAR ES EIN DENKFEHLER: Der Riegel
 # sperrt nicht nur Fremde aus, sondern die Probe selbst. Der Rundlauf geht
@@ -262,11 +259,11 @@ def curl_ftp(argumente: list[str], konto: str, passwort: str,
         e = lauf(befehl, input=f'user = "{konto}:{passwort}"\n',
                  capture_output=True, text=True, timeout=zeitgrenze)
     except subprocess.TimeoutExpired as ex:
-        # DIE ANGEFANGENE AUSGABE IST DAS WERTVOLLSTE AM ABBRUCH, und sie ging
-        # bis zum 20.09.2026 verloren: Die Ausnahme flog bis nach oben und
-        # druckte dort die Befehlszeile mit achtzig Adressen -- alles, nur
-        # nicht die Antwort des Servers. `TimeoutExpired` traegt das bereits
-        # Gelesene mit sich; hier wird es herausgeholt.
+        # DIE ANGEFANGENE AUSGABE IST DAS WERTVOLLSTE AM ABBRUCH, und ohne
+        # diesen Griff ginge sie verloren: Die Ausnahme druckte oben die
+        # Befehlszeile mit achtzig Adressen -- alles, nur nicht die Antwort
+        # des Servers. `TimeoutExpired` traegt das bereits Gelesene mit
+        # sich; hier wird es herausgeholt.
         def text(x):
             return x.decode("utf-8", "replace") if isinstance(x, bytes) else (x or "")
         return CURL_ZEITGRENZE, text(ex.stdout), text(ex.stderr)
@@ -286,7 +283,7 @@ def sitzung_wiederverwendet(ausfuehrlich: str) -> bool | None:
     """Hat `curl` die TLS-Sitzung auf dem Datenkanal wiederverwendet?
 
     DREIWERTIG, UND DAS IST DER PUNKT (wie `plattform_pruefen()`,
-    `Technik.md` 7.1): `True` belegt, `False` belegt das Gegenteil, **`None`
+    `Technik.md` 13): `True` belegt, `False` belegt das Gegenteil, **`None`
     heisst „nicht feststellbar"** — die Fassung dieses `curl` sagt nichts
     darueber. Ein `False` an dieser Stelle waere eine Behauptung ueber etwas,
     das gar nicht gemessen wurde, und genau daran ist am 20.09.2026 die
@@ -321,9 +318,8 @@ def datenkanal(ausfuehrlich: str) -> str:
     ersten Datenverbindung. Gelingt die Probe hier ERST NACH einem
     EPSV-Fehlschlag, ist das die Erklaerung.
 
-    Die Auskunft steht nur in `--verbose`, und die gab es bisher nur im
-    Fehlerfall zu sehen. Ein gelungener Lauf hat damit die interessanteste
-    Zeile verschluckt.
+    Die Auskunft steht nur in `--verbose`. Ein gelungener Lauf hat
+    damit die interessanteste Zeile verschluckt.
     """
     if not ausfuehrlich:
         return "nicht feststellbar (keine ausführliche Ausgabe)"
@@ -399,7 +395,7 @@ def _reste(server: str, pfad: str, konto: str, passwort: str,
 
 def aufraeumen(server: str, pfad: str, konto: str, passwort: str,
                lauf=subprocess.run) -> list[str]:
-    """Reste früherer Proben wegräumen. Gibt die verschwundenen Namen zurück.
+    """Reste alter Proben wegräumen. Gibt die verschwundenen Namen zurück.
 
     WARUM ES DAS GIBT: Ein Lauf, der zwischen Upload und Loeschen abbricht
     (Zeitgrenze des Jobs, Abbruch von Hand), laesst seine Datei liegen. Ohne
@@ -407,11 +403,11 @@ def aufraeumen(server: str, pfad: str, konto: str, passwort: str,
     Lauf ist genau die Lage, in der niemand nachsieht.
 
     ALLE LOESCHBEFEHLE GEHEN IN EINEN EINZIGEN `curl`-AUFRUF, und das ist
-    eine Behebung vom 20.09.2026. Vorher war es einer je Befehl: bei der
-    Mengenprobe mit 80 Verzeichnissen also 160 Aufrufe, jeder mit eigenem
-    TLS-Aufbau. Der erste echte Lauf hat dafuer Minuten gebraucht — bei 500
-    Verzeichnissen waere er in die Zeitgrenze des Jobs gelaufen und haette
-    genau das liegengelassen, was er wegraeumen soll.
+    eine Behebung vom 20.09.2026. Einer je Befehl hiesse bei der
+    Mengenprobe mit 80 Verzeichnissen 160 Aufrufe, jeder mit eigenem
+    TLS-Aufbau. Der erste echte Lauf hat dafuer Minuten gebraucht — bei
+    500 Verzeichnissen waere er in die Zeitgrenze des Jobs gelaufen und
+    haette genau das liegengelassen, was er wegraeumen soll.
 
     GEMESSEN WIRD NACH, NICHT GEGLAUBT. Der Rueckgabewert des Loeschaufrufs
     sagt wenig: `curl` bricht die Befehlskette beim ersten Fehler ab (eine
@@ -755,10 +751,10 @@ def mengenprobe(basis: str, server: str, pfad: str, konto: str, passwort: str,
         # `anzahl` Verzeichnisse auf einem echten Server.
         rest = aufraeumen(server, pfad, konto, passwort, lauf)
         a(f"  Aufgeräumt: {len(rest)} Verzeichnisse entfernt.")
-        # NACHGEMESSEN, NICHT GERECHNET. Bis zum 20.09.2026 stand hier
-        # `[o for o in ordner if o not in rest]` — die Zahl der GEWOLLTEN
-        # minus der weggeraeumten. Nach dem Abbruch bei 21 von 80 meldete
-        # sie „59 Verzeichnisse konnten nicht entfernt werden", und 59 davon
+        # NACHGEMESSEN, NICHT GERECHNET. Nicht `[o for o in ordner if o
+        # not in rest]` — das waere die Zahl der GEWOLLTEN minus der
+        # weggeraeumten. Nach dem Abbruch bei 21 von 80 meldete sie „59
+        # Verzeichnisse konnten nicht entfernt werden", und 59 davon
         # hatte es nie gegeben. Eine Warnung, die auf dem Server nichts
         # findet, schickt jemanden suchen.
         uebrig = [n for n in _reste(server, pfad, konto, passwort, lauf)
@@ -939,12 +935,12 @@ def selbstprobe() -> int:
     class Lauf:
         """Stellt `subprocess.run` nach. `dele` zählt die Löschbefehle.
 
-        SIE FUEHRT SEIT DEM 20.09.2026 BUCH UEBER DAS ZIELVERZEICHNIS. Vorher
-        gab sie immer dieselbe Dateiliste zurueck, egal was geloescht worden
-        war — gegen eine solche Attrappe sah ein Aufraeumen, das NICHTS tut,
-        genauso aus wie eines, das alles wegraeumt. Jetzt verschwinden die
-        geloeschten Namen aus der Liste, und das Werkzeug misst nach, statt
-        dem Rueckgabewert zu glauben.
+        SIE FUEHRT BUCH UEBER DAS ZIELVERZEICHNIS. Gaebe sie immer
+        dieselbe Dateiliste zurueck, egal was geloescht wurde, saehe
+        ein Aufraeumen, das NICHTS tut, genauso aus wie eines, das
+        alles wegraeumt. Deshalb verschwinden die geloeschten Namen aus
+        der Liste, und das Werkzeug misst nach, statt dem Rueckgabewert
+        zu glauben.
         """
 
         def __init__(self, rc_upload=0, rc_dele=0, liste="", verbose=""):
@@ -1417,8 +1413,8 @@ def selbstprobe() -> int:
            "…und räumt nichts weg, weil nichts entstanden ist",
            f"{lsu.dele} Löschbefehl(e)")
 
-    # KA-01, F-KA-37: Das Passwort kommt aus der Umgebung. Ohne es endet der
-    # Aufruf mit 2 und nennt die Variable; `--ftp-pass` gibt es nicht mehr.
+    # Das Passwort kommt aus der Umgebung. Ohne es endet der Aufruf mit 2
+    # und nennt die Variable; `--ftp-pass` gibt es nicht.
     alt_pw = os.environ.pop("FTP_PASSWORD", None)
     stumm = _io.StringIO()
     with contextlib.redirect_stdout(stumm), contextlib.redirect_stderr(stumm):
@@ -1494,13 +1490,12 @@ def main(argv: list[str]) -> int:
                    help="STATT des Rundlaufs: abrufen und DANACH einen "
                         "Steuerbefehl absetzen, in DERSELBEN Sitzung — die "
                         "Lage, in der die Auslieferungsaktion stirbt "
-                        "(F-KH-U-23). Legt eine Datei an und räumt sie weg.")
+                        ". Legt eine Datei an und räumt sie weg.")
     p.add_argument("--selbstprobe", action="store_true",
                    help="ohne Netz prüfen, ob die Probe überhaupt anschlägt")
     a = p.parse_args(argv)
-    # DAS PASSWORT KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN (KA-01,
-    # F-KA-37): Die Befehlszeile sieht jeder Prozess desselben Läufers.
-    # Bis KA-01 hieß das `--ftp-pass`.
+    # DAS PASSWORT KOMMT AUS DER UMGEBUNG, NIE AUS DEN ARGUMENTEN:
+    # Die Befehlszeile sieht jeder Prozess desselben Läufers.
     a.ftp_pass = os.environ.get("FTP_PASSWORD", "")
 
     if a.selbstprobe:

@@ -86,7 +86,7 @@ ok('style-src self + style-src-attr unsafe-inline',
 /* frame-ancestors NUR in der scharfen Fassung: In einer
  * Report-Only-Kopfzeile ignoriert der Browser sie und warnt in der Konsole.
  * Wer sie hier verlangt, ist rot. */
-ok('Report-Only: ohne frame-ancestors (Nr. 224)', !csp.includes('frame-ancestors'));
+ok('Report-Only: ohne frame-ancestors', !csp.includes('frame-ancestors'));
 ok('X-Content-Type-Options', kopf['x-content-type-options'] === 'nosniff');
 ok('X-Frame-Options', kopf['x-frame-options'] === 'DENY');
 ok('Referrer-Policy', (kopf['referrer-policy'] || '').includes('strict-origin'));
@@ -94,6 +94,8 @@ ok('Permissions-Policy', (kopf['permissions-policy'] || '').includes('geolocatio
 ok('Kein HSTS ueber Klartext-HTTP hinter dem TLS-Weiterleiter',
    !('strict-transport-security' in kopf),
    'socat reicht plain an PHP weiter — $_SERVER[HTTPS] ist leer, also richtig');
+
+ok("manifest-src 'self'", csp.includes("manifest-src 'self'"));
 
 /* Nonce je Anfrage verschieden? */
 const a2 = await seite.goto(`${BASIS}/login.php`, { waitUntil: 'domcontentloaded' });
@@ -120,7 +122,7 @@ const nwMarkup = await seite.evaluate(() => {
   const s = [...document.querySelectorAll('script:not([src])')];
   return { zahl: s.length, ohne: s.filter(x => !x.nonce && !x.getAttribute('nonce')).length };
 });
-ok('Notzugang (SR-04): schickt eine CSP, jedes Inline-Skript traegt einen Nonce',
+ok('Notzugang: schickt eine CSP, jedes Inline-Skript traegt einen Nonce',
    !!(nwKopf['content-security-policy-report-only'] || nwKopf['content-security-policy'])
      && nwMarkup.zahl > 0 && nwMarkup.ohne === 0,
    `${nwMarkup.zahl} Bloecke, ${nwMarkup.ohne} ohne`);
@@ -129,9 +131,9 @@ await seite.goto(`${BASIS}/login.php`, { waitUntil: 'domcontentloaded' });
 /* ---- 2. Anmelden -------------------------------------------------------- */
 await seite.fill('input[name="email"]', ADMIN.email);
 await seite.fill('input[name="password"]', ADMIN.pw);
-/* 90 s wie die übrigen Anmeldewege: Seit Web 25.0.0 leitet die Anmeldung im
- * Übergang zweimal ab (1 200 000 und 600 000 Runden, KA-14), und WebKit
- * rechnet PBKDF2 im Container langsam. */
+/* 90 s wie die übrigen Anmeldewege: WebKit rechnet PBKDF2 im
+ * Container langsam, und im Übergang leitet die Anmeldung
+ * zweimal ab (1 200 000 und 600 000 Runden). */
 await Promise.all([ seite.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 90000 }),
                     seite.click('#loginform button[type="submit"]') ]);
 /* DER ZWEITFAKTOR. Die BetreiberIn hat einen; nach dem
@@ -147,7 +149,7 @@ const j = await seite.request.get(`${BASIS}/api/day.php?d=1`, { failOnStatusCode
 const jk = j.headers();
 ok('JSON-Antwort traegt nosniff', jk['x-content-type-options'] === 'nosniff', 'api/day.php');
 ok('JSON-Antwort traegt Referrer-Policy', (jk['referrer-policy'] || '').includes('strict-origin'));
-ok('JSON-Antwort traegt bewusst KEINE CSP (E-P5a-15)',
+ok('JSON-Antwort traegt bewusst KEINE CSP',
    !jk['content-security-policy'] && !jk['content-security-policy-report-only'],
    'kein Dokument, fuehrt nichts aus');
 
@@ -183,14 +185,14 @@ const kacheln = await seite.evaluate(() => document.querySelectorAll('img.leafle
 ok('Karte stellt Kachelanfragen', kacheln > 0, `${kacheln} Kachel-Elemente im Baum`);
 const HOSTS = ['tile.openstreetmap.org', 'tile.openmaps.fr',
                'a.tile.opentopomap.org', 'server.arcgisonline.com'];
-/* GEZÄHLT WIRD DAS EREIGNIS, NICHT DIE KONSOLE. Bis
- * zum 19.10.2026 zählte die Probe Konsolenzeilen „Refused to load the
- * image" — so schreibt sie nur Chromium. Firefox schreibt „blocked the
- * loading of a resource (img-src)", WebKit „does not appear in the img-src
- * directive", und die Gegenprobe war in beiden rot, obwohl die Richtlinie
- * sperrte. `securitypolicyviolation` ist das Ereignis, das alle drei Engines
- * nach der Spezifikation feuern; gezählt wird nur eine DURCHGESETZTE
- * Sperre (`disposition` „enforce") für `img-src` auf genau diesen Host. */
+/* GEZÄHLT WIRD DAS EREIGNIS, NICHT DIE KONSOLE. Konsolenzeilen „Refused to
+ * load the image" taugen nicht zum Zählen — so schreibt sie nur Chromium.
+ * Firefox schreibt „blocked the loading of a resource (img-src)", WebKit
+ * „does not appear in the img-src directive", und die Gegenprobe war in
+ * beiden rot, obwohl die Richtlinie sperrte. `securitypolicyviolation` ist
+ * das Ereignis, das alle drei Engines nach der Spezifikation feuern;
+ * gezählt wird nur eine DURCHGESETZTE Sperre (`disposition` „enforce") für
+ * `img-src` auf genau diesen Host. */
 const bildProbe = async (host) => {
   const sperren = await seite.evaluate(h => new Promise(aufl => {
     let n = 0;
@@ -230,6 +232,30 @@ const h2 = r2.headers();
 ok('Scharf: Kopfzeile heisst jetzt Content-Security-Policy',
    'content-security-policy' in h2 && !('content-security-policy-report-only' in h2));
 ok('Scharf: frame-ancestors none', (h2['content-security-policy'] || '').includes("frame-ancestors 'none'"));
+
+/* ---- Das Web-App-Manifest, unter SCHARFER Richtlinie  ---------------------------
+ * Ohne `manifest-src` faellt es auf `default-src 'none'` zurueck, und der
+ * Browser bietet die Installation still nicht an. Ob er sie anbietet, sagt nur
+ * Chromium (CDP); beide Zeichen werden gefragt, das zweite ueber denselben
+ * Verweis. „in-incognito" meldet jeder Kontext eines Pruefbrowsers. */
+if (MOTOR === 'chromium') {
+  const cdp = await kontext.newCDPSession(seite);
+  for (const stamm of ['nadoku-hubschrauber', 'nadoku-nef']) {
+    await seite.evaluate((s) => {
+      const l = document.querySelector('link[rel=manifest]');
+      l.href = l.href.replace(/nadoku-[a-z]+\.webmanifest/, s + '.webmanifest');
+    }, stamm);
+    const m = await cdp.send('Page.getAppManifest');
+    const i = await cdp.send('Page.getInstallabilityErrors');
+    const grund = i.installabilityErrors.map(x => x.errorId).filter(x => x !== 'in-incognito');
+    const name = m.data ? JSON.parse(m.data).name : '(nicht geladen)';
+    ok(`Manifest ${stamm}: gelesen, installierbar`,
+       m.url.includes(stamm) && name === 'NAdoku Web' && !m.errors.length && !grund.length,
+       `${name}; Fehler ${m.errors.length}; ${grund.join(', ') || 'keine Hinderung'}`);
+  }
+  await cdp.detach();
+}
+
 
 /* Ein eingeschleustes fremdes Skript — wird es blockiert? */
 const geladen = await seite.evaluate(() => new Promise(aufl => {

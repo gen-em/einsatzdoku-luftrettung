@@ -1,16 +1,15 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DIE KARTE „BACKUP-ZIELE" — zwei Verwender: Betrieb → Servereinstellungen
  * (letzte Karte) und Betrieb → Komplett-Backup (unter den Ständen; Konzept
- * OF, E-OF-24, E-OF-45).
+ * OF).
  *
  * EINE STELLE, DAMIT DIE BEIDEN ORTE NICHT AUSEINANDERLAUFEN — dieselbe
- * Überlegung wie bei `zweitfaktor_teile.php`. Bis Web 24.6 waren die Ziele
- * eine eigene Seite; wer sie heute an zwei Orten sieht, soll dieselbe Karte
- * wiedererkennen, mit denselben Handgriffen.
+ * Überlegung wie bei `zweitfaktor_teile.php`. Wer die Ziele an zwei Orten
+ * sieht, soll dieselbe Karte wiedererkennen, mit denselben Handgriffen.
  *
  * DIE FORMULARE POSTEN WEITER AN `admin_sicherungsziele.php`. Dort stehen
  * die Schreibwege, die Rollenprobe (BetreiberIn) und die Umleitung. Jedes
@@ -144,8 +143,8 @@ function sicherungsziele_karte(string $zurueck, ?array $meldung = null): void
         $plakette = $gescheitert > 0
             ? ui_plakette($gescheitert . ' gescheitert', ['ton' => 'rot'])
             : ($aktive === 0
-                ? ui_plakette('keines', ['ton' => 'orange'])
-                : ui_plakette($aktive . ' aktiv', ['ton' => 'blau']));
+                ? ui_plakette('keines', ['ton' => 'neutral'])
+                : ui_plakette($aktive . ' aktiv', ['ton' => 'gruen']));
     }
 
     ui_karte_start(['titel' => 'Backup-Ziele', 'id' => SZ_KARTE_ID, 'zu' => true,
@@ -301,7 +300,7 @@ function sicherungsziele_karte(string $zurueck, ?array $meldung = null): void
                     ? 'keines — die Backups bleiben auf diesem Server'
                     : $aktive . ($aktive === 1 ? ' Ziel' : ' Ziele') . ' von ' . count($ziele),
                 'plaketten' => $aktive === 0
-                    ? ui_plakette('keines', ['ton' => 'orange'])
+                    ? ui_plakette('keines', ['ton' => 'neutral'])
                     : ui_plakette((string)$aktive, ['ton' => 'blau'])]);
 
       foreach ($ziele as $z) {
@@ -329,7 +328,7 @@ function sicherungsziele_karte(string $zurueck, ?array $meldung = null): void
           $bk = $z['behalten_konto'] === null ? null : (int)$z['behalten_konto'];
           $bm = $z['behalten_komplett'] === null ? null : (int)$z['behalten_komplett'];
           if ($bk !== null || $bm !== null) {
-              $plaketten .= ui_plakette('räumt dort auf', ['ton' => 'orange']);
+              $plaketten .= ui_plakette('räumt dort auf', ['ton' => 'blau']);
               $klein .= ' · behält dort ' . ($bk ?? '—') . ' je Konto und '
                       . ($bm ?? '—') . ' Komplett-Stände';
           } else {
@@ -419,8 +418,8 @@ function sicherungsziele_karte(string $zurueck, ?array $meldung = null): void
                                 'art' => 'neutral', 'attr' => ' form="sz-versand"'])
                     : '']);
       ?>
-      <?php /* SPEICHERN STEHT ALS LETZTES IM ABSCHNITT (E-OF-32) und speichert
-               nur den Schalter. „Ziel anlegen" daneben ist kein Absenden,
+      <?php /* SPEICHERN STEHT ALS LETZTES IM ABSCHNITT und speichert nur
+               den Schalter. „Ziel anlegen" daneben ist kein Absenden,
                sondern öffnet den Dialog (`type="button"`). */ ?>
       <div class="listen-form-fuss">
         <?= ui_knopf(['text' => 'Speichern', 'symbol' => 'haken', 'art' => 'primaer']) ?>

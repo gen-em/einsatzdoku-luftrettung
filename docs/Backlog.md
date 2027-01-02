@@ -52,27 +52,12 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 | Spanne | Zweig | seit |
 |---|---|---|
-| 560 bis 569, 590 bis 599 | `claude/affectionate-darwin-vqocxe`, seit KA-06f `claude/amazing-keller-i2f04f` (28, Konzept KA, Sicherheitspaket; 590 bis 599 seit 17.11.2026 für 06e) | 10.11.2026 |
-| 570 bis 589 | `claude/vigilant-cray-9riw34`, seit KG-09 (15.11.2026) mit 580 bis 589 `claude/kg-zaehler-inhalt` (28, Konzept KG, Garmin-Teil des Sicherheitspakets) | 10.11.2026 |
-| ab 600 | frei — höchste reservierte Nummer 599; frei blieben 551 bis 559 aus der Spanne der Nachprüfung OF (PR #160 bis #163), 543 bis 549 aus der Spanne der Nachprüfung MA (PR #158, aufgegangen in PR #164), 531 bis 539 aus der Spanne von 27 (PR #159), 525 bis 529 aus der Spanne von 26 (PR #156), 511 bis 519 aus der Spanne von 24 und BR7 (PR #152 bis #154), 501 bis 509 aus der von 23 (PR #150, #151), 482 bis 489 aus der Spanne von 22 (PR #148, #149), 492 bis 499 aus der des Prüfdurchgangs (PR #147), 472 bis 479 aus der Spanne von 21 (PR #136), 461 bis 469 aus der Spanne von PR (PR #133), 434 bis 439 aus der Spanne von PR #129, 441 bis 449 aus der von PR #130, 420 bis 429 aus der Spanne von 20 (PR #127), 412 bis 419 aus der von 12b (PR #125), 394 bis 399 aus der Spanne von 19 (PR #112 bis #114), 389 aus der von 12a (PR #116), 372 bis 379 aus der von 12 (PR #103), 362 bis 369 aus der von PK, 359 aus der von 18 (PR #101), 348 und 349 aus der von 17, 338 aus der von AR | 04.11.2026 |
+| 600 bis 619 | `claude/project-thread-e1ml0n` (13, Konzept GV, Gesicht v1.0) | 01.01.2027 |
+| ab 620 | frei — höchste reservierte Nummer 619; frei blieben 561, 578, 579, 581 bis 589 und 599 aus den Spannen von 28 (Konzepte KA und KG), 551 bis 559 aus der Spanne der Nachprüfung OF (PR #160 bis #163), 543 bis 549 aus der Spanne der Nachprüfung MA (PR #158, aufgegangen in PR #164), 531 bis 539 aus der Spanne von 27 (PR #159), 525 bis 529 aus der Spanne von 26 (PR #156), 511 bis 519 aus der Spanne von 24 und BR7 (PR #152 bis #154), 501 bis 509 aus der von 23 (PR #150, #151), 482 bis 489 aus der Spanne von 22 (PR #148, #149), 492 bis 499 aus der des Prüfdurchgangs (PR #147), 472 bis 479 aus der Spanne von 21 (PR #136), 461 bis 469 aus der Spanne von PR (PR #133), 434 bis 439 aus der Spanne von PR #129, 441 bis 449 aus der von PR #130, 420 bis 429 aus der Spanne von 20 (PR #127), 412 bis 419 aus der von 12b (PR #125), 394 bis 399 aus der Spanne von 19 (PR #112 bis #114), 389 aus der von 12a (PR #116), 372 bis 379 aus der von 12 (PR #103), 362 bis 369 aus der von PK, 359 aus der von 18 (PR #101), 348 und 349 aus der von 17, 338 aus der von AR | 04.11.2026 |
 
 ---
 
 ## Offen
-
-23. **`docs/JSON-Vertrag.md` 3.3 nennt eine Reanimationsart, die kein Schreibweg annimmt.** · gehört zu: 13 · Stand: offen · seit 23.08.2026
-     Der Vertrag führt `beginn` unter den gültigen Werten
-     von `events[].type`; `ingest_tag_nachziehen()` in `ingest.php` speichert das
-     Ereignis **still nicht**, die Ereignisprüfung in `einsatz_form.php` weist
-     es ab (bei Aufnahme `ingest.php:299` und `einsatz_form.php:317`, am
-     13.09.2026 Zeilen 623 und 328). Beide begründen es gleich und
-     richtig: Der Reanimationsbeginn steckt in `started_at` der Sitzung. Der
-     Vertrag sagt von sich, eine Abweichung sei „ein Fehler in der Umsetzung,
-     nicht im Vertrag" — hier spricht die Sache für den Code. **Vorschlag:
-     Vertrag berichtigen** (3.3 nennt neun Ereignisarten, `beginn` steht als
-     Sitzungsbeginn daneben). Gefunden in P1/B3 (dort F-P1-F); bewusst nicht
-     nebenbei geändert, weil der Vertrag die führende Quelle ist und eine
-     Änderung an ihm eine Entscheidung wäre, keine Korrektur.
 
 <!-- -->
 
@@ -127,7 +112,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Der Ausweg ist **nicht** eine Merkliste in der Datenbank — die behauptet
      „schon versandt" auch dann noch, wenn die Datei am Ziel gelöscht oder das
      Ziel neu aufgesetzt wurde, und diese Art Lüge fällt erst auf, wenn man das
-     Backup braucht (Begründung in Technik 4.9). Denkbar ist stattdessen,
+     Backup braucht (Begründung in Technik 9.4). Denkbar ist stattdessen,
      die Liste je Ziel **einmal rekursiv** zu holen, wo das Protokoll es
      hergibt, und nur bei Zweifel nachzufragen. Erst messen, dann bauen.
 
@@ -252,7 +237,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Erledigt (Web 20.22.0, AP3): Liste (8 883 Domains) und das Werkzeug
      (seit PK-04 `tools/erzeugen/wegwerfdomains.py`), das beide Richtungen
      misst und nicht schreibt, wenn eine echte Domain getroffen wird; die
-     Zeile im Auslieferungs-Runbook (`Technik.md` 13).
+     Zeile im Auslieferungs-Runbook (`Technik.md` 17.4).
      Offen: der Stand der Liste — Datum und Zahl — in Betrieb → Status nach
      dem Vorbild der Zeile Gerätemodelle (`status_lib.php`), damit eine
      veraltete Liste sichtbar ist statt still; und die Zahl steht doppelt
@@ -300,7 +285,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      was die Betreiberin tut — Migrationen zurücksetzen oder zweite Anlage,
      anmelden, `update.php`, wieder anmelden — vor dem Kreislauftest, dessen
      Meldung („Anmeldung gescheitert: unbekannt") das Schema nicht nennt.
-     Kette II fuhr den Weg von Hand (`Technik.md` 12); das Prüfmittel
+     Kette II fuhr den Weg von Hand (`Technik.md` 16); das Prüfmittel
      fehlt, sein Platz steht seit PK-06 als Kommentar am Ende von `stufe2`.
      Werdegang bis 26.09.2026: `docs/Backlog.md@f5bddc2`, Nr. 234.
 
@@ -374,7 +359,7 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Speicherplatz auf einer konkreten Anlage; eine höhere Vorgabe änderte
      sie für jede Installation mit. Die Laufzusammenfassung nennt den
      Dateinamen und sagt, dass er verdrängt wird; das Runbook
-     (`Technik.md` 12.12, Schritt 2) ebenso.
+     (`Technik.md` 16.9, Schritt 2) ebenso.
      Vorschlag an die Betreiberin (Prüfpunkt 28, vor M2): Aufbewahrung auf
      Staging auf 5 setzen; wie viele Tags man rückwirkend reparieren können
      will, weiß nur sie.
@@ -509,24 +494,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
 
 <!-- -->
 
-342. **Die Einsatztabellen von Suche und Zeitraum rollen noch am Schreibtisch.** · gehört zu: 13 · Stand: offen · seit 26.09.2026
-     *Aufgenommen 26.09.2026 mit R4-08 (F-R4-30),* gemessen vom Bilderlauf,
-     der rollende Behälter seither nennt (Nr. 297). Die Tabelle in
-     `.tabelle-scroll` rollt auf `suche.php` bei 1440 px noch um 176 px und
-     bei 1600 px um 16, auf `zeitraum.php` bei 1440 px um 136 (Tagesliste)
-     bzw. bei 1200 px um 52 (Monatsliste). Die Kontenliste (bei 1024 px
-     81 px) ist mit Web 24.6 erledigt: Spalte „Öffnen" fort, Titel und
-     Adresse brechen um (Konzept OF, OF-05). Unter 720 px zeigen beide
-     Seiten Karten; betroffen ist genau die Schreibtischbreite.
-     *Weg:* je Seite messen, welche Spalten die Breite treiben, und
-     entscheiden: Spalten erst ab einer Breite zeigen, die Kartenansicht bis
-     zu einer höheren Schwelle, oder umbrechen lassen. Eine Gestaltungsfrage
-     mit Mockup (`CLAUDE.md` 5), keine Korrektur.
-     *Abnahme:* Bilderlauf, Spalte „Rollt bei" für beide Seiten ab
-     1280 px leer.
-
-<!-- -->
-
 343. **`plattform.sh` scheitert an gedrosseltem Docker Hub, obwohl ein Spiegel geht.** · gehört zu: 14 · Stand: offen · seit 26.09.2026
      *Aufgenommen 26.09.2026 mit R4-09 (F-R4-31).* Der erste Lauf von
      `plattform.sh alles` in dieser Sitzung holte `mariadb:10.6` und
@@ -638,32 +605,10 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Verweis „Grenze 2" in 0 (d) (die Grenze ist mit Web 23 gefallen).
      *Preis:* AVV und Nutzungsbedingungen sind auf Produktiv eingespielt;
      eine neue Fassung sperrt den Login bis zur Annahme (`Technik.md`
-     4.31) — vorher die Ankündigung setzen.
+     4.8) — vorher die Ankündigung setzen.
      *Abnahme:* die neun Ausnahmen der Klasse `Bestand` in
      `textprobe-ausnahmen.json` (`avv-…`, `nb-…`) greifen nicht mehr und
      sind gestrichen, die Textprobe ist grün; P-R17-13 auf Produktiv.
-
-<!-- -->
-
-409. **Code-Kommentare erzählen noch Geschichte, ohne Kennung.** · gehört zu: 13 · Stand: offen · seit 30.10.2026
-     *Aufgenommen 30.10.2026 mit R17-28.* Der Kommentardurchgang hat
-     Kennungen, Backlog-Nummern und eigene Fassungsangaben aus den
-     Kommentaren genommen (E-R17-86). Stehen geblieben sind drei Gruppen:
-     (1) erzählende Sätze ohne Kennung — „früher stand hier …", „bis
-     dahin …", „seither …" —, rund 500 Stellen, gezählt 30.10.2026 über
-     `server/` (290), `tools/` (198), `android/` (17), `watch/` und
-     `.github/` (je 5 und 7); viele tragen den Grund einer Regel und
-     brauchen eine Umformulierung in die Gegenwart, kein Streichen.
-     (2) Kennungen in Zeichenketten — Meldungen, Prüfdaten der
-     Android-Tests, die Spaltentitel `(E8)` im Export — und in
-     `<!-- -->` und eingebetteten `<script>` der Seiten, 384 Stellen in
-     `server/`. (3) `watch/source/HuelleVektor2.mc` wird aus
-     `tools/proben/huelle/referenz.py` erzeugt; seine Kennungen ändern sich
-     nur dort.
-     *Weg:* (1) Datei für Datei lesen, je Satz entscheiden; (2) nur, wo die
-     Zeichenkette niemanden außerhalb erreicht. Gegenprobe wie in R17-28:
-     Code ohne Kommentare vorher gegen nachher. *Abnahme:* (1) 0 Treffer
-     der Wortliste außerhalb einer begründeten Ausnahme.
 
 <!-- -->
 
@@ -702,65 +647,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      Anmeldename in einem eigenen Formular, Enter erstellt das Backup; Karte
      pixelgleich, Backup in drei Engines. Offen bis zur Handprüfung mit
      Bitwarden (P-R17-34, `Pruefliste.md` 3).
-
-<!-- -->
-
-521. **Der Bilderlauf nimmt den Dark Mode nicht auf.** · gehört zu: 13 · Stand: offen · seit 07.11.2026
-     *Aufgenommen 07.11.2026 mit MA-07 (F-MA-15).* Seit Web 23.10.0 gibt
-     es eine dunkle Darstellung (`prefers-color-scheme` und `data-theme`),
-     und `tools/screenshots/aufnehmen.mjs` fährt nur hell. Ein Überlauf,
-     eine unsichtbare Kante oder ein Text in der falschen Rolle, die nur im
-     Dunkeln auftreten, findet damit niemand; `kontrast.py` rechnet die
-     Paare beider Modi, sieht aber keine Seite. Ein Lauf dunkel über alle
-     Seiten und zehn Breiten verdoppelte die Zeit des Bilderlaufs (heute
-     rund 25 Minuten). *Weg:* Schalter `--dunkel` (Kontext mit
-     `colorScheme: 'dark'`), im vollen Lauf dunkel in Chromium allein über
-     drei Breiten, Ausgabe getrennt. *Abnahme:* eine absichtlich falsche
-     Rolle (`color:var(--dunkelblau)` auf einer Karte) ist im dunklen Lauf
-     als Befund sichtbar, im hellen nicht.
-
-<!-- -->
-
-523. **Der Klassenname `.knopf-leise-orange` stimmt nicht mehr.** · gehört zu: 13 · Stand: offen · seit 07.11.2026
-     *Aufgenommen 07.11.2026 mit MA-01 (F-MA-07).* Die Variante des leisen
-     Knopfs („Als Vorbelegung") trägt seit Web 23.9.0 die Linkfarbe, kein
-     Orange; ebenso heißt `.karte-aktion-orange` noch nach der alten Farbe,
-     und `.zaehler-orange` meint jetzt die Warnung. Die Namen stehen in
-     `ui_knopf()` (`'leise-orange'`), in den Aufrufen, in der Streichliste
-     und in der Tonprüfung. *Weg:* in `leise-hervor` bzw. `karte-aktion-anlegen`
-     umbenennen, Aufrufer und `vollstaendigkeit-streichliste.md` nachziehen.
-     *Abnahme:* `vollstaendigkeit.py` keine Befunde, `grep -rn "orange"`
-     findet in Klassennamen nur noch Töne der Plakette und Kennzahl.
-
-<!-- -->
-
-541. **Zwei Plaketten tragen den falschen Ton: Konto-Backup „aktuell" blau, „räumt dort auf" orange.** · gehört zu: 13 · Stand: offen · seit 08.11.2026
-     *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-14).*
-     Seit E-MA-08 heißt Grün „Zustand", Blau „Eigenschaft". Der Stand eines
-     Konto-Backups ist ein Zustand: Die Statusseite zeigt „aktuell" grün,
-     NutzerInnen-Liste und Kontoseite zeigen dasselbe Wort blau, weil
-     `edbak_stand_plakette()` noch `blau` liefert. Umgekehrt steht an einem
-     Backup-Ziel „räumt dort auf" orange, obwohl es eine Eigenschaft der
-     Regel ist und keine Aufmerksamkeit verlangt (Ziele-Liste,
-     `admin_sicherungsziele.php`). *Weg:* `aktuell` → `gruen`, „räumt dort
-     auf" → `blau`; nach weiteren Aufrufern von `ui_plakette()` mit
-     Zustandswörtern in `blau` suchen. *Abnahme:* dieselbe Plakette trägt
-     auf jeder Seite denselben Ton; Liste, Kontoseite, Statusseite gleich.
-
-<!-- -->
-
-542. **Orange Plaketten auf der Statusseite tragen kein Warnsymbol.** · gehört zu: 13 · Stand: offen · seit 08.11.2026
-     *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-03).*
-     Die Marke verlangt: Warnungen immer mit Symbol. Auf Betrieb → Status
-     steht „4 offen" (Konto-Backups) als orange Plakette ohne Symbol; die
-     Meldung darüber trägt eines. Gezählt am 08.11.2026 über alle Plaketten
-     der Seite: 1 orange, 2 rot, keine mit Symbol. *Weg:* `ui_plakette()`
-     setzt bei `ton` `orange` das Symbol `warnung` und bei `rot` ein
-     Fehlersymbol von selbst, statt dass jeder Aufrufer daran denkt
-     (Design.md, „Ein Zustand an der Gruppe ist eine Plakette"). Zu klären:
-     ob Extremwerte (orange, aber keine Warnung) davon ausgenommen sind.
-     *Abnahme:* auf Status, Sicherungen, Zielen und NutzerInnen jede orange
-     und rote Plakette mit Symbol.
 
 <!-- -->
 
@@ -805,34 +691,6 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      *Abnahme:* ein Handlauf bis zum gekoppelten Gerät und Trennen.
 <!-- -->
 
-594. **Die Kontenliste zeigt nicht auf einen Blick, welche Konten gesperrt oder nur eingeladen sind.** · gehört zu: 13 · Stand: offen · seit 19.11.2026
-     *Aufgenommen 19.11.2026 von der BetreiberIn* (Verwaltung →
-     NutzerInnen, Bild mit drei Konten). Ein eingeladenes, noch nicht
-     eingerichtetes Konto (`status` aktiv, nie angemeldet) trägt kein
-     Zeichen; erkennbar ist es nur am Strich unter „Zuletzt angemeldet“.
-     Ein gesperrtes trägt eine kleine rote Plakette neben dem Namen
-     (`konto_status_plakette()` in `admin_users.php`), die in der Zeile
-     untergeht. *Weg:* eigene Plakette „eingeladen“ und eine Zeile, die
-     Sperre und Einladung schon von Weitem zeigt; dazu je ein Filter.
-     Neue Darstellung, also erst Mockup und Freigabe (`docs/Design.md`).
-     *Abnahme:* Bilderlauf mit je einem gesperrten, eingeladenen und
-     wartenden Konto; Kontrast der neuen Töne.
-<!-- -->
-
-595. **Das Demo-Konto zählt bei den Konto-Backups mit und erzeugt Warnungen.** · gehört zu: 13 · Stand: offen · seit 19.11.2026
-     *Aufgenommen 19.11.2026 von der BetreiberIn.* Das Demo-Konto setzt
-     sich alle 30 Minuten aus der Fixture zurück; eine Sicherung davon ist
-     wertlos, eine Warnung über sie Rauschen. Ausgenommen ist es heute an
-     keiner Stelle: der automatische Lauf (`edbak_auftrag_starten()`), die
-     Zahlen „überfällig“ und „nie“ (`edbak_stand_zaehlen()`: Kacheln,
-     Reiterzahl, Status), die Erinnerungsmail (`edbak_faellige_konten()`)
-     und die Plakette in Kontenliste und Kontoseite. *Weg (BetreiberIn,
-     19.11.2026: ganz heraus):* über `demo_id()` an allen vier Stellen
-     ausnehmen; statt der Plakette ein neutrales „Demo — wird nicht
-     gesichert“, kein Knopf „Konto-Backup erzeugen“. *Abnahme:* Probe mit
-     Demo-Konto ohne Backup — Zahlen 0, keine Mail, kein Paket.
-<!-- -->
-
 596. **Der Betriebslauf der Anteilprobe findet die Verwaltungskarte nicht mehr.** · gehört zu: 28 · Stand: offen · seit 19.11.2026
      *Aufgenommen 19.11.2026 aus KA-07 (F-KA-140).*
      `tools/proben/anteil/betriebslauf.mjs` (von Hand, kein Prüfstand ruft
@@ -843,3 +701,31 @@ neue Nummer, die `origin/main` oder ein anderer Remote-Zweig auch anlegt, ist ro
      `Rotation` sieht damit im Browser niemand. *Weg:* Selektoren an die
      heutige Karte, dann den Lauf ganz fahren. *Abnahme:* alle Abschnitte
      grün, `config.php`, Hüllen und Konto byte-gleich zurück.
+<!-- -->
+
+600. **Das Handy meldet eine übergangene Einsatzhülle nicht.** · gehört zu: nach v1.0 · Stand: offen · seit 01.01.2027
+     *Aufgenommen 01.01.2027 aus GV-03.* `Sendeantwort.UEBERGANGEN` führt
+     noch `kept_resus`, das der Server nicht mehr schickt, und nicht
+     `kept_ort`. Übergeht der Server nur die Einsatzhülle, sieht das wie ein
+     voller Erfolg aus. Mit `kept_phases` daneben (der Regelfall) meldet die
+     App es schon heute. *Weg:* den Namen tauschen, die Kommentare in
+     `Sendeantwort.kt` und `Sendekoerper.kt` nachziehen. *Abnahme:*
+     Prüffall in `SendeantwortTest` mit `kept_ort` allein.
+<!-- -->
+
+601. **Die Garmin-Uhr zeigt nicht, wenn der Server etwas nicht übernommen hat.** · gehört zu: nach v1.0 · Stand: offen · seit 01.01.2027
+     *Aufgenommen 01.01.2027 aus GV-03.* `Uploader.onResponse()` liest aus
+     einem `ok: true` nur `next_seq`. `rejected` und alle `kept_*` bleiben
+     ungesehen, obwohl der Vertrag (Abschnitt 5) verlangt, dass das Gerät sie
+     anzeigt; das Handy tut es. *Weg:* eine gedämpfte Zeile auf der
+     Sync-Seite wie bei der Wartezeit, zuerst als Mockup. *Abnahme:*
+     Rundlauf mit einer Antwort, die `kept_points` und `rejected` trägt.
+<!-- -->
+
+602. **Die Garmin-Uhr halbiert ein zu großes Stück nicht.** · gehört zu: nach v1.0 · Stand: nur auf Anlass · seit 01.01.2027
+     *Aufgenommen 01.01.2027 aus GV-03.* Auf `413` meldet die Uhr „Upload
+     413“ und sendet dasselbe Stück wieder; das Handy halbiert. Erreichbar
+     ist der Fall heute nicht: 500 Punkte sind rund 9 KB, die Grenze liegt
+     bei 512 KB. Anlass wäre eine kleinere `app.max_body_bytes` oder ein
+     größeres `UPLOAD_CHUNK_POINTS`. *Abnahme:* Rundlauf mit gesenkter
+     Grenze, der Rückstand geht ganz hinaus.

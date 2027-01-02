@@ -31,7 +31,7 @@ Die Ablesung am Halte-Timer (1000 ms, wie `Const.LONG_PRESS_MS`):
 `HALTE-TIMER` **vor** `KeyReleased` = Langdruck geht · **danach** = kein
 Langdruck möglich · **gar nicht** = das System fängt die Taste ab. Ergebnis
 und Größe des Launcher-Icons (Warnung des Compilers) gehören nach
-`docs/Geraete-Eingabe.md`.
+`tools/uhr-pruefstand/geraete.md`.
 
 ## Was es nicht kann
 

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../auth_guard.php';      // liefert $userId
 require_once __DIR__ . '/../backup_lib.php';
-require_once __DIR__ . '/../standbuch_lib.php';   // Blätter mit den Einträgen (KA-06b-3)
+require_once __DIR__ . '/../standbuch_lib.php';   // Blätter mit den Einträgen
 
 /**
  * POST api/backup_eintraege_restore.php — ein Fenster von Eintraegen.
@@ -53,7 +53,7 @@ if (array_key_exists('schnitte_offen', $b)) {
 if (!isset($b['eintraege']) || !is_array($b['eintraege'])) {
     json_out(['error' => 'payload'], 400);
 }
-/* DIE MENGENGRENZE (seit Web 24.13.0, KA-05, F-KA-10): ein anlegender Weg. */
+/* DIE MENGENGRENZE: ein anlegender Weg. */
 require_once __DIR__ . '/../konten_einstellungen_lib.php';
 if (($voll = konto_anlegen_pruefen($userId)) !== null) {
     json_out(['error' => 'kontingent', 'grund' => $voll], 507);
@@ -72,11 +72,11 @@ try {
     /* `offenZurueck`: Ein Vermerk, dessen Quelle in einem spaeteren Fenster
      * steht, kommt als `schnitte_offen` zurueck statt verworfen zu werden;
      * der Browser reicht ihn nach dem letzten Fenster nach. */
-    /* DIE BLÄTTER DES STANDBUCHS (KA-06b-3): nur mit der Weiche im Browser
-     * an. Sie gehen in DIESELBE Transaktion wie die Einträge
-     * (`edbak_restore()` öffnet keine eigene, wenn schon eine läuft), und
-     * ein Konflikt am Blatt — auch ein übersprungener Eintrag, dessen
-     * Zähler das Blatt höbe — schreibt nichts (409). */
+    /* DIE BLÄTTER DES STANDBUCHS: nur mit der Weiche im Browser an. Sie
+     * gehen in DIESELBE Transaktion wie die Einträge (`edbak_restore()`
+     * öffnet keine eigene, wenn schon eine läuft), und ein Konflikt am
+     * Blatt — auch ein übersprungener Eintrag, dessen Zähler das Blatt
+     * höbe — schreibt nichts (409). */
     $blaetter = sb_blaetter_lesen($b['blaetter'] ?? null);
     if (is_string($blaetter)) { json_out(['error' => 'payload', 'feld' => $blaetter], 400); }
     $texte = [];

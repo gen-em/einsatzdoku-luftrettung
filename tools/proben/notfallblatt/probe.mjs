@@ -1,7 +1,7 @@
 /* Notfallblattprobe — verlässt der Wiederherstellungsschlüssel den Tab?
  * Anlass: Nr. 560 — der Druck des Notfallblatts schickte den Schlüssel per POST an den Server (F-KA-01).
  *
- * WAS SIE MISST (KA-02). Drei Wege, auf denen ein Druckblatt entsteht, je in
+ * WAS SIE MISST. Drei Wege, auf denen ein Druckblatt entsteht, je in
  * einem frischen Browserkontext, der JEDE Anfrage mitschneidet — die der
  * Seite und die des Blattfensters, Adresse und Rumpf:
  *
@@ -17,8 +17,8 @@
  * leer. Die Zahl der mitgeschnittenen Anfragen steht dabei — null Treffer in
  * null Anfragen wäre keine Messung.
  *
- * MIT DEM ALTEN WEG WÄRE SIE ROT: Bis Web 24.10.1 stand der Schlüssel im
- * Rumpf eines POST an `notfallblatt.php`.
+ * MIT DEM ALTEN WEG WÄRE SIE ROT: Der Schlüssel darf nicht im Rumpf
+ * eines POST an `notfallblatt.php` stehen.
  *
  * Aufruf: node tools/proben/notfallblatt/probe.mjs [--basis URL] [--admin E-MAIL]
  *         [--admin-pw-aus VAR] [--admin-totp-aus VAR] [--motor chromium|firefox|webkit]

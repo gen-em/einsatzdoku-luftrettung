@@ -17,7 +17,7 @@
                  GEMESSEN WIRD JE KLASSE, nicht je Geraet. Ein Geraet einzeln
                  auszumessen bringt nichts, was sein Klassenvertreter nicht
                  schon zeigt; die Hoehe innerhalb einer Klasse skaliert stetig
-                 (Ui.s/Ui.pct). Ergebnisse: docs/Geraete-Eingabe.md.
+                 (Ui.s/Ui.pct). Ergebnisse: tools/uhr-pruefstand/geraete.md.
 
                  EINE NEUE KLASSE ist dagegen immer eine Messung wert — vor
                  allem, wenn sie ein anderes Eingabeprofil braucht. Ohne

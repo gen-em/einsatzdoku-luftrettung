@@ -1,6 +1,6 @@
 // NAdoku — Oberflaeche 3: Reanimation (Anforderungen 1.4)
 //
-// Tasten (seit Uhr 4.5.0, Konzept KG, E-KG-03 bis -10):
+// Tasten:
 //   ohne Rea      kurz START  Rea beginnen
 //                 kurz UP/DOWN Navigation, BACK Hauptanzeige
 //   Rea laeuft    kurz START  Rhythmuskontrolle + Countdown neu
@@ -12,13 +12,13 @@
 //                             nicht
 //   Rea pausiert  kurz START  Uebersicht (fortsetzen oder beenden)
 //                 lang START  Untermenue; UP/DOWN ohne Wirkung; BACK wie oben
-// Die haeufigste Handlung, die Rhythmuskontrolle alle zwei Minuten, liegt auf
-// dem einfachsten Druck. UP und DOWN buchen beim Loslassen oder nach 1 s
-// Halten, nicht beim Druecken: Die Tastensperre der Uhr beginnt mit UP, und
-// sie soll kein Adrenalin buchen (Input.mc). Auf Geraeten ohne UP/DOWN sind
-// Adrenalin und Defibrillation nur ueber das Untermenue erreichbar
-// (docs/Geraete-Eingabe.md). Jede Buchung laeuft ueber Cpr.buchen() und
-// damit durch die 5-s-Sperre (bis Uhr 4.5.2: 10 s).
+// Die haeufigste Handlung, die Rhythmuskontrolle alle zwei Minuten, liegt
+// auf dem einfachsten Druck. UP und DOWN buchen beim Loslassen oder nach 1
+// s Halten, nicht beim Druecken: Die Tastensperre der Uhr beginnt mit UP,
+// und sie soll kein Adrenalin buchen (Input.mc). Auf Geraeten ohne UP/DOWN
+// sind Adrenalin und Defibrillation nur ueber das Untermenue erreichbar
+// (tools/uhr-pruefstand/geraete.md). Jede Buchung laeuft ueber Cpr.buchen() und
+// damit durch die 5-s-Sperre.
 //
 // Aufbau der Seite: oberes und unteres Feld je 25 % der Displayhoehe, das
 // mittlere 50 %. Jedes Feld traegt seinen Inhalt vertikal zentriert.
@@ -141,9 +141,10 @@ class CprDelegate extends ActionDelegate {
     // true: lange UP/DOWN-Druecke selbst verarbeiten (Adrenalin, Rhythmus)
     function initialize() { ActionDelegate.initialize(true); }
 
-    /* BLAETTERN NUR OHNE REA (E-KG-09). Waehrend einer laufenden oder
-     * pausierten Rea verlaesst nur BACK die Seite; UP/DOWN buchen, und das
-     * Wischen eines Touchgeraets blaettert ebenfalls nicht. */
+    /* BLAETTERN NUR OHNE REA. Waehrend einer laufenden oder
+     * pausierten Rea verlaesst nur BACK die Seite; UP/DOWN buchen,
+     * und das Wischen eines Touchgeraets blaettert ebenfalls nicht.
+     * */
     function actPagePrev() as Lang.Boolean {
         if (Cpr.active) { return true; }
         halteAbbrechen();
@@ -173,7 +174,7 @@ class CprDelegate extends ActionDelegate {
         return true;
     }
 
-    // Menue schon waehrend des Haltens (seit Uhr 4.6.0), s. ClockDelegate
+    // Menue schon waehrend des Haltens, s. ClockDelegate
     function actSelectLong() as Lang.Boolean {
         if (Cpr.active) { _pushMenu(); }      // ohne Rea ohne Funktion
         return true;
@@ -208,11 +209,11 @@ class CprDelegate extends ActionDelegate {
 class CprMenuView extends WatchUi.View {
 
     // [Label, Farbe, ID] — Reihenfolge und Farben wie im Rea-Protokoll.
-    // Das Menue oeffnet auf "Amiodaron" (E-KG-18): Rhythmuskontrolle,
-    // Defibrillation und Adrenalin liegen auf Tasten, gesucht wird hier vor
-    // allem das Uebrige. "Timer neu starten" ist seit Uhr 4.5.0 fort
-    // (E-KG-07); "Übersicht" ist blau, "Rea BEENDEN" rot — die Farben der
-    // uebrigen bleiben den Ereignissen vorbehalten.
+    // Das Menue oeffnet auf "Amiodaron": Rhythmuskontrolle,
+    // Defibrillation und Adrenalin liegen auf Tasten, gesucht wird hier
+    // vor allem das Uebrige. "Timer neu starten" ist fort; "Übersicht"
+    // ist blau, "Rea BEENDEN" rot — die Farben der uebrigen bleiben den
+    // Ereignissen vorbehalten.
     static const ITEMS = [
         ["Rhythmuskontrolle", 0xFFFF00, Const.R_RHYTHMUS],   // gelb
         ["Defibrillation",    0xFFAA00, Const.R_DEFI],       // bernstein
@@ -455,7 +456,7 @@ class ResusOverviewDelegate extends TastenDelegate {
 
     function onSelect() as Lang.Boolean {
         if (Input.beruehrungVerwerfen()) { return true; }
-        if (auswahlVerwerfen()) { return true; }          // keine doppelte Auswahl (Nr. 598)
+        if (auswahlVerwerfen()) { return true; }          // keine doppelte Auswahl
         var id = _v.items[_v.index][2];
         if (id == :resume) {
             WatchUi.popView(WatchUi.SLIDE_RIGHT);

@@ -153,9 +153,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* ---- Kontodaten: EIN Formular, EIN Speichern --------------
      *
-     * Vorher waren es drei. Drei Formulare heissen drei Absendevorgaenge fuer
-     * eine Aenderung, die man als eine denkt („Name und Rolle richtigstellen")
-     * — und jedes mit eigener Meldung, die die vorige ueberschreibt.
+     * Drei Formulare heissen drei Absendevorgaenge fuer eine Aenderung, die
+     * man als eine denkt („Name und Rolle richtigstellen") — und jedes mit
+     * eigener Meldung, die die vorige ueberschreibt.
      *
      * Reihenfolge im Code: erst die beiden, die nicht scheitern koennen, dann
      * die E-Mail-Adresse. Bricht die Adresse ab (Dublette), sind Name und
@@ -390,11 +390,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             /* ---- FREISCHALTUNG: die NutzerIn erfaehrt es
              *
-             * NUR `wartet` -> `aktiv`. Beim Entsperren (`gesperrt` -> `aktiv`)
-             * geht keine Mail: Wer gesperrt war, weiss in aller Regel warum,
-             * und eine automatische Nachricht „dein Zugang ist frei" waere
-             * dort das falsche Wort. Beim Wartenden ist sie das einzige
-             * Zeichen — er hat sich registriert und seither nichts gehoert.
+             * NUR `wartet` -> `aktiv`. Beim Entsperren (`gesperrt` ->
+             * `aktiv`) geht keine Mail: Wer gesperrt war, weiss in aller
+             * Regel warum, und eine automatische Nachricht „dein Zugang ist
+             * frei" waere dort das falsche Wort. Beim Wartenden ist sie das
+             * einzige Zeichen — er hat sich registriert und danach nichts
+             * gehoert.
              *
              * OHNE `$notice` ZU AENDERN: Die Verwaltung sieht, dass
              * freigeschaltet ist; ob die Mail durchkommt, entscheidet die
@@ -419,7 +420,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $offenAdr = adresse_unbestaetigt($uid);
         if (demo_ist_demo($uid)) {
             $error = 'Das Demo-Konto bekommt keinen Setz-Link: Sein Passwort ist '
-                   . 'öffentlich und steht im Handbuch (E-P1-19).';
+                   . 'öffentlich und steht im Handbuch.';
         } elseif ($offenAdr !== null) {
             /* KEIN SETZ-LINK AN EINE UNBESTAETIGTE ADRESSE. */
             $error = 'Die Anmeldeadresse dieses Kontos wurde von der Verwaltung geändert '
@@ -562,6 +563,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Zielkonto nicht gefunden.';
         } elseif (!$paket) {
             $error = 'Das Paket liess sich nicht lesen.';
+        } elseif (($zuAlt = edbak_paket_zu_alt($paket)) !== null) {
+            $error = $zuAlt;
         } elseif (!edbak_bestaetigung_passt(post_text('confirm_email'), (string)$ziel['email'])) {
             $error = 'Die eingegebene E-Mail-Adresse stimmt nicht mit der des '
                    . 'Kontos überein — es wurde nichts eingespielt.';
@@ -578,9 +581,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         edbak_paket_zurueckspielen($kennung, $datei, $uid);
                     if ($okE) {
                         $notice = 'Konto-Backup eingespielt.';
-                        /* Verworfene Werte nennen und orange melden
-                         * — bis dahin blieb der
-                         * Bericht hier ganz ungelesen. */
+                        /* Verworfene Werte nennen und orange
+                         * melden. */
                         $verworfen = edbak_verworfen_satz((array)$bericht);
                         if ($verworfen !== '') {
                             $notice .= $verworfen;
@@ -775,7 +777,7 @@ if ($freigabe && (int)($freigabe['ziel_user'] ?? 0) > 0) {
     $freigabeZiel = $fz->fetchColumn() ?: null;
 }
 
-/** Ist das Paket formal lesbar?
+/** Was hindert am Einspielen — „nicht lesbar", „altes Format" oder nichts (null)?
  *
  *  Nur der KOPF: Bei Fassung 2 ist das das Manifest im ZIP,
  *  ein paar Kilobyte. Die ganze Datei je Paket zu lesen und zu dekodieren
@@ -784,9 +786,18 @@ if ($freigabe && (int)($freigabe['ziel_user'] ?? 0) > 0) {
  *
  *  Fassung 1 muss weiterhin ganz gelesen werden; ihr Format hat keinen
  *  getrennten Kopf. Solche Pakete verschwinden mit dem ersten neuen Lauf. */
-function paket_lesbar(string $kennung, string $datei): bool
+function paket_befund(string $kennung, string $datei): ?string
 {
-    return edbak_paket_kopf_lesen($kennung, $datei) !== null;
+    $kopf = edbak_paket_kopf_lesen($kennung, $datei);
+    if ($kopf === null) { return 'nicht lesbar'; }
+    return edbak_paket_zu_alt($kopf) !== null ? 'altes Format' : null;
+}
+/* Einmal je Paket; die Liste, das Menü und der Dialog „Freigeben" lesen es. */
+$befunde = $freigebbar = [];
+foreach ($pakete as $p) {
+    $d = (string)$p['datei'];
+    $befunde[$d] = paket_befund((string)($u['account_key'] ?? ''), $d);
+    if ($befunde[$d] === null) { $freigebbar[$d] = edbak_zeitpunkt_text($p['erzeugt']); }
 }
 
 $kennung = (string)($u['account_key'] ?? '');
@@ -808,7 +819,7 @@ $unterTeile[] = 'zuletzt angemeldet '
 ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
 ?>
 
-<?php ui_geruest_start(['hilfe' => 'hilfe.php#11-1-die-kontoseite', 'aktiv' => 'einstellungen', 'leiste' => 'einstellungen', 'menue' => 'admin']); ?>
+<?php ui_geruest_start(['hilfe' => 'betreiberhandbuch.php#die-kontoseite', 'aktiv' => 'einstellungen', 'leiste' => 'einstellungen', 'menue' => 'admin']); ?>
 
   <?php /* Die versteckten Formulare zuerst: Die Knöpfe in der Titelzeile, in
            den Zeilenaktionen und im Aktionsblatt verweisen über `form` auf
@@ -895,7 +906,7 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
                           'form' => 'f-verifikation'];
       }
   } elseif (!$istDemoKopf) {
-      if ($pakete && $zielkonten) {
+      if ($freigebbar && $zielkonten) {
           $eintraege[] = ['text' => 'Für Zielkonto freigeben', 'symbol' => 'tausch',
                           'href' => '#', 'attr' => 'data-dialog="dlg-freigeben"'];
       }
@@ -1004,8 +1015,8 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
              *                der Schreibweg lese daraus „NutzerIn" und
              *                antwortete auf jedes Speichern von Name oder
              *                Adresse mit einer Rollen-Fehlermeldung.
-             *   eigenes    — Kleintext wie bisher, aber ohne Sperre: Man darf
-             *                sich hochstufen, nur nicht herabstufen (das
+             *   eigenes — Kleintext ohne Sperre: Man darf sich
+             *                hochstufen, nur nicht herabstufen (das
              *                faengt der Schreibweg).
              *
              * Das `disabled` ist die ANZEIGE der Regel; die Regel selbst
@@ -1093,6 +1104,7 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
              Jener ist der Text, den die NutzerIn beim Anmelden
              liest — „Sieh in deinem Postfach nach", „Du bekommst eine
              Nachricht" —, und gehoert nicht auf die Seite der Verwaltung. */
+          $anzeige = konto_anzeigestatus($kStatus, ($u['password_hash'] ?? null) !== null);
           $statusSatz = match ($kStatus) {
               'unbestaetigt' => 'Die Adresse ist noch nicht bestätigt; ohne Bestätigung '
                               . 'verfällt die Registrierung nach '
@@ -1102,12 +1114,8 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
               default        => '',
           }; ?>
     <?php ui_karte_start(['titel' => 'Status', 'id' => 'karte-status',
-        'plakette' => ui_plakette(KONTO_STATUS[$kStatus] ?? $kStatus,
-            ['ton' => match ($kStatus) {
-                'aktiv'    => 'gruen',
-                'gesperrt' => 'rot',
-                default    => 'orange',
-            }])]); ?>
+        'plakette' => ui_plakette(KONTO_STATUS_ANZEIGE[$anzeige][0],
+                                  ['ton' => KONTO_STATUS_ANZEIGE[$anzeige][1]])]); ?>
       <?php if ($kStatus === 'gesperrt' && ($u['gesperrt_grund'] ?? '') !== ''): ?>
         <?php ui_zeile([
             'text'  => ($u['gesperrt_grund'] === 'selbstloeschung')
@@ -1396,14 +1404,16 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
       <?php endif; ?>
       <?php foreach ($pakete as $i => $p):
         $istFreigabe = $freigabe && ($freigabe['datei'] ?? '') === $p['datei'];
-        $lesbar = paket_lesbar($kennung, (string)$p['datei']);
+        $befund = $befunde[(string)$p['datei']];
         $zeit = edbak_zeitpunkt_text($p['erzeugt']);
-        /* NUR DER BEFUND TRAEGT EINE PLAKETTE. „lesbar" stand
-           bisher an JEDER Zeile — bei drei Paketen dreimal dasselbe Wort,
-           das nie etwas anderes sagt. Dieselbe Ueberlegung wie bei den
-           Statuskacheln der NutzerInnen-Liste: Null ist kein Befund. */
+        /* NUR DER BEFUND TRAEGT EINE PLAKETTE. „lesbar" an JEDER Zeile
+           hieße bei drei Paketen dreimal dasselbe Wort, das nie etwas
+           anderes sagt. Dieselbe Ueberlegung wie bei den Statuskacheln
+           der NutzerInnen-Liste: Null ist kein Befund. */
         $plaketten = $istFreigabe ? ui_plakette('freigegeben', ['ton' => 'gruen']) : '';
-        if (!$lesbar) { $plaketten .= ui_plakette('nicht lesbar', ['ton' => 'rot']); }
+        if ($befund !== null) {
+            $plaketten .= ui_plakette($befund, ['ton' => $befund === 'altes Format' ? 'orange' : 'rot']);
+        }
         /* HART BESTÄTIGEN, WENN ES DIE LETZTE IST. Bleibt ein weiteres
            Paket dieses Kontos stehen, genügt die übliche Rückfrage. */
         $hart = count($pakete) === 1;
@@ -1418,8 +1428,9 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
              720 px als Knopfreihe — die unumkehrbare Handlung stuende damit
              gleichrangig neben der harmlosen. */
           'aktionen' =>
-              ui_knopf(['text' => 'Einspielen', 'art' => 'leise', 'typ' => 'button',
-                        'attr' => ' data-dialog="dlg-einspielen"' . $wPaket])
+              ($befund === 'altes Format' ? '' : ui_knopf(['text' => 'Einspielen',
+                        'art' => 'leise', 'typ' => 'button',
+                        'attr' => ' data-dialog="dlg-einspielen"' . $wPaket]))
             . ui_aktionen(['titel' => $zeit, 'id' => 'pa-' . $i, 'eintraege' => [
                   ['text' => 'Paket löschen', 'gefahr' => true, 'href' => '#',
                    'symbol' => 'korb',
@@ -1435,7 +1446,7 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
       <p class="feld-hinweis">Aufbewahrt werden die letzten
          <?= edbak_aufbewahrung_konto($kennung) ?> Pakete, das jüngste und ein
          freigegebenes immer.</p>
-      <?php if ($pakete && $zielkonten): ?>
+      <?php if ($freigebbar && $zielkonten): ?>
         <div class="listen-form-fuss">
           <?= ui_knopf(['text' => 'Für Zielkonto freigeben', 'symbol' => 'tausch',
                         'art' => 'neutral', 'typ' => 'button',
@@ -1552,10 +1563,8 @@ ui_seite_start(['titel' => ($u['name'] ?: $u['email']) . ' — Konto']);
            Eingespielt wird es dort von der NutzerIn selbst, mit ihrem
            Wiederherstellungsschlüssel — die Verwaltung sieht keinen Klartext.</p>
         <?php
-        $paketwahl = [];
-        foreach ($pakete as $p) { $paketwahl[(string)$p['datei']] = edbak_zeitpunkt_text($p['erzeugt']); }
         ui_feld(['name' => 'datei', 'label' => 'Paket', 'art' => 'select',
-                 'optionen' => $paketwahl]);
+                 'optionen' => $freigebbar]);
         $zielwahl = ['' => '— Konto wählen —'];
         foreach ($zielkonten as $z) { $zielwahl[(string)$z['id']] = (string)$z['email']; }
         ui_feld(['name' => 'ziel_user', 'label' => 'Zielkonto', 'art' => 'select',

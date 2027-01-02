@@ -77,7 +77,7 @@
                                                true, ['deriveBits']);
     const spki  = base64(await crypto.subtle.exportKey('spki', kp.publicKey));
     const pkcs8 = base64(await crypto.subtle.exportKey('pkcs8', kp.privateKey));
-    /* Zweck `kp`, ohne Bezug (KA-06b-3): `edk2:`. */
+    /* Zweck `kp`, ohne Bezug: `edk2:`. */
     return { oeffentlich: spki, privat: await EdInhalt.schreiben(ck, 'kp', '', pkcs8, 0) };
   }
 

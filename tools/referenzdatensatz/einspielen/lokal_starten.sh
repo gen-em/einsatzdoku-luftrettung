@@ -73,8 +73,8 @@ curl -s --noproxy '*' -o /dev/null -w "PHP-Server: HTTP %{http_code}\n" "http://
 # leitet zur Anmeldung um. Der eingebaute PHP-Server kann kein TLS; socat
 # terminiert es davor.
 #
-# DAS ZERTIFIKAT IST NICHT MEHR SELBSTSIGNIERT, sondern von einer eigenen,
-# hier erzeugten CA unterschrieben, und die CA liegt im Systemspeicher.
+# DAS ZERTIFIKAT IST NICHT SELBSTSIGNIERT, sondern von einer eigenen, hier
+# erzeugten CA unterschrieben, und die CA liegt im Systemspeicher.
 #
 # WARUM DER UMWEG. Fuer curl war selbstsigniert genug (die Skripte pruefen mit
 # -k nicht nach). Der Connect-IQ-SIMULATOR prueft sehr wohl, und er nimmt

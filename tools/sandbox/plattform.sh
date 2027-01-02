@@ -134,11 +134,11 @@ for t in "$@"; do
                     datenbank mysql84    mysql:8.4.0  3308 mysql   MYSQL
                     schemaproben ;;
         # NUR DIE SCHEMAPROBEN, gegen die laufenden Behälter und die örtliche
-        # MariaDB. Der Prüfstand rief bis dahin
-        # `schemaprobe/probe.php` ohne Zugangsdaten — als root ohne Passwort,
-        # und das lehnt die örtliche MariaDB ab. Die Zugangsdaten je Fassung
-        # stehen hier, also läuft auch der Prüfstand über diese Stelle. Läuft
-        # ein Behälter nicht, ist die Zeile rot und nennt die Fassung.
+        # MariaDB. Ohne Zugangsdaten riefe `schemaprobe/probe.php` als root
+        # ohne Passwort, und das lehnt die örtliche MariaDB ab. Die
+        # Zugangsdaten je Fassung stehen hier, also läuft auch der Prüfstand
+        # über diese Stelle. Läuft ein Behälter nicht, ist die Zeile rot und
+        # nennt die Fassung.
         schema)     schemaproben ;;
         *) echo "Unbekannt: $t (php83, mariadb106, mysql80, mysql84, alles, schema, --aus)" >&2; exit 2 ;;
     esac

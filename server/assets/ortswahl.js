@@ -223,7 +223,7 @@
             var steuerListe = EdVorschlaege.init({
                 feld: feld, behaelter: feld.closest('.dialog-suche'), liste: liste,
                 beiWahl: function (e) {
-                    /* SETZT NUR DAS KREUZ (F1). Der Name wandert ins
+                    /* SETZT NUR DAS KREUZ. Der Name wandert ins
                      * Suchfeld, damit man sieht, wonach die Karte steht —
                      * nicht in das Feld des Formulars. */
                     feld.value = e.voll;

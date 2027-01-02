@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /* Der eine Leser fuer config.php. Laedt seinerseits nichts —
  * diese Datei darf `db.php` nicht erreichen. */
 require_once __DIR__ . '/konfig_lib.php';
@@ -243,7 +243,7 @@ function plattform_db_variable(PDO $pdo, string $name): ?string
  * `opcache_get_status` in `disable_functions`; die Statusseite zeigte dort
  * „OPcache: aus", waehrend die `phpinfo()` derselben Anlage „Up and Running"
  * meldete. Die Anwendung behauptete etwas, das sie nicht messen konnte —
- * das verbietet `docs/Technik.md` 7.1.
+ * das verbietet `docs/Technik.md` 13.
  */
 function plattform_funktion(string $name): ?bool
 {

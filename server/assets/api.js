@@ -75,15 +75,15 @@
     return typeof CSRF === 'string' ? CSRF : '';
   }
 
-  /* ABGANG: WAS BEIM VERLASSEN DER SEITE NOCH LAEUFT, BRICHT DIE SEITE SELBST
-   * AB (seit Web 23.11.2, E-MA-31). Stille Hintergrundabrufe — Wartungslauf,
-   * Anheben der Notizen — liefen sonst in den Seitenwechsel hinein; WebKit
-   * bricht sie dann von sich aus ab und meldet „due to access control
-   * checks" als Seitenfehler, und die Pruefwerkzeuge brauchten dafuer eine
-   * Ausnahme (`tools/motor.mjs`, Nr. 393). Ein eigener Abbruch ist eine
-   * ruhige Absage (AbortError) statt einer Fehlermeldung.
-   * Kehrt die Seite aus dem Zurueck-Speicher wieder (`pageshow` mit
-   * `persisted`), ist das alte Signal verbraucht — dann gilt ein neues.
+  /* ABGANG: WAS BEIM VERLASSEN DER SEITE NOCH LAEUFT, BRICHT DIE SEITE
+   * SELBST AB. Stille Hintergrundabrufe — Wartungslauf, Anheben der Notizen
+   * — liefen sonst in den Seitenwechsel hinein; WebKit bricht sie dann von
+   * sich aus ab und meldet „due to access control checks" als Seitenfehler,
+   * und die Pruefwerkzeuge brauchten dafuer eine Ausnahme
+   * (`tools/motor.mjs`). Ein eigener Abbruch ist eine ruhige Absage
+   * (AbortError) statt einer Fehlermeldung. Kehrt die Seite aus dem
+   * Zurueck-Speicher wieder (`pageshow` mit `persisted`), ist das alte
+   * Signal verbraucht — dann gilt ein neues.
    *
    * WARUM SCHON `beforeunload` UND NICHT ERST `pagehide`: Gemessen am
    * 07.11.2026 in der Bedienprobe (WebKit 27.2) — mit `pagehide` allein
@@ -145,9 +145,10 @@
   async function senden(url, optionen, vorgang) {
     let antwort = null;
     try {
-      /* EINE ANFRAGE, DIE DEN SEITENWECHSEL UEBERDAUERN SOLL (`keepalive`,
-       * Option `ueberdauert` von `postForm()`), traegt das Abbruchsignal
-       * NICHT — sonst braeche `beforeunload` genau sie ab (Nr. 550). */
+      /* EINE ANFRAGE, DIE DEN SEITENWECHSEL UEBERDAUERN SOLL
+       * (`keepalive`, Option `ueberdauert` von `postForm()`), traegt das
+       * Abbruchsignal NICHT — sonst braeche `beforeunload` genau sie ab.
+       * */
       antwort = await fetch(url, optionen && optionen.keepalive
         ? optionen : Object.assign({ signal: signal() }, optionen));
     } catch (e) {
@@ -177,11 +178,11 @@
      * Antwort OHNE das Feld besteht die Pruefung. Das muss so sein, weil
      * die lesenden Endpunkte gar kein `ok` schicken, sondern ihre Nutzdaten.
      *
-     * FOLGE, und sie ist benannt: Wo ein Aufrufer bisher `daten.ok` GELESEN
-     * hat, ist `ok` allein SCHWAECHER als seine alte Pruefung -- bei einer
-     * 200 mit einem Rumpf ohne `ok` sagt EdApi "in Ordnung", der alte Code
-     * sagte "Fehler". Ein solcher Aufrufer prueft `a.daten.ok` weiter mit.
-     * In `schluesselblatt.js` hinterliesse die Rueckfrage sonst einen
+     * FOLGE, und sie ist benannt: Liest ein Aufrufer `daten.ok`, ist `ok`
+     * allein SCHWAECHER -- bei einer 200 mit einem Rumpf ohne `ok` sagt
+     * EdApi "in Ordnung", die Pruefung auf `daten.ok` sagt "Fehler". Ein
+     * solcher Aufrufer prueft `a.daten.ok` weiter mit. In
+     * `schluesselblatt.js` hinterliesse die Rueckfrage sonst einen
      * bedienbaren Knopf ohne Felder. */
     const ok = antwort.ok && daten !== null
             && daten.error == null && daten.ok !== false;
@@ -242,7 +243,7 @@
     /* `o.ueberdauert`: Die Anfrage soll ankommen, auch wenn die Seite
      * gleich danach gewechselt wird — `keepalive` und ohne Abbruchsignal.
      * Fuer kleine Meldungen ohne Antwort, die jemand liest (Mond und Sonne
-     * der Kopfleiste, Nr. 550); der Rumpf darf 64 KB nicht uebersteigen. */
+     * der Kopfleiste); der Rumpf darf 64 KB nicht uebersteigen. */
     const ueber = !!(o && o.ueberdauert);
     return senden(url, Object.assign({
       method: 'POST',

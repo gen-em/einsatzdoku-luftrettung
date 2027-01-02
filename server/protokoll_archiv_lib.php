@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DAS ARCHIV DES PROTOKOLLS — versiegelt, wöchentlich, ein Jahr
  * ===========================================================================
@@ -461,7 +461,7 @@ function protokoll_archiv_abschliessen(array $z): void
     }
     ksort($teile);
     $manifest = [
-        'format'   => 'einsatzdoku-protokollarchiv',
+        'format'   => 'nadoku-protokollarchiv',
         'fassung'  => 1,
         'von'      => $z['von'], 'bis' => $z['bis'],
         'kennung'  => $z['kennung'],
@@ -470,7 +470,7 @@ function protokoll_archiv_abschliessen(array $z): void
         'zeilen'   => (object)$z['zeilen'],
         'teile'    => array_map(static fn(string $t): string => substr($t, 0, -3), array_keys($teile)),
         'gekuerzt' => (object)$z['gekuerzt'],
-        'hinweis'  => 'Sicherheit ohne merkmal und wer, E-Mail nur Vorlage, Zustand, Zeit (E-P5c-39).',
+        'hinweis'  => 'Sicherheit ohne merkmal und wer, E-Mail nur Vorlage, Zustand, Zeit.',
     ];
     $mDatei = $bau . '/manifest.json.sk';
     file_put_contents($mDatei, sk_versiegeln(
@@ -584,11 +584,11 @@ function protokoll_archiv_ausliefern(string $name): string
 
 /**
  * Ein eigener Arbeitsordner für das Entsiegeln — NICHT im gemeinsamen
- * Temp-Verzeichnis (seit Web 24.13.0, KA-05, F-KA-40). Dort lag das
- * Protokoll während des Downloads unversiegelt, lesbar für jeden Prozess
- * desselben Webspace. Jetzt unter der Ablage des Archivs, Rechte 0700, mit
- * Punktnamen (die Punktregel der `.htaccess` sperrt ihn zusätzlich); Reste
- * eines abgebrochenen Downloads, älter als eine Stunde, räumt der nächste.
+ * Temp-Verzeichnis. Dort läge das Protokoll während des Downloads
+ * unversiegelt, lesbar für jeden Prozess desselben Webspace. Deshalb
+ * unter der Ablage des Archivs, Rechte 0700, mit Punktnamen (die
+ * Punktregel der `.htaccess` sperrt ihn zusätzlich); Reste eines
+ * abgebrochenen Downloads, älter als eine Stunde, räumt der nächste.
  */
 function protokoll_archiv_arbeit_neu(): string
 {

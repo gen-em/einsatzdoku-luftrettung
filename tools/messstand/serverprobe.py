@@ -136,7 +136,7 @@ $aus["wartung_vollscan"] = ["waisen" => $waisen,
  * mit Punktlisten, den nur noch die Admin-Backups gingen. Seit S11 sieht der
  * Server keine Punkte mehr, und seit Web 23 gibt es den Weg nicht (S11-12).
  * Gemessen wird nur noch der Fensterweg, in eigenem Prozess (unten). */
-/* DER BAU, WIE DIE ANWENDUNG IHN SEIT WEB 11.1.0 GEHT (S2/AP5b): Kopf und
+/* DER BAU, WIE DIE ANWENDUNG IHN SEIT WEB 11.1.0 GEHT: Kopf und
  * Eintragsfenster einzeln — in einem zweiten Prozess mit memory_limit=64M,
  * weil `memory_get_peak_usage()` nur ein Maximum je Prozess kennt und die
  * Tabellenmessung oben es schon gesetzt hat. */
@@ -202,9 +202,9 @@ def php_fenster_messen(konto: str, fenster: int = 250) -> dict:
     """Der Backup-Bau so, wie die Anwendung ihn geht.
 
     EIGENER PROZESS, und das ist der Punkt. `memory_get_peak_usage()` kennt
-    nur EIN Maximum je Prozess; beim frueheren Bau am
-    Stueck stand dort schon ueber ein Gigabyte, und die Fenster bekaemen eine Zahl, die
-    nichts ueber sie sagt.
+    nur EIN Maximum je Prozess; nach einem Bau am Stueck stuende dort schon
+    ueber ein Gigabyte, und die Fenster bekaemen eine Zahl, die nichts
+    ueber sie sagt.
 
     UND MIT `memory_limit=64M`, nicht mit `-1`. Das ist die Grenze des Budgets. Eine
     Messung ohne Deckel sagt, wie viel gebraucht wurde; eine mit Deckel sagt
@@ -310,7 +310,7 @@ def main() -> int:
             print(f"Punkte je Einsatz in diesem Konto: {je_einsatz:.0f}")
             print(f"→ Spuren je 1000 Einsätze DIESES Kontos: "
                   f"{je_punkt * je_einsatz * 1000:.2f} MB "
-                  f"(Zielwert E-S2-24 nach Ausdünnung: ≤ 3 MB)")
+                  f"(Zielwert nach Ausdünnung: ≤ 3 MB)")
         print(f"Datenbank gesamt (alle Konten): {gesamt:.1f} MB")
     # DER WEG, DEN DIE ANWENDUNG GEHT — eigener Prozess mit
     # memory_limit=64M, s. php_fenster_messen(). Der einzige.

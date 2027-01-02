@@ -17,11 +17,11 @@ declare(strict_types=1);
  *
  * ---- DIE RUNDENZAHL ------------------------------------------------------
  *
- * Das gilt fuer die Rundenzahl:
- * Der Endpunkt nennt die Rundenzahl NICHT je Konto, sondern als feste Liste
- * aus db.php — fuer jede Adresse dieselbe. Naehme er den Wert aus der
- * Nutzerzeile, waere waehrend einer Umstellung jede Adresse, die den alten
- * Wert zurueckliefert, nachweislich ein echtes, seither nicht benutztes Konto.
+ * Das gilt fuer die Rundenzahl: Der Endpunkt nennt die Rundenzahl NICHT je
+ * Konto, sondern als feste Liste aus db.php — fuer jede Adresse dieselbe.
+ * Naehme er den Wert aus der Nutzerzeile, waere waehrend einer Umstellung
+ * jede Adresse, die den alten Wert zurueckliefert, nachweislich ein echtes,
+ * lange nicht benutztes Konto.
  *
  * Die Antwort ist damit fuer alle Adressen buchstaeblich identisch — nicht nur
  * ununterscheidbar, sondern gleich. Welche Rundenzahl fuer ein Konto gilt,
@@ -66,11 +66,11 @@ $b = json_decode(file_get_contents('php://input'), true);
 // Gemeinsame Schreibweise, an allen Stellen dieselbe.
 $email = email_normalisieren($b['email'] ?? '');
 
-/* Sperre VOR jeder Arbeit pruefen. Der Endpunkt ist ohne Anmeldung erreichbar
- * und beantwortet je Aufruf die Frage "gibt es dieses Konto?" — nicht ueber
- * den Inhalt der Antwort, sondern ueber die blosse Moeglichkeit, ihn
- * millionenfach aufzurufen. Der Ratenschutz ist die Mengenbegrenzung, die
- * dabei bisher fehlte. */
+/* Sperre VOR jeder Arbeit pruefen. Der Endpunkt ist ohne Anmeldung
+ * erreichbar und beantwortet je Aufruf die Frage "gibt es dieses Konto?" —
+ * nicht ueber den Inhalt der Antwort, sondern ueber die blosse
+ * Moeglichkeit, ihn millionenfach aufzurufen. Der Ratenschutz ist die
+ * Mengenbegrenzung, die es dafuer braucht. */
 if (!rate_erlaubt('salt', $email)) {
     rate_gleiche_dauer($t0, SALT_MINDESTDAUER);
     json_out(['error'   => 'zu_viele_versuche',

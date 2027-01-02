@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DIE SITZUNGSABLAGE — die Anwendung legt ihre Sitzungsdateien selbst ab.
- * 
+ *
  *
  * WOGEGEN. Ohne Code an `session.save_path` entscheidet allein der Hoster,
  * wo PHP die Sitzungsdateien hinlegt. Auf der
@@ -64,11 +64,11 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * zusagt — und die Betroffene saehe eine Abmeldung ohne Grund. Geraeumt wird
  * deshalb vom Aufraeumjob (4.97a, Teil „Sitzungsdateien"), nicht vom Zufall.
  *
- * DER RUECKFALL IST KEINE VERSCHLECHTERUNG. Scheitert das Anlegen
- * oder die Probe, gilt der Hosterpfad wie bisher — die Anwendung laeuft
- * weiter. Kein Anhalten, und kein Ausweichen nach `sys_get_temp_dir()`: Dort
- * ist dasselbe Problem, nur woanders. NEU ist allein, dass man den Rueckfall
- * SIEHT (Statusseite, Karte „Plattform"). Genau das ist die Verbesserung.
+ * DER RUECKFALL IST KEINE VERSCHLECHTERUNG. Scheitert das Anlegen oder die
+ * Probe, gilt der Hosterpfad — die Anwendung laeuft weiter. Kein Anhalten,
+ * und kein Ausweichen nach `sys_get_temp_dir()`: Dort ist dasselbe Problem,
+ * nur woanders. NEU ist allein, dass man den Rueckfall SIEHT (Statusseite,
+ * Karte „Plattform"). Genau das ist die Verbesserung.
  */
 
 /**
@@ -130,18 +130,14 @@ function sitzung_cli(): bool
  * Muster wie `db()`: ein `static` in der Funktion statt einer globalen
  * Variablen, die jeder anfassen kann.
  *
- * DIE LAGE IST BENANNT, NICHT ERRECHNET (Berichtigung 20.09.2026). Bis Web
- * 20.26.0 trug der Stand nur `eigen` und `grund`, und die Statusseite hat die
- * URSACHE daraus geraten: Sie druckte „konnte kein eigenes Verzeichnis
- * einrichten", sobald der gemessene Pfad nicht der eigene war. Auf der
- * Staging-Anlage war das nachweislich falsch — das Verzeichnis war angelegt
- * und beschreibbar, nur hat der Hoster den gesetzten Pfad nicht uebernommen.
- * Fuer diesen Fall gab es keinen Zustand, also gab es auch keinen wahren
- * Satz. Jetzt sagt `lage`, was war, und der Text haengt daran.
- *
- * `gelaufen` ist ersatzlos entfallen: Es wurde im ganzen Repositorium von
- * niemandem gelesen — und es war ausgerechnet der Wert, der zwei Ursachen
- * voneinander getrennt haette.
+ * DIE LAGE IST BENANNT, NICHT ERRECHNET (Berichtigung 20.09.2026). Truege
+ * der Stand nur `eigen` und `grund`, muesste die Statusseite die URSACHE
+ * daraus raten und druckte „konnte kein eigenes Verzeichnis einrichten",
+ * sobald der gemessene Pfad nicht der eigene war. Auf der Staging-Anlage
+ * war das nachweislich falsch — das Verzeichnis war angelegt und
+ * beschreibbar, nur hat der Hoster den gesetzten Pfad nicht uebernommen.
+ * Auch dieser Fall braucht einen eigenen Zustand, sonst gibt es keinen wahren
+ * Satz. Deshalb sagt `lage`, was war, und der Text haengt daran.
  *
  * @return array{eigen: bool, lage: string, grund: ?string}
  */
@@ -309,7 +305,7 @@ function sitzung_ablage_setzen(string $pfad): void
     /* ZURUECKLESEN UND NICHT DEM RUECKGABEWERT GLAUBEN. Ein blosses
      * `sitzung_ablage_merken(true, null)` waere eine Behauptung ohne
      * Messung, und damit genau das, was
-     * `docs/Technik.md` 7.1 verbietet: „Wer nichts gemessen hat, darf nichts
+     * `docs/Technik.md` 13 verbietet: „Wer nichts gemessen hat, darf nichts
      * behaupten."
      *
      * DER RUECKGABEWERT TAUGT DAFUER NICHT. Gemessen am 20.09.2026 unter PHP
@@ -726,22 +722,22 @@ function sitzung_bindung_ok(): bool
 
 
 /* ===========================================================================
- * DIE ANLEGEMARKE — Backlog Nr. 392, E-BR5-08
+ * DIE ANLEGEMARKE
  * ===========================================================================
  *
  * Kontopaar und Rueckweg legt der Browser still an, sobald der
  * Inhaltsschluessel da ist. Der Server verlangt dafuer einen Nachweis des
- * Passworts, und bis Web 23.6.6 war das allein das Anmelde-Token — das es nur
- * auf der ERSTEN Seite nach der Anmeldung gibt. Wer schneller weiterklickte,
- * hatte bis zur naechsten Anmeldung kein Paar (in Firefox und WebKit in jedem
+ * Passworts, und das Anmelde-Token allein genuegt nicht — das gibt es nur auf
+ * der ERSTEN Seite nach der Anmeldung. Wer schneller weiterklickte, hatte bis
+ * zur naechsten Anmeldung kein Paar (in Firefox und WebKit in jedem
  * gemessenen Lauf): Geraete konnten nicht senden, eine Freigabe wies ab.
  *
- * DIE MARKE ERSETZT DAS TOKEN FUER DAS ERSTE ANLEGEN. `anmeldung_vollenden()`
- * setzt sie — jeder Weg dorthin beginnt mit dem geprueften Passwort. Sie
- * haengt an dieser Sitzung und diesem Konto, gilt `ANLEGE_MARKE_S` Sekunden
- * und je Zweck einmal; ein Rueckweg, der schon steht, laesst sich mit ihr
- * nicht ersetzen. Das passwortgleiche Token bleibt, wie bisher, hoechstens
- * einen Seitenwechsel im Sitzungsspeicher des Browsers.
+ * DIE MARKE ERSETZT DAS TOKEN FUER DAS ERSTE ANLEGEN.
+ * `anmeldung_vollenden()` setzt sie — jeder Weg dorthin beginnt mit dem
+ * geprueften Passwort. Sie haengt an dieser Sitzung und diesem Konto, gilt
+ * `ANLEGE_MARKE_S` Sekunden und je Zweck einmal; ein Rueckweg, der schon
+ * steht, laesst sich mit ihr nicht ersetzen. Das passwortgleiche Token
+ * bleibt hoechstens einen Seitenwechsel im Sitzungsspeicher des Browsers.
  *
  * DER PREIS, ausdruecklich entschieden: Wer die Sitzung in diesen zehn
  * Minuten stiehlt, kann ein Paar setzen, solange keines da ist. Aus „nur mit

@@ -42,7 +42,7 @@ WER WAS VERSCHLIESST — die Regel, an der die Datei zu messen ist:
                    die Sekunde des Abschlusses, `schluss` wie `final`
           Konto    bearbeitet, von Hand angelegt oder importiert — das
                    Formular verschließt bei jedem Speichern; nach einem
-                   Gerät mit `z` + 1 und `schluss` (E-KA-76), sonst `z` 1
+                   Gerät mit `z` + 1 und `schluss`, sonst `z` 1
           keine    ein geschnittener, nie bearbeiteter Einsatz
                    (`api/schneiden.php` kann nicht verschließen)
 
@@ -62,8 +62,8 @@ Aufruf:  python3 verschliessen.py EINGABE.json.gz [AUSGABE.json.gz]
                    Konto liegt — Fassung 2) oder eine Fixture im Format 3
          AUSGABE   Vorgabe `server/demo/fixture.json.gz`
          --runden  Rundenzahl des Kontos; Vorgabe `KDF_ITER_ZIEL` aus
-                   `server/db.php`. Ab 1 200 000 Ableitung 2 (E-KA-84).
-Rückgabe: 0 geschrieben · 1 Gegenlesung weicht ab · 2 nicht gelaufen
+                   `server/db.php`. Ab 1 200 000 Ableitung 2. Rückgabe:
+0 geschrieben · 1 Gegenlesung weicht ab · 2 nicht gelaufen
 """
 from __future__ import annotations
 
@@ -78,6 +78,8 @@ import sys
 from datetime import datetime, timezone
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 WURZEL = HIER.parents[2]
 sys.path.insert(0, str(WURZEL / "tools" / "proben" / "huelle"))
 import referenz as gh            # noqa: E402  (Gerätehülle — eine Stelle)
@@ -86,7 +88,6 @@ import referenz_inhalt as inh    # noqa: E402  (edk2, Standbuch, Ableitung — e
 from cryptography.hazmat.primitives import serialization  # noqa: E402
 
 ZIEL = WURZEL / "server" / "demo" / "fixture.json.gz"
-DEMO_PASSWORT = "nadokudemo0815"          # wie `DEMO_PASSWORT` in server/demo_lib.php
 ABLEITUNG2_AB = 1_200_000                 # wie `ABLEITUNG2_AB` (crypto.js), `KDF_ABLEITUNG2_AB`
 STUECK_GERAET = 500                       # so stückelt die Uhr (`Uploader.mc`, Chunking ≤ 500)
 STUECK_KONTO = 2000                       # `EdOrtsdaten.stueckeBauen()`
@@ -203,8 +204,8 @@ def ck_alt(konto: dict) -> bytes:
     haelfte, _ = ableiten(DEMO_PASSWORT, bytes.fromhex(konto["kdf_salt"]), int(konto["kdf_iter"]))
     wrap = konto["pat_wrap_pw"]
     try:
-        # Nur Fassung 2 (seit KA-07): `huelle_oeffnen()` wirft `kennung`
-        # bei allem anderen.
+        # Nur Fassung 2: `huelle_oeffnen()` wirft `kennung` bei allem
+        # anderen.
         hexwert = inh.huelle_oeffnen(haelfte, wrap, "pw")
     except inh.InhaltFehler as f:
         raise Abbruch(f"Das Demo-Passwort öffnet die Schlüsselhülle der Eingabe nicht ({f}).") from f
@@ -214,8 +215,7 @@ def ck_alt(konto: dict) -> bytes:
 
 
 def pat_klar(ck: bytes, blob: str, ref: str) -> bytes:
-    """Der Klartext eines Patientenblocks der Eingabe (`edk2:`; das alte
-    Format liest seit KA-07 niemand mehr)."""
+    """Der Klartext eines Patientenblocks der Eingabe (`edk2:`)."""
     try:
         return inh.oeffnen(ck, blob, "pat", ref)[0]
     except inh.InhaltFehler as f:
@@ -230,13 +230,12 @@ def roh_oeffnen(roh: dict) -> dict:
     mit `stufe` und `n_original`, Phasenorte an den Phasen, Reanimation als
     `resus`; `pat_blob` bleibt Chiffretext der Eingabe.
 
-    NUR FASSUNG 2 (seit KA-07). Bis Web 26 lag in einem Konto von vor der
-    Weiche daneben Fassung 1 und `edk1:`. Geöffnet wird mit dem, was
-    ein Browser des Kontos hat — Demo-Passwort, Kontopaar, Gerätebuch und
-    Standbuch des Kontos (Versatz) —, über `Leser` der Referenz. Die
-    Vermerke des Standbuchs blenden hier NICHTS aus: Was im Segment liegt,
-    geht in die Fixture, auch wenn ein Schnitt es sperrt (so lag es auch in
-    Format 3)."""
+    NUR FASSUNG 2. Geöffnet wird mit dem, was ein Browser des Kontos hat
+    — Demo-Passwort, Kontopaar, Gerätebuch und Standbuch des Kontos
+    (Versatz) —, über `Leser` der Referenz. Die Vermerke des Standbuchs
+    blenden hier NICHTS aus: Was im Segment liegt, geht in die Fixture,
+    auch wenn ein Schnitt es sperrt (so lag es auch in Format
+    3)."""
     if int(roh.get("version") or 0) != 1:
         raise Abbruch(f"Der Rohbestand hat Fassung {roh.get('version')!r}; gelesen wird 1.")
     k = roh["konto"]
@@ -340,7 +339,7 @@ def roh_oeffnen(roh: dict) -> dict:
                       for r in innen.get("rea") or []]
     for r in daten["rest_segments"]:
         spur(r, "rest", "ruhe")
-    return {"format": "einsatzdoku-demo-fixture", "version": 3, "erzeugt_am": roh["erzeugt_am"],
+    return {"format": "nadoku-demo-fixture", "version": 3, "erzeugt_am": roh["erzeugt_am"],
             "web_version": roh.get("web_version"), "quelle": roh.get("quelle"),
             "konto": k, "geraete": [{f: g.get(f) for f in ("device_id", "api_key_hash", "label",
                                                             "geraet_art", "geraet_modell")}
@@ -426,7 +425,7 @@ def einsatz_bauen(m: dict, konto_pub: bytes, kp, geraete: dict) -> tuple[bytes |
     absender = None
     if nummer in geraete and m.get("origin") in GERAETEHERKUNFT:
         # Das Gerät: `z` ist die Sekunde der letzten Änderung am Inhalt — der
-        # Abschluss (E-KA-69), sonst der Beginn.
+        # Abschluss, sonst der Beginn.
         z = sek(m["ended_at"]) if m.get("ended_at") else start
         schluss = bool(m.get("final"))
         innen = json.loads(gh.einsatz_innen2(z, start, schluss, phasen, rea))
@@ -435,7 +434,7 @@ def einsatz_bauen(m: dict, konto_pub: bytes, kp, geraete: dict) -> tuple[bytes |
         if not m.get("edited"):
             klar = gh.einsatz_innen2(z, start, schluss, phasen, rea)
             return huelle2(klar, konto_pub, geraete[nummer], "einsatz", ref), stand, absender
-    # Das Konto: der nächste Zähler; `schluss` trägt es weiter (E-KA-76).
+    # Das Konto: der nächste Zähler; `schluss` trägt es weiter.
     z = int(stand.get("o", 0)) + 1
     schluss = bool(stand.get("f"))
     klar = gh.einsatz_innen2(z, start, schluss, phasen, rea)
@@ -447,7 +446,7 @@ def einsatz_bauen(m: dict, konto_pub: bytes, kp, geraete: dict) -> tuple[bytes |
 
 def bauen(fx3: dict, runden: int) -> tuple[dict, dict]:
     """Format 3 → Format 4, dazu die Zahlen des Laufs."""
-    if fx3.get("format") != "einsatzdoku-demo-fixture" or int(fx3.get("version") or 0) != 3:
+    if fx3.get("format") != "nadoku-demo-fixture" or int(fx3.get("version") or 0) != 3:
         raise Abbruch(f"Die Eingabe ist kein Fixture-Format 3 (version {fx3.get('version')!r}).")
     ck, kp = inhaltsschluessel(), kontopaar()
     konto_pub = gh.sec1(kp.public_key())
@@ -547,7 +546,7 @@ def bauen(fx3: dict, runden: int) -> tuple[dict, dict]:
         spuren[platz]["sichtbar"] = sum(1 for t in ts if not any(von <= t <= bis for von, bis in x))
 
     # Die Blätter: alle 16, alle geschlossen (`zu`) — so liegt ein Konto
-    # nach dem Anhebelauf, den es seit KA-07 nicht mehr gibt.
+    # nach dem Anhebelauf.
     je_blatt: dict[int, dict] = {nr: {} for nr in range(inh.BLAETTER)}
     for ref, e in eintraege.items():
         if "x" in e:
@@ -562,7 +561,7 @@ def bauen(fx3: dict, runden: int) -> tuple[dict, dict]:
                       "text": edk2(ck, "geraete", "", inh._json({"fassung": 1, "geraete": buch}), 1)})
 
     fx4 = {
-        "format": "einsatzdoku-demo-fixture", "version": 4,
+        "format": "nadoku-demo-fixture", "version": 4,
         "erzeugt_am": fx3["erzeugt_am"], "web_version": fx3.get("web_version"),
         "quelle": fx3.get("quelle"),
         "konto": konto_bauen(fx3["konto"], ck, kp, runden),
@@ -625,10 +624,9 @@ def gegenlesen(fx3: dict, fx4: dict) -> list[str]:
             return
         # Was die Vermerke des Standbuchs ausblenden, blendet die Anwendung
         # auch über die Sperren des Klartexts aus — verglichen wird der Rest.
-        # AUSGEBLENDET WIRD AUF BEIDEN SEITEN: `spur_lesen()` blendet seit 06e
-        # nicht mehr selbst aus (F-KA-130), das tut der Aufrufer. Bis KA-07
-        # filterte diese Gegenlesung nur die Eingabe, und ein geschnittenes,
-        # nie verdichtetes Segment wich ab (gefunden mit Nr. 567).
+        # AUSGEBLENDET WIRD AUF BEIDEN SEITEN: `spur_lesen()` blendet nicht
+        # selbst aus, das tut der Aufrufer. Nur die Eingabe zu filtern genügt
+        # nicht: Ein geschnittenes, nie verdichtetes Segment wiche ab.
         gesperrt = lambda t: any(von <= t <= bis for von, bis in e.get("x", []))  # noqa: E731
         soll = [p for p in sorted(alt["track"], key=lambda p: p[0]) if not gesperrt(p[4])]
         ist = [(runde(p[1] * 1e7), runde(p[2] * 1e7), p[3], p[4]) for p in pkt if not gesperrt(p[4])]
@@ -767,7 +765,7 @@ def main() -> int:
         ziel = pathlib.Path(args[1]) if len(args) > 1 else ZIEL
         roh = eingabe.read_bytes()
         fx3 = json.loads(gzip.decompress(roh) if roh[:2] == b"\x1f\x8b" else roh)
-        if fx3.get("format") == "einsatzdoku-demo-rohbestand":
+        if fx3.get("format") == "nadoku-demo-rohbestand":
             fx3 = roh_oeffnen(fx3)
         runden = runden if runden is not None else runden_ziel()
         if probe:

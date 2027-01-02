@@ -59,15 +59,15 @@ sealed interface Kopplungsschritt {
         Kopplungsschritt
 
     /**
-     * DER VERGLEICHSWERT (seit KA-06c, Vertrag 1a.7, M-KA-02 B und C). Das
-     * Gerät hat einen Schlüssel mitgebracht, der Browser hat verbunden, die
-     * App hat ihre Zufallszahl offengelegt und zeigt jetzt dieselbe Zahl wie
-     * der Browser. Er ERSETZT [Frage]: Wer die Zahl vergleicht, hat das Konto
-     * gesehen — die Adresse steht weiter darunter.
+     * DER VERGLEICHSWERT (Vertrag 1a.7). Das Gerät hat einen Schlüssel
+     * mitgebracht, der Browser hat verbunden, die App hat ihre
+     * Zufallszahl offengelegt und zeigt jetzt dieselbe Zahl wie der
+     * Browser. Er ERSETZT [Frage]: Wer die Zahl vergleicht, hat das
+     * Konto gesehen — die Adresse steht weiter darunter.
      *
-     * @param wartetBrowser das Ja ist gegeben, der Browser hat „Wert stimmt"
-     *   noch nicht gesagt (`202 wartet: browser`). Die Zahl bleibt stehen,
-     *   die Knöpfe gehen, und die App fragt im Takt weiter (M-KA-02 C).
+     * @param wartetBrowser das Ja ist gegeben, der Browser hat „Wert
+     *   stimmt" noch nicht gesagt (`202 wartet: browser`). Die Zahl bleibt
+     *   stehen, die Knöpfe gehen, und die App fragt im Takt weiter.
      */
     data class Vergleich(
         val code: String,
@@ -299,8 +299,8 @@ private fun Codeanzeige(code: String) {
  * Der Vergleichswert, groß wie der Code und ebenso in zwei Dreiergruppen.
  *
  * GLEICHE GRÖSSE WIE DER CODE, weil er dieselbe Aufgabe hat: Er wird mit
- * einem anderen Bildschirm verglichen, Ziffer für Ziffer (M-KA-02 B). Der
- * Browser gruppiert genauso — wer „482 913" neben „482913" stehen sieht,
+ * einem anderen Bildschirm verglichen, Ziffer für Ziffer. Der Browser
+ * gruppiert genauso — wer „482 913" neben „482913" stehen sieht,
  * vergleicht Form statt Zahl.
  */
 @Composable

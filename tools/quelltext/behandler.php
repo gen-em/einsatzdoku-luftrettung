@@ -4,10 +4,10 @@ declare(strict_types=1);
 /**
  * Die Behandler des Fehlerprotokolls — stehen sie da, und nur dort?
  *
- * Anlass: Backlog Nr. 248, E-P5c-58. Seit Web 20.40.0 richtet `db.php` drei
- * Behandler ein (`systemmeldung_lib.php`): fuer Ausnahmen, fuer Warnungen und
- * fuer den Abbruch am Ende der Anfrage. Ohne sie steht nichts im Reiter
- * System, und die NutzerIn sieht eine weisse Seite statt einer Kennung.
+ * Anlass: Backlog Nr. 248, E-P5c-58. `db.php` richtet drei Behandler ein
+ * (`systemmeldung_lib.php`): fuer Ausnahmen, fuer Warnungen und fuer den
+ * Abbruch am Ende der Anfrage. Ohne sie steht nichts im Reiter System, und
+ * die NutzerIn sieht eine weisse Seite statt einer Kennung.
  *
  * WARUM NICHT DAS REGISTER. `tools/zaehlung/` kennt Decken: Eine Zeile ueber
  * der Decke ist rot, eine darunter gruen. Ein ENTFERNTER Behandler waere dort

@@ -90,8 +90,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     foreach ($st->fetchAll() as $m) {
         $liste[] = [
             'id'       => (int)$m['id'],
-            /* Die Kennung dazu: Ein gebundener Block (`edk2:`, KA-06) geht
-             * nur an seiner Stelle auf. */
+            /* Die Kennung dazu: Ein gebundener Block (`edk2:`) geht nur an
+             * seiner Stelle auf. */
             'client_ref' => (string)$m['client_ref'],
             'notes'    => (string)$m['notes'],
             'pat_blob' => $m['pat_blob'] !== null ? (string)$m['pat_blob'] : null,
@@ -134,8 +134,8 @@ foreach ($b['missions'] as $m) {
     ];
 }
 
-/* DIE BLÄTTER DES STANDBUCHS (KA-06b-3): nur mit der Weiche im Browser an,
- * in derselben Transaktion. Ein Einsatz, den die Wache unten überspringt,
+/* DIE BLÄTTER DES STANDBUCHS: nur mit der Weiche im Browser an, in
+ * derselben Transaktion. Ein Einsatz, den die Wache unten überspringt,
  * darf seinen Zähler nicht heben — `sb_blaetter_schreiben()` prüft, dass
  * jeder Block steht, und antwortet sonst 409 `uebersprungen`. */
 require_once __DIR__ . '/../standbuch_lib.php';

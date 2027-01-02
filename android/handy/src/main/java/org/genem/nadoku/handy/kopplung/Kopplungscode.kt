@@ -31,12 +31,12 @@ object Kopplungscode {
      * Großschreiben und Trennzeichen entfernen.
      *
      * Sie wird noch gebraucht, obwohl niemand mehr tippt: Was aus `start`
-     * kommt, geht durch dieselbe Reinigung wie früher eine Eingabe — der
-     * Vertrag stellt es dem Server frei, den Code zu gruppieren, und die
-     * Weboberfläche nimmt ihn ihrerseits „mit und ohne Leerzeichen, mit und
-     * ohne Bindestrich" an (Vertrag 1a.1). Eine App, die eine Schreibweise
-     * voraussetzt, die der Vertrag nicht zusichert, ist an dieser Stelle
-     * strenger als der Vertrag.
+     * kommt, geht durch dieselbe Reinigung wie eine Eingabe — der Vertrag
+     * stellt es dem Server frei, den Code zu gruppieren, und die
+     * Weboberfläche nimmt ihn ihrerseits „mit und ohne Leerzeichen, mit
+     * und ohne Bindestrich" an (Vertrag 1a.1). Eine App, die eine
+     * Schreibweise voraussetzt, die der Vertrag nicht zusichert, ist an
+     * dieser Stelle strenger als der Vertrag.
      */
     fun normalisiere(eingabe: String?): String =
         (eingabe ?: "").uppercase().filter { it.isLetterOrDigit() }

@@ -44,18 +44,15 @@ import kotlin.math.floor
  * erkennt daran das Gerät, das er bei der Kopplung über den Vergleichswert
  * bestätigt hat.
  *
- * FASSUNG 1 IST GESTRICHEN (seit Android 0.27.1, KA-27, E-KA-106). Sie
- * verschloss gegen den Kontoschlüssel allein und belegte nicht, wer
- * verschlossen hatte. Gesendet hat sie seit Android 0.27.0 niemand mehr
- * (KA-21), weil der Server sie seit Web 26.0.0 abweist (E-KA-60); bis
- * 0.27.0 standen `verschliessen`, `spurstueck` und `einsatz` trotzdem hier,
- * als Referenz zu den Vektoren des Altformats, und fielen mit KA-07. Wer
- * sie sucht, findet sie in der Git-Historie.
+ * FASSUNG 1 IST GESTRICHEN. Sie verschloss gegen den Kontoschlüssel
+ * allein und belegte nicht, wer verschlossen hatte. Gesendet wird
+ * sie nicht, weil der Server sie abweist; bis 0.27.0 standen
+ * `verschliessen`, `spurstueck` und `einsatz` trotzdem hier, als
+ * Referenz zu den Vektoren des Altformats.
  *
- * DAS STATISCHE GEHEIMNIS RECHNET DIESE DATEI NICHT SELBST (seit KA-06f,
- * E-KA-71): Sie bestellt es beim [Absender], hinter dem auf dem Gerät der
- * Android Keystore steht. Einen privaten Geräteschlüssel bekommt sie nie zu
- * sehen.
+ * DAS STATISCHE GEHEIMNIS RECHNET DIESE DATEI NICHT SELBST: Sie bestellt
+ * es beim [Absender], hinter dem auf dem Gerät der Android Keystore
+ * steht. Einen privaten Geräteschlüssel bekommt sie nie zu sehen.
  *
  * NUR BORDMITTEL: ECDH über `KeyAgreement`, AES-256-CBC über
  * `Cipher`, HMAC-SHA256 über `Mac`, HKDF daraus von Hand (RFC 5869, zwei
@@ -145,9 +142,9 @@ object Geraetehuelle {
 
     /**
      * Nur für Prüffälle: der private Schlüssel zu `d` (32 Byte big-endian).
-     * Die App hat seit KA-06f kein `d` mehr in der Hand — der Geräteschlüssel
-     * liegt im Keystore —; die Prüffälle öffnen damit Hüllen mit dem
-     * Kontoschlüssel der Vektoren.
+     * Die App hat kein `d` in der Hand — der Geräteschlüssel liegt im
+     * Keystore —; die Prüffälle öffnen damit Hüllen mit dem Kontoschlüssel
+     * der Vektoren.
      */
     fun privat(d: ByteArray): PrivateKey {
         require(d.size == 32) { "kein privater P-256-Schlüssel" }
@@ -275,9 +272,9 @@ object Geraetehuelle {
     /**
      * Der Kopf eines Spurstücks: `ts_von` als ABSOLUTE Zeit (`uint64`
      * big-endian), Merker, Zahl der Herkunftseinträge (Gerät: immer 0),
-     * Reserve. In Fassung 1 stand die absolute Zeit nur im Klartext neben der
-     * Hülle und ließ sich dort verschieben; seit Fassung 2 steht sie auch innen, und
-     * der Browser hält beide gegeneinander (`zeit`).
+     * Reserve. Stünde die absolute Zeit nur im Klartext neben der Hülle,
+     * ließe sie sich dort verschieben; deshalb steht sie auch innen, und der
+     * Browser hält beide gegeneinander (`zeit`).
      */
     private fun spurKopf2(tsVon: Long, schluss: Boolean): ByteArray {
         require(tsVon >= 0) { "ts_von vor 1970" }
@@ -321,11 +318,11 @@ object Geraetehuelle {
     }
 
     /**
-     * Das LEERE SCHLUSSSTÜCK (JSON-Vertrag 3.4, Konzept KA „KA-06d Entwurf"
-     * Punkt 8): Ist beim Abschluss kein Punkt mehr offen, gäbe es kein
-     * Stück, das SCHLUSS tragen könnte — und der Browser meldete eine
-     * vollständige Aufzeichnung als `ohne-schluss`. Dann geht dieses Stück:
-     * nur der Kopf, `punkte` 0, Platz `<seq>:0`.
+     * Das LEERE SCHLUSSSTÜCK (JSON-Vertrag 3.4): Ist beim Abschluss kein
+     * Punkt mehr offen, gäbe es kein Stück, das SCHLUSS tragen könnte — und
+     * der Browser meldete eine vollständige Aufzeichnung als
+     * `ohne-schluss`. Dann geht dieses Stück: nur der Kopf, `punkte` 0,
+     * Platz `<seq>:0`.
      *
      * @param seq die Nummer, die der nächste Punkt bekommen hätte — sie
      *   schließt an das letzte Stück an
@@ -354,7 +351,7 @@ object Geraetehuelle {
      * Beträgen unter 0,001 weicht die Schreibweise ab (`1.0E-5` statt
      * `1e-05`), der Wert nicht, und gültiges JSON ist beides.
      *
-     * @param z der Zähler des Pakets (`paket.zaehler`, E-KA-69) — derselbe, solange der Inhalt derselbe ist
+     * @param z der Zähler des Pakets (`paket.zaehler`) — derselbe, solange der Inhalt derselbe ist
      * @param schluss die Hülle des abgeschlossenen Einsatzes (`final`)
      */
     fun einsatzInnen2(begonnenAt: String, phasen: List<Phaseneintrag>, z: Long, schluss: Boolean): String {

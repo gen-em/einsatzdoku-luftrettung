@@ -135,11 +135,10 @@
 
     standard.addTo(map);
 
-    /* NAMEN OHNE ANBIETER (Konzept OF, OF-07, E-OF-13, -29): Die Wahl sagt,
-     * was man sieht; wer die Kacheln liefert, steht je Ebene in der
-     * Zuschreibung unten rechts — dort verlangt es die Lizenz, und dort
-     * bleibt es (oben, `attribution`). Bis Web 24.7 stand der Anbieter in
-     * Klammern hinter jedem Namen. */
+    /* NAMEN OHNE ANBIETER: Die Wahl sagt, was man sieht; wer die Kacheln
+     * liefert, steht je Ebene in der Zuschreibung unten rechts — dort
+     * verlangt es die Lizenz, und dort bleibt es (oben, `attribution`).
+     * Der Anbieter steht nicht hinter jedem Namen. */
     const ebenen = L.control.layers({
       'Standard': standard,
       'Wanderkarte': hiking,
@@ -153,11 +152,10 @@
     const kasten = ebenen.getContainer();
     const umschalter = kasten.querySelector('.leaflet-control-layers-toggle');
     if (umschalter && typeof window.edSymbol === 'function') {
-      /* DER NAME STEHT AM VERWEIS, NICHT IM ZEICHEN. Bis OF-09 trug das
-       * Zeichen den Titel „Kartenart" und der Verweis keinen: Chromium und
-       * Firefox lasen den Titel des SVG als Namen, WebKit nicht (axe
-       * `link-name`, gefunden im Prüfstand). Jetzt ist das Zeichen Schmuck,
-       * und `aria-label` gilt in jeder Engine. */
+      /* DER NAME STEHT AM VERWEIS, NICHT IM ZEICHEN. Chromium und Firefox
+       * lasen den Titel des SVG als Namen, WebKit nicht (axe `link-name`,
+       * gefunden im Prüfstand). Deshalb ist das Zeichen Schmuck, und
+       * `aria-label` gilt in jeder Engine. */
       umschalter.innerHTML = window.edSymbol('karte', '');
       umschalter.removeAttribute('title');
       umschalter.setAttribute('aria-label', 'Kartenart');

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schranken der Auslieferung — Bibliotheken, Regex-Anker, .htaccess (KA-05).
+"""Schranken der Auslieferung — Bibliotheken, Regex-Anker, .htaccess.
 
     python3 tools/quelltext/schranken.py
     python3 tools/quelltext/schranken.py --selbstprobe
@@ -9,11 +9,10 @@ Anlass: Nr. 562.
 Rückgabewert 0 = keine Befunde · 1 = Befunde · 2 = gemessen wurde nichts
 (kein `server/` oder keine `.htaccess`).
 
-WOFÜR (KA-05, F-KA-23, -34, -38). Bis Web 24.12.1 ließen sich Bibliotheken
-und Teil-Vorlagen direkt aufrufen (`blatt_dialog.php` schrieb je Abruf eine
-Systemmeldung), `migrations/*.sql` lagen offen, und `$` ohne `D` ließ einen
-angehängten Zeilenumbruch an jeder Kennungsprüfung vorbei. Dieser Riegel hält,
-dass keins davon zurückkommt.
+WOFÜR. Bibliotheken und Teil-Vorlagen lassen sich nicht direkt
+aufrufen, `migrations/*.sql` liegen nicht offen, und `$` steht nie ohne
+`D`, sonst käme ein angehängter Zeilenumbruch an jeder Kennungsprüfung
+vorbei. Dieser Riegel hält, dass keins davon zurückkommt.
 
 WAS ER MISST:
 
@@ -59,7 +58,7 @@ def messen(wurzel):
         with open(pfad, encoding='utf-8', errors='replace') as f:
             kopf = ''.join(f.readline() for _ in range(5))
         if not WAECHTER_RE.search(kopf):
-            befunde.append((rel, 'waechter', 'kein Wächter in den ersten fünf Zeilen (F-KA-23)'))
+            befunde.append((rel, 'waechter', 'kein Wächter in den ersten fünf Zeilen'))
     for pfad in glob.glob(os.path.join(srv, '**', '*.php'), recursive=True):
         rel = os.path.relpath(pfad, wurzel).replace(os.sep, '/')
         if '/vendor/' in rel:
@@ -70,13 +69,13 @@ def messen(wurzel):
                 for m in ANKER_RE.finditer(zeile):
                     if 'D' in m.group(3) or 'm' in m.group(3):
                         continue
-                    befunde.append((f'{rel}:{i}', 'anker', '`$` ohne `D` — `\\z` (F-KA-34)'))
+                    befunde.append((f'{rel}:{i}', 'anker', '`$` ohne `D` — `\\z`'))
     with open(ht, encoding='utf-8') as f:
         text = f.read()
     if not HT_TEILE_RE.search(text):
-        befunde.append(('server/.htaccess', 'htaccess', 'sperrt _lib/_teile/_dialog.php nicht (F-KA-23)'))
+        befunde.append(('server/.htaccess', 'htaccess', 'sperrt _lib/_teile/_dialog.php nicht'))
     if not HT_MIGR_RE.search(text):
-        befunde.append(('server/.htaccess', 'htaccess', 'sperrt migrations/ nicht (F-KA-38)'))
+        befunde.append(('server/.htaccess', 'htaccess', 'sperrt migrations/ nicht'))
     return n, befunde
 
 

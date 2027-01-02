@@ -19,6 +19,7 @@
  *   MESSSTAND_FREMDE_INSTALLATION=ja   Riegel für andere Adressen lösen
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
 
 const MODUL = process.env.PLAYWRIGHT_MODUL
   || '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -29,7 +30,7 @@ const ordner  = process.argv[3] || '/tmp/messstand/bestand';
 const ausgabe = process.argv[4] || `${ordner}/einspielprotokoll.json`;
 const konto   = process.env.MESSSTAND_KONTO || 'messstand@example.invalid';
 const kontoPw = process.env.MESSSTAND_PASSWORT || 'messstandpruefung2026';
-const bpw     = process.env.MESSSTAND_BACKUP_PASSWORT || 'nadokudemo0815';
+const bpw     = process.env.MESSSTAND_BACKUP_PASSWORT || DEMO_PASSWORT;
 
 /* ---- RIEGEL ------------------------------------------------------------
  *
@@ -122,10 +123,9 @@ async function anmelden(mail, pw) {
   return true;
 }
 
-/* AUF RÜCKFRAGE ODER ERGEBNIS WARTEN, WAS ZUERST KOMMT. Frueher
- * wartete die Schleife bis zu 8 s auf eine Rückfrage, die nicht kam,
- * und die Uhr lief dabei: Alle 17 Dateien standen auf 8,1 s, gleich, wie
- * lange das Einspielen wirklich brauchte. */
+/* AUF RÜCKFRAGE ODER ERGEBNIS WARTEN, WAS ZUERST KOMMT. Wartete die
+ * Schleife bis zu 8 s auf eine Rückfrage, die nicht kommt, liefe die
+ * Uhr dabei mit. */
 async function rueckfragen(hoechstens = 4) {
   for (let i = 0; i < hoechstens; i++) {
     const ja = seite.locator('dialog[open] button[data-act="yes"]');
@@ -182,12 +182,12 @@ for (const eintrag of verzeichnis.dateien) {
     await rueckfragen();
     /* AUF DIE MELDUNG WARTEN, NICHT AUF EINEN WORTLAUT.
      *
-     * Hier stand eine Wortliste. Sie ist zweimal falsch gewesen: einmal, weil
-     * der Abbruchtext keines der Woerter enthielt (kreislauf_edbak.mjs), und
-     * einmal, weil `eingespielt` in einem ZWISCHENstand vorkommen kann und
-     * die Schleife dann zu frueh bricht. Die Anwendung unterscheidet selbst:
-     * Ein Zwischenstand ist reiner Text, ein Ergebnis ist
-     * `<div class="meldung meldung-ok|warn|fehler">`.
+     * Sie ist zweimal falsch gewesen: einmal, weil der Abbruchtext keines
+     * der Woerter enthielt (kreislauf_edbak.mjs), und einmal, weil
+     * `eingespielt` in einem ZWISCHENstand vorkommen kann und die Schleife
+     * dann zu frueh bricht. Die Anwendung unterscheidet selbst: Ein
+     * Zwischenstand ist reiner Text, ein Ergebnis ist `<div class="meldung
+     * meldung-ok|warn|fehler">`.
      *
      * Bis zu 30 Minuten je Datei — bei grossen Bestaenden dauert es. */
     let ton = '';
@@ -217,8 +217,8 @@ for (const eintrag of verzeichnis.dateien) {
    *
    * Eine Zahl, die nicht das misst, was sie behauptet, ist schlimmer als
    * keine: Sie marschiert durch jede weitere Auswertung durch (CLAUDE.md 6).
-   * Jetzt wird die Rückmeldung GELESEN, und die Abweichung zur Erwartung steht
-   * daneben. */
+   * Deshalb wird die Rückmeldung GELESEN, und die Abweichung zur Erwartung
+   * steht daneben. */
   const zahl = (muster) => {
     const m = zustand.match(muster);
     return m ? Number(m[1]) : null;

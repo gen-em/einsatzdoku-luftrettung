@@ -117,7 +117,7 @@ foreach ($waehlbar as $k) {
 
 ui_seite_start(['titel' => 'Diensttag aufnehmen']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $zielId]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#zwei-diensttage-zusammenfuehren', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $zielId]); ?>
 
   <?php /* Der Zieltag steht im Rueckweg und im Kartentitel, nicht mehr in der
            Ueberschrift: „Anderen Diensttag in den 21.02.2026 07:30 aufnehmen"
@@ -135,9 +135,9 @@ ui_seite_start(['titel' => 'Diensttag aufnehmen']);
 <?php if ($vorschau === null): ?>
 
   <?php /* ---- Schritt 1: Welcher Tag wird aufgenommen? ------------------- */ ?>
-  <?php /* EIN SATZ (Design.md 6, OF-07; bis Web 24 drei). Der Hinweis auf
-           das Datum bleibt: Ohne ihn fehlt der gesuchte Tag in der Liste,
-           und niemand weiss, warum. */ ?>
+  <?php /* EIN SATZ (Design.md 6). Der Hinweis auf das Datum bleibt: Ohne
+           ihn fehlt der gesuchte Tag in der Liste, und niemand weiss,
+           warum. */ ?>
   <p class="seiten-erklaerung">Hier wird wieder ein Dienst, was ein
      <strong>versehentlich mehrfacher Start</strong> der App geteilt hat; zur
      Wahl stehen die Diensttage der letzten <?= (int)DT_NACHBARSCHAFT_TAGE ?>
@@ -190,7 +190,7 @@ ui_seite_start(['titel' => 'Diensttag aufnehmen']);
                 'text'  => dt_lesbar($k, true),
                 'klein' => $wer($k) . ' — dieser Diensttag ist ' . $kSym['text']
                          . ', der geöffnete ist ' . $zielSym['text'] . '.',
-                'plaketten' => ui_plakette($kSym['text'], ['ton' => 'rot']),
+                'plaketten' => ui_plakette($kSym['text'], ['ton' => 'rot', 'schlicht' => true]),
             ]);
       endforeach; ?>
     <?php ui_karte_ende(true); ?>
@@ -222,19 +222,19 @@ ui_seite_start(['titel' => 'Diensttag aufnehmen']);
       ui_zeile([
           'text'  => 'Einsätze',
           'klein' => $mit((int)$vorschau['einsaetze_papierkorb']),
-          'plaketten' => ui_plakette((string)(int)$vorschau['einsaetze'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$vorschau['einsaetze'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
       ui_zeile([
           'text'  => 'Ruhesegmente',
           'klein' => $mit((int)$vorschau['segmente_papierkorb']),
-          'plaketten' => ui_plakette((string)(int)$vorschau['segmente'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$vorschau['segmente'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
       ui_zeile([
           'text'  => 'Uhr-Kennungen',
           'klein' => $vorschau['kennungen']
               ? 'Spätere Uploads dieses Dienstes landen dadurch von selbst im '
               . 'aufnehmenden Diensttag.' : '',
-          'plaketten' => ui_plakette((string)(int)$vorschau['kennungen'], ['ton' => 'orange']),
+          'plaketten' => ui_plakette((string)(int)$vorschau['kennungen'], ['ton' => 'orange', 'schlicht' => true]),
       ]);
     ?>
   <?php ui_karte_ende(); ?>

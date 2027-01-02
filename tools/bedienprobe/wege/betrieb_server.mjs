@@ -186,10 +186,10 @@ export const wege = [
     soll: 'Karte „Anmeldung" speichern: POST → umgeleitet auf #k-anmeldung, Meldung '
         + 'einmal, Neuladen GET, kein zweiter Protokolleintrag',
     async fahren(k) {
-      /* DIE LETZTE BETRIEBSSEITE MIT UMLEITUNG: bis Web
-       * 21.7.0 gab sie ihr Ergebnis selbst aus. Gespeichert wird ein Wert,
-       * der sicher anders ist als der jetzige — sonst hieße die Meldung
-       * „Es gab nichts zu ändern", und ins Protokoll käme nichts. */
+      /* DIE LETZTE BETRIEBSSEITE MIT UMLEITUNG. Gespeichert wird ein
+       * Wert, der sicher anders ist als der jetzige — sonst hieße die
+       * Meldung „Es gab nichts zu ändern", und ins Protokoll käme
+       * nichts. */
       const vorher = php('echo (string)app_state_lesen("zf_geraet_tage_verwaltung");');
       const neu = vorher === '14' ? '30' : '14';
       try {

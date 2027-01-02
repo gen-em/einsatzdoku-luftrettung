@@ -128,7 +128,7 @@
     return n + ' — ' + d + ' ' + EdFormat.uhrzeit(vonTs, tz);
   }
 
-  /** `einsatz_000012_2026-10-16_0615_original.gpx` — Zeit in UTC, wie bisher. */
+  /** `einsatz_000012_2026-10-16_0615_original.gpx` — Zeit in UTC. */
   function dateiname(art, id, vonTs, stufe) {
     let zeit = '';
     if (vonTs != null) {

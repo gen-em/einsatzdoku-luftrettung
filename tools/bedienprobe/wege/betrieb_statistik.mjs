@@ -37,9 +37,9 @@ export const wege = [
 
       /* Von füllen und nach Bis wechseln: kein Abschicken. */
       const vorher = s.url();
-      /* Getippt wie von Hand: TT.MM.JJJJ (seit Web 24.4, Konzept OF, E-OF-54);
-       * die Adresse traegt nach dem Abschicken die deutsche Form, der Reiter
-       * danach wieder ISO (statistik_lib.php baut ihn). */
+      /* Getippt wie von Hand: TT.MM.JJJJ; die Adresse traegt nach dem
+       * Abschicken die deutsche Form, der Reiter danach wieder ISO
+       * (statistik_lib.php baut ihn). */
       await s.locator('#f-zeitraum-von').fill(VON_DE);
       await s.locator('#f-zeitraum-bis').focus();
       await s.waitForTimeout(400);
@@ -54,9 +54,9 @@ export const wege = [
       const eigen = await s.evaluate(() => ({
         url: location.search,
         titel: [...document.querySelectorAll('.karte-titel')].map((t) => t.textContent.trim()),
-        /* SICHTBARE Spalten: Die erste Kopfzelle traegt seit Web 23.11.2 ein
-         * Wort nur fuer den Screenreader („Kennzahl", F-MA-22) — es steht
-         * nicht ueber der Spalte und gehoert nicht in den Vergleich. */
+        /* SICHTBARE Spalten: Die erste Kopfzelle traegt ein Wort nur fuer
+         * den Screenreader („Kennzahl") — es steht nicht ueber der Spalte
+         * und gehoert nicht in den Vergleich. */
         spalten: [...document.querySelectorAll('#k-einsaetze-zeit thead th')]
           .map((t) => { const k = t.cloneNode(true);
                         k.querySelectorAll('.nur-vorlesen').forEach((n) => n.remove());

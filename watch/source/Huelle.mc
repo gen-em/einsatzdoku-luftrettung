@@ -30,12 +30,8 @@
 // ein stiller Datenverlust, und "Verschluesseln geht nicht" auf der
 // Sync-Seite ist eine Auskunft.
 //
-// FASSUNG 1 IST FORT (seit Uhr 6.0.1, KA-28). Seit Uhr 6.0.0 (KA-22) sendete
-// die Uhr sie nicht mehr; ihre Funktionen (`verschliessen()`,
-// `spurstueck()`, `einsatz()`) rief nur noch die Krypto-Probe, und der
-// Selbsttest mass die Byteordnung an einem Fall der Fassung 1
-// (HuelleVektor.mc). Beides ist entfernt; der Selbsttest rechnet den Fall
-// der Fassung 2 nach.
+// FASSUNG 1 IST FORT. Fassung 1 sendet die Uhr nicht. Beides ist
+// entfernt; der Selbsttest rechnet den Fall der Fassung 2 nach.
 //
 // DIE ANZEIGE AUF DER UHR liest den Klartextpuffer: Die
 // Uhr zeigt, was sie selbst aufgezeichnet hat; verschlossen wird erst auf
@@ -85,11 +81,10 @@ module Huelle {
             roh = _ausBase64(b64 as Lang.String);
             if (roh.size() != 65 || roh[0] != 0x04) { roh = null; }
             else {
-                /* Nimmt die Bibliothek ihn an? Ob createPublicKey dabei
-                 * prueft, dass der Punkt auf der Kurve liegt, ist auf
-                 * keinem Geraet gemessen (F-S11-85, F-KA-43) -- diese
-                 * Zeile belegt nur Laenge, Praefix und dass nichts wirft.
-                 * Bis Uhr 4.3.3 stand hier, sie pruefe die Kurve. */
+                /* Nimmt die Bibliothek ihn an? Ob createPublicKey
+                 * dabei prueft, dass der Punkt auf der Kurve liegt,
+                 * ist auf keinem Geraet gemessen -- diese Zeile belegt
+                 * nur Laenge, Praefix und dass nichts wirft. */
                 Cryptography.createPublicKey(
                     Cryptography.KEY_PAIR_ELLIPTIC_CURVE_SECP256R1 as Cryptography.HashAlgorithm,
                     sec1ZuGeraet(roh));
@@ -126,9 +121,8 @@ module Huelle {
     // ---- Der Selbsttest -------------------------------------------------
 
     /* Kennt diese Uhr ihre Byteordnung? Beim ersten Aufruf je App-Fassung
-     * und Firmware wird gemessen (eine Schluesselvereinbarung, bis Uhr 6.0.0
-     * zwei an einem Fall der Fassung 1, auf der Fenix 6 Pro zusammen rund
-     * 0,2 s), danach steht das Ergebnis im Storage. Die ganze Kette misst
+     * und Firmware wird gemessen (eine Schluesselvereinbarung), danach
+     * steht das Ergebnis im Storage. Die ganze Kette misst
      * Huelle2.bereit(), das hierauf aufbaut.
      *
      * NUR EIN GUELTIGES ERGEBNIS BLEIBT. Landete auch "kaputt" im Storage,

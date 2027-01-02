@@ -1,15 +1,13 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DIE GERÄTEHÜLLE IN DEN PROBEN — Bausteine und die Gegenlage der Fassung 1
  * ===========================================================================
  *
  * Das Format steht im Kopf von `tools/proben/huelle/referenz.py`, und nur
- * dort. Bis Web 26.x lag diese Datei als `server/geraetehuelle_lib.php` auf
- * dem Server und verschloss Fassung 1 für den Demo-Reset; seit KA-24 liegt
- * sie hier, und seit KA-26 trägt sie nur noch, was die Proben brauchen:
+ * dort. Diese Datei trägt nur, was die Proben brauchen:
  *
  *   Bausteine     Bindung, Schlüssel laden und bauen, die Innenform der
  *                 Punkte — `geraet.php` verschließt damit Fassung 2 wie ein
@@ -135,12 +133,10 @@ function gh_spur_innen(array $punkte, int $tsVon): string
 }
 
 /**
- * Punkte zu Stücken gruppieren — die Regel von
- * `EdOrtsdaten.stueckeBauen()`: Ein Stück endet an jeder Lücke der
- * Punktnummern und nach höchstens 2000 Punkten (`LIMIT_TRACKPUNKTE_ANFRAGE`),
- * Punkt i eines Stücks ist `seq_from + i`. Verschlossen wird in `geraet.php`
- * (`gh2_probe_stuecke_bauen()`); bis KA-26 verschloss diese Funktion selbst,
- * in Fassung 1 (`gh_stuecke_bauen()`).
+ * Punkte zu Stücken gruppieren — die Regel von `EdOrtsdaten.stueckeBauen()`:
+ * Ein Stück endet an jeder Lücke der Punktnummern und nach höchstens 2000
+ * Punkten (`LIMIT_TRACKPUNKTE_ANFRAGE`), Punkt i eines Stücks ist `seq_from
+ * + i`.
  *
  * @param list<array{0:int,1:float,2:float,3:?float,4:int}> $punkte
  *        [seq, lat, lon, ele, ts], nach `seq` sortiert, ohne Dubletten

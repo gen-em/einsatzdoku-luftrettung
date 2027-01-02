@@ -213,7 +213,7 @@ try {
         if ($vor && !empty($vor['pat_blob'])) {
             $startPrevBlob = (string)$vor['pat_blob'];
             /* Die Kennung des Vorgaengers dazu: Ein gebundener Block
-             * (`edk2:`, KA-06) geht nur an seiner Stelle auf. */
+             * (`edk2:`) geht nur an seiner Stelle auf. */
             $startPrevRef = (string)$vor['client_ref'];
         }
     }

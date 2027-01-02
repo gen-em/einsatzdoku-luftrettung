@@ -66,7 +66,7 @@ function status_zeile(array $z): void
  * 12.09.2026: Sie fuehrt nicht weg, sondern prueft an Ort und Stelle. Fuer
  * SMTP gibt es ausserdem gar keine Seite, auf die man verweisen koennte — es
  * steht nur in der `config.php` und hat keine Oberflaeche. Der Kopf dieser
- * Datei und das Handbuch (12.1) sagen es; eine Zusage, die die Seite nicht
+ * Datei und das Betreiberhandbuch sagen es; eine Zusage, die die Seite nicht
  * mehr beschreibt, waere schlimmer als keine.
  *
  * DER ZWEIG STEHT VOR `status_karten()`. Sonst zeigt die Zeile „Letzter
@@ -170,11 +170,10 @@ $nach   = static function (string $id) use ($karten): array {
 $z = status_zaehlen($karten);
 status_ampel_merken($z);
 
-/* PROBLEME ZUERST (Konzept OF, OF-06, E-OF-20, Bild OF-P23-A). Oben stehen
- * genau die Zeilen, die nicht gruen sind — rot vor orange, je mit ihrem
- * Bereich als Vorsatz —, darunter jeder Bereich als Klappkarte mit Zahl und
- * Plakette. Bis Web 24.6 standen vier offene Karten mit rund siebzig Zeilen
- * da, und die sechs, die etwas brauchten, musste man suchen. */
+/* PROBLEME ZUERST (Konzept OF, Bild OF-P23-A). Oben stehen genau die
+ * Zeilen, die nicht gruen sind — rot vor orange, je mit ihrem Bereich als
+ * Vorsatz —, darunter jeder Bereich als Klappkarte mit Zahl und Plakette.
+ * */
 $aufmerksam = [];
 foreach (['rot', 'orange'] as $ton) {
     foreach ($karten as $k) {
@@ -295,8 +294,8 @@ ui_seite_start(['titel' => 'Status']);
     <?php foreach ($konfig as $zeile) { status_zeile($zeile); } ?>
   <?php ui_karte_ende(true); ?>
 
-  <?php /* KEINE KARTE „BETRIEBSPROTOKOLL" MEHR (E-OF-72): Die Zahlen stehen
-           an den Reitern des Protokolls; dass Schreiben scheitert, meldet die
+  <?php /* KEINE KARTE „BETRIEBSPROTOKOLL" MEHR: Die Zahlen stehen an den
+           Reitern des Protokolls; dass Schreiben scheitert, meldet die
            Zeile „Betriebsprotokoll" im Bereich Server. */ ?>
 
 <?php ui_geruest_ende(); ?>

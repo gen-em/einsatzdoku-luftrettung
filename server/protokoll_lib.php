@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DAS BETRIEBSPROTOKOLL — der Schreibweg.
  *
@@ -47,10 +47,10 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  *      sucht.
  *
  * EINE AUSNAHME, UND SIE IST KEIN WIDERSPRUCH: Nimmt der Fehler die
- * Transaktion des Aufrufers mit (ein Deadlock; InnoDB rollt sie ganz zurueck),
- * wirft `protokoll()`. Die Handlung ist dann ohnehin gescheitert — `commit()`
- * wuerfe am Ende —, nur liefe bis dahin der Rest des Rumpfs ohne Transaktion
- * und bliebe stehen (Backlog Nr. 354, `db_transaktion_verloren()` in
+ * Transaktion des Aufrufers mit (ein Deadlock; InnoDB rollt sie ganz
+ * zurueck), wirft `protokoll()`. Die Handlung ist dann ohnehin gescheitert —
+ * `commit()` wuerfe am Ende —, nur liefe bis dahin der Rest des Rumpfs ohne
+ * Transaktion und bliebe stehen (`db_transaktion_verloren()` in
  * `transaktion_lib.php`). Gescheitert wird hier also nur, was schon
  * gescheitert ist.
  *
@@ -204,7 +204,7 @@ function protokoll(string $reiter, string $art, string $text,
     } catch (Throwable $ex) {
         /* Hat der Fehler die Transaktion des Aufrufers mitgenommen (Deadlock),
          * wirft das weiter — still weiterzulaufen hiesse, den Rest des Rumpfs
-         * ohne Transaktion zu schreiben (Nr. 354). Kopf, dritter Abschnitt. */
+         * ohne Transaktion zu schreiben. Kopf, dritter Abschnitt. */
         db_transaktion_verloren($inTx, $ex);
         protokoll_fehler_vermerken($ex->getMessage());
         return false;
@@ -369,7 +369,7 @@ const PROTOKOLL_ARTEN = [
     'wartung_aus'               => ['Wartung aus', 'gruen'],
     'demo_zurueckgesetzt'       => ['Demo zurückgesetzt', 'neutral'],
     /* Ein Zeitraum aus einer GPS-Spur geloescht (`api/schneiden.php`).
-     * Fehlte bis Nr. 457 und stand als „spur stueck geloescht" da. */
+     * Ohne den Eintrag stuende es als „spur stueck geloescht" da. */
     'spur_stueck_geloescht'     => ['GPS-Daten gelöscht', 'neutral'],
     'migration_ausgefuehrt'     => ['Migration', 'gruen'],
     'archiv_heruntergeladen'    => ['Archiv heruntergeladen', 'orange'],
@@ -400,8 +400,8 @@ const PROTOKOLL_ARTEN = [
     'mail_unzustellbar'         => ['unzustellbar', 'rot'],
     'mail_zu_spaet'             => ['verfallen', 'orange'],
     'mail_ueberholt'            => ['ersetzt', 'neutral'],
-    /* Nicht eingereiht, weil die Adresse unter .invalid, .test, .example
-     * oder .localhost liegt (Nr. 450) — ein Eintrag in `protokoll_ereignisse`. */
+    /* Nicht eingereiht, weil die Adresse unter .invalid, .test, .example oder
+     * .localhost liegt — ein Eintrag in `protokoll_ereignisse`. */
     'mail_reserviert'           => ['nicht eingereiht', 'neutral'],
     /* Jobs — Sicht auf `job_laeufe` */
     'job_lauf'                  => ['Lauf', 'neutral'],

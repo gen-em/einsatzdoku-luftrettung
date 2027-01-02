@@ -150,9 +150,7 @@
   }
 
   // ---------------------------------------------------------------------
-  // Grad/Minuten/Sekunden (DMS) — Erweiterung ggue. der urspruenglichen
-  // Spezifikation (die DMS bewusst ausschloss, um den Umfang klein zu
-  // halten), auf Anwenderwunsch nachgeruestet. Gleicher Aufbau wie GDM:
+  // Grad/Minuten/Sekunden (DMS). Gleicher Aufbau wie GDM:
   // Praefix/Suffix-Hemisphaere als exklusive Alternativen, jeder Trenner
   // (Grad->Minuten, Minuten->Sekunden) muss nicht-leer sein (Grad-/Minuten-
   // Zeichen ODER mindestens ein Leerzeichen) — sonst waere z. B. eine reine

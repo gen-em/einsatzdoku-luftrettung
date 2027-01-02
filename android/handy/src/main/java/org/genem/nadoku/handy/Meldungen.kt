@@ -63,7 +63,7 @@ object Meldungen {
         Abweisung.SERVERFEHLER -> R.string.fehler_serverfehler_hinweis
         Abweisung.UNBEKANNT -> R.string.fehler_unbekannt_hinweis
         /* Beide Ablehnungen im Browser sagen dasselbe Was-hilft: Der Grund
-         * unterscheidet sich, die Handlung nicht (M-KA-02 E). */
+         * unterscheidet sich, die Handlung nicht. */
         Abweisung.IM_WEB_ABGELEHNT, Abweisung.SCHLUESSEL_PASST_NICHT -> R.string.fehler_im_web_abgelehnt_hinweis
         Abweisung.KONTO_OHNE_SCHLUESSEL -> R.string.fehler_konto_ohne_schluessel_hinweis
     }

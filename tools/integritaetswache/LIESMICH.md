@@ -32,7 +32,7 @@ Meldung fehlgeschlagener Läufe aus, bleibt Rot unbemerkt (F-R17-15).
 
 **0 Abweichungen, 0 nicht erreichbar**; Teil 3 „6 gesperrt", „3 von 3 Kopien
 nicht ausgeliefert"; Selbstprobe **55 / 0** (30.10.2026). **Ist sie rot:**
-`docs/Technik.md` 13, „Die Integritätswache ist rot" — nichts überschreiben.
+`docs/Betreiberhandbuch.md`, „Die Integritätswache ist rot" — nichts überschreiben.
 
 ## Was es nicht kann
 

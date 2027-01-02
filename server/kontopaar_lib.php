@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /**
  * DAS SCHLÜSSELPAAR DES KONTOS
  * ===========================================================================
@@ -32,7 +32,7 @@ if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) 
  * öffentlichen ab und meldet eine Abweichung (`kontopaar.js`).
  *
  * WARUM AM INHALTSSCHLÜSSEL UND NICHT AM SERVER-ANTEIL — wie `rw_privat`
- * (`docs/Technik.md` 4.38): Der Wiederherstellungsschlüssel muss das Paar
+ * (`docs/Technik.md` 4.13): Der Wiederherstellungsschlüssel muss das Paar
  * allein öffnen. Ginge der Anteil verloren, wären sonst mit dem Paar alle
  * Ortsdaten des Kontos verloren.
  *

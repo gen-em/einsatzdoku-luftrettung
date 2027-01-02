@@ -69,6 +69,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as attrappe from './attrappe.mjs';
 import { aufklappen } from './neuladen.mjs';
+import { DEMO_PASSWORT } from '../referenzdatensatz/demo-zugang.mjs';
 
 /* Hinter einem HTTPS_PROXY braucht Nodes fetch die Variable
  * NODE_USE_ENV_PROXY, und sie wird nur beim Prozessstart gelesen — dieselbe
@@ -94,7 +95,7 @@ const flag = (n) => argv.includes(n);
 const wert = (n, s) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : s; };
 
 const BASIS  = wert('--basis', 'https://127.0.0.1:8443');
-const DEMO   = { email: wert('--demo',  'demo@gen-em.org'),  pw: wert('--demo-pw',  'nadokudemo0815') };
+const DEMO   = { email: wert('--demo',  'demo@gen-em.org'),  pw: wert('--demo-pw',  DEMO_PASSWORT) };
 const ADMIN  = { email: wert('--admin', 'admin@example.invalid'), pw: wert('--admin-pw', 'pruefstandzugang2026') };
 const FILTER = (wert('--nur', '') || '').split(',').filter(Boolean);
 const MOTOR  = motorWahl(argv);
@@ -235,7 +236,7 @@ async function anmelden(rolle) {
     throw new Error(`Anmeldung als ${konto.email} gescheitert. Läuft die lokale `
       + 'Installation (sh tools/referenzdatensatz/einspielen/lokal_starten.sh)? '
       + 'Und steht die Mengenbremse des Demo-Kontos voll? Sie lässt 20 '
-      + 'Anmeldungen je Fenster und Adresse zu (E-P1-20) und sperrt danach '
+      + 'Anmeldungen je Fenster und Adresse zu und sperrt danach '
       + 'für eine Stunde — mehrere Läufe hintereinander füllen sie.');
   }
   /* Die Eingabeart haelt nicht von selbst: `hasTouch` am
@@ -398,22 +399,22 @@ async function kasten(rolle, weg, breite) {
   let r = await rolleHolen(rolle || 'demo');
   if (MOTOR === 'webkit' && !(await lebtDieSeite(r.seite))) {
     console.error(`WebKit-Neuanmeldung: Seite der Rolle ${rolle || 'demo'} antwortete `
-      + `${LEBENSZEICHEN_MS / 1000} s nicht (vor ${weg.name}) — neu angemeldet (Nr. 393)`);
+      + `${LEBENSZEICHEN_MS / 1000} s nicht (vor ${weg.name}) — neu angemeldet`);
     await rolleVerwerfen(rolle || 'demo');
     r = await rolleHolen(rolle || 'demo');
   }
   const BEDIENHOEHE = hoeheFuer(breite);
-  /* NUR WENN DIE GRÖSSE NICHT SCHON STIMMT. In WebKit kehrt
-   * `setViewportSize` nicht zurück, wenn die Seite gerade neu lädt — gemessen
-   * am 21.10.2026: Die Demo-Seite stand im Hintergrund auf der Startseite,
+  /* NUR WENN DIE GRÖSSE NICHT SCHON STIMMT. In WebKit kehrt `setViewportSize`
+   * nicht zurück, wenn die Seite gerade neu lädt — gemessen am 21.10.2026:
+   * Die Demo-Seite stand im Hintergrund auf der Startseite,
    * `betrieb-updates-neuladen` schaltete die Wartung ein und aus, die
    * Startseite lud sich selbst neu, und der nächste Weg der Demo-Rolle hing
    * 64 ms nach Beginn des Aufrufs für immer (`da-faehigkeiten-nach-typ`,
    * zweimal im vollen Lauf). Im Prüfstand ist es eine Breite, und die stimmt
-   * seit dem Anlegen des Kontexts; der Aufruf war dort nie nötig.
-   * Seit dem 25.10.2026 ist klar, dass das Neuladen wohl nur die Wirkung
-   * war: Am selben Weg war die Seite in fünf von neun vollen Läufen schon
-   * VOR dem Weg stumm, ohne einen einzigen Aufruf (`lebtDieSeite()` oben). */
+   * seit dem Anlegen des Kontexts; der Aufruf war dort nie nötig. Das
+   * Neuladen ist wohl nur die Wirkung: Am selben Weg war die Seite in fünf
+   * von neun vollen Läufen schon VOR dem Weg stumm, ohne einen einzigen
+   * Aufruf (`lebtDieSeite()` oben). */
   const jetzt = r.seite.viewportSize();
   if (!jetzt || jetzt.width !== breite || jetzt.height !== 900) {
     await r.seite.setViewportSize({ width: breite, height: 900 });
@@ -493,8 +494,8 @@ async function kasten(rolle, weg, breite) {
      * halben Lauf gekostet: Playwright raeumt das Feld ueber die Tastatur —
      * an einem BEREITS LEEREN Feld kommt trotzdem ein `Delete` an. Das
      * Chipfeld der weiteren Rettungsmittel hoert genau darauf: Ruecktaste
-     * oder Entfernen im leeren Feld nimmt den letzten Chip zurueck (Web
-     * 7.0.0, gewollt). Der Lauf mass daraufhin „1 → 1 Chips" und hielt die
+     * oder Entfernen im leeren Feld nimmt den letzten Chip zurueck
+     * (gewollt). Der Lauf mass daraufhin „1 → 1 Chips" und hielt die
      * Uebernahme faelschlich fuer gescheitert — sie hatte funktioniert, nur
      * war vorher ein Chip verschwunden, den das Werkzeug selbst geloescht
      * hatte. Geleert wird deshalb nur, was nicht schon leer ist.
@@ -509,13 +510,11 @@ async function kasten(rolle, weg, breite) {
     /**
      * Werkzeugkasten fuer eine ANDERE Rolle, bei derselben Breite.
      *
-     * Geschrieben fuer die Wege in `ap2.mjs`: DERSELBE Kartendialog sass an fuenf Stellen, und
-     * die fuenfte — die systemweiten Standorte — stand nur der Verwaltung
-     * offen. Die ist gefallen; die Einbauorte stehen seither
-     * alle in einer Rolle (`wege/ap2.mjs`), der Werkzeugkasten bleibt fuer
-     * den naechsten Weg in einer anderen. Die Rolle wird faul geholt wie
-     * sonst auch: Wer sie nie verlangt, meldet sie nie an und zieht nichts
-     * aus der Mengenbremse.
+     * Geschrieben fuer die Wege in `ap2.mjs`: DERSELBE Kartendialog sass
+     * an fuenf Stellen, und die fuenfte — die systemweiten Standorte —
+     * stand nur der Verwaltung offen. Die Rolle wird faul geholt wie sonst
+     * auch: Wer sie nie verlangt, meldet sie nie an und zieht nichts aus
+     * der Mengenbremse.
      */
     async rolle(name) { return kasten(name, weg, breite); },
 
@@ -583,8 +582,8 @@ async function kasten(rolle, weg, breite) {
       await s.goto(`${BASIS}/betrieb_server.php`, { waitUntil: 'domcontentloaded' });
       const box = s.locator('#k-adresssuche .schalter-box').first();
       if (!(await box.count())) { throw new Error('Karte „Adresssuche" fehlt im Betrieb'); }
-      /* Seit Web 24.7.0 ist jede Karte der Servereinstellungen zugeklappt
-         (Konzept OF, E-OF-22) — erst aufklappen, dann bedienen. */
+      /* Jede Karte der Servereinstellungen ist zugeklappt — erst
+         aufklappen, dann bedienen. */
       await aufklappen({ seite: s }, '#k-adresssuche .schalter-box');
       if ((await box.isChecked()) !== an) {
         await s.locator('#k-adresssuche .schalter-label').first().click();
@@ -679,13 +678,13 @@ async function einmalFahren(weg, breite) {
              && !(await lebtDieSeite(rollenSpeicher[weg.rolle || 'demo'].seite))) {
       stumm = true;
       console.error(`WebKit-Neuanmeldung: Seite der Rolle ${weg.rolle || 'demo'} antwortete `
-        + `nach dem Fehlschlag von ${weg.name} ${LEBENSZEICHEN_MS / 1000} s nicht — neu angemeldet (Nr. 393)`);
+        + `nach dem Fehlschlag von ${weg.name} ${LEBENSZEICHEN_MS / 1000} s nicht — neu angemeldet`);
       await rolleVerwerfen(weg.rolle || 'demo');
       verworfen = true;
     }
     e = { ist: '—', ok: false,
           bemerkung: 'nicht gefahren: ' + (f && f.message ? f.message : f)
-            + (stumm ? ' — danach antwortete die Seite nicht mehr (WebKit, Nr. 393)' : '') };
+            + (stumm ? ' — danach antwortete die Seite nicht mehr (WebKit)' : '') };
   } finally {
     clearTimeout(wecker);
   }
@@ -718,10 +717,10 @@ for (const breite of BREITEN) {
     if (MOTOR === 'webkit' && zeit) {
       const erst = String(e.bemerkung).split('\n')[0];
       console.error(`WebKit-Wiederholung: Weg ${weg.name} von vorn, mit neu angemeldeter Rolle `
-        + `— der erste Versuch: ${erst.slice(0, 160)} (Nr. 393)`);
+        + `— der erste Versuch: ${erst.slice(0, 160)}`);
       if (!verworfen && rollenSpeicher[weg.rolle || 'demo']) { await rolleVerwerfen(weg.rolle || 'demo'); }
       ({ e } = await einmalFahren(weg, breite));
-      e = { ...e, bemerkung: `zweiter Versuch (WebKit, Nr. 393; der erste: ${erst})`
+      e = { ...e, bemerkung: `zweiter Versuch (WebKit; der erste: ${erst})`
                              + (e.bemerkung ? ' · ' + e.bemerkung : '') };
     }
     const zeile = {

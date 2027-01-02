@@ -80,7 +80,7 @@ rate_zaehlen('health');
 
 $kopf     = (string)($_SERVER['HTTP_X_HEALTH_TOKEN'] ?? '');
 $token    = $kopf !== '' ? $kopf : get_text('token');
-/* Gehasht gespeichert seit Web 24.12.0 (KA-03); Vergleich in fester Zeit. */
+/* Gehasht gespeichert; Vergleich in fester Zeit. */
 if (!health_token_pruefen($token)) {
     rate_gleiche_dauer($t0);
     json_out(['error' => 'token'], 403);

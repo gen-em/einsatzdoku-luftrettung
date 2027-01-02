@@ -139,9 +139,9 @@ try {
   const devId = 'dev-wartungslauf', devKey = randomBytes(24).toString('hex');
   php(`db()->prepare("INSERT INTO devices (user_id, device_id, api_key_hash, label, active, geraet_art, geraet_modell)
        VALUES (?,?,?,?,1,'uhr','fēnix 6 Pro')")->execute([${id}, '${devId}', geraet_schluessel_hash('${devKey}'), 'Wartungslaufprobe']);`);
-  /* SEIT WEB 26.0.0 NUR FASSUNG 2 (Stichtag, 06e): Das Probegerät trägt
-     den festen Schlüssel aus `huelle/geraet.php`, gilt am Server als bestätigt
-     und steht im Gerätebuch des Kontos — wie nach „Wert stimmt". */
+  /* NUR FASSUNG 2: Das Probegerät trägt den festen Schlüssel aus
+     `huelle/geraet.php`, gilt am Server als bestätigt und steht im
+     Gerätebuch des Kontos — wie nach „Wert stimmt". */
   const spkB64 = php(`require_once "tools/proben/huelle/geraet.php"; gh_probe_herkunft(db(), ${id}, '${devId}');
        echo base64_encode(gh_probe_geraet()["sec1"]);`);
   await s.evaluate(async ([spk, d]) => {
@@ -205,7 +205,7 @@ k = ec.generate_private_key(ec.SECP256R1())
 pk = base64.b64encode(k.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())).decode()
 P = [{"lat": 47.1234567, "lon": 10.7654321, "ele": None, "ts": 1000}, {"lat": -89.9999999, "lon": 179.9999999, "ele": -412, "ts": 1001},
      {"lat": 0.0000001, "lon": -0.0000001, "ele": 5000, "ts": 1061}, {"lat": 47.5, "lon": 10.5, "ele": 712, "ts": 4000000}]
-st = ortsdaten.gepackt_bauen(P, "spur", "r-format", k, 3, 0, 40)   # Fassung 2, Absender das Konto, lückenlos ab 0 (seit KA-07; bis dahin ab 7, die Fassung 1 kannte keine Lücke)
+st = ortsdaten.gepackt_bauen(P, "spur", "r-format", k, 3, 0, 40)   # Fassung 2, Absender das Konto, lückenlos ab 0
 print(json.dumps({"pk": pk, "st": st, "p": P}))`], { cwd: WURZEL, encoding: 'utf8' }));
   const a1 = await s.evaluate(async ([pk, st]) => {
     const kk = await EdOrtsdaten.schluesselAus(Uint8Array.from(atob(pk), c => c.charCodeAt(0)));
@@ -256,7 +256,7 @@ print(json.dumps({"pk": pk, "st": st, "p": P}))`], { cwd: WURZEL, encoding: 'utf
   const blob = await s.evaluate(async (mid) => {
     const m = await (await fetch('api/mission.php?id=' + mid)).json();
     const ck = await EdUnlock.ensureContentKey(PAT_WRAP, KDF_SALT, KDF_ITER);
-    /* Über das Standbuch: seit Web 25.0.0 ist der Block `edk2:` (KA-14). */
+    /* Über das Standbuch: der Block ist `edk2:`. */
     return m.pat_blob ? JSON.parse(await EdStandbuch.patOeffnen(ck, m.pat_blob, m.client_ref)) : null;
   }, mid);
   const naechster = einsatzPunkte.reduce((b, p) => Math.abs(p[3] - phase5) < Math.abs(b[3] - phase5) ? p : b);
@@ -269,11 +269,10 @@ print(json.dumps({"pk": pk, "st": st, "p": P}))`], { cwd: WURZEL, encoding: 'utf
     minute: '2-digit', hour12: false }).format(new Date(t * 1000));
   const von = ruhe2Punkte[3][3] - (ruhe2Punkte[3][3] % 60), bis = ruhe2Punkte[5][3] - (ruhe2Punkte[5][3] % 60);
   const soll = ruhe2Punkte.filter(p => p[3] >= von && p[3] <= bis).length;
-  /* SEIT OF-07 (Web 24.8.0) STEHT DIE KARTE „Ruhesegmente" NUR AUF ABRUF DA
-   * (E-OF-05): ohne `#ruheliste` bleibt sie verborgen, und der Knopf mit ihr.
-   * Bis KA-02 rief die Probe die Tagesansicht ohne die Marke auf und lief in
-   * eine Zeitgrenze (F-KA-54). Bei genau einem Segment klappt die Seite den
-   * Bereich selbst auf — dann nicht noch einmal klicken, sonst ginge er zu. */
+  /* DIE KARTE „Ruhesegmente" STEHT NUR AUF ABRUF DA: ohne `#ruheliste`
+   * bleibt sie verborgen, und der Knopf mit ihr. Bei genau einem
+   * Segment klappt die Seite den Bereich selbst auf — dann nicht noch
+   * einmal klicken, sonst ginge er zu. */
   await s.goto(`${BASIS}/index.php?d=${dayId}#ruheliste`, { waitUntil: 'networkidle' });
   if (!(await s.locator(`[data-schnitt-fuer="${rid2}"]`).count())) {
     await s.locator(`[data-schnitt-auf="${rid2}"]:visible`).first().click();
@@ -303,13 +302,13 @@ print(json.dumps({"pk": pk, "st": st, "p": P}))`], { cwd: WURZEL, encoding: 'utf
        ended_at = DATE_SUB(ended_at, INTERVAL 40 DAY) WHERE id = ${mid}");`);
   const vorD = (await oeffnen())['m' + mid];
 
-  /* D0 — EIN ABGEBROCHENER TAUSCH SETZT DIE SPUR NICHT AUS.
-     Wertete der stille Lauf eine abgebrochene Anfrage
-     (`status: 0`, etwa weil die Seite verlassen wurde) wie einen Fehler der
-     Spur und setzte sie für den ganzen Tab auf die Auslassliste. Gefunden,
-     weil D1 in WebKit jedes zehnte Mal rot war: Der Lauf der Seite aus Teil C
-     arbeitete noch, als die Probe hierher navigierte. Jetzt erzwungen statt
-     dem Zufall überlassen: den ersten Tausch abbrechen, dann nachsehen. */
+  /* D0 — EIN ABGEBROCHENER TAUSCH SETZT DIE SPUR NICHT AUS. Wertete der
+     stille Lauf eine abgebrochene Anfrage (`status: 0`, etwa weil die Seite
+     verlassen wurde) wie einen Fehler der Spur und setzte sie für den
+     ganzen Tab auf die Auslassliste. Gefunden, weil D1 in WebKit jedes
+     zehnte Mal rot war: Der Lauf der Seite aus Teil C arbeitete noch, als
+     die Probe hierher navigierte. Deshalb erzwungen statt dem Zufall
+     überlassen: den ersten Tausch abbrechen, dann nachsehen. */
   abbrechen = 1;
   await s.goto(`${BASIS}/index.php`, { waitUntil: 'load' });
   /* Bis 60 s: Der erste Tausch kommt erst nach Liste, Öffnen, Ausdünnen,

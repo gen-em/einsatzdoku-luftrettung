@@ -107,7 +107,7 @@ foreach ($auswahl as $a) {
 
 ui_seite_start(['titel' => 'Einsatz verschieben']);
 ?>
-<?php ui_geruest_start(['aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $altDayId > 0 ? $altDayId : null]); ?>
+<?php ui_geruest_start(['hilfe' => 'hilfe.php#einsatz-beim-falschen-diensttag', 'aktiv' => 'start', 'leiste' => 'diensttage', 'tag' => $altDayId > 0 ? $altDayId : null]); ?>
 
   <?php ui_titelzeile([
       'titel'   => 'Einsatz verschieben',
@@ -115,9 +115,9 @@ ui_seite_start(['titel' => 'Einsatz verschieben']);
   ]); ?>
   <?php ui_meldung(null, $fehler, 'info', '  '); ?>
 
-  <?php /* EIN SATZ (Design.md 6, OF-07; bis Web 24 zwei). Der Verweis auf
-           „Datum des Diensttags ändern" bleibt: Er ist der andere Weg, nicht
-           eine Stelle im Handbuch. */ ?>
+  <?php /* EIN SATZ (Design.md 6). Der Verweis auf „Datum des Diensttags
+           ändern" bleibt: Er ist der andere Weg, nicht eine Stelle im
+           Handbuch. */ ?>
   <p class="seiten-erklaerung">Die <strong>Uhrzeiten bleiben unverändert</strong>,
      nur die Zuordnung zum Dienst wechselt — war die Uhr falsch gestellt, ist
      <?php if ($altDayId > 0): ?><a href="diensttag_datum.php?d=<?= (int)$altDayId ?>">Datum

@@ -111,24 +111,24 @@ WURZEL = Path(__file__).resolve().parents[2]
 # DER VERGLEICHSSTAND IST NICHT ZWANGSLAEUFIG DAS AUSGECHECKTE
 # REPOSITORIUM.
 #
-# Bis dahin verglich die Wache die Auslieferung gegen `server/` NEBEN sich --
-# also gegen den Zweig, auf dem sie gerade lief, und das war `main`. Auf
-# Produktiv liegt aber nicht `main`, sondern der zuletzt AUSGELIEFERTE Stand.
-# Sobald `main` einen Schritt weiter ist -- und das ist der Normalfall --,
-# meldete sie eine Abweichung, die keine war: Am 18.09.2026 waren es
-# 128 Dateien, 120 gleich, 2 abweichend, 6 x 404, allesamt die Dateien aus
-# zwei Paketen, die schlicht noch nicht ausgeliefert waren.
+# Gegen `server/` NEBEN sich zu vergleichen hiesse: gegen den Zweig, auf dem
+# sie gerade laeuft, also `main`. Auf Produktiv liegt aber nicht `main`,
+# sondern der zuletzt AUSGELIEFERTE Stand. Sobald `main` einen Schritt weiter
+# ist -- und das ist der Normalfall --, meldete sie eine Abweichung, die
+# keine war: Am 18.09.2026 waren es 128 Dateien, 120 gleich, 2 abweichend, 6
+# x 404, allesamt die Dateien aus zwei Paketen, die schlicht noch nicht
+# ausgeliefert waren.
 #
 # Sie wurde deshalb seit dem 17.09. TAEGLICH ROT. Eine Wache, die regelmaessig
 # grundlos rot wird, ist nach dem dritten Mal abgeschaltet -- und dann ist der
 # Angriff, gegen den es sie gibt, unbeobachtet. Das ist der eigentliche
 # Schaden, und er ist groesser als der, den ein stiller Falschalarm anrichtet.
 #
-# Jetzt nennt der Aufrufer den Stand, gegen den verglichen wird:
-# `--stand PFAD` zeigt auf ein Verzeichnis mit einem `server/` darin -- in der
-# Kette die Arbeitskopie des Zeigerzweigs `produktion`. Ohne `--stand` bleibt
-# es beim Verzeichnis neben dem Werkzeug; das ist der Weg fuer den Handlauf
-# auf dem eigenen Rechner und fuer die Selbstprobe.
+# Deshalb nennt der Aufrufer den Stand, gegen den verglichen wird: `--stand
+# PFAD` zeigt auf ein Verzeichnis mit einem `server/` darin -- in der Kette
+# die Arbeitskopie des Zeigerzweigs `produktion`. Ohne `--stand` bleibt es
+# beim Verzeichnis neben dem Werkzeug; das ist der Weg fuer den Handlauf auf
+# dem eigenen Rechner und fuer die Selbstprobe.
 SERVER = WURZEL / 'server'
 
 
@@ -185,13 +185,11 @@ def stand_kennung(pfad: Path) -> str:
     tag = git('describe', '--tags', '--exact-match', commit) or 'kein Tag'
     return f'{commit[:7]} ({tag})'
 
-# ES GIBT KEINE VORGABE. Frueher stand hier
-# ein `… or` mit der Adresse des Produktivservers, und das war die bequeme
-# Variante der gefaehrlichen Bauform: Wer `WACHE_BASIS` vergass oder
-# vertippte, bekam keine Fehlermeldung, sondern eine Wache, die IRGENDEINE
-# Anlage bewachte -- die fest eingebaute. Auf einer Selbsthoster-Installation
-# haette sie damit dauerhaft die fremde Anlage gemessen und zur eigenen
-# geschwiegen.
+# ES GIBT KEINE VORGABE. Kein `… or` mit der Adresse des Produktivservers:
+# Wer `WACHE_BASIS` vergisst oder vertippt, bekaeme keine Fehlermeldung,
+# sondern eine Wache, die IRGENDEINE Anlage bewacht -- die fest
+# eingebaute. Auf einer Selbsthoster-Installation haette sie damit
+# dauerhaft die fremde Anlage gemessen und zur eigenen geschwiegen.
 #
 # `None` heisst jetzt: Es wurde keine genannt. Wer das Werkzeug ohne Adresse
 # und ohne `WACHE_BASIS` aufruft, bekommt es gesagt (siehe `main()`).
@@ -203,10 +201,10 @@ NICHT_PRUEFEN = {'.md'}
 
 # Seiten, deren Inline-Skriptbloecke verglichen werden. Nur unangemeldet
 # erreichbare -- die Wache hat keine Zugangsdaten und soll keine bekommen.
-# Seit BR5-04 (Nr. 358) auch der Notzugang: Dort wird ebenfalls ein Passwort
-# getippt, und sein Skript leitet das Token ab. Eingetragen erst, nachdem die
-# Seite auf Produktiv lag (Web 21.13.0) — vorher waere die Wache rot gewesen,
-# weil die Anlage sie nicht hatte.
+# Seit BR5-04 auch der Notzugang: Dort wird ebenfalls ein Passwort getippt,
+# und sein Skript leitet das Token ab. Eingetragen erst, nachdem die Seite
+# auf Produktiv lag — vorher waere die Wache rot gewesen, weil die Anlage sie
+# nicht hatte.
 SEITEN = ['login.php', 'zweitfaktor_notweg.php']
 
 # FORMULARE, DIE NUR MIT EINER SITZUNG IN DER SEITE STEHEN. Der Code-Schritt des Zweitfaktors steht in `login.php`, aber nur
@@ -221,11 +219,11 @@ SEITEN = ['login.php', 'zweitfaktor_notweg.php']
 # vollstaendig vergleicht. Die Selbstprobe haelt jeden Eintrag gegen die
 # Quelle: Eine Ausnahme ohne Gegenstand ist rot.
 #
-# SEIT WEB 20.45.0 steht der Schluesselschritt daneben:
-# `?weg=schluessel` im selben halben Stand. Er nimmt den
-# Wiederherstellungsschluessel NICHT entgegen -- sein Feld hat keinen Namen,
-# gesendet wird eine Signatur --, und seine Skripte stehen immer in der
-# Seite, damit die Wache sie vergleicht.
+# Der Schluesselschritt steht daneben: `?weg=schluessel` im selben
+# halben Stand. Er nimmt den Wiederherstellungsschluessel NICHT
+# entgegen -- sein Feld hat keinen Namen, gesendet wird eine Signatur
+# --, und seine Skripte stehen immer in der Seite, damit die Wache sie
+# vergleicht.
 #
 # Das Passkey-Formular steht im selben Schritt, und
 # nur, wenn das Konto einen Passkey hat. Es sendet eine Signatur, kein
@@ -371,13 +369,12 @@ HOLFEHLER = (OSError, ValueError, http.client.HTTPException)
 
 # ---- TEIL 3: DIE PUNKTPFADE ------------------------------------------------
 #
-# Stufe 2 allein mass die Sperre der Punktpfade nur gegen STAGING,
-# und Staging liegt seit dem 20.09.2026 bei einem anderen Hoster
-# (`CLAUDE.md` 3: Staging belegt kein Plattformverhalten von Produktiv mehr).
-# Ob der Produktivserver `.htaccess` ueberhaupt liest, war nie gemessen. Jetzt
-# misst es die Wache, taeglich und nach jeder Auslieferung -- und Stufe 2 ruft
-# DIESELBE Stelle gegen Staging (`--teil punktpfade`), statt eine zweite zu
-# haben (Grundsatz 1).
+# Stufe 2 misst die Sperre der Punktpfade nur gegen STAGING, und Staging liegt
+# bei einem anderen Hoster (`CLAUDE.md` 3: Staging belegt kein
+# Plattformverhalten von Produktiv). Ob der Produktivserver `.htaccess`
+# ueberhaupt liest, misst deshalb die Wache, taeglich und nach jeder
+# Auslieferung -- und Stufe 2 ruft DIESELBE Stelle gegen Staging (`--teil
+# punktpfade`), statt eine zweite zu haben (Grundsatz 1).
 #
 # 403 UND NICHT 404: Die Regel `(^|/)\.(?!well-known/)` in `server/.htaccess`
 # antwortet, OB die Datei da ist oder nicht -- mod_rewrite laeuft vor der
@@ -385,12 +382,10 @@ HOLFEHLER = (OSError, ValueError, http.client.HTTPException)
 PUNKTPFADE = ['.ftp-deploy-sync-state.json', '.deploy-state-staging.json',
               '.deploy-state-produktion.json', '.env', '.git/config',
               '.sitzungen/', '.zustand/']
-# `.zustand/` seit KA-05 (F-KA-38): Wartungsschalter und Zähler der
-# Verbindungsgrenze liegen dort (seit Web 23.3.1); die Punktregel sperrte es
-# schon, gemessen hat es bis dahin niemand.
-# `.well-known/` MUSS offen bleiben, sonst stirbt die Zertifikatserneuerung
-# lautlos bis zum Ablauf. Erwartet ist „nicht 403" (404 auf eine leere
-# Adresse).
+# `.zustand/`: Wartungsschalter und Zähler der Verbindungsgrenze liegen
+# dort. `.well-known/` MUSS offen bleiben, sonst stirbt die
+# Zertifikatserneuerung lautlos bis zum Ablauf. Erwartet ist „nicht 403"
+# (404 auf eine leere Adresse).
 WELL_KNOWN = '.well-known/acme-challenge/kettenpruefung'
 # KOPIEN DER `config.php`. Sie liegen nicht da -- die Proben legen
 # ihre Sicherung ausserhalb von `server/` ab. Erwartet ist
@@ -520,14 +515,13 @@ def huelle_srcs(quelle: str) -> list[str]:
     """Die Skripte, die die SEITENHUELLE einer Seite gibt (`ui_seite_start()`
     in `ui.php`), wenn die Seite sie aufruft.
 
-    SEIT WEB 20.34.0 stehen `assets/api.js` und
-    `assets/format.js` im Kopf JEDER Seite -- ausgegeben von `ui.php`, nicht
-    von `login.php`. Die Wache kannte nur die Quelle der Seite und meldete
-    beide seither taeglich als ZUSAETZLICH (gegen Produktiv,
-    24.09.2026): ein Fehlalarm, und eine Wache, die jeden Tag rot
-    ist, schaut bald niemand mehr an. Gelesen wird die Huelle aus DEMSELBEN
-    Vergleichsstand wie die Seite (`SERVER`), nicht als feste Liste -- sonst
-    liefe die Liste der naechsten Aenderung an `ui.php` hinterher.
+    `assets/api.js` und `assets/format.js` stehen im Kopf JEDER Seite --
+    ausgegeben von `ui.php`, nicht von `login.php`. Kennte die Wache nur
+    die Quelle der Seite, meldete sie beide taeglich als ZUSAETZLICH: ein
+    Fehlalarm, und eine Wache, die jeden Tag rot ist, schaut bald niemand
+    mehr an. Gelesen wird die Huelle aus DEMSELBEN Vergleichsstand wie die
+    Seite (`SERVER`), nicht als feste Liste -- sonst liefe die Liste der
+    naechsten Aenderung an `ui.php` hinterher.
     """
     if 'ui_seite_start(' not in quelle:
         return []
@@ -850,7 +844,7 @@ def lauf(basis: str, unsicher: bool, teil: str = 'alle') -> int:
             print(f'    {z}')
         print('\n  Die ausgelieferte Fassung ist nicht die des Repositoriums.')
         print('  Das kann ein vergessener Deploy sein — oder eine Manipulation.')
-        print('  Was zu tun ist, steht in docs/Technik.md, Abschnitt 13 (Runbook),')
+        print('  Was zu tun ist, steht in docs/Betreiberhandbuch.md,')
         print('  unter „Die Integritätswache ist rot". Vorher NICHTS ueberschreiben.')
     if not abweichung and not unerreichbar:
         print('\n  Kein Unterschied.')
@@ -1120,10 +1114,10 @@ def selbstprobe() -> int:
     # ---- 10. Der Vergleichsstand laesst sich umstellen, und sein Fehlen
     #          ist rot, nicht still gruen -----------------------------------
     #
-    # DAS IST DIE GEGENPROBE ZUM VERGLEICHSSTAND. Bis zum 20.09.2026 verglich die Wache
-    # immer gegen das Verzeichnis neben sich. Dass sie es jetzt woandershin
-    # richten kann, ist eine Zusage -- und eine Zusage ohne Gegenprobe ist
-    # eine Behauptung. Alles hier rechnet auf der Platte, ohne Netz.
+    # DAS IST DIE GEGENPROBE ZUM VERGLEICHSSTAND. Verglichen wird nicht
+    # gegen das Verzeichnis neben sich. Dass sie es woandershin richten
+    # kann, ist eine Zusage -- und eine Zusage ohne Gegenprobe ist eine
+    # Behauptung. Alles hier rechnet auf der Platte, ohne Netz.
     import shutil
     import tempfile
     merker = SERVER
@@ -1268,7 +1262,7 @@ def main() -> int:
         print('FEHLER: Keine Basisadresse. Erwartet wird sie als erstes Argument '
               'oder in der Umgebungsvariablen WACHE_BASIS.\n'
               '        Bis zum 21.09.2026 sprang hier die Adresse des Produktivservers '
-              'ein; diese Vorgabe ist absichtlich weg (Kette II, E-KH-07),\n'
+              'ein; diese Vorgabe ist absichtlich weg (Kette II),\n'
               '        weil eine vergessene Variable sonst eine Wache ergab, die '
               'die falsche Anlage bewacht -- und zwar gruen.', file=sys.stderr)
         return 2

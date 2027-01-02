@@ -25,12 +25,12 @@ jobs:
   schon-gemessen:
     name: Schon gemessen?
     runs-on: ubuntu-26.04
-    # ZEITLIMITS (KA-01, F-KA-44). Lauf 499 hing am 10.11.2026 im ersten
-    # Versuch 45 Minuten in der PHP-Syntaxprüfung und endete ohne Protokoll;
-    # der zweite Versuch war nach zwei Minuten grün. Gemessen über die 30
-    # Läufe bis Lauf 500: ein ganzer Lauf höchstens 3,0 Minuten. Die Limits
-    # liegen beim Fünffachen und darüber — sie sollen ein Hängen beenden,
-    # nicht einen langsamen Läufer.
+    # ZEITLIMITS. Lauf 499 hing am 10.11.2026 im ersten Versuch 45 Minuten
+    # in der PHP-Syntaxprüfung und endete ohne Protokoll; der zweite
+    # Versuch war nach zwei Minuten grün. Gemessen über die 30 Läufe bis
+    # Lauf 500: ein ganzer Lauf höchstens 3,0 Minuten. Die Limits liegen
+    # beim Fünffachen und darüber — sie sollen ein Hängen beenden, nicht
+    # einen langsamen Läufer.
     timeout-minutes: 5
     permissions:
       contents: read
@@ -156,8 +156,8 @@ jobs:
             else echo "  $name: leer (so gehört es sich)"; fi
           done
           if [ -n "$gefunden" ]; then
-            echo "::error::Diese Namen liegen außerhalb der Umgebungen:$gefunden. Damit kann die Geheimnisprüfung der Auslieferungskette nicht mehr fehlschlagen — fehlt der Umgebungswert, greift still der von oben (E-KH-28, F-KH-U-32). Löschen unter Settings -> Secrets and variables -> Actions; die Einträge unter Environments bleiben stehen."
-            echo "## Ein Umgebungswert liegt eine Ebene höher:$gefunden — unter Repository/Organization secrets löschen, die unter Environments bleiben (E-KH-28)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Diese Namen liegen außerhalb der Umgebungen:$gefunden. Damit kann die Geheimnisprüfung der Auslieferungskette nicht mehr fehlschlagen — fehlt der Umgebungswert, greift still der von oben. Löschen unter Settings -> Secrets and variables -> Actions; die Einträge unter Environments bleiben stehen."
+            echo "## Ein Umgebungswert liegt eine Ebene höher:$gefunden — unter Repository/Organization secrets löschen, die unter Environments bleiben." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           echo "Kein Umgebungswert liegt doppelt. Die Geheimnisprüfung der Kette kann fehlschlagen — und das ist ihr Zweck."
@@ -254,12 +254,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # ABBILDER AM DIGEST, nicht am Tag (KA-01, F-KA-39): Ein Tag kann
-        # unter dem Lauf ein anderes Abbild bezeichnen — `mariadb:10.6` tut es
-        # mit jeder Korrekturfassung. Der Digest ist der des Mehrplattform-
-        # Index, abgefragt am 10.11.2026 bei registry-1.docker.io. Wer ein
-        # Abbild hebt, tauscht Tag UND Digest; `tools/kettenaufrufe/` misst,
-        # dass jede `image:`-Zeile einen trägt.
+        # ABBILDER AM DIGEST, nicht am Tag: Ein Tag kann unter dem Lauf ein
+        # anderes Abbild bezeichnen — `mariadb:10.6` tut es mit jeder
+        # Korrekturfassung. Der Digest ist der des Mehrplattform- Index,
+        # abgefragt am 10.11.2026 bei registry-1.docker.io. Wer ein Abbild
+        # hebt, tauscht Tag UND Digest; `tools/kettenaufrufe/` misst, dass
+        # jede `image:`-Zeile einen trägt.
         db:
           - name: MySQL 8.4.0
             image: mysql:8.4.0@sha256:dab7049abafe3a0e12cbe5e49050cf149881c0cd9665c289e5808b9dad39c9e0

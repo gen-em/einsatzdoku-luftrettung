@@ -27,16 +27,15 @@
  * (`probe.mjs`: ein Weg, der nicht gefahren werden konnte, gilt als
  * verfehlt).
  *
- * DIE ADRESSE WIRD GESTELLT. Für eine IP-Adresse gibt es keine Passkeys,
- * und die Sandbox steht auf 127.0.0.1. Der Weg setzt
- * `app.base_url` auf dieselbe Anlage unter `localhost` und fährt seinen
- * eigenen Kontext dort; im `finally` legt er `config.php` byte-gleich zurück.
- * Die Sicherung für einen harten Abbruch liegt im
- * Temp-Verzeichnis (`SICHERUNG` unten), nicht mehr als `config.php.vor-probe`
- * im Webverzeichnis — dort stand sie mit allen Zugangsdaten unter einem
- * Namen, den jeder Webserver als Text ausliefert (wie bei
- * `tools/sandbox/konfig_stellen.php`). Nach beiden Schritten wartet er
- * 3,2 Sekunden — OPcache sieht die Datei erst nach `revalidate_freq` und
+ * DIE ADRESSE WIRD GESTELLT. Für eine IP-Adresse gibt es keine Passkeys, und
+ * die Sandbox steht auf 127.0.0.1. Der Weg setzt `app.base_url` auf dieselbe
+ * Anlage unter `localhost` und fährt seinen eigenen Kontext dort; im
+ * `finally` legt er `config.php` byte-gleich zurück. Die Sicherung für einen
+ * harten Abbruch liegt im Temp-Verzeichnis (`SICHERUNG` unten), nicht als
+ * `config.php.vor-probe` im Webverzeichnis — dort stünde sie mit allen
+ * Zugangsdaten unter einem Namen, den jeder Webserver als Text ausliefert
+ * (wie bei `tools/sandbox/konfig_stellen.php`). Nach beiden Schritten wartet
+ * er 3,2 Sekunden — OPcache sieht die Datei erst nach `revalidate_freq` und
  * rechnet in ganzen Sekunden; 2,2 s reichten nicht immer.
  *
  * EIN KONTO DER ROLLE user MIT DEM GEHEIMNIS DER SANDBOX
@@ -95,7 +94,7 @@ export const wege = [
          weil die Zeile es nennt. Gemessen wird er im Chromium-Lauf. */
       if (motor !== 'chromium') {
         return { ist: `nur in Chromium — ${motor} hat keinen virtuellen Authenticator`, ok: true,
-                 bemerkung: 'Ausnahme E-DM-05: gemessen im Chromium-Lauf derselben Probe (CDP WebAuthn)' };
+                 bemerkung: 'Ausnahme: gemessen im Chromium-Lauf derselben Probe (CDP WebAuthn)' };
       }
       const basisL = k.basis.replace('//127.0.0.1', '//localhost');
       const vorher = readFileSync(KONFIG);
@@ -129,8 +128,8 @@ export const wege = [
           s.waitForNavigation({ waitUntil: 'domcontentloaded' }),
           s.locator('#codeform button[type="submit"]').click(),
         ]);
-        /* `#zf-verwalten`: Seit Web 24.10.0 steht die Verwaltung in einem
-           Dialog, und dieser Anker öffnet ihn beim Laden. */
+        /* `#zf-verwalten`: Die Verwaltung steht in einem Dialog, und
+           dieser Anker öffnet ihn beim Laden. */
         await s.goto(`${basisL}/einstellungen.php?t=profil#zf-verwalten`, { waitUntil: 'domcontentloaded' });
         await s.waitForSelector('[data-passkey-anlegen]:not([hidden])', { timeout: 10000 });
         const karte = async () => s.evaluate(() => {
@@ -138,8 +137,8 @@ export const wege = [
           const haupt = e => e.querySelector('.zeile-haupt')?.textContent.trim();
           const kopf = zeilen.find(e => haupt(e) === 'Passkeys');
           return {
-            /* Seit Web 24.5 (E-OF-19) steht die Zahl in der Kleinzeile:
-               „1 von 10 — …" oder „noch keiner — …". */
+            /* Die Zahl steht in der Kleinzeile: „1 von 10 — …" oder
+               „noch keiner — …". */
             plakette: (() => {
               const z = kopf?.querySelector('.zeile-klein')?.textContent.trim() || '';
               const m = /^(\d+ von \d+)/.exec(z);
@@ -196,11 +195,10 @@ export const wege = [
           karte: await karte(),
         };
 
-        /* 1c. DAS NETZ REISST NACH DEM ABSENDEN (dritte Lesung, 3B-2). Die
-           Anfrage kommt nie an, und ob der Server sie bekam, weiß der Browser
-           nicht — der Passkey liegt aber schon im Authenticator. Der Knopf
-           bleibt aus, und die Meldung sagt „neu laden"; früher sagte
-           sie es nur bei den zwei Antworten des Servers, die es selbst sagen. */
+        /* 1c. DAS NETZ REISST NACH DEM ABSENDEN (dritte Lesung). Die Anfrage
+           kommt nie an, und ob der Server sie bekam, weiß der Browser nicht
+           — der Passkey liegt aber schon im Authenticator. Der Knopf bleibt
+           aus, und die Meldung sagt „neu laden". */
         await s.route('**/api/passkey_anlegen.php', r => r.abort());
         await s.fill('input[name="pk_bezeichnung"]', 'Abgerissen');
         await s.locator('[data-passkey-anlegen] [data-passkey-knopf]').click();

@@ -68,8 +68,8 @@
         return p[2] + '.' + p[1] + '.' + p[0];
     }
 
-    /* EIN FORMATIERER JE ART UND ZEITZONE, NICHT EINER JE WERT (Nr. 569).
-     * `new Intl.DateTimeFormat` ist teuer, `format()` ist es nicht: Ein
+    /* EIN FORMATIERER JE ART UND ZEITZONE, NICHT EINER JE WERT. `new
+     * Intl.DateTimeFormat` ist teuer, `format()` ist es nicht: Ein
      * Jahresexport baute ihn je Zeitfeld jeder Zeile neu — am Messstand
      * rund 35 s Eigenzeit fuer drei CSV-Dateien und die Dateinamen der
      * Spuren. Das Fach haelt die wenigen, die es gibt; die Einstellungen
@@ -929,7 +929,7 @@
             { feld: 'pat_ort_adresse', typ: 'text', einheit: '', beschreibung: 'pat_blob.loc.addr', pers: true, get: function (c) { return (c.pat && c.pat.loc) ? orEmpty(c.pat.loc.addr) : ''; } },
             { feld: 'pat_ort_lat', typ: 'dec', einheit: '', beschreibung: 'pat_blob.loc.lat', pers: true, get: function (c) { return (c.pat && c.pat.loc && c.pat.loc.lat != null) ? c.pat.loc.lat : ''; } },
             { feld: 'pat_ort_lon', typ: 'dec', einheit: '', beschreibung: 'pat_blob.loc.lon', pers: true, get: function (c) { return (c.pat && c.pat.loc && c.pat.loc.lon != null) ? c.pat.loc.lon : ''; } },
-            { feld: 'pat_ort_beschreibung', typ: 'text', einheit: '', beschreibung: 'pat_blob.site_desc (bis Web 3.2.0: Spalte site_desc)', pers: true, get: function (c) { return c.pat ? orEmpty(c.pat.site_desc) : ''; } },
+            { feld: 'pat_ort_beschreibung', typ: 'text', einheit: '', beschreibung: 'pat_blob.site_desc', pers: true, get: function (c) { return c.pat ? orEmpty(c.pat.site_desc) : ''; } },
             // Manueller Abfahrtort: nur bei abfahrt_regel = manual belegt. Er
             // liegt im pat_blob und ist deshalb `pers` — anders als die REGEL
             // daneben, die keinen Ort verrät.
@@ -964,9 +964,9 @@
         { feld: 'diensttag', typ: 'date', einheit: '', beschreibung: 'days.day — Datum des Dienstbeginns, Sortier- und Anzeigewert', get: function (c) { return c.d.day; } },
         { feld: 'dienst_beginn', typ: 'ts', einheit: '', beschreibung: 'days.started_at — echter Dienstbeginn', get: function (c) { return isoOffset(c.d.started_at, APP_TZ); } },
         { feld: 'dienst_ende', typ: 'ts', einheit: '', beschreibung: 'days.ended_at — echtes Dienstende', get: function (c) { return isoOffset(c.d.ended_at, APP_TZ); } },
-        { feld: 'rettungsmittel', typ: 'text', einheit: '', beschreibung: 'Bezeichnung, eingefroren beim Anlegen (E8)', get: function (c) { return orEmpty(c.d.vehicle); } },
+        { feld: 'rettungsmittel', typ: 'text', einheit: '', beschreibung: 'Bezeichnung, eingefroren beim Anlegen', get: function (c) { return orEmpty(c.d.vehicle); } },
         { feld: 'art', typ: 'text', einheit: '', beschreibung: 'luft | boden | (leer = ohne Zuordnung)', get: function (c) { return ART_TEXT(c.d.kind); } },
-        { feld: 'standort', typ: 'text', einheit: '', beschreibung: 'Standort, eingefroren beim Anlegen (E8)', get: function (c) { return orEmpty(c.d.base); } },
+        { feld: 'standort', typ: 'text', einheit: '', beschreibung: 'Standort, eingefroren beim Anlegen', get: function (c) { return orEmpty(c.d.base); } },
         { feld: 'faehigkeiten', typ: 'text', einheit: '', beschreibung: 'eingefrorene Fähigkeiten, mit Komma getrennt: winch, bergwacht', get: function (c) { return (c.d.capabilities || []).join(', '); } }
     ]
         .concat(crewSpalten('crew_', 'Besatzung', function (c, r) {
@@ -990,8 +990,8 @@
            `rettungsmittel` bleibt der volle Name: Wer die Datei
            auswertet, kennt die Abkürzung des Hauses nicht. Die Spalte macht den
            Export vollständig, sie ersetzt nichts. */
-        { feld: 'typ', typ: 'text', einheit: '', beschreibung: 'Typ des Rettungsmittels, eingefroren beim Anlegen (E8): standard | bergwacht | veranstaltung | sonstiges; leer = ohne Rettungsmittel', get: function (c) { return orEmpty(c.d.vehicle_typ); } },
-        { feld: 'rettungsmittel_kurz', typ: 'text', einheit: '', beschreibung: 'Kurzname des Rettungsmittels, eingefroren beim Anlegen (E8); leer = keiner gesetzt. Die volle Bezeichnung steht in `rettungsmittel`', get: function (c) { return orEmpty(c.d.vehicle_kurz); } }
+        { feld: 'typ', typ: 'text', einheit: '', beschreibung: 'Typ des Rettungsmittels, eingefroren beim Anlegen: standard | bergwacht | veranstaltung | sonstiges; leer = ohne Rettungsmittel', get: function (c) { return orEmpty(c.d.vehicle_typ); } },
+        { feld: 'rettungsmittel_kurz', typ: 'text', einheit: '', beschreibung: 'Kurzname des Rettungsmittels, eingefroren beim Anlegen; leer = keiner gesetzt. Die volle Bezeichnung steht in `rettungsmittel`', get: function (c) { return orEmpty(c.d.vehicle_kurz); } }
     ]);
 
     var FIELD_DEFS_RUHEZEITEN = [
@@ -1204,9 +1204,9 @@
      *  api/export_data.php) und baut die GPX-Dateien. Liefert außerdem, welche
      *  mission_id/rest_id welche Datei bekommen hat (für track_datei in den CSVs).
      *
-     *  MIT `archiv` (Nr. 569) GEHT JEDE GPX-DATEI SOFORT INS ARCHIV und wird
-     *  nicht aufgehoben: `files` nennt dann nur noch die Namen. Ein Jahr sind
-     *  am Messstand 8100 Dateien mit zusammen rund 320 MB Text — alle zugleich
+     *  MIT `archiv` GEHT JEDE GPX-DATEI SOFORT INS ARCHIV und wird nicht
+     *  aufgehoben: `files` nennt dann nur noch die Namen. Ein Jahr sind am
+     *  Messstand 8100 Dateien mit zusammen rund 320 MB Text — alle zugleich
      *  im Speicher, bis das Packen begann. Gepackt belegen sie ein Zehntel.
      *
      *  DIE STÜCKE EINES BLOCKS WERDEN ZUSAMMEN GEÖFFNET, nicht eine Spur nach
@@ -1334,9 +1334,9 @@
      *  `add(name, inhalt)` nimmt Text oder Uint8Array, `schliessen(name)`
      *  schließt ab und löst den Download aus.
      *
-     *  TEXT GEHT ALS UTF-8-BYTES HINEIN, NICHT ÜBER `zip.TextReader`
-     *  (Nr. 569). Der baut je Datei einen Blob und liest ihn scheibenweise
-     *  zurück; bei 8100 GPX-Dateien war das am Messstand die Hälfte der
+     *  TEXT GEHT ALS UTF-8-BYTES HINEIN, NICHT ÜBER `zip.TextReader`.
+     *  Der baut je Datei einen Blob und liest ihn scheibenweise zurück;
+     *  bei 8100 GPX-Dateien war das am Messstand die Hälfte der
      *  Packzeit. Die Bytes sind dieselben. */
     function zipOeffnen(password) {
         var writer = new zip.Uint8ArrayWriter();
@@ -1402,16 +1402,14 @@
     }
 
     /** Dateiname nach dem Muster
-     *  einsatzdokumentation_export_TT-MM-JJJJ_<profil>_<inhalt>_<schutz>_<konto>.<endung>
+     *  nadoku_export_TT-MM-JJJJ_<profil>_<inhalt>_<schutz>_<konto>.<endung>
      *  Das Datum ist der Tag der Erstellung, nicht der Zeitraum — der steht in
      *  der Datei selbst (Titelzeile bzw. LIESMICH.txt).
      *
-     *  'einsatzdokumentation', nicht 'luftrettungsdokumentation': Ein Archiv
-     *  mit bodengebundenen Notarzteinsaetzen hiesse sonst nach einer
-     *  Rettungsart, die darin gar nicht vorkommt — und der
+     *  'nadoku' benennt die SOFTWARE, wie `creator` in der GPX-Datei: Der
      *  Dateiname ist die Angabe, die man noch sieht, wenn die Datei laengst in
-     *  einem fremden Ordner liegt. Aeltere Dateien behalten ihren Namen; der
-     *  Import erkennt Dateien an der Kopfzeile, nicht am Namen. */
+     *  einem fremden Ordner liegt. Der Import erkennt Dateien an der
+     *  Kopfzeile, nicht am Namen. */
     var PROFIL_KUERZEL = { a: 'standard', c: 'guteseele', b: 'csv' };
 
     /** Freitext -> dateisystemsicheres Segment. Umlaute werden nach deutscher
@@ -1461,7 +1459,7 @@
     function dateiName(fmt, endung, patient, verschluesselt) {
         var j = new Date();
         var datum = pad2(j.getDate()) + '-' + pad2(j.getMonth() + 1) + '-' + j.getFullYear();
-        return 'einsatzdokumentation_export_' + datum + '_'
+        return 'nadoku_export_' + datum + '_'
             + (PROFIL_KUERZEL[fmt] || 'export') + '_'
             + (patient ? 'mit-pers' : 'ohne-pers') + '_'
             + (verschluesselt ? 'verschl' : 'unverschl') + '_'
@@ -1550,8 +1548,8 @@
         var fmt = gewaehltesFormat();
 
         var alles = document.querySelector('input[name="exp_zr"]:checked').value === 'all';
-        /* Die Felder zeigen TT.MM.JJJJ (Konzept OF, E-OF-54); verglichen
-           und gefiltert wird mit ISO. */
+        /* Die Felder zeigen TT.MM.JJJJ; verglichen und gefiltert wird
+           mit ISO. */
         var von = alles ? null : EdFormat.datumLesen($('exp_von').value);
         var bis = alles ? null : EdFormat.datumLesen($('exp_bis').value);
         if (!alles && (!von || !bis)) {
@@ -1617,8 +1615,8 @@
             }
 
             var titel = alles
-                ? 'Einsatzdokumentation – gesamter Zeitraum'
-                : 'Einsatzdokumentation ' + dmyDE(von) + ' – ' + dmyDE(bis);
+                ? 'Gen-EM NAdoku – Einsätze, gesamter Zeitraum'
+                : 'Gen-EM NAdoku – Einsätze ' + dmyDE(von) + ' – ' + dmyDE(bis);
 
             var built;
             /* Der Name der Datei, die WIRKLICH im Download landet.

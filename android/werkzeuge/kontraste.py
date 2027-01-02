@@ -7,24 +7,24 @@ Anlass: Nr. 116 (das Werkzeug mass nur, was in seiner Paarliste stand).
 WOZU EIN EIGENES SKRIPT, wo tools/screenshots/kontrast.py doch existiert: Das
 dortige Werkzeug rechnet die Paare der WEBOBERFLAECHE nach -- Schnee, Rauch,
 Karten. Die App stellt andere Paare zusammen: weisse Schrift auf vollflaechig
-Rot (die beendenden Handlungen, E-S4-22a) und alles, was die Uhr auf Asphalt
-zeichnet. Diese Paare kommen im Web nicht vor und stuenden dort ungeprueft.
+Rot (die beendenden Handlungen) und alles, was die Uhr auf Asphalt zeichnet.
+Diese Paare kommen im Web nicht vor und stuenden dort ungeprueft.
 
 Die Werte kommen aus gemeinsam/res/values/farben.xml (Leitwerte) und
 values/rollen.xml bzw. values-night/rollen.xml (Rollen) -- also aus denselben
 Dateien, die die App benutzt, nicht aus einer Abschrift.
 
-ZWEI MODI (seit Android 0.22.0, E-MA-29). Das Handy liest seine Farben ueber
-`Rolle.x` (`rolle_x`), hell aus `values/`, dunkel aus `values-night/`. Ein
-Paar, in dem eine Rolle steht, wird in BEIDEN Modi gerechnet und muss in
-beiden halten; ein Paar nur aus Leitwerten (Kopfleiste, Uhr) einmal.
+ZWEI MODI. Das Handy liest seine Farben ueber `Rolle.x` (`rolle_x`), hell
+aus `values/`, dunkel aus `values-night/`. Ein Paar, in dem eine Rolle
+steht, wird in BEIDEN Modi gerechnet und muss in beiden halten; ein Paar
+nur aus Leitwerten (Kopfleiste, Uhr) einmal.
 
 ZIELWERTE (WCAG 2.1):
   4,5:1  normale Schrift (AA)
   3,0:1  grosse Schrift ab 18,66 px fett / 24 px, und GRAFISCHE Objekte
          (1.4.11) -- Punkte, Cursor, Rahmen und Linien von Bedienelementen
 
-ZWEI PRUEFUNGEN (seit Android 0.16.0, Konzept AR, E-AR-09):
+ZWEI PRUEFUNGEN:
 
   1. Jedes Paar der Liste erreicht seinen Zielwert.
   2. VOLLSTAENDIGKEIT JE MODUL UND ROLLE. Jede Farbe, die im Quelltext eines
@@ -106,9 +106,9 @@ PAARE = [
     # stand nie in einer Zahl, weil das Paar hier fehlte.
     ("uhr",   "Uhr: Dienst schwebt",          "marke_rosa",       "marke_asphalt",    4.5),
     ("uhr",   "Uhr: GPS sucht",               "marke_sand",       "marke_asphalt",    4.5),
-    # Seit 0.16.0 (AR-04): "Handy nicht erreichbar" war bis dahin `marke_rot`
-    # als Schrift -- 4,12:1, dieselbe Luecke wie B-S5Z-15 an einer zweiten
-    # Stelle. Gefunden von der Vollstaendigkeitspruefung.
+    # Seit 0.16.0: "Handy nicht erreichbar" in `marke_rot` als Schrift
+    # ergaebe 4,12:1, unter AA. Gefunden von der
+    # Vollstaendigkeitspruefung.
     ("uhr",   "Uhr: Handy nicht erreichbar",  "marke_rosa",       "marke_asphalt",    4.5),
     # -- Uhr, Asphalt als Grund --
     ("uhr",   "Uhr: Hauptschrift",            "marke_auf_dunkel", "marke_asphalt",    4.5),

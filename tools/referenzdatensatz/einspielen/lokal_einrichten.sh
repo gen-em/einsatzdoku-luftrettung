@@ -19,7 +19,7 @@
 # DIE VORGABEN SIND NICHT BELIEBIG. Sie sind die, die die Pruefmittel ohne
 # Schalter erwarten:
 #   admin@example.invalid / pruefstandzugang2026   kreislauf.py, aufnehmen.mjs
-#   demo@gen-em.org  / nadokudemo0815   Handbuch, aufnehmen.mjs, spurprobe
+#   demo@gen-em.org  / DEMO_PASSWORT (server/demo_lib.php)   Handbuch, aufnehmen.mjs, spurprobe
 #   bilderlauf-admin@probe.invalid, bilderlauf-support@probe.invalid
 #                    (pruefkonten.sh)       aufnehmen.mjs
 # Wer sie aendert, gibt sie jedem Werkzeug einzeln mit.
@@ -40,6 +40,8 @@ ADMIN=${ADMIN:-admin@example.invalid}
 ADMINPW=${ADMINPW:-pruefstandzugang2026}
 ADRESSE=${ADRESSE:-127.0.0.1:8080}
 TLS_PORT=${TLS_PORT:-8443}
+# Das Demo-Passwort steht einmal, in server/demo_lib.php.
+DEMOPW=$(sed -n "s/^const DEMO_PASSWORT = '\(.*\)';.*/\1/p" "$SERVER/demo_lib.php")
 JAR=$(mktemp)
 
 echo "== 1. Alte Installation abraeumen ($DB)"
@@ -82,7 +84,7 @@ ANTWORT=$(curl -s --noproxy '*' -b "$JAR" -c "$JAR" -X POST "http://$ADRESSE/ins
   --data-urlencode "smtp_host=127.0.0.1" --data-urlencode "smtp_port=2525" \
   --data-urlencode "smtp_user=noreply@example.invalid" --data-urlencode "smtp_pass=x" \
   --data-urlencode "smtp_from=noreply@example.invalid" \
-  --data-urlencode "smtp_from_name=Einsatzdoku")
+  --data-urlencode "smtp_from_name=Gen-EM NAdoku")
 LINK=$(printf '%s' "$ANTWORT" \
        | grep -o 'https\{0,1\}://[^"<[:space:]]*pw_handling.php[^"<[:space:]]*' | head -1)
 if [ -z "$LINK" ]; then
@@ -97,13 +99,13 @@ sh "$WURZEL/tools/referenzdatensatz/einspielen/lokal_starten.sh" >/dev/null
 
 echo "== 6. Admin-Passwort im Browser setzen"
 cd "$WURZEL/tools/referenzdatensatz/einspielen"
-# OHNE ROHRLEITUNG. Hier stand `node ... | sed 's/^/   /'`.
-# /bin/sh ist dash, und der Rueckgabewert einer Rohrleitung ist der des
-# LETZTEN Glieds -- `sed` gelingt immer. Das `set -e` oben griff deshalb
-# nicht: Scheiterte das Setzen des Passworts, lief das Skript weiter und
-# druckte am Ende Zugangsdaten, die es nie gesetzt hat. Ein stiller
-# Durchlauf mit falscher Erfolgsmeldung ist schlimmer als ein Abbruch.
-# `set -o pipefail` waere die naheliegende Loesung und geht in dash nicht.
+# OHNE ROHRLEITUNG. Nicht `node ... | sed 's/^/ /'`: /bin/sh ist dash,
+# und der Rueckgabewert einer Rohrleitung ist der des LETZTEN Glieds --
+# `sed` gelingt immer. Das `set -e` oben griff deshalb nicht: Scheiterte
+# das Setzen des Passworts, lief das Skript weiter und druckte am Ende
+# Zugangsdaten, die es nie gesetzt hat. Ein stiller Durchlauf mit
+# falscher Erfolgsmeldung ist schlimmer als ein Abbruch. `set -o
+# pipefail` waere die naheliegende Loesung und geht in dash nicht.
 PWLOG=$(mktemp)
 if NODE_PATH=${NODE_PATH:-/opt/node22/lib/node_modules} \
      node passwort_setzen.mjs "$LINK" "$ADMINPW" /tmp/admin-rc.json >"$PWLOG" 2>&1
@@ -130,9 +132,9 @@ echo "== 6a. Handbuch und Bilder nach server/doku kopieren"
 # Zahl nicht zuordnen kann, sucht sie in der eigenen Aenderung. Gemessen am
 # 21.09.2026; nach dem Kopierschritt 0.
 mkdir -p "$SERVER/doku"
-cp "$WURZEL/docs/Handbuch.md" "$WURZEL/docs/Was-ist-NAdoku.md" "$SERVER/doku/"
+cp "$WURZEL/docs/Handbuch.md" "$WURZEL/docs/Betreiberhandbuch.md" "$WURZEL/docs/Was-ist-NAdoku.md" "$SERVER/doku/"
 if [ -d "$WURZEL/docs/bilder" ]; then cp -r "$WURZEL/docs/bilder" "$SERVER/doku/"; fi
-echo "   Handbuch, Was-ist-NAdoku und $(ls "$WURZEL/docs/bilder" 2>/dev/null | wc -l) Bilder"
+echo "   Handbuch, Betreiberhandbuch, Was-ist-NAdoku und $(ls "$WURZEL/docs/bilder" 2>/dev/null | wc -l) Bilder"
 
 echo "== 6b. Zweitfaktor des Pruefkontos mit bekanntem Geheimnis"
 # Das Pruefkonto ist eine BetreiberIn, und fuer sie
@@ -158,5 +160,5 @@ php -r 'require_once "server/db.php"; require_once "server/demo_lib.php";
 
 echo "== fertig"
 echo "   https://127.0.0.1:$TLS_PORT/"
-echo "   $ADMIN / $ADMINPW   ·   demo@gen-em.org / nadokudemo0815"
+echo "   $ADMIN / $ADMINPW   ·   demo@gen-em.org / $DEMOPW"
 echo "   Admin- und Support-Pruefkonto: siehe pruefkonten.sh"

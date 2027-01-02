@@ -1,0 +1,28 @@
+{
+  "name": "NAdoku Web",
+  "short_name": "NAdoku Web",
+  "lang": "de",
+  "start_url": "../../index.php",
+  "scope": "../../",
+  "display": "standalone",
+  "theme_color": "#1a2e4d",
+  "background_color": "#fffcfa",
+  "icons": [
+    {
+      "src": "symbol-nadoku-hubschrauber-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "symbol-nadoku-hubschrauber-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "symbol-nadoku-hubschrauber-maskierbar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

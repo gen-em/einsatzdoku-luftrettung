@@ -63,12 +63,10 @@ const PASSWORT = 'geheim-probe-2026';
  * scheitert nicht, sie tut nur nichts; fünf Erwartungen dieser Probe standen
  * damit still auf „nicht erfüllt".
  *
- * DER SATZ VON FRÜHER GILT WEITER — nur anders durchgesetzt. Hier stand:
- * „Eine Probe, die eine Konfiguration verändert, ist keine Probe mehr,
- * sondern ein Eingriff." Es gibt jetzt keinen Weg mehr, der die Datei nicht
- * anfasst. Was bleibt, ist dafür zu sorgen, dass der Eingriff **nicht
- * überlebt**: `konfig_stellen()` legt den vorigen Stand zurück — auch bei
- * einer Ausnahme, auch bei `exit` (`register_shutdown_function`).
+ * Einen Weg, der die Datei nicht anfasst, gibt es nicht. Deshalb ist
+ * dafür gesorgt, dass der Eingriff **nicht überlebt**:
+ * `konfig_stellen()` legt den vorigen Stand zurück — auch bei einer
+ * Ausnahme, auch bei `exit` (`register_shutdown_function`).
  *
  * Ohne config.php laufen die Teile 1 bis 9 trotzdem — die Adapter brauchen
  * keine Installation. Teil 10 sagt dann, dass er ausfällt, statt zu schweigen. */
@@ -363,11 +361,11 @@ pruef('Keine Probedatei ist auf einer der Gegenstellen liegengeblieben',
 
 /* ---- DER ENGPASS WEIST AB, STATT IM KLARTEXT ZU SENDEN ------------------
  *
- * `sz_weg()` prüft POSITIV gegen den Katalog. Der zweite Fall
- * ist der wichtigere — ein `ENUM`, das je nach `sql_mode` zum Leerstring
- * wird, fiel vorher auf `ZielFtp` OHNE TLS zurück, und dann gingen
- * Nutzername und Passwort offen über Port 21. Gemessen wird beides an
- * `sz_verbindung_pruefen()`, also an dem Weg, der früher gesendet hätte. */
+ * `sz_weg()` prüft POSITIV gegen den Katalog. Der zweite Fall ist der
+ * wichtigere — ein `ENUM`, das je nach `sql_mode` zum Leerstring wird,
+ * fiel vorher auf `ZielFtp` OHNE TLS zurück, und dann gingen Nutzername
+ * und Passwort offen über Port 21. Gemessen wird beides an
+ * `sz_verbindung_pruefen()`, also an dem Weg, der sonst sendete. */
 foreach (['ftp' => 'das abgeschaffte Protokoll',
           ''    => 'ein LEERES Protokoll (die ENUM-Falle)'] as $prot => $was) {
     $e = sz_verbindung_pruefen(zielAttrappe(400 + strlen($prot), $prot, P_FTP, null));
@@ -429,12 +427,12 @@ if ($db === null) {
 
     /* DER DOPPELNAME UND DAS PROTOKOLL SIND ZWEI DINGE.
      *
-     * Hier stand EIN Aufruf: derselbe Name UND `protokoll => 'ftp'`. Er wurde
-     * abgewiesen — aber am NAMEN (`sicherungsziel_lib.php`, Doppelnamen-
-     * Prüfung), denn `ftp` war damals zulässig. Ohne das wäre er weiter
-     * grün gewesen und hätte etwas anderes gemessen als draufsteht: eine
-     * Erwartung, die stumpf wird, ohne rot zu werden (Fund F-G). Jetzt zwei
-     * Aufrufe, jeder mit genau einem Grund. */
+     * EIN Aufruf mit demselben Namen UND `protokoll => 'ftp'` genuegt
+     * nicht. Er würde abgewiesen — aber am NAMEN
+     * (`sicherungsziel_lib.php`, Doppelnamen-Prüfung). Ohne das wäre er
+     * weiter grün gewesen und hätte etwas anderes gemessen als draufsteht:
+     * eine Erwartung, die stumpf wird, ohne rot zu werden (Fund F-G).
+     * Deshalb zwei Aufrufe, jeder mit genau einem Grund. */
     [$ok2, $f2] = sz_speichern(null, [
         'name' => 'Versandprobe SFTP', 'protokoll' => 'sftp', 'host' => HOST,
         'port' => 22, 'nutzer' => 'x', 'pfad' => '/', 'passiv' => 1, 'aktiv' => 1,
@@ -454,12 +452,12 @@ if ($db === null) {
           !in_array('ftp', array_column(sz_alle(), 'protokoll'), true),
           implode(', ', array_unique(array_column(sz_alle(), 'protokoll'))) ?: '(keine)');
 
-    /* UND DIE DATENBANK SELBST NIMMT ES NICHT MEHR AN.
-     * Ein ENUM, das den Wert noch kennt, zwingt die Anwendung, ein solches
-     * Ziel zu umschiffen (Plakette „wird übergangen"). Deshalb steht
-     * er nicht mehr im Schema — gemessen am Typ der Spalte UND an einem
-     * Schreibversuch an der Anwendung vorbei: Je nach `sql_mode` bricht er
-     * ab oder macht einen Leerstring daraus, ein `ftp` steht danach nie da. */
+    /* UND DIE DATENBANK SELBST NIMMT ES NICHT AN. Ein ENUM, das den Wert
+     * noch kennt, zwingt die Anwendung, ein solches Ziel zu umschiffen
+     * (Plakette „wird übergangen"). Deshalb steht er nicht mehr im Schema
+     * — gemessen am Typ der Spalte UND an einem Schreibversuch an der
+     * Anwendung vorbei: Je nach `sql_mode` bricht er ab oder macht einen
+     * Leerstring daraus, ein `ftp` steht danach nie da. */
     $typ = db_spalte_typ($db, 'backup_targets', 'protokoll');
     pruef('Das Schema kennt ftp nicht mehr (Migration 2026_09_25_ftp_entfernen)',
           $typ !== null && !str_contains($typ, "'ftp'"), (string)$typ);
@@ -557,11 +555,11 @@ if ($f === null) { $wegL->loeschen('liste/l.zip'); }
 $wegL->trennen();
 
 /* --- 11b: Aktives FTP ---------------------------------------------------
- * Der Schalter „passiver Modus" steht in der Oberflaeche und war bisher nur
- * in EINER Stellung gefahren. Aktives FTP heisst: Der SERVER baut die
+ * Der Schalter „passiver Modus" steht in der Oberflaeche und wird in beiden
+ * Stellungen gefahren. Aktives FTP heisst: Der SERVER baut die
  * Datenverbindung zum Klienten auf. Auf einem Webspace hinter NAT geht das
- * meist nicht — hier auf 127.0.0.1 geht es, und genau deshalb laesst es sich
- * hier pruefen. */
+ * meist nicht — hier auf 127.0.0.1 geht es, und genau deshalb laesst es
+ * sich hier pruefen. */
 $wegA = new ZielFtp(HOST, P_FTP, NUTZER, PASSWORT, PFAD_FTP, false, false);
 $zurueck = $datei . '.zurueck';
 $f = faengt(function () use ($wegA, $datei, $zurueck) {
@@ -578,7 +576,7 @@ $wegA->trennen();
 @unlink($zurueck);
 
 /* --- 11c: Ein Grundpfad, der nicht die Wurzel ist -----------------------
- * Im Betrieb heisst der Pfad `/backups/einsatzdoku` und nicht `/`. Damit
+ * Im Betrieb heisst der Pfad `/backups/nadoku` und nicht `/`. Damit
  * laeuft jeder Aufruf durch `sz_pfad()` mit zwei Bestandteilen statt einem —
  * und ein Fehler dort faellt bei `/` nicht auf. */
 $tiefFtp = rtrim(PFAD_FTP, '/') . '/tief/darunter';
@@ -721,13 +719,13 @@ if ($db12 === null) {
           && $zeile['behalten_komplett'] === null,
           'behalten_konto=' . var_export($zeile['behalten_konto'] ?? 'FEHLT', true));
 
-    /* ---- Lauf 0: noch kein Abdruck — der Job sendet nicht (KA-03, F-KA-09)
-     * Bis Web 24.11.0 verband er sich dann trotzdem und schickte Passwort
-     * und Sicherungen an jeden Hostschlüssel. Erst „Verbindung prüfen"
-     * übernimmt ihn; hier steht dafür `sz_fingerabdruck_merken()`. */
+    /* ---- Lauf 0: noch kein Abdruck — der Job sendet nicht Sonst
+     * gingen Passwort und Sicherungen an jeden Hostschlüssel. Erst
+     * „Verbindung prüfen" übernimmt ihn; hier steht dafür
+     * `sz_fingerabdruck_merken()`. */
     $budget = static fn(): float => 300.0;
     $l0 = sz_versand_schub($budget, 1.0);
-    pruef('Ohne gespeicherten Hostschlüssel sendet der Job nichts und sagt warum (F-KA-09)',
+    pruef('Ohne gespeicherten Hostschlüssel sendet der Job nichts und sagt warum',
           (int)$l0['gesendet'] === 0
           && str_contains(implode(' ', $l0['fehler']), 'noch kein Hostschlüssel gespeichert'),
           $l0['gesendet'] . ' Dateien, Fehler: ' . (implode(' | ', $l0['fehler']) ?: 'keine'));
@@ -930,7 +928,7 @@ if ($db13 === null) {
     pruef('Ein Ziel MIT Regel „eins je Konto" lässt sich anlegen', $ok13 === true,
           is_int($zid13) ? "Kennung $zid13" : implode(' ', (array)$zid13));
     $zid13 = (int)$zid13;
-    sz_fingerabdruck_merken($zid13, $sollAbdruck);   // ohne ihn sendet der Job nicht (KA-03)
+    sz_fingerabdruck_merken($zid13, $sollAbdruck);   // ohne ihn sendet der Job nicht
 
     /* NUR DIE EIGENEN ARCHIVE (Jahr 2020). Der
      * Versand schickt JEDES Archiv im Ordner, auch ein echtes, das der Job

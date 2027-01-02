@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/email_lib.php';   // ist_dublettenfehler()
 require_once __DIR__ . '/geraete_lib.php';  // geraet_vorgabename(), geraet_bezeichnung()
 require_once __DIR__ . '/einstieg_lib.php'; // erststart_erledigt()
 require_once __DIR__ . '/mail_lib.php';     // mail_einreihen()
 require_once __DIR__ . '/format_lib.php';   // datum_zeit_text()
-require_once __DIR__ . '/kontopaar_lib.php'; // kp_fuer_geraet() (F-KA-108)
+require_once __DIR__ . '/kontopaar_lib.php'; // kp_fuer_geraet()
 
 /**
  * KOPPLUNGSSITZUNGEN — die Schicht zwischen dem
@@ -221,10 +221,10 @@ function pair_geraet_da(PDO $pdo, string $deviceId, int $userId): bool
  */
 function pair_sitzung_beanspruchen(PDO $pdo, string $code, int $userId, ?string $nB = null): bool
 {
-    /* EIN GERAET MIT SCHLUESSEL NUR AN EIN KONTO MIT PAAR (F-KA-108). Ohne
-     * Kontopaar kann niemand den Vergleichswert rechnen, und das Geraet
-     * bekaeme nach dem Beanspruchen `n_b`, aber `kontoschluessel: null` —
-     * eine Sackgasse. Die Seite fragt das schon vorher (einstellungen.php,
+    /* EIN GERAET MIT SCHLUESSEL NUR AN EIN KONTO MIT PAAR. Ohne Kontopaar
+     * kann niemand den Vergleichswert rechnen, und das Geraet bekaeme nach
+     * dem Beanspruchen `n_b`, aber `kontoschluessel: null` — eine
+     * Sackgasse. Die Seite fragt das schon vorher (einstellungen.php,
      * `koppeln_bestaetigen`); hier steht es, damit es fuer JEDEN Weg gilt,
      * der beansprucht, und nicht nur fuer den, der heute vorbeikommt. */
     if (pair_herkunft_bereit($pdo)) {
@@ -235,7 +235,7 @@ function pair_sitzung_beanspruchen(PDO $pdo, string $code, int $userId, ?string 
         }
     }
     /* N_b GEHT MIT DEMSELBEN UPDATE — genau einmal, und nur zusammen mit
-     * dem Konto, das die Sitzung nimmt (KA-06d). Ohne die Spalten (Migration
+     * dem Konto, das die Sitzung nimmt. Ohne die Spalten (Migration
      * steht aus) bleibt es beim alten Weg. */
     if ($nB !== null && pair_herkunft_bereit($pdo)) {
         $st = $pdo->prepare(
@@ -252,7 +252,7 @@ function pair_sitzung_beanspruchen(PDO $pdo, string $code, int $userId, ?string 
 }
 
 /* =========================================================================
- * DIE HERKUNFT DER KOPPLUNG — Zusage und Vergleichswert (KA-06d, E-KA-61)
+ * DIE HERKUNFT DER KOPPLUNG — Zusage und Vergleichswert
  * =========================================================================
  *
  * Die Rechnung steht in `tools/proben/huelle/referenz.py` (Kopf „DER
@@ -266,8 +266,7 @@ function pair_sitzung_beanspruchen(PDO $pdo, string $code, int $userId, ?string 
  * ABGESCHLOSSEN wird eine Sitzung mit Geräteschlüssel erst, wenn BEIDE
  * zugestimmt haben: das Gerät (Ja) und die Webseite („Wert stimmt“). Wer
  * zuletzt kommt, legt das Gerät an (`pair_abschliessen()`). Eine Sitzung
- * ohne Geräteschlüssel schließt seit Web 26.0.0 nicht mehr ab (`pair.php`,
- * E-KA-102); bis dahin genügte dort das Ja (ältere App).
+ * ohne Geräteschlüssel schließt nicht ab (`pair.php`).
  *
  * BIS DIE MIGRATION `2026_11_13_kopplung_herkunft` GELAUFEN IST, gibt es
  * die Spalten nicht; `pair_herkunft_bereit()` sagt es, und dann koppelt
@@ -369,10 +368,10 @@ function pair_abschlussreif(array $s): bool
  */
 function pair_abschliessen(PDO $pdo, int $sitzungId): array
 {
-    /* `db_transaktion()` (CLAUDE.md 4): Der Rumpf gibt sein Ergebnis zurueck
-     * statt mittendrin zurueckzurollen — wo er nichts geschrieben hat, ist
-     * das Bestaetigen dasselbe wie ein Zurueckrollen. Bis Web 24.17.0 stand
-     * der Rahmen von Hand in pair.php (Ausnahme im Register, Z16). */
+    /* `db_transaktion()` (CLAUDE.md 4): Der Rumpf gibt sein Ergebnis
+     * zurueck statt mittendrin zurueckzurollen — wo er nichts geschrieben
+     * hat, ist das Bestaetigen dasselbe wie ein Zurueckrollen. Der Rahmen
+     * steht hier und nicht von Hand in pair.php. */
     $erg = db_transaktion($pdo, function (PDO $pdo) use ($sitzungId): array {
         $st = $pdo->prepare('SELECT * FROM pair_sessions WHERE id = ? FOR UPDATE');
         $st->execute([$sitzungId]);

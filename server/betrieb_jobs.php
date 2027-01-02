@@ -11,14 +11,14 @@ require_once __DIR__ . '/format_lib.php';   // datum_zeit_text(), zeit_relativ_k
  *
  * ZWEI KARTEN, EINE FRAGE: Läuft die Arbeit, die niemand sieht — und wenn
  * nein, woran hängt es? „Zustand" beantwortet den ersten Teil, „Auslöser" den
- * zweiten. Beide standen bisher auf der Wartungsseite zwischen sieben anderen
+ * zweiten. Beide stehen hier und nicht auf der Wartungsseite zwischen anderen
  * Blöcken.
  *
- * SEIT KONZEPT OF (OF-06, E-OF-10, -21, Bild `OF-P24-vorschlag.png`): oben
- * die offene Karte „Jobs vorübergehend pausieren", darunter der Zustand als
- * offene Karte, Auslöser, Auslieferungskette und Monitoring als Klappkarten
- * mit Stand und Plakette im Kopf. Wer nachsieht, ob die Arbeit läuft, liest
- * die ersten zwei Karten; die Tokens braucht nur, wer einrichtet.
+ * AUFBAU: oben die offene Karte „Jobs vorübergehend pausieren", darunter
+ * der Zustand als offene Karte, Auslöser, Auslieferungskette und Monitoring
+ * als Klappkarten mit Stand und Plakette im Kopf. Wer nachsieht, ob die
+ * Arbeit läuft, liest die ersten zwei Karten; die Tokens braucht nur, wer
+ * einrichtet.
  *
  * WARUM DAS ÜBERHAUPT SICHTBAR SEIN MUSS: Die Wartung ist gegenüber der
  * Anfrage still. Ein dauerhaft scheiternder Job ist von einem laufenden sonst
@@ -35,13 +35,13 @@ $pdo = db();
  * dreht hier ab. Die Folge — der alte Eintrag laeuft ins Leere — steht als
  * Rueckfrage daneben, damit sie niemanden ueberrascht.
  *
- * EINMAL GEZEIGT, KEINE UMLEITUNG (seit Web 24.12.0, KA-03, F-KA-19,
- * E-KA-10). Die drei Tokens liegen nur noch gehasht; der Klartext steht
- * genau einmal in der Antwort, die ihn erzeugt hat (`$neuesToken`). Bis
- * dahin leitete die Seite nach dem POST um und las das Token danach frisch —
- * im Klartext, bei jedem Aufruf. Eine Umleitung ginge jetzt nur ueber die
- * Sitzungsdatei, und ein Geheimnis gehoert nicht hinein. Der Preis: Neuladen
- * fragt der Browser nach, und wer bestaetigt, erzeugt ein weiteres Token. */
+ * EINMAL GEZEIGT, KEINE UMLEITUNG. Die drei Tokens liegen nur gehasht; der
+ * Klartext steht genau einmal in der Antwort, die ihn erzeugt hat
+ * (`$neuesToken`). Die Seite leitet nach dem POST nicht um und liest das
+ * Token nicht frisch — sonst stuende es bei jedem Aufruf im Klartext da.
+ * Eine Umleitung ginge nur ueber die Sitzungsdatei, und ein Geheimnis
+ * gehoert nicht hinein. Der Preis: Neuladen fragt der Browser nach, und wer
+ * bestaetigt, erzeugt ein weiteres Token. */
 $jobsMeldung = null;
 /** Ein eben erzeugtes Token: ['karte' => …, 'wert' => …, 'titel' => …]. */
 $neuesToken = null;
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'kette
 /* Das Health-Token erzeugen oder die Abfrage abschalten — ohne Dateizugang.
  * Derselbe Weg wie bei den beiden Tokens darueber.
  * EIN Block fuer beide Handlungen, weil die Frische-Liste je Handlung genau
- * einen Aufruf zaehlt (Z43). */
+ * einen Aufruf zaehlt. */
 $healthMeldung = null;
 $healthAktion  = post_text('action');
 if ($_SERVER['REQUEST_METHOD'] === 'POST'
@@ -153,10 +153,10 @@ $JOB_PAUSE_DAUERN = [900 => '15 Min.', 1800 => '30 Min.',
  * neuer Frist. Eine Dauer, die nicht auf der Liste steht, aendert nichts und
  * bleibt auf der Seite; ebenso ein Schreibfehler von `jobs_pause()`.
  *
- * OHNE ANKER: Die Karte „Jobs vorübergehend pausieren" steht als erste unter
- * dem Titel, und dort steht auch die Meldung. Sie traegt keine `id` — mit
- * einer stuende sie als fuenfter Unterpunkt in der Leiste (`menue.js` liest
- * `.karte[id]`), und das freigegebene Bild (OF-P24) zeigt vier. Der Ort der
+ * OHNE ANKER: Die Karte „Jobs vorübergehend pausieren" steht als erste
+ * unter dem Titel, und dort steht auch die Meldung. Sie traegt keine `id` —
+ * mit einer stuende sie als fuenfter Unterpunkt in der Leiste (`menue.js`
+ * liest `.karte[id]`), und das freigegebene Bild zeigt vier. Der Ort der
  * Meldung heisst trotzdem `k-pause`, damit `flash_holen()` sie zuordnet. */
 $pauseMeldung = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST'
@@ -235,8 +235,8 @@ if ($letzterLauf === null) {
                                      : ui_plakette('läuft', ['ton' => 'gruen']));
 }
 
-/* OB EIN TOKEN EINGERICHTET IST — nicht welches (KA-03): true/false, null =
- * nicht lesbar (Datenbank). Den Wert kennt nur, wer ihn eben erzeugt hat. */
+/* OB EIN TOKEN EINGERICHTET IST — nicht welches: true/false, null = nicht
+ * lesbar (Datenbank). Den Wert kennt nur, wer ihn eben erzeugt hat. */
 $jobsDa = null;
 try { $jobsDa = jobs_token_eingerichtet(); } catch (Throwable $ex) { $jobsDa = null; }
 $ketteDa = null;
@@ -260,16 +260,14 @@ ui_seite_start(['titel' => 'Hintergrundjobs']);
 
   <?php /* ---- Jobs vorübergehend pausieren -------------------------------
      *
-     * EINE EIGENE KARTE OBEN (Konzept OF, E-OF-10, -21). Bis Web 24 stand
-     * „Anhalten" als letzter Abschnitt der Zustandskarte, unter elf Zeilen —
-     * wer die Jobs in Eile stillstellen wollte, suchte den Knopf.
+     * EINE EIGENE KARTE OBEN.
      *
      * DIE RUECKFRAGE NENNT DEN PREIS VOLLSTAENDIG — alle Jobs, auch das
      * geplante Komplett-Backup und den Mailversand. Neben einem Knopf ist
      * sie die Entscheidungsgrundlage.
      *
      * Ohne Tabelle `jobs` (vor der Migration) gibt es nichts zu pausieren;
-     * die Karte entfaellt dann, wie bisher das Formular. */ ?>
+     * die Karte entfaellt dann. */ ?>
   <?php if ($jobs !== []): ?>
     <?php ui_karte_start(['titel' => 'Jobs vorübergehend pausieren',
         'plakette' => $jobPause !== null
@@ -334,9 +332,9 @@ ui_seite_start(['titel' => 'Hintergrundjobs']);
          sie kommt mit einer Migration unter <a href="betrieb_updates.php">Updates</a>.</p>
     <?php else: foreach ($jobs as $j): ?>
       <?php
-        /* ZWEI PLAKETTEN, DIE NICHT UMBRECHEN (E-OF-21): der Zeitpunkt kurz
-           („heute 23:24" statt „08.11.2026, 23:24") und der Auslöser in
-           Worten. Rückstand und Fehler kommen nur dazu, wenn es sie gibt. */
+        /* ZWEI PLAKETTEN, DIE NICHT UMBRECHEN: der Zeitpunkt kurz („heute
+           23:24" statt „08.11.2026, 23:24") und der Auslöser in Worten.
+           Rückstand und Fehler kommen nur dazu, wenn es sie gibt. */
         $plaketten = ui_plakette(zeit_relativ_kurz($j['letzter_lauf']),
                                  ['ton' => $j['letzter_lauf'] ? 'blau' : 'neutral']);
         $weg = (string)($j['letzter_ausloeser'] ?? '');
@@ -365,19 +363,19 @@ ui_seite_start(['titel' => 'Hintergrundjobs']);
      * Drei Wege zur selben Arbeit, damit die Hosterwahl offen bleibt. Die
      * Reihenfolge hier ist die Empfehlung: Kommandozeile zuerst.
      *
-     * ZUGEKLAPPT (E-OF-21, E-OF-42): Stand und Plakette sagen im Kopf, ob
-     * ein Weg eingerichtet ist; aufklappen muss nur, wer ihn einrichtet. Seit
-     * Web 24.12.0 (KA-03) steht ein Token nur in der Antwort, die es erzeugt
-     * hat — mit „Kopieren", damit es nicht abgetippt wird —, sonst steht da,
-     * ob eines eingerichtet ist. Mit einer Meldung steht die Karte offen. */ ?>
+     * ZUGEKLAPPT: Stand und Plakette sagen im Kopf, ob ein Weg eingerichtet
+     * ist; aufklappen muss nur, wer ihn einrichtet. Ein Token steht nur in
+     * der Antwort, die es erzeugt hat — mit „Kopieren", damit es nicht
+     * abgetippt wird —, sonst steht da, ob eines eingerichtet ist. Mit
+     * einer Meldung steht die Karte offen. */ ?>
   <?php ui_karte_start(['titel' => 'Auslöser', 'id' => 'k-ausloeser', 'zu' => true,
                         'offen' => $jobsMeldung !== null,
                         'stand' => $ausloeserStand, 'plakette' => $ausloeserPlakette]); ?>
     <?php if ($jobsMeldung): ?>
       <?= ui_meldung_markup($jobsMeldung[0], $jobsMeldung[1]) ?>
     <?php endif; ?>
-    <?php /* EIN SATZ JE KARTE. Die Erklaerung steht im Handbuch 12.4, „Die
-             drei Auslöser, Budget und Reihenfolge". Die Warnung zur Adresse
+    <?php /* EIN SATZ JE KARTE. Die Erklaerung steht im Betreiberhandbuch,
+             „Hintergrundjobs". Die Warnung zur Adresse
              bleibt als Meldung. */ ?>
     <p class="feld-hinweis">Einer der drei Wege genügt; ohne Einrichtung läuft
        die Arbeit huckepack auf den Anfragen mit.</p>
@@ -464,8 +462,8 @@ ui_seite_start(['titel' => 'Hintergrundjobs']);
      * zwei Karten darueber — Codeblock mit „Kopieren", Warnmeldung, leise
      * Knoepfe mit Rueckfrage —, kein neuer (`CLAUDE.md` 5).
      *
-     * „Keine Abfrage eingerichtet" stand bis Web 24 als zweiter Absatz in der
-     * Karte; es ist jetzt ihr Stand im Kopf — ein Satz je Karte. */ ?>
+     * „Keine Abfrage eingerichtet" ist der Stand im Kopf der Karte — ein Satz
+     * je Karte. */ ?>
   <?php ui_karte_start(['titel' => 'Monitoring', 'id' => 'k-health', 'zu' => true,
                         'offen' => $healthMeldung !== null,
                         'stand' => $healthDa === null ? 'Token nicht lesbar'
@@ -521,7 +519,7 @@ ui_seite_start(['titel' => 'Hintergrundjobs']);
   <?php ui_karte_ende(true); ?>
   <?php /* KEINE KARTE „WAS HIER GILT":
            Budget, Reihenfolge, Pausieren auf der Kommandozeile und „Ein
-           Rückstand ist kein Fehler" stehen im Handbuch 12.4. */ ?>
+           Rückstand ist kein Fehler" stehen im Betreiberhandbuch. */ ?>
 
 <?php ui_geruest_ende(); ?>
 <?php ui_seite_ende(['skripte' => ['assets/kopieren.js']]); ?>

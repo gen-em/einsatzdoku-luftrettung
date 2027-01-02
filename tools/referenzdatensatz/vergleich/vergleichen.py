@@ -37,6 +37,8 @@ import pathlib
 import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[0]))
+from demo_zugang import DEMO_PASSWORT  # noqa: E402
 sys.path.insert(0, str(HIER))
 
 import lesen          # noqa: E402
@@ -109,15 +111,14 @@ class Ausnahmen:
     Eine Regel trifft, wenn Bereich und Feld passen und — falls angegeben —
     auch die Werte davor und danach. `*` steht fuer „jedes Feld".
 
-    SEIT DEM DEMO-AUSBAU AUCH DER SCHLUESSEL (`schluessel_regex`), und der
-    Grund ist ein Fund: Die Regel `diensttage/*` mit Art `fehlt` erklaerte
-    zwei benannte Faelle — den Diensttag ohne Einsatz und den zweiten Dienst
-    an einem Kalendertag — und verschluckte dabei JEDEN fehlenden Diensttag.
-    Die Probe aufs Exempel („Zeile in diensttage.csv entfernt") lief deshalb
-    ins Leere: Sie entfernte eine Zeile, der Vergleich meldete sie, die Regel
-    erklaerte sie weg, und die Probe zaehlte null. Sie stand seither auf
-    9 von 10 und niemand hat hingesehen, weil `kreislauf.py`
-    `--testabweichung` nicht faehrt.
+    AUCH DER SCHLUESSEL (`schluessel_regex`), und der Grund ist ein Fund:
+    Die Regel `diensttage/*` mit Art `fehlt` erklaerte zwei benannte Faelle
+    — den Diensttag ohne Einsatz und den zweiten Dienst an einem Kalendertag
+    — und verschluckte dabei JEDEN fehlenden Diensttag. Die Probe aufs
+    Exempel („Zeile in diensttage.csv entfernt") lief deshalb ins Leere: Sie
+    entfernte eine Zeile, der Vergleich meldete sie, die Regel erklaerte sie
+    weg, und die Probe zaehlte null. `kreislauf.py` faehrt
+    `--testabweichung` nicht; wer hier etwas aendert, faehrt sie selbst.
 
     Eine Ausnahme ist kein Filter — sie beschreibt EINEN Fall. Wo der Fall am
     Schluessel haengt, gehoert der Schluessel in die Regel.
@@ -577,7 +578,7 @@ def main() -> int:
     p.add_argument("referenz")
     p.add_argument("aktuell")
     p.add_argument("--art", choices=["csv", "edbak"], required=True)
-    p.add_argument("--passwort", default="nadokudemo0815",
+    p.add_argument("--passwort", default=DEMO_PASSWORT,
                    help="Backup-Passwort der Referenzdatei")
     p.add_argument("--passwort-aktuell", default=None,
                    help="abweichendes Passwort der Vergleichsdatei")

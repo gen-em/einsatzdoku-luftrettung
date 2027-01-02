@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /* WRAP_PW_RE und WRAP_RC_RE — die beiden Hüllen-Ausdrücke der gemeinsamen
  * Prüfschicht (CLAUDE.md 4). Sie stehen dort und nicht hier, weil sie zu den
  * Formaten der Anwendung gehören; gebraucht werden sie in
@@ -80,7 +80,7 @@ require_once __DIR__ . '/konfig_lib.php';
  * plus Zugang zum Backup-Ziel, getrennt aufbewahrt. Ohne ihn sind die
  * Zugangsdaten der Ziele verloren (neu eintragen, mehr nicht) und ein
  * versiegeltes Komplettbackup ist Müll (das ist die schwere Folge). Das
- * Runbook in `docs/Technik.md` sagt es an der Stelle noch einmal.
+ * Betreiberhandbuch sagt es an der Stelle noch einmal.
  *
  * WAS PASSIERT, WENN ER SICH ÄNDERT — EIN VORGANG.
  * Wer `server_key` von Hand ändert, macht alles Versiegelte stumm.
@@ -414,11 +414,10 @@ function konto_anteil(int $userId, string $roh): string
 /**
  * Die Anteil-Kennung, die eine Schlüsselhülle im Präfix trägt — oder null.
  *
- * Eine Hülle mit Anteil lautet `edka2:<kennung>:<base64>`; eine
- * ohne Anteil `edk2:<base64>` (seit Web 27.0.0 die einzigen Formen; bis
- * dahin auch `edka1:`, `edk1:` und Text ohne Präfix). An dieser
- * einen Stelle wird das gelesen, serverseitig — der Server öffnet dabei
- * nichts und kann es auch nicht.
+ * Eine Hülle mit Anteil lautet `edka2:<kennung>:<base64>`; eine ohne
+ * Anteil `edk2:<base64>` (die einzigen Formen). An dieser einen Stelle
+ * wird das gelesen, serverseitig — der Server öffnet dabei nichts und
+ * kann es auch nicht.
  *
  * WOZU DER SERVER DAS ÜBERHAUPT BRAUCHT, obwohl er keine Hülle öffnet: Er
  * muss zwei Dinge entscheiden, für die die Kennung reicht. Erstens, ob eine
@@ -465,7 +464,7 @@ function schluessel_marke_lesen(string $k): ?string
 function schluessel_marke_setzen(string $k, string $v): void
 {
     /* `app_state_setzen()` faengt und protokolliert selbst — mit dem
-     * Schluesselnamen, also derselben Auskunft wie die Zeile, die hier stand. */
+     * Schluesselnamen. */
     app_state_setzen($k, $v);
 }
 
@@ -673,7 +672,7 @@ function konto_anteile(int $userId): array
  * Kandidat PBKDF2 und bcrypt. Ein gefundenes Passwort führte über eine
  * Anmeldung zum Anteil und damit zu allen `pat_blob` des Kontos. Der Satz
  * „ein Abzug allein genügt nicht mehr für einen Offline-Angriff auf das
- * Passwort" (`CLAUDE.md` 4, `Technik.md` 3) war falsch.
+ * Passwort" (`CLAUDE.md` 4, `Technik.md` 5.2) war falsch.
  *
  * WAS JETZT GILT. Gespeichert wird
  *
@@ -700,7 +699,7 @@ function konto_anteile(int $userId): array
  * Anmeldung sagt es ausdrücklich (`anteil_fehlt`), statt „Passwort falsch"
  * zu behaupten. Der Rückweg ist „Passwort vergessen" mit dem
  * Wiederherstellungsschlüssel und danach das Nachtragen vom Schlüsselblatt
- * (Runbook, `Technik.md` 13).
+ * (Betreiberhandbuch, „… die Anmeldung „Server-Anteil fehlt" sagt").
  *
  * DAS DEMO-KONTO BEKOMMT KEINEN PFEFFER. Sein Passwort ist öffentlich,
  * und es bekommt auch keinen Anteil.
@@ -755,7 +754,7 @@ function anmeldehash_bilden(int $userId, string $token, bool $istDemo = false): 
  * nicht als „falsch" beim Aufrufer ankommen, sonst sieht eine verlorene
  * Konfiguration aus wie ein falsches Passwort, für jedes Konto zugleich.
  *
- * Ein Wert ohne Präfix ist der alte bcrypt-Hash und wird geprüft wie bisher.
+ * Ein Wert ohne Präfix ist der alte bcrypt-Hash und wird als solcher geprüft.
  */
 function anmeldehash_pruefen(int $userId, string $token, string $hash): string
 {

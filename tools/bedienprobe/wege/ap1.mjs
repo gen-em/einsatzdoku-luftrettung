@@ -34,8 +34,8 @@ async function offeneListen(seite) {
 /** Das Transportziel sichtbar machen: `show_if` haengt an der Transportart. */
 async function transportzielAuf(seite) {
   await seite.evaluate(() => {
-    /* Seit Web 24.8.0 eine Segmentwahl (Radiofelder) statt einer Liste
-       (Konzept OF, E-OF-33); `click()` loest `change` aus wie die Hand. */
+    /* Eine Segmentwahl (Radiofelder) statt einer Liste; `click()` loest
+       `change` aus wie die Hand. */
     const amb = document.querySelector('input[name="f_transport_mode"][value="ambulant"]');
     if (amb && amb.checked) {
       document.querySelector('input[name="f_transport_mode"][value="air"]').click();

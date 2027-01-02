@@ -14,6 +14,207 @@ Update nur die tatsächlich geänderten Dateien neu geladen werden. Die
 Uhr-Version steht auf der Sync-Seite. Die Stände 1.0 bis 1.2 unten sind die
 frühen Spezifikations-Stände des Gesamtprojekts, vor der getrennten Zählung.
 
+## [Web 28.4.3] — unveröffentlicht
+
+### Geändert
+
+- **Web — die übrigen Dokumente sind neu gefasst.** Backup- und Export-Format,
+  Gestaltungsrichtlinie, Prüfablauf, README und „Was ist NAdoku?" beschreiben
+  nur noch, was gilt; was früher war, steht in der Historie.
+- **Web — das Blatt „Felder" einer Exportdatei nennt keine alten Spaltennamen
+  mehr.** Der Hinweis galt einer Fassung, die niemand mehr einsetzt.
+
+## [Web 28.4.2] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-13.
+
+### Geändert
+
+- **Web — die technische Dokumentation ist neu geschrieben.** Sie war auf über
+  15 000 Zeilen gewachsen und hielt zu jeder Stelle fest, was dort früher
+  galt; wer etwas ändern wollte, fand die geltende Regel zwischen den
+  überholten. Jetzt steht in 17 Kapiteln, wie die Anwendung gebaut ist und was
+  ohne die jeweilige Stelle bräche, und alle Verweise aus Code und Werkzeugen
+  nennen die neuen Nummern. Fehlt die `config.php`, verweist die Meldung auf
+  die Installationsanleitung.
+
+## [Web 28.4.1] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-11.
+
+### Geändert
+
+- **Web — das Handbuch ist neu geschrieben.** Es war auf über 4 500 Zeilen
+  gewachsen und erzählte zu jeder Funktion mit, wie sie früher war; wer nur
+  wissen wollte, wie man einen Einsatz nachträgt, fand es kaum. Jetzt hat jede
+  Aufgabe höchstens fünf Schritte und die wichtigen ein Bild, und
+  Meldungen, Tasten und Felder stehen hinten zum Nachschlagen. Das „?" auf den
+  Seiten zum Verschieben, Zusammenführen und Löschen öffnet die passende
+  Stelle statt des Anfangs. Die Messwerte der Uhrentasten liegen jetzt beim
+  Werkzeug, das sie misst.
+
+### Neu
+
+- **Anleitung zum Selbsthosting** (`docs/Installation.md`). Wer eine eigene
+  Anlage aufsetzen wollte, musste sich den Weg aus dem Technikdokument und
+  dem Bauskript der App zusammensuchen. Jetzt steht er an einer Stelle, vom
+  Hochladen bis zur eigenen App, auch für nginx.
+
+## [Web 28.4.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-10.
+
+### Neu
+
+- **Web — das Betreiberhandbuch.** Verwaltung, Betrieb und Notfälle standen
+  bisher auf zwei Kapitel des Handbuchs und einen Teil der Technik verteilt;
+  wer nur dokumentiert, las daran vorbei, und wer im Notfall suchte, suchte an
+  drei Stellen. Jetzt ist es ein Dokument mit eigener Seite, lesbar ohne
+  Anmeldung, in der Wartung und mit leerer Datenbank, samt „Was tun, wenn …"
+  und einer Vorlage für die Betriebsakte. Das „?" der Seiten unter Verwaltung
+  und Betrieb führt dorthin. Die Adressen auf schon gedruckten Blättern kommen
+  weiter an der richtigen Stelle an.
+
+## [Web 28.3.1 · Android 0.27.2 · Uhr 6.0.3] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-09.
+
+### Geändert
+
+- **Alle — die Kommentare im Code sagen den Grund und erzählen keine
+  Geschichte mehr.** Rund 1 500 Sätze beschrieben, was früher an einer Stelle
+  stand; wer den Code zum ersten Mal liest, braucht stattdessen, warum sie
+  heute so ist. Auch die Fassungsgeschichte in `version.php`,
+  `version.properties` und `Const.mc` entfällt, sie steht hier. Am Verhalten
+  ändert sich nichts. Einige Meldungen und die Liste der Migrationen nennen
+  keine Paketnummern mehr.
+
+## [Web 28.3.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-07.
+
+### Neu
+
+- **Web — NAdoku lässt sich auf den Startbildschirm legen.** Dort heißt es
+  „NAdoku Web", damit es nicht mit der Handy-App verwechselt wird, und öffnet
+  sich ohne Adressleiste. Das Symbol folgt dem gewählten Zeichen. Ohne Netz
+  geht es weiterhin nicht, denn ein Zwischenspeicher hielte geschützte Seiten
+  auf dem Gerät fest.
+
+## [Web 28.2.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-06.
+
+### Geändert
+
+- **Web — die Einsatztabellen zeigen Winde, Bergwacht, Sekundär und
+  Fehleinsatz in einer Spalte „Merkmale".** Vier fast leere Hakenspalten
+  schoben am Schreibtisch die Kilometer aus dem Bild. Jetzt stehen dort
+  dieselben Plaketten wie auf der Handykachel, in Suche,
+  Zeitraum-Übersicht und Tagesübersicht, und die Tabelle passt ab 1280 px
+  ganz hinein. Nach „Winde" allein lässt sich nicht mehr sortieren, dafür gibt
+  es den Filter der Suche.
+
+### Behoben
+
+- **Web — ein langer Text im Feld Alter machte die ganze Tabelle breit.** Er
+  bricht jetzt um.
+
+## [Web 28.1.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-05.
+
+### Neu
+
+- **Web — die NutzerInnen-Liste hat eine Spalte „Status".** Ein gesperrtes
+  Konto trug bisher nur eine kleine Plakette neben der Adresse, ein
+  eingeladenes gar kein Zeichen. Jetzt steht bei jedem Konto, ob es aktiv,
+  eingeladen, unbestätigt, wartend oder gesperrt ist, und die Spalte lässt
+  sich sortieren. Dazu gibt es die Filter „Eingeladen" und „Gesperrt".
+
+### Geändert
+
+- **Web — das Demo-Konto wird nicht mehr gesichert.** Es setzt sich selbst
+  zurück, ein Backup davon ist wertlos und die Warnung darüber war Rauschen.
+  Es zählt in keiner Zahl, keiner Erinnerungsmail und keinem „Alle sichern"
+  mehr mit und zeigt „Demo, ohne Backup". Schon vorhandene Pakete bleiben
+  liegen, weil die Anwendung nie von selbst Backups löscht.
+
+### Behoben
+
+- **Web — lange Adressen liefen auf schmalen Handys unter die Plakette.** Sie
+  brechen jetzt um.
+
+## [Web 28.0.1] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-04.
+
+### Geändert
+
+- **Web — orange und rote Plaketten tragen ein Warnzeichen.** Bisher warnte
+  auf Status, Sicherungen und NutzerInnen allein die Farbe, und die Marke
+  verlangt an jeder Warnung ein Symbol. Merkmale wie „Winde" oder
+  „Bergwacht" und der Umfang einer Löschung bleiben ohne, weil sie nichts
+  melden, was zu tun wäre.
+
+### Behoben
+
+- **Web — dasselbe Wort hatte auf verschiedenen Seiten verschiedene Farben.**
+  „aktuell" am Konto-Backup war in der NutzerInnen-Liste blau und auf der
+  Statusseite grün; jetzt ist es überall grün, ebenso „läuft" und „an".
+  „räumt dort auf" an einem Backup-Ziel ist blau statt orange, weil es eine
+  Regel beschreibt und keine Aufmerksamkeit verlangt.
+
+## [Web 28.0.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-02. Nach dem Update: neues eigenes Backup, unter
+Konto-Backups „Alle sichern", Demo-Konto zurücksetzen.
+
+### Geändert
+
+- **Web — Backups von vor dieser Fassung lassen sich nicht mehr einspielen.**
+  Backup-Dateien tragen im Inneren jetzt die Kennung „nadoku", und danach
+  richtet sich, ob eine Datei jung genug ist. Bisher entschied die
+  Fassungsnummer; mit dem Neubeginn der Zählung bei 1.0 hätte die Anwendung
+  ihre eigenen Backups abgewiesen. Eine Übergangslösung gibt es bewusst
+  nicht, das Komplett-Backup bleibt einspielbar.
+- **Web — das Demo-Konto hat ein neues Passwort.** Es lautet
+  `teekanne-wanderstock-58`, weil „nadoku" jetzt zu den schwachen Wörtern
+  zählt und das alte Passwort damit durchfiele. Auf einer bestehenden Anlage
+  gilt es, sobald das Demo-Konto einmal zurückgesetzt ist.
+
+### Behoben
+
+- **Web — ein altes Backup galt als beschädigt oder scheiterte erst nach dem
+  Hochladen.** Jetzt sagen alle Wege denselben Satz, bevor etwas gesendet oder
+  geändert ist, und die Kontoseite zeigt die Plakette „altes Format".
+- **Web — der Stand „aktuell" zählte Pakete, die niemand einspielen kann.**
+  Ein Konto, das nur alte Pakete hat, steht jetzt als überfällig in Liste,
+  Kontoseite, Status und Erinnerungsmail. Gelöscht wird deshalb kein Paket.
+
+## [Web 27.1.0] — unveröffentlicht
+
+Schritt 13 (GV), Paket GV-01.
+
+### Geändert
+
+- **Web — E-Mails und Dateien heißen jetzt überall NAdoku.** Die Kopfleiste
+  sagte „Gen-EM NAdoku", die Post kam von der „Gen-EM Einsatzdokumentation
+  Notarzt", und Backups und Exporte trugen einen dritten Namen. Jetzt gilt
+  eine Vorgabe für alle Stellen; einen selbst eingestellten Namen lässt die
+  Umstellung stehen. Dateien mit altem Namen lassen sich weiter einlesen,
+  denn erkannt werden sie am Inhalt. Die Unterzeile „Einsatzdokumentation
+  Notarzt" auf den Anmeldeseiten bleibt, sie beschreibt die Sache.
+
+### Behoben
+
+- **Web — wer die Vorgabe des Namens speicherte, legte sie fest.** Das
+  Formular unter Installation zeigt den geltenden Namen und schickte ihn beim
+  Speichern mit, sodass die Anlage danach bei diesem Wortlaut blieb, auch
+  wenn eine neue Fassung eine andere Vorgabe mitbringt. Jetzt bleibt das Feld
+  in diesem Fall leer abgelegt. Wer früher gespeichert hat, leert das Feld
+  „Name" einmal von Hand.
+
 ## [Web 27.0.1] — unveröffentlicht
 
 ### Behoben

@@ -57,7 +57,7 @@
     "anker": {
       "aufruf": "bash tools/quelltext/pruefen.sh anker",
       "braucht": "nichts",
-      "bemerkung": "P5c/AP9, Anlass Nr. 188. Jeder Verweis hilfe.php#... aus server/ gegen die Marken des gerenderten Handbuchs (doku_seite, derselbe Weg wie hilfe.php) -- seit jede Karte unter Verwaltung und Betrieb auf ihre Stelle im Handbuch verweist, bricht eine umformulierte Ueberschrift sonst still."
+      "bemerkung": "P5c/AP9, Anlass Nr. 188. Jeder Verweis auf hilfe.php und betreiberhandbuch.php aus server/, jeder Querverweis in beiden Dokumenten und jede Adresse auf den gedruckten Blaettern gegen die Marken des gerenderten Textes (doku_seite, derselbe Weg wie die Seiten) -- eine umformulierte Ueberschrift bricht sonst still."
     },
     "bestand": {
       "aufruf": "bash tools/quelltext/pruefen.sh bestand",
@@ -72,7 +72,7 @@
     "handbuch": {
       "aufruf": "bash tools/quelltext/pruefen.sh handbuch",
       "braucht": "nichts",
-      "bemerkung": "Handbuch und Was-ist-NAdoku rendern, UTF-8 streng, kein Bild aus fremder Quelle (P5b/AP8). Braucht cmark-gfm aus der Ausbaustufe web; fehlt es, rc 2 -- rot, nicht still gruen. Bis BR-03 nur in Stufe 1 (F-BR-03); die strenge UTF-8-Pruefung kam mit BR-03, weil --validate-utf8 kaputte Bytes still ersetzt (F-BR-16)."
+      "bemerkung": "Handbuch, Betreiberhandbuch und Was-ist-NAdoku rendern, UTF-8 streng, kein Bild aus fremder Quelle (P5b/AP8). Braucht cmark-gfm aus der Ausbaustufe web; fehlt es, rc 2 -- rot, nicht still gruen. Bis BR-03 nur in Stufe 1 (F-BR-03); die strenge UTF-8-Pruefung kam mit BR-03, weil --validate-utf8 kaputte Bytes still ersetzt (F-BR-16)."
     },
     "installweiche": {
       "aufruf": "bash tools/quelltext/pruefen.sh installweiche",
@@ -132,7 +132,7 @@
     "rollenprobe": {
       "aufruf": "bash tools/proben/proben.sh rollen",
       "braucht": "installation",
-      "bemerkung": "Die Matrix steht in docs/Technik.md 4.37 zwischen den Markierungen rollenprobe:anfang und rollenprobe:ende; die Probe liest sie von dort (E-P5c-22)."
+      "bemerkung": "Die Matrix steht in docs/Technik.md 4.11 zwischen den Markierungen rollenprobe:anfang und rollenprobe:ende; die Probe liest sie von dort (E-P5c-22)."
     },
     "protokollprobe": {
       "aufruf": "bash tools/proben/proben.sh protokoll",
@@ -255,6 +255,12 @@
       "demo": true,
       "bemerkung": "Breiten und Seiten waehlt seit PU-04 auswahl.py --bilderlauf (E-PU-03, -04, -11, Q-PU-03): drei Breiten (360, 1024, 1920) in klein, fuenf (390, 768, 1024, 1200, 1600) im schmalen Lauf ab neben, zehn beim vollen Lauf und ab neben bei beruehrtem Stylesheet oder ui.php; die Seiten ueber ihre eigene Datei (--nur), alle bei einer geteilten Datei und beim vollen Lauf. pruefen.sh setzt {breiten} auf den Satz und {seiten} auf --nur LISTE oder nichts; der Bericht traegt breiten= und seiten=, das Tor rechnet nach (Lage 6). Engines wie jede Probe mit \"motoren\": true (R89, E-PU-02). Bis PU-04 hiess der Aufruf --stufe {stufe}, und klein mass trotz anderslautender Doku alle Seiten (F-PU-07).",
       "motoren": true
+    },
+    "bilderlauf-dunkel": {
+      "aufruf": "node tools/screenshots/aufnehmen.mjs --dunkel --breiten drei",
+      "braucht": "installation",
+      "demo": true,
+      "bemerkung": "Anlass Nr. 521: alle Seiten in der dunklen Darstellung, drei Breiten (360, 1024, 1920), dazu der Textkontrast je Aufnahme (axe-core). Nur Chromium: gesucht wird eine Farbe in der falschen Rolle, und die ist in jeder Engine dieselbe. Laeuft beim vollen Lauf (auswahl.py, VOLL_PROBEN) und wenn das Werkzeug selbst beruehrt ist."
     },
     "stilvergleich": {
       "aufruf": "bash tools/stilvergleich/gegen.sh",
@@ -997,10 +1003,12 @@
       "ab": "klein",
       "pfade": [
         "tools/screenshots/aufnehmen.mjs",
+        "tools/screenshots/kacheln.mjs",
         "tools/screenshots/seiten.json"
       ],
       "proben": [
-        "bilderlauf"
+        "bilderlauf",
+        "bilderlauf-dunkel"
       ],
       "anlass": "F-PU-08 (PU-04): Wer den Bilderlauf oder seine Seitenliste aendert, faehrt ihn. Bis dahin fuehrte keine Zeile von tools/screenshots/ zum Bilderlauf -- nur der Stilvergleich und der Riegel kettenaufrufe sahen die Datei."
     },

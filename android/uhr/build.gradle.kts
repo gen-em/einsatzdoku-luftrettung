@@ -5,8 +5,8 @@
 // ueber den Wear Data Layer ans Handy, das quittiert. Ein
 // gestohlener Uhr-Speicher gibt damit nichts preis.
 //
-// BLIND GEBAUT. Es gibt im Container keinen Emulator und bislang
-// keine Uhr. Rundung, Schriftgroessen, Beruehrziele, Haltedauer und
+// BLIND GEBAUT. Es gibt im Container keinen Emulator und keine
+// Uhr. Rundung, Schriftgroessen, Beruehrziele, Haltedauer und
 // Sperrfrist sind gewaehlt und am Geraet nachzumessen.
 
 import java.util.Properties

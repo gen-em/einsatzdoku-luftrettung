@@ -115,7 +115,7 @@ try {
 
     /* Der Kopf: die Nutzlast OHNE Eintraege und ohne Punktlisten. */
     const kopf = {
-      format: 'einsatzdoku-backup', version: 9, app: 'einsatzdoku-notarzt',
+      format: 'nadoku-backup', version: 9, app: 'nadoku-notarzt',
       created_at: '2026-08-31T12:00:00+00:00',
       user: { email: 'probe@example.invalid', name: 'Containerprobe' },
     };
@@ -183,7 +183,7 @@ try {
     }
 
     const manifest = {
-      format: 'einsatzdoku-backup-manifest', fassung: 4, kennung,
+      format: 'nadoku-backup-manifest', fassung: 4, kennung,
       erzeugt_am: '2026-08-31T12:00:00+00:00', web_version: '11.1.0',
       teile, eintragsteile: eintragsteile.length,
       spurteile: spurteile.length, pat_key_check: null, unlesbar: 0,
@@ -208,11 +208,12 @@ try {
       try { await fn(); return null; } catch (e) { return e.message; }
     }
     const nameA = 'spuren/0001.edbak', nameB = 'spuren/0002.edbak';
-    /* DIE NUMMERN WERDEN ABGELEITET, NICHT ABGEZAEHLT. Hier standen 2 und 3;
-       das stimmte, solange vor den Spurteilen genau EIN Teil lag. Seit der
-       Kopf und die Eintragsteile davorstehen, waere es falsch — und zwar
-       ausgerechnet so, dass die Probe weiter gruen bliebe: Wer eine falsche
-       Nummer einsetzt, bekommt ja gerade den erwarteten Fehlschlag. */
+    /* DIE NUMMERN WERDEN ABGELEITET, NICHT ABGEZAEHLT. Feste Zahlen wie 2
+       und 3 stimmen nur, solange vor den Spurteilen genau EIN Teil liegt.
+       Seit der Kopf und die Eintragsteile davorstehen, waere es falsch —
+       und zwar ausgerechnet so, dass die Probe weiter gruen bliebe: Wer
+       eine falsche Nummer einsetzt, bekommt ja gerade den erwarteten
+       Fehlschlag. */
     const nrVon = (name) => teile.findIndex(t => t.name === name) + 1;
     const nrA = nrVon(nameA), nrB = nrVon(nameB);
     berichte.vertauscht = await scheitert(() => EdCrypto.openTeilJson(

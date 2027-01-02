@@ -19,10 +19,10 @@ import org.genem.nadoku.R
  * `werkzeuge/farbabgleich.py` haelt die XML-Datei gegen `:root` und meldet
  * jede Abweichung; damit ist die Kette geschlossen: Web -> farben.xml -> App.
  *
- * LEITWERTE, NICHT ROLLEN. Was hier steht, schaltet nicht um: die
- * Kopfleiste des Handys (Dunkelblau mit Schnee), die Uhr (immer dunkel), die
- * Bildmarke. Die Rollen des Handys -- Flaechen, Schrift, Handeln, Zustaende,
- * hell und dunkel -- stehen in [Rolle] (seit Android 0.22.0).
+ * LEITWERTE, NICHT ROLLEN. Was hier steht, schaltet nicht um: die Kopfleiste
+ * des Handys (Dunkelblau mit Schnee), die Uhr (immer dunkel), die Bildmarke.
+ * Die Rollen des Handys -- Flaechen, Schrift, Handeln, Zustaende, hell und
+ * dunkel -- stehen in [Rolle].
  *
  * WARUM ES @Composable-EIGENSCHAFTEN SIND: `colorResource` braucht den
  * Ressourcen-Zugriff der Compose-Umgebung. Wer eine Farbe ausserhalb einer
@@ -107,9 +107,9 @@ object Rolle {
     /**
      * Beendende Handlungen: VOLLFLAECHIG rot. Das Web zeichnet den
      * Gefahrknopf seit Repo-Commit e7bf4fc als Umriss; die App bleibt bei
-     * der Flaeche (E-MA-36) -- auf einem Geraet im Einsatz muss die
-     * beendende Handlung ohne Lesen erkennbar sein. Werte wie der Zaehler
-     * offener Fehler im Web (`--gefahr`, `--auf-gefahr`).
+     * der Flaeche -- auf einem Geraet im Einsatz muss die beendende
+     * Handlung ohne Lesen erkennbar sein. Werte wie der Zaehler offener
+     * Fehler im Web (`--gefahr`, `--auf-gefahr`).
      */
     val gefahr: Color @Composable @ReadOnlyComposable get() = colorResource(R.color.rolle_gefahr)
     val aufGefahr: Color @Composable @ReadOnlyComposable get() = colorResource(R.color.rolle_auf_gefahr)

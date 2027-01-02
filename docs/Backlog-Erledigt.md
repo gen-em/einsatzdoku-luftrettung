@@ -11511,3 +11511,157 @@ zutreffen.
      Eintrag wählt mit einem Druck, keiner doppelt.
      Erledigt mit Uhr 6.0.2: Merker verfällt nach 5 s, Loslassen als
      Rückfall; Rundlauf grün, Abnahme am Gerät offen (P-KA-31).
+
+23. **`docs/JSON-Vertrag.md` 3.3 nennt eine Reanimationsart, die kein Schreibweg annimmt.** · gehört zu: 13 · Stand: erledigt · seit 23.08.2026
+     Der Vertrag führt `beginn` unter den gültigen Werten
+     von `events[].type`; `ingest_tag_nachziehen()` in `ingest.php` speichert das
+     Ereignis **still nicht**, die Ereignisprüfung in `einsatz_form.php` weist
+     es ab (bei Aufnahme `ingest.php:299` und `einsatz_form.php:317`, am
+     13.09.2026 Zeilen 623 und 328). Beide begründen es gleich und
+     richtig: Der Reanimationsbeginn steckt in `started_at` der Sitzung. Der
+     Vertrag sagt von sich, eine Abweichung sei „ein Fehler in der Umsetzung,
+     nicht im Vertrag" — hier spricht die Sache für den Code. **Vorschlag:
+     Vertrag berichtigen** (3.3 nennt neun Ereignisarten, `beginn` steht als
+     Sitzungsbeginn daneben). Gefunden in P1/B3 (dort F-P1-F); bewusst nicht
+     nebenbei geändert, weil der Vertrag die führende Quelle ist und eine
+     Änderung an ihm eine Entscheidung wäre, keine Korrektur.
+     Erledigt 01.01.2027 mit GV-03: Der Vertrag (Fassung 1.0) nennt in 3.3
+     neun Ereignisarten; der Beginn der Reanimation ist der Beginn der
+     Sitzung (rea[].t) und kein Ereignis.
+
+541. **Zwei Plaketten tragen den falschen Ton: Konto-Backup „aktuell" blau, „räumt dort auf" orange.** · gehört zu: 13 · Stand: erledigt · seit 08.11.2026
+     *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-14).*
+     Seit E-MA-08 heißt Grün „Zustand", Blau „Eigenschaft". Der Stand eines
+     Konto-Backups ist ein Zustand: Die Statusseite zeigt „aktuell" grün,
+     NutzerInnen-Liste und Kontoseite zeigen dasselbe Wort blau, weil
+     `edbak_stand_plakette()` noch `blau` liefert. Umgekehrt steht an einem
+     Backup-Ziel „räumt dort auf" orange, obwohl es eine Eigenschaft der
+     Regel ist und keine Aufmerksamkeit verlangt (Ziele-Liste,
+     `admin_sicherungsziele.php`). *Weg:* `aktuell` → `gruen`, „räumt dort
+     auf" → `blau`; nach weiteren Aufrufern von `ui_plakette()` mit
+     Zustandswörtern in `blau` suchen. *Abnahme:* dieselbe Plakette trägt
+     auf jeder Seite denselben Ton; Liste, Kontoseite, Statusseite gleich.
+     Erledigt 01.01.2027 mit GV-04 (Web 28.0.1): „aktuell“ ist auf jeder
+     Seite grün, „räumt dort auf“ blau; fünf weitere Zustandswörter
+     wechselten mit.
+
+542. **Orange Plaketten auf der Statusseite tragen kein Warnsymbol.** · gehört zu: 13 · Stand: erledigt · seit 08.11.2026
+     *Aufgenommen 08.11.2026 bei der Nachprüfung auf Staging (P-MA-03).*
+     Die Marke verlangt: Warnungen immer mit Symbol. Auf Betrieb → Status
+     steht „4 offen" (Konto-Backups) als orange Plakette ohne Symbol; die
+     Meldung darüber trägt eines. Gezählt am 08.11.2026 über alle Plaketten
+     der Seite: 1 orange, 2 rot, keine mit Symbol. *Weg:* `ui_plakette()`
+     setzt bei `ton` `orange` das Symbol `warnung` und bei `rot` ein
+     Fehlersymbol von selbst, statt dass jeder Aufrufer daran denkt
+     (Design.md, „Ein Zustand an der Gruppe ist eine Plakette"). Zu klären:
+     ob Extremwerte (orange, aber keine Warnung) davon ausgenommen sind.
+     *Abnahme:* auf Status, Sicherungen, Zielen und NutzerInnen jede orange
+     und rote Plakette mit Symbol.
+     Erledigt 01.01.2027 mit GV-04 (Web 28.0.1): `ui_plakette()` und
+     `EdHtml.plakette()` setzen das Warndreieck bei Orange und Rot selbst;
+     Ausnahmen nennt Design.md 9.6.
+
+523. **Der Klassenname `.knopf-leise-orange` stimmt nicht mehr.** · gehört zu: 13 · Stand: erledigt · seit 07.11.2026
+     *Aufgenommen 07.11.2026 mit MA-01 (F-MA-07).* Die Variante des leisen
+     Knopfs („Als Vorbelegung") trägt seit Web 23.9.0 die Linkfarbe, kein
+     Orange; ebenso heißt `.karte-aktion-orange` noch nach der alten Farbe,
+     und `.zaehler-orange` meint jetzt die Warnung. Die Namen stehen in
+     `ui_knopf()` (`'leise-orange'`), in den Aufrufen, in der Streichliste
+     und in der Tonprüfung. *Weg:* in `leise-hervor` bzw. `karte-aktion-anlegen`
+     umbenennen, Aufrufer und `vollstaendigkeit-streichliste.md` nachziehen.
+     *Abnahme:* `vollstaendigkeit.py` keine Befunde, `grep -rn "orange"`
+     findet in Klassennamen nur noch Töne der Plakette und Kennzahl.
+     Erledigt 01.01.2027 mit GV-04 (Web 28.0.1): `knopf-leise-hervor` und
+     `karte-aktion-anlegen`; `.zaehler-orange` bleibt als Tonname.
+
+594. **Die Kontenliste zeigt nicht auf einen Blick, welche Konten gesperrt oder nur eingeladen sind.** · gehört zu: 13 · Stand: erledigt · seit 19.11.2026
+     *Aufgenommen 19.11.2026 von der BetreiberIn* (Verwaltung →
+     NutzerInnen, Bild mit drei Konten). Ein eingeladenes, noch nicht
+     eingerichtetes Konto (`status` aktiv, nie angemeldet) trägt kein
+     Zeichen; erkennbar ist es nur am Strich unter „Zuletzt angemeldet“.
+     Ein gesperrtes trägt eine kleine rote Plakette neben dem Namen
+     (`konto_status_plakette()` in `admin_users.php`), die in der Zeile
+     untergeht. *Weg:* eigene Plakette „eingeladen“ und eine Zeile, die
+     Sperre und Einladung schon von Weitem zeigt; dazu je ein Filter.
+     Neue Darstellung, also erst Mockup und Freigabe (`docs/Design.md`).
+     *Abnahme:* Bilderlauf mit je einem gesperrten, eingeladenen und
+     wartenden Konto; Kontrast der neuen Töne.
+     Erledigt 01.01.2027 mit GV-05 (Web 28.1.0): Spalte „Status“ in der
+     NutzerInnen-Liste, „eingeladen“ für Konten ohne Passwort, Filter
+     „Eingeladen“ und „Gesperrt“.
+
+595. **Das Demo-Konto zählt bei den Konto-Backups mit und erzeugt Warnungen.** · gehört zu: 13 · Stand: erledigt · seit 19.11.2026
+     *Aufgenommen 19.11.2026 von der BetreiberIn.* Das Demo-Konto setzt
+     sich alle 30 Minuten aus der Fixture zurück; eine Sicherung davon ist
+     wertlos, eine Warnung über sie Rauschen. Ausgenommen ist es heute an
+     keiner Stelle: der automatische Lauf (`edbak_auftrag_starten()`), die
+     Zahlen „überfällig“ und „nie“ (`edbak_stand_zaehlen()`: Kacheln,
+     Reiterzahl, Status), die Erinnerungsmail (`edbak_faellige_konten()`)
+     und die Plakette in Kontenliste und Kontoseite. *Weg (BetreiberIn,
+     19.11.2026: ganz heraus):* über `demo_id()` an allen vier Stellen
+     ausnehmen; statt der Plakette ein neutrales „Demo — wird nicht
+     gesichert“, kein Knopf „Konto-Backup erzeugen“. *Abnahme:* Probe mit
+     Demo-Konto ohne Backup — Zahlen 0, keine Mail, kein Paket.
+     Erledigt 01.01.2027 mit GV-05 (Web 28.1.0): Das Demo-Konto ist aus
+     Zahlen, Erinnerungsmail, Auftrag und Einzel-Backup ausgenommen und
+     zeigt „Demo, ohne Backup“.
+
+342. **Die Einsatztabellen von Suche und Zeitraum rollen noch am Schreibtisch.** · gehört zu: 13 · Stand: erledigt · seit 26.09.2026
+     *Aufgenommen 26.09.2026 mit R4-08 (F-R4-30),* gemessen vom Bilderlauf,
+     der rollende Behälter seither nennt (Nr. 297). Die Tabelle in
+     `.tabelle-scroll` rollt auf `suche.php` bei 1440 px noch um 176 px und
+     bei 1600 px um 16, auf `zeitraum.php` bei 1440 px um 136 (Tagesliste)
+     bzw. bei 1200 px um 52 (Monatsliste). Die Kontenliste (bei 1024 px
+     81 px) ist mit Web 24.6 erledigt: Spalte „Öffnen" fort, Titel und
+     Adresse brechen um (Konzept OF, OF-05). Unter 720 px zeigen beide
+     Seiten Karten; betroffen ist genau die Schreibtischbreite.
+     *Weg:* je Seite messen, welche Spalten die Breite treiben, und
+     entscheiden: Spalten erst ab einer Breite zeigen, die Kartenansicht bis
+     zu einer höheren Schwelle, oder umbrechen lassen. Eine Gestaltungsfrage
+     mit Mockup (`CLAUDE.md` 5), keine Korrektur.
+     *Abnahme:* Bilderlauf, Spalte „Rollt bei" für beide Seiten ab
+     1280 px leer.
+     Erledigt 01.01.2027 mit GV-06 (Web 28.2.0): Die vier Hakenspalten sind
+     eine Spalte „Merkmale“; der Bilderlauf nennt für Suche und Zeitraum ab
+     1280 px keinen rollenden Behälter mehr.
+
+521. **Der Bilderlauf nimmt den Dark Mode nicht auf.** · gehört zu: 13 · Stand: erledigt · seit 07.11.2026
+     *Aufgenommen 07.11.2026 mit MA-07 (F-MA-15).* Seit Web 23.10.0 gibt
+     es eine dunkle Darstellung (`prefers-color-scheme` und `data-theme`),
+     und `tools/screenshots/aufnehmen.mjs` fährt nur hell. Ein Überlauf,
+     eine unsichtbare Kante oder ein Text in der falschen Rolle, die nur im
+     Dunkeln auftreten, findet damit niemand; `kontrast.py` rechnet die
+     Paare beider Modi, sieht aber keine Seite. Ein Lauf dunkel über alle
+     Seiten und zehn Breiten verdoppelte die Zeit des Bilderlaufs (heute
+     rund 25 Minuten). *Weg:* Schalter `--dunkel` (Kontext mit
+     `colorScheme: 'dark'`), im vollen Lauf dunkel in Chromium allein über
+     drei Breiten, Ausgabe getrennt. *Abnahme:* eine absichtlich falsche
+     Rolle (`color:var(--dunkelblau)` auf einer Karte) ist im dunklen Lauf
+     als Befund sichtbar, im hellen nicht.
+     Erledigt 01.01.2027 mit GV-08 (Werkzeug, ohne Fassung): `aufnehmen.mjs
+     --dunkel` misst den Kontrast jeder Seite in der dunklen Darstellung und
+     läuft im vollen Prüfstand über drei Breiten mit.
+
+409. **Code-Kommentare erzählen noch Geschichte, ohne Kennung.** · gehört zu: 13 · Stand: erledigt · seit 30.10.2026
+     *Aufgenommen 30.10.2026 mit R17-28.* Der Kommentardurchgang hat
+     Kennungen, Backlog-Nummern und eigene Fassungsangaben aus den
+     Kommentaren genommen (E-R17-86). Stehen geblieben sind drei Gruppen:
+     (1) erzählende Sätze ohne Kennung — „früher stand hier …", „bis
+     dahin …", „seither …" —, rund 500 Stellen, gezählt 30.10.2026 über
+     `server/` (290), `tools/` (198), `android/` (17), `watch/` und
+     `.github/` (je 5 und 7); viele tragen den Grund einer Regel und
+     brauchen eine Umformulierung in die Gegenwart, kein Streichen.
+     (2) Kennungen in Zeichenketten — Meldungen, Prüfdaten der
+     Android-Tests, die Spaltentitel `(E8)` im Export — und in
+     `<!-- -->` und eingebetteten `<script>` der Seiten, 384 Stellen in
+     `server/`. (3) `watch/source/HuelleVektor2.mc` wird aus
+     `tools/proben/huelle/referenz.py` erzeugt; seine Kennungen ändern sich
+     nur dort.
+     *Weg:* (1) Datei für Datei lesen, je Satz entscheiden; (2) nur, wo die
+     Zeichenkette niemanden außerhalb erreicht. Gegenprobe wie in R17-28:
+     Code ohne Kommentare vorher gegen nachher. *Abnahme:* (1) 0 Treffer
+     der Wortliste außerhalb einer begründeten Ausnahme.
+     Erledigt 01.01.2027 mit GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3):
+     Rund 1 500 Sätze stehen in der Gegenwart oder sind gestrichen,
+     Kennungen in 454 Zeilen Meldungen entfernt. Ausnahmen mit Grund im
+     Konzept GV, Prüfprotokoll.

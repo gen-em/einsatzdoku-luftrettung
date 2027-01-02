@@ -86,10 +86,10 @@ MATRIX = [
     ("Erfassungsart (R4)", "luftgebunden mit Track (Ingest)", ["erfassung-luft-track"]),
     ("Erfassungsart (R4)", "bodengebunden mit Track (Ingest)", ["erfassung-boden-track"]),
     ("Erfassungsart (R4)", "nachträglich ohne Track", ["erfassung-nachtraeglich-ohne-track"]),
-    # SEIT DEM DEMO-AUSBAU EIGENS: ein nachgetragener Einsatz, der zwar keine
-    # Spur hat, aber Ort- UND Zielkoordinate. Die Karte zeichnet daraus eine
-    # gestrichelte Luftlinie — die einzige Darstellung, die es ohne Track
-    # ueberhaupt gibt, und bis dahin belegte sie kein Dokument.
+    # EIGENS GEZAEHLT: ein nachgetragener Einsatz, der zwar keine Spur
+    # hat, aber Ort- UND Zielkoordinate. Die Karte zeichnet daraus eine
+    # gestrichelte Luftlinie — die einzige Darstellung, die es ohne
+    # Track ueberhaupt gibt.
     ("Erfassungsart (R4)", "ohne Track, mit Ort- und Zielkoordinate (Luftlinie)",
      ["luftlinie-ort-ziel"]),
     # ALLE SECHS HERKUNFTSWERTE (server/geraete_lib.php HERKUNFT_WERTE).
@@ -155,11 +155,11 @@ MATRIX = [
     ("Abfahrtort", "Regel prev_site", ["start-prevsite"]),
     ("Abfahrtort", "Regel prev_dest", ["start-prevdest"]),
     ("Abfahrtort", "Regel manual (verschlüsselter pat.start)", ["start-manual"]),
-    # DIE DIMENSION HIESS „LUFTSPEZIFIK" UND IST ES NICHT MEHR:
-    # Winde und Bergwacht haengen an der Faehigkeit des Diensttags, nicht an
-    # seiner Art, und ein Bergwachtnotarzt fuehrt sie auch am
-    # Boden. Der Name der Dimension steht in `matrix_abgleich.md` und im
-    # Prueffdokument; ein falscher Name dort faerbt jede spaetere Lesung.
+    # DIE DIMENSION HIESS „LUFTSPEZIFIK" UND IST ES NICHT: Winde und
+    # Bergwacht haengen an der Faehigkeit des Diensttags, nicht an seiner
+    # Art, und ein Bergwachtnotarzt fuehrt sie auch am Boden. Der Name
+    # der Dimension steht in `matrix_abgleich.md` und im Prueffdokument;
+    # ein falscher Name dort faerbt jede spaetere Lesung.
     ("Bergrettung", "Winde mit Cycles", ["winde-cycles"]),
     ("Bergrettung", "Cycles mit Patient", ["winde-cycles-patient"]),
     ("Bergrettung", "Luftverladung", ["winde-luftverladung"]),
@@ -184,10 +184,10 @@ MATRIX = [
     ("Sonderzeichen", "Formel-Anfangszeichen @", ["sonderzeichen-formel-at"]),
     ("Sonderzeichen", "Umlaute und ß", ["sonderzeichen-umlaute"]),
     ("Spur", "Fußweg (Wegpunkt `zustieg`)", ["fussweg-zustieg"]),
-    # DIE SPURFAELLE (Konzept RD, Nr. 500). Jede Marke wird aus den Listen
-    # `verdichten`, `loeschungen`, `luecken`, `uebungen` und `schnitte` am
-    # Dienst GERECHNET, keine ist getippt. Wie oft eine belegt sein muss, steht
-    # in SPURFALL_ANZAHL; die Verteilung als Matrix „Schnittzustand × Stufe"
+    # DIE SPURFAELLE. Jede Marke wird aus den Listen `verdichten`,
+    # `loeschungen`, `luecken`, `uebungen` und `schnitte` am Dienst
+    # GERECHNET, keine ist getippt. Wie oft eine belegt sein muss, steht in
+    # SPURFALL_ANZAHL; die Verteilung als Matrix „Schnittzustand × Stufe"
     # steht dort darueber.
     ("Spurfälle", "Einsatzspur auf Stufe 2 (gepackt)", ["stufe-2-einsatz"]),
     ("Spurfälle", "Segment auf Stufe 2 (gepackt)", ["stufe-2-segment"]),
@@ -195,7 +195,7 @@ MATRIX = [
     ("Spurfälle", "Segment auf Stufe 3 (ausgedünnt)", ["stufe-3-segment"]),
     ("Spurfälle", "Einsatz mit Reanimation auf Stufe 3", ["stufe-3-rea"]),
     ("Spurfälle", "Übungssegment: einsatzförmige Spur, ungeschnitten", ["uebung-ungeschnitten"]),
-    ("Spurfälle", "Übungssegment auf Stufe 2 (P-S11-30)", ["uebung-stufe-2"]),
+    ("Spurfälle", "Übungssegment auf Stufe 2", ["uebung-stufe-2"]),
     ("Spurfälle", "Schnitt im Segment auf Stufe 1", ["schnitt-stufe-1"]),
     ("Spurfälle", "Schnitt im Segment auf Stufe 2", ["schnitt-stufe-2"]),
     ("Spurfälle", "Schnitt im Segment auf Stufe 3", ["schnitt-stufe-3"]),
@@ -235,7 +235,7 @@ MATRIX = [
 ]
 
 
-# --- Spurfaelle: Schnittzustand × Stufe (Konzept RD, E-RD-11 bis -15) ------
+# --- Spurfaelle: Schnittzustand × Stufe ------
 #
 # Wer einen Fall ergaenzt, traegt ihn hier ein und sieht die leere Zelle.
 # Die Zahlen sind die Soll-Belegung; `pruefen.py` zaehlt sie nach.
@@ -243,7 +243,7 @@ MATRIX = [
 #                        Stufe 1            Stufe 2              Stufe 3
 #   ungeschnitten        der Rest           5 Einsätze, 5 Segm.  5 Einsätze, 5 Segm.
 #                                                                (einer mit Reanimation)
-#   Übungssegment        2 (D09 Luft, D17)  1 (D11, P-S11-30)    —
+#   Übungssegment        2 (D09 Luft, D17)  1    —
 #   Schnitt              D08; D20 ganzes    D18 (mit Löschv.),   D19
 #                        Segment            D22 nach Mitternacht
 #   Löschvermerk allein  D13                —                    —
@@ -251,8 +251,8 @@ MATRIX = [
 #
 # Leer und warum: Schnitt über das ganze Segment wird nicht verdichtet —
 # der Browser findet nach dem Ausblenden keinen Punkt und tauscht nichts
-# (F-RD-08, gemessen in RD-03). Ein Löschvermerk auf Stufe 3 belegte nichts,
-# was D18 auf Stufe 2 nicht schon belegt.
+# . Ein Löschvermerk auf Stufe 3 belegte nichts, was D18 auf Stufe 2
+# nicht schon belegt.
 SPURFALL_ANZAHL = {
     "stufe-2-einsatz": 5, "stufe-3-einsatz": 5, "stufe-2-segment": 5, "stufe-3-segment": 5,
     "uebung-ungeschnitten": 3, "uebung-stufe-2": 1,
@@ -261,11 +261,10 @@ SPURFALL_ANZAHL = {
     "luecke-sequenz": 1, "luecke-zeit": 1,
 }
 # STUFE 3 NUR AN ALTEN SPUREN. `spur2_wartung_tauschen()` nimmt Stufe 3 erst,
-# wenn die Spur SPUR2_AUSDUENN_FRIST_TAGE (31) nach ihrem Ende liegt, gerechnet
-# gegen die Uhr der Anlage im Augenblick des Einspielens. Der Stichtag liegt
-# 31 Tage vor dem Beginn der Umsetzung von Schritt 24 (05.11.2026) und eine
-# Woche Puffer davor; wer spaeter einspielt, ist damit immer auf der sicheren
-# Seite, wer frueher einspielt, bekommt `409 frist`.
+# wenn die Spur SPUR2_AUSDUENN_FRIST_TAGE (31) nach ihrem Ende liegt,
+# gerechnet gegen die Uhr der Anlage im Augenblick des Einspielens. Der
+# Stichtag liegt mit Puffer vor dem ersten moeglichen Einspielen; laege er
+# danach, kaeme `409 frist`.
 STUFE3_STICHTAG = "2026-09-28 00:00"
 
 
@@ -474,7 +473,7 @@ def main() -> int:
         else:
             lauf.pruefe("spur_ausgangspunkt" not in dn,
                         f"{n}: 'spur_ausgangspunkt' neben einem Standort MIT Koordinaten "
-                        f"— eine zweite Wahrheit (E-DA-09)")
+                        f"— eine zweite Wahrheit")
 
         # Ruhesegmente
         if len(d["ruhesegmente"]) > 1:
@@ -768,9 +767,9 @@ def main() -> int:
 
     # ---- Ruhe-Segmente: der Rueckweg muss in die Zeit passen -------------
     #
-    # Das Ruhe-Segment traegt seit dem Umbau den Rueckweg (siehe
-    # wegpunkte.tagesablauf). Damit gilt fuer es dieselbe Frage wie fuer einen
-    # Einsatzabschnitt: Ist die Strecke in der Zeit ueberhaupt zu schaffen?
+    # Das Ruhe-Segment traegt den Rueckweg (siehe wegpunkte.tagesablauf).
+    # Damit gilt fuer es dieselbe Frage wie fuer einen Einsatzabschnitt:
+    # Ist die Strecke in der Zeit ueberhaupt zu schaffen?
     for pfad, d in zip(dienstdateien, dienste):
         dn = d["dienst"]
         # Fuer den Rueckweg strenger als fuer den Einsatz: Er hat keinen
@@ -859,10 +858,10 @@ def main() -> int:
     # naechsten Eintrag auseinander, und dann prueft diese Stelle gegen einen
     # Stand, den es nicht mehr gibt.
     #
-    # FEHLT SIE, IST DAS ROT UND NICHT STILL. Bis zum 21.09.2026 stand
-    # hier `if sperr.exists():` — die Pruefung uebersprang sich dann selbst und
-    # meldete gruen, ohne eine Beschriftung angesehen zu haben. Der Umzug der
-    # Liste nach tools/quelltext/ haette genau das ausgeloest.
+    # FEHLT SIE, IST DAS ROT UND NICHT STILL. Nicht `if sperr.exists():` —
+    # die Pruefung uebersprange sich dann selbst und meldete gruen, ohne eine
+    # Beschriftung angesehen zu haben. Der Umzug der Liste nach
+    # tools/quelltext/ haette genau das ausgeloest.
     sperr = HIER.parent.parent / "quelltext" / "textprobe-sperrliste.json"
     if not sperr.exists():
         lauf.befunde.append(
@@ -973,27 +972,26 @@ def main() -> int:
                         f"{wo}: der Schnitt liegt am neuesten Diensttag ({neuester_tag})")
     # WIE VIELE SCHNITTE — die Zahl steht nicht mehr fest.
     #
-    # Verlangt war GENAU EINER, und die Zeile hiess `schnittzahl == 1`.
-    # Sie prueft seither die Summe gegen die Liste: So viele, wie in den
-    # Quelldaten stehen, und mindestens einer. Der Sinn der alten Zeile bleibt
-    # damit erhalten — sie sollte verhindern, dass der Bestand den Schnitt
-    # STILL verliert (Der Sperrvermerk muss die Sicherung
-    # ueberstehen, und ohne einen Schnitt belegt ihn niemand). Was sie
-    # zusaetzlich verhinderte, war ein zweiter Schnitt, und dafuer gab es nie
-    # einen Grund.
+    # Verlangt war GENAU EINER, und die Zeile hiess `schnittzahl == 1`. Sie
+    # prueft die Summe gegen die Liste: So viele, wie in den Quelldaten
+    # stehen, und mindestens einer. Der Sinn der alten Zeile bleibt damit
+    # erhalten — sie sollte verhindern, dass der Bestand den Schnitt STILL
+    # verliert (Der Sperrvermerk muss die Sicherung ueberstehen, und ohne
+    # einen Schnitt belegt ihn niemand). Was sie zusaetzlich verhinderte, war
+    # ein zweiter Schnitt, und dafuer gab es nie einen Grund.
     auftraege = sum(len(d.get("schnitte", [])) for d in dienste)
     lauf.pruefe(schnittzahl == auftraege and schnittzahl >= 1,
                 f"erwartet wird mindestens ein Schnitt, und so viele wie Auftraege "
-                f"in den Quelldaten stehen (E-DA-11): {auftraege} Auftraege, "
+                f"in den Quelldaten stehen: {auftraege} Auftraege, "
                 f"{schnittzahl} gezaehlt")
 
     # ---- Spurfaelle (Konzept RD) -------------------------------------------
     #
-    # EINE ADRESSIERUNG FUER ALLES (E-RD-04): Jede Liste nennt ihr Ziel ueber
-    # `segment` (client_ref eines Ruhesegments DIESES Dienstes) oder `einsatz`
+    # EINE ADRESSIERUNG FUER ALLES: Jede Liste nennt ihr Ziel ueber `segment`
+    # (client_ref eines Ruhesegments DIESES Dienstes) oder `einsatz`
     # (client_ref eines Einsatzes). Die Segmentkennungen entstehen bei jedem
-    # `aufbauen.py` neu, aber deterministisch (F-RD-11) — `aufbauen.py` prueft
-    # nach dem Bau, dass jede genannte Kennung noch steht.
+    # `aufbauen.py` neu, aber deterministisch — `aufbauen.py` prueft nach dem
+    # Bau, dass jede genannte Kennung noch steht.
     def fenster_von(x: dict) -> tuple[datetime, datetime]:
         if "ab" in x:
             a = lokal(x["ab"])
@@ -1075,7 +1073,7 @@ def main() -> int:
                 continue
             im_segment(x, seg, wo)
             # NIE DAS GANZE SEGMENT: api/schneiden.php antwortet 409 `alles`
-            # — dafuer ist der Papierkorb da (F-RD-09).
+            # — dafuer ist der Papierkorb da.
             lauf.pruefe(not (fenster_von(x)[0] <= lokal(seg["beginn"])
                              and fenster_von(x)[1] >= lokal(seg["ende"])),
                         f"{wo}: nimmt das ganze Segment (409 alles)")
@@ -1124,7 +1122,7 @@ def main() -> int:
             if stufe_von.get(x["segment"]) == 2:
                 merke(["uebung-stufe-2"], wo)
             lauf.pruefe(stufe_von.get(x["segment"], 1) in (1, 2),
-                        f"{wo}: Uebungssegmente liegen auf Stufe 1 oder 2 (E-RD-12)")
+                        f"{wo}: Uebungssegmente liegen auf Stufe 1 oder 2")
 
         # -- Schnitte: Stufe, ganzes Segment, nach Mitternacht --
         for sc in d.get("schnitte", []):
@@ -1139,7 +1137,7 @@ def main() -> int:
             if ganz:
                 merke(["schnitt-nimmt-alles"], wo)
                 # NICHT VERDICHTEN: Nach dem Ausblenden bleibt kein Punkt, der
-                # Browser antwortet `liegt` (F-RD-08) — der Auftrag liefe ins Leere.
+                # Browser antwortet `liegt` — der Auftrag liefe ins Leere.
                 lauf.pruefe(st == 1, f"{wo}: ein Schnitt ueber das ganze Segment wird nicht verdichtet")
             # NACH MITTERNACHT: Das Segment beginnt am Vortag, der Schnitt am
             # Folgetag — der Tagesversatz 1 (`beginn_tag`) leitet sich aus dem
@@ -1177,7 +1175,7 @@ def main() -> int:
                           + [ohne_erlaeuterungen(sperrliste)], ensure_ascii=False)
     for name in VERBOTENE_NAMEN:
         lauf.pruefe(name not in volltext,
-                    f"realer Name {name!r} kommt in den Quelldaten vor (E-P1-02)")
+                    f"realer Name {name!r} kommt in den Quelldaten vor")
 
     # ---- Strukturelle Matrixzeilen ---------------------------------------
     strukturell = {
@@ -1196,13 +1194,9 @@ def main() -> int:
                                          f"vorhanden: {sorted(alle_phasen)}"),
         "alle speicherbaren Ereignisarten (neun)": (alle_rea_typen == REA_TYPEN,
                                     f"fehlen: {sorted(REA_TYPEN - alle_rea_typen)}"),
-        # FRUEHER: „≥ 2 Standorte, einer ohne Koordinaten". Diese Zeile ist mit
-        # dem Demo-Ausbau umformuliert. Der Auftrag gibt allen
-        # Standorten Koordinaten — die alte Zeile pruefte danach
-        # einen Zustand, den es nicht mehr gibt, und mit ihr den einzigen
-        # lebenden Fall fuer `spur_ausgangspunkt`. Den gibt es weiterhin, nur
-        # an anderer Stelle: am DIENSTTAG OHNE STANDORT, den die Anwendung
-        # kennt. Die Zeile prueft jetzt ihn.
+        # Jeder Standort hat Koordinaten. Der Fall ohne Ausgangspunkt fuer
+        # `spur_ausgangspunkt` ist deshalb der DIENSTTAG OHNE STANDORT; die
+        # Zeile prueft ihn.
         "≥ 3 Standorte, alle mit Koordinaten": (
             len(stammdaten["standorte"]) >= 3
             and all(s["lat"] is not None and s["lon"] is not None
@@ -1216,10 +1210,11 @@ def main() -> int:
             and any(not r["faehigkeiten"] and r["art"] == "air" for r in stammdaten["rettungsmittel"]), ""),
         "≥ 1 Boden-Rettungsmittel": (
             any(r["art"] == "ground" for r in stammdaten["rettungsmittel"]), ""),
-        # SEIT WEB 20.3.0 ZULAESSIG und damit pruefbar: Faehigkeiten
-        # an einem BODENgebundenen Rettungsmittel — aber nur beim Typ
-        # Bergwacht. Die Zeile prueft beide Haelften: dass es den Fall gibt,
-        # und dass er auf diesen einen Typ beschraenkt bleibt.
+        # ZULAESSIG und damit pruefbar: Faehigkeiten an einem
+        # BODENgebundenen Rettungsmittel — aber nur beim Typ
+        # Bergwacht. Die Zeile prueft beide Haelften: dass es den
+        # Fall gibt, und dass er auf diesen einen Typ beschraenkt
+        # bleibt.
         "Fähigkeiten am bodengebundenen Bergwacht-Rettungsmittel": (
             any(r["art"] == "ground" and r.get("typ") == "bergwacht" and r["faehigkeiten"]
                 for r in stammdaten["rettungsmittel"])
@@ -1252,10 +1247,8 @@ def main() -> int:
                 offen.append((dimension, anforderung, hinweis))
 
     # ---- Umfang -----------------------------------------------------------
-    # Umfang: 22 Diensttage, im Schnitt rund fünf Einsätze je Dienst (Nachtrag
-    # zur Abdeckungsmatrix — die ursprünglichen 30–40 stammten aus einem
-    # Entwurf mit deutlich weniger Bodendiensten; das Fenster 80–100 aus dem
-    # Stand vor dem Demo-Ausbau).
+    # Umfang: 22 Diensttage, im Schnitt rund fünf Einsätze je Dienst
+    # (Nachtrag zur Abdeckungsmatrix).
     #
     # WOZU DIESE ZEILE ÜBERHAUPT. Sie prüft keine Regel der Anwendung, sondern
     # fängt das Versehen: einen Lauf von `aufbauen.py`, der die Hälfte der

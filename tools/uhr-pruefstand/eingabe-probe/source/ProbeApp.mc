@@ -4,7 +4,7 @@
 // Zwei Besonderheiten:
 //   1. Jede Zeile traegt einen Millisekunden-Stempel seit App-Start.
 //   2. onKeyPressed startet einen 1000-ms-Timer — exakt der Mechanismus, den
-//      die Einsatzdoku fuer Langdruecke benutzt (Const.LONG_PRESS_MS).
+//      die NAdoku fuer Langdruecke benutzt (Const.LONG_PRESS_MS).
 //      Feuert er, erscheint "HALTE-TIMER".
 //
 // Zeilenpraefixe: `KeyPressed`/`KeyReleased` Roh-Taste mit Code · `onKey`

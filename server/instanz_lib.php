@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 /* Der eine Leser fuer config.php. Laedt seinerseits nichts —
  * diese Datei darf `db.php` nicht erreichen. */
 require_once __DIR__ . '/konfig_lib.php';
@@ -9,19 +9,11 @@ require_once __DIR__ . '/konfig_lib.php';
 /**
  * DER NAME DIESER INSTALLATION — an einer Stelle.
  *
- * WOGEGEN. Von Hand stand der Name **38-mal** im Quelltext, und
- * zwar in DREI Schreibweisen fuer dieselbe Sache:
- *
- *   „Gen-EM NAdoku"                        Tab-Titel, Kopfleiste, Anmeldeseite,
- *                                          Wartungsseite, Schluesselblatt,
- *                                          Installer, GPX-Datei, `from_name`
- *   „Gen-EM Einsatzdokumentation Notarzt"  alle acht Mailtexte
- *   „Einsatzdokumentation Notarzt"         die Testmail — ohne „Gen-EM"
- *
- * Die dritte ist kein Sonderfall, sondern der Beweis: Niemandem faellt eine
- * abweichende Schreibweise auf, solange man acht Dateien nebeneinanderlegen
- * muesste, um sie zu sehen. Dieselbe Klasse Fehler wie bei den Zusatzfeldern,
- * und dieselbe Antwort — ein Katalog statt Sonderfaelle (`CLAUDE.md` 4).
+ * WOGEGEN. Von Hand geschrieben stuende der Name an Dutzenden Stellen, und
+ * zwar bald in mehreren Schreibweisen: Niemandem faellt eine abweichende auf,
+ * solange man acht Dateien nebeneinanderlegen muesste, um sie zu sehen.
+ * Dieselbe Klasse Fehler wie bei den Zusatzfeldern, und dieselbe Antwort —
+ * ein Katalog statt Sonderfaelle (`CLAUDE.md` 4).
  *
  * DER ZWEITE GRUND WIEGT SCHWERER: „Gen-EM" IST EINE MARKE, KEINE FUNKTION.
  * Diese Anwendung ist dafuer gebaut, dass sie jemand anders aufsetzt — Logo,
@@ -33,19 +25,22 @@ require_once __DIR__ . '/konfig_lib.php';
  *
  * ZWEI WERTE, WEIL ES ZWEI GEBRAUCHSLAGEN GIBT:
  *
- *   `instanz_kurz()`  Wo wenig Platz ist und der Name oft steht: Browsertab,
- *                     Kopfleiste (neben dem Zeichen der Produktmarke),
- *                     Anmeldeseite. Vorgabe „Gen-EM NAdoku". (In Web
- *                     23.9.2 bis 23.10.1 stand in der Kopfleiste fest
- *                     „NAdoku"; zurueckgenommen, E-MA-28.)
+ *   `instanz_kurz()` Wo wenig Platz ist und der Name oft steht:
+ *                     Browsertab, Kopfleiste (neben dem Zeichen der
+ *                     Produktmarke), Anmeldeseite. Vorgabe „Gen-EM
+ *                     NAdoku".
  *   `instanz_name()`  Wo der Name einmal steht und tragen muss: Mailbetreff,
- *                     Grussformel, Schluesselblatt. Vorgabe „Gen-EM
- *                     Einsatzdokumentation Notarzt".
+ *                     Grussformel. Vorgabe ebenfalls „Gen-EM NAdoku".
  *
- * DIE VORGABEN SIND DIE HEUTIGEN ZEICHENKETTEN. Wer nichts einstellt, sieht
- * nach dem Update genau das, was vorher dastand — mit einer Ausnahme, und die
- * ist gewollt: Die Testmail heisst kuenftig ebenfalls nach `instanz_name()`
- * und bekommt damit das fehlende „Gen-EM" zurueck.
+ * ZWEI WERTE BLEIBEN ES, auch bei gleicher Vorgabe: Wer diese Anwendung fuer
+ * einen eigenen Dienst aufsetzt, hat im Betreff Platz fuer den vollen Namen
+ * und in der Kopfleiste nicht.
+ *
+ * WER DIE VORGABE SPEICHERT, LEGT NICHTS FEST. Das Formular zeigt den
+ * geltenden Namen, und „Speichern" schickt ihn mit. Stuende die Vorgabe
+ * danach als eingestellter Wert in `app_state`, bliebe die Installation bei
+ * diesem Wortlaut, auch wenn eine spaetere Fassung die Vorgabe aendert.
+ * `instanz_namen_setzen()` legt deshalb leer ab, was der Vorgabe gleicht.
  *
  * ---------------------------------------------------------------------------
  * DREI SEITEN DUERFEN HIER NICHT ANKLOPFEN — und das ist keine Feinheit
@@ -80,11 +75,10 @@ require_once __DIR__ . '/konfig_lib.php';
  *    in `docs/Export-Format.md` 3.5 (fuer den, der das Format liest). Wer
  *    diese Ausnahme in Frage stellt, faengt dort an.
  *
- *    Nachgemessen am 16.09.2026, weil die fruehere Begruendung an dieser
- *    Stelle eine offene Behauptung war: Der Referenz-Export enthaelt **204**
- *    GPX-Dateien, alle mit `creator`, und `normalisieren.py` blendete das
- *    Attribut NICHT aus — es wurde 204-mal byteweise verglichen. Seither ist
- *    die FASSUNG dort maskiert und der NAME weiterhin verglichen.
+ *    Der Referenz-Export enthaelt **204** GPX-Dateien, alle mit `creator`,
+ *    und `normalisieren.py` blendete das Attribut NICHT aus — es wurde
+ *    204-mal byteweise verglichen. Die FASSUNG ist dort maskiert, der NAME
+ *    wird verglichen.
  */
 
 /* DIESE DATEI LAEDT NICHTS. Das ist Absicht und derselbe Kniff wie in
@@ -100,7 +94,7 @@ require_once __DIR__ . '/konfig_lib.php';
 const INSTANZ_KURZ_VORGABE = 'Gen-EM NAdoku';
 
 /** Langname, wenn nichts eingestellt ist. */
-const INSTANZ_NAME_VORGABE = 'Gen-EM Einsatzdokumentation Notarzt';
+const INSTANZ_NAME_VORGABE = 'Gen-EM NAdoku';
 
 /** Beide Namen zusammen hoechstens so lang — `app_state.v` fasst 190. */
 const INSTANZ_MAX = 80;
@@ -165,8 +159,10 @@ function instanz_namen_setzen(string $name, string $kurz): array
     if (!function_exists('app_state_setzen')) {
         return [false, 'Ohne Datenbank laesst sich der Name nicht speichern.'];
     }
-    if (!instanz_beide_setzen(['instanz_name' => trim($name),
-                               'instanz_kurz' => trim($kurz)])) {
+    /* Was der Vorgabe gleicht, ist nicht eingestellt (Kopf dieser Datei). */
+    $name = trim($name) === INSTANZ_NAME_VORGABE ? '' : trim($name);
+    $kurz = trim($kurz) === INSTANZ_KURZ_VORGABE ? '' : trim($kurz);
+    if (!instanz_beide_setzen(['instanz_name' => $name, 'instanz_kurz' => $kurz])) {
         return [false, 'Der Name ließ sich nicht speichern; es wurde nichts '
                      . 'geändert. Die Einzelheiten stehen im Protokoll unter System.'];
     }
@@ -176,11 +172,11 @@ function instanz_namen_setzen(string $name, string $kurz): array
 /**
  * Zwei Werte zusammen schreiben — beide oder keiner.
  *
- * WOGEGEN (Backlog Nr. 345). Name und Kurzname, Kontakt- und
- * Betreiberadresse standen als zwei `app_state_setzen()` nacheinander da.
- * Scheiterte der zweite, war der erste geschrieben, und die Seite meldete
- * „ließ sich nicht speichern" — fuer einen Stand, der halb gespeichert war.
- * In einer Transaktion meint die Meldung jetzt, was sie sagt.
+ * WOGEGEN. Name und Kurzname, Kontakt- und Betreiberadresse standen als
+ * zwei `app_state_setzen()` nacheinander da. Scheiterte der zweite, war
+ * der erste geschrieben, und die Seite meldete „ließ sich nicht
+ * speichern" — fuer einen Stand, der halb gespeichert war. In einer
+ * Transaktion meint die Meldung, was sie sagt.
  *
  * `app_state_setzen_mehrere()` schluckt seine Fehler (Kopf in `db.php`) und
  * meldet sie im Reiter System; deshalb wirft der Rumpf selbst, damit der
@@ -276,11 +272,10 @@ function instanz_kontakt(): string
 /**
  * Die Betreiberadresse fuer Betriebsmeldungen — oder leer.
  *
- * WOFUER. Warnungen ueber volle Kontingente und ueberfaellige Sicherungen
- * gingen bisher an ALLE Konten mit Verwaltungsrecht — eine Liste, die aus
- * der Datenbank kommt und mit jedem neuen Admin waechst. Wer den Betrieb
- * fuehrt, ist aber nicht notwendig dieselbe Person wie die, die Konten
- * verwaltet.
+ * WOFUER. Gingen Warnungen ueber volle Kontingente und ueberfaellige
+ * Sicherungen an ALLE Konten mit Verwaltungsrecht, wuechse die Liste mit
+ * jedem neuen Admin. Wer den Betrieb fuehrt, ist aber nicht notwendig
+ * dieselbe Person wie die, die Konten verwaltet.
  *
  * STEHT HIER ETWAS, GEHT DIE BETRIEBSPOST DORTHIN — und nur dorthin. Bleibt
  * es leer, gilt die bisherige Liste. Das ist die vorsichtige Richtung: Eine

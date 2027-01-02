@@ -7,13 +7,13 @@
 Rückgabewert 0 = keine Befunde · 1 = Befunde · 2 = gemessen wurde nichts
 (eines der beiden Blätter fehlt).
 
-WOFÜR (KA-02, F-KA-01, -36; Anlass Nr. 560). Bis Web 24.10.1 schickte der
-Druckknopf den Wiederherstellungsschlüssel per POST an `notfallblatt.php`
-— durch das Netz und jedes Anfrageprotokoll dazwischen —, und
-`codeblatt.php` gab jeden geschickten Wert auf einem echt aussehenden Blatt
-wieder. Seit KA-02 öffnen die Knöpfe das leere Blatt, und
-`assets/blatt-uebergabe.js` reicht die Werte von Fenster zu Fenster. Dieser
-Riegel hält, dass niemand den alten Weg wieder einbaut.
+WOFÜR (KA-02, F-KA-01, -36; Anlass Nr. 560). Schickte der Druckknopf den
+Wiederherstellungsschlüssel per POST an `notfallblatt.php` — durch das
+Netz und jedes Anfrageprotokoll dazwischen —, stuende er in fremden
+Protokollen, und `codeblatt.php` gaebe jeden geschickten Wert auf einem
+echt aussehenden Blatt wieder. Deshalb öffnen die Knöpfe das leere
+Blatt, und `assets/blatt-uebergabe.js` reicht die Werte von Fenster zu
+Fenster. Dieser Riegel hält, dass niemand den alten Weg wieder einbaut.
 
 WAS ER MISST:
 
@@ -66,12 +66,12 @@ def messen(wurzel):
         for m in FORM_RE.finditer(text):
             zeile = text.count('\n', 0, m.start()) + 1
             befunde.append((f'{rel}:{zeile}', 'formular',
-                            'ein Formular schickt an ein Druckblatt (F-KA-01)'))
+                            'ein Formular schickt an ein Druckblatt'))
         if rel != 'server/assets/blatt-uebergabe.js':
             for m in ABRUF_RE.finditer(text):
                 zeile = text.count('\n', 0, m.start()) + 1
                 befunde.append((f'{rel}:{zeile}', 'abruf',
-                                'ein Abruf mit einem Druckblatt als Ziel (F-KA-01)'))
+                                'ein Abruf mit einem Druckblatt als Ziel'))
     gefunden = 0
     for rel in BLAETTER:
         pfad = os.path.join(wurzel, rel)
@@ -80,10 +80,10 @@ def messen(wurzel):
         gefunden += 1
         with open(pfad, encoding='utf-8') as f:
             text = f.read()
-        # Kommentare zählen nicht: Der Kopf erzählt, wie es bis KA-02 war.
+        # Kommentare zählen nicht:
         code = re.sub(r'/\*[\s\S]*?\*/|(?<![:"\'])//[^\n]*', '', text)
         for m in LESEN_RE.finditer(code):
-            befunde.append((rel, 'lesen', f'liest einen Anfragewert ({m.group(0)}) (F-KA-36)'))
+            befunde.append((rel, 'lesen', f'liest einen Anfragewert ({m.group(0)})'))
         if not ABWEISEN_RE.search(code):
             befunde.append((rel, 'abweisen', 'weist einen POST nicht mit 400 ab'))
     return (n if gefunden == len(BLAETTER) else 0), befunde
@@ -116,7 +116,7 @@ def selbstprobe():
 
     faelle = [
         ('GEGENPROBE: Knopf, Blätter ohne Anfragewert, Abweisung da', baum(), 0),
-        ('ein Formular an notfallblatt.php (F-KA-01)',
+        ('ein Formular an notfallblatt.php',
          baum(**{'server/pw_handling.php': '<form method="post" action="notfallblatt.php" target="_blank">'}), 1),
         ('ein Formular an codeblatt.php, Attribut ohne Anführungszeichen',
          baum(**{'server/zweitfaktor_teile.php': '<form method=post action=codeblatt.php>'}), 1),
@@ -124,9 +124,9 @@ def selbstprobe():
          baum(**{'server/assets/x.js': "fetch('notfallblatt.php', {method:'POST'})"}), 1),
         ('EdApi.postForm an codeblatt.php',
          baum(**{'server/assets/y.js': "EdApi.postForm('codeblatt.php', {codes})"}), 1),
-        ('notfallblatt.php liest post_text (F-KA-01)',
+        ('notfallblatt.php liest post_text',
          baum(**{'server/notfallblatt.php': GUT_BLATT + "<?php $c = post_text('code');"}), 1),
-        ('codeblatt.php liest $_POST (F-KA-36)',
+        ('codeblatt.php liest $_POST',
          baum(**{'server/codeblatt.php': GUT_BLATT + "<?php $c = $_POST['codes'];"}), 1),
         ('ein Blatt ohne Abweisung',
          baum(**{'server/codeblatt.php': '<?php echo 1;'}), 1),

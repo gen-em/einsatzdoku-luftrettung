@@ -11,7 +11,7 @@ UND SIE ALTERT IN EINE RICHTUNG. Neue Wegwerfanbieter kommen dazu, die Datei
 bleibt stehen. Auffallen kann das niemandem — eine durchgelassene
 Registrierung sieht aus wie eine richtige, und die Seite antwortet ohnehin auf
 jede gleich. Deshalb steht der Lauf im Auslieferungs-Runbook
-(`docs/Technik.md`, Abschnitt 13) und nicht im guten Willen.
+(`docs/Technik.md`, Abschnitt 17.4) und nicht im guten Willen.
 
     python3 tools/erzeugen/wegwerfdomains.py            # holen und pruefen
     python3 tools/erzeugen/wegwerfdomains.py --schreiben  # auch schreiben
@@ -27,8 +27,8 @@ Messung anschlaegt.
 HERKUNFT. `disposable-email-domains/disposable-email-domains`, Datei
 `disposable_email_blocklist.conf`, **CC0 1.0** (die Lizenzdatei des Projekts
 heisst `LICENSE.txt`, nicht `LICENSE` — ein `curl` auf `LICENSE` gibt 404 und
-ist kein Befund). Verworfen wurden `7c/fakefilter` (BSD-3, mit Kommentarzeilen
-und Doppelungen) und `FGRibreau/mailchecker` (MIT, sechsmal so gross und damit
+ist kein Befund). Verworfen wurden `7c/fakefilter` (mit Kommentarzeilen und
+Doppelungen) und `FGRibreau/mailchecker` (MIT, sechsmal so gross und damit
 sechsmal so viel Risiko fuer echte Domains). Der Eintrag steht in
 `docs/Lizenzen.md`.
 """

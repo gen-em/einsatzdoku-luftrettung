@@ -82,7 +82,7 @@ fassung_pruefen() {     # fassung_pruefen <soll|datei> <gelesen> <datei>
     local soll="$1" ist="$2" datei="$3"
     if [ -z "$ist" ]; then fehler "Die Fassung in $datei ist nicht lesbar."; return 1; fi
     if [ "$soll" != datei ] && [ "$soll" != "$ist" ]; then
-        fehler "Der Tag sagt $soll, $datei sagt $ist — gebaut wird nicht (E-PK-60)."
+        fehler "Der Tag sagt $soll, $datei sagt $ist — gebaut wird nicht."
         return 1
     fi
     echo "$ist"
@@ -115,7 +115,7 @@ android_bauen() {
     # `APK_*` da, hat jemand ihm eines gegeben — gebaut wird dann nicht, und
     # nicht erst die Positivliste darunter soll es retten.
     if apk_in_umgebung; then
-        fehler "In der Umgebung des Bauschritts steht ein APK_-Wert ($(compgen -e | grep '^APK_' | tr '\n' ' ')) — der Bau läuft ohne Schlüssel, im eigenen Job (E-R17-32). Nicht gebaut."
+        fehler "In der Umgebung des Bauschritts steht ein APK_-Wert ($(compgen -e | grep '^APK_' | tr '\n' ' ')) — der Bau läuft ohne Schlüssel, im eigenen Job. Nicht gebaut."
         return 1
     fi
     # Liegt eine signatur.properties da, signierte Gradle selbst — und der
@@ -184,7 +184,7 @@ android_signieren() {
             rm -f "$aus/$name"; return 1
         fi
         [ -z "$erster" ] && erster="$ist"
-        [ "$ist" = "$erster" ] || { fehler "Handy und Uhr tragen verschiedene Zertifikate — der Data Layer stellte nichts zu (E-S4-01)."; return 1; }
+        [ "$ist" = "$erster" ] || { fehler "Handy und Uhr tragen verschiedene Zertifikate — der Data Layer stellte nichts zu."; return 1; }
         local badge vn pk
         badge=$("$bt/aapt2" dump badging "$aus/$name" 2>/dev/null | head -1)
         vn=$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<<"$badge")
@@ -230,7 +230,7 @@ selbstprobe() {
     pruefe "Fassung aus version.properties (Kommentare übergangen)" '[ "$(fassung_android "$t/v.properties")" = 0.17.0 ]'
     pruefe "Fassung aus Const.mc" '[ "$(fassung_uhr "$t/Const.mc")" = 3.1.0 ]'
     pruefe "Tag gleich Datei → Fassung" '[ "$(fassung_pruefen 0.17.0 0.17.0 x 2>/dev/null)" = 0.17.0 ]'
-    pruefe "Tag ungleich Datei → rot (E-PK-60)" '! fassung_pruefen 0.18.0 0.17.0 x 2>/dev/null >/dev/null'
+    pruefe "Tag ungleich Datei → rot" '! fassung_pruefen 0.18.0 0.17.0 x 2>/dev/null >/dev/null'
     pruefe "Probelauf „datei“ → Fassung der Datei" '[ "$(fassung_pruefen datei 0.17.0 x)" = 0.17.0 ]'
     pruefe "Unlesbare Fassung → rot" '! fassung_pruefen datei "" x 2>/dev/null >/dev/null'
     local gut="078c$(printf 'a%.0s' {1..56})ad64"
@@ -244,7 +244,7 @@ Signer (minSdkVersion=33, maxSdkVersion=2147483647) certificate SHA-256 digest: 
     local aus4="$aus1
 Signer #2 certificate SHA-256 digest: 1111$(printf 'c%.0s' {1..56})2222"
     pruefe "Zertifikat aus apksigner gelesen" '[ "$(zertifikat_aus "$aus1")" = "$gut" ]'
-    pruefe "Derselbe Wert zweimal → ein Unterzeichner (F-PK-56)" '[ "$(zertifikat_aus "$aus2")" = "$gut" ]'
+    pruefe "Derselbe Wert zweimal → ein Unterzeichner" '[ "$(zertifikat_aus "$aus2")" = "$gut" ]'
     pruefe "Nummerierung nach minSdkVersion → gelesen" '[ "$(zertifikat_aus "$aus3")" = "$gut" ]'
     local aus5="V3.0 Signer: certificate DN: CN=x
 V3.0 Signer: certificate SHA-256 digest: $gut
@@ -298,7 +298,7 @@ GRADLEW
       android_bauen 0.17.0 "$g/aus" ) >/dev/null 2>&1
     pruefe "Gradle lief und sah PATH, HOME und ANDROID_HOME" \
         'grep -q "^PATH=" "$g/umgebung.txt" && grep -q "^HOME=" "$g/umgebung.txt" && grep -qx "ANDROID_HOME=/x" "$g/umgebung.txt"'
-    pruefe "DIE UMGEBUNG DES GRADLE-AUFRUFS ENTHÄLT KEIN APK_ (F-R17-03)" \
+    pruefe "DIE UMGEBUNG DES GRADLE-AUFRUFS ENTHÄLT KEIN APK_" \
         '[ -s "$g/umgebung.txt" ] && ! grep -q "^APK_" "$g/umgebung.txt"'
     pruefe "…und keinen Wert außerhalb der Positivliste (JOBS_TOKEN, FTP_PASSWORD, GH_TOKEN)" \
         '[ -s "$g/umgebung.txt" ] && ! grep -qE "^(JOBS_TOKEN|FTP_PASSWORD|GH_TOKEN)=" "$g/umgebung.txt"'

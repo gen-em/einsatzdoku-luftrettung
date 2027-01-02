@@ -42,7 +42,7 @@ sed -i 's|<property id="serverUrl" type="string">[^<]*</property>|<property id="
 sed -i 's|        Track.restore();|        Track.restore();\n        SendewegProbe.starten();|' "$APP/source/NAdokuApp.mc"
 sed -i 's|^\(        \)var flat = Track.readPoints(ref, seqFrom, n);$|&\n\1SendewegProbe.stueck(seqFrom, flat.size() / 4);|' "$APP/source/Uploader.mc"
 sed -i 's|^        Communications.makeWebRequest(url,$|        if (SendewegProbe.abfangen(body)) { return; }\n&|' "$APP/source/Uploader.mc"
-# Fall 26 (KA-22): ein Geraet, das kein Paar hergibt.
+# Fall 26: ein Geraet, das kein Paar hergibt.
 sed -i 's|^        try { k = Huelle2.kopplungBeginnen(); } catch (e) { k = null; }$|        try { k = SendewegProbe.ohnePaar() ? null : Huelle2.kopplungBeginnen(); } catch (e) { k = null; }|' "$APP/source/Pair.mc"
 grep -q '127.0.0.1:1<' "$APP/resources/settings/properties.xml" || fehler "Serveradresse nicht umgestellt"
 for muster in 'SendewegProbe.starten' 'SendewegProbe.stueck' 'SendewegProbe.abfangen' 'SendewegProbe.ohnePaar()'; do

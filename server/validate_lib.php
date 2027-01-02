@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/db.php';
 
 /**
@@ -56,9 +56,9 @@ require_once __DIR__ . '/db.php';
 const PAT_BLOB_MAX = 60000;
 
 /**
- * DIE FORMEN DER SCHLUESSELHUELLEN (seit Web 27.0.0 NUR NOCH FASSUNG 2,
- * KA-07, E-KA-106). Der Server kann keine Huelle oeffnen; er prueft Kennung
- * und Zeichenvorrat, die Groessenklasse nicht.
+ * DIE FORMEN DER SCHLUESSELHUELLEN (NUR FASSUNG
+ * 2). Der Server kann keine Huelle oeffnen; er prueft Kennung und
+ * Zeichenvorrat, die Groessenklasse nicht.
  *
  *   `pat_wrap_pw`  `edka2:<Kennung>:` (am Server-Anteil, die acht Hexzeichen
  *                  sagen, mit WELCHEM) oder `edk2:` (ohne Anteil — das
@@ -73,11 +73,10 @@ const PAT_BLOB_MAX = 60000;
  * `pat_wrap_rc`: Sie liegen unter dem Inhaltsschluessel und muessen mit dem
  * Wiederherstellungsschluessel allein aufgehen.
  *
- * Bis Web 26.x nahmen die Ausdruecke dazu die erste Fassung an (`edk1:`,
- * `edka1:<Kennung>:` und Text ohne Kennung); seit dem Merge von KA-07 liegt
- * auf keiner Anlage mehr eine solche Huelle (E-KA-104, gemessen 19.11.2026).
- * `WRAP_RE` bleibt als Name bestehen und ist `WRAP_PW_RE` — die Aufrufer in
- * pw_handling.php meinen die Passwort-Huelle.
+ * Die erste Fassung (`edk1:`, `edka1:<Kennung>:` und Text ohne Kennung)
+ * nehmen die Ausdruecke nicht an; auf keiner Anlage liegt noch eine solche
+ * Huelle. `WRAP_RE` bleibt als Name bestehen und ist `WRAP_PW_RE` — die
+ * Aufrufer in pw_handling.php meinen die Passwort-Huelle.
  */
 const WRAP_PRAEFIX_RE = '(?:edk2:|edka2:[0-9a-f]{8}:)';
 const WRAP_PW_RE = '#^' . WRAP_PRAEFIX_RE . '[A-Za-z0-9+/=]{20,4000}$#';
@@ -85,7 +84,7 @@ const WRAP_RC_RE = '#^edk2:[A-Za-z0-9+/=]{20,4000}$#';
 const WRAP_RE    = WRAP_PW_RE;
 
 /**
- * Die Form eines Chiffretexts der Fassung 2 (`edk2:`, KA-06, Technik 4.42).
+ * Die Form eines Chiffretexts der Fassung 2 (`edk2:`, Technik 5.9).
  *
  * Der Server kann ihn nicht öffnen und prüft deshalb, was er sieht: die
  * Kennung, strenges Base64 (mit Füllzeichen, ohne Leerraum) und die Länge —
@@ -93,7 +92,7 @@ const WRAP_RE    = WRAP_PW_RE;
  * 128, 256 … 4096 Byte, danach Vielfache von 4096
  * (`tools/proben/huelle/referenz_inhalt.py`, `KLASSEN`). Eine Länge
  * außerhalb verrät, dass jemand anderes als der Browser geschrieben hat,
- * und ein ungepolsterter Block zeigte wieder, wie viel darin steht (F-KA-30).
+ * und ein ungepolsterter Block zeigte wieder, wie viel darin steht.
  *
  * `$max_innen` deckelt die Innenlänge — sie ist die eine Zahl, mit der ein
  * Konto die Datenbank füllen könnte. Liefert die Innenlänge oder null.
@@ -190,9 +189,9 @@ const LIMIT_SCHNITTE    = 200;
  *                     Minuten und 5,5 Stunden Aufzeichnung. Aufgefallen ist
  *                     es nie, weil die laengste Referenzspur 1133 Punkte hat.
  *
- * Deshalb jetzt getrennt. Und die Spurgrenze KAPPT NICHT MEHR, sondern lehnt
- * die ganze Spur ab (pruef_menge_streng): Eine halbe Spur sieht aus wie eine
- * ganze, eine abgelehnte sieht man.
+ * Deshalb getrennt. Und die Spurgrenze KAPPT NICHT, sondern lehnt die ganze
+ * Spur ab (pruef_menge_streng): Eine halbe Spur sieht aus wie eine ganze,
+ * eine abgelehnte sieht man.
  *
  * 50 000 Punkte sind 13,9 Stunden bei einem Punkt je Sekunde — laenger als
  * jeder Dienst. Als Blob sind das rund 178 KB; MEDIUMBLOB traegt 16 MB. Die
@@ -340,12 +339,12 @@ function pruef_zahl($wert, int $min, int $max, string $feld = 'Zahl', ?Prueflist
 /**
  * Ein Wert für eine Spalte aus dem Feldkatalog (`mission_fields.php`).
  *
- * SEIT WEB 24.13.0 (KA-05, F-KA-22) die eine Prüfung für Wege, die
- * Katalogspalten aus einer Datei übernehmen — bis dahin schrieb die
- * Wiederherstellung sie ungeprüft. Der Typ des Katalogs entscheidet:
- * Haken → 0/1, Auswahl mit Werteliste → ein Wert der Liste oder NULL,
- * alles andere → Text, gekürzt auf `max` (Vorgabe 190). Ein Wert außerhalb
- * der Liste wird gemeldet und NULL, statt die Zeile scheitern zu lassen.
+ * DIE eine Prüfung für Wege, die Katalogspalten aus einer Datei
+ * übernehmen; die Wiederherstellung gehört dazu. Der Typ des Katalogs
+ * entscheidet: Haken → 0/1, Auswahl mit Werteliste → ein Wert der
+ * Liste oder NULL, alles andere → Text, gekürzt auf `max` (Vorgabe
+ * 190). Ein Wert außerhalb der Liste wird gemeldet und NULL, statt die
+ * Zeile scheitern zu lassen.
  */
 function pruef_katalogfeld(array $f, $wert, string $feld, ?Pruefliste $p = null)
 {
@@ -600,9 +599,10 @@ function pruef_ortszeit_zu_utc($tag, $hhmm, int $addDays = 0,
 /**
  * Geografische Koordinate.
  *
- * Ungeprueft gingen die Werte bisher vom Uhr-Weg aus in die Phasen, in die
- * Spur UND in die Hoehenberechnung des Einsatzorts. Ein Ausreisser dort
- * verschiebt nicht nur einen Kartenpunkt, sondern auch eine berechnete Zahl.
+ * Ungeprueft gingen die Werte vom Uhr-Weg aus in die Phasen, in die Spur
+ * UND in die Hoehenberechnung des Einsatzorts. Ein Ausreisser dort
+ * verschiebt nicht nur einen Kartenpunkt, sondern auch eine berechnete
+ * Zahl.
  */
 function pruef_koordinate($wert, float $grenze, string $feld = 'Koordinate', ?Pruefliste $p = null): ?float
 {
@@ -613,10 +613,10 @@ function pruef_koordinate($wert, float $grenze, string $feld = 'Koordinate', ?Pr
     }
     $f = (float)$wert;
     if (!is_finite($f) || $f < -$grenze || $f > $grenze) {
-        // Ganzzahlig ausgeben, ohne Nachkommastellen abzuschneiden. Die
-        // fruehere Fassung strich nachlaufende Nullen und machte aus der
-        // Grenze 90 die Meldung "ausserhalb von ±9" — eine Fehlermeldung,
-        // die selbst falsch ist, kostet mehr Zeit als gar keine.
+        // Ganzzahlig ausgeben, ohne Nachkommastellen abzuschneiden.
+        // Strichen wir nachlaufende Nullen, machte die Grenze 90 die
+        // Meldung "ausserhalb von ±9" — eine Fehlermeldung, die selbst
+        // falsch ist, kostet mehr Zeit als gar keine.
         $p?->melde($feld, 'ausserhalb von ±' . (string)(int)$grenze);
         return null;
     }
@@ -710,9 +710,9 @@ function pruef_reanimationsart($wert, string $feld = 'Reanimationsart', ?Pruefli
  * nach base64 aussieht, waere entweder ein Fehler oder Klartext; beides wird
  * nicht gespeichert.
  *
- * WICHTIG: Eine Verletzung erzeugt eine MELDUNG. Frueher wurde die Spalte
- * einfach nicht in die Aktualisierung aufgenommen — kein Fehler, keine
- * Meldung, der bisherige Block blieb stehen. Wer eine Diagnose korrigiert und
+ * WICHTIG: Eine Verletzung erzeugt eine MELDUNG. Die Spalte still nicht
+ * in die Aktualisierung aufzunehmen hiesse: kein Fehler, keine Meldung,
+ * der bestehende Block bleibt stehen. Wer eine Diagnose korrigiert und
  * "gespeichert" liest, hat dann die alte Diagnose in der Datenbank.
  */
 function pruef_pat_blob($wert, string $feld = 'Patientenblock', ?Pruefliste $p = null): ?string
@@ -724,10 +724,10 @@ function pruef_pat_blob($wert, string $feld = 'Patientenblock', ?Pruefliste $p =
     }
     $s = trim($wert);
     if ($s === '') { return null; }                    // bewusst ohne Angaben
-    /* FASSUNG 2 (`edk2:`, KA-06b-3): Form und Größenklasse, für den
-     * Patientenblock mindestens die Klasse 512 — darunter hätte ihn nicht
-     * der Browser geschrieben, und eine kleinere verriete wieder, wie viel
-     * darin steht (F-KA-30). */
+    /* FASSUNG 2 (`edk2:`): Form und Größenklasse, für den Patientenblock
+     * mindestens die Klasse 512 — darunter hätte ihn nicht der Browser
+     * geschrieben, und eine kleinere verriete wieder, wie viel darin
+     * steht. */
     if (str_starts_with($s, 'edk2:')) {
         $innen = edk2_innenlaenge($s, intdiv(PAT_BLOB_MAX * 3, 4) - 28);
         if ($innen === null || $innen < 512) {
@@ -736,8 +736,8 @@ function pruef_pat_blob($wert, string $feld = 'Patientenblock', ?Pruefliste $p =
         }
         return $s;
     }
-    /* Das alte Format (`edk1:` oder ohne Kennung) nimmt seit Web 26.0.0 kein
-     * Schreibweg mehr an; seit Web 27.0.0 (KA-07) gibt es keine Ausnahme mehr. */
+    /* Das alte Format (`edk1:` oder ohne Kennung) nimmt kein Schreibweg an, ohne
+     * Ausnahme. */
     $p?->melde($feld, 'altes Format (edk1) wird nicht mehr angenommen');
     return null;
 }
@@ -762,9 +762,9 @@ function pruef_huelle($wert, int $maxByte, string $feld = 'Huelle', ?Pruefliste 
     $n = strlen($roh);
     if ($n < GH_MIN_BYTE) { $p?->melde($feld, 'kuerzer als ' . GH_MIN_BYTE . ' Byte'); return null; }
     if ($n > $maxByte) { $p?->melde($feld, 'laenger als ' . $maxByte . ' Byte'); return null; }
-    /* NUR FASSUNG 2 (seit Web 27.0.0, KA-07; Fassung 1 nahm seit Web 26.0.0
-     * kein Schreibweg mehr an): Kennbyte 2, 8 Byte SID, 65 Byte EPK, 16 Byte
-     * IV — Kopf 90, kleinste Huelle 138 (`referenz.py`). */
+    /* NUR FASSUNG 2 (Fassung 1 nahm kein Schreibweg mehr an): Kennbyte 2, 8
+     * Byte SID, 65 Byte EPK, 16 Byte IV — Kopf 90, kleinste Huelle 138
+     * (`referenz.py`). */
     $fassung = ord($roh[0]);
     if ($fassung === 1) {
         $p?->melde($feld, 'Fassung 1 ohne Herkunftsnachweis wird nicht mehr angenommen — Gerät neu koppeln');
@@ -777,18 +777,18 @@ function pruef_huelle($wert, int $maxByte, string $feld = 'Huelle', ?Pruefliste 
 }
 
 /**
- * PASST DER ABSENDER EINER GERAETEHUELLE ZUM SENDENDEN GERAET? (seit Web
- * 24.18.0, KA-06d). Eine Huelle der Fassung 2 traegt im Kopf die SID ihres
- * Absenders: die ersten 8 Byte von SHA-256("nadoku-absender-1" ‖ SPK). Der
- * Eingang nimmt sie nur von einem Geraet, das bei der Kopplung einen
- * Geraeteschluessel geschickt hat, den der Browser ins Geraetebuch
- * eingetragen hat (`herkunft`), und nur mit SEINER SID.
+ * PASST DER ABSENDER EINER GERAETEHUELLE ZUM SENDENDEN GERAET?. Eine
+ * Huelle der Fassung 2 traegt im Kopf die SID ihres Absenders: die ersten
+ * 8 Byte von SHA-256("nadoku-absender-1" ‖ SPK). Der Eingang nimmt sie nur
+ * von einem Geraet, das bei der Kopplung einen Geraeteschluessel geschickt
+ * hat, den der Browser ins Geraetebuch eingetragen hat (`herkunft`), und
+ * nur mit SEINER SID.
  *
- * WAS DAS BELEGT UND WAS NICHT: Der Server rechnet nichts nach, was nur der
- * Browser rechnen kann — ob die Huelle wirklich von diesem Schluessel
+ * WAS DAS BELEGT UND WAS NICHT: Der Server rechnet nichts nach, was nur
+ * der Browser rechnen kann — ob die Huelle wirklich von diesem Schluessel
  * stammt, zeigt erst das Oeffnen. Hier faellt nur auf, was ein Geraet nie
- * senden duerfte: Fassung 2 ohne Herkunft, oder unter fremdem Namen. Fassung 1
- * weist seit Web 26.0.0 schon `pruef_huelle()` ab (Stichtag, 06e).
+ * senden duerfte: Fassung 2 ohne Herkunft, oder unter fremdem Namen.
+ * Fassung 1 weist schon `pruef_huelle()` ab (Stichtag).
  */
 function pruef_huelle_absender(string $roh, ?string $spkB64, bool $herkunft, string $feld,
                                ?Pruefliste $p = null): bool
@@ -823,12 +823,12 @@ function pruef_spurstueck($t, string $feld = 'track', ?Pruefliste $p = null): ?a
     $tsVon   = (int)($t['ts_von'] ?? -1);
     $tsBis   = (int)($t['ts_bis'] ?? -1);
     $huelle  = pruef_huelle($t['huelle'] ?? null, GH_STUECK_MAX_BYTE, $feld . '.huelle', $p);
-    /* DAS LEERE SCHLUSSSTUECK (seit Web 24.18.0, KA-06d): nur Kopf, Merker
-     * SCHLUSS, Platz `<seq>:0` — wenn beim Abschluss kein Punkt mehr offen
-     * ist. Nur in Fassung 2 (die Fassung 1 kennt keinen Merker) und mit
-     * `ts_bis` = `ts_von` (Unix-Sekunde des Abschlusses, JSON-Vertrag 3.4).
-     * Ob `seq` an das letzte Stueck anschliesst, prueft der Browser beim
-     * Lesen (Regel `luecke`), nicht der Eingang. */
+    /* DAS LEERE SCHLUSSSTUECK: nur Kopf, Merker SCHLUSS, Platz `<seq>:0` —
+     * wenn beim Abschluss kein Punkt mehr offen ist. Nur in Fassung 2 (die
+     * Fassung 1 kennt keinen Merker) und mit `ts_bis` = `ts_von`
+     * (Unix-Sekunde des Abschlusses, JSON-Vertrag 3.4). Ob `seq` an das
+     * letzte Stueck anschliesst, prueft der Browser beim Lesen (Regel
+     * `luecke`), nicht der Eingang. */
     $leer = $n === 0 && $huelle !== null && ord($huelle[0]) === 2 && $tsBis === $tsVon;
     if ($seqFrom < 0 || ($n < 1 && !$leer) || $n > LIMIT_TRACKPUNKTE_ANFRAGE
         || $tsVon < 0 || $tsBis < $tsVon || $huelle === null) {
@@ -1061,7 +1061,7 @@ function pruef_rettungsmittel(array $roh, ?Pruefliste $p = null): array
      *
      * Bei den drei anderen Typen bleibt `vehicle_roles` leer. Das ist
      * keine Einschraenkung der Dokumentation, sondern der VORLAGE: Der
-     * Diensttag bekommt dann keinen Rollensatz angeboten (F19). */
+     * Diensttag bekommt dann keinen Rollensatz angeboten. */
     $rollen = [];
     if ($regeln !== null && $regeln['rollen'] && $kind !== null) {
         $erlaubt = array_keys(crew_roles_fuer_art($kind));

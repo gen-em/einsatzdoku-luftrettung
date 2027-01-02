@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden (KA-05, F-KA-23)
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // nur eingebunden
 require_once __DIR__ . '/db.php';
 
 /**
@@ -122,13 +122,11 @@ require_once __DIR__ . '/db.php';
  *   sperre  Dauer der Sperre in Sekunden
  *
  * Die Werte sind so gewaehlt, dass eine Person mit Tippfehlern sie im Alltag
- * nicht bemerkt, ein Durchprobieren aber aussichtslos wird. Beispiel Kopplung
- * (Topf `pair_code`, die Eingabe des Codes im Web): Sechs Zeichen aus einem
- * Alphabet von 32 sind 30 Bit, also rund 1,07 Milliarden Moeglichkeiten. Mit
- * 10 Versuchen je 10 Minuten und einer Gueltigkeit von 10 Minuten bleibt der
- * Coderaum praktisch unerreichbar — frueher war er mit 5 Zeichen, 60 Minuten
- * Gueltigkeit und ohne Ratenschutz in rund 1,4 Stunden vollstaendig
- * durchlaufbar.
+ * nicht bemerkt, ein Durchprobieren aber aussichtslos wird. Beispiel
+ * Kopplung (Topf `pair_code`, die Eingabe des Codes im Web): Sechs Zeichen
+ * aus einem Alphabet von 32 sind 30 Bit, also rund 1,07 Milliarden
+ * Moeglichkeiten. Mit 10 Versuchen je 10 Minuten und einer Gueltigkeit von
+ * 10 Minuten bleibt der Coderaum praktisch unerreichbar.
  */
 const RATE_GRENZEN = [
     /* `leiter => true` heisst: Die Sperrdauer kommt aus `rate_leiter()` und
@@ -745,12 +743,12 @@ function rate_sperre_aufheben(string $topf, string $merkmal, ?string $wer = null
 /**
  * Alle Toepfe eines Kontos leeren — nach einem gesetzten Passwort.
  *
- * WOGEGEN. `pw_handling.php` ruft heute keine einzige
- * `rate_*`-Funktion. Wer sein Passwort ueber den Link zuruecksetzt, hat
- * gerade nachgewiesen, dass ihm das Postfach gehoert — und bleibt an der
- * Anmeldung trotzdem gesperrt. Bisher bis zu 15 Minuten; mit der Leiter bis
- * zu einer Stunde, und die Stufe stuende danach noch 24 h, sodass die
- * naechste Vertipperin sofort wieder eine Stunde draussen waere.
+ * WOGEGEN. `pw_handling.php` ruft heute keine einzige `rate_*`-Funktion.
+ * Wer sein Passwort ueber den Link zuruecksetzt, hat gerade
+ * nachgewiesen, dass ihm das Postfach gehoert — und bleibt an der
+ * Anmeldung trotzdem gesperrt. Das hiesse mit der Leiter bis zu einer
+ * Stunde, und die Stufe stuende danach noch 24 h, sodass die naechste
+ * Vertipperin sofort wieder eine Stunde draussen waere.
  *
  * NUR DAS KONTO, NICHT DIE ADRESSE. Die IP-Zeile bleibt stehen: Wer ein
  * Postfach uebernommen hat, soll damit nicht die Sperre einer ganzen Klinik
@@ -842,12 +840,12 @@ function rate_misserfolg(string $topf, ?string $konto = null,
         // Bedingung waere nie wahr und eine Sperre liefe nie ab.
         /* EINE LAUFENDE SPERRE UEBERLEBT DEN FENSTERWECHSEL.
          *
-         * Hier stand `gesperrt_bis = IF(<Fenster abgelaufen>, NULL, <alt>)` ohne
-         * weitere Bedingung. Das war folgenlos, solange bei ALLEN zehn
-         * Toepfen `sperre == fenster` galt: Wenn das Fenster abgelaufen war,
-         * war es die Sperre auch.
+         * `gesperrt_bis = IF(<Fenster abgelaufen>, NULL, <alt>)` ohne
+         * weitere Bedingung genuegt nicht. Das war folgenlos, solange bei
+         * ALLEN zehn Toepfen `sperre == fenster` galt: Wenn das Fenster
+         * abgelaufen war, war es die Sperre auch.
          *
-         * MIT DER LEITER GILT DAS NICHT MEHR. Sie waechst auf 60 Minuten, das
+         * MIT DER LEITER GILT DAS NICHT. Sie waechst auf 60 Minuten, das
          * Fenster bleibt bei 15. Ein einziger Fehlversuch nach Fensterablauf
          * haette damit die LAUFENDE Sperre geloescht — der Gesperrte haette
          * sich durch Klopfen befreit, und zwar ohne Fehlermeldung, ohne
@@ -870,9 +868,9 @@ function rate_misserfolg(string $topf, ?string $konto = null,
         /* UND DIE SPERRE VERLAENGERT SICH NICHT DURCH KLOPFEN. Ohne die
          * letzte Bedingung setzte jeder weitere Fehlversuch `gesperrt_bis`
          * neu — aus 15 Minuten wuerde eine Sperre, die so lange haelt, wie
-         * jemand dagegen klopft. Bisher war auch das folgenlos, weil der
-         * Zaehler beim Fensterwechsel auf 1 fiel und die Bedingung
-         * `versuche >= max` damit nicht mehr griff. */
+         * jemand dagegen klopft. Ohne die Bedingung bliebe auch das
+         * folgenlos, weil der Zaehler beim Fensterwechsel auf 1 faellt und
+         * `versuche >= max` damit nicht mehr greift. */
         $sperren = $pdo->prepare(
             'UPDATE rate_limits SET gesperrt_bis = DATE_ADD(NOW(), INTERVAL ? SECOND)
              WHERE topf = ? AND merkmal = ? AND versuche >= ?
@@ -1154,9 +1152,9 @@ function rate_gesperrt_bis(string $topf, ?string $konto = null,
  * ihn im Browser als ORTSZEIT zurueck — der Countdown stuende je nach Zone
  * ein bis zwei Stunden daneben.
  *
- * SIE SCHWEIGT NICHT MEHR BEI EINEM FEHLER. Die alte Fassung fing jede
- * Ausnahme und gab `null` zurueck; als Grundlage eines Countdowns heisst das
- * „keine Sperre", obwohl gesperrt ist.
+ * SIE SCHWEIGT NICHT BEI EINEM FEHLER. Die alte Fassung fing jede
+ * Ausnahme und gab `null` zurueck; als Grundlage eines Countdowns
+ * heisst das „keine Sperre", obwohl gesperrt ist.
  */
 function rate_sperre(string $topf, ?string $konto = null,
                      ?array $merkmale = null): ?array

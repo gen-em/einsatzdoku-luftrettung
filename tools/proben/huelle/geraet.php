@@ -21,14 +21,13 @@
  *                            Browser sie nach dem Vergleichswert eingetragen
  *                            (`devices.spk`, `herkunft = 1`)
  *
- * SEIT WEB 26.0.0 IN FASSUNG 2 (06e, KA-20): Der Eingang nimmt Fassung 1
- * nicht mehr an (Stichtag). `gh_probe_koerper()` verschließt deshalb wie ein
- * gekoppeltes Gerät — als Absender das Probegerät, mit dem Zähler `z` in der
- * Einsatzhülle. Die Rechnung steht in `referenz.py` (`verschliessen2()`);
- * der Server hat sie mit Absicht nicht. Bis Web 25.x schrieb diese Datei
- * Fassung 1. Seit KA-26 öffnet sie Fassung 1 auch nicht mehr
- * (`gh_probe_oeffnen()` ist entfallen); gebaut wird sie nur noch als
- * Gegenlage (`gh_verschliessen()` in `geraetehuelle_lib.php`).
+ * IN FASSUNG 2: Der Eingang nimmt Fassung 1 nicht an.
+ * `gh_probe_koerper()` verschließt deshalb wie ein gekoppeltes Gerät —
+ * als Absender das Probegerät, mit dem Zähler `z` in der Einsatzhülle.
+ * Die Rechnung steht in `referenz.py` (`verschliessen2()`); der Server
+ * hat sie mit Absicht nicht. Fassung 1 gibt es hier nur als Gegenlage
+ * (`gh_verschliessen()` in `geraetehuelle_lib.php`), geöffnet wird sie
+ * nicht.
  *
  * DIE INNENFORM DER EINSATZHÜLLE steht im Kopf von `referenz.py` und hier
  * als Code: {"fassung":2, "z", "start", "schluss", "phasen":[{"phase","t",
@@ -44,9 +43,9 @@ require_once __DIR__ . '/geraetehuelle_lib.php';
 function gh_probe_geraet(?string $d = null): array
 {
     static $g = null;
-    /* EIN ANDERES GERÄT (Nr. 567): Der Einspiellauf des Referenzbestands
-     * sendet als die zwei Demo-Geräte, deren Schlüssel `verschliessen.py`
-     * aus ihrem Namen ableitet; er reicht `d` über `geraet_cli.php` herein. */
+    /* EIN ANDERES GERÄT: Der Einspiellauf des Referenzbestands sendet als
+     * die zwei Demo-Geräte, deren Schlüssel `verschliessen.py` aus ihrem
+     * Namen ableitet; er reicht `d` über `geraet_cli.php` herein. */
     if ($d !== null) {
         $k = gh_privat_aus_d($d);
         $sec1 = gh_sec1_von($k);
@@ -111,8 +110,7 @@ function gh2_probe_oeffnen(string $h, $kontoPriv, string $art, string $ref, stri
     return $klar;
 }
 
-/** Die Einsatzhülle in Fassung 2 vom Probegerät (bis KA-26 daneben
- *  `gh_einsatz_verschliessen()` in Fassung 1). */
+/** */
 function gh2_probe_einsatz_verschliessen(string $sec1, string $ref, int $beginn, array $phasen, array $reas,
                                          bool $schluss = true): string
 {
@@ -150,7 +148,7 @@ function gh2_probe_stuecke_bauen(string $sec1, string $art, string $ref, array $
     return $aus;
 }
 
-/** Der Zähler `z` der Einsatzhülle: eine Unix-Sekunde, streng steigend (E-KA-69). */
+/** Der Zähler `z` der Einsatzhülle: eine Unix-Sekunde, streng steigend. */
 function gh2_probe_zaehler(): int
 {
     static $z = 0;

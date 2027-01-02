@@ -40,12 +40,12 @@ export const wege = [
         /* Die Luftansicht: Nur die Artenansichten tragen Extremwert-Kacheln,
          * „Gemischt" hat vier Kacheln ohne Einsatzbezug. */
         await k.seite.locator('#artwahl input[value="air"] + label').click();
-        /* AUF DIE PINS WARTEN, NICHT AUF EINE UHR. Die Seite
-         * zeichnet in Stuecken: Die Karte kommt ein Bild nach der
-         * Tabelle, und das Entschluesseln kann nach dem Klick noch laufen.
-         * Bis dahin stand hier `waitForTimeout(300)` — ein Wettlauf, den die
-         * Seite jetzt verlieren darf. Laeuft die Frist ab, liest `lies()` den
-         * Stand trotzdem, und der Vergleich unten ist rot. */
+        /* AUF DIE PINS WARTEN, NICHT AUF EINE UHR. Die Seite zeichnet in
+         * Stuecken: Die Karte kommt ein Bild nach der Tabelle, und das
+         * Entschluesseln kann nach dem Klick noch laufen. Ein
+         * `waitForTimeout(300)` waere ein Wettlauf, den die Seite verlieren
+         * darf. Laeuft die Frist ab, liest `lies()` den Stand trotzdem, und
+         * der Vergleich unten ist rot. */
         await k.seite.waitForFunction(() => {
           const mitOrt = missions.filter((m) => m.kind === 'air' && m._lat != null).length;
           return mitOrt > 200 && missions.filter((m) => m._marker).length === mitOrt;
@@ -116,13 +116,12 @@ export const wege = [
           && (nachher.zeilen % 200 === 0 || nachher.zeilen === gesamt);
         await k.bild('zeitraum-seitengrenze');
 
-        /* AUF SCHMALER BREITE MUSS DER NACHLADEKNOPF ZU SEHEN SEIN (F-R4-59).
-         * Bis Web 21.4.0 hing die Nachladezeile im Scrollbehaelter der
-         * Tabelle und war unter 720 px mit ihm ausgeblendet — auf dem Handy
-         * kam man nie ueber die ersten 200 hinaus, still. Die Zeile erzeugt
-         * `missiontable.js` fuer jede Tabelle mit Seitengrenze; was hier fuer
-         * die Zeitraumuebersicht gilt, gilt fuer die Suche mit (Konzept BR7,
-         * ersetzt die Handpruefung P-R4-17). */
+        /* AUF SCHMALER BREITE MUSS DER NACHLADEKNOPF ZU SEHEN SEIN. Hinge
+         * die Nachladezeile im Scrollbehaelter der Tabelle, waere sie unter
+         * 720 px mit ihm ausgeblendet — auf dem Handy kaeme man nie ueber
+         * die ersten 200 hinaus, still. Die Zeile erzeugt `missiontable.js`
+         * fuer jede Tabelle mit Seitengrenze; was hier fuer die
+         * Zeitraumuebersicht gilt, gilt fuer die Suche mit . */
         const breit = k.seite.viewportSize();
         let schmal = { sichtbar: false, vor: nachher.zeilen, nach: nachher.zeilen };
         try {
@@ -152,7 +151,7 @@ export const wege = [
           ok: okPins && okSprung && okSchmal,
           bemerkung: !okPins ? 'Die Karte zeichnet nicht alle Pins des Zeitraums'
                    : !okSprung ? 'Der Sprung aus der Kachel holt die Zeile nicht in die Tabelle'
-                   : !okSchmal ? 'Auf 390 px ist der Nachladeknopf nicht zu sehen oder lädt nicht nach (F-R4-59)' : '',
+                   : !okSchmal ? 'Auf 390 px ist der Nachladeknopf nicht zu sehen oder lädt nicht nach' : '',
         };
       } finally {
         await aufheben();

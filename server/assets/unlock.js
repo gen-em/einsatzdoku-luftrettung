@@ -205,10 +205,10 @@ const EdUnlock = (() => {
   }
 
   /**
-   * Liefert den Inhaltsschluessel. Ist er in der Sitzung vorhanden, kommt er
-   * sofort zurueck; sonst erscheint der Entsperrdialog. Bei Abbruch — oder
-   * wenn ueberhaupt nichts zu entsperren ist — kommt null zurueck, die
-   * aufrufende Seite verhaelt sich dann wie bisher im gesperrten Zustand.
+   * Liefert den Inhaltsschluessel. Ist er in der Sitzung vorhanden, kommt
+   * er sofort zurueck; sonst erscheint der Entsperrdialog. Bei Abbruch —
+   * oder wenn ueberhaupt nichts zu entsperren ist — kommt null zurueck,
+   * die aufrufende Seite bleibt dann gesperrt.
    */
   /* ---- Vormerkfach der Anmeldung auflösen -------------------------------
    *
@@ -267,9 +267,9 @@ const EdUnlock = (() => {
 
     /* ---- Stille Umstellung ----------------------------------------------
      *
-     * Jetzt liegt alles beisammen, was sie braucht, und zwar nur jetzt: das
-     * Passwort ist zwar längst weg, aber seine beiden Ableitungen sind da,
-     * und die Schlüsselhülle liefert diese Seite mit.
+     * Deshalb liegt alles beisammen, was sie braucht, und zwar nur jetzt:
+     * das Passwort ist zwar längst weg, aber seine beiden Ableitungen sind
+     * da, und die Schlüsselhülle liefert diese Seite mit.
      *
      * Der Inhaltsschlüssel wird mit dem ALTEN Datenschlüssel entpackt und mit
      * dem NEUEN wieder verpackt. Er selbst ändert sich nicht — deshalb bleibt
@@ -280,7 +280,7 @@ const EdUnlock = (() => {
      *
      *   RUNDENZAHL  Das Konto rechnet unter dem Zielwert. Dann ändert sich
      *               die Hälfte — und mit ihr Token und Datenschlüssel.
-     *               DARIN STECKT DIE FASSUNG DER ABLEITUNG (F-KA-29): Welche
+     *               DARIN STECKT DIE FASSUNG DER ABLEITUNG: Welche
      *               gilt, sagt die Rundenzahl (`EdCrypto.ableitungFassung()`),
      *               und `anmeldeTokens()` hat für jede Zahl der Liste schon
      *               in der richtigen gerechnet. Der Wechsel auf Ableitung 2
@@ -290,8 +290,6 @@ const EdUnlock = (() => {
      *               (Altbestand) oder die eines vorherigen Anteils
      *               (Rotation). Dann bleibt die Hälfte, und nur der
      *               Datenschlüssel wechselt.
-     *   (Bis Web 26.x dazu FORMAT: eine Hülle der Fassung 1 wurde hier
-     *   gebunden neu gebaut. Seit KA-07 liegt keine mehr, E-KA-104.)
      *
      * Stehen beide an, erledigt ein einziger Aufruf sie zusammen. Steht
      * keiner an, ist hier nichts zu tun — das ist der Regelfall ab dem
@@ -405,7 +403,7 @@ const EdUnlock = (() => {
          riesige Anfrage bauen. */
       for (let runde = 0; runde < 50; runde++) {
         /* Mit dem Abgangssignal von EdApi: Dieser GET laeuft still im
-           Hintergrund und bricht beim Verlassen der Seite ab (E-MA-31). */
+           Hintergrund und bricht beim Verlassen der Seite ab. */
         const r = await fetch('api/pat_anheben.php', { credentials: 'same-origin', signal: EdApi.signal() });
         if (!r.ok) { return; }
         const j = await r.json();
@@ -434,12 +432,12 @@ const EdUnlock = (() => {
         }
         if (!posten.length) { return; }       // nur Unlesbare — weitere Runden bringen nichts
 
-        /* OHNE `o.vorgang`: still, siehe Kopf. Das `credentials: 'same-origin'`
-           dieser Stelle faellt weg -- es ist seit 2017 der Vorgabewert von
-           fetch, und die Adresse ist ohnehin die eigene. Ein Unterschied im
-           Quelltext, keiner im Verhalten.
-           ÜBER DAS STANDBUCH (KA-06b-3): Mit der Weiche an fahren die
-           Blätter im Feld `blaetter` mit; mit der Weiche aus nicht. */
+        /* OHNE `o.vorgang`: still, siehe Kopf. Das `credentials:
+           'same-origin'` dieser Stelle faellt weg -- es ist seit 2017 der
+           Vorgabewert von fetch, und die Adresse ist ohnehin die eigene.
+           Ein Unterschied im Quelltext, keiner im Verhalten. ÜBER DAS
+           STANDBUCH: Mit der Weiche an fahren die Blätter im Feld
+           `blaetter` mit; mit der Weiche aus nicht. */
         const senden = (texte, blaetter) => {
           const rumpf = { missions: posten.map((p, i) => ({ id: p.id, pat_blob: texte[i],
                                                             blob_alt: p.blob_alt })) };
@@ -476,11 +474,11 @@ const EdUnlock = (() => {
    * nach außen. Das Token wird nach dem ersten Versuch vergessen, auch nach
    * einem gescheiterten.
    *
-   * OHNE TOKEN DIE ANLEGEMARKE (Nr. 392, E-BR5-08). Das Token gibt es nur
-   * auf der ersten Seite nach der Anmeldung; wer schneller weiterklickte,
-   * hatte bis zur nächsten Anmeldung weder Paar noch Rückweg. Die Sitzung
-   * trägt seither zehn Minuten lang eine Marke, die der Server für das erste
-   * Anlegen annimmt; `ANLEGE_MARKE` sagt der Seite, ob sie gilt.
+   * OHNE TOKEN DIE ANLEGEMARKE. Das Token gibt es nur auf der ersten
+   * Seite nach der Anmeldung; wer schneller weiterklickte, hatte bis zur
+   * nächsten Anmeldung weder Paar noch Rückweg. Die Sitzung trägt zehn
+   * Minuten lang eine Marke, die der Server für das erste Anlegen
+   * annimmt; `ANLEGE_MARKE` sagt der Seite, ob sie gilt.
    */
   function markeGilt(zweck) {
     return typeof ANLEGE_MARKE !== 'undefined' && !!ANLEGE_MARKE && !!ANLEGE_MARKE[zweck];
@@ -563,15 +561,14 @@ const EdUnlock = (() => {
    * `suche.php` legte es an. Genau die Konten der BetreiberInnen haben oft
    * keine Einsätze, und für sie ist der Rückweg gedacht.
    *
-   * Deshalb löst diese Stelle das Fach selbst auf (seit Web 24.13.1 immer,
-   * nicht nur, wenn ein Paar fehlt — F-KA-16):
-   * nach dem Laden der Seite (die Konstanten stehen HINTER diesem Skript),
-   * STILL — ohne Entsperrdialog; fehlt der Schlüssel, geschieht nichts. Sie
-   * geht durch dasselbe `vormerkLauf` wie `ensureContentKey()`: Fragt die
-   * Seite gleichzeitig selbst, läuft die stille Umstellung trotzdem nur
-   * einmal. Zwei Läufe schickten zweimal dasselbe alte Token an
-   * `kdf_upgrade.php`, und der zweite setzte danach den alten
-   * Datenschlüssel wieder ein. */
+   * Deshalb löst diese Stelle das Fach selbst auf (immer, nicht nur, wenn
+   * ein Paar fehlt): nach dem Laden der Seite (die Konstanten stehen
+   * HINTER diesem Skript), STILL — ohne Entsperrdialog; fehlt der
+   * Schlüssel, geschieht nichts. Sie geht durch dasselbe `vormerkLauf`
+   * wie `ensureContentKey()`: Fragt die Seite gleichzeitig selbst, läuft
+   * die stille Umstellung trotzdem nur einmal. Zwei Läufe schickten
+   * zweimal dasselbe alte Token an `kdf_upgrade.php`, und der zweite
+   * setzte danach den alten Datenschlüssel wieder ein. */
   async function nachDerAnmeldung() {
     /* AUCH FÜR DAS SCHLÜSSELPAAR DES KONTOS: Fehlt es, braucht
      * es dasselbe Token aus dem Vormerkfach wie der Rückweg. */
@@ -579,18 +576,18 @@ const EdUnlock = (() => {
     const rwFehlt = typeof RW_STAND !== 'undefined' && RW_STAND === 'fehlt';
     if (typeof PAT_WRAP === 'undefined' || !PAT_WRAP || typeof KDF_ITER === 'undefined') { return; }
     if (vormerkLauf) { return; }
-    /* KEIN VORMERKFACH MEHR, ABER EINE MARKE (Nr. 392): die zweite Seite nach
-     * einer Anmeldung, auf der die erste das Fach schon geräumt hat. Der
+    /* KEIN VORMERKFACH, ABER EINE MARKE: die zweite Seite nach einer
+     * Anmeldung, auf der die erste das Fach schon geräumt hat. Der
      * Inhaltsschlüssel liegt dann in der Ablage; `contentKey()` liest ihn
      * still, ohne Dialog. Fehlt er, geschieht nichts.
      *
      * LIEGT DAS FACH DA, WIRD ES AUFGELÖST — auch wenn Rückweg und Paar
-     * vorhanden sind (F-KA-16). Bis Web 24.13.0 kehrte diese Stelle dann
-     * zurück, und eine erste Seite, die den Inhaltsschlüssel nicht braucht,
-     * ließ PBKDF2-Hälfte und Token im `sessionStorage` des Tabs stehen, bis
-     * irgendwann eine andere ihn brauchte. Aufgelöst heißt: Der
-     * Inhaltsschlüssel geht in die Ablage, wie er es auf der nächsten
-     * Seite ohnehin täte, und das Fach ist leer. */
+     * vorhanden sind. Kehrte diese Stelle hier zurück, ließe eine erste
+     * Seite, die den Inhaltsschlüssel nicht braucht, PBKDF2-Hälfte und
+     * Token im `sessionStorage` des Tabs stehen, bis irgendwann eine
+     * andere ihn braucht. Aufgelöst heißt: Der Inhaltsschlüssel geht in
+     * die Ablage, wie er es auf der nächsten Seite ohnehin täte, und das
+     * Fach ist leer. */
     if (!EdCrypto.holeAbleitungen()) {
       if (!rwFehlt && !kpFehlt) { return; }
       if (!markeGilt('kontopaar') && !markeGilt('rueckweg')) { return; }

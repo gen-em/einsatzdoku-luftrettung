@@ -9,9 +9,10 @@
 Rueckgabewert 0 = keine Befunde, 1 = Befunde, 2 = die Pruefung selbst kaputt.
 
 WOFUER. Die Auslieferungskette ruft Werkzeuge dieses Projekts auf. Ob ein
-Aufruf zur Schnittstelle des Werkzeugs passt, zeigte sich bisher erst, wenn
-der Schritt LIEF -- und viele Schritte laufen selten: Stufe 2 erst mit einer
-eingerichteten Staging-Anlage, der Produktionslauf erst beim ersten Tag.
+Aufruf zur Schnittstelle des Werkzeugs passt, zeigte sich sonst erst, wenn
+der Schritt LAEUFT -- und viele Schritte laufen selten: Stufe 2 erst mit
+einer eingerichteten Staging-Anlage, der Produktionslauf erst beim ersten
+Tag.
 
 Am 16./17.09.2026 sind drei Aufrufe beim jeweils ERSTEN echten Lauf
 gescheitert, und alle drei hatten gueltiges YAML und saubere Shell-Syntax:
@@ -128,9 +129,9 @@ def unterbefehle_py(quelle: str) -> dict[str, str]:
 
 
 def pflicht_je_befehl_py(quelle: str) -> dict[str, set[str]]:
-    """{Unterbefehl: seine Pflichtschalter}. Früher zählte `required=True` im
-    Unterbefehl `schreiben` von `bericht.py` für JEDEN Aufruf, auch für
-    `bericht.py lesen` — ein Fehlalarm im Tor."""
+    """{Unterbefehl: seine Pflichtschalter}. `required=True` im
+    Unterbefehl `schreiben` von `bericht.py` gilt nicht für `bericht.py
+    lesen` — sonst wäre es ein Fehlalarm im Tor."""
     je = {}
     for befehl, var in unterbefehle_py(quelle).items():
         je[befehl] = {m.group(1) for m in re.finditer(
@@ -167,9 +168,9 @@ LESER = {'.py': schalter_py, '.mjs': schalter_mjs, '.js': schalter_mjs,
 def namen_liste(quelle: str) -> list[str]:
     """Die Woerter aller `NAMEN=(…)` und `NAMEN+=(…)`, zeilenweise und
     kommentarfest -- dieselbe Lesart wie `bash_liste()` in
-    tools/quelltext/bestand.py. Früher las hier ein Muster bis zur ersten
-    `)`: Ein Kommentar mit Klammer in der Liste zerlegte sie, und ein Name
-    aus `NAMEN+=(…)` galt als unbekannt (Gegenprobe des Bestandsriegels)."""
+    tools/quelltext/bestand.py. Ein Muster bis zur ersten `)` genuegt
+    nicht: Ein Kommentar mit Klammer in der Liste zerlegte sie, und ein
+    Name aus `NAMEN+=(…)` gaelte als unbekannt."""
     woerter: list[str] = []
     offen = False
     for zeile in quelle.split('\n'):
@@ -194,11 +195,9 @@ def befehle_sh(quelle: str) -> set[str]:
     tools/ die Namen aus `NAMEN=(…)` oder den Schluesseln von
     `declare -A RUF=(…)`.
 
-    Früher las die Pruefung nur `case "$befehl"` und sah bei
-    `pruefen.sh <name>` und `proben.sh <name>` keinen einzigen Namen: Von
-    30 solchen Aufrufen (28 in pruefablauf.json, 2 in den Workflows) prueften
-    alle nur die Schalter, und ein Tippfehler im Namen waere erst im Lauf
-    aufgefallen.
+    Nur `case "$befehl"` zu lesen genuegt nicht: Bei `pruefen.sh <name>`
+    und `proben.sh <name>` fiele ein Tippfehler im Namen erst im Lauf
+    auf.
     """
     namen: set[str] = set()
     m = re.search(r'case\s+"\$(?:befehl|fall)"\s+in(.*?)esac', quelle, re.S)
@@ -267,21 +266,21 @@ def pruefe_block(lauf: str, schritt: str, block: str) -> tuple[list[str], list[s
             continue
         if CODE_MODUS_RE.search(zeile):
             continue          # `php -r "…"` ist Programmtext, kein Aufruf
-        # EINE ZEILE KANN MEHRERE AUFRUFE TRAGEN. `a && b`, `a || b`,
-        # `a | b`, `a; b`: Früher nahm die Pruefung je Zeile den ERSTEN
-        # Aufruf und rechnete ihm jedes Wort dahinter zu. Der zweite Befehl
-        # einer Kette blieb ungeprueft -- ein vertippter Unterbefehl von
-        # `pruefstand.sh` hinter `geraeteklassen.py &&` meldete 0 Befunde --,
-        # und seine Schalter waeren dem ersten angelastet worden.
+        # EINE ZEILE KANN MEHRERE AUFRUFE TRAGEN. `a && b`, `a || b`, `a |
+        # b`, `a; b`: Nicht nur den ERSTEN Aufruf je Zeile nehmen und ihm
+        # jedes Wort dahinter zurechnen. Der zweite Befehl einer Kette
+        # blieb ungeprueft -- ein vertippter Unterbefehl von
+        # `pruefstand.sh` hinter `geraeteklassen.py &&` meldete 0 Befunde
+        # --, und seine Schalter waeren dem ersten angelastet worden.
         for zeile in KETTE_RE.split(zeile):
             zeile = zeile.strip()
             # Eine Zeile, die AUSGIBT, ruft nicht auf. Die Fehlermeldungen der
             # Kette nennen Werkzeuge beim Namen ("die Datei server/install.php
             # EINMAL von Hand hochladen") -- das ist Prosa, kein Aufruf. Ebenso
-            # ein case-Muster (`*install.php*)`).
-            # EIN CASE-MUSTER HAT VOR SEINEM `)` KEINE OEFFNENDE KLAMMER. Früher
-            # stand hier `[^|;&]*\)`, und das traf auch `x=$(werkzeug --schalter)`:
-            # Jede Befehlsersetzung am Zeilenende ging ungeprueft durch.
+            # ein case-Muster (`*install.php*)`). EIN CASE-MUSTER HAT VOR SEINEM
+            # `)` KEINE OEFFNENDE KLAMMER. Nicht `[^|;&]*\)`, das traefe auch
+            # `x=$(werkzeug --schalter)`: Jede Befehlsersetzung am Zeilenende
+            # ginge ungeprueft durch.
             if re.match(r'(?:echo|printf)\b', zeile) or re.match(r'[^|;&(]*\)\s*$', zeile):
                 continue
             m = AUFRUF_RE.search(zeile)
@@ -331,9 +330,9 @@ def pruefe_block(lauf: str, schritt: str, block: str) -> tuple[list[str], list[s
             for t in teile:
                 if not t.startswith('--'):
                     continue
-                # `x=$(werkzeug --schalter)`: Die schliessende Klammer der
-                # Befehlsersetzung haengt am letzten Wort. Früher las die
-                # Pruefung `--erster)` als Schalternamen (baumsuche.py).
+                # `x=$(werkzeug --schalter)`: Die schliessende Klammer
+                # der Befehlsersetzung haengt am letzten Wort.
+                # `--erster)` ist kein Schaltername (baumsuche.py).
                 name = t.split('=', 1)[0].rstrip(')')
                 if '$' in name:          # ein Schalter aus einer Variablen
                     hin.append(f'{lauf} · {schritt}: {rel} — Schalter aus Variable '
@@ -411,7 +410,7 @@ def fremde_aktionen(texte: dict[str, str]) -> tuple[list[str], int, int]:
             fremd += 1
             if not SHA_RE.match(ziel):
                 ab.append(f'{name}:{nr}: `uses: {ziel}` haengt nicht an einer '
-                          f'40-stelligen Commit-SHA (E-KH-10)')
+                          f'40-stelligen Commit-SHA')
             elif not re.search(r'#\s*\S', rest):
                 ab.append(f'{name}:{nr}: `uses: {ziel}` ohne Fassung als Kommentar '
                           f'daneben')
@@ -423,9 +422,7 @@ def fremde_aktionen(texte: dict[str, str]) -> tuple[list[str], int, int]:
 # DIE SOLLLISTE der Ausnahmen (`CLAUDE.md` 3): drei Dateien, die nur auf dem
 # Server liegen oder nicht ausgeliefert werden, und vier Verzeichnisse — je
 # als `x/**` und `x/`, weil die Aktion beides getrennt prueft. SIEBEN PFADE.
-# Dazu drei allgemeine Muster, die keine Serverpfade sind. Früher
-# waren es acht: `wartung.lock` und `ueberlast.json` lagen als Dateien im
-# Webroot und sind seither das Verzeichnis `.zustand/`.
+# Dazu drei allgemeine Muster, die keine Serverpfade sind.
 AUSNAHMEN_DATEIEN = ('config.php', 'install.php', 'install.lock')
 AUSNAHMEN_VERZEICHNISSE = ('sicherungen', 'apk', '.sitzungen', '.zustand')
 AUSNAHMEN_ALLGEMEIN = ('**/.git*', '**/.git*/**', '**/node_modules/**')
@@ -484,7 +481,7 @@ def ausnahmeliste_pruefen(lauf_text: str, ist_ignoriert, getrackt: list[str]
     zahl = len(ausnahmen_bloecke(lauf_text))
     if zahl > 1:
         ab.append(f'ausliefern-lauf.yml: {zahl} Bloecke `exclude: |` — die Liste steht '
-                  f'EINMAL (E-KH-20 (1)); zwei Listen sind keine zwei Riegel')
+                  f'EINMAL; zwei Listen sind keine zwei Riegel')
     soll = set(AUSNAHMEN_DATEIEN) | set(AUSNAHMEN_ALLGEMEIN)
     for v in AUSNAHMEN_VERZEICHNISSE:
         soll |= {f'{v}/**', f'{v}/'}
@@ -512,12 +509,12 @@ def ausnahmeliste_pruefen(lauf_text: str, ist_ignoriert, getrackt: list[str]
     return ab, pfade
 
 
-# RIEGEL 3 (KA-01, F-KA-14): KEIN EINGANG WIRD ZU CODE. Ein `${{ … }}` im
-# Text eines `run:` setzt GitHub VOR der Shell ein; steht dort freier Text aus
-# einem Eingang, wird er zu Shell-Code. Gesperrt sind alle `inputs.*` —
-# strenger als nötig, denn ein `boolean` kann nichts einschleusen, aber eine
-# Regel ohne Typ-Nachschlagen hat keine Lücke, wenn jemand den Typ ändert —,
-# dazu `github.event.*` und `github.head_ref`, die aus Titel, Zweigname oder
+# RIEGEL 3: KEIN EINGANG WIRD ZU CODE. Ein `${{ … }}` im Text eines `run:`
+# setzt GitHub VOR der Shell ein; steht dort freier Text aus einem Eingang,
+# wird er zu Shell-Code. Gesperrt sind alle `inputs.*` — strenger als nötig,
+# denn ein `boolean` kann nichts einschleusen, aber eine Regel ohne
+# Typ-Nachschlagen hat keine Lücke, wenn jemand den Typ ändert —, dazu
+# `github.event.*` und `github.head_ref`, die aus Titel, Zweigname oder
 # Kommentar kommen können. Der Weg ist `env:`, dann `"$NAME"` im Skript.
 EINSETZUNG_RE = re.compile(r'\$\{\{([^}]*)\}\}')
 EINSETZUNG_VERBOTEN_RE = re.compile(r'\b(?:inputs\.|github\.event\.|github\.head_ref\b)')
@@ -532,14 +529,14 @@ def einsetzungen(lauf: str, schritt: str, block: str) -> list[str]:
         for m in EINSETZUNG_RE.finditer(zeile):
             if EINSETZUNG_VERBOTEN_RE.search(m.group(1)):
                 ab.append(f'{lauf} · {schritt}: `${{{{ {m.group(1).strip()} }}}}` steht im '
-                          f'Skript — über `env:` hereinreichen (F-KA-14)')
+                          f'Skript — über `env:` hereinreichen')
     return ab
 
 
-# RIEGEL 4 (KA-01, F-KA-39): JEDES ABBILD AM DIGEST. Ein Tag kann unter dem
-# Lauf ein anderes Abbild bezeichnen, wie ein Tag einer Aktion. Erlaubt ist
-# `image: name:tag@sha256:<64 hex>` und ein Ausdruck, der nur auf die Matrix
-# zeigt — deren `image:`-Zeilen misst derselbe Riegel.
+# RIEGEL 4: JEDES ABBILD AM DIGEST. Ein Tag kann unter dem Lauf ein anderes
+# Abbild bezeichnen, wie ein Tag einer Aktion. Erlaubt ist `image:
+# name:tag@sha256:<64 hex>` und ein Ausdruck, der nur auf die Matrix zeigt
+# — deren `image:`-Zeilen misst derselbe Riegel.
 IMAGE_RE = re.compile(r'^\s*(?:-\s+)?image:\s*(\S.*?)\s*(?:#.*)?$')
 DIGEST_RE = re.compile(r'^[\w./:-]+@sha256:[0-9a-f]{64}$')
 MATRIX_RE = re.compile(r'^\$\{\{\s*matrix\.[\w.]+\s*\}\}$')
@@ -564,14 +561,14 @@ def abbilder(texte: dict[str, str]) -> tuple[list[str], int, int]:
                 digest += 1
             else:
                 ab.append(f'{name}:{nr}: `image: {wert}` hängt nicht an einem '
-                          f'Digest `@sha256:…` (F-KA-39)')
+                          f'Digest `@sha256:…`')
     return ab, alle, digest
 
 
-# RIEGEL 5 (KA-01, F-KA-37): KEIN GEHEIMNIS AUF DER BEFEHLSZEILE. Die
-# Befehlszeile eines Prozesses liest jeder andere Prozess desselben Läufers
-# (`/proc/<pid>/cmdline`). Gemeldet wird ein Schalter dieser Liste, dem eine
-# Variable folgt; ein fester Wert (`--passwort schemaprobe` einer
+# RIEGEL 5: KEIN GEHEIMNIS AUF DER BEFEHLSZEILE. Die Befehlszeile eines
+# Prozesses liest jeder andere Prozess desselben Läufers
+# (`/proc/<pid>/cmdline`). Gemeldet wird ein Schalter dieser Liste, dem
+# eine Variable folgt; ein fester Wert (`--passwort schemaprobe` einer
 # Wegwerf-Datenbank) ist keins. Der Weg ist die Umgebung, für die
 # Stufe-2-Werkzeuge mit `--…-aus NAME`.
 GEHEIM_SCHALTER = ('--ftp-pass', '--token', '--jobs-token', '--admin-passwort',
@@ -588,14 +585,14 @@ def geheimnisse(lauf: str, schritt: str, block: str) -> list[str]:
             continue
         for m in GEHEIM_RE.finditer(zeile):
             ab.append(f'{lauf} · {schritt}: `{m.group(1)}` mit einer Variablen — ein '
-                      f'Geheimnis gehört in die Umgebung, nicht auf die Befehlszeile (F-KA-37)')
+                      f'Geheimnis gehört in die Umgebung, nicht auf die Befehlszeile')
     return ab
 
 
-# RIEGEL 6 (KA-01, F-KA-02): DIE AUSLIEFERUNG PRÜFT DAS ZERTIFIKAT. Die
-# FTPS-Aktion setzt ohne `security:` die Vorgabe `loose` und nimmt jedes
-# Zertifikat an. Gemessen wird der Schritt, der die Aktion aufruft: Zwischen
-# seiner `uses:`-Zeile und dem nächsten Schritt muss `security: strict` stehen.
+# RIEGEL 6: DIE AUSLIEFERUNG PRÜFT DAS ZERTIFIKAT. Die FTPS-Aktion setzt
+# ohne `security:` die Vorgabe `loose` und nimmt jedes Zertifikat an.
+# Gemessen wird der Schritt, der die Aktion aufruft: Zwischen seiner
+# `uses:`-Zeile und dem nächsten Schritt muss `security: strict` stehen.
 FTP_AKTION_RE = re.compile(r'uses:\s*SamKirkland/FTP-Deploy-Action@', re.I)
 SCHRITT_RE = re.compile(r'^\s*-\s+(?:name|uses|run):')
 STRIKT_RE = re.compile(r'^\s*security:\s*[\'"]?strict[\'"]?\s*(?:#.*)?$')
@@ -619,7 +616,7 @@ def zertifikat(texte: dict[str, str]) -> tuple[list[str], int]:
                     strikt = True
             if not strikt:
                 ab.append(f'{name}:{nr + 1}: FTPS-Schritt ohne `security: strict` — die '
-                          f'Aktion nähme jedes Zertifikat an (F-KA-02)')
+                          f'Aktion nähme jedes Zertifikat an')
     return ab, zahl
 
 
@@ -757,21 +754,21 @@ def selbstprobe() -> int:
          'python3 tools/pruefstand/bericht.py schreiben --konfiguration web'),
         ('bericht.py mit einem Unterbefehl, den es nicht gibt', True,
          'python3 tools/pruefstand/bericht.py pruefen --commit "$K"'),
-        ('GEGENPROBE: bericht.py lesen braucht --stufe nicht (F-PK-32)', False,
+        ('GEGENPROBE: bericht.py lesen braucht --stufe nicht', False,
          'python3 tools/pruefstand/bericht.py lesen --commit "$K" --basis origin/main'),
         ('Quelltextlaeufer mit einem Namen, den es nicht gibt', True,
          'bash tools/quelltext/pruefen.sh bestnd'),
         ('Probenlaeufer mit einer Probe, die es nicht gibt', True,
          'bash tools/proben/proben.sh wiederherstelung'),
-        ('GEGENPROBE: der neunte Name des Quelltextlaeufers (BR-01)', False,
+        ('GEGENPROBE: der neunte Name des Quelltextlaeufers', False,
          'bash tools/quelltext/pruefen.sh bestand'),
-        ('GEGENPROBE: der letzte Schalter in einer Befehlsersetzung (BR-03)', False,
+        ('GEGENPROBE: der letzte Schalter in einer Befehlsersetzung', False,
          'treffer=$(python3 tools/kette/baumsuche.py --baum "$B" --fenster 30 --erster) || rc=$?'),
         ('ein unbekannter Schalter in einer Befehlsersetzung', True,
          'treffer=$(python3 tools/kette/baumsuche.py --baum "$B" --fenster 30 --zuerst)'),
-        ('ein unbekannter Befehl HINTER `&&` (BR-04)', True,
+        ('ein unbekannter Befehl HINTER `&&`', True,
          'python3 tools/kette/tor.py --selbstprobe && bash tools/quelltext/pruefen.sh bestnd'),
-        ('GEGENPROBE: zwei richtige Aufrufe in einer Kette (BR-04)', False,
+        ('GEGENPROBE: zwei richtige Aufrufe in einer Kette', False,
          'python3 tools/kette/tor.py --selbstprobe && bash tools/quelltext/pruefen.sh bestand'),
         ('GEGENPROBE: eine Zeile ohne Werkzeugaufruf', False,
          'echo "nichts zu sehen" >> "$GITHUB_STEP_SUMMARY"'),
@@ -796,7 +793,7 @@ def selbstprobe() -> int:
     liste = namen_liste('NAMEN=(eins   # die erste (siehe unten)\n       zwei)\nNAMEN+=(drei)\n')
     ok = liste == ['eins', 'zwei', 'drei']
     gut += ok
-    melde(f'  [{"ok " if ok else "FEHL"}] {"NAMEN mit Kommentar (Klammer) und NAMEN+= (BR-05)":<52} '
+    melde(f'  [{"ok " if ok else "FEHL"}] {"NAMEN mit Kommentar (Klammer) und NAMEN+=":<52} '
           f'{" ".join(liste)}')
 
     # DIE ZWEI RIEGEL DER KETTE. Je Riegel die Fehler,
@@ -850,9 +847,9 @@ def selbstprobe() -> int:
          liste_gut, lambda pf: pf != 'server/.zustand/probe', []),
         ('Riegel 2: `.zustand/` fehlt (nur `.zustand/**` steht da)', True,
          liste_gut.replace('          .zustand/\n', ''), alles_ignoriert, []),
-        ('Riegel 2: `install.php` darf in .gitignore FEHLEN (Nr. 214)', False,
+        ('Riegel 2: `install.php` darf in .gitignore FEHLEN', False,
          liste_gut, lambda pf: pf != 'server/install.php', []),
-        ('Riegel 2: `config.php.vor-probe` eingecheckt (F-R17-55)', True,
+        ('Riegel 2: `config.php.vor-probe` eingecheckt', True,
          liste_gut, alles_ignoriert, ['server/config.php.vor-probe']),
         ('Riegel 2: kein Block `exclude: |`', True,
          '      - name: nur ein Schritt\n', alles_ignoriert, []),
@@ -873,10 +870,10 @@ def selbstprobe() -> int:
     gut += ok
     melde(f'  [{"ok " if ok else "FEHL"}] {"Die Sollliste zaehlt SIEBEN Serverpfade (CLAUDE.md 3)":<52} {pfade}')
 
-    # RIEGEL 3 BIS 5 (KA-01). Je Riegel die Lage aus dem Audit und die
+    # RIEGEL 3 BIS 5. Je Riegel die Lage aus dem Audit und die
     # Gegenprobe, die er NICHT melden darf.
     riegel3 = [
-        ('Riegel 3: freier Text aus einem Eingang im Skript (F-KA-14)', True,
+        ('Riegel 3: freier Text aus einem Eingang im Skript', True,
          'ZAHL="${{ inputs.probelauf_mengenprobe }}"'),
         ('Riegel 3: auch ein boolean-Eingang im Skript', True,
          'if [ "${{ inputs.probelauf }}" = "true" ]; then'),
@@ -899,7 +896,7 @@ def selbstprobe() -> int:
               f'{"gemeldet" if ab else "still"} ({len(ab)})')
     dg = 'b' * 64
     riegel4 = [
-        ('Riegel 4: Abbild am Tag (F-KA-39)', True, '            image: mysql:8.4.0'),
+        ('Riegel 4: Abbild am Tag', True, '            image: mysql:8.4.0'),
         ('Riegel 4: Abbild am Tag, Listenform', True, '      - image: mariadb:10.6'),
         ('Riegel 4: kurzer Digest', True, f'            image: mysql:8.4.0@sha256:{dg[:12]}'),
         ('Riegel 4: Ausdruck, der nicht auf die Matrix zeigt', True,
@@ -915,7 +912,7 @@ def selbstprobe() -> int:
         melde(f'  [{"ok " if ok else "FEHL"}] {name:<52} '
               f'{"gemeldet" if ab else "still"} ({len(ab)})')
     riegel5 = [
-        ('Riegel 5: FTP-Passwort auf der Befehlszeile (F-KA-37)', True,
+        ('Riegel 5: FTP-Passwort auf der Befehlszeile', True,
          '  --ftp-pass "$FTP_PASSWORD" \\'),
         ('Riegel 5: Kettentoken auf der Befehlszeile', True,
          'python3 tools/kette/tor.py backup --basis "$BASIS" --token "$JOBS_TOKEN"'),
@@ -940,7 +937,7 @@ def selbstprobe() -> int:
                f'        uses: SamKirkland/FTP-Deploy-Action@{sha} # v4.4.0\n'
                '        with:\n          protocol:   ftps\n')
     riegel6 = [
-        ('Riegel 6: FTPS-Schritt ohne `security:` (F-KA-02)', True,
+        ('Riegel 6: FTPS-Schritt ohne `security:`', True,
          schritt + '          port:       21\n'),
         ('Riegel 6: `security: loose`', True,
          schritt + '          security:   loose\n'),

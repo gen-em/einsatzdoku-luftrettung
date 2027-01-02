@@ -48,10 +48,9 @@ class SenderTest {
     private var uhrzeit: Instant = Instant.parse("2026-07-16T05:00:00Z")
 
     /**
-     * Das gültige Gerätepaar der Grundkopplung. Seit Android 0.27.0 (KA-21)
-     * sendet der Sender nur in Fassung 2: Jeder Fall, der etwas hinausgehen
-     * sehen will, braucht `huelle: 2` im Tresor UND ein Paar. Bis dahin lief
-     * die Grundkopplung ohne beides und sendete Fassung 1.
+     * Das gültige Gerätepaar der Grundkopplung. Der Sender sendet nur in
+     * Fassung 2: Jeder Fall, der etwas hinausgehen sehen will, braucht
+     * `huelle: 2` im Tresor UND ein Paar.
      */
     private lateinit var gs: org.genem.nadoku.handy.tresor.SpeicherGeraeteschluessel
 
@@ -340,10 +339,10 @@ class SenderTest {
     }
 
     /**
-     * F-KA-117: Ein Paket, dessen Punkte alle bestätigt sind, wird ohne neuen
-     * Punkt abgeschlossen. Der Abschluss ist selbst Arbeit — `final` und
-     * `ended_at` müssen hinaus, und erst danach ist das Paket fertig. Bis
-     * Android 0.24.x blieb es liegen, ohne Anfrage und ohne Rückstand.
+     * Ein Paket, dessen Punkte alle bestätigt sind, wird ohne neuen
+     * Punkt abgeschlossen. Der Abschluss ist selbst Arbeit — `final`
+     * und `ended_at` müssen hinaus, und erst danach ist das Paket
+     * fertig.
      */
     @Test fun einAbschlussOhneNeuenPunktGehtHinaus() {
         server.status = 200
@@ -366,9 +365,9 @@ class SenderTest {
         val k = server.letzterKoerper()
         assertTrue(k.getBoolean("final"))
         assertEquals("2026-07-16T08:00:00Z", k.getString("ended_at"))
-        /* Seit 0.27.0 (KA-21) ist jede Anfrage Fassung 2, und dort trägt der
-         * Abschluss ohne offenen Punkt das leere Schlussstück (Vertrag 3.4).
-         * Bis dahin lief dieser Fall in Fassung 1 und ging ohne `track`. */
+        /* Seit 0.27.0 ist jede Anfrage Fassung 2, und dort trägt der
+         * Abschluss ohne offenen Punkt das leere Schlussstück (Vertrag
+         * 3.4). */
         val t = k.getJSONObject("track")
         assertEquals("das leere Schlussstück", 0, t.getInt("punkte"))
         assertEquals(1L, t.getLong("seq_from"))
@@ -377,7 +376,7 @@ class SenderTest {
         assertNull("bestätigt und entsorgt", puffer.paket(id))
     }
 
-    // ---- Eine Änderung, während die Anfrage unterwegs ist (Nr. 566) ---------
+    // ---- Eine Änderung, während die Anfrage unterwegs ist ---------
 
     /**
      * Antwortet wie der echte Server und führt bei der ERSTEN Anfrage
@@ -405,10 +404,9 @@ class SenderTest {
     /**
      * Eine Phase fällt, während der Teil-Upload eines OFFENEN Einsatzes
      * unterwegs ist. Die Antwort gilt dem Stand mit einer Phase; die zweite
-     * muss trotzdem hinaus, im selben Lauf — ohne neuen Punkt. Bis Android
-     * 0.25.x setzte die Antwort `metadaten_bestaetigt` zurück auf 1, und die
-     * Phase wartete auf den nächsten Punkt (beim stehenden Fahrzeug: auf den
-     * Abschluss).
+     * muss trotzdem hinaus, im selben Lauf — ohne neuen Punkt. Setzte die
+     * Antwort `metadaten_bestaetigt` zurück auf 1, wartete die Phase auf den
+     * nächsten Punkt (beim stehenden Fahrzeug: auf den Abschluss).
      */
     @Test fun einePhaseWaehrendDerAnfrageGehtNochHinaus() {
         val id = einsatzMitPhase("am-566-a")
@@ -424,9 +422,9 @@ class SenderTest {
     }
 
     /**
-     * Ein Ruhesegment wird geschlossen, während sein Teil-Upload unterwegs ist
-     * (der Einsatz beginnt). Der Abschluss ist Arbeit (F-KA-117) und darf von
-     * der Antwort auf den offenen Stand nicht verschluckt werden.
+     * Ein Ruhesegment wird geschlossen, während sein Teil-Upload unterwegs
+     * ist (der Einsatz beginnt). Der Abschluss ist Arbeit und darf von der
+     * Antwort auf den offenen Stand nicht verschluckt werden.
      */
     @Test fun einAbschlussWaehrendDerAnfrageGehtNochHinaus() {
         val id = offenesSegment("ar-566-b")
@@ -518,7 +516,7 @@ class SenderTest {
         assertFalse(b.abgemeldet)
     }
 
-    // ---- Die Frist nach einer Abmeldung (Nr. 471) ---------------------------
+    // ---- Die Frist nach einer Abmeldung ---------------------------
 
     private fun offenesSegment(ref: String): Long =
         puffer.paketAnlegen(ref, Paketzeile.ART_RUHESEGMENT, "2026-07-16", "ad-2", "2026-07-16T07:00:00Z")
@@ -551,20 +549,19 @@ class SenderTest {
         assertNotNull("Der laufende Dienst bleibt", puffer.paket(offen))
         /* Die Räumung vergisst die Abmeldung; das offene Paket bekommt danach
          * wieder 401, und eine NEUE Frist beginnt — über das, was jetzt liegt. */
-        /* SEIT ANDROID 0.23.0 (KA-04) geht VOR der Räumung ein Sendeversuch
-         * hinaus; seine 401 fällt noch in die alte Frist, und die Räumung
-         * vergisst die Abmeldung danach. Die neue Frist beginnt mit der
-         * nächsten 401. Bis dahin hieß es hier: „Neue Frist ab der 401 nach
-         * der Räumung" — die Reihenfolge war umgekehrt. */
+        /* VOR der Räumung geht ein Sendeversuch hinaus; seine 401 fällt
+         * noch in die alte Frist, und die Räumung vergisst die Abmeldung
+         * danach. Die neue Frist beginnt mit der nächsten
+         * 401. „Neue Frist ab der 401 nach der Räumung" — die
+         * Reihenfolge war umgekehrt. */
         assertNull("Nach der Räumung keine Abmeldung", b.abgemeldetSeit)
         senderMit(b).sendeAlles()
         assertEquals("Die nächste 401 beginnt die neue Frist", uhrzeit, b.abgemeldetSeit)
     }
 
     /**
-     * **Vor dem Räumen ein Sendeversuch** (KA-04, F-KA-18): Antwortet der
-     * Server am Tag 30 wieder, war die Abmeldung keine — gesendet statt
-     * geräumt.
+     * **Vor dem Räumen ein Sendeversuch**: Antwortet der Server am Tag
+     * 30 wieder, war die Abmeldung keine — gesendet statt geräumt.
      */
     @Test fun vorDemRaeumenGehtEinSendeversuchHinaus() {
         val t0 = Instant.parse("2026-07-16T08:00:00Z")
@@ -585,7 +582,7 @@ class SenderTest {
         assertNull("Das Paket ist als gesendet entsorgt", puffer.paket(alt))
     }
 
-    /** Eine Bindung deckt auch ein **offenes** Paket (KA-04) — es geht nicht hinaus. */
+    /** Eine Bindung deckt auch ein **offenes** Paket — es geht nicht hinaus. */
     @Test fun eineBindungDecktAuchEinOffenesPaket() {
         antworteVollstaendig()
         val offen = offenesSegment("ob-1-o")
@@ -598,9 +595,9 @@ class SenderTest {
     }
 
     /**
-     * **`next_seq` höchstens bis zum Ende des Gesendeten** (KA-04, E-KA-29).
-     * Ein Server, der mehr quittiert, als ankam, ließ das Handy die übrigen
-     * Punkte eines Pakets nie senden.
+     * **`next_seq` höchstens bis zum Ende des Gesendeten**. Ein Server, der
+     * mehr quittiert, als ankam, ließ das Handy die übrigen Punkte eines
+     * Pakets nie senden.
      */
     @Test fun eineZuGrosseMarkeWirdGedeckelt() {
         server.status = 200
@@ -954,7 +951,7 @@ class SenderTest {
         assertTrue("Abgewiesenes wird nach wie vor nicht gesendet", server.anfragen.isEmpty())
     }
 
-    // ---- Fassung 2 über den Geräteschlüssel (seit KA-06f) -------------------
+    // ---- Fassung 2 über den Geräteschlüssel -------------------
 
     /** Ein abgeschlossenes Ruhesegment mit ein paar Punkten und eine Kopplung, die Fassung 2 verlangt. */
     private fun fassung2Vorbereiten(): org.genem.nadoku.handy.tresor.SpeicherGeraeteschluessel {
@@ -1040,7 +1037,7 @@ class SenderTest {
             server.letzterKoerper().getJSONObject("track").getString("huelle"))[0].toInt())
     }
 
-    // ---- Herkunft fehlt: `huelle: 2` ohne Gerätepaar (seit KA-15, E-KA-80) ----
+    // ---- Herkunft fehlt: `huelle: 2` ohne Gerätepaar ----
 
     /** Die Fassung der zuletzt gesendeten Spurhülle. */
     private fun letzteFassung(): Int = java.util.Base64.getDecoder().decode(
@@ -1150,12 +1147,11 @@ class SenderTest {
     }
 
     /**
-     * Ohne `huelle: 2` geht seit Android 0.27.0 nichts hinaus (KA-21,
-     * E-KA-60), ob ein Paar da ist oder nicht: Der Server nimmt Fassung 1
-     * nicht mehr an, und eine Kopplung, der er nie `huelle: 2` gesagt hat,
-     * kann keine Fassung 2 senden. Ersetzt `ohneHuelle2BleibtFassung1` —
-     * die Lage, die er prüfte (Fassung 1 ohne `huelle: 2`), gibt es nicht
-     * mehr.
+     * Ohne `huelle: 2` geht nichts hinaus, ob ein Paar da ist oder nicht:
+     * Der Server nimmt Fassung 1 nicht an, und eine Kopplung, der er nie
+     * `huelle: 2` gesagt hat, kann keine Fassung 2 senden. Ersetzt
+     * `ohneHuelle2BleibtFassung1` — die Lage, die er prüfte (Fassung 1
+     * ohne `huelle: 2`), gibt es nicht mehr.
      */
     @Test fun gekoppeltOhneHuelle2SendetNichts() {
         antworteVollstaendig()

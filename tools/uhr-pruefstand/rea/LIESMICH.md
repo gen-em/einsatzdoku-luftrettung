@@ -36,5 +36,5 @@ fast alle rot.
 ## Was es nicht kann
 
 Den Fehler, dass kurz UP/DOWN nach einem Seitenwechsel buchte — der
-Simulator erzeugt ihn nicht (`docs/Geraete-Eingabe.md` 6). Kein Gefühl der
+Simulator erzeugt ihn nicht (`tools/uhr-pruefstand/geraete.md` 6). Kein Gefühl der
 Vibration, keine Venu, keine echte Uhr (wohin sie das Loslassen schickt).

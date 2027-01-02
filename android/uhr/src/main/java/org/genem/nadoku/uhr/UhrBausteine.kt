@@ -31,13 +31,13 @@ import org.genem.nadoku.gemeinsam.Farbe
  * SIE SIND NICHT DIE DES HANDYS, und das ist Absicht: Ein rundes Display
  * schneidet an den Seiten ab, die Bedienung geschieht mit einem Finger und
  * oft mit Handschuhen, und der Grund ist Asphalt statt Rauch. Was beide
- * teilen, sind die **Farbrollen** — Blau handelt (blau 300, die
- * Aktion des Dark Mode), Blau erklärt und bestätigt, Rot warnt und beendet.
- * Orange trägt seit Android 0.22.0 nur die Hauptaktion des Handys.
+ * teilen, sind die **Farbrollen** — Blau handelt (blau 300, die Aktion des
+ * Dark Mode), Blau erklärt und bestätigt, Rot warnt und beendet. Orange
+ * trägt nur die Hauptaktion des Handys.
  *
  * ALLE MASSE SIND BLIND GEWÄHLT: Es gibt keinen Emulator und keine
  * Uhr. Berührziele, Schriftgrößen und die Randabstände gehören am Gerät
- * nachgemessen und danach in den Wear-Teil von `docs/Geraete-Eingabe.md`.
+ * nachgemessen und danach in den Wear-Teil von `tools/uhr-pruefstand/geraete.md`.
  */
 
 /**
@@ -55,9 +55,8 @@ val UHR_BEDIENHOEHE: Dp = 48.dp
 
 /**
  * Der eine große Knopf: blau 300 mit dunkelblauer Schrift, 6,6:1 — die
- * Aktion des Dark Mode im Web; die Uhr ist immer dunkel. Bis Android 0.21.1
- * war er Orange. Orange trägt seither nur die Hauptaktion des Handys, und die
- * Uhr hat keine (E-MA-29).
+ * Aktion des Dark Mode im Web; die Uhr ist immer dunkel. Orange trägt nur
+ * die Hauptaktion des Handys, und die Uhr hat keine.
  */
 @Composable
 fun UhrKnopf(

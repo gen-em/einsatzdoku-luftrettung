@@ -36,15 +36,14 @@ from auswahl import (ALLE, ERBT, KOPF_RE, MOTOREN_DREI, PAAR_RE, SCHMAL, UMFAENG
                      vorgaenger, zehner, zerlegen)
 
 STUFEN = ['klein', 'neben', 'haupt']
-# KOPF_RE, PAAR_RE und zerlegen() stehen seit PU-10 in auswahl.py: Der
-# Prüfstand liest dort den Bericht des Vorgängers (E-PU-13), und zwei Leser
+# KOPF_RE, PAAR_RE und zerlegen() stehen in auswahl.py: Der
+# Prüfstand liest dort den Bericht des Vorgängers, und zwei Leser
 # desselben Blocks wären zwei Grammatiken.
 
-# Die Flächen: die ORDNER, deren Berührung sie verrät, und die PROBE, die sie
-# baut. EINE Stelle für Schreiben und Lesen. Früher stand hier
-# `'uhr': 'uhr'` — ein Ordner, den es nicht gibt, und Lage 3 konnte für die
-# Uhr nie anschlagen. Der Uhr-Prüfstand gehört dazu, wie in der
-# alten Bereichserkennung.
+# Die Flächen: die ORDNER, deren Berührung sie verrät, und die PROBE, die
+# sie baut. EINE Stelle für Schreiben und Lesen. Der Ordner der Uhr heißt
+# `watch`; mit `'uhr': 'uhr'` schlüge Lage 3 für die Uhr nie an. Der
+# Uhr-Prüfstand gehört dazu, wie in der alten Bereichserkennung.
 FLAECHEN = {'handy': (('android',), 'android-bau'),
             'uhr': (('watch', 'tools/uhr-pruefstand'), 'uhr-stufe1')}
 
@@ -91,9 +90,9 @@ def baum_hash(commit='HEAD'):
     Index; damit er den Arbeitsbestand trifft, wird vorher `add -A` in einem
     EIGENEN Index gefahren, der den echten nicht anfasst.
 
-    DER ORT DES INDEX FRAGT GIT. Bis dahin stand hier
-    `WURZEL/.git/…`; in einem Worktree ist `.git` eine Datei, `add -A` brach
-    ab, und der Prüfstand meldete trotzdem grün.
+    DER ORT DES INDEX FRAGT GIT. Nicht `WURZEL/.git/…`: In einem
+    Worktree ist `.git` eine Datei, `add -A` bräche ab, und der
+    Prüfstand meldete trotzdem grün.
     """
     eigener = subprocess.run(['git', '-C', WURZEL, 'rev-parse', '--path-format=absolute',
                               '--git-path', 'pruefstand-index'],
@@ -111,9 +110,7 @@ def baum_hash(commit='HEAD'):
 
 
 def flaechen_aus_lauf(zahlen, dateien):
-    """„gebaut" NUR nach einem grünen Bau. Früher schrieb
-    `pruefen.sh` „gebaut", sobald der Ordner berührt war — auch nach einem
-    roten Bau oder einem, der mangels SDK nie lief."""
+    """„gebaut" NUR nach einem grünen Bau — nicht schon, weil der Ordner berührt war."""
     aus = {}
     for flaeche, (_, probe) in FLAECHEN.items():
         if not flaeche_beruehrt(flaeche, dateien):
@@ -122,7 +119,7 @@ def flaechen_aus_lauf(zahlen, dateien):
             aus[flaeche] = 'nicht-gemessen'
         else:
             # Ein geerbter Bau ist ein grüner Bau des Vorgängers, dessen Muster
-            # seither niemand berührt hat — Lage 8 rechnet es nach (F-PU-13).
+            # niemand berührt hat — Lage 8 rechnet es nach.
             aus[flaeche] = 'gebaut' if zahlen[probe] == '0' or zahlen[probe].startswith(ERBT) else 'rot'
     return aus
 
@@ -159,8 +156,8 @@ def beruehrt(basis, commit):
     return [d for d in dateien if d]
 
 
-# DIE ERGEBNISART „hinweis" (E-PU-05): gemessen, gemeldet, hält nicht auf.
-# Eine Probe mit diesem Wert ist nicht rot (Lage 5), und ein Riegel mit diesem
+# DIE ERGEBNISART „hinweis": gemessen, gemeldet, hält nicht auf. Eine
+# Probe mit diesem Wert ist nicht rot (Lage 5), und ein Riegel mit diesem
 # Wert passt zu einer 0 im Tor (Lage 4) — der Tor-Schritt endet grün und
 # druckt denselben Hinweis.
 HINWEIS = 'hinweis'
@@ -174,8 +171,8 @@ MOTOREN = '+'.join(MOTOREN_DREI)
 
 
 def umfang_verlangt_aus(basis, commit, stufe_verlangt):
-    """Voll, wenn die Versionsstufe haupt verlangt oder die Nebennummer eine
-    Zehnergrenze erreicht (E-PU-01); sonst schmal. Dieselbe Regel wie im
+    """Voll, wenn die Versionsstufe haupt verlangt oder die Nebennummer
+    eine Zehnergrenze erreicht; sonst schmal. Dieselbe Regel wie im
     Prüfstand — `zehner()` steht einmal, in auswahl.py."""
     if stufe_verlangt == 'haupt':
         return 'voll'
@@ -194,14 +191,13 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
 
     # (1) Baum-Hash
     ist = baum if baum is not None else git('rev-parse', f'{commit}^{{tree}}')
-    # LEER IST ROT (KA-01, F-KA-24). Bis KA-01 stand hier `if ist and …`:
-    # Lieferte `git rev-parse` nichts — ein flacher Checkout, ein Commit, den
-    # es nicht gibt —, entfiel der Vergleich still, und der Bericht galt für
-    # jeden Baum.
+    # LEER IST ROT. Nicht `if ist and …`: Liefert `git rev-parse` nichts
+    # — ein flacher Checkout, ein Commit, den es nicht gibt —, entfiele
+    # der Vergleich still, und der Bericht gälte für jeden Baum.
     if not ist:
         schlecht.append(
             f"Baum des Commits {commit} nicht ermittelbar — ohne ihn lässt sich nicht "
-            f"sagen, ob der Bericht zu diesem Stand gehört (F-KA-24).")
+            f"sagen, ob der Bericht zu diesem Stand gehört.")
     elif not ist.startswith(bericht['baum']) and not bericht['baum'].startswith(ist[:len(bericht['baum'])]):
         schlecht.append(
             f"Baum-Hash passt nicht: Bericht {bericht['baum']}, Commit {ist[:len(bericht['baum'])]} "
@@ -212,7 +208,7 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
     verlangt = stufe_verlangt or (versionsstufe(basis, commit) if basis else None)
     if verlangt == UNLESBAR:
         schlecht.append('Die Versionsstufe lässt sich nicht bestimmen: server/version.php trägt '
-                        'keine lesbare WEB_VERSION — gemessen wird dann gegen nichts (F-PK-30).')
+                        'keine lesbare WEB_VERSION — gemessen wird dann gegen nichts.')
     elif verlangt:
         if STUFEN.index(bericht['stufe']) < STUFEN.index(verlangt):
             schlecht.append(
@@ -250,18 +246,18 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
         if name in eigene or gruen_oder_hinweis(wert) or wert.startswith(ERBT):
             continue                            # ererbt: Lage 8
         if wert == 'nicht-gemessen':
-            schlecht.append(f"Probe „{name}\" ist nicht gemessen — Überspringen ist rot (E-KH-12).")
+            schlecht.append(f"Probe „{name}\" ist nicht gemessen — Überspringen ist rot.")
         else:
             schlecht.append(f"Probe „{name}\" meldet {wert} — ein roter Lauf ist kein Nachweis.")
 
-    # (6) Eine Browserprobe, aber nicht in den Engines, die Stufe, Umfang und
-    # Berührung verlangen. Welche Proben es sind, sagt `"motoren": true` in
-    # pruefablauf.json; der Prüfstand schreibt dann `motoren=` mit den
-    # Engines, die er gefahren hat. Verlangt rechnet `motoren_aus()` aus
-    # auswahl.py — dieselbe Funktion, die der Prüfstand fragt (E-PU-02,
-    # R89): Chromium, alle drei beim vollen Lauf und ab `neben` bei
-    # berührtem Stylesheet oder ui.php. Alle drei passen immer. Fehlt die
-    # Zeile oder nennt sie weniger, ist der Bericht kein Nachweis.
+    # (6) Eine Browserprobe, aber nicht in den Engines, die Stufe, Umfang
+    # und Berührung verlangen. Welche Proben es sind, sagt `"motoren":
+    # true` in pruefablauf.json; der Prüfstand schreibt dann `motoren=` mit
+    # den Engines, die er gefahren hat. Verlangt rechnet `motoren_aus()`
+    # aus auswahl.py — dieselbe Funktion, die der Prüfstand fragt:
+    # Chromium, alle drei beim vollen Lauf und ab `neben` bei berührtem
+    # Stylesheet oder ui.php. Alle drei passen immer. Fehlt die Zeile oder
+    # nennt sie weniger, ist der Bericht kein Nachweis.
     if motoren_namen is None:
         motoren_namen = {n for n, p in lade_ablauf()['proben'].items() if p.get('motoren') is True}
     ablauf = lade_ablauf()
@@ -276,10 +272,10 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
             f"„motoren={gemeldet_m or '(fehlt)'}\", verlangt „{verlangt_m}\" "
             f"(Stufe {bericht['stufe']}, Umfang {u}; R89, E-PU-02).")
 
-    # (6, Fortsetzung) Breiten und Seiten des Bilderlaufs (E-PU-03, -04): mit
-    # denselben Funktionen nachgerechnet. Zehn Breiten und alle Seiten passen
-    # immer; weniger als verlangt ist rot. Löst nichts den Bilderlauf aus
-    # (etwa mit --datei gefahren), verlangt die Lage nichts.
+    # (6, Fortsetzung) Breiten und Seiten des Bilderlaufs: mit denselben
+    # Funktionen nachgerechnet. Zehn Breiten und alle Seiten passen immer;
+    # weniger als verlangt ist rot. Löst nichts den Bilderlauf aus (etwa mit
+    # --datei gefahren), verlangt die Lage nichts.
     if 'bilderlauf' in bericht['werte']:
         wahl, _ = seitenwahl('bilderlauf', bericht['stufe'], u, liste, ablauf, seiten_laden())
         if wahl is not None:
@@ -291,11 +287,11 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
             if se is None or (wahl == ALLE and se != ALLE) or (wahl != ALLE and se not in (ALLE, str(len(wahl)))):
                 soll = ALLE if wahl == ALLE else f'{len(wahl)} oder alle'
                 schlecht.append(f"Bilderlauf mit „seiten={se or '(fehlt)'}\", verlangt {soll} "
-                                f"(E-PU-04: eine geteilte Datei oder der volle Lauf heißt alle Seiten).")
+                                f"(eine geteilte Datei oder der volle Lauf heißt alle Seiten).")
 
-    # (7) Der Umfang (E-PU-01). Der Bericht nennt ihn immer; voll ist er
-    # verlangt in haupt und an einer Zehnergrenze der Nebennummer. Mehr zu
-    # messen ist erlaubt (`voll:hand`), weniger nicht.
+    # (7) Der Umfang. Der Bericht nennt ihn immer; voll ist er verlangt
+    # in haupt und an einer Zehnergrenze der Nebennummer. Mehr zu messen
+    # ist erlaubt (`voll:hand`), weniger nicht.
     umfang = bericht['werte'].get('umfang')
     if umfang_verlangt is None:
         umfang_verlangt = umfang_verlangt_aus(basis, commit, verlangt) if basis else (
@@ -303,18 +299,18 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
     if bericht['stufe'] == 'haupt':
         umfang_verlangt = 'voll'
     if umfang is None:
-        schlecht.append('Der Bericht nennt keinen Umfang — „umfang=" fehlt (E-PU-01).')
+        schlecht.append('Der Bericht nennt keinen Umfang — „umfang=" fehlt.')
     elif umfang not in UMFAENGE:
         schlecht.append(f"Unbekannter Umfang „{umfang}\" — erlaubt sind {', '.join(UMFAENGE)}.")
     elif umfang_verlangt == 'voll' and umfang == SCHMAL:
         schlecht.append('Umfang zu schmal: Der Unterschied verlangt den vollen Lauf (Hauptstufe oder '
                         'Zehnergrenze der Nebennummer, E-PU-01), der Bericht meldet „schmal".')
 
-    # (8) Ererbte Ergebnisse (E-PU-13). Das Tor liest den Bericht des
-    # Vorgängers — des ersten Elters des Kopfs — nach und rechnet mit
-    # derselben Funktion wie der Prüfstand (`erbfehler()` in auswahl.py), ob
-    # die Probe erben durfte. Dazu: Der genannte Baum muss der des Vorgängers
-    # sein, und wer misst, darf keine Voraussetzung (`nach`) erben.
+    # (8) Ererbte Ergebnisse. Das Tor liest den Bericht des Vorgängers — des
+    # ersten Elters des Kopfs — nach und rechnet mit derselben Funktion wie
+    # der Prüfstand (`erbfehler()` in auswahl.py), ob die Probe erben
+    # durfte. Dazu: Der genannte Baum muss der des Vorgängers sein, und wer
+    # misst, darf keine Voraussetzung (`nach`) erben.
     erbe = {n: w[len(ERBT):] for n, w in bericht['werte'].items() if w.startswith(ERBT)}
     if erbe:
         if vorg is None:
@@ -327,13 +323,13 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
         for n, h in sorted(erbe.items()):
             if not h or not vbaum.startswith(h):
                 schlecht.append(f"„{n}=ererbt:{h}\": Der Vorgänger hat den Baum {vbaum[:12] or '(keinen)'} "
-                                f"— geerbt wird nur vom direkten Vorgänger (E-PU-13).")
+                                f"— geerbt wird nur vom direkten Vorgänger.")
                 continue
             f = erbfehler(n, bericht['stufe'], u8, vb, vbaum, diff_vorg, a_,
                           bericht['werte'].get('motoren'), bericht['werte'].get('breiten'),
                           bericht['werte'].get('seiten'))
             if f:
-                schlecht.append(f"„{n}\" durfte nicht erben: {f} (E-PU-13).")
+                schlecht.append(f"„{n}\" durfte nicht erben: {f}.")
         messend = [n for n, w in bericht['werte'].items() if n in a_['proben'] and not w.startswith(ERBT)]
         for n in mit_voraussetzungen(messend, a_):
             if n in erbe:
@@ -370,11 +366,11 @@ def lesen(args):
           f"Konfiguration {bericht['konfiguration']}, {len(bericht['werte'])} Zahlen.")
     erbe = sorted(n for n, w in bericht['werte'].items() if w.startswith(ERBT))
     if erbe:
-        melde(f"  Geerbt vom Vorgänger (Lage 8 nachgerechnet): {', '.join(erbe)} (E-PU-13).")
+        melde(f"  Geerbt vom Vorgänger (Lage 8 nachgerechnet): {', '.join(erbe)}.")
     hinweise = sorted(n for n, w in bericht['werte'].items() if w == HINWEIS)
     if hinweise:
         melde(f"  Hinweise (halten nicht auf): {', '.join(hinweise)} — gemessen und gemeldet, "
-              f"Einzelheiten im Lauf des Prüfstands (E-PU-05).")
+              f"Einzelheiten im Lauf des Prüfstands.")
     return 0
 
 
@@ -406,7 +402,7 @@ def selbstprobe():
                                           riegel={}, riegel_namen=namen), 0))
     faelle.append(('rot (1) — Baum-Hash passt nicht',
                    zerlegen(guter), dict(baum='9999999', dateien=[], riegel={}, riegel_namen=namen), 1))
-    faelle.append(('rot (1b) — Baum des Commits nicht ermittelbar (F-KA-24)',
+    faelle.append(('rot (1b) — Baum des Commits nicht ermittelbar',
                    zerlegen(guter), dict(baum='', dateien=[], riegel={}, riegel_namen=namen), 1))
     faelle.append(('rot (2) — Stufe kleiner als verlangt',
                    zerlegen(guter.replace('neben', 'klein')),
@@ -554,8 +550,8 @@ def selbstprobe():
                    zerlegen('Ein Commit ganz ohne Block.\n'),
                    dict(baum='abc1234', dateien=[], riegel={}, riegel_namen=namen), 1))
 
-    # Die Fläche aus einem geerbten Bau (F-PU-13): Der erste echte Erbe-Lauf
-    # schrieb `handy=rot`, weil hier nur „0" als grün galt.
+    # Die Fläche aus einem geerbten Bau: Der erste echte Erbe-Lauf schrieb
+    # `handy=rot`, weil hier nur „0" als grün galt.
     flaeche_faelle = [
         ('Fläche: Bau geerbt -> gebaut',
          flaechen_aus_lauf({'android-bau': 'ererbt:abc123'}, ['android/LIESMICH.md'])['handy'] == 'gebaut'),
@@ -615,14 +611,14 @@ def tabelle_einsetzen(text, tabelle):
 
 
 def erzeugen(args):
-    """DIE ERZEUGTEN TABELLEN, VOR DEM RIEGEL ERZEUGT (E-PU-07). Neun von
-    fünfzehn roten Läufen des Bestandsriegels waren eine Tabelle, die niemand
-    neu erzeugt hatte (F-PU-01): erzeugen, committen, Prüfstand noch einmal.
-    Jetzt erzeugt der Prüfstand sie selbst — `design.py schreiben` für
-    Design.md, `doku_tabelle()` für Pruefablauf.md 4 — und meldet als
-    HINWEIS, was sich geändert hat; die Änderung gehört in den Commit. Im Tor
-    bleibt `bestand` rot, wenn jemand ohne Prüfstand committet.
-    Rückgabe 0 = erzeugt (geändert oder nicht), 1 = ein Erzeuger scheiterte."""
+    """DIE ERZEUGTEN TABELLEN, VOR DEM RIEGEL ERZEUGT. Neun von fünfzehn
+    roten Läufen des Bestandsriegels waren eine Tabelle, die niemand neu
+    erzeugt hatte: erzeugen, committen, Prüfstand noch einmal. Deshalb
+    erzeugt der Prüfstand sie selbst — `design.py schreiben` für Design.md,
+    `doku_tabelle()` für Pruefablauf.md 4 — und meldet als HINWEIS, was sich
+    geändert hat; die Änderung gehört in den Commit. Im Tor bleibt `bestand`
+    rot, wenn jemand ohne Prüfstand committet. Rückgabe 0 = erzeugt
+    (geändert oder nicht), 1 = ein Erzeuger scheiterte."""
     def lies(p):
         with open(p, encoding='utf-8') as f:
             return f.read()
@@ -642,7 +638,7 @@ def erzeugen(args):
             f.write(neu)
     geaendert = [os.path.relpath(p, WURZEL) for p in vorher if lies(p) != vorher[p]]
     for p in geaendert:
-        melde(f'HINWEIS: {p} neu erzeugt — die Änderung gehört in den Commit (E-PU-07)')
+        melde(f'HINWEIS: {p} neu erzeugt — die Änderung gehört in den Commit')
     melde(f'Erzeugt: Design.md (4 Tabellen), Pruefablauf.md 4 — {len(geaendert)} geändert.')
     return 0
 
@@ -684,7 +680,7 @@ def main():
     s.add_argument('--baum')
     s.add_argument('--zahl', action='append', default=[], metavar='name=wert')
     s.add_argument('--flaeche', action='append', default=[], metavar='name=wert')
-    s.add_argument('--basis', help='Flächen aus Berührung und Bau ableiten (F-PK-34)')
+    s.add_argument('--basis', help='Flächen aus Berührung und Bau ableiten')
     s.set_defaults(fn=schreiben)
 
     l = u.add_parser('lesen')
@@ -701,7 +697,7 @@ def main():
     d = u.add_parser('erzeugen-doku')
     d.set_defaults(fn=erzeugen_doku)
 
-    e = u.add_parser('erzeugen', help='Design.md und Pruefablauf.md 4 neu erzeugen, Änderung als HINWEIS (E-PU-07)')
+    e = u.add_parser('erzeugen', help='Design.md und Pruefablauf.md 4 neu erzeugen, Änderung als HINWEIS')
     e.set_defaults(fn=erzeugen)
 
     args = p.parse_args()

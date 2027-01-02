@@ -87,7 +87,7 @@ class PufferMigrationTest {
         zweiteFassungAnlegen()
         val vorher = abzug()
 
-        // Der Gerätezähler von vor dem Update: unter E-KA-64 zuletzt beim Senden vergeben.
+        // Der Gerätezähler von vor dem Update: zuletzt beim Senden vergeben.
         val alterStand = 1_784_300_000L
         val zaehlerstand = SpeicherZaehlerstand(alterStand)
         var jetzt = alterStand - 600                    // die Uhr liegt darunter
@@ -133,8 +133,8 @@ class PufferMigrationTest {
     }
 
     /**
-     * 3 → 4 (Nr. 566): Kein Paket, kein Punkt, keine Phase, kein Zähler und
-     * kein Vermerk ändert sich; die Änderungsnummer steht überall auf 0. Eine
+     * 3 → 4: Kein Paket, kein Punkt, keine Phase, kein Zähler und kein
+     * Vermerk ändert sich; die Änderungsnummer steht überall auf 0. Eine
      * Bestätigung mit 0 gilt also für den vorgefundenen Stand — und eine
      * Änderung danach zählt weiter, sodass eine Bestätigung des alten Stands
      * nicht mehr greift.
@@ -224,12 +224,12 @@ class PufferMigrationTest {
     }
 
     /**
-     * Legt eine Datenbank der Fassung 2 an — von Hand, mit dem Wortlaut von
-     * Android 0.2x bis KA-06f. Darin: ein laufender Dienst, ein
-     * abgeschlossenes Ruhesegment (zwei Punkte, noch nicht gesendet), ein
-     * OFFENER Einsatz (drei Punkte, zwei davon bestätigt, zwei Phasen von
-     * Handy und Uhr), ein ABGESCHLOSSENER, vollständig bestätigter Einsatz,
-     * den der Server mit 400 abgewiesen hat, und die Buchführung einer Uhr.
+     * Legt eine Datenbank der Fassung 2 an — von Hand, mit dem Wortlaut
+     * jener Fassung. Darin: ein laufender Dienst, ein abgeschlossenes
+     * Ruhesegment (zwei Punkte, noch nicht gesendet), ein OFFENER Einsatz
+     * (drei Punkte, zwei davon bestätigt, zwei Phasen von Handy und Uhr),
+     * ein ABGESCHLOSSENER, vollständig bestätigter Einsatz, den der Server
+     * mit 400 abgewiesen hat, und die Buchführung einer Uhr.
      */
     private fun zweiteFassungAnlegen() {
         alteFassungAnlegen(mitDaten = false)
@@ -272,8 +272,8 @@ class PufferMigrationTest {
     }
 
     /**
-     * Eine Datenbank der Fassung 3: der Bestand von Fassung 2, dazu die Spalte
-     * `zaehler` mit dem Wortlaut der Migration von KA-06f und einem Zähler am
+     * Eine Datenbank der Fassung 3: der Bestand von Fassung 2, dazu die
+     * Spalte `zaehler` mit dem Wortlaut der Migration und einem Zähler am
      * offenen Einsatz.
      */
     private fun dritteFassungAnlegen() {
@@ -286,9 +286,9 @@ class PufferMigrationTest {
     }
 
     /**
-     * Legt eine Datenbank der Fassung 1 an — von Hand, mit dem Wortlaut von
-     * damals. Das heutige `onCreate` aufzurufen prüfte nichts: Es schriebe das
-     * neue Schema, und die Migration hätte nichts zu tun.
+     * Legt eine Datenbank der Fassung 1 an — von Hand, mit dem Wortlaut
+     * jener Fassung. Das heutige `onCreate` aufzurufen prüfte nichts: Es
+     * schriebe das neue Schema, und die Migration hätte nichts zu tun.
      */
     private fun alteFassungAnlegen(mitDaten: Boolean = true) {
         val db = SQLiteDatabase.openOrCreateDatabase(kontext.getDatabasePath(DATEI), null)

@@ -68,10 +68,10 @@ class SendeantwortTest {
     }
 
     /**
-     * **Ohne das Feld des Vertrags ist nichts endgültig** (seit Android
-     * 0.23.0, KA-04, F-KA-18). Bis dahin galt ein 403 ohne Rumpf als Sperre
-     * (Beginn der 30-Tage-Frist), jede 400 als „fehlerhaft". Dieselben Zahlen
-     * schickt auch ein Zwischenstück.
+     * **Ohne das Feld des Vertrags ist nichts endgültig**. Ein 403 ohne
+     * Rumpf ist keine Sperre (Beginn der 30-Tage-Frist), und nicht jede
+     * 400 heißt „fehlerhaft". Dieselben Zahlen schickt auch ein
+     * Zwischenstück.
      */
     @Test fun ohneVertragsfeldIstNichtsEndgueltig() {
         assertEquals(Sendeantwort.SpaeterErneut(403), Sendeantwort.lese(403, null))

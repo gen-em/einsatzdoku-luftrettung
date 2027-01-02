@@ -14,11 +14,11 @@ Zertifikat, dem der Client traut — `probe.php` legt beides an und setzt
 
 Betriebsarten (`--art`):
   ok        nimmt alles an, antwortet sofort           -> Zustellung
-  ablehnen  550 auf RCPT TO                            -> endgueltig (Nr. 454)
+  ablehnen  550 auf RCPT TO                            -> endgueltig
   aufschub  450 auf RCPT TO                            -> Leiter, Grund, Kennung
   voll      552 auf RCPT TO (Postfach voll)            -> bleibt auf der Leiter
   anmeldung 535 auf das Passwort                       -> Einstellung, nicht Empfaenger
-  nach_daten  554 nach dem Ende der Daten              -> endgueltig (Nr. 454)
+  nach_daten  554 nach dem Ende der Daten              -> endgueltig
   langsam   jede Antwort nach `--verzug` Sekunden      -> Fristprobe
   vielzeilig  EHLO-Antwort in 12 Fortsetzungszeilen,
               je `--verzug` Sekunden                   -> die Rechnung aus
