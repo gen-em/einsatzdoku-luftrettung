@@ -22,7 +22,7 @@ offene_fragen: []
 | | |
 |---|---|
 | Stand | **Alle Pakete gebaut**, Pull Request am Ende von GV-15. Umsetzung seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | nichts; es folgen Merge, Prüfliste auf Staging und der Produktiv-Tag (GV-M2) |
+| In Arbeit | nichts; gemergt am 2027-01-02 (PR #202), auf Staging geprüft; es folgt der Produktiv-Tag (GV-M2) |
 | Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung), GV-13 (Web 28.4.2), GV-14 (Web 28.4.3), GV-15 (ohne Fassung) |
 | Hakt | nichts |
 | Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, abgeschlossen, 11 Punkte |
@@ -108,6 +108,7 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-33 | `android/LIESMICH.md` hat 1 571 Zeilen und erzählt wie die alten Dokumente. Es steht in keiner Zeile der Tabelle „Umfang je Dokument" und bleibt deshalb; Übergabe an die Inventur in Schritt 14 (GV-14) |
 | F-GV-34 | Der CSV-Kreislauf meldete fünf Abweichungen: GV-14 hat die Feldbeschreibungen in `export.js` bereinigt, das eingecheckte Vergleichsarchiv trug noch die alten. Die Daten selbst stimmten. Archiv neu gezogen; in GV-14 war die Probe nicht nachgefahren (GV-15) |
 | F-GV-35 | Der Messstand nahm als Messjahr das Jahr der Uhr. Er las es aus `?d=…`, das längst eine Kennung trägt, und fiel still auf die Uhr zurück; am 1. Januar war das Jahr leer und die Probe rot. Das Jahr kommt jetzt aus den Jahreslinks der Seitenleiste, ohne Ersatz durch die Uhr (GV-15) |
+| F-GV-36 | Stufe 2 nach dem Merge war im ersten Anlauf rot: Die Rückwegprobe wartete in Firefox einmal 30 s vergeblich auf „passt aber nicht zu diesem Konto". **Ursache nicht gefunden.** Dieselbe Probe danach auf Staging in Firefox 21/0, die Stelle 250-mal wiederholt (150 örtlich, 100 auf Staging) ohne Fehler, der Neustart des Laufs grün. Tritt es wieder auf, ist es ein Backlog-Punkt |
 
 ## 3. Entscheidungen
 
