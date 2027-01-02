@@ -20,8 +20,8 @@ anlage: konzept-nl/zuordnung.json
 | | |
 |---|---|
 | Stand | **Freigegeben** von der BetreiberIn am 2027-01-01, Bau vor Schritt 14. Begonnen am 2027-01-02 auf `8f39c32` (Schritt 13 und Nr. 592/596 auf `main`) |
-| In Arbeit | NL-02 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
-| Erledigt | NL-01 |
+| In Arbeit | NL-03 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
+| Erledigt | NL-01, NL-02 |
 | Hakt | nichts |
 | Prüfdokument | entsteht mit NL-08 |
 
@@ -310,3 +310,16 @@ Q-NL-01: **vor Schritt 14**, auf der Karte gewählt. Q-NL-02: **ja**, als Empfeh
 | Dieselbe Probe mit einem Konzept | Lauf grün, Hinweis mit Dateiname, `stand=0` |
 
 Grenze: Eine Datei, die während des Laufs geändert und vor dem Ende zurückgestellt wird, fällt nicht auf.
+
+### NL-02 (2027-01-02)
+
+Die Anlage steht in `pruefablauf.json` unter `zuordnung`, je Datei eine Zeile. `zuordnung()` in `auswahl.py` liefert die Klasse und die Proben; Auswahl (jede Stufe, Q-NL-02) und Erben in `neben` benutzen sie. Alle Unterschiede laufen über `geaendert()` ohne Umbenennungen. `--alles` gibt es am Prüfstand und im Tor.
+
+**Gegen den heutigen `main` gehalten:** PR #203 hat acht Dateien geändert, alle mit Eintrag, keine neue. Die beiden Dateien ohne Eintrag sind jetzt `folgenlos`: `tools/kette/zustand.py` ruft nur der Auslieferungslauf, sonst liest sie nur der Riegel `syntax-py`; `jsQR-LICENSE` nennt außer `docs/Lizenzen.md` und einem Kommentar in `jsQR.js` niemand (Suche über das ganze Repo). NL-05 misst beides nach.
+
+| Geprüft | Ergebnis |
+|---|---|
+| Selbstproben | `auswahl.py` 129 / 0 (jede Klasse, neue, gelöschte und umbenannte Datei gegen ein echtes Git), `bericht.py` 55 / 0 |
+| `--abdeckung` | 857 Dateien: 574 folgenlos, 246 mit Proben, 37 `voll`, 0 ohne Eintrag |
+| `--alles --trocken` | alle 55 Proben und 25 Riegel |
+| Tabelle in `Pruefablauf.md` 4 | neu erzeugt, dazu die Liste `voll` |

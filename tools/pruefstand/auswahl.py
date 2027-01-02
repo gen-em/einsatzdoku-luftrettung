@@ -5,7 +5,7 @@
     python3 tools/pruefstand/auswahl.py --stufe neben --datei server/spur_lib.php
     python3 tools/pruefstand/auswahl.py --abdeckung
     python3 tools/pruefstand/auswahl.py --stufe-ermitteln --basis origin/main
-    python3 tools/pruefstand/auswahl.py --umfang-ermitteln --stufe neben [--voll]
+    python3 tools/pruefstand/auswahl.py --umfang-ermitteln --stufe neben [--voll|--alles]
     python3 tools/pruefstand/auswahl.py --motoren --stufe neben --umfang schmal
     python3 tools/pruefstand/auswahl.py --selbstprobe
 
@@ -25,6 +25,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL = os.path.dirname(os.path.dirname(HIER))
@@ -37,9 +38,16 @@ def melde(t=''):
     print(t, flush=True)
 
 
-def git(*args):
-    return subprocess.run(['git', '-C', WURZEL, *args],
+def git(*args, wurzel=None):
+    return subprocess.run(['git', '-C', wurzel or WURZEL, '-c', 'core.quotepath=off', *args],
                           capture_output=True, text=True).stdout
+
+
+def geaendert(*args, wurzel=None):
+    """Die Dateien eines Unterschieds, EINE Stelle für Prüfstand und Tor.
+    Ohne Umbenennungen: Sonst nennt Git nur den neuen Pfad, und eine nach
+    docs/konzepte/ verschobene Datei sähe folgenlos aus."""
+    return [d for d in git('diff', '--name-only', '--no-renames', *args, wurzel=wurzel).splitlines() if d]
 
 
 def lade():
@@ -71,8 +79,39 @@ FOLGENLOS = 'folgenlos'
 EIGENE_AUSGABE = ('tools/bedienprobe/ausgabe/**',)
 
 
+VOLL, PROBEN, OHNE = 'voll', 'proben', 'ohne'
+ANWENDUNG = ('server/**', 'android/**', 'watch/**')     # dort gelten die Muster
+
+
+def zuordnung(pfad, a):
+    """(klasse, einig, nicht_einig) — was an einer Datei hängt. `voll` heißt:
+    jede Probe kann an ihr hängen. `ohne` heißt: niemand hat sie eingetragen,
+    und sie zählt wie `voll` — eine fehlende Zeile kostet Zeit, nicht Schutz."""
+    z = a.get('zuordnung', {})
+    if passt(pfad, z.get('folgenlos', [])):
+        return FOLGENLOS, (), ()
+    if passt(pfad, z.get('voll', [])):
+        return VOLL, (), ()
+    e = z.get('proben', {}).get(pfad)
+    if e:
+        return PROBEN, tuple(e.get('einig', ())), tuple(e.get('nicht_einig', ()))
+    return OHNE, (), ()
+
+
 def folgenlos(pfad, a):
-    return passt(pfad, a.get('zuordnung', {}).get('folgenlos', []))
+    return zuordnung(pfad, a)[0] == FOLGENLOS
+
+
+def zugeordnete(pfad, a):
+    """Die Proben, die an einer Datei außerhalb der drei Anwendungen hängen."""
+    _, einig, nicht = zuordnung(pfad, a)
+    return einig + nicht
+
+
+def nur_mit_alles(dateien, a):
+    """Dateien außerhalb der drei Anwendungen, die erst ein Lauf mit `--alles`
+    ganz misst: An ihnen kann jede Probe hängen."""
+    return [d for d in dateien if not passt(d, ANWENDUNG) and zuordnung(d, a)[0] in (VOLL, OHNE)]
 
 
 def stand_befund(dateien, a):
@@ -95,6 +134,13 @@ def treffer(dateien, stufe, a):
             for p in m['proben']:
                 if p not in proben:
                     proben.append(p)
+    # Dazu, in jeder Stufe, was laut `zuordnung` an einer berührten Datei
+    # hängt: Ein kaputtes Prüfmittel fällt sonst erst im vollen Lauf auf.
+    # Riegel laufen ohnehin.
+    for d in dateien:
+        for p in zugeordnete(d, a):
+            if p not in proben and p not in a['riegel']['proben']:
+                proben.append(p)
     return muster, mit_voraussetzungen(proben, a)
 
 
@@ -175,7 +221,11 @@ def stufe_aus_fassungen(alt, neu):
 # `--voll` am Prüfstand erzwingt den vollen Lauf jederzeit. Der Bericht
 # trägt `umfang=…`, das Tor liest es gegen (bericht.py, Lage 7).
 SCHMAL = 'schmal'
-UMFAENGE = (SCHMAL, 'voll:hand', 'voll:haupt', 'voll:zehner')
+# `voll:alles` (mit `--alles`) fährt dazu JEDE Probe. Die anderen vollen Läufe
+# heben nur Engines, Breiten und Seiten; welche Proben laufen, folgt auch dort
+# der Berührung.
+ALLES = 'voll:alles'
+UMFAENGE = (SCHMAL, 'voll:hand', 'voll:haupt', 'voll:zehner', ALLES)
 
 
 def zehner(alt, neu):
@@ -189,8 +239,10 @@ def zehner(alt, neu):
     return None
 
 
-def umfang_aus(stufe, alt, neu, voll=False):
+def umfang_aus(stufe, alt, neu, voll=False, alles=False):
     """(umfang, grund) — aus der wirksamen Stufe und den beiden Fassungen."""
+    if alles:
+        return ALLES, 'mit --alles erzwungen: jede Probe, unabhängig von der Berührung'
     if voll:
         return 'voll:hand', 'mit --voll erzwungen'
     if stufe == 'haupt':
@@ -288,7 +340,8 @@ def ausloeser(probe, dateien, stufe, a):
     """Die berührten Dateien, die `probe` über ein Muster ihrer Stufe auslösen."""
     grenze = STUFEN.index(stufe)
     return sorted({d for m in a['muster'] if probe in m['proben'] and STUFEN.index(m['ab']) <= grenze
-                   for d in dateien if passt(d, m['pfade'])})
+                   for d in dateien if passt(d, m['pfade'])}
+                  | {d for d in dateien if probe in zugeordnete(d, a)})
 
 
 def seitenwahl(probe, stufe, umfang, dateien, a, seiten):
@@ -379,7 +432,7 @@ def vorgaenger(commit, basis):
 
 def unterschied_zum_arbeitsbestand(commit):
     """Was der Arbeitsbestand gegen `commit` ändert, samt neuer Dateien."""
-    d = set(git('diff', '--name-only', commit).splitlines())
+    d = set(geaendert(commit))
     d |= set(git('ls-files', '-o', '--exclude-standard').splitlines())
     return sorted(x for x in d if x)
 
@@ -419,6 +472,12 @@ def erbfehler(name, stufe, umfang, vb, vbaum, diff, a, motoren=None, breiten=Non
     t = [d for d in diff if passt(d, ['tools/pruefstand/**'])]
     if t:
         return f'der Prüfstand selbst ist berührt ({t[0]})'
+    t = nur_mit_alles(diff, a)
+    if t:
+        return f'an {t[0]} kann jede Probe hängen (zuordnung)'
+    t = [d for d in diff if name in zugeordnete(d, a)]
+    if t:
+        return f'die Probe hängt an {t[0]} (zuordnung)'
     grenze = STUFEN.index(stufe)
     for m in a['muster']:
         if name in m['proben'] and STUFEN.index(m['ab']) <= grenze:
@@ -456,7 +515,9 @@ def erbschaft(proben, stufe, umfang, vb, vbaum, diff, a, motoren=None, breiten=N
 def proben_mit_umfang(proben, stufe, umfang, dateien, a, seiten):
     """Der Umfang an der Probenliste: beim vollen Lauf laufen Bilderlauf und
     Bedienprobe immer, im schmalen nur, wenn eine Datei außer `neutral` sie
-    auslöst."""
+    auslöst. Mit `--alles` läuft jede Probe."""
+    if umfang == ALLES:
+        return mit_voraussetzungen([p for p in a['proben'] if p not in a['riegel']['proben']], a)
     aus = list(proben)
     for p in SEITEN_PROBEN:
         wahl, _ = seitenwahl(p, stufe, umfang, dateien, a, seiten)
@@ -469,10 +530,10 @@ def proben_mit_umfang(proben, stufe, umfang, dateien, a, seiten):
     return aus
 
 
-def umfang_aus_version(basis, stufe, commit=None, voll=False):
+def umfang_aus_version(basis, stufe, commit=None, voll=False, alles=False):
     """Wie stufe_aus_version: commit=None heißt Arbeitsbestand."""
     neu = fassung_arbeitsbestand() if commit is None else fassung(commit)
-    return umfang_aus(stufe, fassung(basis), neu, voll)
+    return umfang_aus(stufe, fassung(basis), neu, voll, alles)
 
 
 def fassung_arbeitsbestand():
@@ -549,7 +610,7 @@ def beruehrte(basis):
     (Pruefablauf.md 5.3) zeigt `git status` jede Datei, die `main` mitbringt,
     als geändert gegenüber HEAD. Berührt hat sie diese Arbeit nicht; im Tor
     zählt der Unterschied gegen `main`."""
-    roh = git('diff', '--name-only', f'{basis}...HEAD') + git('status', '--porcelain')
+    roh = '\n'.join(geaendert(f'{basis}...HEAD')) + '\n' + git('status', '--porcelain', '--no-renames')
     neu, aus = set(), set()
     for z in roh.splitlines():
         z = z.strip()
@@ -558,10 +619,10 @@ def beruehrte(basis):
         if z.startswith('??'):
             neu.add(z[2:].strip())
             continue
-        if z[:2].strip() in ('M', 'A', 'D', 'R', 'MM', 'AM'):
+        if z[:2].strip() in ('M', 'A', 'D', 'MM', 'AM', 'MD', 'AD'):
             z = z.split(None, 1)[-1]
-        aus.add(z.split(' -> ')[-1])
-    anders = set(git('diff', '--name-only', basis).splitlines())
+        aus.add(z)
+    anders = set(geaendert(basis))
     return sorted(p for p in (aus & anders) | neu if p)
 
 
@@ -585,6 +646,16 @@ def abdeckung(a):
     if nur_auffang:
         melde('  (die laufen durch die billigen Riegel und den Bilderlauf, '
               'haben aber keine eigene Probe — das ist eine Aussage, kein Fehler)')
+    # Außerhalb der drei Anwendungen: die Zuordnung. Eine Datei ohne Eintrag
+    # ist kein Fehler — sie zählt wie `voll` —, aber sie kostet Zeit.
+    alle = [d for d in git('ls-files').splitlines() if d and not passt(d, ANWENDUNG)]
+    klassen = {k: [d for d in alle if zuordnung(d, a)[0] == k] for k in (FOLGENLOS, PROBEN, VOLL, OHNE)}
+    melde(f'Dateien außerhalb von server/, android/, watch/ (versioniert): {len(alle)}')
+    melde('  ' + ', '.join(f'{k}: {len(v)}' for k, v in klassen.items()))
+    for d in klassen[OHNE]:
+        melde(f'    ! {d} — kein Eintrag unter `zuordnung`, zählt wie voll')
+    for d in sorted(set(a['zuordnung']['proben']) - set(alle)):
+        melde(f'    ? {d} — eingetragen, aber nicht versioniert')
     return 1 if ohne else 0
 
 
@@ -707,7 +778,8 @@ def selbstprobe(a):
         ('--voll macht auch klein voll',                    u('klein', (23, 6, 0), (23, 6, 0), True) == 'voll:hand'),
         ('unlesbare Fassung ist nicht zehner',              zehner(None, (23, 10, 0)) is None),
         ('jeder Umfang steht in UMFAENGE',                  {u('neben', (1, 9, 0), (1, 10, 0)), u('haupt', (1, 0, 0), (2, 0, 0)),
-                                                             u('klein', (1, 1, 0), (1, 1, 1)), u('klein', (1, 1, 0), (1, 1, 1), True)}
+                                                             u('klein', (1, 1, 0), (1, 1, 1)), u('klein', (1, 1, 0), (1, 1, 1), True),
+                                                             umfang_aus('klein', None, None, alles=True)[0]}
                                                             == set(UMFAENGE)),
     ]
     # Die Engines — gegen die ECHTE Liste `umfang.stil`.
@@ -751,7 +823,9 @@ def selbstprobe(a):
         ('seiten: ein Endpunkt unter api/ ist geteilt (server/*.php trifft ihn, wie in klein)',
          w('bilderlauf', 'neben', SCHMAL, ['server/api/day.php']) == ALLE),
         ('seiten: eine Doku-Datei löst nichts aus',
-         w('bilderlauf', 'neben', SCHMAL, ['docs/Handbuch.md']) is None),
+         w('bilderlauf', 'neben', SCHMAL, ['docs/Backup-Format.md']) is None),
+        ('seiten: das Handbuch zeigt die Hilfeseite -> der Bilderlauf läuft',
+         w('bilderlauf', 'neben', SCHMAL, ['docs/Handbuch.md']) == ALLE),
         ('seiten: voll heißt alle, auch ohne Auslöser',
          w('bilderlauf', 'neben', 'voll:zehner', []) == ALLE and w('bedienprobe', 'klein', 'voll:hand', []) == ALLE),
         ('seiten: das Werkzeug selbst ist geteilt',
@@ -829,7 +903,61 @@ def selbstprobe(a):
          stand_befund(['docs/konzepte/x.md'], a) == ([], ['docs/konzepte/x.md'])),
         ('stand: die Ausgabe der Bedienprobe -> weder noch',
          stand_befund(['tools/bedienprobe/ausgabe/bericht.md'], a) == ([], [])),
+        ('erbe: eine Datei ohne Eintrag berührt -> misst',         e('jobprobe', ['neu.txt']) is not None),
+        ('erbe: eine Datei der Klasse voll berührt -> misst',      e('jobprobe', ['tools/motor.mjs']) is not None),
+        ('erbe: eine zugeordnete Datei berührt -> misst',          e('bilderlauf', ['docs/Handbuch.md']) is not None),
+        ('erbe: ein Konzept berührt -> erbt',                      e('bilderlauf', ['docs/konzepte/x.md']) is None),
         ('erbe: zerlegen liest den eigenen Bericht',               vb['werte'].get('seiten') == '11'),
+    ]
+    # Die Zuordnung — jede Klasse, gegen die ECHTE Datei.
+    k = lambda d: zuordnung(d, a)[0]
+    z = a['zuordnung']
+    genannt = {p for v in z['proben'].values() for liste in v.values() for p in liste}
+    handbuch = treffer(['docs/Handbuch.md'], 'klein', a)[1]
+    alles = proben_mit_umfang([], 'klein', ALLES, [], a, se)
+    grenzen += [
+        ('zuordnung: ein Konzept -> folgenlos',                    k('docs/konzepte/x.md') == FOLGENLOS),
+        ('zuordnung: das Handbuch -> proben',                      k('docs/Handbuch.md') == PROBEN),
+        ('zuordnung: tools/motor.mjs -> voll',                     k('tools/motor.mjs') == VOLL),
+        ('zuordnung: server/, android/, watch/ -> voll',
+         {k('server/index.php'), k('android/x.kt'), k('watch/x.mc')} == {VOLL}),
+        ('zuordnung: eine neue Datei -> ohne',                     k('tools/neu/probe.py') == OHNE),
+        ('zuordnung: jede genannte Probe gibt es',                 genannt <= set(a['proben'])),
+        ('zuordnung: kein leerer Eintrag',                         all(zugeordnete(d, a) for d in z['proben'])),
+        ('zuordnung: die Anmeldung der Prüfkonten ist voll',
+         k('tools/referenzdatensatz/vergleich/pruefkonto.py') == VOLL),
+        ('zuordnung: das Handbuch wählt schon in klein den Bilderlauf',
+         {'bilderlauf', 'barrierefreiheit'} <= set(handbuch)),
+        ('zuordnung: voll und ohne Eintrag sagt der kleine Lauf an',
+         nur_mit_alles(['neu.txt', 'tools/motor.mjs', 'server/index.php', 'docs/Handbuch.md'], a)
+         == ['neu.txt', 'tools/motor.mjs']),
+        ('alles: jede Probe, kein Riegel doppelt',
+         set(alles) == set(a['proben']) - set(a['riegel']['proben']) and len(alles) == len(set(alles))),
+        ('alles: der Umfang heißt voll:alles',                     umfang_aus('klein', None, None, alles=True)[0] == ALLES),
+        ('alles: drei Engines, zehn Breiten, alle Seiten',
+         m('klein', ALLES, []) == MOTOREN_DREI and b('klein', ALLES, []) == 'zehn'
+         and w('bilderlauf', 'klein', ALLES, []) == ALLE),
+        ('uhr-krypto läuft bei einer Änderung unter watch/',
+         'uhr-krypto' in treffer(['watch/source/App.mc'], 'klein', a)[1]),
+    ]
+    # Gelöscht und umbenannt — gegen ein echtes Git, nicht gegen eine Liste.
+    with tempfile.TemporaryDirectory() as tmp:
+        g = lambda *x: git('-c', 'user.name=x', '-c', 'user.email=x@example.invalid', *x, wurzel=tmp)
+        g('init', '-q')
+        os.makedirs(os.path.join(tmp, 'docs', 'konzepte'))
+        for d in ('docs/Handbuch.md', 'docs/Weg.md'):
+            with open(os.path.join(tmp, d), 'w', encoding='utf-8') as f:
+                f.write(d * 50)
+        g('add', '-A')
+        g('commit', '-q', '-m', 'x')
+        os.rename(os.path.join(tmp, 'docs', 'Handbuch.md'), os.path.join(tmp, 'docs', 'konzepte', 'Handbuch.md'))
+        os.unlink(os.path.join(tmp, 'docs', 'Weg.md'))
+        g('add', '-A')
+        d = geaendert('HEAD', wurzel=tmp)
+    grenzen += [
+        ('unterschied: umbenannt nennt den alten und den neuen Pfad',
+         {'docs/Handbuch.md', 'docs/konzepte/Handbuch.md'} <= set(d)),
+        ('unterschied: gelöscht steht darin',                      'docs/Weg.md' in d),
     ]
     for name, bed in grenzen:
         melde(f"  [{'ok  ' if bed else 'FEHL'}] {name}")
@@ -850,6 +978,7 @@ def main():
     p.add_argument('--umfang-ermitteln', action='store_true',
                    help='schmal oder voll:… mit Grund; braucht --stufe')
     p.add_argument('--voll', action='store_true', help='den vollen Lauf erzwingen')
+    p.add_argument('--alles', action='store_true', help='voller Lauf mit jeder Probe, unabhängig von der Berührung')
     p.add_argument('--motoren', action='store_true',
                    help='die Engines der Browserproben mit Grund; braucht --stufe und --umfang')
     p.add_argument('--umfang', choices=UMFAENGE)
@@ -914,7 +1043,7 @@ def main():
         if not args.stufe:
             melde('--umfang-ermitteln braucht --stufe (die wirksame Stufe des Laufs).')
             return 2
-        umfang, grund = umfang_aus_version(args.basis, args.stufe, voll=args.voll)
+        umfang, grund = umfang_aus_version(args.basis, args.stufe, voll=args.voll, alles=args.alles)
         melde(f'{umfang}\t{grund}')
         return 0
     if args.stufe_ermitteln:
@@ -930,7 +1059,7 @@ def main():
             return 2
     dateien = args.datei or beruehrte(args.basis)
     muster, proben = treffer(dateien, stufe, a)
-    umfang = args.umfang or umfang_aus_version(args.basis, stufe, voll=args.voll)[0]
+    umfang = args.umfang or umfang_aus_version(args.basis, stufe, voll=args.voll, alles=args.alles)[0]
     proben = proben_mit_umfang(proben, stufe, umfang, dateien, a, seiten_laden())
     riegel = a['riegel']['proben']
 
@@ -947,6 +1076,10 @@ def main():
     melde('Muster: ' + (', '.join(muster) or '—'))
     melde('Riegel: ' + ', '.join(riegel))
     melde('Proben: ' + (', '.join(proben) or '—'))
+    breit = nur_mit_alles(dateien, a)
+    if breit and umfang != ALLES:
+        melde(f"An {len(breit)} berührten Dateien kann jede Probe hängen ({', '.join(breit[:3])}"
+              f"{' …' if len(breit) > 3 else ''}) — ganz misst sie erst ein Lauf mit --alles.")
     for p_ in SEITEN_PROBEN:
         wahl, grund = seitenwahl(p_, stufe, umfang, dateien, a, seiten_laden())
         zahl = '—' if wahl is None else (ALLE if wahl == ALLE else f'{len(wahl)} Seiten')

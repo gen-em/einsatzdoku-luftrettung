@@ -30,8 +30,8 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL = os.path.dirname(os.path.dirname(HIER))
 ABLAUF = os.path.join(HIER, 'pruefablauf.json')
 sys.path.insert(0, HIER)
-from auswahl import (ALLE, ERBT, KOPF_RE, MOTOREN_DREI, PAAR_RE, SCHMAL, UMFAENGE,  # noqa: E402, F401 — die EINE Lesestelle
-                     UNLESBAR, beruehrte, breiten_aus, drei_aus, erbfehler, fassung, mit_voraussetzungen,
+from auswahl import (ALLE, ANWENDUNG, ERBT, KOPF_RE, MOTOREN_DREI, PAAR_RE, SCHMAL, UMFAENGE,  # noqa: E402, F401 — die EINE Lesestelle
+                     UNLESBAR, beruehrte, breiten_aus, drei_aus, erbfehler, fassung, geaendert, mit_voraussetzungen,
                      motoren_aus, seiten_laden, seitenwahl, stand_befund, stil_aus, stufe_aus_fassungen, stufe_aus_version,
                      vorgaenger, zehner, zerlegen)
 
@@ -151,12 +151,10 @@ def stand(args):
     if not args.anfang:
         melde(ende)
         return 0
-    diff = subprocess.run(['git', '-C', WURZEL, '-c', 'core.quotepath=off', 'diff', '--name-only', '--no-renames',
-                           args.anfang, ende], capture_output=True, text=True)
-    if diff.returncode != 0:
-        melde(f'ROT: der Stand vom Anfang ({args.anfang}) ist nicht lesbar: {diff.stderr.strip()[-200:]}')
+    if git('cat-file', '-t', args.anfang) != 'tree':
+        melde(f'ROT: der Stand vom Anfang ({args.anfang}) ist nicht lesbar')
         return 1
-    rot, hinweis = stand_befund(diff.stdout.splitlines(), lade_ablauf())
+    rot, hinweis = stand_befund(geaendert(args.anfang, ende), lade_ablauf())
     for d in hinweis:
         melde(f'HINWEIS: {d} hat sich während des Laufs geändert — keine Probe liest sie')
     for d in rot:
@@ -175,8 +173,7 @@ def versionsstufe(basis, commit):
 
 
 def beruehrt(basis, commit):
-    dateien = git('diff', '--name-only', f'{basis}...{commit}').splitlines()
-    return [d for d in dateien if d]
+    return geaendert(f'{basis}...{commit}')
 
 
 # DIE ERGEBNISART „hinweis": gemessen, gemeldet, hält nicht auf. Eine
@@ -345,7 +342,7 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
             vorg = vorgaenger(f'{commit}^1', basis)
         vb, vbaum = vorg
         if diff_vorg is None:
-            diff_vorg = [d for d in git('diff', '--name-only', f'{commit}^1', commit).splitlines() if d]
+            diff_vorg = geaendert(f'{commit}^1', commit)
         a_ = lade_ablauf()
         u8 = bericht['werte'].get('umfang', SCHMAL)
         for n, h in sorted(erbe.items()):
@@ -542,6 +539,9 @@ def selbstprobe():
     faelle.append(('grün (7c) — Zehnergrenze verlangt voll, Bericht voll:hand',
                    zerlegen(guter.replace('umfang=schmal', 'umfang=voll:hand').replace('breiten=fuenf', 'breiten=zehn')),
                    dict(baum='abc1234', dateien=[], riegel={}, riegel_namen=namen, umfang_verlangt='voll'), 0))
+    faelle.append(('grün (7g) — Zehnergrenze verlangt voll, Bericht voll:alles',
+                   zerlegen(guter.replace('umfang=schmal', 'umfang=voll:alles').replace('breiten=fuenf', 'breiten=zehn')),
+                   dict(baum='abc1234', dateien=[], riegel={}, riegel_namen=namen, umfang_verlangt='voll'), 0))
     faelle.append(('rot (7d) — Stufe haupt, Bericht schmal',
                    zerlegen(guter.replace('neben', 'haupt')),
                    dict(baum='abc1234', dateien=[], riegel={}, riegel_namen=namen), 1))
@@ -695,6 +695,9 @@ def doku_tabelle():
     melde()
     melde('**Die billigen Riegel laufen in jeder Stufe, ohne Muster:** '
           + ', '.join(f"`{p}`" for p in a['riegel']['proben']) + '.')
+    melde()
+    melde('**Außerhalb von `server/`, `android/` und `watch/` kann an diesen Dateien jede Probe hängen** '
+          '(`zuordnung.voll`): ' + ', '.join(f'`{p}`' for p in a['zuordnung']['voll'] if p not in ANWENDUNG) + '.')
     for r in a.get('stufenregeln', []):
         melde()
         melde(f"**Stufenregel `{r['id']}`:** eine neue Kennung in `{r['datei']}` "

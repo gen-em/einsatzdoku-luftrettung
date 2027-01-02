@@ -145,7 +145,8 @@ Stände nicht lesbar, ist das rot.
 **Schmal oder voll.** Neben der Stufe bestimmt der Befehl den **Umfang**: **voll** in jeder Hauptstufe, in `neben`, wenn
 die Nebennummer zwischen `main` und dem Zweig eine durch 10 teilbare Zahl erreicht oder überschreitet (23.9 → 23.10 und
 23.9 → 23.11, nicht 23.10 → 23.11), und mit `--voll` jederzeit; sonst **schmal**. Voll heißt: alle Seiten in zehn
-Breiten, alle Wege der Bedienprobe, drei Engines. Zehn Breiten und drei Engines gelten ab `neben` auch, wenn Stylesheet
+Breiten, alle Wege der Bedienprobe, drei Engines. Welche Proben laufen, folgt auch dann der Berührung; jede Probe fährt
+nur `--alles` (im Bericht `voll:alles`). Zehn Breiten und drei Engines gelten ab `neben` auch, wenn Stylesheet
 oder `ui.php` berührt ist.
 
 **Die Seitenwahl.** Eine Seite aus `tools/screenshots/seiten.json` gilt als berührt, wenn ihre eigene Datei berührt ist.
@@ -175,6 +176,11 @@ die Werkzeuge und die Stufe, ab der sie laufen. Die Tabelle wird **daraus erzeug
   „jetzt" und stellt sie am Ende zurück. Das Feld trägt, wer das Demo-Konto anmeldet oder Demo-Daten über ihre Kennungen
   liest.
 - **Der Prüfstand meldet, wenn eine Datei unter `server/` kein Muster trifft.**
+- **Außerhalb von `server/`, `android/` und `watch/` gilt dazu `zuordnung`**, je Datei statt je Muster. Vier Klassen,
+  gelesen in dieser Reihenfolge: `folgenlos` löst keine Probe aus; an `voll` kann jede Probe hängen; `proben` nennt die
+  Proben, die die Datei lesen, und der Prüfstand fährt sie in jeder Stufe; **ohne Eintrag** zählt eine Datei wie `voll`.
+  Wer eine Datei anlegt, trägt sie ein; `auswahl.py --abdeckung` nennt jede, die fehlt. Ist eine Datei der Klasse `voll`
+  berührt, sagt der Lauf, dass sie erst ein Lauf mit `--alles` ganz misst.
 
 <!-- ERZEUGT von tools/pruefstand/bericht.py erzeugen-doku — nicht von Hand ändern. -->
 
@@ -224,7 +230,7 @@ die Werkzeuge und die Stufe, ab der sie laufen. Die Tabelle wird **daraus erzeug
 | `server/ingest.php`, `server/spur_lib.php`, `server/api/mission.php`, `server/api/day.php`, `tools/proben/huelle/geraetehuelle_lib.php`, `tools/proben/ortsdaten/**`, `tools/proben/huelle/geraet.php`, `tools/proben/huelle/geraet_cli.php`, `server/assets/umdatieren.js`, `server/diensttag_datum.php`, `server/einstellungen.php`, `server/admin_sicherungen.php`, `server/admin_user.php`, `server/api/import_commit.php` | klein | `ortsdatenprobe` | Nr. 43; seit Web 23.0.2 auch die Meldung beim Einspielen (Schritt 16, Nr. 387) |
 | `server/api/wartungslauf.php`, `server/assets/wartungslauf.js`, `server/spur_lib.php`, `server/validate_lib.php`, `tools/proben/wartungslauf/**` | klein | `wartungslaufprobe` | Nr. 43 |
 | `tools/proben/huelle/**`, `tools/uhr-pruefstand/krypto-probe/**`, `server/assets/crypto.js`, `server/assets/inhalt2.js`, `server/assets/huelle2.js`, `server/assets/standbuch.js`, `server/assets/ortsdaten.js` | klein | `huellenprobe`, `uhr-krypto` | Nr. 43 |
-| `watch/**`, `tools/uhr-pruefstand/**` | klein | `uhr-stufe1`, `uhr-rundlauf`, `uhr-syncseite`, `uhr-sendeweg`, `uhr-rea` | E-PK-02 |
+| `watch/**`, `tools/uhr-pruefstand/**` | klein | `uhr-stufe1`, `uhr-krypto`, `uhr-rundlauf`, `uhr-syncseite`, `uhr-sendeweg`, `uhr-rea` | E-PK-02 |
 | `server/**` | neben | `ingestprobe`, `spurprobe`, `jobprobe`, `komplettprobe`, `wiederherstellung`, `gpxprobe`, `geraeteprobe`, `kopplungsprobe`, `mailprobe`, `versandprobe`, `ratenprobe`, `wartungsprobe`, `freigabeprobe`, `fristprobe`, `abmelde-probe`, `containerprobe`, `browserprobe-csp`, `kreislauf-csv`, `kreislauf-edbak`, `spaltenregister-wegprobe`, `protokollprobe`, `rollenprobe`, `zweitfaktorprobe`, `rueckwegprobe`, `sitzungsprobe`, `passkeyprobe`, `schluesselwechselprobe`, `notfallblattprobe` | Pruefablauf.md 3, Zeile neben: alle Proben gegen die oertliche Installation, beide Kreislaeufe, Bilderlauf aller Seiten in zehn Breiten (acht bis R4-08), Bedienprobe. Bis PK-05 gab es dieses Muster nicht -- eine Nebenstufe mass dasselbe wie eine Korrekturstufe (F-P5c-49, E-P5c-32). protokollprobe und rollenprobe kamen mit P5c/AP2 und fehlten hier bis AP3 (F-P5c-90). zweitfaktorprobe kam mit P5c/AP5 und steht hier im selben Paket, rueckwegprobe ebenso mit RW-01, sitzungsprobe mit SR-01, passkeyprobe mit SR-09, schluesselwechselprobe mit SR-03. Bilderlauf und Bedienprobe stehen seit PU-04 nicht mehr hier: Sie laufen wie in klein nur ueber ihre eigenen Muster, beim vollen Lauf immer (E-PU-04, Q-PU-03). |
 | `server/betrieb_statistik.php`, `server/statistik_lib.php` | klein | `messstand`, `bilderlauf` | Nr. 295 (Messstand-Schritt statistik: drei Reiter unter 1 s bei 5000 Einsätzen, EXPLAIN). Stand bis R4-04 am ENDE der Muster, weil die Reihenfolge der Proben entschied, wen der Demo-Reset traf (F-P5c-127); seit R4-04 schiebt der Pruefstand die Demo-Marke vor jeder Probe mit demo: true (Nr. 322), und die Stelle ist gleichgueltig. |
 | `server/**` | haupt | `messstand`, `anteilprobe`, `verbindungsprobe`, `schemaprobe` | F-S2-E; Nr. 267 -- der Export scheiterte nur auf MySQL 8.4 -- dazu, was Pruefablauf.md 3 erst der Hauptstufe gibt: Messstand, Anteil- und Verbindungsprobe (PK-05). |
@@ -233,6 +239,8 @@ die Werkzeuge und die Stufe, ab der sie laufen. Die Tabelle wird **daraus erzeug
 | `tools/motor.mjs`, `tools/pruefstand/motoren.md`, `tools/zweitfaktor/totp.mjs` | klein | `gpxprobe`, `freigabeprobe`, `fristprobe`, `abmelde-probe`, `containerprobe`, `huellenprobe`, `kontopaarprobe`, `ortsdatenprobe`, `wartungslaufprobe`, `browserprobe-csp`, `bedienprobe`, `bilderlauf`, `stilvergleich`, `kreislauf-csv`, `kreislauf-edbak`, `rueckwegprobe`, `notfallblattprobe`, `barrierefreiheit` | Nr. 390 — die Engine-Wahl und das Register gelten fuer jede Browserprobe; wer sie aendert, faehrt alle Browserproben. tools/motor.mjs hebt ab neben auf drei Engines (umfang.engine_wahl, E-PU-16); bis PU-03 hiess es hier pauschal drei (R87). |
 
 **Die billigen Riegel laufen in jeder Stufe, ohne Muster:** `syntax-php`, `wortliste`, `vollstaendigkeit`, `kontraste`, `linkprobe`, `anker`, `kennzeichnung`, `fremdsummen`, `druckblatt`, `schranken`, `dokumente`, `bestand`, `syntax-py`, `handbuch`, `installweiche`, `behandler`, `sitzungshaertung`, `cspprobe`, `jobregister`, `migrationsregister`, `rechtstexte`, `kettenaufrufe`, `zaehlung`, `spaltenregister`, `fixtureabgleich`.
+
+**Außerhalb von `server/`, `android/` und `watch/` kann an diesen Dateien jede Probe hängen** (`zuordnung.voll`): `.claude/**`, `.gitattributes`, `.gitignore`, `tools/motor.mjs`, `tools/proben/proben.sh`, `tools/pruefstand/**`, `tools/sandbox/**`, `tools/zweitfaktor/**`, `tools/referenzdatensatz/einspielen/**`, `tools/referenzdatensatz/demo-zugang.mjs`, `tools/referenzdatensatz/vergleich/pruefkonto.py`, `tools/referenzdatensatz/vergleich/kreislauf.py`.
 
 **Stufenregel `migration`:** eine neue Kennung in `server/migration_lib.php` heißt mindestens **haupt** — E-P5c-36, E-P5c-88: Ein Paket mit Migration faehrt die Plattformmatrix, und die laeuft nur in haupt -- dort sind Nr. 238 und Nr. 267 gefunden worden. Ausgeloest von einer NEUEN Kennung im Katalog, nicht von einer Aenderung an der Datei: Die aendert sich auch ohne Migration (P5c/AP2, AP3).
 
@@ -307,11 +315,12 @@ HEAD, der auf dem Zweig liegt und einen Bericht über seinen eigenen Baum trägt
 Unterschied zwischen beiden Bäumen **keines ihrer Muster** trifft. Der Bericht schreibt `name=ererbt:<Baum>`.
 
 **Nie geerbt werden:** die Riegel; der Kreislauf `edbak`; alles in `klein`, in `haupt` und beim vollen Lauf; jede Probe,
-wenn der Vorgänger selbst erbt; eine Probe, deren Voraussetzung (`nach`) misst; eine Probe, deren Werkzeug oder der
+wenn der Vorgänger selbst erbt; eine Probe, die laut `zuordnung` an einer geänderten Datei hängt; jede Probe, wenn
+außerhalb der Anwendungen eine Datei der Klasse `voll` oder ohne Eintrag geändert ist; eine Probe, deren Voraussetzung (`nach`) misst; eine Probe, deren Werkzeug oder der
 Prüfstand selbst berührt ist. Sobald irgendetwas unter `server/` berührt ist, misst jede Probe der Nebenstufe neu.
 
-**Der Preis:** Die Zuordnung in `pruefablauf.json` ist von Hand gepflegt; ein Muster, das eine Datei nicht nennt, erbt
-fälschlich grün.
+**Der Preis:** Für `server/`, `android/` und `watch/` gelten von Hand gepflegte Muster; ein Muster, das eine Datei dort
+nicht nennt, erbt fälschlich grün.
 
 ---
 

@@ -6,6 +6,7 @@
 #                                          [--gegen staging]
 #                                          [--datei PFAD]   (mehrfach)
 #                                          [--voll]         (voller Lauf)
+#                                          [--alles]        (voll, und jede Probe)
 #                                          [--ohne-hochfahren] [--trocken]
 #
 # Er ermittelt die Stufe und SAGT sie, fährt die örtliche Anlage hoch, läuft
@@ -33,6 +34,7 @@ while [ $# -gt 0 ]; do
         --gegen) GEGEN=${2:-}; shift 2 ;;
         --datei) DATEIEN+=(--datei "${2:-}"); shift 2 ;;
         --voll) VOLL=--voll; shift ;;
+        --alles) VOLL=--alles; shift ;;
         --ohne-hochfahren) HOCHFAHREN=0; shift ;;
         --trocken) TROCKEN=1; HOCHFAHREN=0; shift ;;
         *) echo "Unbekannt: $1" >&2; exit 2 ;;
@@ -326,7 +328,7 @@ melde "Bericht"
 # Die Flächen leitet bericht.py aus Berührung UND Bau ab — „gebaut" nur nach
 # einem grünen Bau.
 args=(schreiben --stufe "$STUFE" --basis "$BASIS"
-      --konfiguration "$([ "$STUFE" = haupt ] && echo alles || echo web)")
+      --konfiguration "$({ [ "$STUFE" = haupt ] || [ "$UMFANG" = voll:alles ]; } && echo alles || echo web)")
 for k in "${!ZAHL[@]}"; do args+=(--zahl "$k=${ZAHL[$k]}"); done
 args+=(--zahl "umfang=$UMFANG")
 # Breiten und Seiten des Bilderlaufs, wenn er lief — das Tor rechnet nach (Lage 6).

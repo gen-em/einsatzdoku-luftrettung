@@ -4,9 +4,9 @@
 
 ```
 bash tools/pruefstand/pruefen.sh [--stufe klein|neben|haupt] [--basis origin/main]
-                                 [--datei PFAD] [--gegen staging] [--voll] [--ohne-hochfahren] [--trocken]
+                                 [--datei PFAD] [--gegen staging] [--voll|--alles] [--ohne-hochfahren] [--trocken]
 python3 tools/pruefstand/auswahl.py --abdeckung | --selbstprobe | --stufe-ermitteln
-                                    | --umfang-ermitteln --stufe S [--voll]
+                                    | --umfang-ermitteln --stufe S [--voll|--alles]
                                     | --motoren | --bilderlauf | --ererbt   (je --stufe S --umfang U)
 python3 tools/pruefstand/bericht.py lesen [--commit C] [--basis B] [--riegel n=w …]
                                     [--alle-riegel] | --selbstprobe | erzeugen-doku
@@ -15,11 +15,11 @@ python3 tools/pruefstand/bericht.py lesen [--commit C] [--basis B] [--riegel n=w
 ## Was es misst
 
 `pruefen.sh` ermittelt Stufe (Versionssprung, neue Migration = haupt) und Umfang (voll in
-haupt, an der Zehnergrenze, mit `--voll`; sonst schmal, E-PU-01), fährt die Anlage hoch, läuft
+haupt, an der Zehnergrenze, mit `--voll`; mit `--alles` dazu jede Probe; sonst schmal), fährt die Anlage hoch, läuft
 Riegel und Proben der Berührung (`demo: true` schiebt die Demo-Marke je Engine-Lauf, Nr. 322;
 `motoren: true` je Engine, `motoren.md`) und **erzeugt** den Prüfbericht. Vier Ergebnisse: grün,
 rot, nicht gemessen, `hinweis` (hält nicht auf, E-PU-05); in `neben` erbt er Grünes vom Vorgänger (E-PU-13).
-`auswahl.py`: welche Probe zu welcher Datei (`pruefablauf.json`); `bericht.py lesen`: die
+`auswahl.py`: welche Probe zu welcher Datei (`pruefablauf.json`: `muster`, außerhalb der Anwendungen `zuordnung`); `bericht.py lesen`: die
 Gegenlesung in Stufe 1 (Lagen: `docs/Pruefablauf.md` 5.1).
 
 ## Was es braucht
@@ -29,7 +29,7 @@ Die Ausbaustufe `web` (`tools/sandbox/`); für `android-bau` das Android-SDK, f�
 
 ## Erwartete Zahl
 
-`bericht.py lesen --selbstprobe` → **54 / 0** (seit KA-01: Baum nicht ermittelbar ist rot), `auswahl.py --selbstprobe` → **108 / 0**, `--abdeckung` → **0 ohne
+`bericht.py lesen --selbstprobe` → **55 / 0** (seit KA-01: Baum nicht ermittelbar ist rot), `auswahl.py --selbstprobe` → **129 / 0**, `--abdeckung` → **0 ohne
 Muster**. `pruefen.sh` → 0 rot, 0 nicht gemessen, rc 0 (ohne Bericht rc 1); klein ohne `server/` die **23** Riegel.
 
 ## Was es nicht kann
