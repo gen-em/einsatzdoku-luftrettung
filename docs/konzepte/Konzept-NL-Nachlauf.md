@@ -20,8 +20,8 @@ anlage: konzept-nl/zuordnung.json
 | | |
 |---|---|
 | Stand | **Freigegeben** von der BetreiberIn am 2027-01-01, Bau vor Schritt 14. Begonnen am 2027-01-02 auf `8f39c32` (Schritt 13 und Nr. 592/596 auf `main`) |
-| In Arbeit | NL-04 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
-| Erledigt | NL-01 bis NL-03 |
+| In Arbeit | NL-05 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
+| Erledigt | NL-01 bis NL-03; NL-04 gebaut, Abnahme mit dem Lauf aus NL-05 |
 | Hakt | nichts |
 | Prüfdokument | entsteht mit NL-08 |
 
@@ -339,3 +339,13 @@ Die Anlage steht in `pruefablauf.json` unter `zuordnung`, je Datei eine Zeile. `
 | Abbruch mit `kill -9` | Anlage steht auf MySQL; `hochfahren.sh` legt `config.php` zurück |
 
 Drei Teile misst die Komplettprobe an diesem Bestand nicht, wie bisher: die Teilung in Häppchen, den Wiederanlauf mitten im Dump (beides braucht einen großen Bestand) und den Versand.
+
+### NL-04 (2027-01-02)
+
+`reihenfolge.zuletzt` in `pruefablauf.json` nennt, was ans Ende kommt: Kreisläufe, die beiden MySQL-Proben, Messstand, dann `bilderlauf`, `bedienprobe`, `barrierefreiheit`, `bilderlauf-dunkel`. Alles andere läuft davor. `nach` geht vor: `kreislauf-edbak` läuft deshalb mit `--alles` schon vor `spaltenregister-wegprobe`. Der Prüfstand ruft den Messstand mit `--danach-loeschen`; das Konto geht auch nach einem Fehler.
+
+| Geprüft | Ergebnis |
+|---|---|
+| Selbstprobe `auswahl.py` | 133 / 0 |
+| Messstand mit 318 Einsätzen und `--danach-loeschen` | Konto fort, Spurstücke wie vorher (269) |
+| Bildproben auf der benutzten Anlage | offen, mit dem Lauf aus NL-05 |

@@ -7,7 +7,7 @@ gegen die Zielzahlen aus E-S2-24 gehalten.
 ## Aufruf
 
 ```bash
-cd tools/messstand && python3 messen.py --frisch   # --schritte · --einsaetze
+cd tools/messstand && python3 messen.py --frisch   # --schritte · --einsaetze · --danach-loeschen
 ```
 
 Sieben Schritte: `konto` `bestand` `einspielen` `browser` `server`
@@ -25,7 +25,7 @@ erfunden**, damit die Verteilung der Daten stimmt.
 
 ## Was es braucht
 
-Eine laufende Installation mit dem Prüfkonto (`admin@example.invalid`). Das Konto `messstand@example.invalid` legt der Schritt `konto` selbst an; **der Prüfstand ruft deshalb `messen.py --frisch` auf, nicht `browserprobe.mjs` allein** (seit P5c/AP4, F-P5c-104).
+Eine laufende Installation mit dem Prüfkonto (`admin@example.invalid`). Das Konto `messstand@example.invalid` legt der Schritt `konto` selbst an; **der Prüfstand ruft deshalb `messen.py --frisch --danach-loeschen` auf, nicht `browserprobe.mjs` allein** (seit P5c/AP4, F-P5c-104). Der zweite Schalter löscht das Konto am Ende, damit es nicht auf den Seiten der Bildproben danach steht.
 Ohne das Konto scheitert der Browserschritt nach der Anmeldung und wartet 180 s auf ein Element, das nie kommt — so geschehen im ersten Lauf der Hauptstufe: 1086 s, sieben Zeitgrenzen. Bis dahin stand hier, das Konto sei eine Zuarbeit der Betreiberin (F-PK-22); für die örtliche Anlage stimmte das nicht.
 
 ## Erwartete Zahl

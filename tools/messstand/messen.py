@@ -20,6 +20,7 @@ DIE SCHRITTE
     python3 messen.py                       # alle Schritte
     python3 messen.py --schritte server     # einzeln
     python3 messen.py --frisch              # Konto vorher leeren
+    python3 messen.py --frisch --danach-loeschen    # der Prüfstand
 
 KEINE EIGENEN WEGE. Konto anlegen und löschen erledigen die geprüften
 Bausteine des Referenzdatensatzes (`einspielen/passwort_setzen.mjs`,
@@ -90,6 +91,15 @@ def schritt_konto(a) -> None:
     else:
         kreislauf.konto_anlegen(a.basis, admin, KONTO, KONTO_PW)
     grenze_heben()
+
+
+def konto_entfernen(a) -> None:
+    import kreislauf
+    melde("[aufräumen]")
+    t0 = time.monotonic()
+    weg = kreislauf.konto_loeschen(a.basis, (a.admin_email, a.admin_passwort, a.admin_totp),
+                                   KONTO, praefix=PRAEFIX)
+    melde(f"  Messstandkonto {'entfernt' if weg else 'nicht vorhanden'}. ({time.monotonic() - t0:.1f} s)")
 
 
 def grenze_heben() -> None:
@@ -411,6 +421,10 @@ def main() -> int:
     p.add_argument("--frisch", action="store_true",
                    help="Messstandkonto vorher löschen (nur mit Präfix "
                         f"'{PRAEFIX}')")
+    # DER PRÜFSTAND RÄUMT AUF: Nach dem Messstand laufen Bildproben, und mit
+    # dem Konto stünden 5 000 Einsätze auf den Seiten der Verwaltung.
+    p.add_argument("--danach-loeschen", action="store_true",
+                   help="Messstandkonto am Ende löschen, auch nach einem Fehler")
     p.add_argument("--admin-email", default="admin@example.invalid")
     p.add_argument("--admin-passwort", default="pruefstandzugang2026")
     # Das Geheimnis des Zweitfaktors -- derselbe Schalter
@@ -432,11 +446,15 @@ def main() -> int:
                   "einspielen": schritt_einspielen, "browser": schritt_browser,
                   "server": schritt_server, "statistik": schritt_statistik,
                   "protokoll": schritt_protokoll}
-    for name in schritte:
-        melde(f"[{name}]")
-        t0 = time.monotonic()
-        funktionen[name](a)
-        melde(f"  ({time.monotonic() - t0:.1f} s)")
+    try:
+        for name in schritte:
+            melde(f"[{name}]")
+            t0 = time.monotonic()
+            funktionen[name](a)
+            melde(f"  ({time.monotonic() - t0:.1f} s)")
+    finally:
+        if a.danach_loeschen:
+            konto_entfernen(a)
     return 0
 
 

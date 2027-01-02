@@ -205,8 +205,8 @@ MUSTER_FELDER = ['id', 'ab', 'pfade', 'proben', 'anlass']   # auswahl.py und erz
 # Voraussetzung fehlte ohne Meldung.
 SCHLUESSEL = {
     # `stufenregeln` lesen auswahl.py und bericht.py (Stufenregel `migration`).
-    'oben': {'beschreibung', 'fassung', 'muster', 'proben', 'riegel', 'stufen', 'stufenregeln', 'umfang',
-             'zuordnung'},                         # `zuordnung` liest auswahl.py
+    'oben': {'beschreibung', 'fassung', 'muster', 'proben', 'reihenfolge', 'riegel', 'stufen', 'stufenregeln', 'umfang',
+             'zuordnung'},                         # `reihenfolge` und `zuordnung` liest auswahl.py
     'riegel': {'beschreibung', 'proben'},
     'umfang': {'beschreibung', 'stil', 'engine_wahl', 'neutral', 'platzhalter'},
     'probe': {'aufruf', 'bemerkung', 'braucht', 'demo', 'hinweis', 'motoren', 'nach'},    # `demo`, `hinweis` und `motoren` lesen auswahl.py und pruefen.sh

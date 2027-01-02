@@ -163,6 +163,14 @@ def mit_voraussetzungen(proben, a):
     return aus
 
 
+def gereiht(proben, a):
+    """Kurze Proben zuerst: `reihenfolge.zuletzt` ans Ende, der Rest davor in
+    der Reihenfolge der Auswahl. `nach` geht vor."""
+    zuletzt = a.get('reihenfolge', {}).get('zuletzt', [])
+    return mit_voraussetzungen([p for p in proben if p not in zuletzt]
+                               + [p for p in zuletzt if p in proben], a)
+
+
 # DIE FASSUNG STEHT EINMAL GELESEN — hier; `bericht.py` holt sie von hier.
 # Lasen beide Dateien selbst, beide mit dem Muster
 # `WEB_VERSION', '…'` (der Schreibweise von `define()`), trafen sie
@@ -937,6 +945,15 @@ def selbstprobe(a):
         ('alles: drei Engines, zehn Breiten, alle Seiten',
          m('klein', ALLES, []) == MOTOREN_DREI and b('klein', ALLES, []) == 'zehn'
          and w('bilderlauf', 'klein', ALLES, []) == ALLE),
+        ('reihenfolge: jeder Name unter `zuletzt` ist eine Probe',
+         set(a['reihenfolge']['zuletzt']) <= set(a['proben'])),
+        ('reihenfolge: es fällt nichts weg und kommt nichts dazu', sorted(gereiht(alles, a)) == sorted(alles)),
+        ('reihenfolge: Serverproben vor dem Messstand, der vor den Bildproben',
+         (lambda r: max(r.index('spurprobe'), r.index('schluesselwechselprobe')) < r.index('messstand')
+          < min(r.index(x) for x in ('bilderlauf', 'bedienprobe', 'barrierefreiheit', 'bilderlauf-dunkel')))
+         (gereiht(alles, a))),
+        ('reihenfolge: `nach` geht vor',
+         gereiht(['y', 'x'], {'proben': {'x': {}, 'y': {'nach': ['x']}}, 'reihenfolge': {'zuletzt': ['x']}}) == ['x', 'y']),
         ('uhr-krypto läuft bei einer Änderung unter watch/',
          'uhr-krypto' in treffer(['watch/source/App.mc'], 'klein', a)[1]),
     ]
@@ -1066,7 +1083,7 @@ def main():
     if args.nur_proben:
         # `erzeugen` vor den Riegeln: `bestand` misst den frischen Stand.
         vorab = [x for x in VORAB if x in proben]
-        for n in vorab + riegel + [x for x in proben if x not in riegel and x not in vorab]:
+        for n in vorab + riegel + [x for x in gereiht(proben, a) if x not in riegel and x not in vorab]:
             melde(n)
         return 0
 

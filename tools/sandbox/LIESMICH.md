@@ -15,15 +15,13 @@ python3 tools/sandbox/staging_konten.py [--wirklich]   # Testkonten auf Staging 
 `aufbauen.sh` beschafft, was der Container nicht mitbringt (Python-Pakete
 seit R17-19 aus `anforderungen.txt`, mit Hashes), und misst nach: elf Stücke, die drei Engines **einzeln**, elf Umgebungswerte mit ihrer
 Länge. `hochfahren.sh` richtet die örtliche Anlage ein oder startet sie — einen Server auf fremder Wurzel um, und ein Arbeitsbaum ohne `config.php` übernimmt die des laufenden Baums (Nr. 490).
-`plattform.sh` stellt PHP 8.3.33 und drei Datenbankfassungen bereit und fährt je eine Schemaprobe.
-`backup84.sh` stellt die Anlage für die Dauer einer Probe auf MySQL 8.4.0, mit ihrem Bestand, und danach zurück, auch nach einem Abbruch.
+`plattform.sh` stellt PHP 8.3.33 und drei Datenbankfassungen bereit und fährt je eine Schemaprobe. `backup84.sh` stellt die Anlage für die Dauer einer Probe auf MySQL 8.4.0, mit ihrem Bestand, und danach zurück, auch nach einem Abbruch.
 `staging_konten.py` löscht auf Staging jedes Konto außer dem eigenen, `demo@…` und denen aus `NADOKU_STAGING_BEHALTEN`; ohne `--wirklich` zeigt es nur an, ohne die Variable löscht es nichts. Jede Sitzung, die auf Staging prüft, fährt es am Ende (`docs/Pruefablauf.md` 2.4).
 
 ## Was es braucht
 
 Netz (Ubuntu, Docker Hub, Debian über HTTPS, PyPI), `dockerd` für `plattform.sh` —
-**er läuft nicht von selbst**: `dockerd >/tmp/dockerd.log 2>&1 &`. Die elf Umgebungswerte
-stehen in der Arbeitsumgebung, nicht im Repositorium; Namen und Grenzen in `docs/Sandbox-Setup.md`.
+**er läuft nicht von selbst**: `dockerd >/tmp/dockerd.log 2>&1 &`. Die elf Umgebungswerte stehen in der Arbeitsumgebung, nicht im Repositorium; Namen und Grenzen in `docs/Sandbox-Setup.md`.
 
 ## Erwartete Zahl
 

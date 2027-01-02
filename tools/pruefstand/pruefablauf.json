@@ -269,7 +269,7 @@
       "motoren": true
     },
     "messstand": {
-      "aufruf": "python3 tools/messstand/messen.py --frisch",
+      "aufruf": "python3 tools/messstand/messen.py --frisch --danach-loeschen",
       "braucht": "installation",
       "bemerkung": "Seit P5c/AP4 die ganze Kette (F-P5c-104): Konto, Bestand von 5050 Einsaetzen, Einspielen, Browser, Server — rund zehn Minuten. Bis dahin stand hier nur browserprobe.mjs, und die meldet sich mit einem Konto an, das auf einer frischen Anlage niemand angelegt hatte: Im ersten Lauf der Hauptstufe seit PK-05 scheiterte die Anmeldung, und die Probe wartete 1086 s auf Elemente, die nie kamen. Das Konto legt messen.py selbst an (Schritt konto, ueber das Pruefkonto der Anlage); die Zuarbeit aus F-PK-22 ist damit nicht noetig."
     },
@@ -456,6 +456,10 @@
       "__KONTO__": "server/admin_user.php",
       "__KONTO_NUTZERIN__": "server/admin_user.php"
     }
+  },
+  "reihenfolge": {
+    "beschreibung": "Was zuletzt laeuft, in dieser Reihenfolge; alles andere davor. Ein Fehler in einer Serverprobe steht so nach Minuten fest und nicht nach den langen Bildproben. `nach` gilt weiter und geht vor.",
+    "zuletzt": ["kreislauf-csv", "kreislauf-edbak", "komplettprobe-mysql84", "kreislauf-edbak-mysql84", "messstand", "bilderlauf", "bedienprobe", "barrierefreiheit", "bilderlauf-dunkel"]
   },
   "riegel": {
     "beschreibung": "Die billigen Riegel. Sie laufen in JEDER Stufe und werden im Tor gegengelesen (docs/Pruefablauf.md 5.1). Kein Muster, keine Bedingung -- sie kosten zusammen rund 25 s.",
