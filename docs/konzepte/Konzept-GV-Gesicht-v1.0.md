@@ -1,7 +1,7 @@
 ---
 kuerzel: GV
 titel: Gesicht v1.0 (Namen, Oberfläche, Manifest, Vertrag, Dokumentation)
-stand: in Umsetzung
+stand: gebaut, Abnahme offen
 freigegeben_am: 2027-01-01
 datum: 2026-12-31
 gelesen_gegen:
@@ -21,11 +21,11 @@ offene_fragen: []
 
 | | |
 |---|---|
-| Stand | **In Umsetzung** seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
-| In Arbeit | GV-15 |
-| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung), GV-13 (Web 28.4.2), GV-14 (Web 28.4.3) |
+| Stand | **Alle Pakete gebaut**, Pull Request am Ende von GV-15. Umsetzung seit 2027-01-01, Zweig `claude/project-thread-e1ml0n`, Backlog-Spanne 600 bis 619. Freigegeben von der BetreiberIn am 2027-01-01, beide Mockups in Variante B |
+| In Arbeit | nichts; es folgen Merge, Prüfliste auf Staging und der Produktiv-Tag (GV-M2) |
+| Erledigt | GV-01 (Web 27.1.0), GV-02 (Web 28.0.0), GV-03 (Vertrag 1.0, ohne Fassung), GV-04 (Web 28.0.1), GV-05 (Web 28.1.0), GV-06 (Web 28.2.0), GV-07 (Web 28.3.0), GV-08 (Werkzeuge, ohne Fassung), GV-09 (Web 28.3.1, Android 0.27.2, Uhr 6.0.3), GV-10 (Web 28.4.0), GV-11 (Web 28.4.1), GV-12 (Dokument, ohne Fassung), GV-13 (Web 28.4.2), GV-14 (Web 28.4.3), GV-15 (ohne Fassung) |
 | Hakt | nichts |
-| Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, wächst mit jedem Paket, abgeschlossen mit GV-15 |
+| Prüfdokument | `Pruefdokument-GV-Gesicht-v1.0.md`, abgeschlossen, 11 Punkte |
 
 Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 
@@ -106,6 +106,8 @@ Dieses Konzept legt keine Versionsnummern fest. Je Paket steht nur die Stufe.
 | F-GV-31 | Die Kette kennt das App-Zertifikat an zwei Stellen: als Variable `APK_ZERTIFIKAT_SHA256` und mit Anfang und Ende fest in `tools/kette/appbau.sh`. Wer selbst hostet, muss beide ändern. Ebenso setzt der Bau der Kette keine eigene Serveradresse. Beides steht so in `docs/Installation.md` 7; geändert wird es nicht, weil die Doppelung ein vertauschtes Zertifikat fangen soll (GV-12) |
 | F-GV-32 | Die alten Texte sagten an mehreren Stellen etwas Falsches: „Was ist NAdoku?" und README behaupteten, ein Gerät bekomme den Schlüssel ohne zweiten Kanal, obwohl seit Web 25 sechs Ziffern verglichen werden; das Design-Dokument nannte Farben und eine Option, die es nicht mehr gibt. Abschalten lässt sich nur die Adresssuche, nicht die Karte. Berichtigt nach dem Code (GV-14) |
 | F-GV-33 | `android/LIESMICH.md` hat 1 571 Zeilen und erzählt wie die alten Dokumente. Es steht in keiner Zeile der Tabelle „Umfang je Dokument" und bleibt deshalb; Übergabe an die Inventur in Schritt 14 (GV-14) |
+| F-GV-34 | Der CSV-Kreislauf meldete fünf Abweichungen: GV-14 hat die Feldbeschreibungen in `export.js` bereinigt, das eingecheckte Vergleichsarchiv trug noch die alten. Die Daten selbst stimmten. Archiv neu gezogen; in GV-14 war die Probe nicht nachgefahren (GV-15) |
+| F-GV-35 | Der Messstand nahm als Messjahr das Jahr der Uhr. Er las es aus `?d=…`, das längst eine Kennung trägt, und fiel still auf die Uhr zurück; am 1. Januar war das Jahr leer und die Probe rot. Das Jahr kommt jetzt aus den Jahreslinks der Seitenleiste, ohne Ersatz durch die Uhr (GV-15) |
 
 ## 3. Entscheidungen
 
@@ -563,11 +565,34 @@ Nicht geprüft: ob jeder Satz des neuen Textes den Code richtig beschreibt. Bele
 | Texte und Riegel | `pruefen.sh alle`, `decken`, `kettenaufrufe`, `zaehlen` | 0 Befunde; 56 Dokumente, 2 229 Pfadverweise, 304 Abschnittsverweise aus dem Code; 112 Ausnahmen, alle gegriffen |
 | Erzeugte Tabellen | `design.py schreiben`, `bericht.py erzeugen` | 0 geändert |
 
+### GV-15 (2027-01-01)
+
+Die Teile der Plattformmatrix, die der Prüfstand nicht baut (Nr. 300), von Hand: dieselbe Anlage mit demselben Bestand unter PHP 8.4.29 (`php:8.4-cli`) und MySQL 8.4.0, also so, wie Staging läuft. Der Prüfstand selbst fährt PHP 8.3 und MariaDB 10.11.
+
+| Prüfung | Mittel | Ergebnis |
+|---|---|---|
+| Kreislauf `edbak` | `kreislauf.py --art edbak --frisch` | 345 356 Einzelvergleiche, 0 unerklärte Abweichungen, 0 Konsolenfehler |
+| Seiten und Rollen | Rollenprobe | 645 Erwartungen, 0 nicht erfüllt |
+| Backups und Spuren | Komplett-, Wiederherstellungs-, Spur-, Protokollprobe (Kommandozeile PHP 8.3, Datenbank MySQL 8.4) | 76, 151, 20 und 36 Erwartungen, 0 nicht erfüllt |
+| Meldungen von PHP 8.4 | Protokoll des Servers | 0 Warnungen, 0 veraltete Aufrufe |
+| Voller Prüfstand, erster Durchgang | `pruefen.sh`, Hauptstufe, drei Engines | 77 grün, 2 rot (F-GV-34, F-GV-35), 1 Hinweis (Zeilenzahl dreier Kurzanleitungen, gekürzt) |
+| CSV-Kreislauf nach F-GV-34 | `kreislauf.py --art csv --frisch` | 11 424 Einzelvergleiche, 0 unerklärte Abweichungen |
+| Messstand nach F-GV-35 | `messen.py --schritte browser --nur Zeitraum,GPX` | ohne Fehler; Export eines Jahres mit Spuren 117 s, ein Monat mit 599 Einsätzen 1,62 s |
+| Voller Prüfstand | `pruefen.sh`, Hauptstufe, drei Engines | steht im Prüfbericht des letzten Commits |
+
 ## 9a. Nicht geprüft
 
 - Installation als Web-App an echten Geräten.
 - Ob sich die Zeilengrenzen halten lassen. Sie sind Setzungen; reißt eine, wird das hier begründet, nicht Inhalt weggelassen.
 - Die Mockups sind veränderte Seiten der örtlichen Anlage, kein umgesetzter Code. Gemessen wurde in Chromium.
+
+## 9b. Übergabe an Schritt 14
+
+1. **Die zwei Bedingungen aus Abschnitt 5:** Der Umzug beginnt erst, wenn Produktiv die Fassung aus diesem Konzept fährt und die Einspielprobe bestanden ist. Die Altersprüfung der Backups hängt an der Kennung, nicht an der Hauptnummer.
+2. **Dateien, die Konzept MB noch anfasst:** die sechs Symbole und zwei Manifeste unter `server/assets/images/` samt ihrem Erzeuger `tools/erzeugen/logos.mjs`, `docs/Design.md` Kapitel 2 und 8, `docs/Lizenzen.md` 1a und 8, und alle Bilder unter `docs/bilder/`, die im neutralen Aussehen neu entstehen (drei Erzeuger, `docs/Pruefablauf.md` 6.13).
+3. **Dateien, über die die Inventur entscheidet:** die Werkzeug-Punkte und Reste aus der Liste in GV-14.
+4. **Name des Altrepos:** Er steht noch im gedruckten Schlüsselblatt (`betrieb_schluesselblatt.php`), im Lizenzlink der Fußzeile (`ui.php`), in `docs/Lizenzen.md`, in `docs/store/garmin/LIESMICH.md` und in einer Ausnahme der Textprobe. Das Schlüsselblatt ist auf Papier; wer es vor dem Umzug druckt, hält danach eine Adresse in der Hand, die privat ist.
+5. **Neu beginnen dort:** `docs/CHANGELOG.md` in Stichpunkten (E-GV-08) und das Backlog nach der Liste in GV-14.
 
 ## 10. Gegenprüfung des Entwurfs
 
@@ -608,3 +633,4 @@ Fable und ein Opus-Agent, unabhängig voneinander, am 2026-12-31, nur gelesen. J
 | 2027-01-01 | GV-12 | **Erledigt, nur Dokument.** `docs/Installation.md` mit 281 Zeilen; README, Betreiberhandbuch und `CLAUDE.md` verweisen darauf. Die Probe lief unter Apache und nginx statt unter dem Server der Arbeitsumgebung, weil nur sie die Sperren zeigen. **Entscheidungen:** Für die Garmin-Uhr genügt die Adresse in Garmin Connect, ein eigener Bau ist die Ausnahme. **Probleme:** (1) Die Regeln für nginx standen nirgends; sie sind aus der `.htaccess` übersetzt und gemessen. (2) Die Kette weist fremde App-Zertifikate ab (F-GV-31) |
 | 2027-01-01 | GV-13 | **Erledigt, Web 28.4.2.** `docs/Technik.md` neu in 17 Kapiteln, 2 294 statt 15 771 Zeilen; Zuordnung in `konzept-gv/GV-13-zuordnung.md`. **Entscheidungen:** (1) In einem Zug statt in drei Teilen: Die neue Gliederung stellt alles um, eine Zwischenfassung hätte alle Verweise zweimal bewegt. (2) Die Plattformtabelle der eigenen Anlagen entfällt, weil der Inhalt neutral werden soll und Betrieb → Status die Werte zeigt; die Zuarbeit „Plattformvergleich Staging" ist damit gegenstandslos. (3) Die Beschreibung der Jobs ist gekürzt; Namen und Zahlen, die das Prüfmittel liest, stehen wörtlich. **Probleme:** Ein Verweis auf die alte Nummer trifft oft zufällig eine neue und fiele dem Riegel nicht auf; deshalb wurden alle umgeschrieben, nicht nur die gemeldeten |
 | 2027-01-01 | GV-14 | **Erledigt, Web 28.4.3** (nur Feldbeschreibungen in `export.js`, sonst Dokumente). Zeilen vorher und nachher: Design 3 874 → 1 486, Backup-Format 2 260 → 715, Export-Format 972 → 435, Prüfablauf 1 367 → 592, Sandbox-Setup 656 → 261, `CLAUDE.md` 760 → 320; README und „Was ist NAdoku?" neu. **Entscheidungen:** (1) Prüfablauf und Sandbox-Setup sind stärker gekürzt als vorgesehen: Die Geschichte steckte in jedem Satz, und ohne sie blieb weniger als die Hälfte. Regeln und Abschnittsnummern sind unverändert, entfallen sind die Kapitel zu Stand und Herkunft. (2) `CLAUDE.md` behält alle Regeln und Zusagen; Einzelheiten der Kette stehen nur noch in `Technik.md` 16. (3) Das Changelog wird ab sofort in Stichpunkten geschrieben, die Datei beginnt erst in Schritt 14 neu. (4) `Lizenzen.md` und `Bedrohungsmodell.md` sind unberührt, ihre Verweise stimmen. **Probleme:** F-GV-32, F-GV-33; die Ausnahmelisten der Prüfmittel trugen acht Einträge für Sätze, die es nicht mehr gibt |
+| 2027-01-01 | GV-15 | **Erledigt, ohne Fassung.** Plattformprobe von Hand, Prüfdokument abgeschlossen, Übergabe in 9b, Rahmenplan Fassung 258. **Probleme:** Ein Abzug von MariaDB lässt sich nicht unmittelbar in MySQL 8.4 einspielen (Vorgabewert `utc_timestamp()` ohne Klammern). Das betrifft nur den Abzug mit `mysqldump`; `schema.sql` und das Komplett-Backup sind auf beiden geprüft. Für die Probe kam das Schema deshalb aus `schema.sql`, der Bestand aus dem Abzug |

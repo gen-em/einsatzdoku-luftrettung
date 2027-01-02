@@ -6,6 +6,52 @@
 # jede Zeile ist eine Aussage: „das soll sich aendern". Nach dem Merge
 # bleibt sie stehen: Der naechste Lauf findet ihre Zeilen wortgleich im
 # Vergleichsstand und zaehlt sie nicht, solange sie nicht gemessen werden
-# (Nr. 330). Die naechste Gestaltungsaenderung schreibt sie neu.
+# Die naechste Gestaltungsaenderung schreibt sie neu.
 
-katalog.html  div.karte <div.rahmenkarte>  :  background, background-color, box-shadow
+katalog.html  body <html>  :  height
+katalog.html  div <body>  :  height
+katalog.html  div <div>  :  height
+katalog.html  div.doku-umzug <div>  :  scroll-margin-top
+katalog.html  div.karte-aktion-anlegen <div>  :  border, border-bottom, border-bottom-color, border-color, border-left, border-right, border-top, border-top-color, color, outline
+katalog.html  div.knopf-leise-hervor <div>  :  border, border-bottom, border-bottom-color, border-color, border-left, border-right, border-top, border-top-color, color, outline
+katalog.html  div.merkmale <div>  :  column-gap, display, flex-wrap, gap
+katalog.html  div.seit-spalte <div.tabelle-konten>  :  display, height, width
+katalog.html  div.symbol <div.knopf-leise-hervor>  :  border, border-bottom, border-bottom-color, border-color, border-left, border-right, border-top, border-top-color, color, outline, stroke
+katalog.html  div.tabelle-konten <div>  :  height
+katalog.html  div.vorschlaege <div>  :  bottom, top
+katalog.html  div.zeile-haupt <a.zeile>  :  overflow-wrap
+katalog.html  div.zeile-haupt <div>  :  overflow-wrap
+katalog.html  html <->  :  height
+katalog.html  input.schalter-box <div>  :  bottom, top
+katalog.html  input.segment-box <div>  :  bottom, top
+katalog.html  input.wahl-box <div>  :  bottom, top
+katalog.html  input.wahlkarte-box <div>  :  bottom, top
+seiten.html[admin_users.php]  a.konto-name <td>  :  width
+seiten.html[admin_users.php]  span.konto-mail <td>  :  width
+seiten.html[admin_users.php]  td <tr.clickable>  :  width
+seiten.html[admin_users.php]  td.mitte-spalte <tr.clickable>  :  width
+seiten.html[admin_users.php]  td.mitte-spalte.seit-spalte <tr.clickable>  :  display, height, width
+seiten.html[admin_users.php]  th.sortableX <tr>  :  width
+seiten.html[doku_lib.php]  span#<p class=.doku-umzug <div>  :  display, height, scroll-margin-top, width
+seiten.html[einstellungen.php]  span.zeile-haupt <span.zeile-text>  :  overflow-wrap
+seiten.html[ui.php]  a <dd>  :  overflow-wrap
+seiten.html[ui.php]  a <details.zeile-mehr>  :  overflow-wrap
+seiten.html[ui.php]  a <div.>  :  overflow-wrap
+seiten.html[ui.php]  a <div.zeile-aktionen>  :  overflow-wrap
+seiten.html[ui.php]  a <div.zeile-plaketten>  :  overflow-wrap
+seiten.html[ui.php]  a <span.zeile-haupt>  :  overflow-wrap
+seiten.html[ui.php]  a.><span>.<div.class= <nav.reiter>  :  overflow-wrap
+seiten.html[ui.php]  dd <div.zeile-aktionen>  :  overflow-wrap
+seiten.html[ui.php]  details.zeile-mehr <div.zeile-aktionen>  :  overflow-wrap
+seiten.html[ui.php]  div. <dd>  :  overflow-wrap
+seiten.html[ui.php]  div.zeile-aktionen <a>  :  overflow-wrap
+seiten.html[ui.php]  div.zeile-aktionen <div.zeile-aktionen>  :  overflow-wrap
+seiten.html[ui.php]  div.zeile-aktionen <div.zeile-plaketten>  :  overflow-wrap
+seiten.html[ui.php]  div.zeile-plaketten <details.zeile-mehr>  :  overflow-wrap
+seiten.html[ui.php]  div.zeile-plaketten <span.zeile-haupt>  :  overflow-wrap
+seiten.html[ui.php]  dt <a>  :  overflow-wrap
+seiten.html[ui.php]  input#<button class= <a.><span>.<div.class=>  :  overflow-wrap
+seiten.html[ui.php]  nav.reiter <a>  :  overflow-wrap
+seiten.html[ui.php]  span.zeile-haupt <a>  :  overflow-wrap
+seiten.html[ui.php]  span.zeile-haupt <div.zeile-text>  :  overflow-wrap
+seiten.html[ui.php]  span.zeile-klein <span.zeile-haupt>  :  overflow-wrap
