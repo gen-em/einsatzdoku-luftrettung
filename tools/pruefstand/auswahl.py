@@ -60,6 +60,29 @@ def passt(pfad, muster):
     return False
 
 
+# ---- Die Zuordnung Datei -> Probe ausserhalb der drei Anwendungen ----
+#
+# `zuordnung` in pruefablauf.json sagt, was an einer Datei unter tools/,
+# docs/ und im Wurzelordner hängt. Folgenlos ist eine Datei, aus der keine
+# Probe liest: Ein Konzept darf sich ändern, während der Prüfstand läuft,
+# eine Datei unter server/ nicht.
+FOLGENLOS = 'folgenlos'
+# Was der Prüfstand selbst während des Laufs schreibt.
+EIGENE_AUSGABE = ('tools/bedienprobe/ausgabe/**',)
+
+
+def folgenlos(pfad, a):
+    return passt(pfad, a.get('zuordnung', {}).get('folgenlos', []))
+
+
+def stand_befund(dateien, a):
+    """(rot, hinweis) — was sich während des Laufs geändert hat. Rot ist jede
+    Datei, von der eine Probe abhängen kann: Die frühen Proben haben dann
+    einen anderen Stand gemessen, als der Bericht nennt."""
+    fremd = [d for d in dateien if not passt(d, EIGENE_AUSGABE)]
+    return ([d for d in fremd if not folgenlos(d, a)], [d for d in fremd if folgenlos(d, a)])
+
+
 def treffer(dateien, stufe, a):
     """Welche Muster greifen — und welche Proben folgen daraus."""
     grenze = STUFEN.index(stufe)
@@ -799,6 +822,13 @@ def selbstprobe(a):
         ('erbe: ohne nach erbt die andere',
          erbschaft(['jobprobe', 'spurprobe'], 'neben', SCHMAL, vb, vbaum, ['tools/proben/spur/probe.php'], a)[0]
          == {'jobprobe': vbaum[:12]}),
+        ('stand: server/ während des Laufs geändert -> rot',
+         stand_befund(['server/index.php'], a) == (['server/index.php'], [])),
+        ('stand: eine Datei, die niemand kennt -> rot',        stand_befund(['neu.txt'], a) == (['neu.txt'], [])),
+        ('stand: ein Konzept -> Hinweis',
+         stand_befund(['docs/konzepte/x.md'], a) == ([], ['docs/konzepte/x.md'])),
+        ('stand: die Ausgabe der Bedienprobe -> weder noch',
+         stand_befund(['tools/bedienprobe/ausgabe/bericht.md'], a) == ([], [])),
         ('erbe: zerlegen liest den eigenen Bericht',               vb['werte'].get('seiten') == '11'),
     ]
     for name, bed in grenzen:

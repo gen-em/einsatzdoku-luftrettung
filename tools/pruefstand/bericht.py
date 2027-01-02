@@ -32,7 +32,7 @@ ABLAUF = os.path.join(HIER, 'pruefablauf.json')
 sys.path.insert(0, HIER)
 from auswahl import (ALLE, ERBT, KOPF_RE, MOTOREN_DREI, PAAR_RE, SCHMAL, UMFAENGE,  # noqa: E402, F401 — die EINE Lesestelle
                      UNLESBAR, beruehrte, breiten_aus, drei_aus, erbfehler, fassung, mit_voraussetzungen,
-                     motoren_aus, seiten_laden, seitenwahl, stil_aus, stufe_aus_fassungen, stufe_aus_version,
+                     motoren_aus, seiten_laden, seitenwahl, stand_befund, stil_aus, stufe_aus_fassungen, stufe_aus_version,
                      vorgaenger, zehner, zerlegen)
 
 STUFEN = ['klein', 'neben', 'haupt']
@@ -141,6 +141,29 @@ def schreiben(args):
     return 0
 
 
+def stand(args):
+    """Der Bericht gilt dem gemessenen Stand. Ohne `--anfang` der Baum des
+    Arbeitsbestands; mit ihm der Vergleich am Ende des Laufs. Im Bericht steht
+    der Baum vom Ende, weil die Bedienprobe ihre Ausgabe in versionierte
+    Dateien schreibt. Rückgabe 1, wenn sich etwas geändert hat, von dem eine
+    Probe abhängen kann."""
+    ende = baum_hash()
+    if not args.anfang:
+        melde(ende)
+        return 0
+    diff = subprocess.run(['git', '-C', WURZEL, '-c', 'core.quotepath=off', 'diff', '--name-only', '--no-renames',
+                           args.anfang, ende], capture_output=True, text=True)
+    if diff.returncode != 0:
+        melde(f'ROT: der Stand vom Anfang ({args.anfang}) ist nicht lesbar: {diff.stderr.strip()[-200:]}')
+        return 1
+    rot, hinweis = stand_befund(diff.stdout.splitlines(), lade_ablauf())
+    for d in hinweis:
+        melde(f'HINWEIS: {d} hat sich während des Laufs geändert — keine Probe liest sie')
+    for d in rot:
+        melde(f'ROT: {d} hat sich während des Laufs geändert — die Proben davor haben einen anderen Stand gemessen')
+    return 1 if rot else 0
+
+
 # ------------------------------------------------------------------- lesen
 
 def versionsstufe(basis, commit):
@@ -202,6 +225,11 @@ def pruefen(bericht, basis=None, commit='HEAD', riegel=None, dateien=None, baum=
         schlecht.append(
             f"Baum-Hash passt nicht: Bericht {bericht['baum']}, Commit {ist[:len(bericht['baum'])]} "
             f"— gemessen wurde ein anderer Stand als der eingereichte (O9c).")
+
+    # (1, Fortsetzung) Der Stand während des Laufs. Der Wert 1 ist über Lage 5
+    # rot; fehlt er, weiß niemand, ob alle Proben denselben Baum sahen.
+    if 'stand' not in bericht['werte']:
+        schlecht.append('Der Bericht sagt nicht, ob der Stand während des Laufs gleich blieb — „stand=" fehlt.')
 
     # (2) Stufe. `stufe_verlangt` setzt die Versionsstufe direkt — die
     # Selbstprobe braucht sie ohne Git, und der Vergleich selbst ist derselbe.
@@ -388,7 +416,7 @@ def selbstprobe():
              '  syntax-php=php:486/0  wortliste=0  vollstaendigkeit=0\n'
              '  spurprobe=0  kreislauf-edbak=0  bilderlauf=0\n'
              '  handy=nicht-beruehrt  uhr=nicht-beruehrt\n'
-             '  motoren=chromium+firefox+webkit  umfang=schmal  breiten=fuenf  seiten=alle\n')
+             '  motoren=chromium+firefox+webkit  umfang=schmal  breiten=fuenf  seiten=alle  stand=0\n')
     gebaut = guter.replace('handy=nicht-beruehrt', 'handy=gebaut') + '  android-bau=0\n'
     namen = ['syntax-php', 'wortliste', 'vollstaendigkeit']
     faelle = []
@@ -404,6 +432,12 @@ def selbstprobe():
                    zerlegen(guter), dict(baum='9999999', dateien=[], riegel={}, riegel_namen=namen), 1))
     faelle.append(('rot (1b) — Baum des Commits nicht ermittelbar',
                    zerlegen(guter), dict(baum='', dateien=[], riegel={}, riegel_namen=namen), 1))
+    faelle.append(('rot (1c) — der Stand änderte sich während des Laufs',
+                   zerlegen(guter.replace('stand=0', 'stand=1')),
+                   dict(baum='abc1234', dateien=[], riegel={}, riegel_namen=namen), 1))
+    faelle.append(('rot (1d) — der Bericht sagt nichts über den Stand',
+                   zerlegen(guter.replace('  stand=0', '')),
+                   dict(baum='abc1234', dateien=[], riegel={}, riegel_namen=namen), 1))
     faelle.append(('rot (2) — Stufe kleiner als verlangt',
                    zerlegen(guter.replace('neben', 'klein')),
                    dict(baum='abc1234', dateien=[], riegel={}, stufe_verlangt='haupt',
@@ -682,6 +716,10 @@ def main():
     s.add_argument('--flaeche', action='append', default=[], metavar='name=wert')
     s.add_argument('--basis', help='Flächen aus Berührung und Bau ableiten')
     s.set_defaults(fn=schreiben)
+
+    b = u.add_parser('stand', help='der Baum des Arbeitsbestands; mit --anfang: was sich seither geändert hat')
+    b.add_argument('--anfang')
+    b.set_defaults(fn=stand)
 
     l = u.add_parser('lesen')
     l.add_argument('--commit', default='HEAD')

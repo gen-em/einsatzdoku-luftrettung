@@ -253,6 +253,8 @@ Prüfstand: neben · Baum a1b2c3d… · Konfiguration web
 
 1. **Baum:** Der Baum-Hash ist nicht der Baum des PR-Kopfs. Sonst gälte eine Zahl, die vor der letzten Änderung gemessen
    wurde.
+   Dazu rot: Während des Laufs hat sich eine Datei geändert, von der eine Probe abhängen kann (`stand=1`), oder der
+   Bericht sagt darüber nichts. Erlaubt sind die Ausgabe der Bedienprobe und, als Hinweis, folgenlose Dateien (4).
 2. **Stufe:** Sie ist kleiner, als die Versionsstufe im Unterschied verlangt, oder die Versionsstufe ist nicht lesbar.
 3. **Fläche:** Eine berührte Fläche steht nicht auf „gebaut": `handy` gegen `android/`, `uhr` gegen `watch/` und
    `tools/uhr-pruefstand/`.

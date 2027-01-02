@@ -168,7 +168,14 @@ ergebnis() {
 erm=$(python3 "$HIER/auswahl.py" --motoren --stufe "$STUFE" --umfang "$UMFANG" --basis "$BASIS" "${DATEIEN[@]}") || exit 2
 read -r -a MOTOREN <<< "$(printf '%s' "$erm" | cut -f1)"
 zeile "Engines der Browserproben: ${MOTOREN[*]}  ($(printf '%s' "$erm" | cut -f2))"
+# DER STAND, DEN DIE PROBEN SEHEN. Festgehalten nach `erzeugen` (das ändert
+# die Tabellen selbst) und vor der ersten Probe; am Ende verglichen. Ohne ihn
+# behauptete der Bericht einen Baum, den die frühen Proben nie gesehen haben.
+STAND_ANFANG=
 for name in "${PROBEN[@]}"; do
+    if [ "$name" != erzeugen ] && [ -z "$STAND_ANFANG" ]; then
+        STAND_ANFANG=$(python3 "$HIER/bericht.py" stand) || { melde "Der Baum lässt sich nicht festhalten."; exit 1; }
+    fi
     aufruf=$(python3 -c "
 import json,sys
 a=json.load(open('$HIER/pruefablauf.json'))
@@ -308,6 +315,13 @@ if [ -n "$DEMO_ALT" ]; then
         && zeile "Demo-Marke zurückgestellt ($(date -u -d "@$d" '+%d.%m. %H:%M:%S') UTC)" \
         || zeile "Demo-Marke NICHT zurückgestellt — sie steht auf dem Stand der letzten Probe"
 fi
+melde "Stand während des Laufs"
+if python3 "$HIER/bericht.py" stand --anfang "$STAND_ANFANG" >/tmp/pruefstand-stand.log 2>&1; then
+    ZAHL[stand]=0
+else
+    ZAHL[stand]=1; fehl=$((fehl+1))
+fi
+[ -s /tmp/pruefstand-stand.log ] && sed 's/^/   /' /tmp/pruefstand-stand.log >&2 || zeile "unverändert"
 melde "Bericht"
 # Die Flächen leitet bericht.py aus Berührung UND Bau ab — „gebaut" nur nach
 # einem grünen Bau.
@@ -332,7 +346,7 @@ if [ "$rcb" -ne 0 ]; then
     exit 1
 fi
 
-melde "$fehl rot, $nicht nicht gemessen, $hinw Hinweis, $erbt ererbt, $(( ${#PROBEN[@]} - fehl - nicht - hinw - erbt )) grün · $SECONDS s"
+melde "$fehl rot, $nicht nicht gemessen, $hinw Hinweis, $erbt ererbt, $(( ${#PROBEN[@]} - fehl + ZAHL[stand] - nicht - hinw - erbt )) grün · $SECONDS s"
 [ "$hinw" -gt 0 ] && zeile "Hinweise (halten nicht auf, stehen im Bericht): ${HINWEISE[*]} — im Prüfprotokoll des Konzepts nennen."
 [ "$WIEDERHOLT" -gt 0 ] && zeile "$WIEDERHOLT Wiederholungen in WebKit (Seitenwechsel oder Neuanmeldung) — im Prüfdokument nennen"
 [ "$nicht" -gt 0 ] && zeile "Was nicht gemessen werden konnte, gehört in das Prüfdokument — an den Anfang."

@@ -20,8 +20,8 @@ anlage: konzept-nl/zuordnung.json
 | | |
 |---|---|
 | Stand | **Freigegeben** von der BetreiberIn am 2027-01-01, Bau vor Schritt 14. Begonnen am 2027-01-02 auf `8f39c32` (Schritt 13 und Nr. 592/596 auf `main`) |
-| In Arbeit | NL-01 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
-| Erledigt | nichts |
+| In Arbeit | NL-02 (Zweig `claude/project-thread-uhsvcf`, Schritt 29) |
+| Erledigt | NL-01 |
 | Hakt | nichts |
 | Prüfdokument | entsteht mit NL-08 |
 
@@ -296,3 +296,17 @@ Q-NL-01: **vor Schritt 14**, auf der Karte gewählt. Q-NL-02: **ja**, als Empfeh
 | Zweite Gegenprüfung, nach der Überarbeitung | ein Opus und Fable, mit Kenntnis ihrer ersten Befunde | alle früheren Befunde behoben, nichts Blockierendes. Widersprüche im Wortlaut bereinigt: hinzugekommene Proben (5.3), welche Berichte zählen (5.2), `--amend` (5.1), `anlage` (5.4), Abnahme von NL-04, NL-05 und NL-08. Diese letzten Änderungen hat niemand mehr gegengelesen |
 | Schnellprüfungen über die neuen Dateien | `dokumente`, `linkprobe`, `textprobe`, `bestand` | die ersten drei ohne Befund; `bestand` nur zum Teil gemessen, weil `cmark-gfm` im Container fehlt. Kein Prüfstand gefahren |
 | Nicht geprüft | Lesezugriffe im Lauf (NL-05), Laufzeit eines echten Nachlaufs, Uhr-Skripte im Einzelnen | offen, in den Paketen |
+
+## 12. Umsetzung, Paket für Paket
+
+### NL-01 (2027-01-02)
+
+`bericht.py stand` hält den Baum vor der ersten Probe fest und vergleicht ihn am Ende; der Bericht trägt `stand=0` oder `stand=1`. Ein fehlendes `stand` ist im Tor rot, damit ein Bericht ohne die Messung nicht durchgeht. Die Liste `folgenlos` steht in `pruefablauf.json` unter `zuordnung`.
+
+| Geprüft | Ergebnis |
+|---|---|
+| Selbstproben | `bericht.py` 54 / 0, `auswahl.py` 108 / 0 |
+| Gegenprobe: `server/index.php` während eines kurzen Laufs (25 Riegel, 44 s) geändert | Lauf rot, Datei genannt, `stand=1` |
+| Dieselbe Probe mit einem Konzept | Lauf grün, Hinweis mit Dateiname, `stand=0` |
+
+Grenze: Eine Datei, die während des Laufs geändert und vor dem Ende zurückgestellt wird, fällt nicht auf.
