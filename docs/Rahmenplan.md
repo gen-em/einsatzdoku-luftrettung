@@ -1,14 +1,14 @@
 # Rahmenplan — Programm „Gen-EM NAdoku" bis v1.0
 
-**Fassung 258 (01.01.2027)** · Steuerung: Reihenfolge, Status, programmweite
+**Fassung 259 (02.01.2027)** · Steuerung: Reihenfolge, Status, programmweite
 Entscheidungen. Verlauf: `Rahmenplan-Verlauf.md`. Fassungen 1–15:
 `Rahmenplan-Archiv.md`; Fassungen 16–124: `Rahmenplan-Archiv-2.md`.
 
-**Stand `origin/main`** (Commit `7aed710`, PR #201, gemessen 01.01.2027): Web 27.0.1 ·
+**Stand `origin/main`** (Commit `8f39c32`, PR #203, gemessen 02.01.2027): Web 28.4.3 ·
 Uhr 6.0.2 · Android 0.27.1; Tags `web-v27.0.1`, `android-v0.27.1` (20.11.2026), `uhr-v6.0.2` (21.11.2026).
-**Läuft:** 13 — Konzept GV gebaut, Pull Request offen; danach Staging und der Produktiv-Tag (GV-M2). 28 — offen nur der Garmin-Teil KG (Gerätetests).
-**Als Nächstes:** nach 13 folgt 14 mit Konzept MB.
-**Offene PRs:** der zu 13.
+**Läuft:** 13 — Konzept GV gemergt (PR #202), offen Staging und der Produktiv-Tag (GV-M2). 29 — Konzept NL. 28 — offen nur der Garmin-Teil KG (Gerätetests).
+**Als Nächstes:** nach 29 folgt 14 mit Konzept MB.
+**Offene PRs:** keine.
 **Fällig bei der Betreiberin:** 47 Posten (Abschnitt 6.1). **`update.php`:** auf Staging nichts offen (Betreiberin, 12.11.2026, nach KA-06b-2); auf Produktiv seit dem Tag `web-v24.11.0` fällig, falls noch nicht aufgerufen (Migration `2026_11_07_darstellung`).
 
 Kennungen sind Namen, keine Reihenfolge.
@@ -104,7 +104,7 @@ Schritt 6 ist Ziel) · ein Migrationspfad für Bestandsinstallationen (R11: v1.0
 ## 3. Fahrplan — die nächsten Schritte
 
 Schrittnummern sind **Namen**, keine Reihenfolge; sie werden nie umvergeben.
-**Die Reihenfolge der offenen Schritte ist:** 28 → 13 → 14 (28 als Sofortpunkt davor, R92, 10.11.2026; 13 → 14 nach E-BE-02 bis -04; PR, 21 bis 24, BR7, 26 und 27 sind erledigt); der Betriebsübergang folgt auf v1.0. Daneben, ohne Platz in
+**Die Reihenfolge der offenen Schritte ist:** 28 → 13 → 29 → 14 (28 als Sofortpunkt davor, R92, 10.11.2026; 13 → 14 nach E-BE-02 bis -04; 29 dazwischen, Betreiberin, 01.01.2027; PR, 21 bis 24, BR7, 26 und 27 sind erledigt); der Betriebsübergang folgt auf v1.0. Daneben, ohne Platz in
 der Reihe: die Paketschnitte von **11** und Teil C von **6** (seit SD-M1
 frei). **Warum so:** P6 liegt in zwei Hälften um S11 (R86): das
 **Bedrohungsmodell (12, abgeschlossen) vor S11 (12a, abgeschlossen)**, weil es dessen
@@ -119,8 +119,9 @@ weil das Altbestand-Werkzeug ein einziges Konto voraussetzte.
 |---|---|---|---|---|---|
 | 6 | **S4 — Rest, Teil C** | Play Console nach R65: interner Test-Track für Handy und Uhr unter einem Eintrag, Versionscode-Versatz, Signaturweg; Android 1.0.0 (E-R45-7). Die Vorbereitung ohne D-U-N-S und Schlüssel ist gebaut (Android 0.13.0), die Gerätetests sind erfolgt (24.09.2026) | D-U-N-S, Organisationskonto und Play App Signing — erledigt 26.09.2026 (SD-M1); offen in 6.2: Wear-OS-Uhr, Demo-Video, Datensicherheitsformular | `docs/konzepte/Konzept-S4-Handy-Uhr-Client.md` 13; `Vorbereitung-Play-Console.md` | offen — Teile A bis C gemergt 04.09.2026 (PR #33, Abschnitt 8); Android 1.0.0 und der interne Test-Track können beginnen |
 | 11 | **Planung v1.0** | Festlegungen vor dem Schnitt (R65 bis R73, entschieden 03.09.2026); Ergebnis sind die Konzepte der Phasen P6 bis P8 mit je eigenem Paketschnitt (P6 nach der Freigaberunde des Reviews) | keine | `docs/konzepte/Konzept-Planung-v1.0.md` | gemergt 03.09.2026 — Festlegungen entschieden (R65–R73); offen nur die Paketschnitte, je mit dem Konzept zu 12b, 13 und 14 |
-| 13 | **P7 — Gesicht v1.0** | Namen und Kennungen auf „nadoku“, Demo-Passwort (R25); Vertrag 1.0 (R12, Nr. 23); Plaketten, Kontenliste, Einsatztabellen (Nr. 342, 594); Manifest (R70); Kommentare (Nr. 409); Doku-Neufassung mit Betreiberhandbuch (R16, R72) | 26 | `docs/konzepte/Konzept-GV-Gesicht-v1.0.md` | gebaut 01.01.2027, 15 Pakete, ein Pull Request. Endet mit dem Produktiv-Tag (GV-M2) |
-| 14 | **P8 — Schnitt** | Neuaufsetzen mit Übernahme per edbak (R40 (3), R60, Nr. 324); Migrationsregister neu (R66); Repo-Umzug und Inventur mit Begründung je Weglassung (R68); Kette im neuen Repositorium (R67, R40 (4)); Rechts- und Betreiberunterlagen (R41); Abnahme nach R11; Tags `web-v1.0.0`, `uhr-v…`, `android-v1.0.0` | 13 | eigenes Konzept nach K1 | offen — nach 13; die Inventur (R68) entscheidet die zwölf Werkzeug-Punkte mit `gehört zu: 14` (E-BE-04) |
+| 13 | **P7 — Gesicht v1.0** | Namen und Kennungen auf „nadoku“, Demo-Passwort (R25); Vertrag 1.0 (R12, Nr. 23); Plaketten, Kontenliste, Einsatztabellen (Nr. 342, 594); Manifest (R70); Kommentare (Nr. 409); Doku-Neufassung mit Betreiberhandbuch (R16, R72) | 26 | `docs/konzepte/Konzept-GV-Gesicht-v1.0.md` | gemergt 02.01.2027 (PR #202), 15 Pakete. Endet mit dem Produktiv-Tag (GV-M2) |
+| 29 | **NL — Nachlauf** | Prüfstand: Nach einem vollen Lauf kostet eine Korrektur an Prüfmitteln oder Doku einen Nachlauf statt eines zweiten vollen Laufs; Backup-Proben auch auf MySQL 8.4. Nur `tools/` und `docs/` | 13 gemergt | `docs/konzepte/Konzept-NL-Nachlauf.md` | Umsetzung — begonnen 02.01.2027, Zweig `claude/project-thread-uhsvcf` |
+| 14 | **P8 — Schnitt** | Neuaufsetzen mit Übernahme per edbak (R40 (3), R60, Nr. 324); Migrationsregister neu (R66); Repo-Umzug und Inventur mit Begründung je Weglassung (R68); Kette im neuen Repositorium (R67, R40 (4)); Rechts- und Betreiberunterlagen (R41); Abnahme nach R11; Tags `web-v1.0.0`, `uhr-v…`, `android-v1.0.0` | 13, 29 | eigenes Konzept nach K1 | offen — nach 29; die Inventur (R68) entscheidet die zwölf Werkzeug-Punkte mit `gehört zu: 14` (E-BE-04) |
 | 28 | **KA — Sicherheitspaket** | Alle 43 Befunde des Audits beheben, hoch bis Hinweis (E-KA-04): Kette (FTPS-Zertifikat), Notfallblatt im Browser, Schranken der Verwaltung, Kontobindung der Geräte, Mengen und Fremdbestandteile, Bindung und Herkunft der Chiffretexte (Formatwechsel, E-KA-05), Modell und Texte | keine | Konzept KA und Audit-Bericht gelöscht (`ef2a12ad`); Garmin-Teil `docs/konzepte/Konzept-KG-Garmin-Sicherheit.md` | Umsetzung — KA abgeschlossen (KA-01 bis KA-07, Abschnitt 8); offen nur KG, die Gerätetests der Betreiberin. Von KA-M2 bleibt die SHA-Pflicht |
 | — | **Betriebsübergang** | Öffnung in Wellen über die Betriebsarten (R41); Produktionsfreigabe in den Stores mit Welle 1 (R65; nach MDR-Abgrenzung und Rechtsunterlagen); mit Welle 1 entfällt die Seitenladung (`apk.php`, Handbuch 10.1); Garmin-Uhr über den Connect-IQ-Store; halbjährliche Probe-Wiederherstellung | v1.0 | — | offen — beginnt mit v1.0 (nach den Schritten 13 und 14); Wellen nach R41 |
 
@@ -138,7 +139,7 @@ Backlog-Nummern verlangen die Gegenproben aus 2.2.
 
 | jetzt parallel möglich | nicht parallel |
 |---|---|
-| Konzeptarbeit zu allem; ein Abschluss nach K9 zu allem — er schreibt nur Buchführung | 28 → 13 → 14 nacheinander in der Umsetzung (R71, R86, R92, E-BE-02); in 28 läuft KA-04 nicht neben einem Paket, das `server/` schreibt |
+| Konzeptarbeit zu allem; ein Abschluss nach K9 zu allem — er schreibt nur Buchführung | 28 → 13 → 29 → 14 nacheinander in der Umsetzung (R71, R86, R92, E-BE-02); in 28 läuft KA-04 nicht neben einem Paket, das `server/` schreibt |
 
 **Merge-Reihenfolge auf `main`:** ein Pull Request je Phase nach Freigabe
 (K7); nach jeder Migration `update.php`; nach einem fremden Merge nimmt jeder

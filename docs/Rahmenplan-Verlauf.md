@@ -9,6 +9,7 @@ Verlauf bis zum Schnitt). Die Fassungszählung läuft fortlaufend weiter.
 
 | Fassung | Datum | Anlass | Was |
 |---|---|---|---|
+| 259 | 02.01.2027 | 29 | Schritt 29 (Konzept NL, Nachlauf) begonnen, vor 14 eingereiht (Betreiberin, 01.01.2027). Schritt 13 gemergt (PR #202), Nr. 592 und 596 mit PR #203. Kopf: Stand `8f39c32`. |
 | 258 | 01.01.2027 | 13 | Konzept GV gebaut, Pull Request offen: Fahrplanzeile, R5, R11, R70, R72 nachgeführt, Prüfliste GV als Posten in 6.1. |
 | 257 | 01.01.2027 | 13 | Zuarbeit „Plattformvergleich Staging" gestrichen: Die Tabelle dazu steht nach GV-13 nicht mehr in `Technik.md`, die Werte zeigt Betrieb → Status. |
 | 256 | 01.01.2027 | 13 | Umsetzung von Konzept GV begonnen. Kopf: Stand `7aed710` (PR #201). |
